@@ -11,9 +11,9 @@
    3. SQL editor: run supabase/schema.sql (see supabase/README.md).
    4. Authentication -> URL Configuration: set Site URL to https://cortexmedical.academy
       (add http://127.0.0.1:8765 to "Redirect URLs" for local testing).
-   5. Sign-in methods (supabase/README.md): email with a password and the emailed link are
-      part of the Email provider. "Continue with Google" appears by itself once the Google
-      provider is switched on in the dashboard, and disappears when it is switched off.
+   5. Sign-in methods (supabase/README.md): email with a password is part of the Email
+      provider. "Sign in with Google" appears by itself once the Google provider is switched
+      on in the dashboard, and disappears when it is switched off.
    Until the two constants are filled in, the account button stays hidden and the
    app behaves exactly as before.
    ============================================================ */
@@ -103,8 +103,6 @@ async function authCall(run) {
 }
 const MIN_PASSWORD = 8;
 const authReturn = () => location.origin + '/';
-const sendMagicLink = email =>
-  authCall(() => sb.auth.signInWithOtp({ email, options: { emailRedirectTo: authReturn() } }));
 const signInPassword = (email, password) => authCall(() => sb.auth.signInWithPassword({ email, password }));
 const createAccount = (email, password) =>
   authCall(() => sb.auth.signUp({ email, password, options: { emailRedirectTo: authReturn() } }));
@@ -339,7 +337,7 @@ function openAuth() {
       <h3>Sign in to Cortex</h3>
       <p class="fbmodal-sub">Your progress saves on this device. An account opens your saved work on any device. Guest work stays separate; you can choose to copy it into your account afterward.</p>
       <div class="acct-provider" data-google-row hidden>
-        <button type="button" class="btn" data-google>Continue with Google</button>
+        <button type="button" class="btn" data-google>Sign in with Google</button>
         <p class="acct-or">or</p>
       </div>
       <form class="acct-form" data-form novalidate>
@@ -354,9 +352,9 @@ function openAuth() {
         </div>
       </form>
       <div class="acct-alt">
-        <button type="button" data-send>Email me a sign-in link instead</button>
         <button type="button" data-forgot>Forgot password?</button>
       </div>
+      <p class="acct-note">Used to sign in with an emailed link? Your account is still here. Enter your email and choose “Forgot password?” to set a password.</p>
       <div class="fbmodal-status" id="auth-status" role="status"></div>
       <p class="fbmodal-mail">100% optional. We only use your email to save your progress &mdash; nothing else.</p>
     </div>`;
@@ -411,7 +409,7 @@ function openAuth() {
   const status = back.querySelector('#auth-status');
   const emailInput = back.querySelector('#auth-email');
   const passwordInput = back.querySelector('#auth-password');
-  const actions = [...back.querySelectorAll('[data-signin],[data-create],[data-send],[data-forgot],[data-google]')];
+  const actions = [...back.querySelectorAll('[data-signin],[data-create],[data-forgot],[data-google]')];
   const say = (text, kind = '') => {
     status.textContent = text;
     status.className = 'fbmodal-status' + (kind ? ' ' + kind : '');
@@ -446,7 +444,7 @@ function openAuth() {
     if (!email) return;
     const password = passwordInput.value;
     if (!password) {
-      say('Enter your password, or use the email link instead.', 'err');
+      say('Enter your password.', 'err');
       passwordInput.focus();
       return;
     }
@@ -458,7 +456,7 @@ function openAuth() {
         problem === 'unconfirmed'
           ? 'Confirm your email first: open the link we sent when you created the account.'
           : problem === 'mismatch'
-            ? 'That email and password do not match. If you have only used the email link before, choose “Forgot password?” to set a password.'
+            ? 'That email and password do not match. If you used to sign in with an emailed link, choose “Forgot password?” to set a password.'
             : problem === 'rate'
               ? 'Too many attempts. Wait a minute, then try again.'
               : 'Couldn’t sign in right now. Try again in a moment.',
@@ -500,20 +498,6 @@ function openAuth() {
       return button;
     });
   });
-  back.querySelector('[data-send]').addEventListener('click', async e => {
-    const button = e.currentTarget;
-    const email = validEmail();
-    if (!email) return;
-    await working('Sending…', async () => {
-      const { error } = await sendMagicLink(email);
-      if (error) {
-        say(mailProblem(error), 'err');
-        return null;
-      }
-      say('Check your email for a one-tap sign-in link. 📧', 'ok');
-      return button;
-    });
-  });
   back.querySelector('[data-forgot]').addEventListener('click', async e => {
     const button = e.currentTarget;
     const email = validEmail();
@@ -532,7 +516,7 @@ function openAuth() {
     working('Opening Google…', async () => {
       // On success the browser leaves for Google and comes back signed in.
       const { error } = await signInGoogle();
-      if (error) say('Google sign-in couldn’t start. Try again, or use your email.', 'err');
+      if (error) say('Google sign-in couldn’t start. Try again, or use your email and password.', 'err');
       return null;
     })
   );
@@ -552,7 +536,7 @@ function openPassword({ recovery = false } = {}) {
     <div class="fbmodal" role="dialog" aria-modal="true">
       <span class="label">Your account</span>
       <h3>${recovery ? 'Choose a new password' : 'Set a password'}</h3>
-      <p class="fbmodal-sub">${escapeHTML(currentUser.email)}. This password signs you in from now on, and replaces any earlier one. The emailed sign-in link keeps working.</p>
+      <p class="fbmodal-sub">${escapeHTML(currentUser.email)}. This password signs you in from now on, and replaces any earlier one.</p>
       <form class="acct-form" data-form novalidate>
         <label for="auth-new-password">New password</label>
         <input id="auth-new-password" type="password" placeholder="At least ${MIN_PASSWORD} characters" autocomplete="new-password">

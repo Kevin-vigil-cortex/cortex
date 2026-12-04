@@ -10,9 +10,9 @@ const CHANGELOG = [
     date: 'December 4, 2026',
     title: 'Sign in with a password',
     items: [
-      'You can now sign in with your email and a password. “Create account” in the sign-in box sets one up, and a confirmation email finishes it.',
-      'Already have an account? Choose “Forgot password?” in the sign-in box, or “Set a password” in your account box, to add a password to it. Your saved work stays exactly where it is.',
-      'The emailed sign-in link still works, and it opens the same account as your password.',
+      'Sign-in now uses your email and a password. “Create account” in the sign-in box sets one up, and a confirmation email finishes it.',
+      'Signed in with an emailed link before? Your account and saved work are exactly where you left them. Enter your email in the sign-in box, choose “Forgot password?”, and the email we send lets you set a password.',
+      'The emailed one-tap sign-in link has been retired. You can change your password any time with “Set a password” in your account box.',
       'Accounts are still optional. Everything on the site works without one, and your progress saves on your device either way.',
     ],
   },

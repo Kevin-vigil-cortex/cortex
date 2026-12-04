@@ -210,7 +210,8 @@ button:focus-visible, .opt:focus-visible { outline: 1px solid var(--text); outli
 .acct-form label { display: block; margin-top: 12px; font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
 .acct-form label + input { margin-top: 6px; }
 .acct-form .fbmodal-btns .btn { padding-inline: 12px; white-space: nowrap; }
-.acct-alt { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 18px; margin-top: 12px; }
+.acct-alt { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 18px; margin-top: 12px; }
+.acct-note { margin-top: 10px; font-size: 13px; line-height: 1.5; color: var(--dim); }
 .acct-alt button { min-height: 32px; padding: 4px 0; font-size: 13px; color: var(--dim); text-decoration: underline; text-underline-offset: 3px; }
 .acct-alt button:hover { color: var(--text); }
 .acct-alt button:disabled { opacity: .5; cursor: default; }

@@ -4,7 +4,7 @@ Free, browser-based study tracks for pre-meds, medical students and people learn
 neuroengineering. Live at **https://cortexmedical.academy** (currently 2.31.0-beta.1).
 
 MCAT preparation is free with no account. Progress is saved in the browser; an optional
-account (email with a password, an emailed link, or Google once it is switched on) syncs it across devices. Beta availability is not an
+account (email with a password, or Google once it is switched on) syncs it across devices. Beta availability is not an
 accreditation, a clinical qualification or a demonstrated learning outcome: independent
 subject review and learner pilots are still pending, and the content is not a substitute
 for official AAMC materials or clinical judgment.

@@ -9,13 +9,14 @@ Without Supabase the app runs fully offline.
 All of them open the same account for the same email address, so a learner's saved work does
 not depend on which one they use.
 
-- **Emailed link.** The original method, still offered ("Email me a sign-in link instead").
 - **Email and password.** "Create account" sends a confirmation email; "Sign in" checks the
-  password. An account that has only ever used the emailed link has no password until its
-  owner sets one, through "Forgot password?" or "Set a password" in the account dialog. The
+  password. Until 2.45.0 the only method was an emailed one-tap link, which the site no
+  longer offers. An account from that time has no password until its owner sets one through
+  "Forgot password?" (the dialog says so); "Set a password" in the account dialog changes it
+  afterwards. The
   site asks for at least 8 characters; the project's own minimum and its leaked-password
   check (dashboard, below) still apply on top.
-- **Google.** The "Continue with Google" button is shown only while the project's Google
+- **Google.** The "Sign in with Google" button is shown only while the project's Google
   provider is on: `auth.js` asks the public `/auth/v1/settings` endpoint when the dialog
   opens. Switching the provider off in the dashboard removes the button without a deploy.
   Setup: a Google Cloud OAuth client (type "Web application") whose authorised redirect URI is
@@ -114,7 +115,7 @@ change to sign-in:
   create an account for an address they do not control. Set the minimum password length to 8
   or more and turn on leaked-password protection if the plan offers it.
 - **Authentication → Attack Protection → Enable CAPTCHA protection.** A CAPTCHA stops the
-  sign-in form (the emailed link, "Create account" and "Forgot password?") from being used to
+  sign-in form ("Create account" and "Forgot password?") from being used to
   send mail to strangers. It is a code change
   first: `auth.js` has to pass a `captchaToken` with the sign-in request (and the provider's
   script and host have to be added to the Content-Security-Policy). Turning the toggle on
