@@ -274,12 +274,30 @@ test('every table has row-level security and nothing is open to a visitor who is
   for (const [, table, rule] of policies) {
     assert.ok(tables.includes(table), table);
     assert.doesNotMatch(rule, /\bto\s+(?:anon|public)\b/i, `${table}: a policy for visitors who are not signed in`);
+    assert.match(
+      rule,
+      /^for (?:select|insert|update) to authenticated\b/,
+      `${table}: each policy names the signed-in role`
+    );
     assert.doesNotMatch(rule, /\(\s*true\s*\)/i, `${table}: a policy that allows every row`);
     assert.match(rule, /auth\.(?:uid|jwt)\(\)/, `${table}: each rule is tied to the signed-in account`);
   }
   // Only the account's own row may be written; nobody can write a reviewer grant through the API.
   assert.doesNotMatch(sql, /create policy "[^"]+" on public\.preview_access\s+for (?:insert|update|delete|all)/i);
   assert.match(sql, /add constraint progress_data_size check \(octet_length\(data::text\) <= 16777216\)/);
+  // Privileges are taken away too, so a mistaken policy cannot open a table by itself: nothing
+  // for a visitor who is not signed in, and only what the app uses for a signed-in account.
+  for (const table of tables)
+    assert.match(sql, new RegExp(`revoke all on table public\\.${table} from anon, authenticated;`), table);
+  const grants = [...sql.matchAll(/grant ([a-z, ]+) on table public\.([a-z_]+) to ([a-z_, ]+);/g)].map(found =>
+    found.slice(1, 4).join(' | ')
+  );
+  assert.deepEqual(grants, [
+    'select, insert, update | progress | authenticated',
+    'select | preview_access | authenticated',
+  ]);
+  // One transaction: a table is never left without its policies while the file runs.
+  assert.match(sql.trim(), /^begin;[\s\S]*commit;$/);
 });
 
 test('no secret key or private key is committed', () => {
