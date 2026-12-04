@@ -105,7 +105,7 @@ const SECTION_INFO = {
   },
 };
 // Public beta version; independent subject acceptance remains separate.
-const APP_VERSION = '2.44.0';
+const APP_VERSION = '2.45.0';
 function cortexFreeNote(sectionPill, sectionName) {
   return `<p class="free-note"><span class="free-pill">MCAT always free</span><span class="free-pill free-pill--soft">${sectionPill} &middot; free</span><span class="free-note-txt">${sectionName} is free to use — no account, no paywall, no catch.</span></p>`;
 }
@@ -696,6 +696,7 @@ const SEC_PATHS = Object.freeze({
   utsa: 'utsa',
   pomodoro: 'focus',
   updates: 'updates',
+  privacy: 'privacy',
 });
 const PATH_SEC = Object.fromEntries(Object.entries(SEC_PATHS).map(([key, path]) => [path, key]));
 const RETIRED_PATHS = new Set(['genetics', 'ccma']);
@@ -796,6 +797,9 @@ async function openSection(key) {
         break;
       case 'updates':
         renderUpdates();
+        break;
+      case 'privacy':
+        renderPrivacy();
         break;
       case 'lab':
         await window.renderLabEntry();
@@ -1248,6 +1252,104 @@ async function renderNeuro() {
   if (typeof renderNeuroEngineering === 'function') return renderNeuroEngineering({ fromUrl: true });
 }
 
+/* ---------- privacy policy (/privacy) ---------- */
+// Plain-language policy. Every statement here describes something the code or a provider
+// actually does; update it in the same change as any new data flow (supabase/README.md).
+const PRIVACY_UPDATED = 'December 4, 2026';
+const SUPPORT_EMAIL = 'cortexmedical.academy.support@gmail.com';
+function renderPrivacy() {
+  stopTimer();
+  session = null;
+  const mail = `<a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a>`;
+  const sections = [
+    [
+      'The short version',
+      `<ul>
+        <li>You can use everything on Cortex without an account. Without one, your progress stays in your browser, on your device, and is not sent to us.</li>
+        <li>If you create an account, we store your email address and a copy of your study progress so it can follow you from one device to another.</li>
+        <li>There are no ads and no advertising trackers on Cortex. We do not sell or rent your information.</li>
+      </ul>`,
+    ],
+    [
+      'What we collect',
+      `<p><b>If you do not have an account.</b> Your study progress (answers, scores, notes, settings and the code you write in exercises) is saved in your browser&rsquo;s storage on your own device. It stays there.</p>
+      <p><b>If you create an account.</b> We store:</p>
+      <ul>
+        <li>your email address;</li>
+        <li>your password, in a scrambled form that we cannot read;</li>
+        <li>a copy of the study progress described above, so it can sync between your devices.</li>
+      </ul>
+      <p><b>If you sign in with Google.</b> Google tells us your name, your email address and your profile picture. We use your email address to find your account. We do not use your name or picture for anything else.</p>
+      <p><b>If you use the suggestion box.</b> We receive the message you write, and your email address if you choose to give it.</p>
+      <p><b>Technical information.</b> Like almost every website, the companies that host Cortex receive your IP address and basic details about your browser when it connects, and keep logs for a limited time to deliver the site and protect it from abuse.</p>
+      <p><b>The visitor count.</b> The home page shows how many visits the site has had. It is a running total and holds nothing about who visited.</p>`,
+    ],
+    [
+      'How we use it',
+      `<ul>
+        <li>To sign you in and keep your progress saved and in sync.</li>
+        <li>To email you when you ask us to: a confirmation when you create an account, or a link when you reset your password.</li>
+        <li>To read and answer suggestions, and to keep the site working and secure.</li>
+      </ul>
+      <p>We do not use your information for advertising. What Cortex receives from Google is used only to sign you in: it is not shared with anyone else and is not used for any other purpose.</p>`,
+    ],
+    [
+      'Who else handles it',
+      `<p>Cortex runs on services from a small number of companies, which handle information for us so the site can work:</p>
+      <ul>
+        <li><b>Supabase</b> stores accounts and saved progress.</li>
+        <li><b>Netlify</b> hosts the site and delivers suggestion-box messages to us.</li>
+        <li><b>Google</b>, only if you choose to sign in with Google.</li>
+        <li><b>jsDelivr</b> delivers the Python tool that Neuroengineering exercises run on. Your browser downloads it from them the first time you run one.</li>
+      </ul>
+      <p>These companies may handle information in the United States and in other countries where they operate. We do not share your information with anyone else, unless the law requires it.</p>`,
+    ],
+    [
+      'Keeping and deleting your information',
+      `<ul>
+        <li>We keep your account and saved progress for as long as you have the account.</li>
+        <li>To delete your account and everything saved with it, email ${mail} from the address on the account. We will delete it within 30 days.</li>
+        <li>You can download a copy of your saved work at any time: open your account box and choose &ldquo;Download recovery copies&rdquo;.</li>
+        <li>Progress saved in your browser can be removed by clearing this site&rsquo;s data in your browser settings.</li>
+      </ul>`,
+    ],
+    [
+      'Security',
+      `<p>The connection to Cortex is encrypted, and the database is set up so that an account can read and change only its own saved progress. No website can promise perfect security. Work saved in your browser is not locked: anyone who can use your browser on your device can see it.</p>`,
+    ],
+    [
+      'Please keep real patients out of it',
+      `<p>Every patient on Cortex is fictional. Do not type information about real patients, or anyone&rsquo;s private health details, into notes or anywhere else on the site.</p>`,
+    ],
+    [
+      'Children',
+      `<p>Cortex is written for college students and adults. It is not directed at children under 13, and we do not knowingly collect information from them. If you believe a child has created an account, email ${mail} and we will remove it.</p>`,
+    ],
+    [
+      'Changes to this page',
+      `<p>If what we collect or how we use it changes, we will update this page and the date at the top, and note important changes in What&rsquo;s New.</p>`,
+    ],
+    [
+      'Contact',
+      `<p>Cortex Medical Academy is run by Kevin Vigil. Questions about privacy, or requests about your information: ${mail}.</p>`,
+    ],
+  ];
+  const root = el('<div></div>');
+  root.appendChild(topbar('privacy'));
+  root.appendChild(
+    el(`<main class="panel privacy">
+    <div class="updates-head">
+      <span class="label">Privacy</span>
+      <h1>Privacy policy.</h1>
+      <p class="sub">What Cortex Medical Academy collects, why, and what it never does. Last updated ${PRIVACY_UPDATED}.</p>
+    </div>
+    ${sections.map(([title, body]) => `<section><h2>${title}</h2>${body}</section>`).join('')}
+  </main>`)
+  );
+  root.appendChild(siteFooter());
+  setView(root);
+}
+
 /* ---------- site footer (brand) ---------- */
 function siteFooter() {
   const yr = new Date().getFullYear();
@@ -1260,6 +1362,7 @@ function siteFooter() {
         <button class="sf-link" data-go="updates">What&rsquo;s new</button>
         <button class="sf-link sf-suggest">Suggest a feature</button>
         <a class="sf-link" href="mailto:cortexmedical.academy.support@gmail.com">Contact</a>
+        <button class="sf-link" data-go="privacy">Privacy</button>
       </nav>
     </div>
     <p class="sf-tag">Free, evidence-based medical study for everyone &mdash; our MCAT preparation is, and always will be, free.</p>
@@ -1271,6 +1374,7 @@ function siteFooter() {
     renderMission();
   });
   f.querySelector('[data-go="updates"]').addEventListener('click', renderUpdates);
+  f.querySelector('[data-go="privacy"]').addEventListener('click', () => navigateSection('privacy'));
   f.querySelector('.sf-suggest').addEventListener('click', openFeedback);
   f.querySelector('.sf-utsa').addEventListener('click', renderUTSA);
   return f;

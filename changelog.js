@@ -5,6 +5,19 @@
 
 const CHANGELOG = [
   {
+    version: '2.45.0',
+    tag: 'NEW',
+    date: 'December 4, 2026',
+    title: 'Sign in with a password',
+    items: [
+      'Sign-in now uses your email and a password. “Create account” in the sign-in box sets one up, and a confirmation email finishes it.',
+      'Signed in with an emailed link before? Your account and saved work are exactly where you left them. Enter your email in the sign-in box, choose “Forgot password?”, and the email we send lets you set a password.',
+      'The emailed one-tap sign-in link has been retired. You can change your password any time with “Set a password” in your account box.',
+      'Accounts are still optional. Everything on the site works without one, and your progress saves on your device either way.',
+      'New Privacy page, linked in the footer and the sign-in box: what Cortex collects, why, and how to have your account deleted.',
+    ],
+  },
+  {
     version: '2.44.0',
     tag: 'NEW',
     date: 'November 26, 2026',

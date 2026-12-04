@@ -20,6 +20,7 @@ const SECTIONS = [
   'utsa',
   'focus',
   'updates',
+  'privacy',
 ];
 
 test('index.html loads every stylesheet and boot script from the site root', () => {
