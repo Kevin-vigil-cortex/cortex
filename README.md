@@ -175,8 +175,14 @@ what their browsers run:
 
 - Two-step sign-in on every account that can reach the site: both GitHub accounts, Netlify,
   Supabase, the domain registrar and the support mailbox.
-- A GitHub rule on `main` that blocks force pushes and deletion and requires a pull request.
-- The Supabase sign-in settings listed in `supabase/README.md`.
+- A GitHub ruleset on `main` ("Protect main") that blocks force pushes and deletion. Changes
+  still go through a pull request and its Netlify preview; that part is practice, not
+  something the ruleset enforces.
+- GitHub secret scanning with push protection, so a pasted key is refused before it is public.
+- DNS that says the domain sends no email (an SPF record of `-all` and a DMARC record of
+  `p=reject`). Read "Email sender" in `supabase/README.md` before changing how the site
+  sends mail.
+- The Supabase sign-in and database settings listed in `supabase/README.md`.
 
 ## Release recovery
 
