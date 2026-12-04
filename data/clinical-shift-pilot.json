@@ -5934,7 +5934,7 @@
       ]
     },
     "em-033": {
-      "sourceCheckedOn": "2026-11-24",
+      "sourceCheckedOn": "2026-12-03",
       "independentReview": "pending",
       "title": "Sudden belly pain, _then she nearly fainted._",
       "setting": "Emergency department",
@@ -6220,13 +6220,13 @@
               "kind": "near-miss",
               "minutes": 3,
               "story": "You write “no further treatment” in the plan. The resident points to her blood type before it is signed.",
-              "reply": "One thing is left. Her blood is Rh negative, and a US guideline still advises anti-D after an ectopic pregnancy, to protect a later pregnancy. UK guidance changed in 2026 and no longer gives it this early, so the rule depends on where she is treated. Here, she is offered it."
+              "reply": "One thing is left. Her blood is Rh negative, and US guidance (ACOG) advises anti-D after an ectopic pregnancy, to protect a later pregnancy. She is offered it."
             },
             {
               "kind": "safe",
               "minutes": 10,
               "story": "The anti-D is ordered and given as an injection, well inside the 72 hours allowed for it.",
-              "reply": "Good. Her blood is Rh negative. If the pregnancy’s blood was Rh positive, her immune system could learn to attack it, and that can harm a later pregnancy. Anti-D prevents that. A US guideline still advises it after an ectopic pregnancy. UK guidance changed in 2026 and no longer gives it this early, so the rule depends on where she is treated."
+              "reply": "Good. Her blood is Rh negative. If the pregnancy’s blood was Rh positive, her immune system could learn to attack it, and that can harm a later pregnancy. Anti-D prevents that. US guidance (ACOG) advises it after an ectopic pregnancy. An early miscarriage is different: since 2024, ACOG no longer advises anti-D as routine there."
             },
             {
               "kind": "near-miss",
@@ -6318,10 +6318,6 @@
         {
           "title": "ACOG Clinical Practice Update (2024): Rh D immune globulin after abortion or pregnancy loss before 12 weeks",
           "url": "https://pubmed.ncbi.nlm.nih.gov/39255498/"
-        },
-        {
-          "title": "NICE guideline NG126: anti-D immunoglobulin prophylaxis (updated June 2026)",
-          "url": "https://www.nice.org.uk/guidance/ng126/chapter/anti-d-immunoglobulin-prophylaxis"
         }
       ]
     },
