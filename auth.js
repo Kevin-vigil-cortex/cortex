@@ -356,7 +356,7 @@ function openAuth() {
       </div>
       <p class="acct-note">Used to sign in with an emailed link? Your account is still here. Enter your email and choose “Forgot password?” to set a password.</p>
       <div class="fbmodal-status" id="auth-status" role="status"></div>
-      <p class="fbmodal-mail">100% optional. We only use your email to save your progress &mdash; nothing else.</p>
+      <p class="fbmodal-mail">100% optional. We only use your email to save your progress &mdash; nothing else. <a href="/privacy">Privacy policy</a></p>
     </div>`;
   const close = mountAccountDialog(back);
 
