@@ -92,15 +92,19 @@ it unpublished.
 `node scripts/check-auth-rls-readonly.mjs` proves read isolation between two dedicated
 test accounts using tokens from `CORTEX_TEST_ACCOUNT_A_TOKEN` and
 `CORTEX_TEST_ACCOUNT_B_TOKEN`. It performs no writes. The write policies were exercised
-directly in the SQL Editor on 2026-09-06 (see `context/STATE.md`, local only).
+directly in the SQL Editor on 2026-09-06 (see `context/STATE.md`, local only), and again on
+2026-12-04 after the privileges were trimmed, as a signed-in identity with no account: it saw
+none of the existing rows, its own-row read, insert and update passed the privilege and policy
+checks, and its delete was refused.
 
 A signed-out visitor's view can be checked from any terminal without reading a row. Both
-counts must be `*/0`:
+lines must end in `401` (the reply says "permission denied for table …"). A `200`, even with
+an empty list, means the `anon` role has been handed a privilege back:
 
 ```sh
 URL=https://<project>.supabase.co; KEY=<the publishable key from auth.js>
 for t in progress preview_access; do
-  curl -sI "$URL/rest/v1/$t?select=*" -H "apikey: $KEY" -H "Prefer: count=exact" | grep -i content-range
+  curl -s -o /dev/null -w "$t %{http_code}\n" "$URL/rest/v1/$t?select=*&limit=1" -H "apikey: $KEY"
 done
 ```
 
@@ -126,10 +130,17 @@ change to sign-in:
   first: `auth.js` has to pass a `captchaToken` with the sign-in request (and the provider's
   script and host have to be added to the Content-Security-Policy). Turning the toggle on
   before that ships breaks sign-in for everyone.
-- **Database → Settings.** "Enforce SSL on incoming connections" on. Network restrictions set
-  to "Restrict all access" unless something really connects to Postgres directly: the site,
-  the dashboard and the SQL Editor do not, so the database port does not need to be reachable
-  from the internet at all.
+- **Database → Settings.** Network restrictions set to "Restrict all access" unless something
+  really connects to Postgres directly: the site, the dashboard and the SQL Editor do not, so
+  the database port does not need to be reachable from the internet at all. "Enforce SSL on
+  incoming connections" is a second lock for the day that port is reopened; switching it
+  restarts the database, so choose a quiet moment.
+- **Email sender.** The project sends through Supabase's built-in mailer, not from this
+  domain, so the domain's DNS (Netlify DNS) says it sends no mail at all: a TXT record
+  `v=spf1 -all` and a `_dmarc` TXT record `v=DMARC1; p=reject; sp=reject`. That stops anyone
+  forging mail from `cortexmedical.academy`. Before giving the project a custom SMTP sender on
+  this domain, change those two records to admit that sender, or the site's own confirmation
+  and reset emails will be rejected.
 - **Database → Policies.** "Automatically enable Row Level Security on new tables" set up.
 - **Advisors → Security.** It lists any table without row-level security.
 - **Account.** Two-step sign-in on whatever signs in to Supabase (today a GitHub account); it
