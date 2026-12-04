@@ -435,7 +435,7 @@ function openAuth() {
   };
   const mailProblem = error =>
     authProblem(error) === 'rate'
-      ? 'Too many emails were requested. Wait a minute, then try again.'
+      ? 'We can’t send more emails right now. Try again in a little while.'
       : 'Couldn’t send right now — try again in a moment.';
 
   back.querySelector('[data-form]').addEventListener('submit', async e => {
@@ -482,7 +482,7 @@ function openAuth() {
           problem === 'weak'
             ? 'That password is too easy to guess. Choose a longer or less common one.'
             : problem === 'rate'
-              ? 'Too many emails were requested. Wait a minute, then try again.'
+              ? 'We can’t send more emails right now. Try again in a little while.'
               : 'Couldn’t create the account right now. Try again in a moment.',
           'err'
         );
