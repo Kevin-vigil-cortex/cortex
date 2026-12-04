@@ -5,6 +5,18 @@
 
 const CHANGELOG = [
   {
+    version: '2.45.0',
+    tag: 'NEW',
+    date: 'December 4, 2026',
+    title: 'Sign in with a password',
+    items: [
+      'You can now sign in with your email and a password. “Create account” in the sign-in box sets one up, and a confirmation email finishes it.',
+      'Already have an account? Choose “Forgot password?” in the sign-in box, or “Set a password” in your account box, to add a password to it. Your saved work stays exactly where it is.',
+      'The emailed sign-in link still works, and it opens the same account as your password.',
+      'Accounts are still optional. Everything on the site works without one, and your progress saves on your device either way.',
+    ],
+  },
+  {
     version: '2.44.0',
     tag: 'NEW',
     date: 'November 26, 2026',

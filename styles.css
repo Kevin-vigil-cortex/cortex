@@ -202,6 +202,18 @@ button:focus-visible, .opt:focus-visible { outline: 1px solid var(--text); outli
 .fbmodal-status.err { color: var(--red); }
 .fbmodal-mail { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12px; color: var(--faint); }
 .fbmodal-mail a { color: var(--dim); }
+/* Account dialog: Google, email with a password, and the two email fallbacks */
+.acct-provider[hidden] { display: none; }
+.acct-provider .btn { display: block; width: 100%; min-height: 44px; text-align: center; }
+.acct-or { display: flex; align-items: center; gap: 12px; margin-top: 14px; font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+.acct-or::before, .acct-or::after { content: ''; flex: 1; border-top: 1px solid var(--line); }
+.acct-form label { display: block; margin-top: 12px; font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.acct-form label + input { margin-top: 6px; }
+.acct-form .fbmodal-btns .btn { padding-inline: 12px; white-space: nowrap; }
+.acct-alt { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 18px; margin-top: 12px; }
+.acct-alt button { min-height: 32px; padding: 4px 0; font-size: 13px; color: var(--dim); text-decoration: underline; text-underline-offset: 3px; }
+.acct-alt button:hover { color: var(--text); }
+.acct-alt button:disabled { opacity: .5; cursor: default; }
 
 .upd-modal {
   position: relative; max-width: 500px; padding: 28px 28px 24px;

@@ -1,8 +1,29 @@
 # Supabase (optional accounts and progress sync)
 
 Accounts are optional. Study progress lives in the browser (`localStorage`, `cs-*` keys);
-signing in with an emailed magic link backs that whole document up to one row per user
-and syncs it across devices. Without Supabase the app runs fully offline.
+signing in backs that whole document up to one row per user and syncs it across devices.
+Without Supabase the app runs fully offline.
+
+## Sign-in methods
+
+All of them open the same account for the same email address, so a learner's saved work does
+not depend on which one they use.
+
+- **Emailed link.** The original method, still offered ("Email me a sign-in link instead").
+- **Email and password.** "Create account" sends a confirmation email; "Sign in" checks the
+  password. An account that has only ever used the emailed link has no password until its
+  owner sets one, through "Forgot password?" or "Set a password" in the account dialog. The
+  site asks for at least 8 characters; the project's own minimum and its leaked-password
+  check (dashboard, below) still apply on top.
+- **Google.** The "Continue with Google" button is shown only while the project's Google
+  provider is on: `auth.js` asks the public `/auth/v1/settings` endpoint when the dialog
+  opens. Switching the provider off in the dashboard removes the button without a deploy.
+  Setup: a Google Cloud OAuth client (type "Web application") whose authorised redirect URI is
+  `https://<project>.supabase.co/auth/v1/callback`, then its client ID and secret pasted into
+  Authentication → Sign In / Providers → Google. The secret never goes in this repository.
+
+Confirmation and reset emails return to the Site URL, so they always land on the live site,
+never on a pull-request preview.
 
 ## Schema
 
@@ -87,10 +108,14 @@ change to sign-in:
 - **Authentication → URL Configuration.** Site URL `https://cortexmedical.academy`. Redirect
   URLs: that address and the localhost one, nothing with a `*`. A wildcard that covers Netlify
   preview addresses lets a stranger's pull-request preview receive a real sign-in link.
-- **Authentication → Rate Limits.** Keep the email limits on; they bound how many sign-in
-  emails the project will send.
+- **Authentication → Rate Limits.** Keep the email limits on; they bound how many sign-in,
+  confirmation and reset emails the project will send.
+- **Authentication → Sign In / Providers → Email.** "Confirm email" stays on, so nobody can
+  create an account for an address they do not control. Set the minimum password length to 8
+  or more and turn on leaked-password protection if the plan offers it.
 - **Authentication → Attack Protection → Enable CAPTCHA protection.** A CAPTCHA stops the
-  "Email me a link" form from being used to send mail to strangers. It is a code change
+  sign-in form (the emailed link, "Create account" and "Forgot password?") from being used to
+  send mail to strangers. It is a code change
   first: `auth.js` has to pass a `captchaToken` with the sign-in request (and the provider's
   script and host have to be added to the Content-Security-Policy). Turning the toggle on
   before that ships breaks sign-in for everyone.
