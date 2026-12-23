@@ -5,6 +5,16 @@
 
 const CHANGELOG = [
   {
+    version: '2.46.1',
+    tag: 'UPDATE',
+    date: 'December 23, 2026',
+    title: 'A new contact address',
+    items: [
+      'You can now reach us at kevin@cortexmedical.academy. The Contact link, the suggestion box and the Privacy page all use it.',
+      'The Privacy page now explains who handles your message when you email us: Google hosts our inbox, and we use an OpenAI assistant to help read and draft replies.',
+    ],
+  },
+  {
     version: '2.46.0',
     tag: 'NEW',
     date: 'December 23, 2026',

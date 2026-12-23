@@ -105,7 +105,7 @@ const SECTION_INFO = {
   },
 };
 // Public beta version; independent subject acceptance remains separate.
-const APP_VERSION = '2.46.0';
+const APP_VERSION = '2.46.1';
 function cortexFreeNote(sectionPill, sectionName) {
   return `<p class="free-note"><span class="free-pill">MCAT always free</span><span class="free-pill free-pill--soft">${sectionPill} &middot; free</span><span class="free-note-txt">${sectionName} is free to use — no account, no paywall, no catch.</span></p>`;
 }
@@ -1269,8 +1269,8 @@ async function renderNeuro() {
 /* ---------- privacy policy (/privacy) ---------- */
 // Plain-language policy. Every statement here describes something the code or a provider
 // actually does; update it in the same change as any new data flow (supabase/README.md).
-const PRIVACY_UPDATED = 'December 4, 2026';
-const SUPPORT_EMAIL = 'cortexmedical.academy.support@gmail.com';
+const PRIVACY_UPDATED = 'December 23, 2026';
+const SUPPORT_EMAIL = 'kevin@cortexmedical.academy';
 function renderPrivacy() {
   stopTimer();
   session = null;
@@ -1313,7 +1313,8 @@ function renderPrivacy() {
       <ul>
         <li><b>Supabase</b> stores accounts and saved progress.</li>
         <li><b>Netlify</b> hosts the site and delivers suggestion-box messages to us.</li>
-        <li><b>Google</b>, only if you choose to sign in with Google.</li>
+        <li><b>Google</b>, if you choose to sign in with Google.</li>
+        <li><b>Google and OpenAI</b>, if you email us. Google hosts our inbox, and we use an OpenAI assistant to help read and draft replies.</li>
         <li><b>jsDelivr</b> delivers the Python tool that Neuroengineering exercises run on. Your browser downloads it from them the first time you run one.</li>
       </ul>
       <p>These companies may handle information in the United States and in other countries where they operate. We do not share your information with anyone else, unless the law requires it.</p>`,
@@ -1375,7 +1376,7 @@ function siteFooter() {
         <button class="sf-link sf-utsa">UTSA Access</button>
         <button class="sf-link" data-go="updates">What&rsquo;s new</button>
         <button class="sf-link sf-suggest">Suggest a feature</button>
-        <a class="sf-link" href="mailto:cortexmedical.academy.support@gmail.com">Contact</a>
+        <a class="sf-link" href="mailto:kevin@cortexmedical.academy">Contact</a>
         <button class="sf-link" data-go="privacy">Privacy</button>
       </nav>
     </div>
@@ -1408,7 +1409,7 @@ function openFeedback() {
         <button class="btn btn-solid" id="fb-send">Send</button>
       </div>
       <div class="fbmodal-status" id="fb-status"></div>
-      <p class="fbmodal-mail">Or email us: <a href="mailto:cortexmedical.academy.support@gmail.com">cortexmedical.academy.support@gmail.com</a></p>
+      <p class="fbmodal-mail">Or email us: <a href="mailto:kevin@cortexmedical.academy">kevin@cortexmedical.academy</a></p>
     </div>
   </div>`);
   const close = () => {
