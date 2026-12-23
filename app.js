@@ -250,7 +250,7 @@ const SECTION_SCRIPTS = {
     'dat-plan.js?v=4',
     'dat-progress.js?v=1',
   ],
-  anatomy: ['study-storage.js?v=6', 'academy-lessons.js?v=7', 'anatomy.js?v=45'],
+  anatomy: ['study-storage.js?v=6', 'academy-lessons.js?v=7', 'anatomy.js?v=46'],
   reference: [
     'study-storage.js?v=6',
     'ecg-engine.js?v=3',
@@ -259,7 +259,7 @@ const SECTION_SCRIPTS = {
     'performance-drugs.js?v=28',
     'ekg.js?v=42',
   ],
-  socrates: ['study-storage.js?v=6', 'socrates.js?v=50'],
+  socrates: ['study-storage.js?v=6', 'socrates.js?v=51'],
   neuro: [
     'study-storage.js?v=6',
     'python-runtime.js?v=6',
@@ -675,6 +675,7 @@ function clinicalStatBand() {
 
 async function boot() {
   initRouter();
+  canonicalizePath();
   fetchVisits();
   try {
     store.manifest = await fetch('data/manifest.json').then(r => (r.ok ? r.json() : {}));
@@ -835,7 +836,16 @@ function sectionFromPath() {
   }
   return PATH_SEC[segment];
 }
+// Course files are requested relative to the page address (fetch('data/…')), so an address such as
+// /practice/ or /practice/anything would ask for /practice/data/… and get the app page back instead
+// of the data. Put the section's own address in the bar before anything loads.
+function canonicalizePath() {
+  const key = sectionFromPath();
+  const path = key ? '/' + SEC_PATHS[key] : '/';
+  if (location.pathname !== path) history.replaceState(history.state, '', path + location.search + location.hash);
+}
 async function routeFromUrl() {
+  canonicalizePath();
   const key = sectionFromPath();
   return key ? openSection(key) : false;
 }
