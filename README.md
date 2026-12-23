@@ -1,7 +1,7 @@
 # Cortex Medical Academy
 
 Free, browser-based study tracks for pre-meds, medical students and people learning
-neuroengineering. Live at **https://cortexmedical.academy** (currently 2.31.0-beta.1).
+neuroengineering. Live at **https://cortexmedical.academy**.
 
 MCAT preparation is free with no account. Progress is saved in the browser; an optional
 account (email with a password, or Google once it is switched on) syncs it across devices. Beta availability is not an
@@ -20,7 +20,7 @@ for official AAMC materials or clinical judgment.
 | Anatomy | `/anatomy` | 12 foundation and regional lessons plus draft atlas explorers |
 | Medicine | `/medicine` | 22 mechanism and interpretation lessons, 20 synthetic ECG patterns, a draft reference pathway |
 | Neuroengineering | `/neuro` | Five revised foundations, 13 coding exercises, 15 simulations, six synthetic projects |
-| Alzheimer's Histology Lab | `/lab` | Modified Bielschowsky silver stain: practice the procedure step by step or use the free bench (reagent shelf, "Currently unknown reaction" where no source applies), 3D bench, 2D microscope with CC BY reference slides; simulated outputs are illustrations, not measurements |
+| Alzheimer's Histology Lab | `/lab` | Two guided CPS I and CPS II silver stain tutorials, a virtual microscope and six illustrated comparisons based on Velasco (1992) |
 
 MCAT, DAT, Clinical Scenarios and the Alzheimer's Histology Lab are open on the public site right now.
 Learn to Learn, Anatomy, Medicine and Neuroengineering are closed for review
@@ -57,9 +57,9 @@ anatomy.js, reference.js, ekg.js, ecg-engine.js, performance-drugs.js
 neuro*.js, code-evaluator.js, python-runtime*.js
                       Neuroengineering track (Python runs in a Pyodide worker)
 socrates.js           Learn to Learn
-silver-lab-core.js, lab.js, lab-microscope.js, lab-notebook.js, lab-3d/
-                      Alzheimer's Histology Lab (silver-stain engine, shell, 2D microscope,
-                      notebook; the 3D bench in lab-3d/ is ES modules loaded on demand)
+lab-cps*.js, lab-3d/cps-*.js, assets/lab/cps-atlas/
+                      Alzheimer's Histology Lab (guided steps, 3D bench and 2D alternative,
+                      illustrated atlas, microscope challenges and field notes)
 offline*.js           service worker and downloadable course packs (offline-manifest.json)
 styles.css + *.css    styling; one stylesheet per feature area
 data/                 all course content and question banks (JSON; stable item ids)

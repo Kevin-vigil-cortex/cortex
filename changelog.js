@@ -5,6 +5,17 @@
 
 const CHANGELOG = [
   {
+    version: '2.46.0',
+    tag: 'NEW',
+    date: 'December 23, 2026',
+    title: 'Two guided silver stains in the Histology Lab',
+    items: [
+      'Open the Histology Lab from Explore and choose CPS I or CPS II. Each tutorial guides you through nine steps, then asks you to find a plaque, a tangle and a neuropil thread.',
+      'The illustrated atlas has six pairs of simulated tissue views based on Manuel E. Velasco’s 1992 study. Select a feature to see it circled and learn how to recognize it.',
+      'In Figure 5, switch between stains while zoomed in on the same plaque. Watch how the center changes and which nearby fibers stay dark.',
+    ],
+  },
+  {
     version: '2.45.0',
     tag: 'NEW',
     date: 'December 4, 2026',
