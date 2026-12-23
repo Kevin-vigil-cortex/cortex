@@ -1853,7 +1853,7 @@ try {
       await context.close();
     }
 
-    // 17d. SHELF (contract §13.3): the open free bench. The mode switch at the top starts the free bench; the
+    // 17d. SHELF (contract §13.3): the open free bench. The setup form starts the free bench; the
     // silver nitrate jar edited to 37 °C (its sheet's Edit jar form) and dipped is a reaction with a
     // "Currently unknown:" sentence ("Partly unknown"); an extra jar of tap water, dipped, is a "Currently
     // unknown reaction" in the log (and left out of the drawing on Slide now); the mode switch back to
@@ -1862,9 +1862,8 @@ try {
       const { context, page, clean } = await open(browser, viewport);
       const record = (results[`shelf${viewport.width}`] = {});
       await acknowledge(page);
-      await page.waitForSelector('#lab-mode-switch');
-      await page.click('#lab-mode-switch [data-lab-benchmode="free"]');
-      await page.waitForSelector('#lab-mode-switch [data-lab-benchmode="free"][aria-pressed="true"]');
+      assert.equal(await page.locator('#lab-mode-switch').count(), 0, 'one mode picker at setup');
+      await page.check('#lab-bench-mode input[value="free"]');
       await page.click('#lab-newrun-create');
       await page.waitForSelector('#lab-free-dip');
       // the silver nitrate jar at 37 °C
@@ -2011,8 +2010,8 @@ try {
       record.homeControls = await page.locator('main a, main button').allTextContents();
       assert.deepEqual(
         record.homeControls.map(t => t.trim()),
-        ['Enter the lab', 'How this lab works'],
-        'Enter the lab and the honesty link only'
+        ['Enter the lab', 'Marengo et al. (2022), Fig. 1A', 'CC BY 4.0', 'How this lab works'],
+        'one entry button, the image credits and the honesty link'
       );
       assert.equal(await page.locator('[data-lab-home-card], #lab-progress-strip').count(), 0, 'no cards, no strip');
       assert.equal(await page.getAttribute('#lab-enter', 'href'), '/lab?view=bench');

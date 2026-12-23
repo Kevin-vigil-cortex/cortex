@@ -271,7 +271,7 @@ const SECTION_SCRIPTS = {
   ],
   // silver-lab-core.js loads before lab.js so the shell can normalize saved state at parse time;
   // lab.js declares window.CortexLab so the later lab modules can register on it when they load.
-  lab: ['study-storage.js?v=6', 'silver-lab-core.js?v=1', 'lab.js?v=8', 'lab-microscope.js?v=3', 'lab-notebook.js?v=3'],
+  lab: ['study-storage.js?v=6', 'silver-lab-core.js?v=1', 'lab.js?v=9', 'lab-microscope.js?v=4', 'lab-notebook.js?v=3'],
 };
 const _scriptLoads = {};
 function loadScript(src) {

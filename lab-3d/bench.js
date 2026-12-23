@@ -23,7 +23,7 @@ import {
   JARS_STATION,
   JARS_MAX,
   ROOM_COLOR,
-} from './scene.js?v=4';
+} from './scene.js?v=5';
 import { createDirector } from './clip.js?v=3';
 // The same module URL clip.js imports, so the structure names come from one table.
 import { SITE_NAMES } from './tissue.js?v=1';
@@ -45,7 +45,7 @@ const HOVER_GLOW = 0.6; // emissiveIntensity while lit (an amber glow reads fain
 const HOVER_LABEL_TINT = 0xffe6c4;
 // How much of the environment (makeEnvironment) lights the scene: the sheen on glass, metal and the backsplash
 // comes from its light panels and window; its diffuse share is counted in the lights below.
-const ENV_INTENSITY = 0.35;
+const ENV_INTENSITY = 0.41;
 // The sun's shadow blur in shadow-map texels (VSM): on the 2048 map over the bench's 19 x 10 m that is a few
 // centimetres of penumbra, soft on a jar and still a shadow on the floor.
 const SHADOW_BLUR = 3;
@@ -67,8 +67,8 @@ const OVERVIEW_ELEVATION = 0.4;
 const OVERVIEW_AZIMUTH_WIDE = -0.32;
 const OVERVIEW_AZIMUTH_NARROW = -0.68;
 const OVERVIEW_MARGIN = 0.05;
-const STATION_ELEVATION = 0.42;
-const STATION_AZIMUTH = -0.14;
+const STATION_ELEVATION = 0.37;
+const STATION_AZIMUTH = -0.19;
 const STATION_MARGIN = 0.07;
 // frameStations (E1): two or more stations framed at once (the rack's and the next jar's). A narrow
 // canvas turns toward the last station (where the slide goes) so the bench runs diagonally and that
@@ -511,9 +511,9 @@ function createBench(container, api) {
     // environment carries a share of the diffuse light too (its irradiance counts pi, the lights' does not),
     // so the hemisphere is lower than it was without it and there is no ambient term; the sun keeps the
     // shadows and the one clear highlight. An upward face gets about 1.3 of its albedo in all.
-    const hemi = new THREE.HemisphereLight(0xffffff, 0xd6d0c6, 1.0);
+    const hemi = new THREE.HemisphereLight(0xeefaff, 0xd0b89e, 0.78);
     scene.add(hemi);
-    const sun = new THREE.DirectionalLight(0xfffbf6, 2.0);
+    const sun = new THREE.DirectionalLight(0xfff8ed, 2.15);
     sun.position.set(3, 7.5, 5.5);
     sun.target.position.set(0, BENCH_TOP_Y, 0);
     scene.add(sun);
@@ -833,6 +833,7 @@ function createBench(container, api) {
     function renderFrame() {
       shown = true;
       renderer.info.reset();
+      built.cue.visible = !!guidedStep && !!built.cue.material.map && !director.active() && readHintsOn();
       if (!director.inTissue()) fadeEdgeLabels();
       if (shadowsStale && !director.inTissue()) {
         renderer.shadowMap.needsUpdate = true;
@@ -907,7 +908,7 @@ function createBench(container, api) {
           const hw = sg.hw * sg.f;
           const hh = sg.hh * sg.f;
           const inside = Math.min(1 - sg.x - hw, sg.x - hw + 1, 1 - sg.y - hh, sg.y - hh + 1);
-          const f = Math.min(1, Math.max(0, inside / LABEL_EDGE_FADE));
+          const f = Math.min(1, Math.max(0, inside / (sg.station ? LABEL_EDGE_FADE : 0.01)));
           k = f * f * (3 - 2 * f);
           // a sign that stays too small to read fades out (a framed station's own sign never does)
           if (sizeFade && !framed.includes(sg.station)) {
@@ -1638,7 +1639,10 @@ function createBench(container, api) {
       if (k >= 1) slideTint.active = false;
       return true;
     }
-    function applyDone(stepsDone) {
+    let guidedStep = null;
+    function applyDone(stepsDone, practice = false) {
+      guidedStep = practice ? stepHotspots.find(h => readStepState(h.step) === 'next')?.step : null;
+      built.guide(guidedStep);
       const done = Array.isArray(stepsDone) ? stepsDone : [];
       for (const [step, mesh] of built.markers) {
         mesh.material = done.includes(step) ? built.materials.markerDone : built.materials.markerIdle;
@@ -1659,7 +1663,7 @@ function createBench(container, api) {
       const target = rackStationFromRun(run);
       if (target !== rackStation) moveRack(target, animate);
       applyTint(run && run.state ? run.state : null);
-      applyDone(run ? run.stepsDone : []);
+      applyDone(run ? run.stepsDone : [], !!run);
       const key = run ? (run.id != null ? String(run.id) : null) : undefined;
       const other = !!run && key !== runKey;
       const fresh =

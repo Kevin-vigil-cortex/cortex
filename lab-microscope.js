@@ -1,12 +1,12 @@
 /* ALZ histology lab: accessible microscope (ALZ-LAB-CONTRACT.md §4 and §8, PLAN-ALZ-LAB.md §7,
    PLAN-ALZ-LAB-SIMPLIFY.md §3.4). One view: a badge above the picture, a top bar (objective as a
-   segmented control, a Compare menu when two runs are given, a Layers toggle), the picture with
+   segmented control, digital zoom, a Compare menu when two runs are given, a Layers toggle), the picture with
    a one-line reference note under it, ONE "Measure" button that opens a sheet of five tools (each
    rule is read and confirmed with a checkbox before the tool opens), a "View controls" disclosure
-   (zoom, pan, reset, high contrast, touch pan, keyboard help) and a "Numbers behind this image"
+   (pan, high contrast, touch pan, keyboard help) and a "Numbers behind this image"
    expander (text alternative, layer choices, per-site tables, compare differences). The renderer
-   is a deterministic procedural 2D painter (mulberry32 from specimen.seed; no Math.random, no
-   images, no textures). Everything is wrapped in one IIFE; the only global is
+   is a deterministic procedural 2D painter (mulberry32 from specimen.seed; no Math.random or
+   external imagery in the simulation). Everything is wrapped in one IIFE; the only global is
    window.CortexLabMicroscope. The engine global window.SilverLab and the shell's window.CortexLab
    (words / badge / level) are read lazily, with private fallbacks of the same strings. Nothing
    drawn here is a measurement: the shades are an illustrative device and the short label is always
@@ -748,6 +748,143 @@
     }
   }
   const isFilled = shape => shape.kind === 'blob' || shape.kind === 'flame';
+  // Fixed paper grain and low-contrast directional texture follow the field through pan,
+  // zoom and comparisons. One reusable canvas keeps this out of the animation loop. It never
+  // adds countable structures or appears on an unstained, high-contrast or reference slide.
+  let fieldTexture;
+  function paintGround(ctx, seed) {
+    if (!root.document || !ctx.canvas) return;
+    if (!fieldTexture) {
+      const tile = root.document.createElement('canvas');
+      tile.width = tile.height = FIELD;
+      const c = tile.getContext('2d');
+      if (!c) return;
+      const rand = prng(2718);
+      for (let i = 0; i < 26000; i++) {
+        const x = rand() * FIELD,
+          y = rand() * FIELD;
+        const theta = Math.sin(x * 0.013 + y * 0.006) * 0.74 + Math.cos(y * 0.015) * 0.52 + rand() * 0.75;
+        const length = 2 + rand() * 21;
+        const dx = Math.sin(theta) * length,
+          dy = Math.cos(theta) * length;
+        c.strokeStyle = rand() < 0.53 ? 'rgba(255,252,239,.20)' : 'rgba(55,39,24,.095)';
+        c.lineWidth = 0.45 + rand() * 1.15;
+        c.beginPath();
+        c.moveTo(x, y);
+        c.quadraticCurveTo(x + dx * 0.55 + rand() * 3 - 1.5, y + dy * 0.35, x + dx, y + dy);
+        c.stroke();
+      }
+      for (let i = 0; i < 82000; i++) {
+        c.fillStyle = rand() < 0.56 ? '#fff8df40' : '#381e1022';
+        c.fillRect(rand() * FIELD, rand() * FIELD, 0.4 + rand(), 0.4 + rand());
+      }
+      fieldTexture = tile;
+    }
+    ctx.save();
+    ctx.translate(FIELD / 2, FIELD / 2);
+    ctx.rotate(((seed % 4) * Math.PI) / 2);
+    ctx.drawImage(fieldTexture, -FIELD / 2, -FIELD / 2);
+    ctx.restore();
+  }
+
+  // Draw within each original hit region. Details are seeded independently so adding
+  // texture never moves a specimen, its measurement grid, or a saved mark.
+  function paintInclusions(ctx, s, tint) {
+    const rnd = prng(Math.floor(s.x * 91 + s.y * 47));
+    ctx.save();
+    ctx.globalAlpha = tint.alpha * (s.kind === 'blob' ? 0.07 : 0.19);
+    ctx.fill();
+    ctx.clip();
+    ctx.translate(s.x, s.y);
+    if (s.kind === 'blob') {
+      // Dense core, irregular open periphery. Batch specks of equal weight in one path.
+      for (let pass = 0; pass < 4; pass++) {
+        ctx.globalAlpha = tint.alpha * (0.45 + pass * 0.15);
+        ctx.beginPath();
+        for (let i = 0; i < 155; i++) {
+          const a = rnd() * Math.PI * 2,
+            r = Math.pow(rnd(), 0.74) * s.r * (0.6 + 0.49 * rnd());
+          const x = r * Math.cos(a),
+            y = r * Math.sin(a),
+            size = (0.009 + rnd() * 0.062) * s.r;
+          ctx.moveTo(x + size, y);
+          ctx.arc(x, y, size, 0, Math.PI * 2);
+        }
+        ctx.fill();
+      }
+      for (let k = 0; k < 94; k++) {
+        const a = rnd() * Math.PI * 2,
+          dx = Math.cos(a) * s.r,
+          dy = Math.sin(a) * s.r;
+        const f = rnd() * 0.61,
+          tip = 0.58 + rnd() * 0.51;
+        ctx.lineWidth = 0.4 + rnd() * 1.35;
+        ctx.globalAlpha = tint.alpha * (0.28 + rnd() * 0.54);
+        ctx.beginPath();
+        ctx.moveTo(dx * f, dy * f);
+        ctx.quadraticCurveTo(
+          dx * 0.65 + dy * (rnd() - 0.5) * 0.55,
+          dy * 0.65 + dx * (rnd() - 0.5) * 0.55,
+          dx * tip,
+          dy * tip
+        );
+        ctx.stroke();
+      }
+    } else {
+      // Curving filaments converge at the tip of the same flame-shaped tangle.
+      const offset = Math.sin(s.a) * s.hgt * 0.5;
+      for (let k = 0; k < 23; k++) {
+        const x = (rnd() - 0.5) * s.wid;
+        ctx.globalAlpha = tint.alpha * (0.36 + rnd() * 0.64);
+        ctx.lineWidth = 0.43 + rnd() * 0.88;
+        ctx.beginPath();
+        ctx.moveTo(x, s.hgt * (0.3 + rnd() * 0.27));
+        ctx.bezierCurveTo(
+          x + s.wid * (rnd() - 0.5),
+          s.hgt * 0.18,
+          x - s.wid * 0.18,
+          -s.hgt * 0.15,
+          offset + x * 0.16,
+          -s.hgt * 0.5
+        );
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+  // Follow the same centreline used for picking. Vary the fibre width and lay down
+  // small irregular bends inside the stroke, instead of a straight line with a ball at the end.
+  function paintFibre(ctx, s, tint) {
+    const rnd = prng(Math.floor(s.x1 * 19 + s.y1 * 43));
+    const curve = s.kind === 'curve',
+      neurite = s.kind === 'segment';
+    const steps = curve ? 26 : 7;
+    const cx = curve ? s.cx : (s.x1 + s.x2) / 2,
+      cy = curve ? s.cy : (s.y1 + s.y2) / 2;
+    let x = s.x1,
+      y = s.y1;
+    for (let i = 1; i <= steps; i++) {
+      const t = i / steps,
+        u = 1 - t,
+        d = s.w * (i === steps ? 0 : 1);
+      const nextX = u * u * s.x1 + 2 * t * u * cx + t * t * s.x2 + (rnd() - 0.5) * d;
+      const nextY = u * u * s.y1 + 2 * t * u * cy + t * t * s.y2 + (rnd() - 0.5) * d;
+      const width = s.w * (0.43 + rnd() * (neurite ? 1.05 : 0.45));
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.quadraticCurveTo((x + nextX) * 0.5 + d * (rnd() - 0.5), (y + nextY) * 0.5 + d * (rnd() - 0.5), nextX, nextY);
+      ctx.globalAlpha = tint.alpha * (0.61 + 0.39 * rnd());
+      ctx.lineWidth = width;
+      ctx.stroke();
+      if (neurite && rnd() > 0.35) {
+        ctx.beginPath();
+        ctx.arc(nextX, nextY, width * (0.5 + 0.4 * rnd()), 0, Math.PI * 2);
+        ctx.fill();
+      }
+      x = nextX;
+      y = nextY;
+    }
+  }
   function paintDeposit(ctx, shape, tint, hc) {
     if (tint.alpha <= 0) return;
     ctx.globalAlpha = tint.alpha;
@@ -755,12 +892,15 @@
     ctx.strokeStyle = tint.color;
     ctx.lineCap = 'round';
     tracePath(ctx, shape);
-    if (isFilled(shape)) {
+    if (!hc) {
+      if (isFilled(shape)) paintInclusions(ctx, shape, tint);
+      else paintFibre(ctx, shape, tint);
+    } else if (isFilled(shape)) {
       ctx.fill();
-      ctx.lineWidth = hc ? 1.6 : 1;
+      ctx.lineWidth = 1.6;
       ctx.stroke();
     } else {
-      ctx.lineWidth = shape.w * (hc ? 1.35 : 1);
+      ctx.lineWidth = shape.w * 1.35;
       ctx.stroke();
       if (shape.kind === 'segment') {
         ctx.beginPath();
@@ -969,6 +1109,7 @@
     ctx.lineWidth = 2 / t.scale;
     ctx.strokeRect(0, 0, FIELD, FIELD);
     if (layers.background && bg > 0) {
+      if (!hc) paintGround(ctx, list.seed);
       const tint = tints[bg];
       ctx.fillStyle = tint.color;
       ctx.globalAlpha = hc ? 0.75 : 0.55;
@@ -1641,6 +1782,14 @@
           <label class="labm-split" data-labm-split-wrap><span>Split position</span><input type="range" min="0" max="100" step="1" value="50" data-labm-split></label>
         </div>
         <button type="button" class="labm-toggle" data-labm-layers-toggle aria-pressed="false">Layers</button>
+        <div class="labm-group labm-zoom" role="group" aria-label="Digital zoom">
+          <span class="labm-group-label">Zoom</span>
+          <span class="labm-seg">
+            <button type="button" data-labm-zoom="out" aria-label="Zoom out" title="Zoom out (−)">−</button>
+            <button type="button" data-labm-zoom="reset" title="Reset view (0)"><span data-labm-factor>100%</span> <span>Reset view</span></button>
+            <button type="button" data-labm-zoom="in" aria-label="Zoom in" title="Zoom in (+)">+</button>
+          </span>
+        </div>
       </div>
       <div class="labm-sr-only" aria-live="polite" aria-atomic="true" data-labm-live></div>
       <div class="labm-sr-only" aria-live="polite" aria-atomic="false" data-labm-live-delta></div>
@@ -1656,12 +1805,6 @@
       <details class="labm-more" data-labm-view-controls>
         <summary>View controls</summary>
         <div class="labm-more-body">
-          <div class="labm-group" role="group" aria-label="Zoom">
-            <span class="labm-group-label">Zoom</span>
-            <button type="button" data-labm-zoom="in">Zoom in</button>
-            <button type="button" data-labm-zoom="out">Zoom out</button>
-            <button type="button" data-labm-zoom="reset">Reset view</button>
-          </div>
           <div class="labm-group" role="group" aria-label="Pan">
             <span class="labm-group-label">Pan</span>
             <button type="button" data-labm-pan="left" aria-label="Pan left"><span aria-hidden="true">&larr;</span> Left</button>
@@ -1752,7 +1895,6 @@
       if (btn.hasAttribute('data-labm-objective')) setObjective(Number(btn.getAttribute('data-labm-objective')));
       else if (btn.hasAttribute('data-labm-view')) setPicView(btn.getAttribute('data-labm-view'));
       else if (btn.hasAttribute('data-labm-slide')) setSlide(Number(btn.getAttribute('data-labm-slide')));
-      else if (btn.hasAttribute('data-labm-photo-reset')) resetView();
       else if (btn.hasAttribute('data-labm-zoom')) {
         const kind = btn.getAttribute('data-labm-zoom');
         if (kind === 'in') zoomBy(ZOOM_STEP);
@@ -1836,6 +1978,8 @@
       st.picView = next;
       writeViewPref(next);
       sync();
+      // The two views have different heights. Keep the active switch and picture together.
+      bringIntoBand(rootEl, stageEl?.querySelector('.labm-photo, canvas'));
       announce();
     }
     function setSlide(i) {
@@ -1844,7 +1988,18 @@
       st.photo = { zoom: 1, ox: 0, oy: 0 };
       sync();
       const b = stageEl && stageEl.querySelector(`[data-labm-slide="${i}"]`);
-      if (b) b.focus();
+      if (b) {
+        b.focus();
+        const photo = stageEl.querySelector('.labm-photo');
+        const band = freeBand();
+        // Only shift the picture if the selected thumbnail can stay in view too.
+        if (
+          photo &&
+          b.getBoundingClientRect().bottom - photo.getBoundingClientRect().top <=
+            band.bottom - band.top - 2 * BAND_PAD_PX
+        )
+          bringIntoBand(photo, b);
+      }
       announce();
     }
     function setLayers(on) {
@@ -2164,8 +2319,6 @@
             `<span class="labm-ring" style="left:${(m.x * 100).toFixed(3)}%;top:${(m.y * 100).toFixed(3)}%;--labm-ring-scale:${(1 / z).toFixed(4)}"><span>${i + 1}</span></span>`
         )
         .join('');
-      const reset = stageEl.querySelector('[data-labm-photo-reset]');
-      if (reset) reset.hidden = z === 1 && !ox && !oy;
     }
     // Count and grid tools need every region on screen: 4x shows the whole schematic field.
     function wholeFieldButton() {
@@ -2776,7 +2929,7 @@
             <img class="labm-photo-img" data-labm-photo-img src="${esc(asset.src)}" alt="${esc(asset.description || '')}"${w ? ` width="${w}"` : ''}${hgt ? ` height="${hgt}"` : ''} draggable="false" decoding="async">
             <div class="labm-rings" data-labm-rings aria-hidden="true"></div>
           </div>
-          <div class="labm-photo-bar"><button type="button" class="labm-link" data-labm-photo-reset hidden>Reset view</button></div>
+          <div class="labm-photo-bar"><strong>Slide ${st.slideIndex + 1} of ${st.slides.length}</strong>${asset.region ? ` · ${esc(asset.region)}` : ''}</div>
           <figcaption>
             <p class="labm-credit" data-labm-credit>${link(credit.articleUrl, credit.head || credit.text)}${credit.figure ? `, ${esc(credit.figure)}` : ''}${credit.license ? ` · ${link(credit.licenseUrl, credit.license)}` : ''}</p>
             ${facts.length ? `<p class="labm-facts" data-labm-facts>${esc(facts.join(' · '))}</p>` : ''}
@@ -3796,6 +3949,9 @@
     }
     function paint() {
       if (st.destroyed || !stageEl) return;
+      const factor = q('[data-labm-factor]');
+      const label = Math.round(100 * (stageMode === 'real' ? st.photo.zoom : st.view.zoom)) + '%';
+      if (factor.textContent !== label) factor.textContent = label;
       // Any repaint moves or changes the picture: the tag goes, the chips follow the view and tool.
       hideTag();
       syncHud();

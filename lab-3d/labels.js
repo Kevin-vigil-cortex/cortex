@@ -12,7 +12,7 @@ const LINE_HEIGHT = 1.12; // of the text size
 const SIGN_MAX_WIDEN = 1.5;
 
 /**
- * Build a sprite showing `text` as a paper-white plate with a warm hairline border and near-black text
+ * Build a sprite showing `text` as a navy plate with a brass rim and light text
  * (the lab page's card look). The plate is 4:1; `px` is its texture width. A label shrinks its text until
  * it fits. `sign: true` (the bench's station and specimen signs) keeps the text at the size a short
  * title gets instead: a title too long for one line wraps to two at a space (the plate grows taller)
@@ -46,13 +46,12 @@ export function makeLabelSprite(text, { widthWorld = 0.84, px = 1280, sign = fal
   canvas.width = w;
   canvas.height = h;
   const border = Math.max(2, Math.round(h0 / 90));
-  const radius = h0 * 0.07;
+  const radius = h0 * 0.18;
 
   ctx.clearRect(0, 0, w, h);
-  // The lab page's card: paper white, its warm hairline (lab.css --line-bright), near-black text that
-  // leans brown rather than blue (--text there).
-  ctx.fillStyle = '#fffdf9';
-  ctx.strokeStyle = '#cdbfa6';
+  // High contrast against both the lit splash and the bench.
+  ctx.fillStyle = '#10263c';
+  ctx.strokeStyle = '#dbad77';
   ctx.lineWidth = border;
   roundRect(ctx, border / 2, border / 2, w - border, h - border, radius);
   ctx.fill();
@@ -61,7 +60,7 @@ export function makeLabelSprite(text, { widthWorld = 0.84, px = 1280, sign = fal
   ctx.font = font(size); // resizing the canvas reset the context
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillStyle = '#17150f';
+  ctx.fillStyle = '#ffffff';
   const step = size * LINE_HEIGHT;
   lines.forEach((line, i) => ctx.fillText(line, w / 2, h / 2 + (i - (lines.length - 1) / 2) * step + size * 0.04));
 
@@ -70,7 +69,7 @@ export function makeLabelSprite(text, { widthWorld = 0.84, px = 1280, sign = fal
   texture.minFilter = THREE.LinearMipmapLinearFilter;
   texture.generateMipmaps = true;
   texture.anisotropy = 4;
-  // Not tone mapped: the plate is paper white and the text near-black, like the page.
+  // Not tone mapped: preserve the contrast of the printed sign.
   const material = new THREE.SpriteMaterial({ map: texture, transparent: true, depthWrite: false, toneMapped: false });
   const sprite = new THREE.Sprite(material);
   const unit = widthWorld / px; // world units per texture px
