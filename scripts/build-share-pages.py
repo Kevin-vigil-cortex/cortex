@@ -72,11 +72,11 @@ PAGES = {
         'card': 'lab',
         'title': 'Alzheimer’s Histology Lab — Cortex Medical Academy',
         'description': (
-            'Practice the modified Bielschowsky silver stain step by step, or mix anything on the free bench '
-            'and see what happens. 3D bench, 2D microscope and real reference slides. Free, no account.'
+            'Practice CPS I and CPS II in two guided silver stain tutorials. Compare plaques, tangles and '
+            'threads under a virtual microscope. Free, no account.'
         ),
-        'keywords': 'Bielschowsky silver stain, Alzheimer histology, neuropathology lab simulation, silver stain practice, neuritic plaques, neurofibrillary tangles',
-        'theme': '#17150f',
+        'keywords': 'CPS I, CPS II, copper-peroxide-silver stain, Velasco, Alzheimer histology, virtual microscope, neuritic plaques, neurofibrillary tangles, neuropil threads',
+        'theme': '#0b1730',
     },
     'neuro': {
         'note': 'the Neuroengineering share card',

@@ -1,15 +1,15 @@
 // Procedural bench scene for the Alzheimer's histology lab (three.js r186, ES module).
-// Everything is built from three shared unit primitives (box, cylinder, plane) scaled per part.
+// Everything is built from shared unit primitives and a beveled box scaled per part.
 // Parts that never move and never light up are instanced per (geometry, material) pair, so the
 // whole bench costs a few dozen draw calls; hotspot visuals, done markers and the carried rack
 // stay plain meshes. Original assets by construction: nothing is downloaded, and the only
-// textures are generated here (floor tiles, bench-top grain, backsplash tiles) and in labels.js (station titles).
+// textures are generated here (floor tiles, countertop, backsplash tiles, contact shade, guide) and in labels.js (station titles).
 // In-scene text shows station titles and the specimen plate only; hotspot titles (DOM tooltips)
 // may add step titles and plain object names. No reagent names, quantities, temperatures or
 // times anywhere. The specimen tray at the head of the bench carries the schematic brain of
 // brain.js (contract §7.1); the tissue volume lives in the director's second scene (clip.js).
 import * as THREE from 'three';
-import { makeLabelSprite, disposeLabel } from './labels.js?v=2';
+import { makeLabelSprite, disposeLabel } from './labels.js?v=3';
 import { buildBrain } from './brain.js?v=2';
 
 export const BENCH_TOP_Y = 0.9;
@@ -37,7 +37,7 @@ const DOOR = 1.05; // cabinet door pitch, world units
 // The room on the lab's own palette (lab.css "Lab identity": paper, warm lines, bronze). A tiled backsplash
 // runs along the wall from the bench top to just under the signs (its top is flush with the whiteboard's), so
 // a station view is never a bare plane: three rows of SPLASH_TILE tiles, a whole number of them along the band.
-export const ROOM_COLOR = 0xe6e1d8; // the background and the fog: the wall's tone, a shade deeper
+export const ROOM_COLOR = 0xe2e9e8; // the background and the fog: the wall's tone, a shade deeper
 const SPLASH_TILE = 0.22;
 const SPLASH_TOP = BENCH_TOP_Y + 3 * SPLASH_TILE;
 const SPLASH_LENGTH = Math.round((BENCH_LENGTH + 1.2) / SPLASH_TILE) * SPLASH_TILE;
@@ -162,36 +162,88 @@ function makeTileTexture() {
   return canvasTexture(canvas, ROOM_WIDTH / (n * TILE), ROOM_DEPTH / (n * TILE));
 }
 
-// Bench top: a warm pale-wood tone with faint streaks along the bench. The streaks are periodic
-// in x so the repeat is seamless; the mip chain fades them out at the overview distance.
+// Fine aggregate over a slate worktop. The colour falls off gently toward the backsplash.
 function makeGrainTexture() {
-  const w = 1024;
-  const h = 128;
   const canvas = document.createElement('canvas');
-  canvas.width = w;
-  canvas.height = h;
+  canvas.width = 1024;
+  canvas.height = 512;
   const ctx = canvas.getContext('2d');
   if (!ctx) return null;
-  ctx.fillStyle = '#cdc2ab';
-  ctx.fillRect(0, 0, w, h);
-  for (let k = 0; k < 64; k++) {
-    const y0 = (k * 41) % h;
-    const amp = 1 + (k % 4);
-    const cycles = 1 + (k % 3);
-    ctx.strokeStyle = k % 2 ? 'rgba(96, 74, 44, 0.045)' : 'rgba(255, 247, 230, 0.05)';
-    ctx.lineWidth = 1 + (k % 3) * 0.7;
-    ctx.beginPath();
-    for (let x = 0; x <= w; x += 16) {
-      const y = y0 + amp * Math.sin((x / w) * Math.PI * 2 * cycles + k);
-      if (x) ctx.lineTo(x, y);
-      else ctx.moveTo(x, y);
-    }
-    ctx.stroke();
+  const grad = ctx.createLinearGradient(0, 0, 0, 512);
+  grad.addColorStop(0, '#213845');
+  grad.addColorStop(0.25, '#435967');
+  grad.addColorStop(1, '#344b57');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 1024, 512);
+  const rand = prng(475);
+  for (let i = 0; i < 26000; i++) {
+    ctx.fillStyle = rand() > 0.6 ? '#d3e5ed24' : '#08111926';
+    const r = 0.4 + rand() * 1.5;
+    ctx.fillRect(rand() * 1024, rand() * 512, r, r);
   }
-  return canvasTexture(canvas, BENCH_LENGTH / 3.2, 1);
+  return canvasTexture(canvas, BENCH_LENGTH / 1.8, 1);
 }
 
-// Backsplash: pale warm tiles with a hairline grout, one tile per texture repeat, slightly glossy in the
+// Keep exactly the same unit bounds and hit targets as a box. Two rows of vertices follow
+// each fillet, and the large flat faces stay planar. The same mesh is instanced across stations.
+function beveledBox() {
+  const g = new THREE.BoxGeometry(1, 1, 1, 5, 5, 5);
+  const { position, normal } = g.attributes;
+  const v = new THREE.Vector3(),
+    n = new THREE.Vector3();
+  const levels = [-0.5, -0.45, -0.4, 0.4, 0.45, 0.5];
+  const map = f => levels[Math.round((f + 0.5) * 5)];
+  for (let i = 0; i < position.count; i++) {
+    v.set(map(position.getX(i)), map(position.getY(i)), map(position.getZ(i)));
+    n.copy(v).clampScalar(-0.4, 0.4);
+    v.sub(n).normalize();
+    normal.setXYZ(i, v.x, v.y, v.z);
+    n.addScaledVector(v, 0.1);
+    position.setXYZ(i, n.x, n.y, n.z);
+  }
+  return g;
+}
+
+// Soft contact under equipment even on devices without GPU shadow maps.
+function contactTexture() {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 64;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+  const grad = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+  grad.addColorStop(0, '#07131eac');
+  grad.addColorStop(0.5, '#07131e65');
+  grad.addColorStop(1, '#07131e00');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 64, 64);
+  return canvasTexture(canvas, 1, 1);
+}
+
+// A single double-outlined chevron follows the next practice jar. It is never a pick target.
+function cueTexture() {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 128;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+  ctx.lineJoin = 'round';
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(22, 44);
+  ctx.lineTo(64, 86);
+  ctx.lineTo(106, 44);
+  for (const [width, color] of [
+    [39, '#0b2138'],
+    [29, '#fff'],
+    [19, '#da7616'],
+  ]) {
+    ctx.lineWidth = width;
+    ctx.strokeStyle = color;
+    ctx.stroke();
+  }
+  return canvasTexture(canvas, 1, 1);
+}
+
+// Backsplash: glazed ceramic tiles with a hairline grout, one tile per texture repeat, slightly glossy in the
 // material so the environment gives them a sheen. Repeated along the band by its length over SPLASH_TILE.
 function makeSplashTexture() {
   const px = 256;
@@ -200,11 +252,11 @@ function makeSplashTexture() {
   canvas.height = px;
   const ctx = canvas.getContext('2d');
   if (!ctx) return null;
-  ctx.fillStyle = '#bfb8ab';
+  ctx.fillStyle = '#9cb5bf';
   ctx.fillRect(0, 0, px, px);
   const grad = ctx.createLinearGradient(0, 0, px, px);
-  grad.addColorStop(0, '#e7e3db');
-  grad.addColorStop(1, '#dcd7ce');
+  grad.addColorStop(0, '#e7f2f3');
+  grad.addColorStop(1, '#b5cdd5');
   ctx.fillStyle = grad;
   ctx.fillRect(3, 3, px - 6, px - 6);
   ctx.strokeStyle = 'rgba(255, 253, 248, 0.5)'; // a bevel highlight on the tile's top and left edges
@@ -229,38 +281,51 @@ export function buildScene(opts) {
   root.name = 'LabRoot';
 
   const G = {
+    round: beveledBox(),
     box: new THREE.BoxGeometry(1, 1, 1),
     cyl: new THREE.CylinderGeometry(0.5, 0.5, 1, 32),
     plane: new THREE.PlaneGeometry(1, 1),
   };
-  const textures = { tile: makeTileTexture(), grain: makeGrainTexture(), splash: makeSplashTexture() };
-  // The lab's palette: warm off-whites and stone greys for the room and the furniture, near-black that leans
-  // brown rather than blue, metal and glass that take the environment's sheen (bench.js sets scene.environment).
+  const textures = {
+    tile: makeTileTexture(),
+    grain: makeGrainTexture(),
+    splash: makeSplashTexture(),
+    contact: contactTexture(),
+    cue: cueTexture(),
+  };
+  // Cool work surfaces contrast with warm stains and the bronze trim.
   const M = {
     floor: std(textures.tile ? 0xffffff : 0xa19b90, { map: textures.tile, roughness: 0.9 }),
-    wall: std(0xf4f0e8, { roughness: 1 }),
+    wall: std(0xe4ebec, { roughness: 1 }),
     splash: std(textures.splash ? 0xffffff : 0xe2ded6, { map: textures.splash, roughness: 0.3 }),
-    trim: std(0xc9b89c, { roughness: 0.6 }),
+    trim: std(0xb99060, { roughness: 0.6 }),
     shelf: std(0xece8e0, { roughness: 0.8 }),
     hairline: std(0x4a443c, { roughness: 0.8 }),
     benchTop: std(textures.grain ? 0xffffff : 0xcdc2ab, { map: textures.grain, roughness: 0.5 }),
-    benchEdge: std(0x33302b, { roughness: 0.55 }),
-    benchBody: std(0xe4e0d9, { roughness: 0.8 }),
-    seam: std(0xb5ada1, { roughness: 0.8 }),
-    kick: std(0x57524a, { roughness: 0.9 }),
-    tray: std(0xe8e4dd, { roughness: 0.6 }),
-    glass: glass(0xf1f3f1, 0.26),
-    // The liquids: water-clear by default (washes, the alcohol and clearing rows), a faint straw for the two
-    // silver baths, a warm grey for the developer, a pale gold for the toning bath. Illustrative tints that let
-    // the eye tell the baths apart along the bench; the bench still never says what is in a jar.
-    liquid: std(0xc9d1d2, { roughness: 0.22 }),
-    liquidSilver: std(0xd8d0b4, { roughness: 0.22 }),
-    liquidDeveloper: std(0xc4bdb2, { roughness: 0.22 }),
-    liquidGold: std(0xd9c58e, { roughness: 0.22 }),
-    lid: std(0x312f2b, { roughness: 0.45 }),
-    metal: std(0xb6b4af, { metalness: 0.6, roughness: 0.32 }),
-    dark: std(0x2f2d29, { roughness: 0.65 }),
-    shield: std(0x57524a, { roughness: 0.9 }),
+    benchEdge: std(0x162332, { roughness: 0.55 }),
+    benchBody: std(0xb9cbd0, { roughness: 0.8 }),
+    seam: std(0x738d9b, { roughness: 0.8 }),
+    kick: std(0x344557, { roughness: 0.9 }),
+    tray: std(0xdde6e7, { roughness: 0.6 }),
+    glass: glass(0xbbeaf6, 0.24),
+    // Illustrative bath colours, independent of the model's slide tints.
+    contact: new THREE.MeshBasicMaterial({
+      map: textures.contact,
+      transparent: true,
+      depthWrite: false,
+      opacity: textures.contact ? 0.8 : 0,
+    }),
+    accent: std(0x157888, { roughness: 0.32, metalness: 0.15 }),
+    rim: std(0xd0f4fa, { roughness: 0.15, metalness: 0.28 }),
+    brass: std(0xdba25d, { roughness: 0.28, metalness: 0.5 }),
+    liquid: std(0x68b1c7, { roughness: 0.13 }),
+    liquidSilver: std(0xe0ae57, { roughness: 0.13 }),
+    liquidDeveloper: std(0x9c7460, { roughness: 0.13 }),
+    liquidGold: std(0xe7a22f, { roughness: 0.13 }),
+    lid: std(0x112741, { roughness: 0.45 }),
+    metal: std(0xbbced4, { metalness: 0.6, roughness: 0.32 }),
+    dark: std(0x172a3b, { roughness: 0.65 }),
+    shield: std(0x344557, { roughness: 0.9 }),
     body: std(0xf5f3ef, { roughness: 0.5 }),
     paper: std(0xfbf9f5, { roughness: 1 }),
     board: std(0xffffff, { roughness: 0.25 }),
@@ -271,14 +336,14 @@ export function buildScene(opts) {
     wasteB: std(0x86847f, { roughness: 0.7 }),
     stripeA: std(0xa63a3a, { roughness: 0.7 }),
     stripeB: std(0x8a6100, { roughness: 0.7 }),
-    hood: std(0xb3aea6, { roughness: 0.4, metalness: 0.3 }),
+    hood: std(0x8eaab7, { roughness: 0.4, metalness: 0.3 }),
     hoodInner: std(0xf4f1ec, { roughness: 0.8 }),
-    baffle: std(0x6f6a62, { roughness: 0.8 }),
+    baffle: std(0x41576a, { roughness: 0.8 }),
     lamp: std(0xffffff, { emissive: 0xfff6e6, emissiveIntensity: 1.2, roughness: 1 }),
-    sash: glass(0xc4d1d6, 0.36),
+    sash: glass(0xaddbea, 0.19),
     coat: std(0xf1efea, { roughness: 1 }),
-    markerIdle: std(0xc6c1b9, { roughness: 0.6 }),
-    markerDone: std(0x0f6232, { emissive: 0x147a3d, emissiveIntensity: 0.12, roughness: 0.5 }),
+    markerIdle: std(0x9cb8c6, { roughness: 0.6 }),
+    markerDone: std(0x0cc394, { emissive: 0x0ba279, emissiveIntensity: 0.12, roughness: 0.5 }),
     slide: std(0xeef2f6, { transparent: true, opacity: 0.55, roughness: 0.15, depthWrite: false }),
     proxy: new THREE.MeshBasicMaterial({ visible: false }),
   };
@@ -438,6 +503,29 @@ export function buildScene(opts) {
   part(root, 'box', 'shelf', 0, SHELF_Y, WALL_Z + 0.08, BENCH_LENGTH + 1.2, 0.022, 0.16, { framed: false });
   part(root, 'box', 'hairline', 0, SHELF_Y - 0.014, WALL_Z + 0.16, BENCH_LENGTH + 1.2, 0.006, 0.006, { framed: false });
 
+  // Recessed cabinet lighting and metal service rail across the tiled wall.
+  const fixture = { framed: false };
+  part(root, 'box', 'metal', 0, SPLASH_TOP - 0.012, WALL_Z + 0.026, SPLASH_LENGTH, 0.024, 0.038, fixture);
+  part(root, 'box', 'lamp', 0, SPLASH_TOP - 0.027, WALL_Z + 0.031, SPLASH_LENGTH, 0.006, 0.023, fixture);
+  for (let k = 0; k < STATION_COUNT; k++) {
+    const x = stationX(k);
+    part(root, 'box', 'body', x, SHELF_Y + 0.18, WALL_Z + 0.02, STATION_SPACING - 0.012, 0.36, 0.22, fixture);
+    part(root, 'box', 'metal', x, SHELF_Y + 0.04, WALL_Z + 0.136, 0.26, 0.012, 0.018, fixture);
+    part(root, 'box', 'lamp', x, SHELF_Y - 0.018, WALL_Z + 0.08, 1.86, 0.01, 0.08, fixture);
+    if (k === 2 || k >= 6) continue;
+    const side = x + 0.78;
+    part(root, 'round', 'body', side, BENCH_TOP_Y + 0.3, WALL_Z + 0.024, 0.18, 0.103, 0.019, fixture);
+    for (const dx of [-0.041, 0.041]) {
+      part(root, 'cyl', 'frame', side + dx, BENCH_TOP_Y + 0.3, WALL_Z + 0.035, 0.067, 0.006, 0.067, {
+        framed: false,
+        rx: Math.PI / 2,
+      });
+      for (const pin of [-0.012, 0.012])
+        part(root, 'box', 'dark', side + dx + pin, BENCH_TOP_Y + 0.307, WALL_Z + 0.04, 0.005, 0.018, 0.003, fixture);
+      part(root, 'box', 'dark', side + dx, BENCH_TOP_Y + 0.284, WALL_Z + 0.04, 0.008, 0.007, 0.003, fixture);
+    }
+  }
+
   // ---------- bench ----------
   const top = add(root, G.box, M.benchTop, 0, BENCH_TOP_Y - 0.02, 0, BENCH_LENGTH, 0.04, BENCH_DEPTH, true);
   top.receiveShadow = shadows;
@@ -446,7 +534,9 @@ export function buildScene(opts) {
   const kick = 0.1;
   part(root, 'box', 'benchBody', 0, (bodyTop + kick) / 2, -0.04, BENCH_LENGTH - 0.1, bodyTop - kick, BENCH_DEPTH - 0.1);
   part(root, 'box', 'kick', 0, kick / 2, -0.1, BENCH_LENGTH - 0.1, kick, BENCH_DEPTH - 0.22);
-  part(root, 'box', 'benchBody', 0, BENCH_TOP_Y + 0.04, -0.435, BENCH_LENGTH, 0.08, 0.03); // splash back
+  part(root, 'box', 'benchEdge', 0, BENCH_TOP_Y + 0.04, -0.435, BENCH_LENGTH, 0.08, 0.03); // splash back
+  part(root, 'box', 'metal', 0, BENCH_TOP_Y + 0.081, -0.435, BENCH_LENGTH, 0.005, 0.033);
+  part(root, 'box', 'metal', 0, BENCH_TOP_Y - 0.038, 0.45, BENCH_LENGTH, 0.005, 0.003);
   const frontZ = -0.04 + (BENCH_DEPTH - 0.1) / 2;
   for (let k = 1; k < Math.round((BENCH_LENGTH - 0.1) / DOOR); k++) {
     const x = -(BENCH_LENGTH - 0.1) / 2 + k * DOOR;
@@ -461,13 +551,39 @@ export function buildScene(opts) {
   // A picked jar's glass carries its lid's world box (userData.lidBox): the lid is part of the jar
   // a pointer sees, so the jar's hit proxy covers it too (the lid's top strip used to pick nothing).
   const jar = (g, x, z, w = 0.11, h = 0.15, d = 0.075, pick = true, fill = 'liquid') => {
-    part(g, 'box', fill, x, h * 0.34, z, w * 0.84, h * 0.64, d * 0.78);
-    part(g, 'box', 'lid', x, h + 0.012, z, w * 1.08, 0.024, d * 1.12);
+    const front = z + d * 0.5;
+    const band = fill === 'liquid' ? 'accent' : 'brass';
+    const base = g.name === 'S3' ? 0.012 : g.name === 'S2' ? 0 : 0.008;
+    part(g, 'plane', 'contact', x, base + 0.001, z, w * 2, d * 2.3, 1, { rx: -Math.PI / 2, framed: false });
+    part(g, 'round', fill, x, h * 0.41, z, w * 0.88, h * 0.66, d * 0.84);
+    part(g, 'round', 'rim', x, h * 0.736, z, w * 0.91, 0.004, d * 0.89);
+    part(g, 'round', 'metal', x, base + 0.005, z, w * 0.99, 0.01, d * 0.99);
+    part(g, 'round', 'lid', x, h + 0.012, z, w * 1.08, 0.024, d * 1.12);
+    part(g, 'round', band, x, h + 0.001, z, w * 1.09, 0.006, d * 1.13);
+    part(g, 'round', 'dark', x, h + 0.024, z, w * 0.79, 0.003, d * 0.78);
+    // Cap ridges, frosted writing panel, enamel band and glints on the two front corners.
+    for (let k = -5; k <= 5; k++)
+      part(g, 'box', 'dark', x + k * w * 0.083, h + 0.014, z + d * 0.56, 0.003, 0.014, 0.002);
+    part(g, 'round', 'paper', x, h * 0.45, front, w * 0.72, h * 0.31, 0.002);
+    part(g, 'box', band, x, h * 0.56, front + 0.0015, w * 0.71, h * 0.06, 0.001);
+    for (const k of [-1, 1]) part(g, 'box', 'rim', x + w * k * 0.44, h * 0.52, front - 0.001, 0.002, h * 0.78, 0.002);
+    for (let k = 0; k < 3; k++)
+      part(
+        g,
+        'box',
+        'frame',
+        x - w * 0.07,
+        h * (0.47 - k * 0.055),
+        front + 0.0015,
+        w * (k === 2 ? 0.26 : 0.42),
+        0.002,
+        0.001
+      );
     if (!pick) {
-      part(g, 'box', 'glass', x, h / 2, z, w, h, d);
+      part(g, 'round', 'glass', x, h / 2, z, w, h, d);
       return null;
     }
-    const glass = add(g, G.box, M.glass, x, h / 2, z, w, h, d);
+    const glass = add(g, G.round, M.glass, x, h / 2, z, w, h, d);
     glass.userData.lidBox = new THREE.Box3()
       .setFromCenterAndSize(_p.set(x, h + 0.012, z), _s.set(w * 1.08, 0.024, d * 1.12))
       .applyMatrix4(g.matrixWorld);
@@ -498,7 +614,14 @@ export function buildScene(opts) {
     proxy.userData.hotspot = hotspot;
     hotspot.solidBoxes.push(disc);
   };
-  const tray = (g, x, z, w, d) => part(g, 'box', 'tray', x, 0.004, z, w, 0.008, d);
+  const tray = (g, x, z, w, d) => {
+    part(g, 'plane', 'contact', x, 0.001, z, w * 1.4, d * 1.6, 1, { rx: -Math.PI / 2, framed: false });
+    part(g, 'round', 'tray', x, 0.004, z, w, 0.008, d);
+    for (const k of [-1, 1]) {
+      part(g, 'box', 'metal', x, 0.012, z + k * (d / 2 - 0.004), w, 0.014, 0.008);
+      part(g, 'box', 'metal', x + k * (w / 2 - 0.004), 0.012, z, 0.008, 0.014, d);
+    }
+  };
   // A sign (H11): a long title wraps to two lines on a taller plate rather than shrinking its text, so
   // the plate's own scale (not always LABEL_WIDTH x LABEL_WIDTH / 4) goes into the framed boxes.
   const label = (g, title, dx = 0) => {
@@ -536,7 +659,12 @@ export function buildScene(opts) {
       part(g, 'box', 'shield', -0.61, 0.11, -0.1, 0.02, 0.22, 0.2);
       part(g, 'box', 'shield', -0.39, 0.11, -0.1, 0.02, 0.22, 0.2);
       part(g, 'box', 'shield', -0.5, 0.23, -0.1, 0.24, 0.02, 0.2);
-      part(g, 'box', 'metal', 0.12, 0.06, -0.08, 0.5, 0.12, 0.3); // water bath
+      part(g, 'round', 'dark', 0.12, 0.012, -0.08, 0.49, 0.024, 0.29);
+      part(g, 'round', 'body', 0.12, 0.071, 0.07, 0.46, 0.082, 0.008);
+      part(g, 'round', 'dark', 0.03, 0.071, 0.076, 0.15, 0.049, 0.006);
+      part(g, 'box', 'accent', 0.03, 0.071, 0.08, 0.12, 0.026, 0.002);
+      for (const x of [0.22, 0.29]) part(g, 'cyl', 'lid', x, 0.074, 0.076, 0.04, 0.018, 0.04, { rx: Math.PI / 2 });
+      part(g, 'round', 'metal', 0.12, 0.06, -0.08, 0.5, 0.12, 0.3); // water bath
       part(g, 'box', 'liquid', 0.12, 0.121, -0.08, 0.42, 0.004, 0.22);
       part(g, 'box', 'body', 0.56, 0.03, 0.14, 0.09, 0.06, 0.03); // timer
       part(g, 'box', 'dark', 0.56, 0.035, 0.157, 0.07, 0.03, 0.003);
@@ -562,8 +690,8 @@ export function buildScene(opts) {
       part(g, 'box', 'baffle', 0, 0.08, -0.395, 1.6, 0.05, 0.01);
       part(g, 'box', 'hoodInner', 0, 0.006, hz, 1.68, 0.012, 0.58); // work surface liner
       part(g, 'box', 'lamp', 0, H - 0.065, hz - 0.05, 1.5, 0.01, 0.08); // light strip under the top
-      part(g, 'box', 'sash', 0, H * 0.68, 0.17, 1.68, H * 0.52, 0.008); // sash, raised
-      part(g, 'box', 'frame', 0, H * 0.42, 0.17, 1.72, 0.024, 0.016); // sash rails
+      part(g, 'box', 'sash', 0, H * 0.78, 0.17, 1.68, H * 0.32, 0.008); // sash, raised
+      part(g, 'box', 'frame', 0, H * 0.62, 0.17, 1.72, 0.024, 0.016); // sash rails
       part(g, 'box', 'frame', 0, H - 0.062, 0.17, 1.72, 0.024, 0.016);
       const aJar = jar(g, -0.52, -0.16, 0.12, 0.16, 0.08, true, 'liquidSilver');
       const w1 = jar(g, -0.17, -0.2);
@@ -571,6 +699,11 @@ export function buildScene(opts) {
       const dev = add(g, G.cyl, M.glass, 0.5, 0.075, -0.12, 0.2, 0.15, 0.2);
       part(g, 'cyl', 'liquidDeveloper', 0.5, 0.045, -0.12, 0.17, 0.09, 0.17);
       part(g, 'cyl', 'lid', 0.5, 0.16, -0.12, 0.21, 0.02, 0.21);
+      part(g, 'cyl', 'brass', 0.5, 0.15, -0.12, 0.214, 0.006, 0.214);
+      part(g, 'box', 'paper', 0.5, 0.063, -0.02, 0.09, 0.043, 0.003);
+      part(g, 'box', 'brass', 0.5, 0.077, -0.018, 0.09, 0.009, 0.002);
+      part(g, 'box', 'accent', 0, H - 0.026, 0.182, 1.7, 0.014, 0.004);
+      for (const x of [-0.86, 0.86]) part(g, 'box', 'dark', x, 0.28, 0.185, 0.029, 0.12, 0.012);
       if (ammoniacal) {
         addHotspot(g, stepSpec(ammoniacal, st.id), [aJar]);
         marker(g, ammoniacal, -0.52, 0.1);
@@ -614,9 +747,9 @@ export function buildScene(opts) {
     },
     S6(g, st) {
       // Microscope: dark base and stage, white arm / tube / head, metal knobs, dark optics.
-      const base = add(g, G.box, M.dark, 0, 0.02, 0.02, 0.3, 0.04, 0.22, true);
-      const arm = add(g, G.box, M.body, 0, 0.26, -0.1, 0.075, 0.44, 0.09, true);
-      part(g, 'box', 'body', 0, 0.46, -0.03, 0.075, 0.06, 0.22); // arm bridge
+      const base = add(g, G.round, M.dark, 0, 0.02, 0.02, 0.3, 0.04, 0.22, true);
+      const arm = add(g, G.round, M.body, 0, 0.26, -0.1, 0.075, 0.44, 0.09, true);
+      part(g, 'round', 'body', 0, 0.46, -0.03, 0.075, 0.06, 0.22); // arm bridge
       const stage = add(g, G.box, M.dark, 0, 0.19, 0, 0.2, 0.012, 0.16);
       part(g, 'box', 'metal', 0, 0.197, 0, 0.09, 0.003, 0.07); // stage clip
       part(g, 'cyl', 'metal', 0.115, 0.17, -0.1, 0.036, 0.04, 0.036, { rz: Math.PI / 2 }); // focus knobs
@@ -625,8 +758,21 @@ export function buildScene(opts) {
       part(g, 'cyl', 'dark', 0, 0.245, 0, 0.05, 0.03, 0.05); // nosepiece
       part(g, 'cyl', 'dark', 0, 0.215, 0, 0.022, 0.04, 0.022); // objective
       part(g, 'cyl', 'lamp', 0, 0.045, 0.02, 0.05, 0.01, 0.05); // illuminator
-      const head = add(g, G.box, M.body, 0, 0.49, 0.06, 0.1, 0.06, 0.12);
+      const head = add(g, G.round, M.body, 0, 0.49, 0.06, 0.1, 0.06, 0.12);
       part(g, 'cyl', 'dark', 0, 0.555, 0.125, 0.036, 0.13, 0.036, { rx: Math.PI / 5 }); // eyepiece
+      part(g, 'cyl', 'metal', 0, 0.105, 0, 0.08, 0.08, 0.08);
+      part(g, 'cyl', 'dark', 0, 0.149, 0, 0.093, 0.018, 0.093);
+      part(g, 'cyl', 'brass', 0, 0.228, 0, 0.052, 0.006, 0.052);
+      part(g, 'cyl', 'metal', 0, 0.298, 0, 0.062, 0.026, 0.062);
+      part(g, 'cyl', 'accent', 0, 0.321, 0, 0.064, 0.011, 0.064);
+      for (const k of [-1, 1]) {
+        part(g, 'cyl', 'dark', k * 0.074, 0.17, -0.1, 0.087, 0.074, 0.087, { rz: Math.PI / 2 });
+        part(g, 'cyl', 'brass', k * 0.115, 0.17, -0.1, 0.069, 0.009, 0.069, { rz: Math.PI / 2 });
+        part(g, 'cyl', 'metal', k * 0.035, 0.23, 0, 0.022, 0.047, 0.022, { rz: k * 0.53 });
+        part(g, 'cyl', 'accent', k * 0.043, 0.217, 0, 0.024, 0.007, 0.024, { rz: k * 0.53 });
+      }
+      part(g, 'cyl', 'dark', 0, 0.593, 0.153, 0.056, 0.026, 0.056, { rx: Math.PI / 5 });
+      part(g, 'cyl', 'brass', 0, 0.58, 0.143, 0.043, 0.005, 0.043, { rx: Math.PI / 5 });
       // The eyepiece opening (world) and its axis: the dive flies the camera in along it.
       const axis = new THREE.Vector3(0, Math.cos(Math.PI / 5), Math.sin(Math.PI / 5));
       eyepiece = { top: g.localToWorld(new THREE.Vector3(0, 0.555, 0.125).addScaledVector(axis, 0.065)), axis };
@@ -674,11 +820,11 @@ export function buildScene(opts) {
       const tray = add(g, G.box, M.tray, 0, 0.006, JARS_Z, 1, 0.012, JARS_TRAY_D, false, false);
       tray.receiveShadow = shadows;
       const rim = dynamic(g, 'box', 'tray', 4);
-      const liquid = dynamic(g, 'box', 'liquid', JARS_MAX);
-      const lid = dynamic(g, 'box', 'lid', JARS_MAX);
+      const liquid = dynamic(g, 'round', 'liquid', JARS_MAX);
+      const lid = dynamic(g, 'round', 'lid', JARS_MAX);
       const slots = [];
       for (let k = 0; k < JARS_MAX; k++) {
-        const glass = add(g, G.box, M.glass, 0, JAR[1] / 2, JARS_Z, JAR[0], JAR[1], JAR[2], false, false);
+        const glass = add(g, G.round, M.glass, 0, JAR[1] / 2, JARS_Z, JAR[0], JAR[1], JAR[2], false, false);
         glass.userData.lidBox = lidBox(g, 0, new THREE.Box3());
         const spec = { id: `jar-slot-${k + 1}`, kind: 'jar', step: null, jar: null, station: st.id, title: '' };
         slots.push(addHotspot(g, spec, [glass]));
@@ -831,6 +977,33 @@ export function buildScene(opts) {
     [...brain.solids, trayBox]
   );
 
+  const cue = new THREE.Sprite(
+    new THREE.SpriteMaterial({
+      map: textures.cue,
+      transparent: true,
+      depthTest: false,
+      depthWrite: false,
+      toneMapped: false,
+    })
+  );
+  // Keep the guide legible across the glass and rail of the hood.
+  cue.renderOrder = 10;
+  cue.scale.set(0.14, 0.14, 1);
+  cue.visible = false;
+  root.add(cue);
+  function guide(step) {
+    const h = hotspots.find(item => item.kind === 'step' && item.step === step);
+    cue.visible = !!h && !!textures.cue;
+    if (!cue.visible) return;
+    const jars = h.visuals.filter(v => v.userData.lidBox);
+    // For an even number of jars the group's centre would point into empty space.
+    const target = jars.length ? jars[Math.floor((jars.length - 1) / 2)] : h.visuals[0];
+    const box = new THREE.Box3().setFromObject(target);
+    box.getCenter(cue.position);
+    cue.position.y = box.max.y + 0.14;
+    cue.position.z = box.max.z + 0.06;
+  }
+
   // ---------- carried slide rack ----------
   // Moves between stations (bench.js tweens rack.position), so every part is a plain mesh.
   const rack = new THREE.Group();
@@ -838,14 +1011,23 @@ export function buildScene(opts) {
   rack.position.set(stationX(0), BENCH_TOP_Y, RACK_Z);
   root.add(rack);
   const rackParts = [
-    add(rack, G.box, M.metal, 0, 0.008, 0, 0.3, 0.016, 0.11, true, false),
+    add(rack, G.round, M.accent, 0, 0.008, 0, 0.3, 0.016, 0.11, true, false),
     add(rack, G.box, M.metal, -0.145, 0.06, -0.015, 0.012, 0.1, 0.07, false, false),
     add(rack, G.box, M.metal, 0.145, 0.06, -0.015, 0.012, 0.1, 0.07, false, false),
     add(rack, G.box, M.metal, 0, 0.105, -0.038, 0.3, 0.01, 0.01, false, false),
   ];
+  const shade = add(rack, G.plane, M.contact, 0, 0.001, 0, 0.44, 0.2, 1, false, false);
+  shade.rotation.x = -Math.PI / 2;
+  add(rack, G.round, M.metal, 0, 0.016, 0.042, 0.297, 0.011, 0.012, false, false);
+  add(rack, G.round, M.brass, 0, 0.103, -0.032, 0.293, 0.005, 0.008, false, false);
   const slides = [-0.1, -0.033, 0.033, 0.1].map(x => {
     const slide = add(rack, G.box, M.slide, x, 0.062, -0.012, 0.052, 0.11, 0.002, false, false);
     slide.rotation.x = -0.3; // leaning back against the rail, face toward the viewer
+    // Frosted tab, polished edges, and a clear slot under each slide.
+    add(slide, G.box, M.paper, 0, 0.37, 0.6, 0.97, 0.21, 0.25, false, false);
+    add(slide, G.box, M.accent, 0, 0.434, 0.76, 0.94, 0.04, 0.1, false, false);
+    for (const side of [-1, 1]) add(slide, G.box, M.rim, side * 0.484, 0, 0, 0.032, 1, 1.05, false, false);
+    add(rack, G.round, M.dark, x, 0.02, 0.004, 0.059, 0.011, 0.019, false, false);
     return slide;
   });
   addHotspot(rack, objSpec('rack', null, 'Slide rack'), [...rackParts, ...slides], 1.25);
@@ -887,6 +1069,8 @@ export function buildScene(opts) {
     proxies,
     stepStation,
     markers,
+    guide,
+    cue,
     slideMaterial,
     materials: M,
     rack,

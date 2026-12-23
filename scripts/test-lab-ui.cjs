@@ -183,7 +183,7 @@ test('FREE-1 home: one h1, a two-sentence lede (the modes; real slides, REF-shel
   assert.equal($(w, 'header').dataset.section, 'lab');
   assert.equal(
     text($(w, '.lab-lede')),
-    'Practice the modified Bielschowsky silver stain step by step, or take the free bench and mix anything to see what happens. Finished runs can be compared with real slides from open-access studies.'
+    'Practice the modified Bielschowsky silver stain on a virtual slide. Compare your result with real tissue under the microscope.'
   );
   assert.doesNotMatch(text($(w, 'main')), /UTSA|NDRB/, 'no course name on the first page');
   assert.equal($$(w, '.lab-home-intro p').length, 2, 'a light explanation');
@@ -191,12 +191,17 @@ test('FREE-1 home: one h1, a two-sentence lede (the modes; real slides, REF-shel
   assert.equal(text(enter), 'Enter the lab');
   assert.equal(enter.getAttribute('href'), '/lab?view=bench');
   assert.ok(enter.classList.contains('btn-solid'));
-  assert.equal($$(w, 'main a, main button').length, 2, 'Enter the lab and the honesty link only');
+  assert.equal($$(w, 'main [data-lab-go]').length, 2, 'Enter the lab and the honesty link');
+  assert.equal($(w, '.lab-home-figure img').getAttribute('src'), '/assets/lab/reference/marengo-2022-fig1-ad.jpg?v=1');
+  assert.equal($$(w, '.lab-home-figure figcaption a').length, 2, 'the source and its license');
   assert.equal(w.document.title, "Alzheimer's Histology Lab | Cortex Medical Academy", 'home keeps the lab name');
   // one honesty line, linking to How this lab works
   const honesty = $$(w, '.lab-honesty');
   assert.equal(honesty.length, 1);
-  assert.equal(text(honesty[0]), 'Everything here is a simulation. How this lab works');
+  assert.equal(
+    text(honesty[0]),
+    'Your runs are simulations. Reference slides come from published studies. How this lab works'
+  );
   assert.equal(viewOf(honesty[0].querySelector('a')), 'about');
   // what moved off home
   for (const sel of [
@@ -214,7 +219,7 @@ test('FREE-1 home: one h1, a two-sentence lede (the modes; real slides, REF-shel
     assert.equal($(w, sel), null, sel);
   assert.doesNotMatch(text($(w, 'main')), ENGINE_TOKENS);
   assert.doesNotMatch(text($(w, 'main')), /Illustrative simulation \(synthetic/);
-  assert.ok($$(w, 'link[rel="stylesheet"]').some(l => l.href.includes('/lab-microscope.css?v=3')));
+  assert.ok($$(w, 'link[rel="stylesheet"]').some(l => l.href.includes('/lab-microscope.css?v=4')));
   assert.ok($$(w, 'link[rel="stylesheet"]').some(l => l.href.includes('/lab-notebook.css?v=3')));
   h.close();
   // the progress strip now opens the activities page: seven links and the count in words
@@ -1081,6 +1086,7 @@ test('UX-B bench: gate, then 1. Set up (four specimen cards, one change), 2. Do 
     assert.equal(radio.dataset.labSpecimen, specimens[i].id);
     assert.equal(radio.checked, i === 0);
   });
+  assert.equal(text($(w, '.lab-selected-note')), specimens[0].studentNote);
   // §11.7: the specimen cards say what they are; nothing on the bench claims the real slide's facts
   assert.equal($(w, '#lab-specimen-pending'), null);
   assert.doesNotMatch(text($(w, '#lab-setup')), /pending|instructor/i);
@@ -1101,6 +1107,7 @@ test('UX-B bench: gate, then 1. Set up (four specimen cards, one change), 2. Do 
   // a run on specimen B: the chip follows the card; standard needs no set-params event
   change(w, $(w, '[data-lab-specimen="SPEC-SYN-AD-02"]'), true);
   assert.equal(text($(w, '#lab-specimen-chip')), 'Practice specimen B · low burden');
+  assert.equal(text($(w, '.lab-selected-note')), specimens[1].studentNote);
   $(w, '#lab-newrun').dispatchEvent(submit(w));
   const state = w.CortexLab.getState();
   assert.deepEqual(Array.from(state.runOrder), ['run-1']);
@@ -4254,7 +4261,9 @@ test('UX-R2 budget: while steps remain the first view holds the Run menu, the to
   assert.deepEqual(firstViewControls(w), mid, 'list, mid-run');
   $(w, '#lab-mode-toggle').click();
   assert.ok(await mounted3d(h, fake));
-  // §11.2: the station row's nine buttons sit under the stage, before the controls below it
+  assert.equal($(w, '[data-lab-station-state="done"]').dataset.labStation, 'S1');
+  assert.equal($(w, '[data-lab-station-state="next"]').dataset.labStation, 'S2');
+  // §11.2: the actions precede the stage and the station row remains directly below it
   const STATIONS = [
     'Remove the wax',
     'First silver bath',
@@ -4271,7 +4280,7 @@ test('UX-R2 budget: while steps remain the first view holds the Run menu, the to
   // Full view (2026-10-14) is one more control on the 3D stage, beside Back to my station's corner.
   assert.deepEqual(
     firstViewControls(w),
-    [...head, 'lab-stage-expand', ...STATIONS, ...steps, '3D options'],
+    [...head, ...steps, 'lab-stage-expand', ...STATIONS, '3D options'],
     '3D, mid-run'
   );
   $(w, '[data-lab-drawer="3d-options"] .lab-drawer-btn').click();
@@ -4289,9 +4298,9 @@ test('UX-R2 budget: while steps remain the first view holds the Run menu, the to
       'lab-run-menu-btn',
       'lab-mode-toggle',
       'lab-notes-toggle',
+      'lab-new-slide',
       'lab-stage-expand',
       ...STATIONS,
-      'lab-new-slide',
       '3D options',
     ],
     '3D, finished'
@@ -7932,7 +7941,7 @@ test('FIX4-shell-3 H5: the floating Notes button stands 8 px above a stuck Do th
   // I5 (FIX5): a label's words too (a specimen card's name)
   assert.match(
     SRC.lab,
-    /const LAB_FLOAT_TEXT =\n {2}'li\.lab-step \.lab-step-note, li\.lab-step \.lab-step-title, label, \.lab-hud, \.labm-hud, \.labm-tally, \.labm-caption, \.labm-textalt, #lab-reactions \.lab-reaction-text, #lab-reactions \.lab-reaction-step, \.lab-empty-line';/
+    /const LAB_FLOAT_TEXT =\n {2}'li\.lab-step \.lab-step-note, li\.lab-step \.lab-step-title, label, \.lab-hud, \.labm-hud, \.labm-tally, \.labm-caption, \.labm-credit, \.labm-facts, \.labm-photo-bar, \.lab-selected-note, \.labm-textalt, #lab-reactions \.lab-reaction-text, #lab-reactions \.lab-reaction-step, \.lab-empty-line';/
   );
   w.Element.prototype.getBoundingClientRect = box;
   w.getComputedStyle = realStyle;
@@ -8032,7 +8041,7 @@ test('FIX4-shell-4 H7: a drop or a jar’s double click with a sheet open keeps 
   nw.getComputedStyle = realStyle;
   n.close();
   // (d) "I understand, open the bench": the bench's first piece brought to the top (under the top bar: the
-  // page's scroll-padding; SHELF §13.3: the mode switch, right above Your slide), focus on the specimen choice
+  // page's scroll-padding; SHELF §13.3: the setup form, starting with Your slide), focus on the specimen choice
   // with no scroll of its own
   const g = harness({ url: 'http://localhost/lab?view=bench' });
   await g.w.renderLabEntry();
@@ -8041,8 +8050,8 @@ test('FIX4-shell-4 H7: a drop or a jar’s double click with a sheet open keeps 
     revealed.push([this.id, opts && opts.block]);
   };
   $(g.w, '#lab-safety-ack').click();
-  assert.deepEqual(revealed, [['lab-mode-switch', 'start']]);
-  assert.equal($(g.w, '#lab-mode-switch').nextElementSibling, $(g.w, '#lab-setup'));
+  assert.deepEqual(revealed, [['lab-setup', 'start']]);
+  assert.equal($(g.w, '#lab-mode-switch'), null, 'the two mode cards are the only mode choice');
   assert.equal(g.w.document.activeElement.name, 'specimen');
   assert.match(
     read('lab.css'),
@@ -8376,7 +8385,7 @@ test('FIX5-shell-1 I5: one function places the floating Notes button: nodes that
   assert.equal(float().hidden, true, 'its words are');
   assert.match(
     SRC.lab,
-    /const LAB_FLOAT_TEXT =\n {2}'li\.lab-step \.lab-step-note, li\.lab-step \.lab-step-title, label, \.lab-hud, \.labm-hud, \.labm-tally, \.labm-caption, \.labm-textalt, #lab-reactions \.lab-reaction-text, #lab-reactions \.lab-reaction-step, \.lab-empty-line';/
+    /const LAB_FLOAT_TEXT =\n {2}'li\.lab-step \.lab-step-note, li\.lab-step \.lab-step-title, label, \.lab-hud, \.labm-hud, \.labm-tally, \.labm-caption, \.labm-credit, \.labm-facts, \.labm-photo-bar, \.lab-selected-note, \.labm-textalt, #lab-reactions \.lab-reaction-text, #lab-reactions \.lab-reaction-step, \.lab-empty-line';/
   );
   words = [];
   sync();
@@ -9058,14 +9067,15 @@ test('REF-shell-5 How this lab works: the Real slide badge row (short "Real slid
   h.close();
 });
 
-test('REF-shell-6 the home and intro ledes gain the one real-slides sentence; the words / badge kinds keep their keys; no real-slide string in lab.js says pending, then, v1 or schematic', async () => {
+test('REF-shell-6 the home identifies the real slide and the intro mentions real slides; the words / badge kinds keep their keys; no real-slide string in lab.js says pending, then, v1 or schematic', async () => {
   const home = harness({ url: 'http://localhost/lab?view=home' });
   await home.w.renderLabEntry();
   assert.equal(
     text($(home.w, '.lab-lede')),
-    'Practice the modified Bielschowsky silver stain step by step, or take the free bench and mix anything to see what happens. Finished runs can be compared with real slides from open-access studies.'
+    'Practice the modified Bielschowsky silver stain on a virtual slide. Compare your result with real tissue under the microscope.'
   );
-  assert.equal($$(home.w, 'main a, main button').length, 2, 'the sentence adds no control');
+  assert.equal($$(home.w, 'main a, main button').length, 4, 'two lab links and two credits');
+  assert.match(text($(home.w, 'figcaption')), /Real slide.*Marengo.*CC BY 4.0/);
   assert.equal(home.w.CortexLab.words.referenceNone, 'Real slide');
   assert.equal(home.run('Object.keys(LAB_BADGE_TEXT).join()'), 'simulated,not-modeled,reference-none,in-progress');
   home.close();
@@ -9101,41 +9111,34 @@ const plain = x => JSON.parse(JSON.stringify(x));
 // A chip's words without its "?" mark (aria-hidden, drawn apart by the CSS gap).
 const chipWords = chip => text(chip).replace(/^\?/, '');
 
-test('SHELF-1 the mode switch: at the top of the bench body, a named group of two pressed-state buttons; with no run it sets the mode the next run starts in (the cards follow, remembered, announced); the pressed mode does nothing', async () => {
+test('SHELF-1 setup has one mode choice. It is remembered and announced. The live switch appears after starting.', async () => {
   const h = await SHELF();
   const { w } = h;
+  assert.equal($(w, '#lab-mode-switch'), null);
+  assert.equal($(w, '#lab-bench-mode input:checked').value, 'practice');
+  change(w, $(w, '#lab-bench-mode input[value="free"]'), true);
+  assert.ok($(w, '#lab-newrun-guess'));
+  assert.equal(w.CortexLab.getState().runOrder.length, 0);
+  assert.equal(JSON.parse(h.store.get(STATE_KEY)).settings.benchMode, 'free');
+  assert.equal(text($(w, '#lab-live')), 'Free bench: the next run starts in this mode.');
+  assert.equal(w.document.activeElement.value, 'free');
+  $(w, '#lab-newrun').dispatchEvent(submit(w));
+  assert.equal($(w, '#lab-bench-mode'), null);
   const sw = $(w, '#lab-mode-switch');
   assert.equal(sw.parentElement.id, 'lab-bench-body');
-  assert.equal(sw, $(w, '#lab-bench-body').firstElementChild, 'the first thing in the bench body');
   assert.equal(sw.getAttribute('role'), 'group');
   assert.equal(sw.getAttribute('aria-label'), 'How you work');
-  const buttons = () => $$(w, '#lab-mode-switch button[data-lab-benchmode]');
+  assert.match(text($(w, '#lab-mode-help')), /starts a new slide/);
+  const buttons = $$(w, '#lab-mode-switch button[data-lab-benchmode]');
   assert.deepEqual(
-    buttons().map(b => [b.dataset.labBenchmode, text(b), b.getAttribute('aria-pressed'), b.type]),
+    buttons.map(b => [b.dataset.labBenchmode, text(b), b.getAttribute('aria-pressed'), b.type]),
     [
-      ['practice', 'Practice the procedure', 'true', 'button'],
-      ['free', 'Free bench', 'false', 'button'],
+      ['practice', 'Practice the procedure', 'false', 'button'],
+      ['free', 'Free bench', 'true', 'button'],
     ]
   );
-  buttons()[1].focus();
-  buttons()[1].click();
-  assert.deepEqual(
-    buttons().map(b => b.getAttribute('aria-pressed')),
-    ['false', 'true']
-  );
-  assert.equal($(w, '#lab-bench-mode input:checked').value, 'free', 'the set-up card follows');
-  assert.ok($(w, '#lab-newrun-guess'), 'the free set-up (the guess field)');
-  assert.equal(w.CortexLab.getState().runOrder.length, 0, 'no run is made');
-  assert.equal(JSON.parse(h.store.get(STATE_KEY)).settings.benchMode, 'free', 'remembered');
-  assert.equal(text($(w, '#lab-live')), 'Free bench: the next run starts in this mode.');
-  assert.equal(w.document.activeElement.dataset.labBenchmode, 'free', 'focus stays on the switch');
-  // the card changes the switch too, and the pressed one does nothing
-  change(w, $(w, '#lab-bench-mode input[value="practice"]'), true);
-  assert.equal($(w, '#lab-mode-switch [aria-pressed="true"]').dataset.labBenchmode, 'practice');
-  $(w, '#lab-live').textContent = '';
-  $(w, '#lab-mode-switch [data-lab-benchmode="practice"]').click();
-  assert.equal(text($(w, '#lab-live')), '', 'nothing to say');
-  assert.equal(w.CortexLab.getState().runOrder.length, 0);
+  buttons[1].click();
+  assert.equal(w.CortexLab.getState().runOrder.length, 1, 'the pressed mode does nothing');
   h.close();
 });
 

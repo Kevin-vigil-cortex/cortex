@@ -44,7 +44,7 @@ const LAB_DATA_VERSIONS = [
 // LAB.clipData null and the lab otherwise unaffected.
 const LAB_CLIP_FILE = '/data/lab/clip.json?v=3';
 // Module stylesheets are not linked from index.html; the shell injects them once on first render.
-const LAB_MODULE_CSS = ['/lab-microscope.css?v=3', '/lab-notebook.css?v=3'];
+const LAB_MODULE_CSS = ['/lab-microscope.css?v=4', '/lab-notebook.css?v=3'];
 const LAB_RUNNABLE_METHOD = 'bielschowsky-modified';
 const LAB_VIEWS = ['home', 'about', 'intro', 'bench', 'modules', 'module', 'microscope', 'notebook', 'designer'];
 // BENCH-1 (Kevin: "just a bench to see how the lab will react", not another class): the activities, the
@@ -1960,54 +1960,14 @@ function labIntroLabel(lab) {
   return seconds > 0 ? `Watch the ${seconds}-second intro` : 'Watch the intro';
 }
 
-/* ---------- home: a navy band with the one button, two short paragraphs, one honesty line ---------- */
-// The home page's drawing: a microscope field with stained fibres and three plaques. Decoration only
-// (aria-hidden), made from a seeded generator so it is the same picture on every visit.
+/* ---------- Home: the reference is a credited, published field, independent of any run. ---------- */
 function labHomeFigure() {
-  let seed = 5;
-  const rand = () => {
-    seed = (seed + 0x6d2b79f5) | 0;
-    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-  const between = (low, high) => low + (high - low) * rand();
-  const pick = list => list[Math.floor(rand() * list.length)];
-  const n = value => value.toFixed(1);
-  let fibres = '',
-    plaques = '',
-    ticks = '';
-  for (let i = 0; i < 34; i++) {
-    const x = between(40, 440),
-      y = between(10, 390),
-      angle = between(-0.5, 0.5) + pick([0.3, 1.2]),
-      length = between(120, 300),
-      dx = Math.cos(angle),
-      dy = Math.sin(angle);
-    const bend = at => `${n(x + length * at * dx + between(-40, 40))} ${n(y + length * at * dy + between(-40, 40))}`;
-    fibres += `<path pathLength="1" style="--i:${i}" d="M${n(x)} ${n(y)} C${bend(0.33)} ${bend(0.66)} ${n(x + length * dx)} ${n(y + length * dy)}" stroke-opacity="${between(0.38, 0.9).toFixed(2)}" stroke-width="${pick([1, 1.2, 1.8, 2.4])}"/>`;
-  }
-  for (const [cx, cy, radius] of [
-    [170, 150, 30],
-    [310, 245, 38],
-    [255, 110, 18],
-  ])
-    for (let i = 0; i < Math.floor(radius * 2.2); i++) {
-      const turn = between(0, 2 * Math.PI),
-        out = radius * Math.sqrt(rand());
-      plaques += `<circle cx="${n(cx + out * Math.cos(turn))}" cy="${n(cy + out * Math.sin(turn))}" r="${pick([1.2, 1.8, 2.6])}" opacity="${between(0.5, 1).toFixed(2)}"/>`;
-    }
-  for (let k = 0; k < 72; k++) {
-    const turn = (k * 5 * Math.PI) / 180,
-      outer = k % 6 ? 190 : 198;
-    ticks += `<line x1="${n(240 + 180 * Math.cos(turn))}" y1="${n(200 + 180 * Math.sin(turn))}" x2="${n(240 + outer * Math.cos(turn))}" y2="${n(200 + outer * Math.sin(turn))}"/>`;
-  }
-  return `<svg viewBox="0 0 480 400" fill="none" stroke-linecap="round" aria-hidden="true" focusable="false">
-    <defs><clipPath id="lab-home-field"><circle cx="240" cy="200" r="172"/></clipPath></defs>
-    <g clip-path="url(#lab-home-field)"><g class="lab-home-fibres">${fibres}</g><g class="lab-home-plaques">${plaques}</g></g>
-    <circle class="lab-home-rim" cx="240" cy="200" r="172"/>
-    <g class="lab-home-ticks">${ticks}</g>
-  </svg>`;
+  return `<figure class="lab-home-figure">
+    <div class="lab-objective"><img src="/assets/lab/reference/marengo-2022-fig1-ad.jpg?v=1" width="349" height="362" alt="A dark neuritic plaque and fine fibres in a silver-stained section of frontal cortex."></div>
+    <figcaption><strong>Real slide &middot; Frontal cortex</strong>
+      <a href="https://doi.org/10.1007/s00018-022-04205-5" target="_blank" rel="noopener noreferrer">Marengo et al. (2022), Fig. 1A</a> &middot; cropped &middot; <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
+    </figcaption>
+  </figure>`;
 }
 function labRenderHome(lab) {
   // FREE-1: one page, one button. The intro clip, the activities, the designer and the report are
@@ -2019,21 +1979,21 @@ function labRenderHome(lab) {
         <div class="lab-home-copy">
           <span class="label">${esc((track && track.kind) || 'Laboratory methods')} &middot; ${esc(labStatusText())}</span>
           <h1>Alzheimer&#39;s <em>Histology Lab</em></h1>
-          <p class="sub lab-lede">Practice the modified Bielschowsky silver stain step by step, or take the free bench and mix anything to see what happens. Finished runs can be compared with real slides from open-access studies.</p>
+          <p class="sub lab-lede">Practice the modified Bielschowsky silver stain on a virtual slide. Compare your result with real tissue under the microscope.</p>
           <div class="lab-home-enter"><a class="btn btn-solid lab-enter" id="lab-enter" data-lab-go href="${esc(labUrl({ view: 'bench' }))}">Enter the lab</a></div>
           <p role="status" id="lab-save-status" class="lab-save-status"></p>
           <div id="lab-live" role="status" aria-live="polite" class="lab-sr-only"></div>
         </div>
-        <div class="lab-home-figure">${labHomeFigure()}</div>
+        ${labHomeFigure()}
       </div>
     </section>
     <div class="mn-wrap lab-home-body">
       ${LAB.stateError ? `<aside class="course-notice" role="status"><strong>Saved state refused.</strong><p>${esc(LAB.stateError)}</p></aside>` : ''}
       <div class="lab-home-intro">
-        <p>You get a virtual bench with a practice specimen on a slide. Practice the procedure does the course steps in order with the standard settings; the free bench takes any jar in any order with any mix, and every dip says what happened, even when nothing did.</p>
-        <p>Anything can change: a bath time, the developer, the ammonia, a skipped step, or several at once. The teaching model draws what might happen, says plainly when it has no rule for a change, and never pretends to be a measurement.</p>
+        <p><strong>Practice the procedure</strong>Follow the nine steps in order. At each station, check how the slide changes and open the explanation to see why.</p>
+        <p><strong>Free bench</strong>Choose your own jars and settings. Repeat a step or skip it, and compare the result with your practice run.</p>
       </div>
-      ${labHonestyLine()}
+      <p class="lab-honesty">Your runs are simulations. Reference slides come from published studies. <a data-lab-go href="${esc(labUrl({ view: 'about' }))}">How this lab works</a></p>
     </div>
   </main>`);
   labView(main);
@@ -2765,13 +2725,14 @@ function labReveal(sel, block = 'start', { later = false } = {}) {
   else go();
 }
 
-// §13.3: the mode switch at the top of the bench body (under the nav line), there whatever the run: two
-// buttons with aria-pressed, "Practice the procedure" / "Free bench". The pressed one is the run's mode (no
-// run: the mode the next run starts in). A press on the other one: ctx.switchMode.
-function labBenchModeSwitch(lab, run, ctx) {
-  const current = run ? labBenchModeOf(run.mode) : labSetupState(lab, ctx, run).benchMode;
+// During setup the form owns the mode. Between runs, a switch starts a new slide.
+function labBenchModeSwitch(run, ctx) {
+  const current = labBenchModeOf(run.mode);
   const wrap = el(
-    `<div class="lab-mode-switch" id="lab-mode-switch" role="group" aria-label="How you work">${['practice', 'free']
+    `<div class="lab-mode-switch" id="lab-mode-switch" aria-describedby="lab-mode-help" role="group" aria-label="How you work">${[
+      'practice',
+      'free',
+    ]
       .map(
         id =>
           `<button type="button" class="lab-mode-switch-btn" data-lab-benchmode="${id}" aria-pressed="${id === current}">${esc(LAB_BENCH_MODES[id].title)}</button>`
@@ -2838,6 +2799,33 @@ function labSetupLine(lab, run) {
   const mode = LAB_BENCH_MODES[labBenchModeOf(run.mode)].title;
   return labIsFree(run) ? `${specimen} · ${mode} · ${labFreeSummary(lab, run)}` : `${specimen} · ${mode}`;
 }
+// An etched glass slide for each specimen. The dots show relative burden only, never a predicted stain.
+function labSpecimenIcon(specimen) {
+  const core = specimen.sites?.['plaque-core'];
+  const spots = [
+    [22, 17],
+    [34, 25],
+    [14, 27],
+    [31, 13],
+    [24, 31],
+    [15, 11],
+    [39, 18],
+    [27, 22],
+  ];
+  const n = Math.min(spots.length, (core?.presence || 0) * 3);
+  return `<svg class="lab-specimen-icon" aria-hidden="true" viewBox="0 0 64 48" focusable="false">
+    <g transform="rotate(-12 32 24)">
+      <rect x="2" y="7" width="60" height="34" rx="3" fill="#e6f2f2" stroke="#658997"/>
+      <rect x="46" y="8" width="15" height="32" rx="2" fill="#fff"/>
+      <path d="M50 14h7m-7 4h7m-7 4h4" stroke="#8095a0"/>
+      <path d="M10 23q0-13 13-12c10-2 23 8 17 16s-18 12-26 5q-6-5-4-9" fill="#eccca4" stroke="#c58e56"/>
+      <g fill="#744128" opacity="${core?.reductionSites < 2 ? '.48' : '.95'}">${spots
+        .slice(0, n)
+        .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.75"/>`)
+        .join('')}</g>
+    </g>
+  </svg>`;
+}
 // Open while there is no run (or after "New run"): the two mode cards, the specimen cards, on the free
 // bench the guess, then Start. Once a run exists it collapses to one line.
 function labSetupSection(lab, run, ctx) {
@@ -2859,14 +2847,15 @@ function labSetupSection(lab, run, ctx) {
     .slice(0, 4)
     .map(
       s =>
-        `<label class="lab-specimen-card"><input type="radio" name="specimen" value="${esc(s.id)}" data-lab-specimen="${esc(s.id)}"${s.id === setup.specimenId ? ' checked' : ''}><span class="lab-specimen-text"><strong>${esc(labSpecimenName(s))}</strong><span>${esc(labSpecimenNote(s))}</span></span></label>`
+        `<label class="lab-specimen-card"><input type="radio" name="specimen" value="${esc(s.id)}" data-lab-specimen="${esc(s.id)}"${s.id === setup.specimenId ? ' checked' : ''}>${labSpecimenIcon(s)}<span class="lab-specimen-text"><strong>${esc(labSpecimenName(s))}</strong><span class="lab-sr-only">${esc(labSpecimenNote(s))}</span></span></label>`
     )
     .join('');
   const modeCard = id =>
     `<label class="lab-mode-card"><input type="radio" name="benchmode" value="${id}" data-lab-bench-mode="${id}"${setup.benchMode === id ? ' checked' : ''}><span class="lab-mode-text"><strong>${esc(LAB_BENCH_MODES[id].title)}</strong><span>${esc(LAB_BENCH_MODES[id].line)}</span></span></label>`;
   const form = el(`<form class="lab-newrun" id="lab-newrun">
     <fieldset class="lab-bench-mode" id="lab-bench-mode"><legend>How do you want to work?</legend><div class="lab-mode-cards">${modeCard('practice')}${modeCard('free')}</div></fieldset>
-    <fieldset class="lab-specimens" id="lab-newrun-specimen"><legend>Specimen</legend><div class="lab-specimen-cards">${cards}</div></fieldset>
+    <fieldset class="lab-specimens" id="lab-newrun-specimen"><legend>Specimen</legend><div class="lab-specimen-cards">${cards}</div>
+      <p class="lab-selected-note" aria-hidden="true">${esc(labSpecimenNote(lab.getSpecimen(setup.specimenId)))}</p></fieldset>
     ${free ? `<label class="lab-field lab-guess"><span>What do you think will happen? <span class="lab-dim">(optional, kept beside the result)</span></span><textarea id="lab-newrun-guess" name="guess" rows="2" maxlength="400">${esc(setup.guess || '')}</textarea></label>` : ''}
     <div class="lab-row"><button type="submit" class="btn btn-solid" id="lab-newrun-create">${run ? 'Start a new run' : 'Start the run'}</button></div>
   </form>`);
@@ -2881,12 +2870,14 @@ function labSetupSection(lab, run, ctx) {
       setup.benchMode = labBenchModeOf(input.value);
       LAB_STATE.settings.benchMode = setup.benchMode;
       labSave();
+      labAnnounce(`${LAB_BENCH_MODES[setup.benchMode].title}: the next run starts in this mode.`);
       ctx.refresh('#lab-bench-mode input:checked');
     })
   );
   form.querySelectorAll('[name="specimen"]').forEach(input =>
     input.addEventListener('change', () => {
       setup.specimenId = input.value;
+      form.querySelector('.lab-selected-note').textContent = labSpecimenNote(lab.getSpecimen(input.value));
       const chip = document.querySelector('#lab-specimen-chip');
       if (chip && !run) chip.textContent = labSpecimenName(lab.getSpecimen(input.value));
     })
@@ -3272,8 +3263,16 @@ function labStationRow(lab, ctx) {
   // §13.3: "Your jars" (S9) only on the free bench while it has extra jars (the tray is drawn only then).
   const extra = labExtraJarsForBench(lab, ctx).length > 0;
   const stations = lab.listStations().filter(s => s.id !== LAB_JARS_STATION || extra);
-  const button = (id, text) =>
-    `<button type="button" class="lab-station-btn" data-lab-station="${esc(id)}"${ctx.station === id ? ' aria-current="true"' : ''}>${esc(text)}</button>`;
+  const run = ctx.runId && LAB_STATE.runs[ctx.runId];
+  const progress = run && !labIsFree(run) ? labStepProgress(lab, run) : null;
+  const button = (id, text) => {
+    const steps = stations.find(station => station.id === id)?.steps || [];
+    const needed = progress ? steps.filter(step => !progress.skipped.has(step)) : [];
+    const done = needed.length > 0 && needed.every(step => progress.done.has(step));
+    const next = progress?.next && steps.includes(progress.next.id);
+    const state = done ? 'Complete' : next ? 'Next step' : '';
+    return `<button type="button" class="lab-station-btn" data-lab-station="${esc(id)}"${ctx.station === id ? ' aria-current="true"' : ''}${state ? ` data-lab-station-state="${done ? 'done' : 'next'}" aria-label="${esc(text)} · ${state}"` : ''}>${esc(text)}</button>`;
+  };
   const nav = el(
     `<nav class="lab-stations" id="lab-stations" aria-label="Bench stations" hidden>${stations
       .map(s => button(s.id, labStationShort(s)))
@@ -3406,7 +3405,22 @@ function labDoSection(lab, run, ctx, mode) {
     if (labIsFree(run)) list.before(labFreeRow(lab, run, ctx, mode));
     labListPlay(lab, ctx, section, list, play);
   }
-  section.querySelector('[data-lab-slot="controls"]').replaceWith(labDoControls(lab, run, ctx, mode));
+  const controls = labDoControls(lab, run, ctx, mode);
+  // Keep practice actions above the stage, next to the progress readout. The station strip
+  // stays attached to the bottom of the canvas. The list retains its sticky phone action.
+  if (mode === '3d' && run) {
+    const bar = el('<div class="lab-action-bar"></div>');
+    const primary = controls.querySelector(labIsFree(run) ? '.lab-free-row' : '.lab-do-actions');
+    const progress = controls.querySelector('#lab-do-status');
+    if (progress) bar.appendChild(progress);
+    if (primary) bar.appendChild(primary);
+    if (!labIsFree(run)) {
+      const more = controls.querySelector('.lab-do-more');
+      if (more) bar.appendChild(more);
+    }
+    if (bar.childElementCount) section.querySelector('.lab-clip-layout').before(bar);
+  }
+  section.querySelector('[data-lab-slot="controls"]').replaceWith(controls);
   return section;
 }
 // List mode as a bench (contract §10, GAME-shell). A row's click explains its step (the sheet, as on a
@@ -5655,14 +5669,14 @@ function labFocusAfterDrawerClose() {
 // view, the inline one on the result card) it is never hidden for that: it moves to the free place nearest its
 // own, up the right edge, else up the left edge, over the page beside the picture (never over the picture or
 // its chips' words).
-const LAB_FLOAT_CLEAR = '#lab-bench-3d canvas, .labm-stage canvas';
+const LAB_FLOAT_CLEAR = '#lab-bench-3d canvas, .labm-stage canvas, .labm-photo';
 const LAB_FLOAT_AVOID = `${LAB_FLOAT_CLEAR}, a[href], button, input, select, textarea, summary, [role="button"]`;
 // ... nor over the words of a label, of the lab's reaction on a row, of the 3D stage's chips or of the picture's
 // chips and count line (measured by their words: a row's own empty right side may still be under the button, as
 // its title may be, and so may the empty end of a chip row).
 // MODE-FIX-shell-8: a row's title, the picture's captions and the What happened log's lines too.
 const LAB_FLOAT_TEXT =
-  'li.lab-step .lab-step-note, li.lab-step .lab-step-title, label, .lab-hud, .labm-hud, .labm-tally, .labm-caption, .labm-textalt, #lab-reactions .lab-reaction-text, #lab-reactions .lab-reaction-step, .lab-empty-line';
+  'li.lab-step .lab-step-note, li.lab-step .lab-step-title, label, .lab-hud, .labm-hud, .labm-tally, .labm-caption, .labm-credit, .labm-facts, .labm-photo-bar, .lab-selected-note, .labm-textalt, #lab-reactions .lab-reaction-text, #lab-reactions .lab-reaction-step, .lab-empty-line';
 const LAB_FLOAT_GAP_PX = 8;
 // The step of the microscope view's search for a free place (px).
 const LAB_FLOAT_STEP_PX = 4;
@@ -6251,21 +6265,11 @@ function labBenchMount(lab, main, opts) {
     ]);
     if (ctx.mode === '3d') labFrameRun(lab, ctx);
   }
-  // §13.3 the mode switch: with a run, the other mode starts a new slide in it at once (the old run stays in
-  // History; "New slide: <mode>."); with none, it sets the mode the next run starts in (the set-up's cards
-  // follow). Pressing the mode already on does nothing.
   function switchMode(mode) {
     const next = labBenchModeOf(mode);
     const current = run();
-    const now = current ? labBenchModeOf(current.mode) : labSetupState(lab, ctx, null).benchMode;
-    const focus = `#lab-mode-switch [data-lab-benchmode="${next}"]`;
-    if (next === now) return;
-    if (current && LAB_STATE.safetyAcknowledgedAt) return newSlide(next, { focus });
-    labSetupState(lab, ctx, null).benchMode = next;
-    LAB_STATE.settings.benchMode = next;
-    labSave();
-    labAnnounce(`${LAB_BENCH_MODES[next].title}: the next run starts in this mode.`);
-    refresh(focus);
+    if (!current || !LAB_STATE.safetyAcknowledgedAt || next === labBenchModeOf(current.mode)) return;
+    newSlide(next, { focus: `#lab-mode-switch [data-lab-benchmode="${next}"]` });
   }
   // §13.3 the jars (bench state, LAB_STATE.freeJars; never a run event): each change saves, redraws the bench
   // (the rows' contents, the Jar select, the 3D tags and tray through api.jarLabel / api.extraJars) and
@@ -6428,7 +6432,7 @@ function labBenchMount(lab, main, opts) {
       // under the top bar (the safety notes the student scrolled through go above it); focus on the first
       // control there without a scroll of its own.
       const gate = labSafetyCard(lab, () => {
-        ctx.revealSel = '#lab-mode-switch'; // §13.3: the bench's first piece, the mode switch above Your slide
+        ctx.revealSel = current && !ctx.setupOpen ? '#lab-mode-switch' : '#lab-setup';
         refresh(['#lab-do-step:not(:disabled)', '#lab-setup [name="specimen"]:checked'], { reveal: false });
       });
       // The requested intro plays above the gate (PLAN §3.1); everything that does a step waits for it.
@@ -6445,7 +6449,14 @@ function labBenchMount(lab, main, opts) {
     ctx.introGate = false;
     headHost.replaceChildren(labBenchHead(lab, current, ctx));
     const frag = document.createDocumentFragment();
-    frag.appendChild(labBenchModeSwitch(lab, current, ctx)); // §13.3: always there, at the top of the bench body
+    if (current && !ctx.setupOpen) {
+      frag.appendChild(labBenchModeSwitch(current, ctx));
+      frag.appendChild(
+        el(
+          '<span id="lab-mode-help" class="lab-dim">Switching modes starts a new slide. This run stays in History.</span>'
+        )
+      );
+    }
     if (ctx.locked)
       frag.appendChild(
         el(
@@ -6812,7 +6823,7 @@ async function labStartBench(lab, ctx) {
   let mod;
   try {
     // Always awaited, so the continuation runs after the stage is attached (an injected module too).
-    mod = await (LAB.benchModule ? Promise.resolve(LAB.benchModule) : import('/lab-3d/bench.js?v=4'));
+    mod = await (LAB.benchModule ? Promise.resolve(LAB.benchModule) : import('/lab-3d/bench.js?v=5'));
   } catch (error) {
     if (token !== labBenchGeneration) return;
     return fallback(

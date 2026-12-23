@@ -399,42 +399,40 @@ function neuro(facts) {
 }
 
 function lab() {
-  const slide = `data:image/jpeg;base64,${read('assets/lab/reference/marengo-2022-fig1-ad.jpg').toString('base64')}`;
-  let ticks = '';
-  for (let k = 0; k < 72; k++) {
-    const turn = (k * 5 * Math.PI) / 180,
-      outer = k % 6 ? 163 : 171;
-    ticks += `<line x1="${(180 + 155 * Math.cos(turn)).toFixed(1)}" y1="${(180 + 155 * Math.sin(turn)).toFixed(1)}" x2="${(180 + outer * Math.cos(turn)).toFixed(1)}" y2="${(180 + outer * Math.sin(turn)).toFixed(1)}"/>`;
-  }
+  // Use the same simulated field for both stains, with no dependency on a running site.
+  const field = read('lab-3d/cps-field.js').toString('base64');
+  const lens = (route, tone) => `
+    <figure style="--tone:${tone}">
+      <div class="lens"><canvas data-cps="${route}"></canvas></div>
+      <figcaption>CPS ${route}</figcaption>
+    </figure>`;
   const css = `
-    body { --accent: #dcb98a; }
-    .copy { top: 146px; }
-    h1 { font-size: 92px; }
-    .sub { max-width: 620px; }
-    .figure { top: 112px; right: 76px; width: 360px; }
-    .figure svg { display: block; width: 360px; height: 360px; }
-    .figure .rim { stroke: #d7deea; stroke-width: 1.4; }
-    .figure .ticks line { stroke: #d7deea; stroke-opacity: .55; }
-    .credit { margin-top: 6px; color: rgba(200, 208, 222, .78); font-size: 11.5px; line-height: 1.4; text-align: center; }`;
+    body { --accent: #f0c389; }
+    .copy { top: 135px; width: 508px; }
+    h1 { font-size: 90px; }
+    .sub { max-width: 475px; }
+    .figure { top: 166px; right: 62px; width: 542px; display: flex; justify-content: space-between; }
+    .lens { width: 258px; height: 258px; padding: 12px; position: relative; border-radius: 50%; border: 1px solid var(--hair); background: #0b1730; }
+    .lens::before { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: repeating-conic-gradient(var(--tone) 0deg .5deg, transparent .5deg 5deg); opacity: .78; }
+    .lens canvas { position: relative; display: block; width: 100%; height: 100%; border: 2px solid var(--tone); border-radius: 50%; box-shadow: 0 0 0 3px #0b1730; }
+    figcaption { margin-top: 15px; color: var(--tone); text-align: center; font-size: 22px; font-weight: 600; letter-spacing: .14em; }`;
   return page(
     css,
     `${top('Histology Lab')}
     <main class="copy">
-      <p class="eyebrow">Laboratory methods · Beta</p>
+      <p class="eyebrow">Copper-peroxide-silver stain</p>
       <h1>Alzheimer’s<br><em>Histology Lab</em></h1>
       <span class="rule"></span>
-      <p class="sub">Practice the modified Bielschowsky silver stain step by step, or mix anything on the free bench and see what happens.</p>
+      <p class="sub">Follow two guided tutorials and compare how each stain reveals plaques, tangles and threads.</p>
     </main>
-    <figure class="figure">
-      <svg viewBox="0 0 360 360" fill="none" aria-hidden="true">
-        <defs><clipPath id="field"><circle cx="180" cy="180" r="146"/></clipPath></defs>
-        <image href="${slide}" x="26" y="20" width="308" height="320" preserveAspectRatio="xMidYMid slice" clip-path="url(#field)"/>
-        <circle class="rim" cx="180" cy="180" r="146"/>
-        <g class="ticks">${ticks}</g>
-      </svg>
-      <figcaption class="credit">Real slide, Alzheimer’s cortex · Marengo et al., Cell Mol Life Sci 2022, Fig. 1A (cropped) · CC BY 4.0</figcaption>
-    </figure>
-    ${foot(['Free', 'No account', 'Real slides'], 'cortexmedical.academy/lab')}`
+    <aside class="figure">${lens('I', '#f0c389')}${lens('II', '#86dace')}</aside>
+    ${foot(['Free', 'No account', 'Simulated slides'], 'cortexmedical.academy/lab')}
+    <script type="module">
+      import { drawCpsField } from 'data:text/javascript;base64,${field}';
+      for (const canvas of document.querySelectorAll('[data-cps]')) {
+        drawCpsField(canvas, { route: canvas.dataset.cps, development: 0.72, zoom: 1.5, focus: null, highContrast: false });
+      }
+    </script>`
   );
 }
 
@@ -513,9 +511,10 @@ export const CARDS = [
   },
   {
     id: 'lab',
-    rev: 1,
+    rev: 2,
     build: lab,
-    alt: () => 'Cortex Medical Academy, Alzheimer’s Histology Lab, with a real Bielschowsky-stained slide.',
+    alt: () =>
+      'Cortex Medical Academy, Alzheimer’s Histology Lab. Simulated CPS I and CPS II microscope fields side by side.',
   },
   {
     id: 'updates',

@@ -106,12 +106,12 @@
       name: "Alzheimer's Histology Lab",
       available: true,
       description:
-        'Practice the modified Bielschowsky silver stain step by step, or take the free bench and mix anything to see what happens, with real reference slides from open-access studies.',
-      audience: 'Students learning Alzheimer’s disease histology methods.',
-      prerequisites: 'None. The steps, reagents, quantities and safety notes follow the course procedure.',
+        'Try the CPS I and CPS II silver stains in guided tutorials. Compare plaques, tangles and threads under a virtual microscope.',
+      audience: 'Students learning Alzheimer’s disease histology.',
+      prerequisites: 'No prior lab experience required.',
       scope:
-        'A list mode that needs no WebGL, a 2D microscope and an optional 3D bench. Every simulated output is an illustration, not a measurement; real slides are credited under each. Not yet independently reviewed.',
-      time: 'Open-ended: one run takes a few minutes',
+        'Move a virtual slide through each bath and use contrast to decide when to stop development. The simulated slides illustrate Velasco’s findings (1992). Independent review is pending.',
+      time: 'Two tutorials, nine steps each',
       action: 'Open the lab',
       kind: 'Laboratory methods',
     },

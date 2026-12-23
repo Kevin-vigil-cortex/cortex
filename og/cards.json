@@ -86,9 +86,9 @@
    "sha256": "5da99b7fe98c260173cac8c10320f914b733170967d8f74b2b6529c398527cfa"
   },
   "lab": {
-   "file": "og/lab-1.jpg",
-   "alt": "Cortex Medical Academy, Alzheimer’s Histology Lab, with a real Bielschowsky-stained slide.",
-   "sha256": "37c2051454f88f0d237e556a82565afc2d7c18c985e8a5e0c1f3b99e2b2fe334"
+   "file": "og/lab-2.jpg",
+   "alt": "Cortex Medical Academy, Alzheimer’s Histology Lab. Simulated CPS I and CPS II microscope fields side by side.",
+   "sha256": "3c283799e13b024f45ffee58c7bb06abca90929cc4ca520ab98c20745139d3f6"
   },
   "updates": {
    "file": "og/updates-1.jpg",

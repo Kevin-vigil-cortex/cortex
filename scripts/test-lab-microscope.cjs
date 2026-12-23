@@ -299,7 +299,7 @@ const mountOne = (M, lab, app, extra = {}) => {
   });
 };
 
-test('mount: one view with a badge (data-lab-label), a top bar, the picture, a reference note and plain words; at most 8 controls', async () => {
+test('mount: one view with a badge (data-lab-label), a top bar, the picture, a reference note and plain words; at most 11 controls', async () => {
   const { w, M, lab, app, close } = harness();
   try {
     const spec = lab.getSpecimen('SPEC-SYN-AD-01'),
@@ -357,10 +357,10 @@ test('mount: one view with a badge (data-lab-label), a top bar, the picture, a r
     assert.equal(app.querySelector('[data-labm-view-controls]').open, false);
     assert.equal(app.querySelector('[data-labm-numbers]').open, false);
     assert.equal(app.querySelector('[data-labm-numbers] summary').textContent, 'Numbers behind this image');
-    // Budget and words: at most 8 visible controls, no engine vocabulary in the default view.
+    // Budget and words: at most 11 visible controls, no engine vocabulary in the default view.
     const budget = controlBudget(rootEl);
-    assert.ok(budget.buttons <= 8, `visible controls ${budget.buttons}`);
-    assert.equal(budget.widgets, 5, 'objective, Layers, Measure, View controls, Numbers');
+    assert.ok(budget.buttons <= 11, `visible controls ${budget.buttons}`);
+    assert.equal(budget.widgets, 6, 'objective, Layers, digital zoom, Measure, View controls, Numbers');
     const seen = visibleText(rootEl);
     assert.doesNotMatch(seen, ENGINE_WORDS, seen);
     assert.ok(seen.includes(SIM));
@@ -493,10 +493,10 @@ test('mount: one Compare menu (two runs only) holds side by side / swipe and the
     assert.ok(section.textContent.includes('Longer development is assumed'), 'caveats printed');
     assert.equal(app.querySelectorAll('[data-labm-numbers] .labm-table-wrap .labm-table').length, 3);
     // Budget with Compare on and the menu closed: objective (4 segments), Compare, Layers, Measure,
-    // View controls, Numbers = 9 buttons / 6 widgets (was 11 / 7 with modes and runs on the bar).
+    // digital zoom, View controls, Numbers = 12 buttons / 7 widgets.
     const budget = controlBudget(rootEl);
-    assert.equal(budget.buttons, 9, budget.list.map(el => el.textContent.trim()).join(' | '));
-    assert.equal(budget.widgets, 6);
+    assert.equal(budget.buttons, 12, budget.list.map(el => el.textContent.trim()).join(' | '));
+    assert.equal(budget.widgets, 7);
     assert.doesNotMatch(visibleText(rootEl), ENGINE_WORDS);
     // Swipe from the menu: one canvas and a split slider; the menu closes on the choice.
     menuBtn.click();
@@ -509,7 +509,7 @@ test('mount: one Compare menu (two runs only) holds side by side / swipe and the
     assert.equal(menuBtn.textContent, 'Compare: swipe');
     assert.equal(app.querySelectorAll('canvas').length, 1);
     assert.equal(app.querySelector('[data-labm-split-wrap]').hidden, false);
-    assert.equal(controlBudget(rootEl).buttons, 10, 'the split slider while swiping');
+    assert.equal(controlBudget(rootEl).buttons, 13, 'the split slider while swiping');
     assert.ok(app.querySelector('[data-labm-compare-contrast]'), 'the contrast line shows while swiping too');
     await sleep(200);
     const compareLive = app.querySelector('[aria-live="polite"]').textContent;
@@ -528,7 +528,7 @@ test('mount: one Compare menu (two runs only) holds side by side / swipe and the
     assert.equal(app.querySelector('[data-labm-side="0"]').getAttribute('aria-pressed'), 'true');
     assert.equal(app.querySelector('[data-labm-compare-mode="swipe"]').getAttribute('aria-pressed'), 'false');
     assert.equal(section.hidden, true);
-    assert.equal(controlBudget(rootEl).buttons, 9);
+    assert.equal(controlBudget(rootEl).buttons, 12);
     menuBtn.click();
     app.querySelector('[data-labm-side="1"]').click();
     assert.equal(handle.state().active, 1);
@@ -967,11 +967,11 @@ test('mount: pans, zooms and objectives announce a short delta; view changes ann
     await sleep(150);
     assert.equal(handle.state().cx, 0);
     assert.equal(delta.textContent, 'Edge of the field, no further pan; centre 0% / 50%');
-    // The buttons moved into View controls and still work.
+    // Digital zoom is directly accessible in the toolbar.
     app.querySelector('[data-labm-view-controls] [data-labm-pan="down"]').click();
     await sleep(150);
     assert.match(delta.textContent, /^Panned down; centre 0% \/ 5[1-9]%$/, delta.textContent);
-    app.querySelector('[data-labm-view-controls] [data-labm-zoom="in"]').click();
+    app.querySelector('.labm-toolbar [data-labm-zoom="in"]').click();
     await sleep(150);
     assert.equal(delta.textContent, 'Zoom 1.25x');
     assert.equal(full.textContent, fullText, 'zooms and objective keys do not write the summary region');
@@ -4614,14 +4614,15 @@ test('REF-micro-10: the objective buttons and Layers hide in the real view and c
   }
 });
 
-test('REF-micro-11: pan and zoom on the photo: Ctrl + wheel zooms about the pointer, a drag pans within the clamp, the photo never leaves the box empty, "Reset view" appears once moved and resets; a pinch zooms; a cancelled gesture puts the view back', () => {
+test('REF-micro-11: pan and zoom on the photo: Ctrl + wheel zooms about the pointer, a drag pans within the clamp, the photo never leaves the box empty, the toolbar reports the zoom and resets; a pinch zooms; a cancelled gesture puts the view back', () => {
   const { w, M, lab, app, close } = harness({ library: true });
   try {
     const handle = mountReal(M, lab, app),
       box = photoOf(app),
       img = () => app.querySelector('[data-labm-photo-img]'),
-      reset = () => app.querySelector('[data-labm-photo-reset]');
-    assert.equal(reset().hidden, true, 'nothing to reset yet');
+      reset = () => app.querySelector('.labm-toolbar [data-labm-zoom="reset"]'),
+      factor = () => reset().querySelector('[data-labm-factor]').textContent;
+    assert.equal(factor(), '100%');
     assert.equal(img().style.transform, 'translate(0%, 0%) scale(1)');
     // A plain wheel scrolls the page; Ctrl / ⌘ + wheel zooms.
     const plain = new w.WheelEvent('wheel', { deltaY: -100, bubbles: true, cancelable: true });
@@ -4641,14 +4642,14 @@ test('REF-micro-11: pan and zoom on the photo: Ctrl + wheel zooms about the poin
     assert.ok(Math.abs(handle.state().photo.zoom - 1.1) < 1e-9);
     assert.deepEqual([handle.state().photo.ox, handle.state().photo.oy], [0, 0], 'zoomed about the top-left pointer');
     assert.equal(img().style.transform, 'translate(0%, 0%) scale(1.1)');
-    assert.equal(reset().hidden, false, 'Reset view once moved');
-    assert.equal(reset().textContent, 'Reset view');
+    assert.equal(factor(), '110%');
+    assert.match(reset().textContent, /Reset view/);
     assert.ok(!reset().closest('[data-labm-photo]'), 'the link sits beside the photo, not over it');
     // Zoom out below 1 is refused (the box would show an empty strip).
     for (let i = 0; i < 5; i++)
       box.dispatchEvent(new w.WheelEvent('wheel', { deltaY: 100, ctrlKey: true, bubbles: true, cancelable: true }));
     assert.equal(handle.state().photo.zoom, 1);
-    assert.equal(reset().hidden, true);
+    assert.equal(factor(), '100%');
     // A drag at zoom 2 pans; the clamp stops at the photo's edge (ox, oy ≤ 1 - 1/zoom).
     app.querySelector('[data-labm-zoom="in"]').click();
     app.querySelector('[data-labm-zoom="in"]').click();
@@ -4683,7 +4684,7 @@ test('REF-micro-11: pan and zoom on the photo: Ctrl + wheel zooms about the poin
     // Reset view.
     reset().click();
     assert.deepEqual({ ...handle.state().photo }, { zoom: 1, ox: 0, oy: 0 });
-    assert.equal(reset().hidden, true);
+    assert.equal(factor(), '100%');
     // Pinch (Drag to pan on): two fingers spreading zoom in; closing zoom out, never below 1.
     app.querySelector('[data-labm-touch-pan]').click();
     const finger = (type, id, x, y) =>
