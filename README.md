@@ -80,18 +80,21 @@ retention, recovery downloads).
 
 ### Alzheimer's Histology Lab
 
-`/lab` is an illustrative teaching simulator for the modified Bielschowsky silver stain, open since
-2.36.0-beta.1 (its activities, experiment designer and report stay off unless `window.LAB_FLAGS` turns them on). `silver-lab-core.js` is the pure engine (a
-modified Bielschowsky silver stain as a schematic ordinal model; every effect traces to a rule in
-`data/lab/rules.json` whose claims trace to `data/lab/sources.json`), `lab.js` the section shell,
-`lab-microscope.js` the 2D viewer and `lab-notebook.js` the experiment designer and evidence
-notebook; all load through `SECTION_SCRIPTS.lab`. Content lives in `data/lab/*.json` and is linted
-by `scripts/check-lab-content.cjs`. The optional 3D bench is the only ES-module code in the app:
-`lab-3d/*.js` imports the vendored three.js (`assets/three/`) through the import map in
-`index.html`, and `lab.js` `import()`s it after a WebGL2 check; list mode has the same steps
-without it. Saved work lives under `cs-lab-state-v1`. Every simulated output is labeled
-illustrative, not a measurement. The lab has no offline pack. Real reference slides in `assets/lab/reference/` are CC BY panels
-credited in `ATTRIBUTION.md` there.
+The lab at `/lab` offers two guided copper–peroxide–silver tutorials, CPS I and CPS II.
+The route names are `/lab?view=cps-i` and `/lab?view=cps-ii`. Older lab addresses show the
+tutorial selector. The two nine-step sequences in `lab-cps-steps.js` follow the course outline
+and Velasco (1992), p. 456. The shell in `lab-cps.js` stores separate progress and field notes
+under `cs-lab-cps-v1`. The earlier silver simulator and its `cs-lab-state-v1` records remain
+separate and are never loaded by the CPS tutorials.
+
+The optional 3D scene in `lab-3d/cps-bench.js` uses the vendored Three.js import map. An
+interactive 2D view and keyboard controls cover every placement. `lab-3d/cps-field.js`
+draws illustrative fields for the development exercise and `lab-cps-hunt.js`. Contrast settings
+are teaching cues on a simulated slide. `lab-cps-atlas.js` shows six original Cortex teaching
+illustrations based on Velasco’s findings, with interactive markers and a stain switch for
+the matched views in Figure 5. Rebuild the pairs with `node scripts/cps-plates/render.mjs`.
+See [artwork and citation notes](assets/lab/cps-atlas/ATTRIBUTION.md). Run `node scripts/run-browser-tests.mjs smoke-lab`
+to exercise the guided lab. The lab has no offline pack.
 
 ## Development
 

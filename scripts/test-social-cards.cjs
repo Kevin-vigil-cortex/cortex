@@ -152,7 +152,10 @@ test('each main area is served its own card, title and address', () => {
   assert.match(meta(read('dat.html'), 'property', 'og:title'), /^DAT preparation/);
   assert.match(meta(read('neuro.html'), 'property', 'og:title'), /^Neuroengineering/);
   assert.match(meta(read('lab.html'), 'property', 'og:title'), /Histology Lab/);
-  assert.match(meta(read('lab.html'), 'property', 'og:description'), /Bielschowsky/);
+  const lab = meta(read('lab.html'), 'property', 'og:description');
+  assert.match(lab, /CPS I and CPS II/);
+  assert.match(lab, /guided/);
+  assert.doesNotMatch(lab, /Bielschowsky|free bench/i);
 });
 
 test('the catalog page names every open course', async () => {

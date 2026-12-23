@@ -206,7 +206,7 @@ const SECTION_SCRIPTS = {
   academy: [
     'study-storage.js?v=6',
     'academy-today.js?v=12',
-    'study-backup.js?v=17',
+    'study-backup.js?v=18',
     'academy-storage.js?v=5',
     'academy-portfolio-core.js?v=5',
     'academy-portfolio.js?v=4',
@@ -269,9 +269,13 @@ const SECTION_SCRIPTS = {
     'neuro-instruments.js?v=1',
     'neuro.js?v=50',
   ],
-  // silver-lab-core.js loads before lab.js so the shell can normalize saved state at parse time;
-  // lab.js declares window.CortexLab so the later lab modules can register on it when they load.
-  lab: ['study-storage.js?v=6', 'silver-lab-core.js?v=1', 'lab.js?v=9', 'lab-microscope.js?v=4', 'lab-notebook.js?v=3'],
+  lab: [
+    'study-storage.js?v=6',
+    'lab-cps-steps.js?v=1',
+    'lab-cps-atlas.js?v=2',
+    'lab-cps-hunt.js?v=2',
+    'lab-cps.js?v=2',
+  ],
 };
 const _scriptLoads = {};
 function loadScript(src) {
@@ -923,7 +927,7 @@ function topbar(active) {
                 ${sectionMenuTag('reference')}
               </button>
               <button class="menuitem${menuActive('lab')}" data-go="lab"${menuCurrent('lab')}>
-                <span class="mi-copy"><span class="mi-name">Histology lab</span><span class="mi-desc">Silver stain practice bench</span></span>
+                <span class="mi-copy"><span class="mi-name">Histology lab</span><span class="mi-desc">Guided CPS I and CPS II</span></span>
                 ${sectionMenuTag('lab')}
               </button>
             </section>

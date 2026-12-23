@@ -105,7 +105,8 @@ for (const viewport of viewports) {
   await page.click('[data-menu="explore"]');
   await page.click('#explore-panel [data-go="lab"]');
   await page.waitForURL(url => url.pathname === '/lab');
-  await page.waitForSelector('#lab-enter');
+  await page.waitForSelector('.cps-routes [data-route="I"]');
+  await page.waitForSelector('.cps-routes [data-route="II"]');
   if (await page.locator('main.comingsoon').count()) fail('lab shows a gate', 'comingsoon');
   record.labOpen = true;
   // Neuroengineering is open: the navigation opens its home, never a gate.

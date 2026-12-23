@@ -4,7 +4,8 @@
 /og-v5.jpg        /og/home-1.jpg      301
 /og-clinical.jpg  /og/clinical-2.jpg  301
 /og-neuro-2.jpg   /og/neuro-1.jpg     301
-/og-lab.jpg       /og/lab-1.jpg       301
+/og-lab.jpg       /og/lab-2.jpg       301
+/og/lab-1.jpg       /og/lab-2.jpg       301
 # A redrawn card gets a new file name; the one it replaces still answers.
 /og/clinical-1.jpg  /og/clinical-2.jpg  301
 

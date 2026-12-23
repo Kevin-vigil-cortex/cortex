@@ -38,6 +38,7 @@
     'cs-ekg',
     'cs-genetics',
     'cs-lab-state-v1',
+    'cs-lab-cps-v1',
     'cs-labs',
     'cs-ltl-progress-v1',
     'cs-mcat-course-v1',
