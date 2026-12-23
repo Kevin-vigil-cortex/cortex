@@ -3555,7 +3555,7 @@ async function renderAnatomy() {
     return;
   }
   const params = new URLSearchParams(location.search);
-  if (SYSTEMS[params.get('system')]) anatSystem = params.get('system');
+  if (Object.hasOwn(SYSTEMS, params.get('system'))) anatSystem = params.get('system');
   if (['explore', 'find', 'name'].includes(params.get('mode'))) anatMode = params.get('mode');
   let atlasError = false;
   try {
@@ -3564,7 +3564,7 @@ async function renderAnatomy() {
     atlasError = true;
   }
   if (location.pathname !== '/anatomy' || location.pathname + location.search !== requestedUrl) return;
-  if (VIEWS[params.get('region')] && !atlasError) return startAnat(params.get('region'), anatMode);
+  if (Object.hasOwn(VIEWS, params.get('region')) && !atlasError) return startAnat(params.get('region'), anatMode);
 
   const sys = SYSTEMS[anatSystem];
   const root = el(`<div></div>`);

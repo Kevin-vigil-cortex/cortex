@@ -53,7 +53,7 @@
       description: 'Meet a patient, ask and examine, make each call with one tap, and see how it held up.',
       audience: 'Learners with introductory clinical knowledge.',
       prerequisites: 'Basic physiology and medical terminology.',
-      scope: '18 Clinical Shift cases across 3 rotations, plus the separately labeled classic case bank.',
+      scope: '87 Clinical Shift patients across 26 rotations, plus the separately labeled classic case bank.',
       time: 'One simulated encounter at a time',
       action: 'Explore clinical cases',
       kind: 'Clinical reasoning',

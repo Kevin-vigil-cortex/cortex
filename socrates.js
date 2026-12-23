@@ -140,7 +140,8 @@ async function loadLearnCourses() {
   }
   LTL.tracks = d.tracks;
   LTL.sources = d.sources || [];
-  LTL.byId = Object.fromEntries(LTL.tracks.map(track => [track.id, track]));
+  // No prototype: a track id from the address must only ever match a real track.
+  LTL.byId = Object.assign(Object.create(null), Object.fromEntries(LTL.tracks.map(track => [track.id, track])));
   LTL.sourceById = Object.fromEntries(LTL.sources.map(source => [source.id, source]));
   LTL.loaded = true;
 }

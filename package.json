@@ -3,7 +3,7 @@
   "private": true,
   "description": "Cortex Medical Academy: a static, no-build study site (MCAT, clinical scenarios, anatomy, medicine, neuroengineering).",
   "homepage": "https://cortexmedical.academy",
-  "repository": "github:deadshot4444-blip/cortex",
+  "repository": "github:Kevin-vigil-cortex/cortex",
   "license": "UNLICENSED",
   "engines": {
     "node": ">=20"
