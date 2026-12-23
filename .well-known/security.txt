@@ -1,6 +1,6 @@
 # Found a security problem with Cortex Medical Academy? Please tell us before telling anyone
 # else, and give us a chance to fix it. Reports are read by the person who runs the site.
-Contact: mailto:cortexmedical.academy.support@gmail.com
+Contact: mailto:kevin@cortexmedical.academy
 Expires: 2027-11-01T00:00:00.000Z
 Preferred-Languages: en
 Canonical: https://cortexmedical.academy/.well-known/security.txt

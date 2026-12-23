@@ -1270,7 +1270,7 @@ async function renderNeuro() {
 // Plain-language policy. Every statement here describes something the code or a provider
 // actually does; update it in the same change as any new data flow (supabase/README.md).
 const PRIVACY_UPDATED = 'December 4, 2026';
-const SUPPORT_EMAIL = 'cortexmedical.academy.support@gmail.com';
+const SUPPORT_EMAIL = 'kevin@cortexmedical.academy';
 function renderPrivacy() {
   stopTimer();
   session = null;
@@ -1375,7 +1375,7 @@ function siteFooter() {
         <button class="sf-link sf-utsa">UTSA Access</button>
         <button class="sf-link" data-go="updates">What&rsquo;s new</button>
         <button class="sf-link sf-suggest">Suggest a feature</button>
-        <a class="sf-link" href="mailto:cortexmedical.academy.support@gmail.com">Contact</a>
+        <a class="sf-link" href="mailto:kevin@cortexmedical.academy">Contact</a>
         <button class="sf-link" data-go="privacy">Privacy</button>
       </nav>
     </div>
@@ -1408,7 +1408,7 @@ function openFeedback() {
         <button class="btn btn-solid" id="fb-send">Send</button>
       </div>
       <div class="fbmodal-status" id="fb-status"></div>
-      <p class="fbmodal-mail">Or email us: <a href="mailto:cortexmedical.academy.support@gmail.com">cortexmedical.academy.support@gmail.com</a></p>
+      <p class="fbmodal-mail">Or email us: <a href="mailto:kevin@cortexmedical.academy">kevin@cortexmedical.academy</a></p>
     </div>
   </div>`);
   const close = () => {

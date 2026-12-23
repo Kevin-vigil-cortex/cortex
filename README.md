@@ -184,8 +184,8 @@ what their browsers run:
   still go through a pull request and its Netlify preview; that part is practice, not
   something the ruleset enforces.
 - GitHub secret scanning with push protection, so a pasted key is refused before it is public.
-- DNS that says the domain sends no email (an SPF record of `-all` and a DMARC record of
-  `p=reject`). Read "Email sender" in `supabase/README.md` before changing how the site
+- DNS that lets only Google Workspace send email for the domain (SPF
+  `include:_spf.google.com`, a DKIM record at `google._domainkey`, and DMARC `p=reject`). Read "Email sender" in `supabase/README.md` before changing how the site
   sends mail.
 - The Supabase sign-in and database settings listed in `supabase/README.md`.
 
@@ -197,4 +197,4 @@ saved code with a pass flag); use a compatible candidate or a forward repair. Be
 restoring data, retain both the incident copy and the reviewed replacement, and never
 clear storage as a rollback shortcut.
 
-Contact: cortexmedical.academy.support@gmail.com
+Contact: kevin@cortexmedical.academy

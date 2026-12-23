@@ -136,11 +136,11 @@ change to sign-in:
   incoming connections" is a second lock for the day that port is reopened; switching it
   restarts the database, so choose a quiet moment.
 - **Email sender.** The project sends through Supabase's built-in mailer, not from this
-  domain, so the domain's DNS (Netlify DNS) says it sends no mail at all: a TXT record
-  `v=spf1 -all` and a `_dmarc` TXT record `v=DMARC1; p=reject; sp=reject`. That stops anyone
-  forging mail from `cortexmedical.academy`. Before giving the project a custom SMTP sender on
-  this domain, change those two records to admit that sender, or the site's own confirmation
-  and reset emails will be rejected.
+  domain. Only Google Workspace (the kevin@ mailbox) may send as `cortexmedical.academy`, so
+  Netlify DNS has the TXT records `v=spf1 include:_spf.google.com ~all`, a DKIM key at
+  `google._domainkey`, and `_dmarc` `v=DMARC1; p=reject; sp=reject`. That tells mail services
+  to reject forged mail. Before giving the project a custom SMTP sender on this domain, add
+  that sender to SPF and DKIM, or the site's own confirmation and reset emails will be rejected.
 - **Database → Policies.** "Automatically enable Row Level Security on new tables" set up.
 - **Advisors → Security.** It lists any table without row-level security.
 - **Account.** Two-step sign-in on whatever signs in to Supabase (today a GitHub account); it
