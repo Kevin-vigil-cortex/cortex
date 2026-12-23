@@ -84,8 +84,10 @@ The lab at `/lab` offers two guided copper–peroxide–silver tutorials, CPS I 
 The route names are `/lab?view=cps-i` and `/lab?view=cps-ii`. Older lab addresses show the
 tutorial selector. The two nine-step sequences in `lab-cps-steps.js` follow the course outline
 and Velasco (1992), p. 456. The shell in `lab-cps.js` stores separate progress and field notes
-under `cs-lab-cps-v1`. The earlier silver simulator and its `cs-lab-state-v1` records remain
-separate and are never loaded by the CPS tutorials.
+under `cs-lab-cps-v1`. The earlier silver simulator was removed in December 2026 (its code is
+in git history); saved `cs-lab-state-v1` records are kept, and stay in study backups, but nothing reads
+them. `data/lab/` and `assets/lab/reference/` hold its written content and tissue photographs, which no
+page loads at present.
 
 The optional 3D scene in `lab-3d/cps-bench.js` uses the vendored Three.js import map. An
 interactive 2D view and keyboard controls cover every placement. `lab-3d/cps-field.js`

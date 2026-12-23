@@ -27,7 +27,7 @@ CC BY 4.0 (attribution); leader lines were removed via image processing and inpa
 
 ## Lab reference slides (assets/lab/reference/)
 
-Cropped panels of CC BY figures (real Bielschowsky-stained human brain tissue), credited under each picture in the histology lab. Full list, licenses and changes: `assets/lab/reference/ATTRIBUTION.md`.
+Cropped panels of CC BY figures (real Bielschowsky-stained human brain tissue), kept from the earlier histology lab and not shown on the site at present. Full list, licenses and changes: `assets/lab/reference/ATTRIBUTION.md`.
 
 | File(s) | Source | License |
 |------|--------|---------|

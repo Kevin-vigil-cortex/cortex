@@ -80,7 +80,7 @@ export default [
   },
   {
     // Lab 3D bench: ES modules reached through the import map in index.html and import() from
-    // lab.js. Vendored three.js lives under assets/, which the top-level ignores already skip.
+    // lab-cps.js. Vendored three.js lives under assets/, which the top-level ignores already skip.
     files: ['lab-3d/**/*.js'],
     languageOptions: {
       ecmaVersion: 2024,
