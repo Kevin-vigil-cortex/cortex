@@ -93,7 +93,11 @@ async function journey(width, height, method, flat = false) {
     assert.equal(await q('.cps-moves .is-next').getAttribute('data-pick'), '0');
     if (flat) await click('.cps-flat .is-next');
     else {
-      const box = await q('[data-board] canvas').boundingBox();
+      // Choosing the last action can scroll the 3D bench above a phone's viewport.
+      const canvas = q('[data-board] canvas');
+      await canvas.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      const box = await canvas.boundingBox();
+      assert.ok(box.y >= 0 && box.y + box.height <= height, 'bench is on screen');
       const x = box.x + box.width * 0.36,
         y = box.y + box.height * 0.5;
       if (mobile) await page.touchscreen.tap(x, y);

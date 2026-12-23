@@ -45,7 +45,10 @@ for (const viewport of viewports) {
     if (/\/(reference|performance-drugs|ekg)\.js(?:\?|$)/.test(request.url())) medicineAssets.push(request.url());
     if (/\/(socrates\.js|data\/learn-to-learn\.json)(?:\?|$)/.test(request.url())) learnAssets.push(request.url());
   });
-  await page.addInitScript(version => localStorage.setItem('cs-seen-ver', version), APP_VERSION);
+  // Only seed the app. Netlify can inject a sandboxed preview frame with no storage access.
+  await page.addInitScript(version => {
+    if (window === window.top) localStorage.setItem('cs-seen-ver', version);
+  }, APP_VERSION);
 
   const assertNoOverflow = async label => {
     const overflow = await page.evaluate(() => Math.max(0, document.documentElement.scrollWidth - innerWidth));
