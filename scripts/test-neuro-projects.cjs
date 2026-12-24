@@ -43,7 +43,7 @@ const passed = project => ({
   })),
 });
 
-test('all six reference implementations pass the 38 documented input cases in CPython', async () => {
+test('all six reference implementations pass the 42 documented input cases in CPython', async () => {
   assert.equal(projects.length, 6);
   let checks = 0;
   for (const project of projects) {
@@ -55,7 +55,7 @@ test('all six reference implementations pass the 38 documented input cases in CP
     checks += result.cases.length;
     assert.equal((await evaluate(project.starter, project)).passed, false, 'An unimplemented starter cannot pass');
   }
-  assert.equal(checks, 38);
+  assert.equal(checks, 42);
 });
 test('plausible wrong algorithms fail beyond the original example', async () => {
   const mutants = [
@@ -122,7 +122,7 @@ test('independent numerical checks verify sample duration, grouping, baseline ed
   );
   const distance = (row, center) => row.reduce((s, x, j) => s + (x - center[j]) ** 2, 0);
   assert.deepEqual(
-    heldout.map(row => (distance(row, centers[1]) <= distance(row, centers[0]) ? 1 : -1)),
+    heldout.map(row => (distance(row, centers[1]) < distance(row, centers[0]) ? 1 : -1)),
     decoder.expected.test_predictions
   );
 });
@@ -153,16 +153,29 @@ test('delayed cursor outputs obey the recurrence, saturation and complete capsto
     [2, 2],
     [1, 3],
   ]);
-  assert.deepEqual(output.predictions, [-1, 1, 1, 1]);
+  assert.deepEqual(output.predictions, [-1, 1, 0, 1]);
   assert.equal(output.positions.length, settings.test_trials.length * settings.hold_steps + 1);
   assert.ok(!Object.hasOwn(settings, 'test_labels'));
   assert.ok(!Object.hasOwn(settings, 'testLabels'));
-  output.predictions.forEach((prediction, i) =>
-    assert.deepEqual(
-      output.targets.slice(i * settings.hold_steps, (i + 1) * settings.hold_steps),
-      Array(settings.hold_steps).fill(prediction)
-    )
+  // A score inside the margin or on its edge is a 0, and a 0 leaves the target where it was.
+  for (const { args, expected } of projects[5].checks.cases.filter(c => !c.raises)) {
+    const { margin, hold_steps: hold } = args[0];
+    let target = 0;
+    expected.predictions.forEach((prediction, i) => {
+      const [a, b] = expected.test_features[i],
+        score = expected.weights[0] * a + expected.weights[1] * b + expected.bias;
+      assert.equal(prediction, Math.abs(score) <= margin ? 0 : Math.sign(score));
+      target = prediction || target;
+      assert.deepEqual(expected.targets.slice(i * hold, (i + 1) * hold), Array(hold).fill(target));
+    });
+  }
+  const [silent, edge, dead] = projects[5].checks.cases.slice(2, 5);
+  assert.ok(
+    silent.expected.positions.every(position => position === 0),
+    'Without spikes the cursor never moves'
   );
+  assert.deepEqual(edge.expected.predictions, [-1, 0, 0, 1]);
+  assert.deepEqual(dead.expected.predictions, [1, 1, 1], 'A margin does not catch a dead channel');
 });
 test('project completion freezes the prediction, code result and memo without changing legacy records', () => {
   const original = clone(projects[0]),
@@ -342,8 +355,11 @@ test('the numbers in the project texts are the numbers in the data', () => {
   assert.equal(line.weights[0] * 3 + line.weights[1] * 3 + line.bias, 0);
   assert.deepEqual(decoder.preview.test[2], [3, 3]);
   assert.equal(decoder.preview.testLabels[2], -1);
-  assert.equal(line.test_predictions[2], 1);
+  assert.equal(line.test_predictions[2], -1, 'A tie is not above 0, as in the units');
   says(decoder.look.answer, '(3, 3)', 'exactly on the line');
+  // The lower end of the exact 95% interval for 4 of 4.
+  assert.equal((0.025 ** (1 / 4)).toFixed(2), '0.40');
+  says(decoder.look.answer, '40%');
   // How far the cursor shoots past the first target, for 80, 0 and 150 ms.
   const past = cursor.checks.cases.slice(0, 3).map(c => Math.max(...c.expected.positions.slice(5, 61)) - 1);
   assert.deepEqual(
@@ -352,7 +368,8 @@ test('the numbers in the project texts are the numbers in the data', () => {
   );
   says(cursor.look.answer, '9 %', '37 %');
   assert.ok(cursor.sources.length >= 3);
-  assert.deepEqual(capstone.checks.cases[0].expected.predictions, [-1, 1, 1, 1]);
+  assert.deepEqual(capstone.checks.cases[0].expected.predictions, [-1, 1, 0, 1]);
+  says(capstone.modelMemo.result, '3 of 4', 'Trial 3');
   assert.deepEqual(capstone.preview.testLabels, [-1, 1, -1, 1]);
 });
 test('runs from the first edition stay valid, finished or not, and an unfinished one can be set aside', () => {

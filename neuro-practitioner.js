@@ -308,16 +308,20 @@ function projectDifference(want, got, place = '') {
   return `${place || 'The result'} is ${show(got)}, and ${show(want)} is expected.`;
 }
 // What went wrong in one case, in one sentence, with the line of the student's code if Python named one.
-function projectCaseSay(item, spec, draft) {
+function projectCaseSay(p, spec, item, draft) {
   const failed = /^[A-Za-z_]\w*(?:Error|Exception)\b/.test(item.actual),
     source = item.line && draft.split('\n')[item.line - 1]?.trim(),
-    where = source ? ` It happened in line ${item.line}: ${source}` : '';
+    where = source ? ` It happened in line ${item.line}: ${source}` : '',
+    lesson = { solution: p.solution, checks: { cases: [spec] } };
   if (/Output limit reached/.test(item.actual))
     return 'Your code prints more than the output can hold. Print fewer lines, or take the print lines out, and check again.';
-  if (spec.raises) return neuroCaseAdvice(item);
-  if (failed) return (neuroPythonPlain(item.actual) || 'Python stopped inside your function.') + where;
-  if (item.actual === 'None' || item.argsPreserved === false) return neuroCaseAdvice(item);
-  const text = Object.hasOwn(item, 'value') ? projectDifference(spec.expected, item.value) : neuroCaseAdvice(item);
+  if (spec.raises) return neuroCaseAdvice(item, draft, lesson);
+  if (failed)
+    return (neuroPythonPlain(item.actual, source || '', p.solution) || 'Python stopped inside your function.') + where;
+  if (item.actual === 'None' || item.argsPreserved === false) return neuroCaseAdvice(item, draft, lesson);
+  const text = Object.hasOwn(item, 'value')
+    ? projectDifference(spec.expected, item.value)
+    : neuroCaseAdvice(item, draft, lesson);
   if (text) return text;
   if (/\bnan\b/.test(item.actual))
     return 'Your result contains nan, which means "not a number". NumPy gives it when there is nothing to average.';
@@ -377,7 +381,7 @@ function projectLines({ title, description, source, lines, xLabel, yLabel, step,
   );
 }
 // Training and held-out points, the student's line between the two sides, and a ring around every wrong one.
-function projectPoints({ title, description, source, points, weights, bias, xLabel, yLabel }) {
+function projectPoints({ title, description, source, points, weights, bias, margin = 0, xLabel, yLabel }) {
   const range = key => {
       const values = points.map(point => point[key]);
       return [Math.floor(Math.min(...values) - 0.5), Math.ceil(Math.max(...values) + 0.5)];
@@ -391,7 +395,15 @@ function projectPoints({ title, description, source, points, weights, bias, xLab
   const mid = [(x0 + x1) / 2, (y0 + y1) / 2],
     off = size ? (a * mid[0] + b * mid[1] + bias) / size : 0,
     foot = [mid[0] - a * off, mid[1] - b * off],
-    far = (100 * (x1 - x0 + y1 - y0)) / (Math.sqrt(size) || 1);
+    far = (100 * (x1 - x0 + y1 - y0)) / (Math.sqrt(size) || 1),
+    wide = size ? margin / size : 0;
+  // The strip in which the score stays inside the margin runs along the line on both sides.
+  const strip = [
+    [1, 1],
+    [1, -1],
+    [-1, -1],
+    [-1, 1],
+  ].map(([side, end]) => [foot[0] + side * a * wide - end * b * far, foot[1] + side * b * wide + end * a * far]);
   const draw = ({ W, L, R, tick, name }) => {
     const x = value => L + ((value - x0) / (x1 - x0)) * (R - 10 - L),
       clip = `neuro-fig-clip-${++neuroFigureCount}`,
@@ -422,7 +434,7 @@ function projectPoints({ title, description, source, points, weights, bias, xLab
         shape = point.held
           ? `<rect x="${cx - 5.5}" y="${cy - 5.5}" width="11" height="11"`
           : `<circle cx="${cx}" cy="${cy}" r="6"`;
-      return `<g class="nx-point is-${point.label > 0 ? 'plus' : 'minus'}${point.wrong ? ' is-wrong' : ''}">${point.wrong ? `<circle class="nx-point-ring" cx="${cx}" cy="${cy}" r="12"/>` : ''}${shape}/><title>${esc(`${point.held ? 'Held-out' : 'Training'} point ${point.name || ''} (${neuroNumber(point.x)}, ${neuroNumber(point.y)}), label ${point.label > 0 ? '+1' : '-1'}${point.wrong ? ', predicted wrongly' : ''}`)}</title>${point.name ? `<text class="neuro-fig-text" font-size="13" x="${nx}" y="${ny + 5}" text-anchor="middle">${esc(point.name)}</text>` : ''}</g>`;
+      return `<g class="nx-point is-${point.label > 0 ? 'plus' : 'minus'}${point.wrong ? ' is-wrong' : ''}">${point.wrong ? `<circle class="nx-point-ring" cx="${cx}" cy="${cy}" r="12"/>` : ''}${shape}/><title>${esc(`${point.held ? 'Held-out' : 'Training'} point ${point.name || ''} (${neuroNumber(point.x)}, ${neuroNumber(point.y)}), label ${point.label > 0 ? '+1' : '-1'}${point.wrong ? ', predicted wrongly' : point.unsure ? ', unsure' : ''}`)}</title>${point.name ? `<text class="neuro-fig-text" font-size="13" x="${nx}" y="${ny + 5}" text-anchor="middle">${esc(point.name)}</text>` : ''}</g>`;
     });
     return `<svg viewBox="0 0 ${W} 245" role="img" aria-label="${esc(title)}: ${esc(xLabel)} against ${esc(yLabel)}">
       <title>${esc(title)}</title><desc>${esc(description)}</desc>
@@ -431,14 +443,14 @@ function projectPoints({ title, description, source, points, weights, bias, xLab
       <g class="neuro-fig-text" font-size="13"><text x="${L}" y="210">${x0}</text><text x="${R - 10}" y="210" text-anchor="end">${x1}</text>
         <text x="${tick}" y="194" text-anchor="end">${y0}</text><text x="${tick}" y="38" text-anchor="end">${y1}</text>
         <text x="${(L + R - 10) / 2}" y="237" text-anchor="middle">${esc(xLabel)}</text>${neuroYLabel({ name }, 110, yLabel)}</g>
-      ${size ? `<g clip-path="url(#${clip})"><line class="neuro-series-threshold" x1="${x(foot[0] - b * far)}" y1="${y(foot[1] + a * far)}" x2="${x(foot[0] + b * far)}" y2="${y(foot[1] - a * far)}" stroke-width="2" stroke-dasharray="6 4"/></g>` : ''}
+      ${size ? `<g clip-path="url(#${clip})">${wide ? `<polygon class="neuro-fig-band" points="${strip.map(([px, py]) => `${x(px)},${y(py)}`).join(' ')}"/>` : ''}<line class="neuro-series-threshold" x1="${x(foot[0] - b * far)}" y1="${y(foot[1] + a * far)}" x2="${x(foot[0] + b * far)}" y2="${y(foot[1] - a * far)}" stroke-width="2" stroke-dasharray="6 4"/></g>` : ''}
       ${marks.join('')}</svg>`;
   };
   const wrong = points.some(point => point.wrong);
   return neuroFigureFrame(
     { title, description, source },
     draw,
-    `<p>Circles: training points. Squares: held-out points. Filled: label +1. Hollow: label -1.${size ? ' Dashed amber line: your decoder, where the score is 0.' : ''}${wrong ? ' Red ring: your prediction is wrong there.' : ''}</p>`,
+    `<p>Circles: training points. Squares: held-out points. Filled: label +1. Hollow: label -1.${size ? ' Dashed amber line: your decoder, where the score is 0.' : ''}${wide ? ' Shaded strip: the margin, where the answer is unsure.' : ''}${wrong ? ' Red ring: your prediction is wrong there.' : ''}</p>`,
     ''
   );
 }
@@ -452,13 +464,18 @@ function projectJump(positions, from, to, start, target, dt) {
   return { past: Math.max(0, past) / size, settled: settled < part.length ? settled * dt : null };
 }
 const projectPercent = share => `${Math.round(100 * share)} %`;
-const projectSigned = value => (value > 0 ? '+1' : value < 0 ? '-1' : '?');
+const projectSigned = value => (value > 0 ? '+1' : value < 0 ? '-1' : value === 0 ? '0' : '?');
 function projectDecoded(points, value) {
   const score = point => value.weights[0] * point.x + value.weights[1] * point.y + value.bias;
-  return points.map(point => ({ ...point, score: score(point), wrong: point.called !== point.label }));
+  return points.map(point => ({
+    ...point,
+    score: score(point),
+    unsure: point.called === 0,
+    wrong: point.called !== 0 && point.called !== point.label,
+  }));
 }
 const projectVerdict = point =>
-  point.wrong ? (projectSame(point.score, 0) ? 'wrong, exactly on the line' : 'wrong') : 'right';
+  `${point.unsure ? 'unsure' : point.wrong ? 'wrong' : 'right'}${projectSame(point.score, 0) ? ', exactly on the line' : ''}`;
 /* What a result shows: parts with a title, a picture, a sentence and a table. The page draws them. The
    report prints them without the picture for other people, so the words never say "you". A result of the
    wrong shape has nothing to show and gives an empty list. */
@@ -576,7 +593,7 @@ const PROJECT_FINDINGS = {
         rows.map(([x, y], i) => ({ x, y, label: labels[i], called: called[i], held, name: held ? 'ABCDEFGH'[i] : '' })),
       seen = projectDecoded(points(train, trainLabels, value.train_predictions, false), value),
       held = projectDecoded(points(test, testLabels, value.test_predictions, true), value),
-      right = list => `${list.filter(point => !point.wrong).length} of ${list.length}`;
+      right = list => `${list.filter(point => point.called === point.label).length} of ${list.length}`;
     return [
       {
         title: 'The line and the new points',
@@ -653,31 +670,39 @@ const PROJECT_FINDINGS = {
   },
   pipeline(p, runs) {
     const labels = p.preview.testLabels,
-      trials = p.preview.example.test_trials.length,
       train = p.preview.example.train_labels,
-      whole = ({ value, args }) =>
-        projectSeriesOf(value?.weights, 2) &&
-        Number.isFinite(value.bias) &&
-        projectSeriesOf(value.predictions, trials) &&
-        [value.train_features, value.test_features].every(
-          rows => Array.isArray(rows) && rows.every(row => projectSeriesOf(row, 2))
-        ) &&
-        value.train_features.length === train.length &&
-        value.test_features.length === trials &&
-        projectSeriesOf(value.positions, trials * args[0].hold_steps + 1) &&
-        projectSeriesOf(value.targets, trials * args[0].hold_steps),
-      sessions = runs.filter(whole);
+      whole = ({ value, args: [data] }) => {
+        const trials = data.test_trials.length;
+        return (
+          projectSeriesOf(value?.weights, 2) &&
+          Number.isFinite(value.bias) &&
+          projectSeriesOf(value.predictions, trials) &&
+          [value.train_features, value.test_features].every(
+            rows => Array.isArray(rows) && rows.every(row => projectSeriesOf(row, 2))
+          ) &&
+          value.train_features.length === data.train_trials.length &&
+          value.test_features.length === trials &&
+          projectSeriesOf(value.positions, trials * data.hold_steps + 1) &&
+          projectSeriesOf(value.targets, trials * data.hold_steps)
+        );
+      },
+      sessions = runs.filter(run => !run.raises && whole(run));
     if (!sessions.length || sessions[0] !== runs[0]) return [];
     const { value, args } = sessions[0],
-      { hold_steps: hold, dt } = args[0],
+      { hold_steps: hold, dt, margin = 0 } = args[0],
       points = (rows, truth, called, held) =>
         rows.map(([x, y], i) => ({ x, y, label: truth[i], called: called[i], held, name: held ? String(i + 1) : '' })),
       held = projectDecoded(points(value.test_features, labels, value.predictions, true), value),
-      wrong = held.flatMap((point, i) => (point.wrong ? [i] : []));
+      wrong = held.flatMap((point, i) => (point.wrong ? [i] : [])),
+      unsure = held.flatMap((point, i) => (point.unsure ? [i] : [])),
+      noted = [
+        ...wrong.map(i => [i, 'wrong prediction']),
+        ...unsure.map(i => [i, 'unsure, so the old target stays']),
+      ].sort(([i], [j]) => i - j);
     return [
       {
         title: 'Session 1: from events to decisions',
-        lead: `Test trials right: ${held.length - wrong.length} of ${held.length}. Weights: ${value.weights.map(neuroNumber).join(' and ')}. Bias: ${neuroNumber(value.bias)}.`,
+        lead: `Test trials right: ${held.length - noted.length} of ${held.length}.${unsure.length ? ` Unsure: ${unsure.length}.` : ''} Weights: ${value.weights.map(neuroNumber).join(' and ')}. Bias: ${neuroNumber(value.bias)}.`,
         figure: projectPoints({
           title: 'Event counts and your line',
           source: 'your result',
@@ -685,6 +710,7 @@ const PROJECT_FINDINGS = {
           points: [...points(value.train_features, train, train, false), ...held],
           weights: value.weights,
           bias: value.bias,
+          margin,
           xLabel: 'Events on channel 1',
           yLabel: 'Events on channel 2',
         }),
@@ -701,11 +727,11 @@ const PROJECT_FINDINGS = {
       },
       {
         title: 'All sessions: what the cursor did',
-        lead: 'The cursor follows the predictions, right or wrong.',
+        lead: `The cursor follows the predictions, right or wrong.${margin ? ' A prediction of 0 means unsure: the old target stays.' : ''}`,
         figure: projectLines({
           title: 'Session 1: target and cursor',
           source: 'your result',
-          description: `Each trial holds its target for ${neuroNumber(hold * dt)} s.${wrong.length ? ' Shaded: the cursor follows a wrong prediction.' : ''}`,
+          description: `Each trial holds its target for ${neuroNumber(hold * dt)} s.${noted.length ? ` Shaded: ${noted.map(([i, text]) => `trial ${i + 1} (${text})`).join(', ')}.` : ''}`,
           lines: [
             { label: 'Target from your decoder', kind: 'target', values: value.targets },
             { label: 'Cursor', kind: 'b', values: value.positions },
@@ -714,10 +740,10 @@ const PROJECT_FINDINGS = {
           yLabel: 'Position (cursor units)',
           step: dt,
           ticks: [-1, 0, 1],
-          spans: wrong.map(i => ({
+          spans: noted.map(([i, text]) => ({
             start: i * hold,
             end: (i + 1) * hold,
-            label: `Trial ${i + 1} was decoded wrongly`,
+            label: `Trial ${i + 1}: ${text}`,
           })),
         }),
         head: ['Session', 'Events on channel 1/2, trial by trial', 'Predictions'],
@@ -950,6 +976,7 @@ async function projectEvaluate(p, code, check, options) {
   const result = await neuroCodeEvaluateOJT(projectScript(code, p.checks.function), lesson, options.onStatus, {
     signal: options.signal,
     packages: projectNumpy(code) ? ['numpy'] : [],
+    source: code,
   });
   if (result.cases) {
     // A saved check keeps the results its pictures need and the one that failed first.
@@ -957,17 +984,12 @@ async function projectEvaluate(p, code, check, options) {
     result.cases.forEach((item, i) => {
       if (check && i !== failed && !p.checks.captureResultIndices.includes(i)) delete item.value;
     });
-  } else {
-    const lines = code.split('\n');
-    result.stderr = String(result.stderr || '').replace(/^Line (\d+)(?::.*)?$/m, (_, n) =>
-      lines[n - 1]?.trim() ? `Line ${n}:  ${lines[n - 1].trim()}` : `Line ${n}`
-    );
   }
   delete result.explanation;
   return result;
 }
 // Python that never started says nothing about the code, so it does not count as a check.
-const projectNoPython = result => ['runtime', 'load-timeout', 'unsupported', 'busy'].includes(result.reason);
+const projectNoPython = result => NEURO_PY_NOT_STARTED.includes(result.reason);
 // Why there are no case results, as a headline and one sentence.
 function projectStopSay(result, p) {
   const text = String(result.stderr || '');
@@ -976,7 +998,9 @@ function projectStopSay(result, p) {
       'Python could not start',
       result.reason === 'busy'
         ? 'Another Python run is still active. Wait a moment and try again.'
-        : 'The browser could not load Python. Check your connection and try again. Your code is saved.',
+        : result.reason === 'unsupported'
+          ? 'This browser cannot run Python. You can still write your code here and run it on a computer.'
+          : NEURO_PY_NOT_LOADED,
     ];
   if (result.reason === 'stopped') return ['Stopped', 'You stopped this run. Your code is saved.'];
   if (result.reason === 'timeout')
@@ -1385,7 +1409,7 @@ function projectCaseMarkup(p, spec, item, draft, title) {
     );
   } else
     table = `<dl class="nx-terms nx-returns"><dt>Your function returned</dt><dd>${esc(has && !same ? projectShort(item.value, 200) : item.actual.slice(0, 300))}</dd><dt>Expected</dt><dd>${esc(spec.raises ? `raise ${spec.raises}("…")` : projectShort(spec.expected, 200))}</dd></dl>`;
-  return `<div class="nx-case-help${item.passed ? ' is-right' : ''}"><b>${esc(title)}</b>${item.passed ? '' : `<p>${esc(projectCaseSay(item, spec, draft))}</p>`}
+  return `<div class="nx-case-help${item.passed ? ' is-right' : ''}"><b>${esc(title)}</b>${item.passed ? '' : `<p>${esc(projectCaseSay(p, spec, item, draft))}</p>`}
     <pre class="nx-call">${esc(projectCall(p, spec.args))}</pre>${table}</div>`;
 }
 function projectStopMarkup(result, p) {
@@ -1411,7 +1435,7 @@ function projectCheckMarkup(work, attempt) {
   const list = `<ol class="nx-cases">${result.cases
     .map((item, i) => {
       const spec = p.checks.cases[i];
-      return `<li class="${item.passed ? 'ok' : 'no'}"><b>Case ${i + 1}: ${esc(spec.label)}</b><span>${item.passed ? 'passed' : i === failed ? 'shown above' : `not passed. ${esc(projectCaseSay(item, spec, draft))}`}</span></li>`;
+      return `<li class="${item.passed ? 'ok' : 'no'}"><b>Case ${i + 1}: ${esc(spec.label)}</b><span>${item.passed ? 'passed' : i === failed ? 'shown above' : `not passed. ${esc(projectCaseSay(p, spec, item, draft))}`}</span></li>`;
     })
     .join('')}</ol>`;
   return `<h2 tabindex="-1">${result.passed ? `All ${count} cases passed` : `${right} of ${count} cases passed`}</h2>

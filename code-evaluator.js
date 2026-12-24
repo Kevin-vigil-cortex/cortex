@@ -780,7 +780,7 @@ async function neuroCodeEvaluateOJT(code, lesson, onStatus, options = {}) {
         mode: 'function',
         reason: run.reason,
         stdout: String(run.stdout || '').split(marker)[0],
-        stderr: neuroPythonReport(run.stderr, draft, 'string', lesson.solution),
+        stderr: neuroPythonReport(run.stderr, options.source ?? draft, 'string', lesson.solution),
         message,
         explanation: '',
       };

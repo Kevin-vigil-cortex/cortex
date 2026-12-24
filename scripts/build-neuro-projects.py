@@ -80,7 +80,7 @@ def fit_decoder(train_x, train_y, test_x):
     weights = [p - n for p, n in zip(means[1], means[-1])]
     bias = -0.5 * (sum(x * x for x in means[1]) - sum(x * x for x in means[-1]))
     def predict(rows):
-        return [1 if sum(w * x for w, x in zip(weights, row)) + bias >= 0 else -1 for row in rows]
+        return [1 if sum(w * x for w, x in zip(weights, row)) + bias > 0 else -1 for row in rows]
     return dict(weights=weights, bias=bias, train_predictions=predict(train_x), test_predictions=predict(test_x))
 
 
@@ -99,9 +99,11 @@ def control_cursor(targets, gain, delay_steps, max_speed, dt):
 
 
 def run_pipeline(data):
-    required = {'train_trials', 'train_labels', 'test_trials', 'window', 'multiplier', 'sample_rate_hz', 'hold_steps', 'gain', 'delay_steps', 'max_speed', 'dt'}
+    required = {'train_trials', 'train_labels', 'test_trials', 'window', 'multiplier', 'sample_rate_hz', 'margin', 'hold_steps', 'gain', 'delay_steps', 'max_speed', 'dt'}
     if not isinstance(data, dict) or not required.issubset(data) or type(data.get('hold_steps')) is not int or data['hold_steps'] < 1:
         raise ValueError('A positive integer hold_steps is required')
+    if not _number(data['margin']) or data['margin'] < 0:
+        raise ValueError('The margin must be 0 or more')
     def features(trials):
         if not isinstance(trials, list):
             raise ValueError('Trials must be a list')
@@ -118,10 +120,18 @@ def run_pipeline(data):
     train = features(data['train_trials'])
     test = features(data['test_trials'])
     decoder = fit_decoder(train, data['train_labels'], test)
-    targets = [float(label) for label in decoder['test_predictions'] for _ in range(data['hold_steps'])]
+    predictions, targets, target = [], [], 0.0
+    for row, prediction in zip(test, decoder['test_predictions']):
+        score = sum(w * x for w, x in zip(decoder['weights'], row)) + decoder['bias']
+        if abs(score) <= data['margin']:
+            prediction = 0  # unsure: the old target stays
+        else:
+            target = float(prediction)
+        predictions.append(prediction)
+        targets += [target] * data['hold_steps']
     cursor = control_cursor(targets, data['gain'], data['delay_steps'], data['max_speed'], data['dt'])
     return dict(train_features=train, test_features=test, weights=decoder['weights'], bias=decoder['bias'],
-                predictions=decoder['test_predictions'], targets=targets, positions=cursor['positions'], commands=cursor['commands'])
+                predictions=predictions, targets=targets, positions=cursor['positions'], commands=cursor['commands'])
 
 
 FUNCTIONS = [analyze_signal, detect_runs, remove_baseline, fit_decoder, control_cursor, run_pipeline]
@@ -156,7 +166,7 @@ def signal(pulse_count, offset=0, drift=0.08, phase=0):
     return values
 
 
-def pipeline_input(drift=0.08, delay=8, weak_test=False):
+def pipeline_input(drift=0.08, delay=4, weak_test=False):
     patterns = [(3, 1), (3, 1), (1, 3), (1, 3)]
     test_patterns = [(3, 1), (1, 3), (2, 2), (1, 3)]
     train = [[signal(a, offset=i, drift=drift, phase=i), signal(b, offset=-i, drift=drift, phase=i + 2)] for i, (a, b) in enumerate(patterns)]
@@ -164,14 +174,17 @@ def pipeline_input(drift=0.08, delay=8, weak_test=False):
     if weak_test:
         test = [[signal(0, drift=0, phase=i), signal(0, drift=0, phase=i + 3)] for i in range(4)]
     return dict(train_trials=train, train_labels=[-1, -1, 1, 1], test_trials=test, window=5,
-                multiplier=1.5, sample_rate_hz=1000, hold_steps=20, gain=8, delay_steps=delay, max_speed=4, dt=0.01)
+                multiplier=1.5, sample_rate_hz=1000, margin=1, hold_steps=30, gain=8, delay_steps=delay, max_speed=4, dt=0.02)
 
 
-def small_session():
-    """A pipeline small enough to follow by hand: two dips against one, twelve samples per channel."""
-    two, one = [0, 0, -9, 0, 0, 0, 0, -9, 0, 0, 0, 0], [0, 0, 0, 0, -9, 0, 0, 0, 0, 0, 0, 0]
-    return dict(train_trials=[[two, one], [one, two]], train_labels=[-1, 1], test_trials=[[one, two], [two, one]],
-                window=4, multiplier=1, sample_rate_hz=1000, hold_steps=2, gain=5, delay_steps=1, max_speed=4, dt=0.1)
+def small_session(counts, margin=0.5, **changes):
+    """A pipeline small enough to follow by hand: twelve samples per channel, with no, one or two dips."""
+    dips = [[], [4], [2, 7]]
+    def trial(pair):
+        return [[-9 if i in dips[n] else 0 for i in range(12)] for n in pair]
+    data = dict(train_trials=[trial((2, 1)), trial((1, 2))], train_labels=[-1, 1], test_trials=[trial(pair) for pair in counts],
+                window=4, multiplier=1, sample_rate_hz=1000, margin=margin, hold_steps=2, gain=5, delay_steps=1, max_speed=4, dt=0.1)
+    return {**data, **changes}
 
 
 INPUT_CONTRACT = ('Inputs are plain numbers, lists and dictionaries. Do not change the lists you are given. Return exactly '
@@ -206,7 +219,7 @@ def build():
             starter=f'def {function.__name__}{inspect.signature(function)}:\n' + starter, solution=reference(function),
             example=dict(args=example, expected=function(*copy.deepcopy(example))),
             checks=dict(function=function.__name__, preserveArgs=True, captureExampleResult=True,
-                        captureResultIndices=[0, 1, 2] if function in (remove_baseline, control_cursor, run_pipeline) else [0], cases=tests),
+                        captureResultIndices=[0, 1, 2, 3, 4] if function is run_pipeline else [0, 1, 2] if function in (remove_baseline, control_cursor) else [0], cases=tests),
             look=look, notShown=not_shown, modelMemo=memo, sources=sources, provenance=provenance, preview=preview,
             review=dict(status='pending', reviewer=None, reviewedOn=None, authorCheckedOn='2026-12-24'))
         if extension:
@@ -408,7 +421,7 @@ def build():
          'Average the +1 rows and the -1 rows, feature by feature. These are the two centroids.',
          'Weights: +1 centroid minus -1 centroid. The bias follows from the sums of squares of both.',
          'Score every row: weights times features, added up, plus bias.',
-         'Predict +1 if the score is 0 or more, otherwise -1.'],
+         'Predict +1 if the score is above 0, otherwise -1.'],
         [['weights', 'one number per feature: +1 centroid minus -1 centroid'],
          ['bias', '-0.5 * (sum of squares of the +1 centroid - sum of squares of the -1 centroid)'],
          ['train_predictions', '-1 or +1 for every training row'],
@@ -421,7 +434,7 @@ def build():
         '    #    bias = -0.5 * (sum of squares of centroid(+1)\n'
         '    #                   - sum of squares of centroid(-1))\n'
         '    # 4. score = sum of weight * feature, plus bias\n'
-        '    # 5. +1 if the score is 0 or more, otherwise -1.\n'
+        '    # 5. +1 if the score is above 0, otherwise -1.\n'
         '    return {\n'
         '        "weights": [],\n'
         '        "bias": 0.0,\n'
@@ -436,25 +449,25 @@ def build():
          check(fit_decoder, 'No held-out rows', [[[0], [2]], [-1, 1], []]),
          check(fit_decoder, 'Only one label in training', [[[0], [2]], [1, 1], [[1]]], True),
          check(fit_decoder, 'A held-out row with one feature too many', [[[0], [2]], [-1, 1], [[1, 2]]], True)],
-        ['A tie counts as +1: a score of exactly 0 gives +1. In the units a score of 0 meant left, so watch this one.',
+        ['The rule for ties is the one from the units. Only a score above 0 gives +1, so a score of exactly 0 gives -1.',
          'Multiplying weights and features pair by pair and adding everything up is called a dot product.',
          'The function never sees the labels of the held-out rows. The page compares them after the check.',
          'Rows can have one, two or more features, but all rows equally many. test_x may be empty.',
          'If one of the two labels is missing in training, or a row has a different length, raise ValueError.'],
         ['In the small example the -1 rows are [4, 1] and [2, 1]. Their average is [3, 1]. The +1 rows average to [1, 4]. So the weights are [1 - 3, 4 - 1], which is [-2, 3].',
          'Write a helper centroid(rows) first. For every feature j it adds up row[j] over all rows and divides by the number of rows.',
-         'Write a second helper predict(row). It goes through zip(weights, row), adds up w * x, adds the bias, and returns 1 if the score is 0 or more, otherwise -1. Call it for every row of train_x and test_x.'],
+         'Write a second helper predict(row). It goes through zip(weights, row), adds up w * x, adds the bias, and returns 1 if the score is above 0, otherwise -1. Call it for every row of train_x and test_x.'],
         [dict(code='rows = [[4, 1], [2, 1]]\nprint([row[0] for row in rows])',
               text='A list built in one line: take row[0] from every row in rows. Here that gives the first feature of every trial.')],
         ['code-simple-bci-decoder', 'code-weighted-linear-decoder'],
-        dict(question='One of the four held-out points comes out wrong. Look at its score. Is that a mistake in your code?',
-             answer='No. The point (3, 3) lies exactly on the line, so its score is 0. The rule sends ties to +1, and this point happens to be labeled -1. With the opposite rule all four would be right. When one point on the line decides between 3 of 4 and 4 of 4, four points are too few to judge a decoder.'),
+        dict(question='All four held-out points come out right. Look at the score of point C. How much is this 4 of 4 worth?',
+             answer='Not much. Point C at (3, 3) lies exactly on the line, so its score is 0. The rule for ties sends it to -1, and -1 happens to be its label. With the opposite rule it would be 3 of 4. And even a clean 4 of 4 fits a decoder that is right only 40% of the time. Four points are too few to judge a decoder.'),
         ['The points are made up. They are not measurements from a brain.',
-         '3 of 4 is no accuracy to expect from a real decoder. Four points are far too few, and one of them lies exactly on the line.',
+         '4 of 4 is no accuracy to expect from a real decoder. Four points are far too few, and one of them lies exactly on the line.',
          'Whoever changes the decoder after seeing these four labels needs new held-out points.'],
-        dict(result='The weights are -2.67 and 2.67 and the bias is 0, so the line runs where both features are equal. All 6 training points are right, and 3 of the 4 held-out points.',
-             limitation='The wrong point (3, 3) lies exactly on the line, so the result of 3 of 4 hangs on the rule for ties. Four held-out points are too few to say how good the decoder is.',
-             next='Fix the rule for ties, then collect many more held-out points and look at their labels only once. Count the errors for each label separately.'),
+        dict(result='The weights are -2.67 and 2.67 and the bias is 0, so the line runs where both features are equal. All 6 training points and all 4 held-out points are right.',
+             limitation='The point (3, 3) lies exactly on the line, so only the rule for ties makes it right. Four of four still fits a decoder that is right only 40% of the time.',
+             next='Collect many more held-out points and look at their labels only once. Count the errors for each label separately, and count points on the line as a group of their own.'),
         [decoder_source, split_source],
         'Six training points and four held-out points written for this course. No person, animal or device was recorded.',
         dict(kind='decoder', train=train, trainLabels=labels, test=heldout, testLabels=[-1, 1, -1, -1], units='synthetic feature counts'), 'noise-smoother')
@@ -516,25 +529,27 @@ def build():
         dict(kind='cursor', targets=targets, dt=0.01, units='cursor units'), 'leftright-decoder')
 
     pipeline = pipeline_input()
-    invalid = copy.deepcopy(pipeline); invalid['train_labels'] = [1, 1, 1, 1]
     add('closed-loop-capstone', 'Closed-Loop BCI Capstone', run_pipeline,
-        'Connect four functions into one pipeline, from raw channels to a moving cursor.',
-        'What happens to the cursor when one trial is decoded wrongly, and where does the error start?',
+        'Connect four functions into one pipeline, from raw channels to a cursor that stays put when it is not sure.',
+        'What should the cursor do when a trial gives no clear answer?',
         'Now your pieces work together. Write run_pipeline(data). data is a dictionary with training trials, their labels, test trials and all '
         'settings. Every trial has two channels. For each channel, remove the drift and then detect the dips. The number of events is one '
-        'feature, so a trial becomes two numbers. Fit the decoder to the training trials only and let it predict the test trials. Every '
-        'prediction, -1 or +1, is the target of the cursor for hold_steps steps. Let the cursor follow, and return every result on the way.',
+        'feature, so a trial becomes two numbers. Fit the decoder to the training trials only and let it predict the test trials.\n\n'
+        'Then add the third answer you know from the capstone unit. Work out the score of every test trial. If it lies inside the margin or '
+        'exactly on its edge, the evidence is too weak, and the prediction becomes 0. A prediction of -1 or +1 is the new target of the '
+        'cursor for hold_steps steps. After a 0 the old target stays for hold_steps steps, so the cursor does not set off anywhere. Let the '
+        'cursor follow, and return every result on the way.',
         ['Refuse a hold_steps below 1, and trials that do not have two channels.',
          'Turn every trial into two event counts: remove the drift, then detect the dips.',
          'Fit the decoder to the training trials and predict the test trials.',
-         'Repeat every prediction hold_steps times. These are the targets.',
-         'Let the cursor follow the targets and return all results.'],
+         'Work out the score of every test trial. Inside the margin or on its edge, the prediction becomes 0.',
+         'Every -1 or +1 is the new target for hold_steps steps. After a 0 the old target stays. Let the cursor follow.'],
         [['train_features', 'two event counts for every training trial'],
          ['test_features', 'two event counts for every test trial'],
          ['weights', 'from fit_decoder'],
          ['bias', 'from fit_decoder'],
-         ['predictions', '-1 or +1 for every test trial'],
-         ['targets', 'every prediction, repeated hold_steps times'],
+         ['predictions', '-1, 0 or +1 for every test trial. 0 means unsure'],
+         ['targets', 'the target of every step. It is 0 until the first -1 or +1'],
          ['positions', 'from control_cursor'],
          ['commands', 'from control_cursor']],
         '    # 1. hold_steps below 1, or a trial without exactly\n'
@@ -543,8 +558,10 @@ def build():
         '    #    then detect_runs on the residual. Count the events.\n'
         '    # 3. fit_decoder with the training features and labels\n'
         '    #    gives the predictions for the test trials.\n'
-        '    # 4. targets: every prediction, hold_steps times.\n'
-        '    # 5. control_cursor follows the targets.\n'
+        '    # 4. score = sum of weight * feature, plus bias.\n'
+        '    #    abs(score) <= data["margin"]: the prediction is 0.\n'
+        '    # 5. A new target for every -1 or +1. After a 0 the\n'
+        '    #    old one stays. control_cursor follows the targets.\n'
         '    return {\n'
         '        "train_features": [],\n'
         '        "test_features": [],\n'
@@ -555,30 +572,37 @@ def build():
         '        "positions": [0.0],\n'
         '        "commands": [],\n'
         '    }\n',
-        [small_session()],
+        [small_session([(1, 2), (2, 2), (2, 1)])],
         [check(run_pipeline, 'Session 1: 80 ms delay', [pipeline]),
          check(run_pipeline, 'Session 2: three times the drift, no delay', [pipeline_input(drift=0.25, delay=0)]),
-         check(run_pipeline, 'Session 3: test trials without any spikes, 150 ms delay', [pipeline_input(delay=15, weak_test=True)]),
-         check(run_pipeline, 'Only one label in training', [invalid], True)],
-        ['The settings in data are window, multiplier, sample_rate_hz, hold_steps, gain, delay_steps, max_speed and dt.',
+         check(run_pipeline, 'Session 3: no spikes in any test trial', [pipeline_input(weak_test=True)]),
+         check(run_pipeline, 'Small session: scores on the edge of the margin', [small_session([(2, 0), (2, 1), (1, 2), (0, 2)], margin=1)]),
+         check(run_pipeline, 'Small session: channel 1 is dead', [small_session([(0, 1), (0, 2), (0, 1)])]),
+         check(run_pipeline, 'Only one label in training', [small_session([(1, 2)], train_labels=[1, 1])], True),
+         check(run_pipeline, 'A test trial with only one channel', [small_session([(1,)])], True),
+         check(run_pipeline, 'A hold_steps of 0', [small_session([(1, 2)], hold_steps=0)], True)],
+        ['The settings in data are window, multiplier, sample_rate_hz, margin, hold_steps, gain, delay_steps, max_speed and dt.',
+         'A score is weights times features, added up, plus the bias. fit_decoder gives you the weights and the bias, but not the scores.',
+         'The cursor starts at 0. If the very first trial is unsure, 0 is also the target.',
          'The labels of the test trials are not in data. So the function cannot use them, not even by accident.',
          'Use the four functions exactly as in their own projects. The buttons above the editor insert your versions.',
          'If hold_steps is below 1, or a trial does not have two channels, raise ValueError. fit_decoder already refuses a missing label.'],
         ['Insert your four functions first. run_pipeline then only has to call them one after the other.',
          'Write a helper features(trials). For every channel of every trial: residual = remove_baseline(channel, data["window"])["residual"], and the count is len(detect_runs(residual, data["multiplier"], data["sample_rate_hz"])["events"]).',
-         'For the targets go through the predictions and add [float(prediction)] * data["hold_steps"] to the list. [1.0] * 3 is [1.0, 1.0, 1.0].'],
+         'Start with target = 0.0 and go through zip(test_features, test_predictions). Work out the score of the row. If abs(score) <= data["margin"], the prediction is 0 and target stays as it is. Otherwise target = float(prediction). In both cases add [target] * data["hold_steps"] to the targets. [1.0] * 3 is [1.0, 1.0, 1.0].'],
         [dict(code='data = {"window": 5, "gain": 8}\nprint(data["window"] + 1)',
               text='All settings arrive in one dictionary. data["window"] reads one of them.')],
         ['noise-smoother', 'spike-detector', 'leftright-decoder', 'cursor-simulator'],
-        dict(question='Trial 3 is labeled -1, but the decoder says +1. Where in the chain does the error start?',
-             answer='In the trial itself. Both channels show two dips, so it lies exactly between the two groups. Its score is 0, the rule for ties says +1, and the cursor follows the wrong target. The detector counted correctly and the controller did its job. A safer system would not guess here. It would hold still. Session 3 shows the same problem in full: without any spikes every trial is a tie, and the cursor still moves.'),
+        dict(question='In session 3 no test trial has a spike. In the last small session channel 1 is dead. The margin catches only one of these two faults. Which one, and why?',
+             answer='It catches session 3. Without spikes every score is 0, and 0 always lies inside the margin. So the cursor never leaves the middle. With only two answers, the rule for ties would have sent it to -1, although nobody asked for that. The dead channel is worse. Its count is always 0, so every score leans to +1 and lies outside the margin. The chain is sure, and it says +1 every time. A margin protects against weak evidence, not against false evidence. A dead channel needs a check of its own.'),
         ['All trials are made up. No person, animal or device was recorded.',
          'Four test trials cannot show how well a decoder works.',
+         'The margin was given and never tested. How wide it should be depends on what a wrong move costs.',
          'The threshold uses a whole trial at once. So only the cursor part runs step by step, and the detection could not run live like this.',
          'This is a learning exercise, not a medical device.'],
-        dict(result='In session 1 the decoder gets 3 of 4 test trials right. Trial 3 has two events on each channel, its score is 0, and the tie goes to +1. The cursor then follows the wrong target for 20 steps.',
-             limitation='The trials come from a formula, and there are only four for testing. The threshold uses the whole trial at once, so this detection could not run live.',
-             next='Add a rule that holds the cursor still when the score is close to 0. Then test it on new sessions with weaker pulses, and count wrong moves and missed moves separately.'),
+        dict(result='In session 1 the chain gets 3 of 4 test trials right and is unsure once. Trial 3 has two events on each channel, so its score is 0 and the old target stays.',
+             limitation='The margin catches weak evidence, not false evidence. With a dead channel the chain said +1 three times out of three. There are only four full test trials, and they come from a formula.',
+             next='Add a check that stops the chain when a channel stays flat. Then test it on new sessions with weaker pulses, and count wrong moves and unsure trials separately.'),
         [stats_source, filter_source, decoder_source, split_source, delay_sources[0]],
         'Computed for this course from a formula: slope, small sine wave and pulses for every channel. No person, animal or device was recorded.',
         dict(kind='pipeline', example=pipeline, testLabels=[-1, 1, -1, 1], units='µV samples → event counts → cursor units'), 'cursor-simulator')

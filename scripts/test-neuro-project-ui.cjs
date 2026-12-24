@@ -687,7 +687,7 @@ test('2: the first failed case is open, with its call and one sentence that name
   await checked(h, '\ndef analyze_signal(samples, threshold, sample_rate_hz)\n    return 1');
   assert.match(
     h.text('#project-result'),
-    /Line 2: def analyze_signal\(samples, threshold, sample_rate_hz\).*has to end with a colon/
+    /Line 2: def analyze_signal\(samples, threshold, sample_rate_hz\).*ends with a colon/
   );
   await checked(h, `print("x" * 17000)\n${projects[0].solution}`);
   assert.match(h.text('#project-result'), /Too much was printed/);
@@ -932,7 +932,7 @@ test('6: results are pictures and tables, and the raw data is folded away', asyn
     'leftright-decoder': [
       ['Point A', '(4, 2)', '-5.33', '-1', '-1', 'right'],
       ['Point B', '(2, 4)', '5.33', '+1', '+1', 'right'],
-      ['Point C', '(3, 3)', '0', '+1', '-1', 'wrong, exactly on the line'],
+      ['Point C', '(3, 3)', '0', '-1', '-1', 'right, exactly on the line'],
       ['Point D', '(5, 1)', '-10.67', '-1', '-1', 'right'],
     ],
     'cursor-simulator': [
@@ -943,7 +943,7 @@ test('6: results are pictures and tables, and the raw data is folded away', asyn
     'closed-loop-capstone': [
       ['Trial 1', '3 and 1', '-4', '-1', '-1', 'right'],
       ['Trial 2', '1 and 3', '4', '+1', '+1', 'right'],
-      ['Trial 3', '2 and 2', '0', '+1', '-1', 'wrong, exactly on the line'],
+      ['Trial 3', '2 and 2', '0', '0', '-1', 'unsure, exactly on the line'],
       ['Trial 4', '1 and 3', '4', '+1', '+1', 'right'],
     ],
   };
@@ -963,12 +963,23 @@ test('6: results are pictures and tables, and the raw data is folded away', asyn
   assert.equal(figures()[0].querySelectorAll('.nx-key li').length, 4, 'The target and three delays');
   await h.open('leftright-decoder');
   assert.ok(figures()[0].querySelector('line.neuro-series-threshold'), 'The line of the decoder');
-  assert.equal(
-    figures()[0].querySelector('svg').querySelectorAll('.nx-point-ring').length,
-    1,
-    'One ring for the wrong point'
+  const rings = () => figures()[0].querySelector('svg').querySelectorAll('.nx-point-ring').length;
+  assert.equal(rings(), 0);
+  // The capstone shows its margin, the unsure trial, and all five sessions with their own number of trials.
+  await h.open('closed-loop-capstone');
+  assert.ok(figures()[0].querySelector('polygon.neuro-fig-band'), 'The margin along the line');
+  assert.match(h.text('#project-result'), /Test trials right: 3 of 4\. Unsure: 1\./);
+  assert.match(h.text('#project-result'), /Shaded: trial 3 \(unsure, so the old target stays\)\./);
+  assert.deepEqual(
+    rows(1).map(row => row.at(-1)),
+    ['-1, +1, 0, +1', '-1, +1, 0, +1', '0, 0, 0, 0', '-1, 0, 0, +1', '+1, +1, +1']
   );
+  // A point that comes out wrong gets a ring and a marked row.
+  await h.open('leftright-decoder');
+  await checked(h, byId('leftright-decoder').solution.replace('+ bias > 0', '+ bias >= 0'));
+  assert.equal(rings(), 1, 'One ring for the wrong point');
   assert.equal(h.w.document.querySelectorAll('.nx-finding tr.is-off').length, 1);
+  assert.equal(rows(0)[2].at(-1), 'wrong, exactly on the line');
   // The name of a point never stands on another point, in the wide and in the narrow picture.
   for (const id of ['leftright-decoder', 'closed-loop-capstone']) {
     await h.open(id);
