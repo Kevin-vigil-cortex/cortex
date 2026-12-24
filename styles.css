@@ -33,6 +33,12 @@ body {
   .mcat-hero h1, .mission-hero h1, .updates-head h1, .upd-featured h2, .neuro-hero h1, .cs-hero h1, .neuro-h1, .pomo-clock, .hero h1, .mcat-hero h1, .cs-hero h1, .mission-hero h1, .updates-head h1, .mission .mcat-closing h2, .ms-num, .m-num, .ltl-hero h1, .ltl-section-head h2, .ltl-track-name, .ltl-method h2, .ltl-path-title h1, .ltl-lab-head h2, .ltl-lab-progress strong, .ltlc-progress-copy h2, .ltlc-progress-number strong, .ltlc-outcomes h2, .ltlc-lesson-title, .ltlc-stage h1, .ltlc-finish h1, .medx-hero h1, .medx-resume-copy h2, .medx-progress-number strong, .medx-section-head h2, .medx-library-copy strong, .med-workspace-hero h1, .pharm-map-intro h2 { letter-spacing: 0; }
 }
 button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+/* iPhones and iPads ignore border-box on their own date fields, which then run past the edge of the page.
+   Only they support touch-callout, so other browsers keep their usual date field. */
+@supports (-webkit-touch-callout: none) {
+  input[type="date"] { -webkit-appearance: none; appearance: none; }
+  input[type="date"]::-webkit-date-and-time-value { min-height: 1.5em; } /* keeps an empty field at full height */
+}
 button:focus-visible, .opt:focus-visible { outline: 1px solid var(--text); outline-offset: 2px; }
 ::selection { background: var(--text); color: var(--bg); }
 
