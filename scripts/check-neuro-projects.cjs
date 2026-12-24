@@ -16,8 +16,8 @@ const projects = data.projects.map((project, index) => {
   const milestone = milestones[index];
   assert.equal(project.id, milestone.id);
   assert.equal(project.revision, milestone.revision);
-  assert.equal(project.unlockUnit, milestone.unlockUnit);
-  assert.deepEqual(project.prerequisites, units.slice(0, milestone.unlockUnit));
+  assert.deepEqual(project.prerequisites, milestone.requires);
+  assert.ok(milestone.requires.every(id => units.includes(id)));
   assert.equal(project.previousProject, index ? data.projects[index - 1].id : null);
   assert.equal(sha(Core.canonicalInputs(project.checks.cases[0].args)), project.inputSha256);
   return {

@@ -5,7 +5,13 @@
     {
       "id": "neural-signal-viewer",
       "title": "Neural Signal Viewer",
-      "unlockUnit": 5,
+      "requires": [
+        "bci-path-01-time-series",
+        "bci-path-02-spike-detection",
+        "bci-path-03-firing-rate",
+        "bci-path-04-signal-noise",
+        "bci-path-05-filtering-smoothing"
+      ],
       "phase": "Signal Acquisition",
       "shortDescription": "Describe a sampled signal with units and separate threshold samples from inferred biological events.",
       "status": "live",
@@ -15,7 +21,15 @@
     {
       "id": "spike-detector",
       "title": "Spike Detector + Feature Vector",
-      "unlockUnit": 7,
+      "requires": [
+        "bci-path-01-time-series",
+        "bci-path-02-spike-detection",
+        "bci-path-03-firing-rate",
+        "bci-path-04-signal-noise",
+        "bci-path-05-filtering-smoothing",
+        "bci-path-06-feature-extraction",
+        "bci-path-13-population-vectors"
+      ],
       "phase": "Detection & Features",
       "shortDescription": "Group threshold excursions and explain what a global statistical threshold can and cannot establish.",
       "status": "live",
@@ -25,7 +39,17 @@
     {
       "id": "noise-smoother",
       "title": "Noise Smoother & Drift Corrector",
-      "unlockUnit": 9,
+      "requires": [
+        "bci-path-01-time-series",
+        "bci-path-02-spike-detection",
+        "bci-path-03-firing-rate",
+        "bci-path-04-signal-noise",
+        "bci-path-05-filtering-smoothing",
+        "bci-path-06-feature-extraction",
+        "bci-path-13-population-vectors",
+        "bci-path-07-simple-decoder",
+        "bci-path-09-decoder-drift"
+      ],
       "phase": "Preprocessing & Stability",
       "shortDescription": "Implement a causal rolling baseline estimate and quantify its edge and waveform distortion.",
       "status": "live",
@@ -35,7 +59,18 @@
     {
       "id": "leftright-decoder",
       "title": "Weighted Linear Decoder",
-      "unlockUnit": 10,
+      "requires": [
+        "bci-path-01-time-series",
+        "bci-path-02-spike-detection",
+        "bci-path-03-firing-rate",
+        "bci-path-04-signal-noise",
+        "bci-path-05-filtering-smoothing",
+        "bci-path-06-feature-extraction",
+        "bci-path-13-population-vectors",
+        "bci-path-07-simple-decoder",
+        "bci-path-09-decoder-drift",
+        "bci-path-14-weighted-decoder"
+      ],
       "phase": "Decoding & Control",
       "shortDescription": "Fit an inspectable two-class linear rule using training data only and keep the held-out result separate.",
       "status": "live",
@@ -45,7 +80,20 @@
     {
       "id": "cursor-simulator",
       "title": "Cursor Simulator + Latency",
-      "unlockUnit": 12,
+      "requires": [
+        "bci-path-01-time-series",
+        "bci-path-02-spike-detection",
+        "bci-path-03-firing-rate",
+        "bci-path-04-signal-noise",
+        "bci-path-05-filtering-smoothing",
+        "bci-path-06-feature-extraction",
+        "bci-path-13-population-vectors",
+        "bci-path-07-simple-decoder",
+        "bci-path-09-decoder-drift",
+        "bci-path-14-weighted-decoder",
+        "bci-path-08-cursor-control",
+        "bci-path-16-latency-and-timing"
+      ],
       "phase": "Closed-Loop Feedback",
       "shortDescription": "Reproduce a delayed-feedback trajectory and distinguish model time from execution time.",
       "status": "live",
@@ -55,7 +103,28 @@
     {
       "id": "closed-loop-capstone",
       "title": "Closed-Loop BCI Capstone",
-      "unlockUnit": 20,
+      "requires": [
+        "bci-path-01-time-series",
+        "bci-path-02-spike-detection",
+        "bci-path-03-firing-rate",
+        "bci-path-04-signal-noise",
+        "bci-path-05-filtering-smoothing",
+        "bci-path-06-feature-extraction",
+        "bci-path-13-population-vectors",
+        "bci-path-07-simple-decoder",
+        "bci-path-09-decoder-drift",
+        "bci-path-14-weighted-decoder",
+        "bci-path-08-cursor-control",
+        "bci-path-16-latency-and-timing",
+        "bci-path-10-closed-loop-feedback",
+        "bci-path-15-online-adaptation",
+        "bci-path-17-confidence-and-degradation",
+        "bci-path-18-safety-and-risk",
+        "bci-path-11-human-centered-ux",
+        "bci-path-12-brain-data-ethics",
+        "bci-path-19-data-and-regulatory",
+        "bci-path-20-unit20-capstone"
+      ],
       "phase": "Capstone Integration",
       "shortDescription": "Reproduce a bounded synthetic pipeline and trace how preprocessing, detection and decoding affect its cursor output.",
       "status": "live",

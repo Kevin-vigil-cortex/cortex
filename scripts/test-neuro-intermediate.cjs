@@ -424,7 +424,7 @@ const byPrompt = Object.fromEntries(
   );
   assert.deepEqual(
     [...short.querySelectorAll('[data-cp-unit]')].map(button => button.textContent),
-    units.map(unit => `Review Unit ${unit}`)
+    units.map(unit => `Reread Unit ${unit}`)
   );
   assert.equal(short.querySelector('[data-module]'), null, 'No next-module button on a short attempt');
   saved = page.saved().checkpoints.decoding;

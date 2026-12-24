@@ -8,6 +8,7 @@ self.onmessage = async event => {
   const { id, code, packages, globals } = event.data;
   let stdout = '',
     stderr = '',
+    started = false,
     sinceOutput = 0,
     namespace;
   const send = data => self.postMessage({ id, ...data });
@@ -35,6 +36,7 @@ self.onmessage = async event => {
     pyodide.setStdout({ batched: write('stdout') });
     pyodide.setStderr({ batched: write('stderr') });
     namespace = pyodide.toPy({ ...globals, __name__: '__main__' });
+    started = true;
     send({ type: 'running' });
     const result = await pyodide.runPythonAsync(code, { globals: namespace });
     result?.destroy?.();
@@ -43,7 +45,7 @@ self.onmessage = async event => {
   } catch (error) {
     const detail = String(error.message || error).slice(0, 12000);
     stderr = (stderr + (stderr ? '\n' : '') + detail).slice(0, 32768);
-    send({ type: 'result', ok: false, reason: 'execution', stdout, stderr });
+    send({ type: 'result', ok: false, reason: started ? 'execution' : 'runtime', stdout, stderr });
   } finally {
     namespace?.destroy?.();
   }

@@ -129,6 +129,79 @@ function neuroBenchCosts(settings, falseCost, missCost) {
   return { costs, lowest: costs.flatMap((cost, i) => (cost === low ? [i] : [])) };
 }
 
+// A leaky integrate-and-fire neuron, stepped the way the course's exercise steps it:
+// v += (rest - v + drive) * dt / tau. `kicks` are instant voltage jumps, one per input spike.
+// Reaching the threshold is written down as a spike and the voltage restarts at the reset level.
+function neuroBenchMembrane({ rest, threshold, reset, tau, dt, steps, drive = 0, hold = 0, kicks = [] }) {
+  const volts = [rest],
+    spikes = [];
+  let quiet = 0;
+  for (let n = 0; n < steps; n++) {
+    let v = volts[n];
+    if (quiet > 0) {
+      quiet--;
+      v = reset;
+    } else v += ((rest - v + drive) * dt) / tau;
+    for (const kick of kicks) if (kick.step === n + 1) v += kick.size;
+    if (v >= threshold) {
+      spikes.push(n + 1);
+      quiet = hold;
+      v = reset;
+    }
+    volts.push(v);
+  }
+  const gaps = spikes.slice(1).map((step, i) => (step - spikes[i]) * dt);
+  return {
+    volts,
+    spikes,
+    peak: Math.max(...volts),
+    settle: rest + drive,
+    gap: gaps.length ? gaps[gaps.length - 1] : null,
+  };
+}
+// Toy extracellular recording: a cell's spike shrinks with its distance from the electrode tip,
+// size = full / (1 + (distance / reach)^2). Cells sit at a depth and a sideways offset, in micrometers.
+function neuroBenchHeard({ cells, full, reach, limit }, tip) {
+  return cells.map(cell => {
+    const distance = Math.hypot(cell.side, cell.depth - tip),
+      size = full / (1 + (distance / reach) ** 2);
+    return { distance, size, heard: size >= limit - 1e-9 };
+  });
+}
+// Background noise that is the same on every device: a small integer generator, not Math.random.
+function neuroBenchNoise(count, rms) {
+  let seed = 20261224;
+  const next = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 2 ** 32;
+  return Array.from({ length: count }, () => (next() + next() - 1) * rms * Math.sqrt(6));
+}
+// A trace built from sine waves, and how strongly one test frequency is present in it: multiply the
+// trace by a cosine and a sine of that frequency, average both products, and combine the two averages.
+function neuroBenchWaves(parts, rateHz, seconds) {
+  return Array.from({ length: Math.round(rateHz * seconds) }, (_, n) =>
+    parts.reduce((sum, part) => sum + part.size * Math.sin(2 * Math.PI * (part.hz * (n / rateHz) + part.turn)), 0)
+  );
+}
+function neuroBenchProbe(values, rateHz, hz) {
+  let c = 0,
+    s = 0;
+  values.forEach((value, n) => {
+    c += value * Math.cos((2 * Math.PI * hz * n) / rateHz);
+    s += value * Math.sin((2 * Math.PI * hz * n) / rateHz);
+  });
+  return (2 / values.length) * Math.hypot(c, s);
+}
+// Cosine tuning: the rate is highest for one preferred direction and falls off with the angle from it.
+const neuroBenchTuned = (cell, degrees) =>
+  Math.max(0, cell.base + cell.depth * Math.cos(((degrees - cell.preferred) * Math.PI) / 180));
+// Every direction on the slider's grid at which all the given cells fire as they do at `degrees`.
+function neuroBenchSameRates(cells, degrees, step) {
+  const found = [];
+  for (let other = 0; other < 360; other += step)
+    if (cells.every(cell => Math.abs(neuroBenchTuned(cell, other) - neuroBenchTuned(cell, degrees)) < 1e-6))
+      found.push(other);
+  return found;
+}
+
 /* ---------- Drawing helpers ---------- */
 
 function neuroBenchTicks(min, max, want) {
@@ -857,12 +930,393 @@ function neuroBenchHandMount(host, spec, state) {
   };
 }
 
+// One model neuron. In `drive` mode the reader sets a steady input; in `pair` mode two input spikes
+// arrive and the reader sets the time between them.
+function neuroBenchNeuron(spec) {
+  const pair = spec.mode === 'pair',
+    rule = { ...spec.cell, dt: spec.dt, steps: spec.steps },
+    end = spec.steps * spec.dt,
+    num = neuroBenchNum;
+  return {
+    title: spec.title,
+    controls: () =>
+      pair
+        ? [neuroBenchRange('gap', 'Time between the two inputs', spec.gap, value => `${num(value)} ms`)]
+        : [neuroBenchRange('drive', 'Input drive', spec.drive, value => `${num(value)} mV`)],
+    presets: [],
+    compute: state =>
+      neuroBenchMembrane(
+        pair
+          ? {
+              ...rule,
+              kicks: [0, state.gap].map(late => ({ step: Math.round((spec.first + late) / spec.dt), size: spec.kick })),
+            }
+          : { ...rule, drive: state.drive }
+      ),
+    facts: (state, result) => ({ gap: state.gap ?? 0, drive: state.drive ?? 0, spikes: result.spikes.length }),
+    draw(state, result, geom) {
+      const { rest, threshold } = spec.cell,
+        top = threshold + 15;
+      const frame = neuroBenchFrame(geom, {
+        x: [0, end],
+        y: [Math.min(spec.cell.reset, rest) - 5, top],
+        xLabel: 'Time (ms)',
+        yLabel: 'Membrane voltage (mV)',
+        xTicks: [0, end / 2, end].map(time => [time, num(time)]),
+      });
+      const px = neuroBenchPx,
+        level = value => `M${frame.L} ${px(frame.y(value))}H${frame.R}`;
+      // The model marks a spike as an instant. The stroke to the top edge only makes that instant visible.
+      const trace = [];
+      result.volts.forEach((volts, n) => {
+        if (result.spikes.includes(n)) trace.push([n * spec.dt, threshold], [n * spec.dt, top]);
+        trace.push([n * spec.dt, volts]);
+      });
+      const arrivals = pair ? [spec.first, spec.first + state.gap] : [];
+      return {
+        svg: `${frame.svg}
+        <path class="nx-live-edge is-quiet" d="${level(rest)}" fill="none"/>
+        <path class="neuro-series-threshold" d="${level(threshold)}" fill="none" stroke-width="2" stroke-dasharray="6 4"/>
+        ${neuroBenchLine(frame, trace, 'neuro-fig-line')}
+        ${arrivals.map(time => `<path class="nx-live-in" d="M${px(frame.x(time))} ${px(frame.B - 14)}V${px(frame.B - 2)}m-4 -5l4 5l4 -5" fill="none"/>`).join('')}`,
+        grip: null,
+      };
+    },
+    key: () =>
+      `Dashed amber line: the threshold. Dotted grey line: the resting voltage. A stroke to the top edge marks a spike.${pair ? ' Arrows: the two input spikes.' : ''}`,
+    read(state, result) {
+      const fired = result.spikes.length;
+      if (pair)
+        return [
+          ['Highest voltage', fired ? 'reached the threshold' : `${num(Math.round(result.peak * 10) / 10)} mV`],
+          ['Output spikes', String(fired), fired ? 'good' : ''],
+        ];
+      return [
+        ['Spikes in this window', String(fired), fired ? 'good' : ''],
+        ['Settles at', fired ? 'does not settle' : `${num(result.settle)} mV`],
+        ['First spike after', fired ? `${num(result.spikes[0] * spec.dt)} ms` : 'no spike'],
+        ['Steady rate', result.gap ? `${num(Math.round(1000 / result.gap))} Hz` : 'none'],
+      ];
+    },
+    table: (state, result) => ({
+      head: ['Time (ms)', 'Voltage (mV)', 'Spike'],
+      rows: result.volts.map((volts, n) => [
+        num(n * spec.dt),
+        num(Math.round(volts * 100) / 100),
+        result.spikes.includes(n) ? 'yes' : '',
+      ]),
+    }),
+  };
+}
+
+// Firing rate against movement direction for one or two cosine-tuned cells.
+function neuroBenchTuning(spec) {
+  const num = neuroBenchNum,
+    [first, second] = spec.cells,
+    step = spec.direction.step;
+  const shown = state => (state.both ? [first, second] : [first]);
+  return {
+    title: spec.title,
+    controls: () => [
+      neuroBenchRange('direction', 'Movement direction', spec.direction, value => `${num(value)}°`),
+      { key: 'both', label: `Also record ${second.name}`, toggle: true, value: 0 },
+    ],
+    presets: [],
+    compute: state => ({
+      rates: spec.cells.map(cell => neuroBenchTuned(cell, state.direction)),
+      same: neuroBenchSameRates(shown(state), state.direction, step),
+    }),
+    facts: (state, result) => ({ direction: state.direction, both: state.both ? 1 : 0, same: result.same.length }),
+    draw(state, result, geom) {
+      const peak = Math.max(...spec.cells.map(cell => cell.base + cell.depth));
+      const frame = neuroBenchFrame(geom, {
+        x: [0, 360],
+        y: [0, Math.ceil(peak / 10) * 10 + 5],
+        xLabel: 'Movement direction (degrees)',
+        yLabel: 'Firing rate (spikes/s)',
+        xTicks: [0, 90, 180, 270, 360].map(angle => [angle, String(angle)]),
+      });
+      const px = neuroBenchPx,
+        curve = cell => Array.from({ length: 73 }, (_, i) => [i * 5, neuroBenchTuned(cell, i * 5)]);
+      const rate = result.rates[0],
+        x = px(frame.x(state.direction));
+      return {
+        svg: `${frame.svg}
+        <path class="nx-live-cut" d="M${x} ${frame.T}V${frame.B}" fill="none"/>
+        <path class="nx-live-edge" d="M${frame.L} ${px(frame.y(rate))}H${frame.R}" fill="none"/>
+        ${neuroBenchLine(frame, curve(first), 'neuro-fig-line')}
+        ${state.both ? neuroBenchLine(frame, curve(second), 'neuro-fig-compare nx-live-other') : ''}
+        ${result.same.map(angle => `<circle class="nx-live-out-dot" cx="${px(frame.x(angle))}" cy="${px(frame.y(rate))}" r="5"/>`).join('')}
+        ${state.both ? `<circle class="neuro-fig-dot" cx="${x}" cy="${px(frame.y(result.rates[1]))}" r="4"/>` : ''}`,
+        grip: null,
+      };
+    },
+    key: () =>
+      `Mint curve: ${esc(first.name)}. Amber dots: every direction that would give the rates you see now. With ${esc(second.name)} added (dotted curve), a direction has to match both cells.`,
+    read: (state, result) => [
+      [first.name, `${num(Math.round(result.rates[0] * 10) / 10)} spikes/s`],
+      [second.name, state.both ? `${num(Math.round(result.rates[1] * 10) / 10)} spikes/s` : 'not recorded'],
+      [
+        'Directions that fit',
+        result.same.map(angle => `${num(angle)}°`).join(' or '),
+        result.same.length > 1 ? 'warn' : 'good',
+      ],
+    ],
+    table: () => ({
+      head: ['Direction', `${first.name} (spikes/s)`, `${second.name} (spikes/s)`],
+      rows: Array.from({ length: Math.round(360 / step) }, (_, i) => [
+        `${num(i * step)}°`,
+        ...spec.cells.map(cell => num(Math.round(neuroBenchTuned(cell, i * step) * 100) / 100)),
+      ]),
+    }),
+  };
+}
+
+// Sweep a test frequency across a trace. Every frequency passed so far leaves its bar, so the reader
+// paints the spectrum from left to right.
+function neuroBenchSweep(spec) {
+  const values = neuroBenchWaves(spec.parts, spec.rateHz, spec.seconds),
+    control = spec.frequency,
+    grid = Array.from(
+      { length: Math.round((control.max - control.min) / control.step) + 1 },
+      (_, i) => control.min + i * control.step
+    ),
+    sizes = grid.map(hz => neuroBenchProbe(values, spec.rateHz, hz)),
+    num = neuroBenchNum,
+    short = value => num(Math.round(value * 10) / 10);
+  const reach = Math.max(...values.map(Math.abs)),
+    tallest = Math.max(...sizes);
+  return {
+    title: spec.title,
+    height: width => (width < 440 ? 354 : 414),
+    controls: () => [neuroBenchRange('hz', 'Test frequency', control, value => `${num(value)} Hz`)],
+    presets: [],
+    compute(state) {
+      const seen = grid.filter(hz => hz <= state.hz + 1e-9).length,
+        best = sizes.slice(0, seen).reduce((top, size, i, list) => (size > list[top] ? i : top), 0);
+      return { size: sizes[seen - 1], seen, best: grid[best] };
+    },
+    facts: (state, result) => ({ hz: state.hz, best: result.best }),
+    draw(state, result, geom) {
+      const split = Math.round(geom.H * 0.52),
+        px = neuroBenchPx;
+      const trace = neuroBenchFrame(
+        { W: geom.W, H: split },
+        {
+          x: [0, spec.seconds],
+          y: [-Math.ceil(reach / 5) * 5, Math.ceil(reach / 5) * 5],
+          xLabel: 'Time (s)',
+          yLabel: `Trace (${spec.unit})`,
+          xTicks: [0, spec.seconds / 2, spec.seconds].map(time => [time, num(time)]),
+        }
+      );
+      const bars = neuroBenchFrame(
+        { W: geom.W, H: geom.H - split },
+        {
+          x: [control.min - control.step, control.max + control.step],
+          y: [0, Math.ceil(tallest * 1.15)],
+          xLabel: 'Frequency (Hz)',
+          yLabel: `Size (${spec.unit})`,
+          xTicks: neuroBenchTicks(control.min, control.max, trace.narrow ? 4 : 6).map(hz => [hz, num(hz)]),
+        }
+      );
+      const wave = Array.from({ length: values.length }, (_, n) => {
+        const time = n / spec.rateHz;
+        return [time, reach * 0.55 * Math.sin(2 * Math.PI * state.hz * time)];
+      });
+      const wide = Math.max(3, ((bars.R - bars.L) / (grid.length + 1)) * 0.6);
+      return {
+        svg: `${trace.svg}
+        ${neuroBenchLine(trace, wave, 'nx-live-probe')}
+        ${neuroBenchLine(
+          trace,
+          values.map((value, n) => [n / spec.rateHz, value]),
+          'neuro-fig-line'
+        )}
+        <g transform="translate(0 ${split})">${bars.svg}
+        ${grid
+          .slice(0, result.seen)
+          .map((hz, i) => {
+            const y = bars.y(sizes[i]);
+            return `<rect class="nx-live-bar${hz === state.hz ? ' is-now' : ''}" x="${px(bars.x(hz) - wide / 2)}" y="${px(Math.min(y, bars.B - 1))}" width="${px(wide)}" height="${px(Math.max(1, bars.B - y))}"/>`;
+          })
+          .join('')}</g>`,
+        grip: null,
+      };
+    },
+    key: () =>
+      'Top: the trace (mint) and the test wave (amber). Bottom: one bar for every frequency tested so far. A tall bar means the trace keeps step with that wave.',
+    read: (state, result) => [
+      ['Size at this frequency', `${short(result.size)} ${spec.unit}`, result.size > tallest * 0.5 ? 'good' : ''],
+      ['Largest so far', `${num(result.best)} Hz`],
+    ],
+    table: (state, result) => ({
+      head: ['Frequency (Hz)', `Size (${spec.unit})`],
+      rows: grid.slice(0, result.seen).map((hz, i) => [num(hz), num(Math.round(sizes[i] * 100) / 100)]),
+    }),
+  };
+}
+
+// Push an electrode tip through tissue with a few cells in it. Above: where the tip and the cells are.
+// Below: the trace the tip records at that depth.
+function neuroBenchElectrode(spec) {
+  const num = neuroBenchNum,
+    dt = 0.1,
+    count = Math.round(spec.window / dt) + 1,
+    noise = neuroBenchNoise(count, spec.noise);
+  const edges = width => ({ L: width < 440 ? 36 : 46, R: width - 14 });
+  // Radius, on screen, of the circle inside which a spike reaches the detection threshold.
+  const ringAt = width =>
+    (Math.sqrt(spec.full / spec.limit - 1) * spec.reach * (edges(width).R - edges(width).L)) / spec.tip.max;
+  const pulse = time => 0.3 * Math.exp(-(((time - 0.5) / 0.25) ** 2)) - Math.exp(-((time / 0.15) ** 2));
+  return {
+    title: spec.title,
+    height: width => Math.round(2 * ringAt(width) + (width < 440 ? 276 : 314)),
+    controls: () => [neuroBenchRange('tip', 'Depth of the tip', spec.tip, value => `${num(value)} µm`)],
+    presets: [],
+    compute(state) {
+      const cells = neuroBenchHeard(spec, state.tip);
+      return { cells, heard: cells.filter(cell => cell.heard).length };
+    },
+    facts: (state, result) => ({ tip: state.tip, heard: result.heard }),
+    draw(state, result, geom) {
+      const px = neuroBenchPx,
+        deep = spec.tip.max;
+      const { L, R } = edges(geom.W),
+        along = depth => L + (depth / deep) * (R - L),
+        scale = (R - L) / deep,
+        ring = ringAt(geom.W),
+        line = px(ring + 22),
+        split = Math.round(2 * ring + 40),
+        tipX = px(along(state.tip));
+      const cells = spec.cells
+        .map((cell, i) => {
+          const x = px(along(cell.depth)),
+            y = px(line + cell.side * scale),
+            on = result.cells[i].heard;
+          return `<circle class="nx-live-cell${on ? ' is-on' : ''}" cx="${x}" cy="${y}" r="9"/><text class="nx-live-cellname${on ? ' is-on' : ''}" x="${x}" y="${px(y + 4)}" text-anchor="middle">${esc(cell.name)}</text>`;
+        })
+        .join('');
+      const trace = neuroBenchFrame(
+        { W: geom.W, H: geom.H - split },
+        {
+          x: [0, spec.window],
+          y: [-spec.full - 10, Math.round(spec.full * 0.3) + 20],
+          xLabel: 'Time (ms)',
+          yLabel: 'Recorded voltage (µV)',
+          xTicks: [0, spec.window / 2, spec.window].map(time => [time, num(time)]),
+        }
+      );
+      const values = noise.map((value, n) =>
+        spec.cells.reduce(
+          (sum, cell, i) =>
+            sum + result.cells[i].size * cell.spikes.reduce((all, time) => all + pulse(n * dt - time), 0),
+          value
+        )
+      );
+      const names = spec.cells
+        .map((cell, i) =>
+          result.cells[i].heard
+            ? cell.spikes
+                .map(
+                  time =>
+                    `<text class="nx-live-tag" x="${px(trace.x(time))}" y="${px(trace.y(-result.cells[i].size) + 22)}" text-anchor="middle">${esc(cell.name)}</text>`
+                )
+                .join('')
+            : ''
+        )
+        .join('');
+      return {
+        svg: `<circle class="nx-live-event" cx="${tipX}" cy="${line}" r="${px(ring)}"/>
+        <path class="neuro-fig-axis" d="M${L} 22V${split - 18}" fill="none"/><path class="nx-live-shank" d="M${L} ${line}H${tipX}" fill="none"/><circle class="nx-live-out-dot" cx="${tipX}" cy="${line}" r="4"/>${cells}
+        <text class="nx-live-axis" x="${L}" y="14">Surface</text><text class="nx-live-axis" x="${R}" y="14" text-anchor="end">${num(deep)} µm deep</text>
+        <g transform="translate(0 ${split})">${trace.svg}
+        <path class="neuro-series-threshold" d="M${trace.L} ${px(trace.y(-spec.limit))}H${trace.R}" fill="none" stroke-width="2" stroke-dasharray="6 4"/>
+        ${neuroBenchLine(
+          trace,
+          values.map((value, n) => [n * dt, value]),
+          'neuro-fig-line is-thin'
+        )}${names}</g>`,
+        grip: null,
+      };
+    },
+    key: () =>
+      `Top: the electrode (amber tip) and the cells near its path. Inside the shaded circle a spike is large enough to cross the detection threshold. Bottom: what the tip records. Dashed amber line: the detection threshold, ${num(-spec.limit)} µV.`,
+    read: (state, result) => [
+      ...spec.cells.map((cell, i) => [
+        `Cell ${cell.name}`,
+        `${num(Math.round(result.cells[i].size))} µV from ${num(Math.round(result.cells[i].distance))} µm away`,
+        result.cells[i].heard ? 'good' : '',
+      ]),
+      ['Cells above the threshold', `${result.heard} of ${spec.cells.length}`],
+    ],
+    table: (state, result) => ({
+      head: ['Cell', 'Distance (µm)', 'Spike size (µV)', 'Above the threshold'],
+      rows: spec.cells.map((cell, i) => [
+        cell.name,
+        num(Math.round(result.cells[i].distance * 10) / 10),
+        num(Math.round(result.cells[i].size * 10) / 10),
+        result.cells[i].heard ? 'yes' : 'no',
+      ]),
+    }),
+  };
+}
+
+// Place an implant on a picture of the brain and read what the cells at that spot carry.
+function neuroBenchMap(spec) {
+  const spots = spec.spots,
+    at = state => spots[state.spot - 1];
+  return {
+    title: spec.title,
+    picture: true,
+    height: width => Math.round((width - 28) / spec.ratio) + 28,
+    controls: () => [
+      neuroBenchRange('spot', 'Place of the array', spec.spot, value => `${neuroBenchNum(value)} of ${spots.length}`),
+    ],
+    presets: spots.map((spot, i) => ({ label: spot.name, set: { spot: i + 1 } })),
+    compute: state => at(state),
+    facts: state => ({ spot: state.spot }),
+    draw(state, result, geom) {
+      const px = neuroBenchPx,
+        w = geom.W - 28,
+        h = w / spec.ratio,
+        dot = (spot, i) => {
+          const x = px(14 + (spot.x / 100) * w),
+            y = px(14 + (spot.y / 100) * h),
+            on = i + 1 === state.spot;
+          return on
+            ? `<rect class="nx-live-array" x="${x - 11}" y="${y - 11}" width="22" height="22" rx="3"/><text class="nx-live-spot is-on" x="${x}" y="${y + 4}" text-anchor="middle">${i + 1}</text>`
+            : `<circle class="nx-live-place" cx="${x}" cy="${y}" r="11"/><text class="nx-live-spot" x="${x}" y="${y + 4}" text-anchor="middle">${i + 1}</text>`;
+        };
+      return {
+        svg: `<rect class="nx-live-paper" x="0" y="0" width="${geom.W}" height="${geom.H}"/><image href="${esc(spec.src)}" x="14" y="14" width="${px(w)}" height="${px(h)}"/><svg x="14" y="14" width="${px(w)}" height="${px(h)}" viewBox="0 0 100 100" preserveAspectRatio="none">${(spec.areas || []).map((d, i) => `<path class="nx-pic-area is-${i % 2 ? 'b' : 'a'}" d="${d}"/>`).join('')}</svg>${spots.map(dot).join('')}`,
+        grip: null,
+      };
+    },
+    key: () =>
+      `Left side of the brain, front on the left. The numbered dots are places to choose from. The mint square is the array. Picture: ${esc(spec.credit)}`,
+    read: (state, result) => [
+      ['The cells here carry', result.carries, 'good'],
+      ['Used for', result.used],
+    ],
+    table: () => ({
+      head: ['Place', 'What the cells carry', 'Used for'],
+      rows: spots.map((spot, i) => [`${i + 1}. ${spot.name}`, spot.carries, spot.used]),
+    }),
+  };
+}
+
 const NEURO_BENCH_KINDS = {
   detector: neuroBenchDetector,
   margin: neuroBenchMargin,
   cursor: neuroBenchCursor,
   decoder: neuroBenchDecoder,
   average: neuroBenchAverage,
+  neuron: neuroBenchNeuron,
+  tuning: neuroBenchTuning,
+  sweep: neuroBenchSweep,
+  electrode: neuroBenchElectrode,
+  map: neuroBenchMap,
 };
 
 /* ---------- Validation ---------- */
@@ -989,6 +1443,97 @@ function neuroBenchValid(spec, sim) {
         (spec.delay.min != null && [spec.hand.speed, spec.hand.zone].every(value => finite(value) && value > 0)))
     );
   }
+  if (spec.kind === 'neuron') {
+    const cell = spec.cell;
+    return (
+      text(spec.title) &&
+      !!cell &&
+      [cell.rest, cell.threshold, cell.reset, cell.tau, spec.dt].every(finite) &&
+      cell.rest < cell.threshold &&
+      cell.reset < cell.threshold &&
+      cell.tau > 0 &&
+      spec.dt > 0 &&
+      spec.dt < cell.tau &&
+      (cell.hold == null || (whole(cell.hold) && cell.hold >= 0)) &&
+      whole(spec.steps) &&
+      spec.steps >= 10 &&
+      spec.steps <= 200 &&
+      (spec.mode === 'pair'
+        ? control(spec.gap) && spec.gap.min >= 0 && [spec.first, spec.kick].every(value => finite(value) && value > 0)
+        : spec.mode === 'drive' && control(spec.drive))
+    );
+  }
+  if (spec.kind === 'map')
+    return (
+      [spec.title, spec.credit].every(text) &&
+      /^assets\/[a-z0-9-]+\.(svg|png)$/.test(spec.src) &&
+      finite(spec.ratio) &&
+      spec.ratio > 0 &&
+      (spec.areas == null ||
+        (Array.isArray(spec.areas) &&
+          spec.areas.every(area => typeof area === 'string' && /^[MLCHVZ\d .-]+$/i.test(area)))) &&
+      Array.isArray(spec.spots) &&
+      spec.spots.length > 1 &&
+      spec.spots.length <= 8 &&
+      control(spec.spot) &&
+      spec.spot.min === 1 &&
+      spec.spot.step === 1 &&
+      spec.spot.max === spec.spots.length &&
+      spec.spots.every(
+        spot =>
+          [spot?.name, spot?.carries, spot?.used].every(text) &&
+          [spot.x, spot.y].every(value => finite(value) && value >= 0 && value <= 100)
+      )
+    );
+  if (spec.kind === 'electrode')
+    return (
+      text(spec.title) &&
+      control(spec.tip) &&
+      spec.tip.min >= 0 &&
+      [spec.full, spec.reach, spec.limit, spec.noise, spec.window].every(value => finite(value) && value > 0) &&
+      spec.limit < spec.full &&
+      spec.window <= 60 &&
+      Array.isArray(spec.cells) &&
+      spec.cells.length > 0 &&
+      spec.cells.length <= 4 &&
+      spec.cells.every(
+        cell =>
+          text(cell?.name) &&
+          [cell.depth, cell.side].every(finite) &&
+          cell.depth >= 0 &&
+          cell.depth <= spec.tip.max &&
+          Array.isArray(cell.spikes) &&
+          cell.spikes.length > 0 &&
+          cell.spikes.every(time => finite(time) && time >= 0 && time <= spec.window)
+      )
+    );
+  if (spec.kind === 'sweep')
+    return (
+      text(spec.title) &&
+      text(spec.unit) &&
+      control(spec.frequency) &&
+      [spec.rateHz, spec.seconds].every(value => finite(value) && value > 0) &&
+      spec.rateHz * spec.seconds <= 600 &&
+      spec.frequency.max < spec.rateHz / 2 &&
+      Array.isArray(spec.parts) &&
+      spec.parts.length > 0 &&
+      spec.parts.length <= 16 &&
+      spec.parts.every(part => [part?.hz, part?.size, part?.turn].every(finite) && part.hz > 0 && part.size >= 0)
+    );
+  if (spec.kind === 'tuning')
+    return (
+      text(spec.title) &&
+      control(spec.direction) &&
+      spec.direction.min >= 0 &&
+      spec.direction.max < 360 &&
+      360 % spec.direction.step === 0 &&
+      Array.isArray(spec.cells) &&
+      spec.cells.length === 2 &&
+      spec.cells.every(
+        cell =>
+          text(cell?.name) && [cell.base, cell.depth, cell.preferred].every(finite) && cell.base >= 0 && cell.depth > 0
+      )
+    );
   if (spec.kind === 'decoder')
     return (
       text(spec.title) &&
@@ -1031,9 +1576,9 @@ function neuroBenchState(sim, tool, full) {
   for (const [key, value] of Object.entries(tool.start || {})) if (!(key in state)) state[key] = value;
   return state;
 }
-const neuroBenchGeom = width => {
+const neuroBenchGeom = (width, tool) => {
   const W = Math.min(760, Math.max(240, Math.round(width)));
-  return { W, H: W < 440 ? 236 : 276 };
+  return { W, H: tool.height ? tool.height(W) : W < 440 ? 236 : 276 };
 };
 function neuroBenchMet(facts, goal) {
   return goal.every(([key, op, want]) => {
@@ -1094,7 +1639,7 @@ function neuroBenchMarkup(sim, spec, full) {
   const tool = neuroBenchTool(sim, spec);
   if (!tool) return '';
   const state = neuroBenchState(sim, tool, full),
-    geom = neuroBenchGeom(560),
+    geom = neuroBenchGeom(560, tool),
     view = neuroBenchView(tool, state, geom, full),
     controls = tool.controls(full),
     later = controls.filter(item => item.zone);
@@ -1104,7 +1649,7 @@ function neuroBenchMarkup(sim, spec, full) {
       : `<div class="nx-live-ctl"><label for="nx-live-${item.key}">${esc(item.label)}</label><span class="nx-live-val" data-bench-out="${item.key}">${esc(item.text(state[item.key]))}</span>
         <input type="range" id="nx-live-${item.key}" data-bench-control="${item.key}" min="${item.min}" max="${item.max}" step="${item.step}" value="${state[item.key]}" aria-valuetext="${esc(item.text(state[item.key]))}" style="${neuroBenchFill(item, state[item.key])}"></div>`;
   return `<figure class="neuro-series nx-live" data-bench="${esc(sim.id)}" data-bench-mode="${full ? 'full' : 'explore'}">
-    <figcaption><b>${esc(tool.title)}</b> <span>&middot; adjustable &middot; synthetic data</span></figcaption>
+    <figcaption><b>${esc(tool.title)}</b> <span>&middot; adjustable${tool.picture ? '' : ' &middot; synthetic data'}</span></figcaption>
     <p class="nx-live-task${view.done ? ' is-done' : ''}" data-bench-task>${view.task}</p>
     <div class="nx-live-stage"><div class="nx-live-plot" data-bench-plot>${view.svg}${view.grip ? `<span class="nx-live-grip" data-bench-grip aria-hidden="true" style="${neuroBenchGripStyle(view.grip, geom)}"><i></i></span>` : ''}</div></div>
     <p class="nx-live-key">${tool.key(full)}</p>
@@ -1133,7 +1678,7 @@ function neuroBenchMount(root, sim, spec, full) {
     gripEl = find('[data-bench-grip]'),
     reset = find('[data-bench-reset]');
   const hand = tool.hand ? neuroBenchHandMount(host, spec, state) : null;
-  let geom = neuroBenchGeom(560),
+  let geom = neuroBenchGeom(560, tool),
     grip = null,
     timer = 0,
     news = '';
@@ -1235,8 +1780,8 @@ function neuroBenchMount(root, sim, spec, full) {
       if (!plot.isConnected) return shown ? watch.disconnect() : undefined;
       shown = true;
       const width = Math.round(plot.clientWidth);
-      if (!width || neuroBenchGeom(width).W === geom.W) return;
-      geom = neuroBenchGeom(width);
+      if (!width || neuroBenchGeom(width, tool).W === geom.W) return;
+      geom = neuroBenchGeom(width, tool);
       paint(false);
     });
     watch.observe(plot);

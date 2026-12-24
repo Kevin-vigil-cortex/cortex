@@ -21,13 +21,11 @@ const projectId = prefix => `${prefix}-${Date.now()}-${Math.random().toString(36
 function neuroMilestonePassed(id) {
   return projectCore().completed(NEURO_PROG.projects?.[id]);
 }
+// A project needs certain units, named by id, so new units can join the course without locking it.
+const neuroProjectUnit = ids => Math.max(...ids.map(id => neuroUnitNumber({ id })));
+const neuroUnitsDone = ids => ids.every(id => NEURO_PROG.pathDone.includes(id));
 function neuroMilestoneRequirement(ms) {
-  if (
-    !neuroPath()
-      ?.steps.slice(0, ms.unlockUnit)
-      .every(step => NEURO_PROG.pathDone.includes(step.id))
-  )
-    return `Unlocks after Unit ${ms.unlockUnit}`;
+  if (!neuroUnitsDone(ms.requires)) return `Unlocks after Unit ${neuroProjectUnit(ms.requires)}`;
   const prior = projectIds[projectIds.indexOf(ms.id) - 1];
   if (prior && !neuroMilestonePassed(prior) && !NEURO_PROG.milestones?.[prior]?.passed) {
     const title = NEURO.milestones?.milestones.find(item => item.id === prior)?.title;
@@ -40,9 +38,7 @@ function neuroMilestoneUnlocked(ms) {
   const prior = projectIds[projectIds.indexOf(ms.id) - 1];
   return (
     ms.status === 'live' &&
-    neuroPath()
-      ?.steps.slice(0, ms.unlockUnit)
-      .every(step => NEURO_PROG.pathDone.includes(step.id)) &&
+    neuroUnitsDone(ms.requires) &&
     (!prior || neuroMilestonePassed(prior) || NEURO_PROG.milestones?.[prior]?.passed)
   );
 }
@@ -155,7 +151,7 @@ async function renderNeuroMilestone(id) {
   const unlocked = neuroMilestoneUnlocked(ms);
   const root = projectFrame(
     project.title,
-    `<p>${esc(project.objective)}</p><p>${esc(project.prompt)}</p><p>Complete the first ${project.unlockUnit} course units${project.previousProject ? ' and the preceding project' : ''} before starting this project. Previously recorded project access is retained.</p><p>About 30–60 minutes; the capstone may take longer. Python runs in a disposable browser worker and needs its external runtime to download. Only the Python standard library is available in that browser runtime; numpy, scipy and other packages cannot be imported. You can export the exact code and inputs for standard Python.</p><p>Record a prediction, implement the function, inspect the checks, then write an engineering memo. Passing checks proves only the listed behavior. The memo requires independent review to assess its quality.</p><button class="btn btn-solid" id="project-start" ${unlocked ? '' : 'disabled'}>Start saved project</button>${projectSources(project)}`
+    `<p>${esc(project.objective)}</p><p>${esc(project.prompt)}</p><p>Finish Unit ${neuroProjectUnit(project.prerequisites)} and the units it builds on${project.previousProject ? ', and the preceding project,' : ''} before starting this project. Previously recorded project access is retained.</p><p>About 30–60 minutes; the capstone may take longer. Python runs in a disposable browser worker and needs its external runtime to download. Only the Python standard library is available in that browser runtime; numpy, scipy and other packages cannot be imported. You can export the exact code and inputs for standard Python.</p><p>Record a prediction, implement the function, inspect the checks, then write an engineering memo. Passing checks proves only the listed behavior. The memo requires independent review to assess its quality.</p><button class="btn btn-solid" id="project-start" ${unlocked ? '' : 'disabled'}>Start saved project</button>${projectSources(project)}`
   );
   root.querySelector('#project-start').onclick = () => {
     if (StudyStorage.paused || !unlocked) return;

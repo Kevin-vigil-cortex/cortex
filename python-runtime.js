@@ -47,7 +47,7 @@ function runPythonCode(code, opts = {}) {
     try {
       opts.onStatus?.('Loading Python in a separate worker…');
       if (finished) return;
-      worker = new Worker('python-runtime-worker.js?v=2');
+      worker = new Worker('python-runtime-worker.js?v=3');
       startTimer(
         PYTHON_LOAD_TIMEOUT_MS,
         'load-timeout',

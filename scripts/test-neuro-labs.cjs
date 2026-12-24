@@ -260,21 +260,39 @@ function harness(saved = new Map(), content = data) {
     assert.ok(markup.includes((series.yLabel || 'Amplitude') + ' (' + series.unit + ')'));
     assert.match(markup, /scope="col"/);
     assert.ok(!markup.includes('NaN') && !markup.includes('Infinity'));
-    assert.equal((markup.match(/<circle /g) || []).length, series.values.length + (series.markerIndices || []).length);
+    // Two drawings of the same figure: one for wide screens, one for phones. Only one is shown at a time.
+    const drawings = markup.match(/<div class="neuro-fig-(?:wide|slim)">[\s\S]*?<\/svg>/g);
+    assert.equal(drawings?.length, 2, series.title);
+    for (const drawing of drawings)
+      assert.equal(
+        (drawing.match(/<circle /g) || []).length,
+        series.values.length + (series.markerIndices || []).length
+      );
   }
-  const figures = data.learningPaths[0].steps.map(step => data.unitLessons[String(step.order)].figure);
-  assert.equal(figures.filter(Boolean).length, data.learningPaths[0].steps.length, 'Every unit has a figure');
+  // A unit's figure sits under the lesson or inside one of its sections.
+  const figures = data.learningPaths[0].steps.flatMap(step => {
+    const unit = data.unitLessons[String(step.order)],
+      own = [unit.figure, ...(unit.sections || []).map(part => part.figure)].filter(Boolean);
+    assert.ok(own.length, step.id + ' has a figure');
+    return own;
+  });
   for (const figure of figures) {
     assert.equal(h.context.neuroValidFigure(figure), true, figure.title);
     const markup = h.context.neuroFigureMarkup(figure);
+    if (figure.kind === 'picture') {
+      assert.ok(fs.existsSync(figure.src), figure.src);
+      assert.equal((markup.match(/<li>/g) || []).length, figure.marks.length, figure.title + ' names every number');
+      assert.match(markup, /nx-pic-credit/, figure.title + ' credits its source');
+      continue;
+    }
     assert.match(markup, /<svg /, figure.title);
     assert.match(markup, /scope="col"/, figure.title + ' has an exact-values table');
     assert.ok(!/NaN|Infinity|undefined/.test(markup), figure.title + ' renders only finite values');
   }
   assert.deepEqual(
     [...new Set(figures.map(figure => figure.kind))].sort(),
-    ['bars', 'events', 'scatter', 'series'],
-    'All four figure kinds are exercised'
+    ['bars', 'events', 'picture', 'scatter', 'series'],
+    'Every figure kind is exercised'
   );
   for (const bad of [
     { kind: 'bars', title: 'x', description: 'y', unit: 'Hz', labels: ['a'], values: [Number.NaN] },

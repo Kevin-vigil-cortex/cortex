@@ -48,13 +48,18 @@ assert.deepEqual(
     'sim-bci-abstain-hold',
     'sim-bci-latency-trace',
     'sim-bci-speed-limit',
+    'sim-brain-coincidence',
+    'sim-brain-electrode',
+    'sim-brain-map',
+    'sim-brain-threshold',
+    'sim-brain-tuning',
     'sim-cl-confirm-cost',
     'sim-cl-false-positive',
     'sim-dec-score-boundary',
     'unit-smoothing-peak',
     'unit-threshold-episodes',
   ],
-  'Eight labs are adjustable'
+  'These labs are adjustable'
 );
 for (const item of live) {
   assert.equal(valid(item.instrument, item), true, item.id + ' instrument is valid');
@@ -347,7 +352,7 @@ for (const sim of live) {
     const html = markup(sim, sim.instrument, full);
     assert.match(html, /^<figure class="neuro-series nx-live" data-bench="/, sim.id);
     assert.ok(!/NaN|Infinity|undefined|\[object/.test(html), sim.id + ' markup is clean');
-    assert.match(html, /<svg viewBox="0 0 560 276" role="img" aria-label="/);
+    assert.match(html, /<svg viewBox="0 0 560 \d{3}" role="img" aria-label="/);
     assert.match(html, /scope="col"/);
     assert.equal(html.includes('data-bench-mode="full"'), full);
     assert.equal(html.includes('<b>Try this</b>'), full, sim.id + ' task appears after the answer');

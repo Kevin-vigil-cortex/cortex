@@ -2794,6 +2794,18 @@
    "summary": "A guided vertical slice for learning how neural signals become useful BCI control, from raw time-series data through decoder drift, feedback, UX, and brain-data ethics.",
    "modules": [
     {
+     "id": "brain",
+     "title": "The brain",
+     "lede": "What you are listening to: areas, neurons, synapses, firing that stands for movement, and what each kind of electrode can hear.",
+     "unitOrders": [
+      21,
+      22,
+      23,
+      24,
+      25
+     ]
+    },
+    {
      "id": "signals",
      "title": "Signals",
      "lede": "What an electrode actually records: ordered samples with units and timing, threshold events, rates, noise and filtering.",
@@ -2843,6 +2855,91 @@
     }
    ],
    "steps": [
+    {
+     "id": "bci-path-21-brain-map",
+     "order": 21,
+     "title": "A map of the brain: where would you listen?",
+     "subjectId": "bci",
+     "topicId": "bci-loop",
+     "neuroCodeLessonId": "code-array-row",
+     "simulationId": "sim-brain-map",
+     "estimatedFocus": "25–35 min",
+     "stepObjective": "Name the areas a BCI can record from, say what each one is good for, and work out how little of the brain one implant sees.",
+     "explanation": "Before you decode anything you have to pick a place to record. This unit shows which areas carry which information, and why the right place depends on what the person wants to do.",
+     "oneLineMaster": "Choose the place by what the person wants to do. Each area carries its own kind of information.",
+     "reflectionQuestion": "Someone thinks in clear sentences but cannot move any muscle. Which area would you record from, and what would you ask them first?",
+     "primaryActionType": "neuroCode",
+     "primaryActionLabel": "Open NeuroCode",
+     "checkpointPrompt": null
+    },
+    {
+     "id": "bci-path-22-one-neuron",
+     "order": 22,
+     "title": "One neuron: voltage, threshold, spike",
+     "subjectId": "neural-signals",
+     "topicId": "ns-action-potential",
+     "neuroCodeLessonId": "code-neuron-step",
+     "simulationId": "sim-brain-threshold",
+     "estimatedFocus": "25–35 min",
+     "stepObjective": "Explain how input turns into a spike, and step a model neuron through time by hand.",
+     "explanation": "A spike lasts about a thousandth of a second, and nearly everything a BCI knows is built from them. Here you find out what has to happen inside a cell before it sends one.",
+     "oneLineMaster": "Input moves the voltage, the leak pulls it back, and the threshold makes the answer all or nothing.",
+     "reflectionQuestion": "The model in this unit ignores most of what a real neuron does. For which question is that fine, and for which one would it mislead you?",
+     "primaryActionType": "neuroCode",
+     "primaryActionLabel": "Open NeuroCode",
+     "checkpointPrompt": null
+    },
+    {
+     "id": "bci-path-23-synapses",
+     "order": 23,
+     "title": "Synapses: how neurons add up",
+     "subjectId": "neural-signals",
+     "topicId": "ns-lfp-vs-spikes",
+     "neuroCodeLessonId": "code-add-inputs",
+     "simulationId": "sim-brain-coincidence",
+     "estimatedFocus": "25–35 min",
+     "stepObjective": "Explain how pushes and pulls from many neurons add up in one cell, and why their timing decides whether it fires.",
+     "explanation": "No neuron decides alone. Each one listens to thousands of others, and most single voices are too quiet to matter. This unit shows how many quiet voices become one spike.",
+     "oneLineMaster": "One input is a whisper. A neuron fires when enough of them arrive at the same time.",
+     "reflectionQuestion": "If timing matters this much, what could go wrong when you average a recording over half a second?",
+     "primaryActionType": "neuroCode",
+     "primaryActionLabel": "Open NeuroCode",
+     "checkpointPrompt": null
+    },
+    {
+     "id": "bci-path-24-movement-code",
+     "order": 24,
+     "title": "How firing stands for movement",
+     "subjectId": "comp-neuro",
+     "topicId": "cn-firing-rate-model",
+     "neuroCodeLessonId": "code-tuning-rate",
+     "simulationId": "sim-brain-tuning",
+     "estimatedFocus": "25–35 min",
+     "stepObjective": "Read a tuning curve, explain why one cell is not enough to know a direction, and compute a firing rate from an angle.",
+     "explanation": "Hold a cell in the motor cortex under a microphone and it speeds up and slows down as the arm moves. This unit shows the pattern behind that, and why every BCI needs more than one cell.",
+     "oneLineMaster": "One cell gives you a hint about the movement. Several cells with different favorites narrow it down.",
+     "reflectionQuestion": "A tuning curve is an average over many tries. What does a BCI have to deal with that the smooth curve hides?",
+     "primaryActionType": "neuroCode",
+     "primaryActionLabel": "Open NeuroCode",
+     "checkpointPrompt": null
+    },
+    {
+     "id": "bci-path-25-what-an-electrode-hears",
+     "order": 25,
+     "title": "What an electrode can hear",
+     "subjectId": "implants-materials",
+     "topicId": "im-electrodes",
+     "neuroCodeLessonId": "code-cells-in-range",
+     "simulationId": "sim-brain-electrode",
+     "estimatedFocus": "25–35 min",
+     "stepObjective": "Compare what scalp, surface and needle electrodes pick up, and estimate from distance and channel count what an implant delivers.",
+     "explanation": "Every recording method is a trade between how much detail you get and how far into the head you go. This unit makes the trade visible, one micrometer at a time.",
+     "oneLineMaster": "Distance decides everything: closer means single cells, further away means the hum of a crowd.",
+     "reflectionQuestion": "A company says its implant records 1,000 channels. Which three questions would you ask before you are impressed?",
+     "primaryActionType": "neuroCode",
+     "primaryActionLabel": "Open NeuroCode",
+     "checkpointPrompt": null
+    },
     {
      "id": "bci-path-01-time-series",
      "order": 1,
@@ -3187,6 +3284,616 @@
   }
  ],
  "simulations": [
+  {
+   "id": "sim-brain-map",
+   "title": "Where Would You Put the Array?",
+   "subjectId": "bci",
+   "relatedTopicId": "bci-loop",
+   "topicToReviewNext": "bci-loop",
+   "scenario": "A man with ALS can no longer speak clearly. He knows what he wants to say and still tries to form every word. His team can place one array.",
+   "signalDescription": "Six possible places are marked on the brain. For each one you see what the cells there carry and what it has been used for.",
+   "decisionQuestion": "Where do you put the array so that he can talk again?",
+   "choices": [
+    {
+     "label": "Visual cortex, so that he can read the words back",
+     "rationale": "Those cells answer to what he sees. They do not carry the words he is trying to say."
+    },
+    {
+     "label": "The hand area of the motor strip",
+     "rationale": "This can work in another way: people have typed by imagining handwriting. But he is trying to speak, so the signal you want sits lower on the strip."
+    },
+    {
+     "label": "The touch strip, hand area",
+     "rationale": "This strip mostly receives. It is a good place to send touch into the brain and a poor place to read speech from."
+    },
+    {
+     "label": "The mouth area at the lower end of the motor strip",
+     "rationale": "He still tries to move lips, tongue and jaw, and the commands for those movements start here. Speech BCIs record at this spot and just in front of it."
+    }
+   ],
+   "bestAnswerIndex": 3,
+   "oneLineMaster": "Start from what the person tries to do, then find the place that carries it.",
+   "scoringCategories": [
+    "engineeringLogic"
+   ],
+   "sources": [
+    {
+     "title": "Willett et al. (2023): a high-performance speech neuroprosthesis",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/37612500/"
+    },
+    {
+     "title": "Willett et al. (2021): typing by imagined handwriting",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/33981047/"
+    }
+   ],
+   "instrument": {
+    "kind": "map",
+    "gate": "open",
+    "title": "Six places to listen",
+    "src": "assets/brain-lateral.svg",
+    "ratio": 1.358,
+    "credit": "Mysid, after Gray’s Anatomy plate 728. Public domain.",
+    "spot": {
+     "value": 1,
+     "min": 1,
+     "max": 6,
+     "step": 1
+    },
+    "spots": [
+     {
+      "name": "Motor strip, hand area",
+      "x": 42.3,
+      "y": 19.5,
+      "carries": "Commands for arm, hand and fingers",
+      "used": "Cursors, typing and robotic arms"
+     },
+     {
+      "name": "Motor strip, mouth area",
+      "x": 38.4,
+      "y": 44.5,
+      "carries": "Commands for lips, tongue and jaw",
+      "used": "Speech BCIs"
+     },
+     {
+      "name": "Touch strip, hand area",
+      "x": 53.2,
+      "y": 18.5,
+      "carries": "Touch and joint position from the hand",
+      "used": "Sending touch back with small currents"
+     },
+     {
+      "name": "Posterior parietal cortex",
+      "x": 68.5,
+      "y": 22,
+      "carries": "Goals, such as where to reach",
+      "used": "Research on robotic arms and cursors"
+     },
+     {
+      "name": "Visual cortex",
+      "x": 95.5,
+      "y": 48,
+      "carries": "What the eyes see",
+      "used": "Visual prostheses, by sending currents"
+     },
+     {
+      "name": "Upper edge of the temporal lobe",
+      "x": 57,
+      "y": 47,
+      "carries": "Sounds and heard speech",
+      "used": "Research on hearing and speech"
+     }
+    ],
+    "explore": "Pick a place and read what its cells carry.",
+    "task": "Find the place where a robotic hand could give its user a sense of touch.",
+    "goal": [
+     [
+      "spot",
+      "=",
+      3
+     ]
+    ],
+    "done": "The touch strip. Small currents there are felt on the hand, so a sensor in a robotic finger can be passed on to the person.",
+    "areas": [
+     "M55.91 5.36 51.25 5.14 49.41 4.75 47.52 4.64 44.99 4.97 42.29 5.97 41.8 9.92 39.3 14.36 36.4 19.14 35.95 22.42 36.93 25.86 34.72 29.14 33.78 33.03 36.56 42.58 36.44 45.31 34.51 50.75 33.49 52.92 33.49 53.19 33.69 53.25 34.31 52.92 35 52.31 38.2 50.53 41.39 49.31 43.88 46.53 42.78 44.53 42 44.64 41.59 44.25 41.47 43.92 41.47 43.14 41.84 41.47 43.15 39.64 44.01 37.69 44.7 32.08 45.81 28.86 46.67 24.58 47.52 22.25 48.71 20.92 48.51 20.08 47.48 17.53 47.44 16.97 47.73 14.36 48.75 12.36 49.28 11.75 51.9 10.36 54.73 9.64 55.42 7.69 55.95 5.64z",
+     "M60.41 6.42 59.76 6.47 58.49 5.75 57.63 5.64 56.49 9.64 55.79 11.36 55.46 11.58 52.15 12.47 50.02 13.64 49.28 14.86 49.04 17.08 50.39 20.69 50.43 21.47 50.06 22.14 48.79 23.47 48.18 25.19 47.24 29.69 46.22 32.58 45.52 38.19 44.25 41.14 43.11 42.81 42.78 44.47 43.96 46.53 45.72 45.75 48.06 45.47 49.65 43.75 50.55 41.69 50.68 41.14 50.31 38.47 51.21 35.97 51.33 29.03 52.97 25.08 56.04 22.69 58.65 19.47 59.55 16.97 61.19 13.86z"
+    ]
+   },
+   "difficulty": "beginner",
+   "revision": 1,
+   "reviewStatus": "Author-written synthetic exercise. Independent engineering review is pending.",
+   "curriculumStatus": "revised"
+  },
+  {
+   "id": "sim-brain-threshold",
+   "title": "Push It Over the Threshold",
+   "subjectId": "comp-neuro",
+   "relatedTopicId": "ns-action-potential",
+   "topicToReviewNext": "ns-action-potential",
+   "scenario": "A model neuron rests at -70 mV and fires at -55 mV. A steady drive is switched on at time 0. After each spike the voltage restarts at -75 mV and is held there for 2 ms.",
+   "signalDescription": "With a drive of 10 mV the voltage climbs from -70 mV and levels off at -60 mV. The plot covers 100 ms.",
+   "decisionQuestion": "You raise the drive from 20 mV to 40 mV. What changes?",
+   "choices": [
+    {
+     "label": "The spikes get twice as tall",
+     "rationale": "A spike is all or nothing. Its height does not depend on the drive."
+    },
+    {
+     "label": "The threshold moves down",
+     "rationale": "In this model the threshold is fixed at -55 mV. The voltage gets there faster."
+    },
+    {
+     "label": "The neuron fires more often: 12 spikes in 100 ms instead of 5",
+     "rationale": "A stronger drive carries the voltage to the threshold sooner after every reset, so more spikes fit into the same 100 ms."
+    },
+    {
+     "label": "Nothing, because it is already firing",
+     "rationale": "Firing is not a switch that stays on. After every spike the voltage has to climb again, and a stronger drive shortens the climb."
+    }
+   ],
+   "bestAnswerIndex": 2,
+   "oneLineMaster": "A stronger input changes how often a neuron fires, not how big its spikes are.",
+   "scoringCategories": [
+    "engineeringLogic",
+    "numericalReasoning"
+   ],
+   "sources": [
+    {
+     "title": "Neuronal Dynamics (free online book): integrate-and-fire models",
+     "url": "https://neuronaldynamics.epfl.ch/online/Ch1.S3.html"
+    }
+   ],
+   "series": {
+    "title": "Voltage with a drive of 10 mV",
+    "description": "The model neuron from the lab at its first setting. It levels off at -60 mV and stays silent.",
+    "values": [
+     -70,
+     -69.0,
+     -68.1,
+     -67.29,
+     -66.56,
+     -65.9,
+     -65.31,
+     -64.78,
+     -64.3,
+     -63.87,
+     -63.49,
+     -63.14,
+     -62.82,
+     -62.54,
+     -62.29,
+     -62.06,
+     -61.85,
+     -61.67,
+     -61.5,
+     -61.35,
+     -61.22,
+     -61.09,
+     -60.98,
+     -60.89,
+     -60.8,
+     -60.72,
+     -60.65,
+     -60.58,
+     -60.52,
+     -60.47,
+     -60.42,
+     -60.38,
+     -60.34,
+     -60.31,
+     -60.28,
+     -60.25,
+     -60.23,
+     -60.2,
+     -60.18,
+     -60.16,
+     -60.15,
+     -60.13,
+     -60.12,
+     -60.11,
+     -60.1,
+     -60.09,
+     -60.08,
+     -60.07,
+     -60.06,
+     -60.06,
+     -60.05,
+     -60.05,
+     -60.04,
+     -60.04,
+     -60.03,
+     -60.03,
+     -60.03,
+     -60.02,
+     -60.02,
+     -60.02,
+     -60.02
+    ],
+    "sampleRateHz": 1,
+    "unit": "mV",
+    "xLabel": "Time (ms)",
+    "yLabel": "Voltage",
+    "threshold": -55,
+    "thresholdLabel": "Threshold"
+   },
+   "instrument": {
+    "kind": "neuron",
+    "mode": "drive",
+    "gate": "open",
+    "title": "A model neuron with a steady input",
+    "cell": {
+     "rest": -70,
+     "threshold": -55,
+     "reset": -75,
+     "tau": 10,
+     "hold": 2
+    },
+    "dt": 1,
+    "steps": 100,
+    "drive": {
+     "value": 10,
+     "min": 0,
+     "max": 40,
+     "step": 1
+    },
+    "explore": "Raise the drive slowly and watch what the voltage does.",
+    "task": "Find the smallest drive that makes this neuron fire.",
+    "goal": [
+     [
+      "drive",
+      "=",
+      16
+     ]
+    ],
+    "done": "At 15 mV the voltage closes in on the threshold and never quite gets there. One more millivolt and the neuron fires."
+   },
+   "difficulty": "beginner",
+   "revision": 1,
+   "reviewStatus": "Author-written synthetic exercise. Independent engineering review is pending.",
+   "curriculumStatus": "revised"
+  },
+  {
+   "id": "sim-brain-coincidence",
+   "title": "Two Pushes, One Spike?",
+   "subjectId": "comp-neuro",
+   "relatedTopicId": "ns-lfp-vs-spikes",
+   "topicToReviewNext": "ns-lfp-vs-spikes",
+   "scenario": "The model neuron from the last unit gets two input spikes. Each pushes the voltage up by 10 mV. The threshold is 15 mV above rest, so one push is never enough.",
+   "signalDescription": "The first input arrives at 10 ms, the second 20 ms later. The first push has almost faded when the second arrives, and the neuron stays silent.",
+   "decisionQuestion": "What would make this neuron fire without making either input stronger?",
+   "choices": [
+    {
+     "label": "Move the two inputs closer together",
+     "rationale": "Then more of the first push is left when the second one arrives, and together they reach the threshold."
+    },
+    {
+     "label": "Move them further apart, so the cell can recover",
+     "rationale": "The opposite is true. The longer the gap, the less is left of the first push."
+    },
+    {
+     "label": "Swap which input comes first",
+     "rationale": "Both inputs are 10 mV, so the order changes nothing."
+    },
+    {
+     "label": "Nothing. Two pushes of 10 mV cannot reach 15 mV",
+     "rationale": "They can, if they overlap: 10 mV plus what is left of the other 10 mV."
+    }
+   ],
+   "bestAnswerIndex": 0,
+   "oneLineMaster": "Inputs add up only while the earlier ones have not leaked away.",
+   "scoringCategories": [
+    "engineeringLogic"
+   ],
+   "sources": [
+    {
+     "title": "Neuronal Dynamics (free online book): elements of neuronal systems",
+     "url": "https://neuronaldynamics.epfl.ch/online/Ch1.S1.html"
+    }
+   ],
+   "series": {
+    "title": "Voltage with two inputs 20 ms apart",
+    "description": "The model neuron from the lab at its first setting. Both pushes fade before they can add up.",
+    "values": [
+     -70.0,
+     -70.0,
+     -70.0,
+     -70.0,
+     -70.0,
+     -70.0,
+     -70.0,
+     -70.0,
+     -70.0,
+     -70.0,
+     -60.0,
+     -61.0,
+     -61.9,
+     -62.71,
+     -63.44,
+     -64.1,
+     -64.69,
+     -65.22,
+     -65.7,
+     -66.13,
+     -66.51,
+     -66.86,
+     -67.18,
+     -67.46,
+     -67.71,
+     -67.94,
+     -68.15,
+     -68.33,
+     -68.5,
+     -68.65,
+     -58.78,
+     -59.91,
+     -60.92,
+     -61.82,
+     -62.64,
+     -63.38,
+     -64.04,
+     -64.64,
+     -65.17,
+     -65.65,
+     -66.09,
+     -66.48,
+     -66.83,
+     -67.15,
+     -67.43,
+     -67.69,
+     -67.92,
+     -68.13,
+     -68.32,
+     -68.48,
+     -68.64,
+     -68.77,
+     -68.9,
+     -69.01,
+     -69.11,
+     -69.19,
+     -69.28,
+     -69.35,
+     -69.41,
+     -69.47,
+     -69.52
+    ],
+    "sampleRateHz": 1,
+    "unit": "mV",
+    "xLabel": "Time (ms)",
+    "yLabel": "Voltage",
+    "threshold": -55,
+    "thresholdLabel": "Threshold"
+   },
+   "instrument": {
+    "kind": "neuron",
+    "mode": "pair",
+    "gate": "open",
+    "title": "Two inputs of 10 mV each",
+    "cell": {
+     "rest": -70,
+     "threshold": -55,
+     "reset": -75,
+     "tau": 10,
+     "hold": 2
+    },
+    "dt": 1,
+    "steps": 60,
+    "first": 10,
+    "kick": 10,
+    "gap": {
+     "value": 20,
+     "min": 0,
+     "max": 30,
+     "step": 1
+    },
+    "explore": "Bring the two inputs closer together and watch the voltage.",
+    "task": "Find the longest gap at which the neuron still fires.",
+    "goal": [
+     [
+      "gap",
+      "=",
+      6
+     ]
+    ],
+    "done": "At 6 ms enough of the first push is left for the second to reach the threshold. At 7 ms the cell comes within 0.3 mV and stays silent."
+   },
+   "difficulty": "beginner",
+   "revision": 1,
+   "reviewStatus": "Author-written synthetic exercise. Independent engineering review is pending.",
+   "curriculumStatus": "revised"
+  },
+  {
+   "id": "sim-brain-tuning",
+   "title": "Which Way Did It Go?",
+   "subjectId": "comp-neuro",
+   "relatedTopicId": "cn-firing-rate-model",
+   "topicToReviewNext": "cn-firing-rate-model",
+   "scenario": "You record one cell in motor cortex. Cell A has a baseline of 20 spikes per second, a depth of 15 and prefers 90°. During a movement it fires at 30.6 spikes per second.",
+   "signalDescription": "The curve shows the rate of cell A for every direction. The dots mark each direction that gives the rate you see.",
+   "decisionQuestion": "What do you know about the movement?",
+   "choices": [
+    {
+     "label": "It goes to 90°, the favorite of cell A",
+     "rationale": "At 90° this cell fires at 35, not 30.6. The preferred direction describes the cell, not the movement."
+    },
+    {
+     "label": "It goes to 45°",
+     "rationale": "45° fits, but it is not the only direction that does. Look for the second dot."
+    },
+    {
+     "label": "Nothing at all, because one cell is useless",
+     "rationale": "One cell rules out almost the whole circle. It leaves two directions."
+    },
+    {
+     "label": "It goes to 45° or to 135°",
+     "rationale": "Both lie 45° from the top of the hill, so both give 30.6 spikes per second. You need another cell to choose between them."
+    }
+   ],
+   "bestAnswerIndex": 3,
+   "oneLineMaster": "One tuned cell leaves two answers. A second one with another favorite leaves one.",
+   "scoringCategories": [
+    "numericalReasoning",
+    "engineeringLogic"
+   ],
+   "sources": [
+    {
+     "title": "Georgopoulos et al. (1982): direction tuning of single cells in motor cortex",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/7143039/"
+    }
+   ],
+   "instrument": {
+    "kind": "tuning",
+    "gate": "open",
+    "title": "Two cells that prefer a direction",
+    "cells": [
+     {
+      "name": "Cell A",
+      "base": 20,
+      "depth": 15,
+      "preferred": 90
+     },
+     {
+      "name": "Cell B",
+      "base": 18,
+      "depth": 12,
+      "preferred": 0
+     }
+    ],
+    "direction": {
+     "value": 45,
+     "min": 0,
+     "max": 345,
+     "step": 15
+    },
+    "explore": "Move the direction and count the amber dots.",
+    "task": "Record a second cell so that only one direction is left.",
+    "goal": [
+     [
+      "both",
+      "=",
+      1
+     ],
+     [
+      "same",
+      "=",
+      1
+     ]
+    ],
+    "done": "Cell A alone leaves two directions almost everywhere. Cell B gives each of them a different rate, so only one still fits."
+   },
+   "difficulty": "beginner",
+   "revision": 1,
+   "reviewStatus": "Author-written synthetic exercise. Independent engineering review is pending.",
+   "curriculumStatus": "revised"
+  },
+  {
+   "id": "sim-brain-electrode",
+   "title": "Push the Electrode Deeper",
+   "subjectId": "implants-materials",
+   "relatedTopicId": "im-electrodes",
+   "topicToReviewNext": "im-electrodes",
+   "scenario": "An electrode tip moves down through tissue with three cells near its path. A spike counts when it is at least 40 microvolts. In this toy model a spike of 200 microvolts at the cell shrinks to half within 25 micrometers. During surgery the tip was left at a depth of 100 micrometers, where it hears cells A and B.",
+   "signalDescription": "The upper drawing shows the tip and the cells. The lower plot shows 50 ms of what the tip records at that depth.",
+   "decisionQuestion": "During the first month the implant shifts by 40 micrometers. What do you find on this channel?",
+   "choices": [
+    {
+     "label": "The same two cells, only a little smaller",
+     "rationale": "40 micrometers is a lot for a spike. In this model one of the two falls below the threshold, whichever way the tip moves."
+    },
+    {
+     "label": "One of the two cells is gone, and the spike count on this channel has dropped",
+     "rationale": "At 60 micrometers only A is left, at 140 only B. Nothing changed in the brain. A decoder that expects the old count is now wrong."
+    },
+    {
+     "label": "Nothing new, because 40 micrometers is less than the width of a hair",
+     "rationale": "The comparison is right and the conclusion is not. A spike in this model loses half its size within 25 micrometers."
+    },
+    {
+     "label": "More cells, because the tip has explored more tissue",
+     "rationale": "The tip hears only what is around it now. Moving on means leaving something behind."
+    }
+   ],
+   "bestAnswerIndex": 1,
+   "oneLineMaster": "A shift smaller than a hair can change which cells a channel hears.",
+   "scoringCategories": [
+    "engineeringLogic",
+    "numericalReasoning"
+   ],
+   "sources": [
+    {
+     "title": "Buzsáki (2004): recording from many neurons at once",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/15114356/"
+    }
+   ],
+   "instrument": {
+    "kind": "electrode",
+    "gate": "open",
+    "title": "An electrode moving past three cells",
+    "tip": {
+     "value": 100,
+     "min": 0,
+     "max": 300,
+     "step": 10
+    },
+    "full": 200,
+    "reach": 25,
+    "limit": 40,
+    "noise": 10,
+    "window": 50,
+    "cells": [
+     {
+      "name": "A",
+      "depth": 80,
+      "side": 20,
+      "spikes": [
+       6,
+       19,
+       34,
+       46
+      ]
+     },
+     {
+      "name": "B",
+      "depth": 130,
+      "side": -30,
+      "spikes": [
+       11,
+       27,
+       39
+      ]
+     },
+     {
+      "name": "C",
+      "depth": 220,
+      "side": 15,
+      "spikes": [
+       3,
+       15,
+       23,
+       31,
+       42
+      ]
+     }
+    ],
+    "explore": "Move the tip and watch which spikes appear in the trace.",
+    "task": "Find a depth where the tip hears nothing but cell C.",
+    "goal": [
+     [
+      "tip",
+      ">=",
+      180
+     ],
+     [
+      "heard",
+      "=",
+      1
+     ]
+    ],
+    "done": "From 180 to 260 micrometers only C is close enough. Below and above that the channel is silent or belongs to other cells."
+   },
+   "difficulty": "beginner",
+   "revision": 1,
+   "reviewStatus": "Author-written synthetic exercise. Independent engineering review is pending.",
+   "curriculumStatus": "revised"
+  },
   {
    "id": "sim-ns-noisy-signal",
    "title": "Spike or Noise?",
@@ -4981,6 +5688,423 @@
   }
  ],
  "neuroCodeLessons": [
+  {
+   "id": "code-array-row",
+   "title": "Your First Function: How Long Is the Row?",
+   "codingConcept": "A function with one line of arithmetic",
+   "neuroengineeringConcept": "Electrode spacing",
+   "explanation": "You know the number of needles in a row and the distance between neighbors. Write the small machine that turns those two numbers into the length of the row.",
+   "newPython": [
+    {
+     "code": "def double(x):\n    return x * 2\n\nprint(double(21))   # 42",
+     "text": "def gives a small machine a name. What stands in the parentheses goes in, and return hands the result back. The line inside starts with four spaces, which tells Python that it belongs to the machine. Everything after # is a note for people."
+    },
+    {
+     "code": "print((5 - 1) * 2)   # 8",
+     "text": "* means times. Parentheses are worked out first, as in school math."
+    }
+   ],
+   "codeExample": "def row_length(needles, spacing):\n    return needles * spacing  # counts needles, not gaps\n\nprint(row_length(10, 0.5))\n",
+   "expectedOutput": "4.5",
+   "challengePrompt": "row_length(needles, spacing) gets the number of needles in a row and the distance between neighbors. Return the distance from the first needle to the last. Right now it multiplies by the needles. Change it so that it uses the gaps between them.",
+   "hint": "Five needles have four gaps. What do you have to do to needles before you multiply?",
+   "solution": "def row_length(needles, spacing):\n    return (needles - 1) * spacing\n\nprint(row_length(10, 0.5))\n",
+   "oneLineMaster": "A row of n needles has n - 1 gaps.",
+   "relatedSubjectId": "bci",
+   "checks": {
+    "function": "row_length",
+    "preserveArgs": true,
+    "cases": [
+     {
+      "args": [
+       10,
+       0.4
+      ],
+      "expected": 3.6
+     },
+     {
+      "args": [
+       5,
+       0.4
+      ],
+      "expected": 1.6
+     },
+     {
+      "args": [
+       2,
+       3
+      ],
+      "expected": 3
+     },
+     {
+      "args": [
+       1,
+       0.4
+      ],
+      "expected": 0
+     },
+     {
+      "args": [
+       32,
+       2
+      ],
+      "expected": 62
+     }
+    ]
+   },
+   "difficulty": "beginner",
+   "revision": 1,
+   "reviewStatus": "Author-written synthetic exercise. Independent engineering review is pending.",
+   "sources": [
+    {
+     "title": "Python tutorial: defining functions",
+     "url": "https://docs.python.org/3/tutorial/controlflow.html#defining-functions"
+    }
+   ]
+  },
+  {
+   "id": "code-neuron-step",
+   "title": "One Step of a Neuron",
+   "codingConcept": "Names and values",
+   "neuroengineeringConcept": "Leaky integrate-and-fire",
+   "explanation": "The rule from the lesson, one step at a time: the voltage moves toward rest plus drive, by a tenth of the way in each millisecond. The machine below already has names for the fixed numbers.",
+   "newPython": [
+    {
+     "code": "v = -70\nv = v + 2\nprint(v)   # -68",
+     "text": "A name holds a value. Python works out the right side first and then gives the name the result. That is how a program moves from one step to the next."
+    },
+    {
+     "code": "change = (3 + 5) * 1 / 4\nprint(change)   # 2.0",
+     "text": "You can give a name to a result in the middle of a calculation. It keeps the next line short."
+    }
+   ],
+   "codeExample": "def step(v, drive):\n    rest = -70\n    tau = 10\n    dt = 1\n    change = 0  # replace the 0 with the rule\n    return v + change\n\nprint(step(-70, 20))\n",
+   "expectedOutput": "-68.0",
+   "challengePrompt": "step(v, drive) gets the voltage now and the drive. Return the voltage one step later. The rule is change = (rest - v + drive) × dt / tau.",
+   "hint": "Write the rule with * for times and / for divided by. Keep the parentheses around rest - v + drive.",
+   "solution": "def step(v, drive):\n    rest = -70\n    tau = 10\n    dt = 1\n    change = (rest - v + drive) * dt / tau\n    return v + change\n\nprint(step(-70, 20))\n",
+   "oneLineMaster": "Each step moves the voltage a fixed share of the way to where it is heading.",
+   "relatedSubjectId": "comp-neuro",
+   "checks": {
+    "function": "step",
+    "preserveArgs": true,
+    "cases": [
+     {
+      "args": [
+       -70,
+       20
+      ],
+      "expected": -68
+     },
+     {
+      "args": [
+       -68,
+       20
+      ],
+      "expected": -66.2
+     },
+     {
+      "args": [
+       -60,
+       0
+      ],
+      "expected": -61
+     },
+     {
+      "args": [
+       -70,
+       0
+      ],
+      "expected": -70
+     },
+     {
+      "args": [
+       -55,
+       15
+      ],
+      "expected": -55
+     },
+     {
+      "args": [
+       -80,
+       0
+      ],
+      "expected": -79
+     }
+    ]
+   },
+   "difficulty": "beginner",
+   "revision": 1,
+   "reviewStatus": "Author-written synthetic exercise. Independent engineering review is pending.",
+   "sources": [
+    {
+     "title": "Python tutorial: numbers and names",
+     "url": "https://docs.python.org/3/tutorial/introduction.html#numbers"
+    }
+   ]
+  },
+  {
+   "id": "code-add-inputs",
+   "title": "Add Up the Pushes and Pulls",
+   "codingConcept": "Lists and for loops",
+   "neuroengineeringConcept": "Summation in a neuron",
+   "explanation": "All inputs arrive at the same moment, as a list of pushes (positive numbers) and pulls (negative numbers), in millivolts. Go through the list and add each one to the voltage.",
+   "newPython": [
+    {
+     "code": "pushes = [0.8, 0.5, -1]\nprint(len(pushes))   # 3",
+     "text": "Square brackets make a list: several values in order under one name. len tells you how many there are."
+    },
+    {
+     "code": "total = 0\nfor push in pushes:\n    total = total + push\nprint(total)",
+     "text": "for goes through the list from the first value to the last. The indented line runs once for each value, and push is the value it is at."
+    }
+   ],
+   "codeExample": "def voltage(rest, inputs):\n    v = rest\n    for push in inputs:\n        v = v  # add this push to v\n    return v\n\nprint(voltage(-70, [9, 8, -4]))\n",
+   "expectedOutput": "-57",
+   "challengePrompt": "voltage(rest, inputs) gets the resting voltage and a list of inputs in millivolts. Start at rest, add every input and return the voltage at the end. If the list is empty, the voltage stays at rest.",
+   "hint": "Look at the second example above. Here v does the job of total.",
+   "solution": "def voltage(rest, inputs):\n    v = rest\n    for push in inputs:\n        v = v + push\n    return v\n\nprint(voltage(-70, [9, 8, -4]))\n",
+   "oneLineMaster": "Start with one value, go through the list, and update it at every step.",
+   "relatedSubjectId": "comp-neuro",
+   "checks": {
+    "function": "voltage",
+    "preserveArgs": true,
+    "cases": [
+     {
+      "args": [
+       -70,
+       [
+        9,
+        8,
+        -4
+       ]
+      ],
+      "expected": -57
+     },
+     {
+      "args": [
+       -70,
+       []
+      ],
+      "expected": -70
+     },
+     {
+      "args": [
+       -65,
+       [
+        -5
+       ]
+      ],
+      "expected": -70
+     },
+     {
+      "args": [
+       -70,
+       [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+       ]
+      ],
+      "expected": -68
+     },
+     {
+      "args": [
+       -60,
+       [
+        10,
+        -10,
+        3
+       ]
+      ],
+      "expected": -57
+     }
+    ]
+   },
+   "difficulty": "beginner",
+   "revision": 1,
+   "reviewStatus": "Author-written synthetic exercise. Independent engineering review is pending.",
+   "sources": [
+    {
+     "title": "Python tutorial: lists",
+     "url": "https://docs.python.org/3/tutorial/introduction.html#lists"
+    }
+   ]
+  },
+  {
+   "id": "code-tuning-rate",
+   "title": "How Fast Does This Cell Fire?",
+   "codingConcept": "Using a module",
+   "neuroengineeringConcept": "Cosine tuning",
+   "explanation": "Turn the formula from the lesson into a machine: base + depth × cos(direction - preferred). Python has a cosine, but it lives in a toolbox you have to open first.",
+   "newPython": [
+    {
+     "code": "import math\nprint(math.cos(0))   # 1.0",
+     "text": "import opens a toolbox called math. The dot means “from this toolbox”."
+    },
+    {
+     "code": "angle = math.radians(180)\nprint(math.cos(angle))   # -1.0",
+     "text": "math.cos wants the angle in radians, another way to measure angles. math.radians converts degrees for you. Forgetting this step is one of the most common bugs in movement code."
+    }
+   ],
+   "codeExample": "import math\n\ndef rate(direction, preferred, base, depth):\n    angle = math.radians(direction - preferred)\n    return base  # add depth times the cosine of angle\n\nprint(rate(90, 90, 20, 15))\n",
+   "expectedOutput": "35.0",
+   "challengePrompt": "rate(direction, preferred, base, depth) gets two angles in degrees and two rates in spikes per second. Return base + depth × cos(direction - preferred). The angle is already converted for you.",
+   "hint": "The cosine of the angle is math.cos(angle). Multiply it by depth and add base.",
+   "solution": "import math\n\ndef rate(direction, preferred, base, depth):\n    angle = math.radians(direction - preferred)\n    return base + depth * math.cos(angle)\n\nprint(rate(90, 90, 20, 15))\n",
+   "oneLineMaster": "Convert degrees to radians before you ask for a cosine.",
+   "relatedSubjectId": "comp-neuro",
+   "checks": {
+    "function": "rate",
+    "preserveArgs": true,
+    "cases": [
+     {
+      "args": [
+       90,
+       90,
+       20,
+       15
+      ],
+      "expected": 35
+     },
+     {
+      "args": [
+       270,
+       90,
+       20,
+       15
+      ],
+      "expected": 5
+     },
+     {
+      "args": [
+       45,
+       90,
+       20,
+       15
+      ],
+      "expected": 30.606601717798213
+     },
+     {
+      "args": [
+       135,
+       90,
+       20,
+       15
+      ],
+      "expected": 30.606601717798213
+     },
+     {
+      "args": [
+       60,
+       0,
+       18,
+       12
+      ],
+      "expected": 24
+     }
+    ]
+   },
+   "difficulty": "beginner",
+   "revision": 1,
+   "reviewStatus": "Author-written synthetic exercise. Independent engineering review is pending.",
+   "sources": [
+    {
+     "title": "Python documentation: the math module",
+     "url": "https://docs.python.org/3/library/math.html"
+    }
+   ]
+  },
+  {
+   "id": "code-cells-in-range",
+   "title": "How Many Cells Are in Range?",
+   "codingConcept": "Decisions with if",
+   "neuroengineeringConcept": "Recording distance",
+   "explanation": "You have a list of distances from the electrode tip to the cells around it, in micrometers. Count the cells that are close enough to be heard.",
+   "newPython": [
+    {
+     "code": "distance = 42\nif distance <= 50:\n    print(\"in range\")",
+     "text": "if asks a question. The indented line runs only when the answer is yes. <= means “at most”, < means “less than”."
+    },
+    {
+     "code": "count = 0\ncount = count + 1\nprint(count)   # 1",
+     "text": "To count something, start a name at 0 and add 1 each time you find one."
+    }
+   ],
+   "codeExample": "def cells_in_range(distances, reach):\n    count = 0\n    for distance in distances:\n        count = count + 1  # only if the cell is in range\n    return count\n\nprint(cells_in_range([28, 42, 121], 50))\n",
+   "expectedOutput": "2",
+   "challengePrompt": "cells_in_range(distances, reach) gets a list of distances and the reach of the electrode, both in micrometers. Return how many cells are at most reach away. Right now it counts every cell.",
+   "hint": "Put an if in front of the counting line, and move the counting line four spaces further to the right.",
+   "solution": "def cells_in_range(distances, reach):\n    count = 0\n    for distance in distances:\n        if distance <= reach:\n            count = count + 1\n    return count\n\nprint(cells_in_range([28, 42, 121], 50))\n",
+   "oneLineMaster": "Go through the list, ask a question about each value, and count the yes answers.",
+   "relatedSubjectId": "implants-materials",
+   "checks": {
+    "function": "cells_in_range",
+    "preserveArgs": true,
+    "cases": [
+     {
+      "args": [
+       [
+        28,
+        42,
+        121
+       ],
+       50
+      ],
+      "expected": 2
+     },
+     {
+      "args": [
+       [
+        50,
+        50.1
+       ],
+       50
+      ],
+      "expected": 1
+     },
+     {
+      "args": [
+       [],
+       50
+      ],
+      "expected": 0
+     },
+     {
+      "args": [
+       [
+        90,
+        200
+       ],
+       50
+      ],
+      "expected": 0
+     },
+     {
+      "args": [
+       [
+        10,
+        20,
+        30,
+        140
+       ],
+       140
+      ],
+      "expected": 4
+     }
+    ]
+   },
+   "difficulty": "beginner",
+   "revision": 1,
+   "reviewStatus": "Author-written synthetic exercise. Independent engineering review is pending.",
+   "sources": [
+    {
+     "title": "Python tutorial: if statements",
+     "url": "https://docs.python.org/3/tutorial/controlflow.html#if-statements"
+    }
+   ]
+  },
   {
    "id": "code-variables-voltage",
    "title": "Variables: Calculate a Voltage Difference",
@@ -11355,6 +12479,811 @@
      "url": "https://docs.python.org/3/tutorial/controlflow.html"
     }
    ]
+  },
+  "21": {
+   "whyItMatters": "An electrode hears only the cells next to it. The best decoder in the world has nothing to work with in the wrong place, so the first engineering decision in a BCI is where to put it.",
+   "sections": [
+    {
+     "title": "A folded sheet",
+     "text": "The outer layer of the brain is the cortex, a folded sheet about 2 to 4 mm thick. It holds around 16 billion of the brain’s 86 billion neurons. A fold that sticks out is a gyrus. The groove between two folds is a sulcus. Under the sheet run the cables that connect its areas with each other and with the spinal cord.\n\nThe folds give us landmarks. One deep groove, the central sulcus, runs from the top of the head down toward the ear. The strip in front of it sends movement commands out. The strip behind it receives touch.",
+     "figure": {
+      "kind": "picture",
+      "title": "The left side of the brain",
+      "src": "assets/brain-lateral.svg",
+      "ratio": 1.358,
+      "areas": [
+       "M55.91 5.36 51.25 5.14 49.41 4.75 47.52 4.64 44.99 4.97 42.29 5.97 41.8 9.92 39.3 14.36 36.4 19.14 35.95 22.42 36.93 25.86 34.72 29.14 33.78 33.03 36.56 42.58 36.44 45.31 34.51 50.75 33.49 52.92 33.49 53.19 33.69 53.25 34.31 52.92 35 52.31 38.2 50.53 41.39 49.31 43.88 46.53 42.78 44.53 42 44.64 41.59 44.25 41.47 43.92 41.47 43.14 41.84 41.47 43.15 39.64 44.01 37.69 44.7 32.08 45.81 28.86 46.67 24.58 47.52 22.25 48.71 20.92 48.51 20.08 47.48 17.53 47.44 16.97 47.73 14.36 48.75 12.36 49.28 11.75 51.9 10.36 54.73 9.64 55.42 7.69 55.95 5.64z",
+       "M60.41 6.42 59.76 6.47 58.49 5.75 57.63 5.64 56.49 9.64 55.79 11.36 55.46 11.58 52.15 12.47 50.02 13.64 49.28 14.86 49.04 17.08 50.39 20.69 50.43 21.47 50.06 22.14 48.79 23.47 48.18 25.19 47.24 29.69 46.22 32.58 45.52 38.19 44.25 41.14 43.11 42.81 42.78 44.47 43.96 46.53 45.72 45.75 48.06 45.47 49.65 43.75 50.55 41.69 50.68 41.14 50.31 38.47 51.21 35.97 51.33 29.03 52.97 25.08 56.04 22.69 58.65 19.47 59.55 16.97 61.19 13.86z"
+      ],
+      "description": "The front is on the left. The dark green strip is the primary motor cortex, the orange strip behind it the primary somatosensory cortex. The groove between them is the central sulcus.",
+      "marks": [
+       {
+        "x": 42.3,
+        "y": 19.5,
+        "label": "Motor strip, hand area: sends movement commands"
+       },
+       {
+        "x": 53.2,
+        "y": 18.5,
+        "label": "Touch strip, hand area: receives touch"
+       },
+       {
+        "x": 38.4,
+        "y": 44.5,
+        "label": "Motor strip, mouth area: lips, tongue, jaw"
+       },
+       {
+        "x": 68.5,
+        "y": 22,
+        "label": "Posterior parietal cortex: where you want to reach"
+       },
+       {
+        "x": 95.5,
+        "y": 48,
+        "label": "Visual cortex: what you see"
+       },
+       {
+        "x": 57,
+        "y": 47,
+        "label": "Upper temporal lobe: what you hear"
+       }
+      ],
+      "credit": "Picture: Mysid, after Gray’s Anatomy plate 728. Public domain. The two shaded strips and the numbers were added."
+     }
+    },
+    {
+     "title": "Move and feel",
+     "text": "The strip in front of the central sulcus is the primary motor cortex. Its cells are busy when you move, and also when you only try to. A spinal cord injury cuts the cable, not the strip. People who have not moved an arm for years can still make these cells fire by trying to move it. Most movement BCIs are built on that fact.\n\nThe strip behind the groove is the primary somatosensory cortex. Signals from the skin and joints arrive there. Tiny currents through electrodes in this strip can be felt as touch on the hand, which is one way to give a robotic hand a sense of touch.\n\nBoth strips are laid out like a body: legs at the top near the middle of the head, the hand further down the side, the face lowest. The left strip mostly serves the right side of the body. Real maps are messier than the textbook drawing. Neighbors overlap, and brain scans show patches between foot, hand and mouth that seem to help plan whole-body actions.",
+     "think": {
+      "question": "Your user wants to steer a cursor by trying to move the right hand. Which strip do you choose, and on which side of the head?",
+      "answer": "The motor strip on the left, at the hand area. The motor strip sends the commands, and the left half of the brain mostly controls the right side of the body."
+     }
+    },
+    {
+     "title": "Other places worth listening to",
+     "text": "Speaking: the lower end of the motor strip and the cortex just in front of it drive the lips, tongue, jaw and voice. Speech BCIs record there while a person tries to speak.\n\nGoals: behind the touch strip lies the posterior parietal cortex. Cells there say more about where you want to reach than about how the muscles get there.\n\nSeeing: the first stop for sight is at the very back of the head. Small currents there make people see spots of light. Visual prostheses for blind people try to build shapes out of those spots."
+    },
+    {
+     "title": "One implant is a keyhole",
+     "text": "A widely used implant, the Utah array, is a square of 10 by 10 needles, 0.4 mm apart. It is about as big as a baby aspirin. The whole cortex has a surface of roughly 2,000 square centimeters. One array covers well under a ten-thousandth of that.\n\nSo a BCI never reads “the brain”. It hears some cells at one address. What it can do follows from that address, and what it cannot do often does too."
+    }
+   ],
+   "keyTerms": [
+    "cortex",
+    "gyrus and sulcus",
+    "central sulcus",
+    "primary motor cortex",
+    "primary somatosensory cortex",
+    "Utah array"
+   ],
+   "mentalModel": "The cortex is a city. You do not get to hear the city. You rent one room, and what you learn depends on the street you picked.",
+   "workedExample": "An array has 10 needles per side, 0.4 mm apart. Ten needles in a row have 9 gaps between them. The row is 9 × 0.4 = 3.6 mm long. The square covers 3.6 × 3.6 = 12.96 mm², about 13 mm². The cortex has roughly 2,000 cm², and 1 cm² is 100 mm², so that is 200,000 mm². 13 / 200,000 = 0.000065, which is 0.0065%. It would take about 15,000 arrays side by side to cover the whole sheet.",
+   "commonMistake": "Counting needles instead of gaps. Ten needles have nine gaps between them, so the row is 3.6 mm long and not 4 mm. The same slip returns later when you turn a number of samples into a length of time.",
+   "masteryCriteria": "You can point to the motor and touch strips, name one use for each area in this unit, explain why a spinal cord injury does not silence the motor cortex, and compute how long a row of electrodes is.",
+   "activeRecallPrompts": [
+    {
+     "prompt": "Why can a person with a spinal cord injury still use a movement BCI?",
+     "hint": "What is damaged, and what is not?",
+     "answer": "The injury cuts the connection between brain and muscles. The motor cortex itself still works, so trying to move still makes its cells fire, and electrodes there can pick that up."
+    },
+    {
+     "prompt": "What can electrodes in the touch strip do for someone with a robotic hand?",
+     "hint": "An electrode can also send current.",
+     "answer": "Small currents there can be felt as touch. A sensor on the robotic finger can control that current, so the person feels when the hand touches something."
+    }
+   ],
+   "checks": [
+    {
+     "prompt": "A person wants to move a robotic right arm by trying to move their own. Where do you look first?",
+     "choices": [
+      "The right motor strip, because the arm is on the right",
+      "The visual cortex, because they watch the arm",
+      "The left motor strip, at the arm and hand area",
+      "The left touch strip, because an arm has to feel"
+     ],
+     "correctIndex": 2,
+     "explanation": "The motor strip sends movement commands, and each half of the brain mostly controls the opposite side. The touch strip becomes useful once you want to send feeling back.",
+     "id": "bci-path-21-brain-map-check-1"
+    },
+    {
+     "prompt": "A small array has 5 needles per row, 0.4 mm apart. How long is a row from the first needle to the last?",
+     "choices": [
+      "2.0 mm",
+      "1.6 mm",
+      "0.4 mm",
+      "2.4 mm"
+     ],
+     "correctIndex": 1,
+     "explanation": "Five needles have four gaps, and 4 × 0.4 = 1.6 mm. The answer 2.0 mm counts needles instead of gaps.",
+     "id": "bci-path-21-brain-map-check-2"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Azevedo et al. (2009): how many neurons the human brain has, and where",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/19226510/"
+    },
+    {
+     "title": "Hochberg et al. (2006): a person with tetraplegia controls a cursor from motor cortex",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/16838014/"
+    },
+    {
+     "title": "Flesher et al. (2016): currents in the human touch cortex are felt on the hand",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/27738096/"
+    },
+    {
+     "title": "Willett et al. (2023): a high-performance speech neuroprosthesis",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/37612500/"
+    },
+    {
+     "title": "Aflalo et al. (2015): decoding goals from the human posterior parietal cortex",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/25999506/"
+    },
+    {
+     "title": "Gordon et al. (2023): patches between the body areas of motor cortex",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/37076628/"
+    }
+   ],
+   "revision": 1,
+   "reviewStatus": "Author-written practice. Independent subject review is pending. All traces and examples are synthetic; completion is not a professional qualification."
+  },
+  "22": {
+   "whyItMatters": "Everything you will count, average and decode later starts as a voltage inside a cell. Once you know what makes a neuron fire, you know why spikes all look alike and why the message sits in when and how often they come.",
+   "sections": [
+    {
+     "title": "A cell with a voltage",
+     "text": "A neuron keeps its inside more negative than the outside. Pumps in its membrane push sodium out and pull potassium in, and leaky channels let some potassium drift back out. The result is a steady difference of about -70 millivolts, the resting potential. The minus sign means that the inside is lower than the outside. The exact number differs from cell to cell. We use -70 mV because it is a typical round value.\n\nInput arrives on the branches, the dendrites. The cell body adds it up. The output leaves through one long cable, the axon.",
+     "figure": {
+      "kind": "picture",
+      "title": "A neuron and its parts",
+      "src": "assets/neuron.svg",
+      "ratio": 1.373,
+      "description": "The two large circles are close-ups. The orange branches belong to other neurons that send input to this one.",
+      "marks": [
+       {
+        "x": 15,
+        "y": 25.5,
+        "label": "Dendrites: the branches where input arrives"
+       },
+       {
+        "x": 31,
+        "y": 70,
+        "label": "Cell body: adds the input up"
+       },
+       {
+        "x": 51.5,
+        "y": 47.5,
+        "label": "Start of the axon: where a spike begins"
+       },
+       {
+        "x": 78,
+        "y": 45.5,
+        "label": "Axon: carries the spike away, wrapped in insulation"
+       },
+       {
+        "x": 89,
+        "y": 18.5,
+        "label": "Axon endings: pass the message on"
+       }
+      ],
+      "credit": "Picture: Mariana Ruiz Villarreal (LadyofHats). Public domain. Labels removed, numbers added."
+     }
+    },
+    {
+     "title": "Leaky: every push fades",
+     "text": "Input pushes the voltage up or down. The membrane leaks, so the voltage drifts back to rest as soon as the push ends. How fast is set by the membrane time constant, written τ (tau). With τ = 10 ms, about 37% of a push is left after 10 ms and about 5% after 30 ms.\n\nSo a neuron remembers its recent input for tens of milliseconds. Pushes that come close together add up. Pushes that are far apart do not."
+    },
+    {
+     "title": "Threshold: all or nothing",
+     "text": "If the voltage at the start of the axon climbs to about -55 mV, sodium channels open in a chain reaction. The voltage shoots up past zero and is pulled back down within one or two milliseconds. That event is the action potential, or spike, and it travels down the axon to other cells.\n\nBelow the threshold there is no small spike. Above it, a stronger input does not make a bigger one. It gets the cell to the threshold sooner, so spikes follow each other faster. Right after a spike the cell cannot fire again for a millisecond or two. This is the refractory period.",
+     "think": {
+      "question": "You record a neuron and see spikes of the same height all day, sometimes 5 per second and sometimes 60. Where is the information?",
+      "answer": "In the timing and the number of spikes. Their height is set by the cell and by how far away your electrode is, not by how strong the input was."
+     }
+    },
+    {
+     "title": "The version engineers simulate",
+     "text": "The leaky integrate-and-fire model keeps three facts, the leak, the threshold and the reset, and drops everything else. At every time step it does this:\n\nnew v = v + (rest - v + drive) × dt / τ\n\nThe drive is the steady push in millivolts. dt is the length of one step. When v reaches the threshold, the model writes down a spike and sets v to a reset value.\n\nIt knows nothing about channels, the shape of a spike or the branches of the cell. It answers one question well: given this input, when does the cell fire?"
+    }
+   ],
+   "keyTerms": [
+    "resting potential",
+    "threshold",
+    "action potential",
+    "refractory period",
+    "time constant (τ)",
+    "leaky integrate-and-fire"
+   ],
+   "mentalModel": "A bucket with a hole and a tripwire. Input pours in, the hole lets it out, and when the water touches the wire the bucket tips over and starts again.",
+   "workedExample": "Rest is -70 mV, the threshold is -55 mV, τ is 10 ms, one step is 1 ms and the drive is 20 mV. Step 1: rest - v + drive = -70 + 70 + 20 = 20, and 20 × 1 / 10 = 2, so v = -68 mV. Step 2: -70 + 68 + 20 = 18, and 18 / 10 = 1.8, so v = -66.2 mV. Step 3: -70 + 66.2 + 20 = 16.2, and 16.2 / 10 = 1.62, so v = -64.58 mV. Each step is smaller than the one before, because the voltage closes in on -70 + 20 = -50 mV. The threshold lies on the way, so the neuron fires, at step 14. With a drive of 10 mV the voltage levels off at -60 mV and the neuron stays silent.",
+   "figure": {
+    "kind": "series",
+    "title": "A drive of 10 mV and a drive of 20 mV",
+    "description": "With 10 mV the voltage levels off at -60 mV and never reaches the threshold. With 20 mV it crosses the threshold at 14 ms and the neuron fires.",
+    "values": [
+     -70,
+     -69.0,
+     -68.1,
+     -67.29,
+     -66.56,
+     -65.9,
+     -65.31,
+     -64.78,
+     -64.3,
+     -63.87,
+     -63.49,
+     -63.14,
+     -62.82,
+     -62.54,
+     -62.29,
+     -62.06,
+     -61.85,
+     -61.67,
+     -61.5,
+     -61.35,
+     -61.22,
+     -61.09,
+     -60.98,
+     -60.89,
+     -60.8,
+     -60.72,
+     -60.65,
+     -60.58,
+     -60.52,
+     -60.47,
+     -60.42
+    ],
+    "sampleRateHz": 1,
+    "unit": "mV",
+    "xLabel": "Time (ms)",
+    "yLabel": "Voltage",
+    "primaryLabel": "drive 10 mV",
+    "compare": {
+     "label": "drive 20 mV, up to the spike",
+     "values": [
+      -70,
+      -68.0,
+      -66.2,
+      -64.58,
+      -63.12,
+      -61.81,
+      -60.63,
+      -59.57,
+      -58.61,
+      -57.75,
+      -56.97,
+      -56.28,
+      -55.65,
+      -55.08,
+      -54.58,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    "threshold": -55,
+    "thresholdLabel": "Threshold"
+   },
+   "commonMistake": "Thinking that a stronger input makes a taller spike. It makes spikes come sooner and more often. In a recording, a taller spike usually means that the cell sits closer to the electrode.",
+   "masteryCriteria": "You can explain resting potential, threshold and refractory period in your own words, compute two steps of the model by hand, and predict from the drive whether the model neuron fires.",
+   "activeRecallPrompts": [
+    {
+     "prompt": "A stronger input does not make a bigger spike. What does it change?",
+     "hint": "Think about how soon the voltage gets to the threshold.",
+     "answer": "The voltage reaches the threshold sooner, so spikes follow each other faster. The strength of the input shows up in the rate and timing of spikes, not in their size."
+    },
+    {
+     "prompt": "Why does it matter that the membrane leaks?",
+     "hint": "What happens to a push that comes 50 ms before the next one?",
+     "answer": "The leak makes every push fade within tens of milliseconds. Only inputs that come close together can add up to the threshold, so the neuron answers to what is happening now."
+    }
+   ],
+   "checks": [
+    {
+     "prompt": "Rest is -70 mV and the threshold is -55 mV. A steady drive of 12 mV is switched on. What does the model neuron do?",
+     "choices": [
+      "It climbs toward -58 mV and stays silent",
+      "It fires one small spike",
+      "It climbs to -55 mV and stops there",
+      "It fires steadily, but slowly"
+     ],
+     "correctIndex": 0,
+     "explanation": "The voltage closes in on rest plus drive: -70 + 12 = -58 mV. That is below the threshold, so there is never a spike, however long you wait.",
+     "id": "bci-path-22-one-neuron-check-1"
+    },
+    {
+     "prompt": "v is -60 mV, rest is -70 mV, the drive is 0, dt is 1 ms and τ is 10 ms. What is v after one step?",
+     "choices": [
+      "-59 mV",
+      "-60 mV",
+      "-70 mV",
+      "-61 mV"
+     ],
+     "correctIndex": 3,
+     "explanation": "rest - v + drive = -70 + 60 + 0 = -10, and -10 × 1 / 10 = -1. The voltage leaks one millivolt back toward rest: -61 mV.",
+     "id": "bci-path-22-one-neuron-check-2"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Neuronal Dynamics (free online book): integrate-and-fire models",
+     "url": "https://neuronaldynamics.epfl.ch/online/Ch1.S3.html"
+    },
+    {
+     "title": "Bean (2007): the action potential in mammalian central neurons",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/17514198/"
+    },
+    {
+     "title": "Burkitt (2006): a review of the integrate-and-fire neuron model",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/16622699/"
+    }
+   ],
+   "revision": 1,
+   "reviewStatus": "Author-written practice. Independent subject review is pending. All traces and examples are synthetic; completion is not a professional qualification."
+  },
+  "23": {
+   "whyItMatters": "The slow waves that brain-surface and scalp electrodes pick up come mostly from synapses, not from spikes. And when a user gets better with a BCI over weeks, synapses are where that change is stored.",
+   "sections": [
+    {
+     "title": "Across the gap",
+     "text": "Most neurons do not touch. Where the axon of one cell meets the next there is a synapse, with a gap of about 20 nanometers. A spike arriving at the end of the axon releases a chemical, a neurotransmitter. It crosses the gap and opens channels in the next cell. The trip takes about a millisecond.\n\nThe spike itself stays behind. What arrives in the next cell is a small change in voltage that rises quickly and fades over the following milliseconds."
+    },
+    {
+     "title": "Push or pull",
+     "text": "Some synapses are excitatory: they push the voltage up, toward the threshold. In the cortex they mostly use glutamate. Others are inhibitory: they pull it down or hold it in place. Most of those use GABA.\n\nA single push is usually smaller than 1 mV, and the threshold is about 15 mV away. A cortical neuron has thousands of synapses. It takes many pushes together to make it fire, and a few well-placed pulls can stop it.",
+     "think": {
+      "question": "A neuron gets 30 pushes of 0.8 mV and 10 pulls of 1 mV at the same moment. Rest is -70 mV, threshold is -55 mV. Does it fire?",
+      "answer": "No. 30 × 0.8 = 24 mV up and 10 × 1 = 10 mV down, so the voltage reaches -70 + 24 - 10 = -56 mV. That is 1 mV short. Without the pulls it would have fired."
+     }
+    },
+    {
+     "title": "Together or not at all",
+     "text": "Pushes only add up while they are still there. The leak from the last unit takes 10% of a push away in every millisecond of our model. Two pushes 2 ms apart meet almost at full size. Two pushes 30 ms apart never meet.\n\nThis makes a neuron a detector of things that happen together. Engineers call this coincidence detection. In the lab you will find the exact gap at which two pushes stop working."
+    },
+    {
+     "title": "What it means for electrodes",
+     "text": "A spike is over in a millisecond, and its signal fades within a fraction of a millimeter. Synaptic currents last longer, and thousands of neighboring cells often receive them at the same time. Their signals add up and can be measured from further away.\n\nThat is why electrodes on the scalp see slow waves and no single spikes. They hear the crowd, not a voice."
+    },
+    {
+     "title": "Synapses change",
+     "text": "A synapse that is used in the right moment can become stronger, and one that is not can become weaker. This is called synaptic plasticity. It is how practice leaves a trace.\n\nIt also means that a BCI has two learners. The decoder learns the brain, and the brain learns the decoder."
+    }
+   ],
+   "keyTerms": [
+    "synapse",
+    "neurotransmitter",
+    "excitatory",
+    "inhibitory",
+    "summation",
+    "synaptic plasticity"
+   ],
+   "mentalModel": "A crowded room that votes by raising hands, and nobody can hold a hand up for long. The motion passes only when enough hands are up in the same moment.",
+   "workedExample": "Rest is -70 mV and the threshold is -55 mV, so the cell needs 15 mV. Two inputs push 10 mV each. In every millisecond 90% of what is there remains. Suppose the second push comes 5 ms after the first. Then 10 × 0.9 × 0.9 × 0.9 × 0.9 × 0.9 = 5.9 mV of the first push is left. Add the second push: 5.9 + 10 = 15.9 mV. That is more than 15, so the neuron fires. Now suppose it comes 10 ms later. Then 10 × 0.9 ten times over = 3.5 mV is left. 3.5 + 10 = 13.5 mV, and the neuron stays silent. Real single inputs are much smaller. Two big ones make the arithmetic visible.",
+   "figure": {
+    "kind": "series",
+    "title": "What is left of a 10 mV push",
+    "description": "Each millisecond leaves 90% of what was there. After 5 ms 5.9 mV are left, after 10 ms 3.5 mV.",
+    "values": [
+     10.0,
+     9.0,
+     8.1,
+     7.29,
+     6.56,
+     5.9,
+     5.31,
+     4.78,
+     4.3,
+     3.87,
+     3.49,
+     3.14,
+     2.82,
+     2.54,
+     2.29,
+     2.06,
+     1.85,
+     1.67,
+     1.5,
+     1.35,
+     1.22,
+     1.09,
+     0.98,
+     0.89,
+     0.8,
+     0.72
+    ],
+    "sampleRateHz": 1,
+    "unit": "mV",
+    "xLabel": "Time since the push (ms)",
+    "yLabel": "Voltage above rest",
+    "markerIndices": [
+     5,
+     10
+    ],
+    "markerLabel": "the two times used in the example"
+   },
+   "commonMistake": "Thinking of inhibition as an off switch. A pull is one more number in the sum. It can be outvoted, and its effect depends on when and where on the cell it arrives.",
+   "masteryCriteria": "You can follow a signal across a synapse, add pushes and pulls to predict a voltage, explain why timing matters, and say why scalp electrodes see slow waves instead of spikes.",
+   "activeRecallPrompts": [
+    {
+     "prompt": "A neuron gets the same ten inputs on two days. On Monday it fires, on Tuesday it does not. The inputs are equally strong. What could be different?",
+     "hint": "When does each input arrive?",
+     "answer": "Their timing. If the inputs arrive within a few milliseconds they add up before the leak takes them away. Spread over a longer time, each one fades before the next arrives."
+    },
+    {
+     "prompt": "Why do scalp electrodes pick up slow waves and not single spikes?",
+     "hint": "Compare how long each signal lasts and how many cells share it.",
+     "answer": "Spikes are very short and fade within a fraction of a millimeter. Synaptic currents last longer and many neighboring cells receive them together, so their signals add up and reach the scalp."
+    }
+   ],
+   "checks": [
+    {
+     "prompt": "Rest is -70 mV, threshold is -55 mV. At one moment a cell gets pushes of 9 and 8 mV and one pull of 4 mV. What happens?",
+     "choices": [
+      "It reaches -53 mV and fires",
+      "It reaches -55 mV and fires",
+      "It reaches -49 mV and fires",
+      "It reaches -57 mV and stays silent"
+     ],
+     "correctIndex": 3,
+     "explanation": "-70 + 9 + 8 - 4 = -57 mV, which is 2 mV below the threshold. Without the pull it would have reached -53 mV and fired.",
+     "id": "bci-path-23-synapses-check-1"
+    },
+    {
+     "prompt": "In the model, 90% of a push is left after each millisecond. How much of a 10 mV push is left after 2 ms?",
+     "choices": [
+      "8.1 mV",
+      "8.0 mV",
+      "9.0 mV",
+      "1.8 mV"
+     ],
+     "correctIndex": 0,
+     "explanation": "10 × 0.9 = 9, and 9 × 0.9 = 8.1 mV. Taking away 1 mV twice gives 8.0, but the leak takes a share of what is left, not a fixed amount.",
+     "id": "bci-path-23-synapses-check-2"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Magee (2000): how dendrites add up synaptic input",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/11257906/"
+    },
+    {
+     "title": "Buzsáki et al. (2012): the origin of extracellular fields and currents",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/22595786/"
+    },
+    {
+     "title": "Neuronal Dynamics (free online book): elements of neuronal systems",
+     "url": "https://neuronaldynamics.epfl.ch/online/Ch1.S1.html"
+    }
+   ],
+   "revision": 1,
+   "reviewStatus": "Author-written practice. Independent subject review is pending. All traces and examples are synthetic; completion is not a professional qualification."
+  },
+  "24": {
+   "whyItMatters": "Decoding a movement means running this relationship backward: from firing rates to a direction. You can only run it backward if you know how it goes forward, and where it leaves you guessing.",
+   "sections": [
+    {
+     "title": "A favorite direction",
+     "text": "In the 1980s, monkeys reached from the center of a workspace toward eight targets while single cells in their motor cortex were recorded. Many cells had a favorite direction. They fired fastest for reaches that way, slowest for the opposite one, and in between for the rest.\n\nPlot the firing rate against the direction and you get a smooth hill. This is a tuning curve, and the top of the hill is the preferred direction. A cosine describes its shape well:\n\nrate = base + depth × cos(direction - preferred)\n\nBase is the average rate. Depth says how strongly the direction matters to this cell.",
+     "figure": {
+      "kind": "series",
+      "title": "Tuning curves of two model cells",
+      "description": "Cell A prefers 90°, cell B prefers 0°. The curves are the averages. Counts on single tries scatter around them.",
+      "values": [
+       20.0,
+       23.88,
+       27.5,
+       30.61,
+       32.99,
+       34.49,
+       35.0,
+       34.49,
+       32.99,
+       30.61,
+       27.5,
+       23.88,
+       20.0,
+       16.12,
+       12.5,
+       9.39,
+       7.01,
+       5.51,
+       5.0,
+       5.51,
+       7.01,
+       9.39,
+       12.5,
+       16.12,
+       20.0
+      ],
+      "sampleRateHz": 0.06666666666666667,
+      "unit": "spikes/s",
+      "xLabel": "Direction (degrees)",
+      "yLabel": "Firing rate",
+      "primaryLabel": "cell A",
+      "compare": {
+       "label": "cell B",
+       "values": [
+        30.0,
+        29.59,
+        28.39,
+        26.49,
+        24.0,
+        21.11,
+        18.0,
+        14.89,
+        12.0,
+        9.51,
+        7.61,
+        6.41,
+        6.0,
+        6.41,
+        7.61,
+        9.51,
+        12.0,
+        14.89,
+        18.0,
+        21.11,
+        24.0,
+        26.49,
+        28.39,
+        29.59,
+        30.0
+       ]
+      }
+     }
+    },
+    {
+     "title": "One cell cannot tell you",
+     "text": "A hill has two sides. If a cell with its top at 90° fires at a medium rate, the movement could be at 45° or at 135°. Both give the same rate, and more recording from this cell will not settle it.\n\nA second cell with another favorite direction breaks the tie, because the two candidates give it different rates. More cells with favorites spread around the circle make the answer sharper still. This is the reason BCIs record from many electrodes at once.",
+     "think": {
+      "question": "Cell B prefers 0°. Cell A prefers 90° and just told you “45° or 135°”. If B fires fast, which one is it?",
+      "answer": "45°. That is closer to the favorite direction of B, so B fires fast. At 135° it would be slow."
+     }
+    },
+    {
+     "title": "The noisy truth",
+     "text": "The curve is an average over many tries. On a single try the count jumps around: a cell that averages 10 spikes in a time window often gives 7 or 13. As a rough rule, the spread is about the square root of the average count.\n\nThis is why a BCI with a few cells is shaky. Adding up many cells, or waiting a little longer, makes the jumps matter less. Waiting costs time, and time is what a user feels. That trade will return in almost every unit."
+    },
+    {
+     "title": "More than direction",
+     "text": "Direction is only part of the story. The same cells also change with speed, force, posture and the moment before the movement starts. Some researchers think it is better to ask how the whole group of cells changes over time than to ask what each cell stands for.\n\nFor a BCI the practical question is smaller: does the firing still change in a repeatable way when the person tries to move? In people with long-standing paralysis, the answer in several studies has been yes."
+    }
+   ],
+   "keyTerms": [
+    "tuning curve",
+    "preferred direction",
+    "baseline rate",
+    "modulation depth",
+    "trial-to-trial variability",
+    "population"
+   ],
+   "mentalModel": "Each cell is a witness who only says “warmer” or “colder”. One witness leaves you with two streets. Two witnesses in different places leave you with one.",
+   "workedExample": "Cell A has base 20, depth 15 and prefers 90°. Cell B has base 18, depth 12 and prefers 0°. All rates are in spikes per second. The movement goes to 45°. Cell A: 45 - 90 = -45°, cos(-45°) = 0.707, and 20 + 15 × 0.707 = 30.6. Now try 135° for the same cell: 135 - 90 = 45°, the cosine is again 0.707, and the rate is again 30.6. Cell A cannot tell the two apart. Cell B at 45°: 18 + 12 × 0.707 = 26.5. Cell B at 135°: cos(135°) = -0.707, and 18 - 12 × 0.707 = 9.5. A rate of 26.5 from B settles it. The movement goes to 45°.",
+   "commonMistake": "Reading a high rate as “this is where the movement goes”. The preferred direction describes the cell. A rate near the top tells you the movement is close to it, and any lower rate leaves two directions open.",
+   "masteryCriteria": "You can read base, depth and preferred direction from a tuning curve, compute a rate with the cosine formula, find the second direction that gives the same rate, and explain what a second cell adds.",
+   "activeRecallPrompts": [
+    {
+     "prompt": "Why does one tuned cell usually leave two possible directions?",
+     "hint": "Draw the hill and a horizontal line through it.",
+     "answer": "A horizontal line crosses the hill on both sides. Two directions, one on each side of the preferred direction, give the same rate. Only the very top and the very bottom belong to a single direction."
+    },
+    {
+     "prompt": "A cell averages 25 spikes per window for a movement. Why do you see 21 on one try and 30 on the next?",
+     "hint": "The curve shows an average.",
+     "answer": "Firing varies from try to try, even when the movement is the same. A rough guide for the spread is the square root of the average count, here 5, so counts between about 20 and 30 are ordinary."
+    }
+   ],
+   "checks": [
+    {
+     "prompt": "A cell has base 20, depth 10 and prefers 180°. How fast does it fire for a movement at 0°?",
+     "choices": [
+      "30 spikes per second",
+      "10 spikes per second",
+      "20 spikes per second",
+      "0 spikes per second"
+     ],
+     "correctIndex": 1,
+     "explanation": "0° lies exactly opposite 180°, so the cosine is -1 and the rate is 20 - 10 = 10. The cell slows down for the opposite direction. It does not stop.",
+     "id": "bci-path-24-movement-code-check-1"
+    },
+    {
+     "prompt": "Cell A prefers 90°. It fires at the same rate for 60° and for one other direction. Which one?",
+     "choices": [
+      "30°",
+      "240°",
+      "120°",
+      "150°"
+     ],
+     "correctIndex": 2,
+     "explanation": "60° is 30° below the top of the hill. The matching direction is 30° above it: 90 + 30 = 120°.",
+     "id": "bci-path-24-movement-code-check-2"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Georgopoulos et al. (1982): direction tuning of single cells in motor cortex",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/7143039/"
+    },
+    {
+     "title": "Georgopoulos et al. (1986): how a population of cells codes the direction of movement",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/3749885/"
+    },
+    {
+     "title": "Churchland et al. (2012): movement as a pattern of the whole population",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/22722855/"
+    },
+    {
+     "title": "Truccolo et al. (2008): tuned motor cortex cells in people with tetraplegia",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/18234894/"
+    }
+   ],
+   "revision": 1,
+   "reviewStatus": "Author-written practice. Independent subject review is pending. All traces and examples are synthetic; completion is not a professional qualification."
+  },
+  "25": {
+   "whyItMatters": "The type of electrode decides what a BCI can ever know. It also decides who will agree to have it, how long it lasts and how much data has to leave the head every second.",
+   "sections": [
+    {
+     "title": "Spikes fade within a hair’s width",
+     "text": "When a cell fires, currents flow around it and leave a small voltage in the fluid outside. Right next to the cell body that signal can reach a few hundred microvolts. It shrinks quickly with distance. Beyond about 50 micrometers it gets hard to tell one cell from another, and beyond about 140 the spikes sink into the background noise. A human hair is about 70 micrometers thick.\n\nA needle tip therefore hears a handful of cells out of the many thousands around it. If the tip moves by half a hair, it can lose one of them and find another."
+    },
+    {
+     "title": "Four ways to listen",
+     "text": "EEG: electrodes on the scalp. No surgery, and the signal is a blur of many square centimeters of cortex, tens of microvolts in size.\n\nECoG: a thin sheet with electrodes on the surface of the brain, under the skull. It needs surgery, does not pierce the brain and resolves areas of a few millimeters or less.\n\nNeedles inside the cortex: arrays such as the Utah array, or flexible threads. They pick up single cells and small groups, and they pierce the tissue.\n\nInside a blood vessel: a mesh with electrodes, pushed through a vein until it lies next to the motor cortex. No opened skull, and a signal closer to ECoG than to single cells.",
+     "table": {
+      "head": [
+       "What you record",
+       "Listens over about",
+       "Size of the signal",
+       "What it takes"
+      ],
+      "rows": [
+       [
+        "EEG",
+        "several centimeters",
+        "10 to 100 µV",
+        "a cap on the scalp"
+       ],
+       [
+        "ECoG",
+        "a few millimeters",
+        "up to a few hundred µV",
+        "surgery, on the brain surface"
+       ],
+       [
+        "Local field potential",
+        "a few hundred micrometers or more",
+        "up to about 1 mV",
+        "surgery, needles in the cortex"
+       ],
+       [
+        "Spikes",
+        "50 to 100 micrometers",
+        "50 to a few hundred µV",
+        "surgery, needles in the cortex"
+       ]
+      ]
+     }
+    },
+    {
+     "title": "The crowd is useful too",
+     "text": "A needle also records slow waves, the local field potential. They come mainly from synaptic currents in the neighborhood. When single spikes get lost over the years, these waves and simple threshold crossings often still carry enough to decode from.\n\nBCIs rarely need to know which cell spoke. Counting every crossing on a channel, no matter which neuron made it, works nearly as well for many decoders."
+    },
+    {
+     "title": "The body answers",
+     "text": "Tissue reacts to an implant. Cells called glia wrap it over weeks, the electrode material ages, and the brain moves a little with every heartbeat. On many arrays the number of channels with clear spikes falls over months and years.\n\nSo “how many channels?” is only half of the question. The other half is “how many of them still work next year?”",
+     "think": {
+      "question": "You compare two implants. One starts with 1,000 channels and loses half every year. The other starts with 200 and loses 5% a year. Which has more after three years?",
+      "answer": "The smaller one. 1,000 halves to 500, 250 and 125. The other one goes 200, 190, 180.5 and about 171."
+     }
+    },
+    {
+     "title": "Too much to send",
+     "text": "A spike lasts about a millisecond, so its shape has to be sampled very often, typically 30,000 times per second. With many channels that becomes a flood of data. An implant without a cable has little power and must not heat the tissue around it. That is why wireless implants find the spikes themselves and send only short messages such as “channel 12, now”."
+    }
+   ],
+   "keyTerms": [
+    "extracellular spike",
+    "EEG",
+    "ECoG",
+    "local field potential",
+    "threshold crossing",
+    "sampling rate",
+    "glial scar"
+   ],
+   "mentalModel": "A stadium. From outside you hear the roar (EEG). From the roof you can tell the stands apart (ECoG). Hold a microphone between two seats and you hear two people talk, until someone bumps your arm.",
+   "workedExample": "An array has 96 channels. Each is sampled 30,000 times per second, and every sample takes 2 bytes. Samples per second: 96 × 30,000 = 2,880,000. Bytes per second: 2,880,000 × 2 = 5,760,000, or 5.76 MB. In one hour: 5.76 × 3,600 = 20,736 MB, about 21 GB. Now send only spikes. Say each channel finds 20 per second and each message takes 4 bytes. 96 × 20 × 4 = 7,680 bytes per second. That is 750 times less.",
+   "figure": {
+    "kind": "bars",
+    "title": "What has to leave the implant every second",
+    "description": "The same 96 channels, sent as raw samples or as one short message per spike.",
+    "labels": [
+     "Raw samples",
+     "Spike messages"
+    ],
+    "values": [
+     5760,
+     7.68
+    ],
+    "unit": "kB per second"
+   },
+   "commonMistake": "Thinking that a cell went quiet because its spikes disappeared from the recording. The electrode may have moved, or the tissue around it changed. The cell can be firing as before.",
+   "masteryCriteria": "You can rank scalp, surface and needle electrodes by detail and by how invasive they are, explain why a shift of 40 micrometers matters, and compute the data rate of an array.",
+   "activeRecallPrompts": [
+    {
+     "prompt": "Why can EEG not show the spikes of single neurons?",
+     "hint": "Compare the reach of a spike with the distance to the scalp.",
+     "answer": "A spike fades within a fraction of a millimeter, and the scalp is more than a centimeter away from the cortex, behind fluid, membranes and bone. What arrives there is the sum of slow currents from very many cells acting together."
+    },
+    {
+     "prompt": "A channel showed two cells last week and shows one today. Name two explanations that do not involve the cells themselves.",
+     "hint": "Think about distance and about the electrode.",
+     "answer": "The tip may have moved a few tens of micrometers, so one cell is now out of reach. Or the electrode or the tissue around it changed, so that smaller spikes no longer rise above the noise."
+    }
+   ],
+   "checks": [
+    {
+     "prompt": "A team wants to know which of two neighboring neurons fires first. Which electrode can show that?",
+     "choices": [
+      "A needle electrode close to both cells",
+      "EEG with 256 channels",
+      "An ECoG sheet on the surface of the brain",
+      "Any of them, if the sampling rate is high enough"
+     ],
+     "correctIndex": 0,
+     "explanation": "Only an electrode within about 50 to 100 micrometers picks up single spikes. More channels or faster sampling do not bring back a signal that has already faded.",
+     "id": "bci-path-25-what-an-electrode-hears-check-1"
+    },
+    {
+     "prompt": "An implant has 1,000 channels, 20,000 samples per second each and 1 byte per sample. How much data does it make per second?",
+     "choices": [
+      "20 kB",
+      "2 MB",
+      "20 MB",
+      "200 MB"
+     ],
+     "correctIndex": 2,
+     "explanation": "1,000 × 20,000 × 1 byte = 20,000,000 bytes, which is 20 MB every second. That is why wireless implants detect spikes on the chip and send short messages instead.",
+     "id": "bci-path-25-what-an-electrode-hears-check-2"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Buzsáki (2004): recording from many neurons at once",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/15114356/"
+    },
+    {
+     "title": "Buzsáki et al. (2012): the origin of extracellular fields and currents",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/22595786/"
+    },
+    {
+     "title": "Oxley et al. (2021): a BCI placed through a blood vessel, first people",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/33115813/"
+    },
+    {
+     "title": "Musk and Neuralink (2019): an implant with thousands of channels",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/31642810/"
+    },
+    {
+     "title": "Sponheim et al. (2021): how long Utah arrays keep recording",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/34847547/"
+    }
+   ],
+   "revision": 1,
+   "reviewStatus": "Author-written practice. Independent subject review is pending. All traces and examples are synthetic; completion is not a professional qualification."
   }
  },
  "foundationStatus": {

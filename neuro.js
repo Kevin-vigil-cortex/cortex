@@ -131,6 +131,8 @@ function neuroModuleProgress(module) {
   const next = module.steps.find(step => !NEURO_PROG.pathDone.includes(step.id)) || null;
   return { done, total: module.steps.length, next };
 }
+const neuroCount = n =>
+  ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'][n] || String(n);
 function neuroAboutLine() {
   return '<p class="neuro-about-line"><a href="/neuro?view=about" data-neuro-about>About this course</a> &middot; how it was written and reviewed</p>';
 }
@@ -251,19 +253,57 @@ function neuroTracePath(width, y, amp, spikeCount, rand, step = 5) {
 }
 // One drawing per module, in order: a thresholded trace, features to a decision, a cursor
 // settling on its target, and a loop with a break in it.
-function neuroModuleArt(index) {
+function neuroModuleArt(id) {
   const M = '#6ff0c2',
     W = '#ffffff',
     BG = '#05080c';
   const n = value => value.toFixed(1);
   let s = '';
-  if (index === 1) {
+  if (id === 'brain') {
+    // One neuron: branches that listen, a body, a long fiber with a spike running along it, endings.
+    s += `<g stroke="${M}" stroke-width="1.6"><path d="M150 96C120 78 96 72 60 40M112 76C100 58 96 46 98 24M148 118C112 124 84 132 40 128M96 128C78 142 64 156 50 182M156 130C140 156 128 170 118 200"/><circle cx="172" cy="110" r="25"/><path d="M197 110C252 110 270 96 322 96S402 118 440 112M440 112C462 108 476 92 498 70M440 112C466 114 484 116 512 112M440 112C462 120 474 136 492 160"/></g>`;
+    s += `<circle cx="172" cy="110" r="7" fill="${W}"/>`;
+    for (const [x, y] of [
+      [501, 66],
+      [517, 112],
+      [495, 165],
+    ])
+      s += `<circle cx="${x}" cy="${y}" r="5" stroke="${W}" stroke-width="1.4"/>`;
+    s += `<path d="M232 62h26l7-36l9 52l6-16h26" stroke="${W}" stroke-width="1.5"/><path d="M322 62h28m-9-8l9 8l-9 8" stroke="${W}" stroke-opacity=".7" stroke-width="1.4"/>`;
+  } else if (id === 'clean') {
+    // A dirty wave, its frequencies, and the wave that is left.
+    const rand = neuroRng(12),
+      wave = (x0, width, mid, noise) => {
+        const out = [];
+        for (let x = 0; x <= width; x += 3)
+          out.push(`${n(x0 + x)} ${n(mid - 26 * Math.sin(x / 9) + (noise ? rand.gauss(0, noise) : 0))}`);
+        return `M${out.join(' L')}`;
+      };
+    s += `<path d="${wave(16, 150, 110, 13)}" stroke="${W}" stroke-opacity=".75" stroke-width="1.3"/>`;
+    s += `<path d="M180 110h28m-9-8l9 8l-9 8M352 110h28m-9-8l9 8l-9 8" stroke="${W}" stroke-opacity=".7" stroke-width="1.4"/>`;
+    s += `<line x1="226" y1="190" x2="338" y2="190" stroke="${W}" stroke-opacity=".6"/>`;
+    [14, 26, 128, 34, 16, 12, 20, 10].forEach((height, i) => {
+      s += `<line x1="${234 + i * 14}" y1="190" x2="${234 + i * 14}" y2="${190 - height}" stroke="${i === 2 ? M : W}" stroke-opacity="${i === 2 ? 1 : 0.55}" stroke-width="${i === 2 ? 3 : 2}"/>`;
+    });
+    s += `<path d="${wave(396, 150, 110, 0)}" stroke="${M}" stroke-width="1.8"/>`;
+  } else if (id === 'training') {
+    // Points, the line that misses them least, and the misses.
+    const rand = neuroRng(21);
+    s += `<path d="M60 20V196H510" stroke="${W}" stroke-opacity=".6"/>`;
+    for (let i = 0; i < 17; i++) {
+      const x = 84 + i * 25,
+        on = 176 - (x - 60) * 0.31,
+        y = on + rand.gauss(0, 17);
+      s += `<line x1="${x}" y1="${n(on)}" x2="${x}" y2="${n(y)}" stroke="${W}" stroke-opacity=".45" stroke-width="1.2"/><circle cx="${x}" cy="${n(y)}" r="4.5" fill="${M}"/>`;
+    }
+    s += `<line x1="60" y1="176" x2="510" y2="${n(176 - 450 * 0.31)}" stroke="${W}" stroke-width="1.8"/>`;
+  } else if (id === 'signals') {
     const trace = neuroTracePath(560, 130, 62, 7, neuroRng(3));
     s += `<line x1="0" y1="92" x2="560" y2="92" stroke="${W}" stroke-opacity=".6" stroke-dasharray="5 6"/>`;
     s += `<path d="${trace.d}" stroke="${M}" stroke-width="1.6"/>`;
     for (const x of trace.xs)
       s += `<circle cx="${n(x)}" cy="68" r="5" stroke="${W}" stroke-width="1.4"/><line x1="${n(x)}" y1="196" x2="${n(x)}" y2="210" stroke="${W}" stroke-width="1.6"/>`;
-  } else if (index === 2) {
+  } else if (id === 'decoding') {
     const rand = neuroRng(9);
     [60, 118, 84, 150, 40, 102].forEach((height, i) => {
       s += `<rect x="${24 + i * 34}" y="${196 - height}" width="20" height="${height}" stroke="${M}" stroke-width="1.5"/>`;
@@ -275,7 +315,7 @@ function neuroModuleArt(index) {
     for (let i = 0; i < 20; i++)
       s += `<circle cx="${n(rand.gauss(480, 22))}" cy="${n(rand.gauss(72, 20))}" r="4.5" stroke="${W}" stroke-width="1.4"/>`;
     s += `<line x1="330" y1="24" x2="540" y2="204" stroke="${W}" stroke-opacity=".75" stroke-width="1.2" stroke-dasharray="5 6"/>`;
-  } else if (index === 3) {
+  } else if (id === 'control-loop') {
     const rand = neuroRng(4),
       pts = [];
     for (const r of [16, 34, 52])
@@ -492,10 +532,7 @@ function neuroTrackMilestoneRow(ms, pg) {
       </${tag}>`;
 }
 function neuroTrackRows(pg, modules = neuroModules(), headers = true) {
-  const msByUnit = {};
-  (NEURO.milestones?.milestones || []).forEach(ms => {
-    msByUnit[ms.unlockUnit] = ms;
-  });
+  const msByUnit = Object.fromEntries((NEURO.milestones?.milestones || []).map(ms => [ms.requires.at(-1), ms]));
   return modules
     .map(module => {
       const mp = neuroModuleProgress(module);
@@ -510,7 +547,7 @@ function neuroTrackRows(pg, modules = neuroModules(), headers = true) {
         head +
         module.steps
           .map(step => {
-            const ms = msByUnit[neuroUnitNumber(step)];
+            const ms = msByUnit[step.id];
             return neuroTrackUnitRow(step, pg) + (ms ? neuroTrackMilestoneRow(ms, pg) : '');
           })
           .join('') +
@@ -556,7 +593,7 @@ async function renderNeuroEngineering(options = {}) {
   }
   if (options.fromUrl) {
     const params = new URLSearchParams(location.search);
-    if (params.has('unit')) return renderNeuroUnit(params.get('unit'));
+    if (params.has('unit')) return renderNeuroUnit(params.get('unit'), { stage: params.get('stage') });
     if (params.has('code')) return renderNeuroCode(params.get('code'));
     if (params.has('sim')) return renderNeuroSim(params.get('sim'));
     if (params.has('checkpoint')) return renderNeuroCheckpoint(params.get('checkpoint'));
@@ -604,10 +641,10 @@ async function renderNeuroEngineering(options = {}) {
         ${
           path
             ? `<div class="neuro-cta">
-          <button class="btn btn-solid neuro-btn" id="ne-path">${pg.next ? `${neuroPathStarted() ? 'Continue' : 'Start'} &middot; Unit ${neuroUnitNumber(pg.next)}` : 'Path complete'}</button>
+          <button class="btn btn-solid neuro-btn" id="ne-path">${pg.next ? `${neuroPathStarted() ? 'Continue' : 'Start'} &middot; Unit ${neuroUnitNumber(pg.next)}` : esc(neuroAfterPath().label)}</button>
           <button class="btn neuro-btn neuro-btn-ghost" id="ne-library">Practice &amp; projects</button>
         </div>
-        ${pg.next ? `<p class="neuro-upnext mono">Up next &middot; ${nextModule ? `Module ${nextModule.index} ${esc(nextModule.title)} &middot; ` : ''}${esc(pg.next.title)}</p>` : ''}`
+        ${pg.next ? `<p class="neuro-upnext mono">Up next &middot; ${nextModule ? `Module ${nextModule.index} ${esc(nextModule.title)} &middot; ` : ''}${esc(pg.next.title)}</p>` : `<p class="neuro-upnext mono">All ${pg.total} units done</p>`}`
             : ''
         }
       </div>
@@ -621,7 +658,7 @@ async function renderNeuroEngineering(options = {}) {
         <div class="neuro-lablinks neuro-foundations-row">
           <button class="neuro-lablink" id="nf-why"><b>01</b><strong>Why BCIs?</strong><span>Scope and evidence</span></button>
           <button class="neuro-lablink" id="nf-sci"><b>02</b><strong>The science</strong><span>Neurons &rarr; signals</span></button>
-          <button class="neuro-lablink" id="nf-code"><b>03</b><strong>Never coded?</strong><span>Python in 5 minutes</span></button>
+          <button class="neuro-lablink" id="nf-code"><b>03</b><strong>Never coded?</strong><span>Python from zero</span></button>
           <button class="neuro-lablink" id="nf-track"><b>04</b><strong>The Track</strong><span>Build the BCI</span></button>
         </div>
         ${NEURO.milestones ? '' : '<p>The optional project list could not load. Foundation lessons remain available.</p><button class="btn" id="neuro-project-retry">Retry project list</button>'}
@@ -632,13 +669,13 @@ async function renderNeuroEngineering(options = {}) {
         <div class="nx-track-head" data-reveal>
           <span class="neuro-section-label">The track</span>
           <h2>From raw samples <em>to a closed loop.</em></h2>
-          <p>${modules.length === 4 ? 'Four' : modules.length} modules follow one workflow, ending in a closed-loop toy BCI. No account, no paywall.</p>
+          <p>${neuroCount(modules.length)} modules follow one workflow, ending in a closed-loop toy BCI. No account, no paywall.</p>
         </div>
         <div class="nx-modules" data-reveal>${modules
           .map(module => {
             const mp = neuroModuleProgress(module);
             return `<button class="nx-module" type="button" data-module="${esc(module.id)}">
-            ${neuroModuleArt(module.index)}
+            ${neuroModuleArt(module.id)}
             <span class="nx-module-kicker">Module ${numerals[module.index - 1] || module.index} &middot; ${mp.total} units${mp.done ? ` &middot; ${mp.done} done` : ''}</span>
             <span class="nx-module-name">${esc(module.title)}</span>
             <span class="nx-module-lede">${esc(module.lede || '')}</span>
@@ -691,8 +728,7 @@ async function renderNeuroEngineering(options = {}) {
 
   if (path) {
     const go = main.querySelector('#ne-path');
-    if (pg.next) go.addEventListener('click', () => renderNeuroUnit(pg.next.id));
-    else go.disabled = true;
+    go.addEventListener('click', () => (pg.next ? renderNeuroUnit(pg.next.id) : neuroAfterPath().go()));
     main.querySelector('#ne-library')?.addEventListener('click', renderNeuroLibrary);
   }
   neuroBindTrack(main);
@@ -747,7 +783,9 @@ function renderNeuroModule(moduleId) {
     mp = neuroModuleProgress(module);
   const target = mp.next || module.steps[0];
   const numbers = module.steps.map(neuroUnitNumber);
-  const projects = (NEURO.milestones?.milestones || []).filter(ms => numbers.includes(ms.unlockUnit));
+  const projects = (NEURO.milestones?.milestones || []).filter(ms =>
+    module.steps.some(step => step.id === ms.requires.at(-1))
+  );
   const prev = modules[module.index - 2],
     next = modules[module.index],
     extras = (NEURO.data?.neuroCodeLessons || []).filter(
@@ -783,14 +821,15 @@ function renderNeuroModule(moduleId) {
 }
 
 /* ---------- module checkpoints ----------
-   A mixed review at the end of a module: six questions drawn from the module's unit questions,
-   at least one from every unit, in a new mix on each attempt. The first answer to each question
+   A mixed review at the end of a module: six questions drawn from the module's units, at least
+   one from every unit, in a new mix on each attempt. The first answer to each question
    counts and five right passes. Only ids, option orders and answers are saved. The questions
    themselves are read from the course, so an attempt is redrawn if one of them no longer exists. */
 const NEURO_CHECKPOINT = { questions: 6, pass: 5 };
 function neuroCheckpointPool(module) {
   return module.steps.flatMap(step =>
-    (neuroUnitLesson(step.order)?.checks || []).map(question => ({
+    // A unit's own checkpoint questions are new to the student. Its quick checks stand in until it has some.
+    (NEURO.data?.checkpointQuestions?.[step.id] || neuroUnitLesson(step.order)?.checks || []).map(question => ({
       ...question,
       unit: neuroUnitNumber(step),
       stepId: step.id,
@@ -929,15 +968,13 @@ function renderNeuroCheckpoint(moduleId) {
     extras = (NEURO.data?.neuroCodeLessons || []).filter(
       lesson => lesson.moduleId === module.id && neuroCodeUsesNumpy(lesson)
     );
-  const word = count =>
-    ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'][count] || String(count);
   const root = el('<div></div>');
   root.appendChild(topbar('neuro'));
   const main = el(`<main class="neuro-page neuro-inner nx-bench nx-checkpoint"><section class="neuro-body">
     <button class="backbtn topback" id="neback">&larr; Module ${module.index} &middot; ${esc(module.title)}</button>
     <span class="neuro-eyebrow">Module ${module.index} checkpoint</span>
     <h1 class="neuro-h1">${esc(module.title)}: mixed review.</h1>
-    <p class="neuro-lede">${word(Math.min(NEURO_CHECKPOINT.questions, neuroCheckpointPool(module).length))} questions from Units ${numbers[0]}&ndash;${numbers.at(-1)}, in a new mix each time. ${word(NEURO_CHECKPOINT.pass)} right is a pass. Your first answer to each question counts.</p>
+    <p class="neuro-lede">${neuroCount(Math.min(NEURO_CHECKPOINT.questions, neuroCheckpointPool(module).length))} questions from Units ${numbers[0]}&ndash;${numbers.at(-1)}, in a new mix each time. ${neuroCount(NEURO_CHECKPOINT.pass)} right is a pass. Your first answer to each question counts.</p>
     <div id="necpbody"></div>
   </section></main>`);
   main.querySelector('#neback').onclick = () => renderNeuroModule(module.id);
@@ -976,10 +1013,10 @@ function renderNeuroCheckpoint(moduleId) {
             ? missed.length
               ? `You missed ${missed.length === 1 ? 'one question' : `${missed.length} questions`}, from ${where}.`
               : 'Every first answer was right.'
-            : `${word(NEURO_CHECKPOINT.pass)} right is a pass. The questions you missed come from ${where}. Reread ${units.length === 1 ? 'that lesson' : 'those lessons'}, then try a new mix.`
+            : `${neuroCount(NEURO_CHECKPOINT.pass)} right is a pass. The questions you missed come from ${where}. Reread ${units.length === 1 ? 'that lesson' : 'those lessons'}, then try a new mix.`
         }${record.passedAt && !passed ? ' Your earlier pass still stands.' : ''}</p>
         <div class="nx-cp-actions">
-          ${units.map(unit => `<button class="btn neuro-btn" data-cp-unit="${esc(module.steps[numbers.indexOf(unit)].id)}">Review Unit ${unit}</button>`).join('')}
+          ${units.map(unit => `<button class="btn neuro-btn" data-cp-unit="${esc(module.steps[numbers.indexOf(unit)].id)}">Reread Unit ${unit}</button>`).join('')}
           <button class="btn neuro-btn" id="necpretake">Try a new mix</button>
           ${passed && next ? `<button class="btn btn-solid neuro-btn" data-module="${esc(next.id)}">Module ${next.index} &middot; ${esc(next.title)} &rarr;</button>` : ''}
         </div>
@@ -1000,7 +1037,7 @@ function renderNeuroCheckpoint(moduleId) {
     });
     body
       .querySelectorAll('[data-cp-unit]')
-      .forEach(button => (button.onclick = () => renderNeuroUnit(button.dataset.cpUnit)));
+      .forEach(button => (button.onclick = () => renderNeuroUnit(button.dataset.cpUnit, { stage: 'lesson' })));
     body
       .querySelectorAll('[data-module]')
       .forEach(button => (button.onclick = () => renderNeuroModule(button.dataset.module)));
@@ -1080,8 +1117,16 @@ async function renderNeuroAbout() {
   setView(root);
 }
 
-/* ---------- Python in five minutes: a run-only primer for people who have never coded ---------- */
+/* ---------- Python from zero: short checked lessons for people who have never coded, a page to look
+   things up, and an editor where nothing is graded ---------- */
 
+function neuroZeroLessons() {
+  return (NEURO.data?.neuroCodeLessons || []).filter(lesson => lesson.zero).sort((a, b) => a.zero - b.zero);
+}
+function neuroCodePassed(id) {
+  const entry = NEURO_PROG.code[id];
+  return entry === true || !!entry?.latest?.passed || neuroWorkComplete(entry?.current);
+}
 function renderNeuroPython() {
   if (typeof stopTimer === 'function') stopTimer();
   neuroRoute(null, null, null, 'python');
@@ -1101,13 +1146,28 @@ print(count_at_or_above(samples, threshold), "samples at or above", threshold)
 `;
   const block = (title, code, text) =>
     `<div class="neuro-block"><span class="label">${title}</span><pre class="neuro-code">${esc(code)}</pre><p>${text}</p></div>`;
+  const lessons = neuroZeroLessons(),
+    done = lessons.filter(lesson => neuroCodePassed(lesson.id)),
+    next = lessons.find(lesson => !neuroCodePassed(lesson.id));
   const root = el('<div></div>');
   root.appendChild(topbar('neuro'));
   const main = el(`<main class="neuro-page neuro-inner neuro-python"><section class="neuro-body">
     <button class="backbtn topback" id="neback">&larr; Back to Neuroengineering</button>
     <span class="neuro-eyebrow">Start here &middot; Never coded?</span>
-    <h1 class="neuro-h1">Python in five minutes.</h1>
-    <p class="neuro-lede">Every exercise in this course uses the same five ideas. Read them once, run the example, then start Unit 1.</p>
+    <h1 class="neuro-h1">Python from zero.</h1>
+    <p class="neuro-lede">${lessons.length ? `${lessons.length} short lessons. Each one shows one idea and asks you to write a few lines, which are then checked. Nothing to install. You can also start Unit 1 right away: the units bring in the same ideas one at a time.` : 'Every exercise in this course is built from a few ideas. Read them once, run the example, then start Unit 1.'}</p>
+    ${
+      lessons.length
+        ? `<div class="neuro-cta"><button class="btn btn-solid neuro-btn" id="neuro-zero-go">${next ? `${done.length ? 'Continue' : 'Start'}: ${esc(next.title)}` : 'All done. Start Unit 1'}</button></div>
+    <div class="neuro-rows" id="neuro-zero">${lessons
+      .map(
+        (lesson, i) =>
+          `<button class="neuro-row" data-code="${esc(lesson.id)}"><span class="neuro-row-main"><span class="neuro-row-title">${i + 1}. ${esc(lesson.title)}</span><span class="neuro-row-sub">${esc(lesson.codingConcept)}</span></span><span class="neuro-row-right">${neuroCodePassed(lesson.id) ? '<span class="pill">done</span>' : neuroCodeHasActivity(lesson.id) ? '<span class="pill">started</span>' : ''}</span></button>`
+      )
+      .join('')}</div>
+    <h2 class="neuro-tier">On one page <span>to look things up</span></h2>`
+        : ''
+    }
     ${block('1 · Names and values', 'resting_mv = -70', 'A name points at a value. Numbers can be negative or have decimals.')}
     ${block('2 · Lists', 'samples = [-70, -68, -45]\nsamples[0]     # -70, the first value\nlen(samples)   # 3', 'A list keeps values in order. Counting starts at 0, so <code>samples[0]</code> is the first sample.')}
     ${block('3 · Loops', 'for value in samples:\n    print(value)', 'The indented lines run once for each item in the list.')}
@@ -1129,7 +1189,7 @@ print(count_at_or_above(samples, threshold), "samples at or above", threshold)
     stop = main.querySelector('#neuro-python-stop'),
     status = main.querySelector('#neuro-python-status'),
     out = main.querySelector('#neuro-python-out');
-  neuroEditorKeys(area);
+  neuroEditorKeys(area, () => run.click());
   let controller = null;
   run.onclick = async () => {
     if (controller) return;
@@ -1143,12 +1203,12 @@ print(count_at_or_above(samples, threshold), "samples at or above", threshold)
         onStatus: text => (status.textContent = text),
         onOutput: output => (out.textContent = [output.stdout, output.stderr].filter(Boolean).join('\n')),
       });
-      out.textContent = [result.stdout, result.stderr].filter(Boolean).join('\n');
+      out.textContent = [result.stdout, neuroPythonReport(result.stderr, area.value)].filter(Boolean).join('\n');
       status.textContent = result.ok
         ? 'Run complete.'
         : result.reason === 'stopped'
           ? 'Python stopped.'
-          : 'Python could not finish this run. Read the error above, fix it and run again.';
+          : 'Python stopped at a problem. Read the message below, fix the line and run again.';
     } catch (error) {
       status.textContent = 'Python could not start. Retry when the connection is available.';
       out.textContent = error.message || String(error);
@@ -1165,7 +1225,7 @@ print(count_at_or_above(samples, threshold), "samples at or above", threshold)
     out.textContent = '';
   };
   main.querySelector('#neback').onclick = () => renderNeuroEngineering();
-  main.querySelector('#neuro-python-unit').onclick = async () => {
+  const firstUnit = async () => {
     try {
       await loadNeuro();
     } catch {
@@ -1175,6 +1235,11 @@ print(count_at_or_above(samples, threshold), "samples at or above", threshold)
     if (first) renderNeuroUnit(first.id);
     else renderNeuroEngineering();
   };
+  main.querySelector('#neuro-python-unit').onclick = firstUnit;
+  main
+    .querySelector('#neuro-zero-go')
+    ?.addEventListener('click', () => (next ? renderNeuroCode(next.id) : firstUnit()));
+  main.querySelectorAll('[data-code]').forEach(button => (button.onclick = () => renderNeuroCode(button.dataset.code)));
   neuroBindLinks(main);
   root.appendChild(main);
   setView(root);
@@ -1207,7 +1272,7 @@ async function renderNeuroLibrary() {
           ${
             m1
               ? `<button class="neuro-lablink neuro-lablink--practitioner ${m1Unlocked ? '' : 'neuro-lablink--locked'}" id="ne-practitioner" type="button" ${m1Unlocked ? '' : 'disabled'}>
-            Projects <span>${projectsDone ? `${projectsDone}/${NEURO.milestones.milestones.length} done` : m1Unlocked ? 'Start projects' : `Unlocks after Unit ${m1.unlockUnit}`}</span>
+            Projects <span>${projectsDone ? `${projectsDone}/${NEURO.milestones.milestones.length} done` : m1Unlocked ? 'Start projects' : `Unlocks after Unit ${neuroProjectUnit(m1.requires)}`}</span>
           </button>`
               : ''
           }
@@ -1218,7 +1283,7 @@ async function renderNeuroLibrary() {
           ? `<details class="neuro-practitioner-fold">
         <summary class="neuro-practitioner-sum">
           <span class="label">Practitioner projects</span>
-          <span class="neuro-pathstat">${neuroMilestonesPassed() ? `${neuroMilestonesPassed()}/${NEURO.milestones.milestones.length} done` : m1Unlocked ? 'First project available' : `Unlocks after Unit ${m1?.unlockUnit || ''}`}</span>
+          <span class="neuro-pathstat">${neuroMilestonesPassed() ? `${neuroMilestonesPassed()}/${NEURO.milestones.milestones.length} done` : m1Unlocked ? 'First project available' : `Unlocks after Unit ${m1 ? neuroProjectUnit(m1.requires) : ''}`}</span>
         </summary>
         <p class="neuro-pathsum">Six projects, each one a piece of the pipeline you build in Python, check against several inputs and explain in a short memo.</p>
         <div class="neuro-milestones">${NEURO.milestones.milestones
@@ -1537,7 +1602,7 @@ function neuroQuizAppend() {
   if (!neQuiz) return;
   if (neQuiz.idx >= neQuiz.qs.length) return neuroQuizFinish();
   const q = neQuiz.qs[neQuiz.idx];
-  const shuffled = q.choices.map((c, i) => ({ c, i })).sort(() => Math.random() - 0.5);
+  const shuffled = neuroShuffled(q.choices.map((c, i) => ({ c, i })));
   const node = el(`<section class="neuro-stage">
     <div class="stage-head"><span class="label">Q${neQuiz.idx + 1} / ${neQuiz.qs.length}</span><span class="rule"></span></div>
     <p class="q">${esc(q.prompt)}</p>
@@ -1700,10 +1765,21 @@ function neuroFigureTable(head, rows) {
         )
         .join('')}</tbody></table></div></details>`;
 }
-function neuroFigureFrame(title, description, svg, notes, table) {
-  return `<figure class="neuro-series"><figcaption><b>${esc(title)}</b> <span>· synthetic data</span></figcaption>
-    <div class="neuro-series-plot" role="region" tabindex="0" aria-label="${esc(title)} chart. Scroll horizontally to inspect the full plot.">${svg}</div>
-    ${notes}<p>${esc(description)}</p>${table}</figure>`;
+// Every fixed figure is drawn twice, once for a wide box and once for a narrow one. The style sheet
+// shows the one that fits the box, so nothing has to be scrolled sideways.
+const NEURO_FIG_SIZES = [
+  { name: 'wide', W: 580, L: 110, R: 535, tick: 100 },
+  { name: 'slim', W: 340, L: 58, R: 330, tick: 52 },
+];
+// The name of the upright axis: beside it where there is room, above it in the narrow drawing.
+const neuroYLabel = (size, y, label) =>
+  size.name === 'slim'
+    ? `<text x="2" y="16">${esc(label)}</text>`
+    : `<text x="18" y="${y}" transform="rotate(-90 18 ${y})" text-anchor="middle">${esc(label)}</text>`;
+function neuroFigureFrame(fig, draw, notes, table) {
+  return `<figure class="neuro-series"><figcaption><b>${esc(fig.title)}</b> <span>· ${esc(fig.source || 'synthetic data')}</span></figcaption>
+    <div class="neuro-series-plot">${NEURO_FIG_SIZES.map(size => `<div class="neuro-fig-${size.name}">${draw(size)}</div>`).join('')}</div>
+    ${notes}<p>${esc(fig.note || fig.description)}</p>${table}</figure>`;
 }
 function neuroSeriesMarkup(series, maxSamples = 128) {
   if (!neuroValidSeries(series, maxSamples)) return '';
@@ -1714,11 +1790,17 @@ function neuroSeriesMarkup(series, maxSamples = 128) {
   const all = [...values, ...compare.filter(Number.isFinite)];
   const low = Math.min(...all),
     high = Math.max(...all),
-    padding = (high - low || 2) * 0.15;
-  const min = low - padding,
-    max = high + padding;
-  const step = values.length > 1 ? 415 / (values.length - 1) : 0;
-  const x = i => 110 + i * step;
+    reach = high - low || 2;
+  // A threshold just outside the data belongs in the picture. One far away would flatten the trace.
+  const near =
+    Number.isFinite(series.threshold) && series.threshold >= low - reach && series.threshold <= high + reach
+      ? [series.threshold]
+      : [];
+  const bottom = Math.min(low, ...near),
+    top = Math.max(high, ...near),
+    padding = (top - bottom || 2) * 0.15;
+  const min = bottom - padding,
+    max = top + padding;
   const y = value => 190 - ((value - min) / (max - min)) * 150;
   const xLabel = series.xLabel || 'Time (s)';
   const yLabel = `${series.yLabel || 'Amplitude'} (${series.unit})`;
@@ -1726,27 +1808,33 @@ function neuroSeriesMarkup(series, maxSamples = 128) {
     ? series.markerIndices.filter(index => Number.isInteger(index) && index >= 0 && index < values.length)
     : [];
   const thresholdVisible = Number.isFinite(series.threshold) && series.threshold >= min && series.threshold <= max;
-  const segments = [];
-  compare.forEach((value, i) => {
-    if (value === null) return;
-    if (i === 0 || compare[i - 1] === null) segments.push([]);
-    segments.at(-1).push(`${x(i)},${y(value)}`);
-  });
-  const half = step / 2 || 8;
-  const svg = `<svg viewBox="0 0 580 245" role="img" aria-label="${esc(series.title)}: ${esc(xLabel)} and ${esc(yLabel)}">
+  const draw = size => {
+    const { W, L, R, tick } = size;
+    const step = values.length > 1 ? (R - 10 - L) / (values.length - 1) : 0,
+      half = step / 2 || 8,
+      x = i => L + i * step,
+      left = span => Math.max(L, x(span.start) - half),
+      segments = [];
+    compare.forEach((value, i) => {
+      if (value === null) return;
+      if (i === 0 || compare[i - 1] === null) segments.push([]);
+      segments.at(-1).push(`${x(i)},${y(value)}`);
+    });
+    return `<svg viewBox="0 0 ${W} 245" role="img" aria-label="${esc(series.title)}: ${esc(xLabel)} and ${esc(yLabel)}">
       <title>${esc(series.title)}</title><desc>${esc(series.description)} Exact values follow in a table.</desc>
-      ${(series.spans || []).map(span => `<rect class="neuro-fig-band" x="${Math.max(110, x(span.start) - half)}" y="30" width="${Math.min(535, x(span.end) + half) - Math.max(110, x(span.start) - half)}" height="160"><title>${esc(span.label)}</title></rect>`).join('')}
-      <path class="neuro-fig-grid" d="M110 70H535M110 110H535M110 150H535" fill="none" stroke="currentColor" opacity=".14"/>
-      <path class="neuro-fig-axis" d="M110 30V190H535" fill="none" stroke="currentColor"/>
-      <g class="neuro-fig-text" fill="currentColor" font-size="13"><text x="107" y="210">${neuroNumber(start)}</text><text x="525" y="210" text-anchor="end">${neuroNumber(start + (values.length - 1) / rate)}</text>
-        <text x="100" y="${y(low) + 4}" text-anchor="end">${neuroNumber(low)}</text>${high !== low ? `<text x="100" y="${y(high) + 4}" text-anchor="end">${neuroNumber(high)}</text>` : ''}
-        <text x="318" y="237" text-anchor="middle">${esc(xLabel)}</text><text x="18" y="115" transform="rotate(-90 18 115)" text-anchor="middle">${esc(yLabel)}</text></g>
-      ${thresholdVisible ? `<path class="neuro-series-threshold" d="M110 ${y(series.threshold)}H535" fill="none" stroke-width="2" stroke-dasharray="6 4"/>` : ''}
+      ${(series.spans || []).map(span => `<rect class="neuro-fig-band" x="${left(span)}" y="30" width="${Math.min(R, x(span.end) + half) - left(span)}" height="160"><title>${esc(span.label)}</title></rect>`).join('')}
+      <path class="neuro-fig-grid" d="M${L} 70H${R}M${L} 110H${R}M${L} 150H${R}" fill="none" stroke="currentColor" opacity=".14"/>
+      <path class="neuro-fig-axis" d="M${L} 30V190H${R}" fill="none" stroke="currentColor"/>
+      <g class="neuro-fig-text" fill="currentColor" font-size="13"><text x="${L - 3}" y="210">${neuroNumber(start)}</text><text x="${R - 10}" y="210" text-anchor="end">${neuroNumber(start + (values.length - 1) / rate)}</text>
+        <text x="${tick}" y="${y(low) + 4}" text-anchor="end">${neuroNumber(low)}</text>${high !== low ? `<text x="${tick}" y="${y(high) + 4}" text-anchor="end">${neuroNumber(high)}</text>` : ''}
+        <text x="${(L + R - 10) / 2}" y="237" text-anchor="middle">${esc(xLabel)}</text>${neuroYLabel(size, 115, yLabel)}</g>
+      ${thresholdVisible ? `<path class="neuro-series-threshold" d="M${L} ${y(series.threshold)}H${R}" fill="none" stroke-width="2" stroke-dasharray="6 4"/>` : ''}
       ${segments.map(points => `<polyline class="neuro-fig-compare" points="${points.join(' ')}" fill="none" stroke-width="2" stroke-dasharray="3 4"/>`).join('')}
       ${compare.map((value, i) => (value === null ? '' : `<rect class="neuro-fig-compare-dot" x="${x(i) - 3.5}" y="${y(value) - 3.5}" width="7" height="7"/>`)).join('')}
       <polyline class="neuro-fig-line" points="${values.map((value, i) => `${x(i)},${y(value)}`).join(' ')}" fill="none" stroke="currentColor" stroke-width="2"/>
       ${values.map((value, i) => `<circle class="neuro-fig-dot" cx="${x(i)}" cy="${y(value)}" r="3" fill="currentColor"/>`).join('')}
       ${markers.map(index => `<circle class="neuro-series-marker" cx="${x(index)}" cy="${y(values[index])}" r="7" fill="none" stroke-width="3"><title>Marked sample ${index}</title></circle>`).join('')}</svg>`;
+  };
   const notes = [
     series.compare
       ? `Solid line with dots: ${esc(series.primaryLabel || series.title)}. Dotted line with squares: ${esc(series.compare.label)}.`
@@ -1767,9 +1855,11 @@ function neuroSeriesMarkup(series, maxSamples = 128) {
     ...(series.compare ? [compare[i] === null ? '—' : neuroNumber(compare[i])] : []),
   ]);
   return neuroFigureFrame(
-    series.title,
-    `${series.description} ${series.xLabel ? '' : `Sampling rate: ${rate} Hz. `}${values.length} ${!series.xLabel || /sample/i.test(series.xLabel) ? 'samples' : 'points'}.`,
-    svg,
+    {
+      ...series,
+      note: `${series.description} ${series.xLabel ? '' : `Sampling rate: ${rate} Hz. `}${values.length} ${!series.xLabel || /sample/i.test(series.xLabel) ? 'samples' : 'points'}.`,
+    },
+    draw,
     notes.length ? `<p>${notes.join(' ')}</p>` : '',
     neuroFigureTable(head, rows)
   );
@@ -1813,6 +1903,24 @@ function neuroValidFigure(fig) {
           typeof line.label === 'string'
       )
     );
+  if (fig.kind === 'picture')
+    return (
+      /^assets\/[a-z0-9-]+\.(svg|png)$/.test(fig.src) &&
+      finite(fig.ratio) &&
+      fig.ratio > 0 &&
+      typeof fig.credit === 'string' &&
+      Array.isArray(fig.marks) &&
+      fig.marks.length > 0 &&
+      fig.marks.length <= 10 &&
+      fig.marks.every(
+        mark =>
+          typeof mark?.label === 'string' &&
+          [mark.x, mark.y].every(value => finite(value) && value >= 0 && value <= 100)
+      ) &&
+      (fig.areas == null ||
+        (Array.isArray(fig.areas) &&
+          fig.areas.every(area => typeof area === 'string' && /^[MLCHVZ\d .-]+$/i.test(area))))
+    );
   if (fig.kind === 'events')
     return (
       finite(fig.durationS) &&
@@ -1831,37 +1939,44 @@ function neuroValidFigure(fig) {
   return false;
 }
 function neuroBarsMarkup(fig) {
-  const n = fig.values.length,
-    rowH = 34,
-    top = 20,
-    height = top + n * rowH + 44;
+  const n = fig.values.length;
   const domain = [0, ...fig.values, ...(Number.isFinite(fig.reference) ? [fig.reference] : []), ...(fig.band || [])];
   let lo = Math.min(...domain),
     hi = Math.max(...domain);
   const pad = (hi - lo || 1) * 0.12;
   if (lo < 0) lo -= pad;
   hi += pad;
-  const x = value => 210 + ((value - lo) / (hi - lo)) * 320;
   const markers = new Set((fig.markerIndices || []).filter(i => Number.isInteger(i) && i >= 0 && i < n));
-  const rowsSvg = fig.values
-    .map((value, i) => {
-      const yy = top + i * rowH,
-        x0 = x(Math.min(0, value)),
-        x1 = x(Math.max(0, value));
-      return `<text class="neuro-fig-text" x="200" y="${yy + 21}" text-anchor="end" fill="currentColor" font-size="13">${esc(fig.labels[i])}</text>
+  // Where there is room the names stand left of the bars, otherwise above them.
+  const draw = ({ name, W }) => {
+    const slim = name === 'slim',
+      rowH = slim ? 50 : 34,
+      top = 20,
+      bottom = top + n * rowH,
+      height = bottom + 44,
+      from = slim ? 12 : 210,
+      wide = slim ? 268 : 320,
+      x = value => from + ((value - lo) / (hi - lo)) * wide;
+    const rowsSvg = fig.values
+      .map((value, i) => {
+        const yy = top + i * rowH + (slim ? 16 : 0),
+          x0 = x(Math.min(0, value)),
+          x1 = x(Math.max(0, value)),
+          gap = markers.has(i) ? 11 : 6;
+        return `<text class="neuro-fig-text" x="${slim ? 17 : 200}" y="${slim ? yy : yy + 21}" text-anchor="${slim ? 'start' : 'end'}" fill="currentColor" font-size="13">${esc(fig.labels[i])}</text>
         <rect class="neuro-fig-bar" x="${x0}" y="${yy + 8}" width="${Math.max(1.5, x1 - x0)}" height="18" fill="currentColor" opacity=".82"/>
         ${markers.has(i) ? `<rect class="neuro-series-marker" x="${x0 - 4}" y="${yy + 4}" width="${Math.max(1.5, x1 - x0) + 8}" height="26" fill="none" stroke-width="3"/>` : ''}
-        <text class="neuro-fig-text" x="${value < 0 ? x0 - 6 : x1 + 6}" y="${yy + 21}" text-anchor="${value < 0 ? 'end' : 'start'}" fill="currentColor" font-size="12">${neuroNumber(value)}</text>`;
-    })
-    .join('');
-  const bottom = top + n * rowH;
-  const svg = `<svg viewBox="0 0 580 ${height}" role="img" aria-label="${esc(fig.title)}: bar chart in ${esc(fig.unit)}">
+        <text class="neuro-fig-text" x="${value < 0 ? x0 - gap : x1 + gap}" y="${yy + 21}" text-anchor="${value < 0 ? 'end' : 'start'}" fill="currentColor" font-size="12">${neuroNumber(value)}</text>`;
+      })
+      .join('');
+    return `<svg viewBox="0 0 ${W} ${height}" role="img" aria-label="${esc(fig.title)}: bar chart in ${esc(fig.unit)}">
       <title>${esc(fig.title)}</title><desc>${esc(fig.description)} Exact values follow in a table.</desc>
       ${fig.band ? `<rect class="neuro-fig-band" x="${x(fig.band[0])}" y="${top}" width="${x(fig.band[1]) - x(fig.band[0])}" height="${n * rowH}"/>` : ''}
       <path class="neuro-fig-axis" d="M${x(0)} ${top}V${bottom}" stroke="currentColor" fill="none"/>
       ${Number.isFinite(fig.reference) ? `<path class="neuro-series-threshold" d="M${x(fig.reference)} ${top}V${bottom}" fill="none" stroke-width="2" stroke-dasharray="6 4"/>` : ''}
       ${rowsSvg}
-      <text class="neuro-fig-text" x="370" y="${bottom + 32}" text-anchor="middle" fill="currentColor" font-size="13">${esc(fig.axisLabel || fig.unit)}</text></svg>`;
+      <text class="neuro-fig-text" x="${from + wide / 2}" y="${bottom + 32}" text-anchor="middle" fill="currentColor" font-size="13">${esc(fig.axisLabel || fig.unit)}</text></svg>`;
+  };
   const notes = [
     Number.isFinite(fig.reference)
       ? `Dashed amber line: ${esc(fig.referenceLabel || 'reference')} (${neuroNumber(fig.reference)} ${esc(fig.unit)}).`
@@ -1872,9 +1987,8 @@ function neuroBarsMarkup(fig) {
     markers.size ? `Outlined in white: ${esc(fig.markerLabel || 'marked rows')}.` : '',
   ].filter(Boolean);
   return neuroFigureFrame(
-    fig.title,
-    fig.description,
-    svg,
+    fig,
+    draw,
     notes.length ? `<p>${notes.join(' ')}</p>` : '',
     neuroFigureTable(
       ['Item', `Value (${fig.unit})`],
@@ -1895,32 +2009,34 @@ function neuroScatterMarkup(fig) {
   };
   const [x0, x1] = span(xs, 0.2),
     [y0, y1] = span(ys, 0.2);
-  const x = value => 110 + ((value - x0) / (x1 - x0)) * 415;
   const y = value => 190 - ((value - y0) / (y1 - y0)) * 160;
-  const clip = `neuro-fig-clip-${++neuroFigureCount}`;
-  const lines = (fig.lines || []).map((line, i) => {
-    const [a, b] = line.weights,
-      at = xv => -(a * xv + line.bias) / b;
-    return `<line class="${i ? 'neuro-fig-compare' : 'neuro-series-threshold'}" x1="${x(x0)}" y1="${y(at(x0))}" x2="${x(x1)}" y2="${y(at(x1))}" stroke-width="2" ${i ? 'stroke-dasharray="3 4"' : 'stroke-dasharray="6 4"'}/>`;
-  });
-  const svg = `<svg viewBox="0 0 580 245" role="img" aria-label="${esc(fig.title)}: ${esc(fig.xLabel)} against ${esc(fig.yLabel)}">
+  const draw = size => {
+    const { W, L, R, tick } = size;
+    const x = value => L + ((value - x0) / (x1 - x0)) * (R - 10 - L),
+      clip = `neuro-fig-clip-${++neuroFigureCount}`;
+    const lines = (fig.lines || []).map((line, i) => {
+      const [a, b] = line.weights,
+        at = xv => -(a * xv + line.bias) / b;
+      return `<line class="${i ? 'neuro-fig-compare' : 'neuro-series-threshold'}" x1="${x(x0)}" y1="${y(at(x0))}" x2="${x(x1)}" y2="${y(at(x1))}" stroke-width="2" ${i ? 'stroke-dasharray="3 4"' : 'stroke-dasharray="6 4"'}/>`;
+    });
+    return `<svg viewBox="0 0 ${W} 245" role="img" aria-label="${esc(fig.title)}: ${esc(fig.xLabel)} against ${esc(fig.yLabel)}">
       <title>${esc(fig.title)}</title><desc>${esc(fig.description)} Exact values follow in a table.</desc>
-      <defs><clipPath id="${clip}"><rect x="110" y="30" width="425" height="160"/></clipPath></defs>
-      <path class="neuro-fig-grid" d="M110 70H535M110 110H535M110 150H535" fill="none" stroke="currentColor" opacity=".14"/>
-      <path class="neuro-fig-axis" d="M110 30V190H535" fill="none" stroke="currentColor"/>
-      <g class="neuro-fig-text" fill="currentColor" font-size="13"><text x="110" y="210">${neuroNumber(x0)}</text><text x="535" y="210" text-anchor="end">${neuroNumber(x1)}</text>
-        <text x="100" y="194" text-anchor="end">${neuroNumber(y0)}</text><text x="100" y="38" text-anchor="end">${neuroNumber(y1)}</text>
-        <text x="318" y="237" text-anchor="middle">${esc(fig.xLabel)}</text><text x="18" y="110" transform="rotate(-90 18 110)" text-anchor="middle">${esc(fig.yLabel)}</text></g>
+      <defs><clipPath id="${clip}"><rect x="${L}" y="30" width="${R - L}" height="160"/></clipPath></defs>
+      <path class="neuro-fig-grid" d="M${L} 70H${R}M${L} 110H${R}M${L} 150H${R}" fill="none" stroke="currentColor" opacity=".14"/>
+      <path class="neuro-fig-axis" d="M${L} 30V190H${R}" fill="none" stroke="currentColor"/>
+      <g class="neuro-fig-text" fill="currentColor" font-size="13"><text x="${L}" y="210">${neuroNumber(x0)}</text><text x="${R}" y="210" text-anchor="end">${neuroNumber(x1)}</text>
+        <text x="${tick}" y="194" text-anchor="end">${neuroNumber(y0)}</text><text x="${tick}" y="38" text-anchor="end">${neuroNumber(y1)}</text>
+        <text x="${(L + R - 10) / 2}" y="237" text-anchor="middle">${esc(fig.xLabel)}</text>${neuroYLabel(size, 110, fig.yLabel)}</g>
       <g clip-path="url(#${clip})">${lines.join('')}</g>
       ${fig.points.map(p => `<circle class="neuro-fig-pt neuro-fig-pt-${p.group ? 'b' : 'a'}" cx="${x(p.x)}" cy="${y(p.y)}" r="6" ${p.group ? 'fill="currentColor"' : 'fill="none" stroke="currentColor" stroke-width="2"'}><title>${esc(p.label || '')} (${neuroNumber(p.x)}, ${neuroNumber(p.y)}) · ${esc(fig.groups[p.group])}</title></circle>`).join('')}</svg>`;
+  };
   const notes = [
     `Hollow circles: ${esc(fig.groups[0])}. Filled circles: ${esc(fig.groups[1])}.`,
     ...(fig.lines || []).map((line, i) => `${i ? 'Dotted grey' : 'Dashed amber'} line: ${esc(line.label)}.`),
   ];
   return neuroFigureFrame(
-    fig.title,
-    fig.description,
-    svg,
+    fig,
+    draw,
     `<p>${notes.join(' ')}</p>`,
     neuroFigureTable(
       ['Point', fig.xLabel, fig.yLabel, 'Group'],
@@ -1929,28 +2045,32 @@ function neuroScatterMarkup(fig) {
   );
 }
 function neuroEventsMarkup(fig) {
-  const rowH = 46,
-    top = 16,
-    height = top + fig.rows.length * rowH + 40;
-  const x = time => 200 + (time / fig.durationS) * 330;
-  const rows = fig.rows
-    .map((row, i) => {
-      const yy = top + i * rowH + 20,
-        end = x(row.durationS || fig.durationS);
-      return `<text class="neuro-fig-text" x="190" y="${yy + 5}" text-anchor="end" fill="currentColor" font-size="13">${esc(row.label)}</text>
-        <path d="M200 ${yy}H${end}" stroke="currentColor" opacity=".35" fill="none"/><path d="M${end} ${yy - 8}V${yy + 8}" stroke="currentColor" opacity=".6"/>
+  const draw = ({ name, W }) => {
+    const slim = name === 'slim',
+      rowH = slim ? 62 : 46,
+      top = 16,
+      bottom = top + fig.rows.length * rowH,
+      height = bottom + 40,
+      from = slim ? 12 : 200,
+      wide = slim ? 316 : 330,
+      x = time => from + (time / fig.durationS) * wide;
+    const rows = fig.rows
+      .map((row, i) => {
+        const yy = top + i * rowH + (slim ? 38 : 20),
+          end = x(row.durationS || fig.durationS);
+        return `<text class="neuro-fig-text" x="${slim ? 12 : 190}" y="${slim ? yy - 22 : yy + 5}" text-anchor="${slim ? 'start' : 'end'}" fill="currentColor" font-size="13">${esc(row.label)}</text>
+        <path d="M${from} ${yy}H${end}" stroke="currentColor" opacity=".35" fill="none"/><path d="M${end} ${yy - 8}V${yy + 8}" stroke="currentColor" opacity=".6"/>
         ${row.times.map(time => `<path class="neuro-fig-tick" d="M${x(time)} ${yy - 13}V${yy + 13}" stroke="currentColor" stroke-width="2.5"/>`).join('')}`;
-    })
-    .join('');
-  const bottom = top + fig.rows.length * rowH;
-  const svg = `<svg viewBox="0 0 580 ${height}" role="img" aria-label="${esc(fig.title)}: event times over ${neuroNumber(fig.durationS)} seconds">
+      })
+      .join('');
+    return `<svg viewBox="0 0 ${W} ${height}" role="img" aria-label="${esc(fig.title)}: event times over ${neuroNumber(fig.durationS)} seconds">
       <title>${esc(fig.title)}</title><desc>${esc(fig.description)} Exact values follow in a table.</desc>
-      ${rows}<path class="neuro-fig-axis" d="M200 ${bottom}H530" stroke="currentColor" fill="none"/>
-      <g class="neuro-fig-text" fill="currentColor" font-size="13"><text x="200" y="${bottom + 16}">0</text><text x="530" y="${bottom + 16}" text-anchor="end">${neuroNumber(fig.durationS)}</text><text x="365" y="${bottom + 34}" text-anchor="middle">Time (s)</text></g></svg>`;
+      ${rows}<path class="neuro-fig-axis" d="M${from} ${bottom}H${from + wide}" stroke="currentColor" fill="none"/>
+      <g class="neuro-fig-text" fill="currentColor" font-size="13"><text x="${from}" y="${bottom + 16}">0</text><text x="${from + wide}" y="${bottom + 16}" text-anchor="end">${neuroNumber(fig.durationS)}</text><text x="${from + wide / 2}" y="${bottom + 34}" text-anchor="middle">Time (s)</text></g></svg>`;
+  };
   return neuroFigureFrame(
-    fig.title,
-    fig.description,
-    svg,
+    fig,
+    draw,
     `<p>Each vertical tick is one event${fig.rows.some(row => row.durationS) ? '; a short end bar marks where each recording stops' : ''}.</p>`,
     neuroFigureTable(
       ['Row', 'Events', 'Window (s)', 'Mean rate (Hz)', 'Event times (s)'],
@@ -1961,8 +2081,22 @@ function neuroEventsMarkup(fig) {
     )
   );
 }
+// A bundled picture with numbered points and, where useful, shaded areas. Points and areas are in
+// percent of the picture, like the outlines in anatomy.js.
+function neuroPictureMarkup(fig) {
+  const areas = (fig.areas || [])
+    .map((d, i) => `<path class="nx-pic-area is-${i % 2 ? 'b' : 'a'}" d="${d}"/>`)
+    .join('');
+  return `<figure class="neuro-series nx-pic"><figcaption><b>${esc(fig.title)}</b> <span>&middot; picture</span></figcaption>
+    <div class="nx-pic-stage"><div class="nx-pic-frame" style="aspect-ratio:${fig.ratio}"><img src="${esc(fig.src)}" alt="${esc(fig.description)}" loading="lazy">
+      ${areas ? `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${areas}</svg>` : ''}
+      ${fig.marks.map((mark, i) => `<span class="nx-pic-dot" aria-hidden="true" style="left:${mark.x}%;top:${mark.y}%">${i + 1}</span>`).join('')}</div></div>
+    <ol class="nx-pic-key">${fig.marks.map(mark => `<li>${esc(mark.label)}</li>`).join('')}</ol>
+    <p>${esc(fig.description)}</p><p class="nx-pic-credit">${esc(fig.credit)}</p></figure>`;
+}
 function neuroFigureMarkup(fig) {
   if (!neuroValidFigure(fig)) return '';
+  if (fig.kind === 'picture') return neuroPictureMarkup(fig);
   if (fig.kind === 'series') return neuroSeriesMarkup(fig);
   if (fig.kind === 'bars') return neuroBarsMarkup(fig);
   if (fig.kind === 'scatter') return neuroScatterMarkup(fig);
@@ -2170,6 +2304,11 @@ function neuroNewCodeWork(lesson) {
     startedAt: Date.now(),
   };
 }
+// The first check, the first pass and the last five are kept. Every stored check carries all its cases.
+function neuroTrimAttempts(attempts) {
+  const passed = attempts.findIndex(item => item.passed);
+  return attempts.filter((_, i) => i === 0 || i === passed || i >= attempts.length - 5);
+}
 function neuroCodeLastCheck(work) {
   return work?.attempts?.[work.attempts.length - 1];
 }
@@ -2341,7 +2480,7 @@ function mountNeuroCodeSandbox(lesson, codeId, opts, shell) {
     <div data-check-results></div><div data-extra></div>
     ${lesson.checks ? '<div class="neuro-sandbox-actions nx-work-links"><button class="btn" data-trace-code>Trace without Python</button><button class="btn" data-export-code>Download current code</button></div><div data-manual-trace></div>' : ''}
     <p class="nx-fine" data-gate>${opts.requirePass ? 'Finish this exercise to continue. Results and help used remain in your saved work.' : 'Checks describe only this exercise.'}</p>
-    <div class="continue-row" data-continue-row ${opts.requirePass && !neuroWorkComplete(work) ? 'hidden' : ''}><button class="btn btn-solid" data-code-done>Continue</button></div></div>`);
+    <div class="continue-row" data-continue-row ${opts.requirePass && !neuroWorkComplete(work) ? 'hidden' : ''}><button class="btn btn-solid" data-code-done>${esc(opts.doneLabel || 'Continue')}</button></div></div>`);
   const draft = sandbox.querySelector('#neuro-code-editor'),
     status = sandbox.querySelector('[data-py-status]');
   const log = sandbox.querySelector('[data-term-log]'),
@@ -2390,8 +2529,15 @@ function mountNeuroCodeSandbox(lesson, codeId, opts, shell) {
     if (!feedback) return;
     status.textContent = feedback.message;
     log.textContent = [feedback.stdout, feedback.stderr].filter(Boolean).join('\n');
+    const cases = feedback.cases || [],
+      failed = cases.findIndex(item => !item.passed),
+      advice = neuroCaseAdvice(cases[failed]);
     sandbox.querySelector('[data-check-results]').innerHTML =
-      `${feedback.explanation ? `<p>${esc(feedback.explanation)}</p>` : ''}${feedback.cases ? `<ol class="nx-cases">${feedback.cases.map((item, i) => `<li class="${item.passed ? 'ok' : 'no'}"><b>Case ${i + 1}: ${item.passed ? 'passed' : 'needs work'}</b> · expected <code>${esc(item.expected)}</code>, received <code>${esc(item.actual)}</code>${item.argsPreserved === false ? ' · input was changed' : ''}</li>`).join('')}</ol>` : ''}`;
+      `${failed >= 0 ? `<div class="nx-case-help"><b>Start with case ${failed + 1}</b><p>${esc(advice || 'Work this one case through by hand, line by line, and find the first step where your code does something else.')}</p></div>` : feedback.explanation ? `<p>${esc(feedback.explanation)}</p>` : ''}${
+        cases.length
+          ? `<ol class="nx-cases">${cases.map((item, i) => `<li class="${item.passed ? 'ok' : 'no'}"><b>Case ${i + 1}: ${item.passed ? 'passed' : 'needs work'}</b> <code class="nx-case-call">${esc(neuroCaseCall(lesson, i))}</code><span>expected <code>${esc(item.expected)}</code>, received <code>${esc(item.actual)}</code>${item.line ? ` in line ${item.line}` : ''}${item.argsPreserved === false ? ' · the input list was changed' : ''}</span></li>`).join('')}</ol>`
+          : ''
+      }`;
   }
   function showSupport() {
     extra.innerHTML = `${work.support.hintAt ? `<p class="sochint">${esc(lesson.hint)}</p>` : ''}${work.support.solutionAt ? `<details open><summary>Authored solution · consulted</summary><pre class="neuro-code">${esc(lesson.solution)}</pre><p>Loading or reading the model is recorded as support used.</p></details>` : ''}`;
@@ -2501,7 +2647,14 @@ function mountNeuroCodeSandbox(lesson, codeId, opts, shell) {
           runtimeOptions
         );
         if (StudyStorage.paused) return;
+        // Python that never started says nothing about the code, so it is not an attempt.
+        if (['runtime', 'load-timeout', 'unsupported', 'busy'].includes(feedback.reason)) {
+          status.textContent = feedback.message;
+          log.textContent = feedback.stderr || '';
+          return;
+        }
         work.attempts.push({ ...feedback, draft: submitted, at: Date.now(), support: { ...work.support } });
+        work.attempts = neuroTrimAttempts(work.attempts);
         if (feedback.needsSelfReview) {
           work.comparedDraft = submitted;
           work.support.solutionAt ||= Date.now();
@@ -2525,8 +2678,10 @@ function mountNeuroCodeSandbox(lesson, codeId, opts, shell) {
           ? 'Run complete. Use Check to test the exercise.'
           : result.reason === 'stopped'
             ? 'Python stopped. Your draft is retained.'
-            : 'Python could not complete this run.';
-        log.textContent = [result.stdout, result.stderr].filter(Boolean).join('\n');
+            : result.reason === 'execution'
+              ? 'Python stopped at a problem. The output shows the line.'
+              : 'Python could not complete this run.';
+        log.textContent = [result.stdout, neuroPythonReport(result.stderr, submitted)].filter(Boolean).join('\n');
       }
     } catch (error) {
       status.textContent = 'Python could not finish. Your draft is retained; retry when available.';
@@ -2625,7 +2780,33 @@ function mountNeuroCodeSandbox(lesson, codeId, opts, shell) {
   shell.appendChild(sandbox);
 }
 
+// The one or two pieces of Python an exercise uses for the first time, each with a runnable line.
+function neuroNewPython(items) {
+  if (!Array.isArray(items) || !items.length) return '';
+  return `<div class="neuro-block nx-newpy"><span class="label">New Python here</span>${items
+    .map(item => `<pre class="neuro-code">${esc(item.code)}</pre><p>${esc(item.text)}</p>`)
+    .join('')}</div>`;
+}
+// An exercise is saved in full when it is first opened. A rewritten one replaces a saved copy nobody
+// has worked on; otherwise the student decides, and the earlier work is kept beside the new one.
+function neuroCodeRewritten(codeId) {
+  const work = NEURO_PROG.code[codeId]?.current,
+    live = neuroCode(codeId);
+  return !!work && !!live && (live.revision || 1) > (work.content.revision || 1);
+}
+function neuroCodeRestart(codeId) {
+  if (StudyStorage.paused) return false;
+  const entry = neuroCodeEntry(codeId);
+  entry.before = entry.current;
+  entry.current = neuroNewCodeWork(neuroCode(codeId));
+  return saveNeuroProg();
+}
 function renderNeuroCode(codeId, opts = {}) {
+  if (!opts.mount && !opts.lesson && neuroCodeRewritten(codeId) && !StudyStorage.paused) {
+    const work = NEURO_PROG.code[codeId].current;
+    if (!work.attempts.length && !work.lastRun && !work.manualTrace && work.draft === work.content.codeExample.trim())
+      delete NEURO_PROG.code[codeId].current;
+  }
   const lesson = opts.lesson || NEURO_PROG.code[codeId]?.current?.content || neuroCode(codeId);
   if (!opts.mount) neuroRoute(null, null, codeId);
   if (!lesson) {
@@ -2637,19 +2818,24 @@ function renderNeuroCode(codeId, opts = {}) {
   const reflection =
     !lesson.checks && typeof neuroCodeIsRunnablePython === 'function' && !neuroCodeIsRunnablePython(lesson.solution);
   const heading = opts.mount ? ['h2', 'neuro-h2'] : ['h1', 'neuro-h1'];
+  const zero = opts.mount ? [] : neuroZeroLessons(),
+    zeroAt = zero.findIndex(item => item.id === codeId),
+    newer = !opts.mount && neuroCodeRewritten(codeId);
   const numpy = neuroCodeUsesNumpy(lesson),
     base = lesson.buildsOn ? neuroCode(lesson.buildsOn) : null;
   const brief = `<div class="nx-ex-brief">
-      <span class="neuro-eyebrow">NeuroCode &middot; ${esc(lesson.codingConcept)}</span>
+      <span class="neuro-eyebrow">${zeroAt >= 0 ? `Python from zero &middot; ${zeroAt + 1} of ${zero.length}` : 'NeuroCode'} &middot; ${esc(lesson.codingConcept)}</span>
       <${heading[0]} class="${heading[1]}">${esc(lesson.title)}</${heading[0]}>
+      ${newer ? '<p class="nx-stage-note">This exercise has been rewritten since you opened it. <button type="button" class="nx-rail-lesson" data-code-again>Start the new version</button> Your earlier code stays saved.</p>' : ''}
       <div class="neuro-block"><span class="label">Concept</span><p class="neuro-prose">${esc(lesson.explanation)}</p>
         <p class="nx-tags">${numpy ? '<span class="nx-tag-tier">Intermediate &middot; NumPy</span>' : ''}<span>${esc(lesson.codingConcept)}</span><span>${esc(lesson.neuroengineeringConcept)}</span></p>
         ${base ? `<p class="nx-fine nx-builds">The plain-Python version of this is &ldquo;${esc(base.title)}&rdquo;.</p>` : ''}</div>
       ${neuroSeriesMarkup(lesson.series)}
       <div class="neuro-block nx-task"><span class="label">${reflection ? 'Your prompt' : 'Your task'}</span><p class="neuro-prose">${esc(lesson.challengePrompt)}</p>
         ${numpy ? '<p class="nx-fine">List inputs arrive as NumPy arrays. Python loads NumPy for this exercise, so the first run takes a little longer.</p>' : ''}</div>
+      ${neuroNewPython(lesson.newPython)}
       ${numpy ? '<details><summary>New to NumPy arrays?</summary><p>An array holds numbers of one kind, and arithmetic or a comparison applies to every entry at once: samples >= 2 gives one True or False per sample. a[1:] is the array without its first entry and a[:-1] is the array without its last. A 2-D array has rows and columns; axis=1 means work along each row.</p></details>' : ''}
-      ${lesson.checks && !numpy ? '<details><summary>New to Python functions?</summary><p>A function starts with def, followed by its name and inputs in parentheses. Indented lines form its body. return sends a result back to the caller; print only displays a value. A list stores values in order, and its first index is 0. Replace the marked starter lines, run an example, then use Check to call your function with several inputs.</p><p><a href="/neuro?view=python" data-neuro-python>Never coded? Read Python in five minutes.</a></p></details>' : ''}
+      ${lesson.checks && !numpy ? '<details><summary>New to Python functions?</summary><p>A function starts with def, followed by its name and inputs in parentheses. Indented lines form its body. return sends a result back to the caller; print only displays a value. A list stores values in order, and its first index is 0. Replace the marked starter lines, run an example, then use Check to call your function with several inputs.</p><p><a href="/neuro?view=python" data-neuro-python>Never coded? Start with Python from zero.</a></p></details>' : ''}
       ${lesson.sources?.length ? `<details class="nx-sources"><summary>Sources</summary><ul>${lesson.sources.map(source => `<li><a href="${esc(source.url)}" target="_blank" rel="noopener">${esc(source.title)}</a></li>`).join('')}</ul></details>` : ''}
       ${opts.mount ? '' : `<p class="neuro-master"><span class="label">In one line</span>${esc(lesson.oneLineMaster)}</p>`}
     </div>`;
@@ -2671,12 +2857,23 @@ function renderNeuroCode(codeId, opts = {}) {
   root.appendChild(topbar('neuro'));
   const main = el(`<main class="neuro-page neuro-inner nx-bench nx-codepage">
     <section class="neuro-body">
-      <button class="backbtn topback" id="neback">&larr; Back to NeuroCode Lab</button>
+      <button class="backbtn topback" id="neback">&larr; Back to ${zeroAt >= 0 ? 'Python from zero' : 'NeuroCode Lab'}</button>
       <div class="nx-ex">${brief}</div>
     </section>
   </main>`);
-  main.querySelector('#neback').addEventListener('click', renderNeuroCodeLab);
+  main.querySelector('#neback').addEventListener('click', zeroAt >= 0 ? renderNeuroPython : renderNeuroCodeLab);
+  main.querySelector('[data-code-again]')?.addEventListener('click', () => {
+    if (neuroCodeRestart(codeId)) renderNeuroCode(codeId);
+  });
   neuroBindLinks(main);
+  if (zeroAt >= 0) {
+    const next = zero[zeroAt + 1];
+    opts = {
+      doneLabel: next ? `Next: ${next.title}` : 'Finish',
+      onDone: () => (next ? renderNeuroCode(next.id) : renderNeuroPython()),
+      ...opts,
+    };
+  }
   mountNeuroCodeSandbox(lesson, codeId, opts, main.querySelector('.nx-ex'));
   root.appendChild(main);
   setView(root);
@@ -2687,7 +2884,8 @@ function renderNeuroCodeLab() {
   const lessons = NEURO.data?.neuroCodeLessons || [],
     modules = neuroModules(),
     numpy = lessons.filter(neuroCodeUsesNumpy),
-    plain = lessons.filter(lesson => !neuroCodeUsesNumpy(lesson));
+    plain = lessons.filter(lesson => !neuroCodeUsesNumpy(lesson) && !lesson.zero),
+    zero = neuroZeroLessons();
   const root = el('<div></div>');
   root.appendChild(topbar('neuro'));
   const row = (lesson, sub) => `<button class="neuro-row" data-code="${esc(lesson.id)}">
@@ -2705,6 +2903,7 @@ function renderNeuroCodeLab() {
       <span class="neuro-eyebrow">NeuroCode Lab</span>
       <h1 class="neuro-h1">Guided code practice.</h1>
       <p class="neuro-lede">${numpy.length ? `${plain.length} exercises in plain Python and ${numpy.length} in NumPy.` : `${lessons.length} short Python exercises.`} Each one runs in your browser and is checked against several inputs, not just the printed example. No Python available? Every exercise also has a trace-by-hand mode.</p>
+      ${zero.length ? `<p class="neuro-tier-note">New to code? <a href="/neuro?view=python" data-neuro-python>Python from zero</a> has ${zero.length} short lessons that start with the very first line.</p>` : ''}
       ${numpy.length ? '<h2 class="neuro-tier">Foundations <span>plain Python</span></h2>' : ''}
       <div class="neuro-rows" id="necodelab">${plain.map(lesson => row(lesson, lesson.difficulty || 'beginner')).join('')}</div>
       ${
@@ -2720,6 +2919,7 @@ function renderNeuroCodeLab() {
   main
     .querySelectorAll('[data-code]')
     .forEach(button => button.addEventListener('click', () => renderNeuroCode(button.dataset.code)));
+  neuroBindLinks(main);
   root.appendChild(main);
   setView(root);
 }
@@ -2849,7 +3049,8 @@ function neuroValidAnswers(answers, choices) {
   });
 }
 function neuroUnitRecord(step) {
-  if (NEURO_PROG.units[step.id]) return NEURO_PROG.units[step.id];
+  const saved = NEURO_PROG.units[step.id];
+  if (saved && !(neuroUnitRewritten(saved) && neuroUnitUntouched(saved))) return saved;
   const topic = neuroTopic(step.topicId),
     unit = neuroUnitLesson(step.order);
   const content = neuroClone({
@@ -2874,6 +3075,29 @@ function neuroUnitRecord(step) {
   NEURO_PROG.pathStarted = true;
   saveNeuroProg();
   return record;
+}
+// Opening a unit saves a copy of its text. These two tell whether the course has a newer version,
+// and whether the student has written or answered anything that belongs to the saved one.
+function neuroUnitRewritten(record) {
+  const live = neuroUnitLesson(record.content.step.order);
+  return !!live && (live.revision || 1) > (record.content.unit?.revision || 1);
+}
+function neuroUnitUntouched(record) {
+  return (
+    !record.completedAt &&
+    !record.stageIdx &&
+    !record.recall.length &&
+    !Object.values(record.answers).some(answer => answer.chosen != null)
+  );
+}
+// A second pass through a rewritten unit. The first one, with everything written in it, is kept.
+function neuroUnitRestart(step) {
+  if (StudyStorage.paused) return false;
+  const before = NEURO_PROG.units[step.id];
+  delete NEURO_PROG.units[step.id];
+  const record = neuroUnitRecord(step);
+  record.before = before;
+  return saveNeuroProg();
 }
 function neuroAnswerRecord(record, question) {
   if (!record.answers[question.id]) {
@@ -2955,22 +3179,29 @@ function neuroRailMarkup(stages, seed) {
   const trace = name =>
     `<svg class="nx-rail-trace ${name}" viewBox="0 0 1200 64" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="${d}" fill="none" vector-effect="non-scaling-stroke"/></svg>`;
   return `<div class="nx-rail" id="neunitrail" style="--nx-stages:${stages.length}">
-      <div class="nx-rail-head"><span class="nx-rail-title">Unit progress</span><span class="nx-rail-now" id="neunitlab" role="status"></span></div>
+      <div class="nx-rail-head"><span class="nx-rail-title">Unit progress</span><button type="button" class="nx-rail-lesson" data-rail-go="lesson" hidden>Reread the lesson</button><span class="nx-rail-now" id="neunitlab" role="status"></span></div>
       <div class="nx-rail-track">${trace('nx-rail-base')}${trace('nx-rail-live')}
         <ol class="nx-rail-steps" aria-label="Stages in this unit">${stages
           .map(
             (key, i) =>
-              `<li data-rail-step><span class="nx-rail-n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><span class="nx-rail-name">${esc(UNIT_STAGE_LABELS[key])}</span><span class="nx-sr"></span></li>`
+              `<li data-rail-step><button type="button" class="nx-rail-go" data-rail-go="${key}" disabled><span class="nx-rail-n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><span class="nx-rail-name">${esc(UNIT_STAGE_LABELS[key])}</span><span class="nx-sr"></span></button></li>`
           )
           .join('')}</ol>
       </div></div>`;
 }
-function renderNeuroUnit(stepId) {
+// Finished stages can be opened again. `peek` is the one being looked at, null while working forward.
+function neuroUnitPeek(stage) {
+  const record = neUnit.record,
+    at = neuroUnitStages().indexOf(stage);
+  neUnit.peek = at >= 0 && (record.completedAt || at < record.stageIdx) ? stage : null;
+}
+function renderNeuroUnit(stepId, opts = {}) {
   const step = neuroPath()?.steps.find(item => item.id === stepId);
   if (!step) return renderNeuroEngineering();
   const record = neuroUnitRecord(step);
   neUnit = { record, step: record.content.step };
-  const stage = neuroStageKeys(record.content)[record.stageIdx] || 'complete';
+  neuroUnitPeek(opts.stage);
+  const stage = neUnit.peek || neuroStageKeys(record.content)[record.stageIdx] || 'complete';
   neuroRoute(step.id, stage);
   const root = el('<div></div>');
   root.appendChild(topbar('neuro'));
@@ -2984,11 +3215,18 @@ function renderNeuroUnit(stepId) {
       <h1 class="neuro-h1">${esc(record.content.step.title)}</h1>
       <p class="neuro-unit-sub">${esc(step.explanation || '')}</p>
       <p class="neuro-unit-meta mono">${esc(step.estimatedFocus || '')}${subject ? ` &middot; ${esc(subject.name)}` : ''}</p>
-      ${module ? `<div class="nx-unit-art">${neuroModuleArt(module.index)}</div>` : ''}
+      ${module ? `<div class="nx-unit-art">${neuroModuleArt(module.id)}</div>` : ''}
     </header>
     ${neuroRailMarkup(neuroStageKeys(record.content), 4100 + number)}
     <div id="neunitstages" tabindex="-1"></div>${neuroAboutLine()}</section></main>`);
   main.querySelector('#neback').onclick = () => renderNeuroEngineering();
+  main.querySelectorAll('[data-rail-go]').forEach(
+    button =>
+      (button.onclick = () => {
+        neuroUnitPeek(button.dataset.railGo);
+        neuroUnitAppend();
+      })
+  );
   neuroBindLinks(main);
   root.appendChild(main);
   setView(root);
@@ -3006,16 +3244,31 @@ function neuroUnitProgress() {
   );
   rail.classList.toggle('is-complete', done);
   rail.querySelectorAll('[data-rail-step]').forEach((item, i) => {
-    const state = done || i < record.stageIdx ? 'done' : i === record.stageIdx ? 'now' : 'next';
+    const state = done || i < record.stageIdx ? 'done' : i === record.stageIdx ? 'now' : 'next',
+      go = item.querySelector('[data-rail-go]');
     item.dataset.state = state;
+    item.classList.toggle('is-open', neUnit.peek === stages[i]);
+    // The stage in progress is a way back while an earlier one is open.
+    go.disabled = neUnit.peek === stages[i] || (state !== 'done' && !(state === 'now' && neUnit.peek));
     if (state === 'now') item.setAttribute('aria-current', 'step');
     else item.removeAttribute('aria-current');
-    item.querySelector('.nx-sr').textContent = state === 'done' ? ' (done)' : state === 'now' ? ' (in progress)' : '';
+    go.setAttribute(
+      'aria-label',
+      UNIT_STAGE_LABELS[stages[i]] +
+        (go.disabled ? '' : state === 'done' ? ', done. Open it again' : ', back to where you were')
+    );
+    item.querySelector('.nx-sr').textContent =
+      state === 'done' ? ' (done, open again)' : state === 'now' ? ' (in progress)' : '';
   });
-  rail.closest('main').dataset.stage = done ? 'complete' : stages[record.stageIdx];
-  document.getElementById('neunitlab').textContent = done
-    ? 'Complete'
-    : `Stage ${record.stageIdx + 1} / ${stages.length} · ${UNIT_STAGE_LABELS[stages[record.stageIdx]]}`;
+  const reread = rail.querySelector('.nx-rail-lesson');
+  reread.hidden = neUnit.peek === 'lesson' || (!done && !record.stageIdx);
+  rail.querySelector('.nx-rail-title').hidden = !reread.hidden;
+  rail.closest('main').dataset.stage = neUnit.peek || (done ? 'complete' : stages[record.stageIdx]);
+  document.getElementById('neunitlab').textContent = neUnit.peek
+    ? `Looking back · ${UNIT_STAGE_LABELS[neUnit.peek]}`
+    : done
+      ? 'Complete'
+      : `Stage ${record.stageIdx + 1} / ${stages.length} · ${UNIT_STAGE_LABELS[stages[record.stageIdx]]}`;
 }
 /* Where a stage is shown for the first time it comes in from below, the page jumps to the rail
    (the stage before it may have been several screens long) and keyboard focus moves to the stage.
@@ -3049,6 +3302,34 @@ function neuroParas(text, cls = '') {
     .map(part => `<p${cls ? ` class="${cls}"` : ''}>${esc(part.trim())}</p>`)
     .join('');
 }
+// A small comparison table in a lesson. The first cell of each row names the row.
+function neuroTableMarkup(table) {
+  if (!table) return '';
+  return `<div class="nx-table" role="region" tabindex="0" aria-label="Comparison table"><table><thead><tr>${table.head.map(cell => `<th scope="col">${esc(cell)}</th>`).join('')}</tr></thead><tbody>${table.rows
+    .map(
+      row =>
+        `<tr><th scope="row">${esc(row[0])}</th>${row
+          .slice(1)
+          .map((cell, i) => `<td data-label="${esc(table.head[i + 1])}">${esc(cell)}</td>`)
+          .join('')}</tr>`
+    )
+    .join('')}</tbody></table></div>`;
+}
+// The teaching part of a lesson: short titled sections where the unit has them, one block where it does not.
+function neuroIdeaMarkup(unit) {
+  if (!Array.isArray(unit.sections) || !unit.sections.length)
+    return `<section class="nx-sec"><h2>The idea</h2>${neuroParas(unit.shortLesson)}</section>`;
+  return unit.sections
+    .map(
+      part =>
+        `<section class="nx-sec"><h2>${esc(part.title)}</h2>${neuroParas(part.text)}${neuroTableMarkup(part.table)}${neuroFigureMarkup(part.figure)}${
+          part.think
+            ? `<details class="nx-think"><summary><b>Think first</b><span>${esc(part.think.question)}</span></summary><p>${esc(part.think.answer)}</p></details>`
+            : ''
+        }</section>`
+    )
+    .join('');
+}
 // A worked example is a chain of short statements, so it is set as numbered steps when it has several.
 function neuroSentences(text) {
   const source = String(text || '').trim(),
@@ -3064,8 +3345,13 @@ function neuroSentences(text) {
   return out;
 }
 function neuroStepsMarkup(text) {
-  const parts = neuroSentences(text);
-  return parts.length < 3
+  // An author can group sentences into steps by leaving a blank line between them.
+  const grouped = String(text || '')
+      .split(/\n\s*\n/)
+      .map(part => part.trim())
+      .filter(Boolean),
+    parts = grouped.length > 1 ? grouped : neuroSentences(text);
+  return parts.length < (grouped.length > 1 ? 2 : 3)
     ? `<p class="neuro-prose">${esc(text)}</p>`
     : `<ol class="nx-steps">${parts.map(part => `<li>${esc(part)}</li>`).join('')}</ol>`;
 }
@@ -3073,20 +3359,24 @@ function neuroUnitAppend(focus) {
   const record = neUnit.record,
     { step, unit, checks, code, sim } = record.content;
   const stages = neuroStageKeys(record.content),
-    stage = stages[record.stageIdx];
+    peek = neUnit.peek,
+    stage = peek || stages[record.stageIdx];
   neuroRoute(step.id, stage || 'complete');
   neuroUnitProgress();
   const container = document.getElementById('neunitstages');
   container.replaceChildren();
-  if (record.completedAt) return neuroUnitFinish();
+  if (record.completedAt && !peek) return neuroUnitFinish();
+  // Looking back never changes what was saved: its one button leads back to where the student was.
   const advance = () => {
-    if (neuroUnitAdvance(record, stage)) neuroUnitAppend();
+    if (peek) neUnit.peek = null;
+    if (peek || neuroUnitAdvance(record, stage)) neuroUnitAppend();
   };
   const upNext = stages[record.stageIdx + 1],
-    nextNote = upNext ? `Next &middot; ${esc(UNIT_STAGE_LABELS[upNext])}` : '';
+    nextNote = !peek && upNext ? `Next &middot; ${esc(UNIT_STAGE_LABELS[upNext])}` : '',
+    backTo = `Back to ${record.completedAt ? 'the summary' : UNIT_STAGE_LABELS[stages[record.stageIdx]]}`;
   const show = (node, key = stage) => {
     container.appendChild(node);
-    neuroUnitArrive(node, key, focus);
+    neuroUnitArrive(node, peek ? `peek:${key}` : key, focus);
   };
   if (stage === 'code') {
     record.codeWork ||= neuroNewCodeWork(code);
@@ -3095,10 +3385,12 @@ function neuroUnitAppend(focus) {
       lesson: code,
       work: record.codeWork,
       mount: container,
-      requirePass: true,
+      requirePass: !peek,
+      doneLabel: peek ? backTo : 'Continue',
       onDone: advance,
     });
-    if (container.firstElementChild) neuroUnitArrive(container.firstElementChild, stage, focus);
+    if (container.firstElementChild)
+      neuroUnitArrive(container.firstElementChild, peek ? `peek:${stage}` : stage, focus);
     return;
   }
   if (stage === 'quiz' || stage === 'sim') {
@@ -3122,15 +3414,16 @@ function neuroUnitAppend(focus) {
       stage === 'sim' || questions.length === 1 ? 'Choose an answer to continue.' : 'Answer each question to continue.';
     const node = el(
       `<section class="neuro-stage nx-stage nx-s-${stage}"><span class="label">${UNIT_STAGE_LABELS[stage]}</span>${intro}<div id="neuro-unit-questions"></div>
-      <div class="nx-stage-foot"><button class="btn btn-solid" id="neuro-unit-next" ${ready ? '' : 'disabled'}>Continue after review</button><span class="nx-stage-next">${ready ? nextNote : waiting}</span></div></section>`
+      <div class="nx-stage-foot"><button class="btn btn-solid" id="neuro-unit-next" ${ready || peek ? '' : 'disabled'}>${peek ? backTo : 'Continue after review'}</button><span class="nx-stage-next">${ready || peek ? nextNote : waiting}</span></div></section>`
     );
     questions.forEach((question, n) => {
       const answer = neuroAnswerRecord(record, question),
         chosen = answer.chosen,
         right = chosen === question.correctIndex;
-      const explanation = stage === 'sim' && chosen != null ? sim.choices[chosen].rationale : question.explanation;
+      const explanation = stage === 'sim' ? sim.choices[sim.bestAnswerIndex].rationale : question.explanation,
+        mistake = stage === 'sim' && chosen != null && !right ? sim.choices[chosen].rationale : '';
       const item = el(
-        `<div class="neuro-block nx-q" data-q="${n}"><span class="nx-q-n">${stage === 'sim' ? 'Decision' : `Question ${n + 1} of ${questions.length}`}</span><p class="q">${esc(question.prompt)}</p><div class="opts">${answer.order.map((index, i) => `<button class="opt ${chosen === index ? (right ? 'correct' : 'wrong') : chosen != null && index === question.correctIndex ? 'is-model' : ''}" data-choice="${index}" ${chosen == null ? '' : 'disabled'}><span class="key">${LETTERS[i]}</span><span>${esc(question.choices[index])}</span></button>`).join('')}</div>${chosen == null ? '' : `<div class="explain ${right ? 'good' : 'bad'}"><b>${right ? 'Correct first answer' : 'First answer needs review'}</b><p>Model answer: ${esc(question.choices[question.correctIndex])}</p><p>${esc(explanation)}</p></div>`}</div>`
+        `<div class="neuro-block nx-q" data-q="${n}"><span class="nx-q-n">${stage === 'sim' ? 'Decision' : `Question ${n + 1} of ${questions.length}`}</span><p class="q">${esc(question.prompt)}</p><div class="opts">${answer.order.map((index, i) => `<button class="opt ${chosen === index ? (right ? 'correct' : 'wrong') : chosen != null && index === question.correctIndex ? 'is-model' : ''}" data-choice="${index}" ${chosen == null ? '' : 'disabled'}><span class="key">${LETTERS[i]}</span><span>${esc(question.choices[index])}</span></button>`).join('')}</div>${chosen == null ? '' : `<div class="explain ${right ? 'good' : 'bad'}"><b>${right ? 'Correct first answer' : 'First answer needs review'}</b>${mistake ? `<p>${esc(mistake)}</p>` : ''}<p>Model answer: ${esc(question.choices[question.correctIndex])}</p><p>${esc(explanation)}</p></div>`}</div>`
       );
       item.querySelectorAll('[data-choice]').forEach(
         button =>
@@ -3148,6 +3441,20 @@ function neuroUnitAppend(focus) {
   }
   if (stage === 'recall') {
     const prompts = unit.activeRecallPrompts || [];
+    if (peek) {
+      const node = el(
+        `<section class="neuro-stage nx-stage nx-s-recall"><span class="label">${UNIT_STAGE_LABELS.recall}</span>${prompts
+          .map(
+            (prompt, i) =>
+              `<div class="neuro-block nx-back"><p class="q">${esc(prompt.prompt)}</p><p>Your answer: ${esc(record.recall[i]?.draft || '(No written answer)')}</p><div class="explain nx-model"><b>Model answer</b><p>${esc(prompt.answer)}</p></div></div>`
+          )
+          .join('')}
+      <div class="nx-stage-foot"><button class="btn btn-solid" id="neuro-unit-next">${backTo}</button></div></section>`
+      );
+      node.querySelector('#neuro-unit-next').onclick = advance;
+      show(node);
+      return;
+    }
     if (record.recallIdx >= prompts.length) {
       advance();
       return;
@@ -3202,6 +3509,9 @@ function neuroUnitAppend(focus) {
   const topic = stage === 'lesson' ? neuroTopic(step.topicId) : null;
   let body;
   if (stage === 'lesson') {
+    // Rereading always shows the course as it is today, also when the saved copy is older.
+    const newer = !!peek && neuroUnitRewritten(record),
+      unit = newer ? neuroUnitLesson(step.order) : record.content.unit;
     const terms = unit?.keyTerms?.length
       ? `<div class="nx-aside-block"><span class="nx-aside-label">Key terms</span><p class="neuro-terms">${unit.keyTerms.map(term => `<span>${esc(term)}</span>`).join('')}</p></div>`
       : '';
@@ -3211,11 +3521,11 @@ function neuroUnitAppend(focus) {
     const sources = unit?.sources?.length
       ? `<details class="nx-aside-block nx-sources"><summary>Sources and scope</summary><ul>${unit.sources.map(source => `<li><a href="${esc(source.url)}" target="_blank" rel="noopener">${esc(source.title)}</a></li>`).join('')}</ul></details>`
       : '';
-    body = `<div class="neuro-kv"><span>Objective</span><span>${esc(step.stepObjective)}</span></div>
+    body = `${newer ? '<p class="nx-stage-note">This lesson was rewritten after you read it. You are reading the new version.</p>' : ''}<div class="neuro-kv"><span>Objective</span><span>${esc(step.stepObjective)}</span></div>
       <div class="nx-lesson-grid"><div class="nx-lesson-main">${
         unit
           ? `<section class="nx-sec"><h2>Why it matters</h2>${neuroParas(unit.whyItMatters)}</section>
-        <section class="nx-sec"><h2>The idea</h2>${neuroParas(unit.shortLesson)}</section>
+        ${neuroIdeaMarkup(unit)}
         <section class="nx-sec nx-sec-model"><h2>Mental model</h2>${neuroParas(unit.mentalModel)}</section>
         <section class="nx-sec nx-sec-worked"><h2>Worked example</h2>${neuroStepsMarkup(unit.workedExample)}
         ${neuroFigureMarkup(unit.figure || neuroUnitLesson(step.order)?.figure)}</section>
@@ -3224,13 +3534,13 @@ function neuroUnitAppend(focus) {
       }</div>${terms || deeper || sources ? `<aside class="nx-lesson-aside" aria-label="Lesson reference">${terms}${deeper}${sources}</aside>` : ''}</div>`;
   } else
     body = `<p class="q">${esc(step.reflectionQuestion || 'What changed in your understanding?')}</p>
-      <div class="nx-field"><label for="neuro-debrief">Your debrief (optional)</label><textarea class="socinput neuro-input" rows="5" id="neuro-debrief" maxlength="12000">${esc(record.debrief)}</textarea></div>`;
+      <div class="nx-field"><label for="neuro-debrief">Your debrief (optional)</label><textarea class="socinput neuro-input" rows="5" id="neuro-debrief" maxlength="12000" ${peek ? 'readonly' : ''}>${esc(record.debrief)}</textarea></div>`;
   const node = el(
     `<section class="neuro-stage nx-stage nx-s-${stage}"><span class="label">${UNIT_STAGE_LABELS[stage]}</span>${body}
-      <div class="nx-stage-foot"><button class="btn btn-solid" id="neuro-unit-next">${stage === 'debrief' ? 'Complete unit' : 'Continue'}</button>${nextNote ? `<span class="nx-stage-next">${nextNote}</span>` : ''}</div></section>`
+      <div class="nx-stage-foot"><button class="btn btn-solid" id="neuro-unit-next">${peek ? backTo : stage === 'debrief' ? 'Complete unit' : 'Continue'}</button>${nextNote ? `<span class="nx-stage-next">${nextNote}</span>` : ''}</div></section>`
   );
   const input = node.querySelector('#neuro-debrief');
-  if (input)
+  if (input && !peek)
     input.oninput = event => {
       if (StudyStorage.paused) return;
       record.debrief = event.target.value;
@@ -3242,6 +3552,39 @@ function neuroUnitAppend(focus) {
     ?.addEventListener('click', () => renderNeuroTopic(step.topicId, { fromUnit: step.id }));
   show(node);
 }
+// What finishing this unit opened: a project, the module's checkpoint, or both.
+function neuroOpened(step) {
+  const cards = [],
+    module = neuroModuleOf(step),
+    project = (NEURO.milestones?.milestones || []).find(
+      ms => ms.requires.includes(step.id) && neuroMilestoneUnlocked(ms) && !neuroMilestonePassed(ms.id)
+    );
+  if (project)
+    cards.push({
+      tag: 'Project unlocked',
+      title: project.title,
+      text: project.shortDescription,
+      go: () => renderNeuroMilestone(project.id),
+    });
+  if (module && !neuroModuleProgress(module).next && !neuroCheckpointSaved(module)?.passedAt)
+    cards.push({
+      tag: `Module ${module.index} complete`,
+      title: 'Take the checkpoint',
+      text: `Six mixed questions from ${module.title}. Five right is a pass.`,
+      go: () => renderNeuroCheckpoint(module.id),
+    });
+  return cards;
+}
+// After the last unit there is still work worth doing: the first open project or checkpoint.
+function neuroAfterPath() {
+  const project = (NEURO.milestones?.milestones || []).find(
+      ms => neuroMilestoneUnlocked(ms) && !neuroMilestonePassed(ms.id)
+    ),
+    module = neuroModules().find(item => !neuroCheckpointSaved(item)?.passedAt);
+  if (project) return { label: `Next project: ${project.title}`, go: () => renderNeuroMilestone(project.id) };
+  if (module) return { label: `Checkpoint: Module ${module.index}`, go: () => renderNeuroCheckpoint(module.id) };
+  return { label: 'More practice', go: renderNeuroLibrary };
+}
 function neuroUnitFinish() {
   const record = neUnit.record,
     { step, unit, checks, sim } = record.content;
@@ -3252,6 +3595,7 @@ function neuroUnitFinish() {
   const next = index >= 0 ? steps[index + 1] : null;
   const nextModule = next ? neuroModuleOf(next) : null;
   const newModule = !!nextModule && nextModule.id !== neuroModuleOf(step)?.id;
+  const opened = index >= 0 ? neuroOpened(steps[index]) : [];
   const node =
     el(`<section class="neuro-stage nx-stage nx-s-done"><span class="nx-done-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22.5"/><path d="M14.5 24.5l6.5 6.5 12.5-13.5"/></svg></span>
     <h2>Unit ${index + 1 || step.order} complete</h2>
@@ -3260,9 +3604,22 @@ function neuroUnitFinish() {
     <details class="nx-review"><summary>Review saved writing and checks</summary>
     ${(unit?.activeRecallPrompts || []).map((prompt, i) => `<div class="neuro-block"><p><b>${esc(prompt.prompt)}</b></p><p>Your answer: ${esc(record.recall[i]?.draft || '(No written answer)')}</p><p>Model: ${esc(prompt.answer)}</p>${record.recall[i]?.hintAt ? '<p>Hint used</p>' : ''}</div>`).join('')}
     ${checks.map(q => `<div class="neuro-block"><p><b>${esc(q.prompt)}</b></p><p>First answer: ${esc(q.choices[record.answers[q.id]?.chosen] || '(No answer)')}</p><p>${esc(q.explanation)}</p></div>`).join('')}
-    ${sim ? `<div class="neuro-block"><h3>${esc(sim.title)}</h3><p>${esc(sim.scenario)}</p><p>${esc(sim.signalDescription)}</p>${neuroSeriesMarkup(sim.series)}<p><b>${esc(sim.decisionQuestion)}</b></p><p>First answer: ${esc(sim.choices[record.answers.simulation?.chosen]?.label || '(No answer)')}</p><p>Model answer: ${esc(sim.choices[sim.bestAnswerIndex]?.label || '')}</p><p>${esc(sim.choices[record.answers.simulation?.chosen]?.rationale || '')}</p></div>` : ''}
+    ${sim ? `<div class="neuro-block"><h3>${esc(sim.title)}</h3><p>${esc(sim.scenario)}</p><p>${esc(sim.signalDescription)}</p>${neuroSeriesMarkup(sim.series)}<p><b>${esc(sim.decisionQuestion)}</b></p><p>First answer: ${esc(sim.choices[record.answers.simulation?.chosen]?.label || '(No answer)')}</p><p>Model answer: ${esc(sim.choices[sim.bestAnswerIndex]?.label || '')}</p><p>${esc(sim.choices[sim.bestAnswerIndex]?.rationale || '')}</p></div>` : ''}
     <div class="neuro-block"><p><b>Debrief:</b> ${esc(record.debrief || '(No written debrief)')}</p><p>Coding evidence: ${esc(record.codeWork ? neuroCodeEvidenceLabel(record.codeWork) : 'No code exercise in this unit')}${record.codeWork?.support?.solutionAt ? ' · solution consulted' : ''}</p></div></details>
-    <div class="endbtns">${next ? `<button class="btn btn-solid" id="neuro-next-unit">${newModule ? `Next: Module ${nextModule.index} &middot; ${esc(nextModule.title)}` : 'Next unit'}</button>` : ''}<button class="btn" id="neuro-unit-hub">Course hub</button></div></section>`);
+    ${neuroUnitRewritten(record) ? '<p class="nx-done-score">This unit has been rewritten since you finished it. You can read the new lesson, or work through the new version from the start. Your earlier answers stay saved either way.</p>' : ''}
+    <div class="endbtns">${next ? `<button class="btn btn-solid" id="neuro-next-unit">${newModule ? `Next: Module ${nextModule.index} &middot; ${esc(nextModule.title)}` : 'Next unit'}</button>` : ''}<button class="btn" id="neuro-unit-reread">Reread the lesson</button>${neuroUnitRewritten(record) ? '<button class="btn" id="neuro-unit-again">Work through the new version</button>' : ''}<button class="btn" id="neuro-unit-hub">Course hub</button></div>
+    ${opened.length ? `<div class="nx-next">${opened.map((card, i) => `<button type="button" class="nx-next-card" data-opened="${i}"><span class="nx-next-tag">${esc(card.tag)}</span><b>${esc(card.title)}</b><span>${esc(card.text)}</span></button>`).join('')}</div>` : ''}</section>`);
+  node.querySelectorAll('[data-opened]').forEach(button => (button.onclick = opened[button.dataset.opened].go));
+  node.querySelector('#neuro-unit-reread').onclick = () => {
+    neuroUnitPeek('lesson');
+    neuroUnitAppend();
+  };
+  const again = node.querySelector('#neuro-unit-again');
+  if (again)
+    again.onclick = () => {
+      const live = steps[index];
+      if (live && neuroUnitRestart(live)) renderNeuroUnit(live.id);
+    };
   const nextButton = node.querySelector('#neuro-next-unit');
   if (nextButton) nextButton.onclick = () => (newModule ? renderNeuroModule(nextModule.id) : renderNeuroUnit(next.id));
   node.querySelector('#neuro-unit-hub').onclick = () => renderNeuroEngineering();

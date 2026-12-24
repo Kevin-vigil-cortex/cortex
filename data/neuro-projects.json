@@ -6,7 +6,6 @@
       "id": "neural-signal-viewer",
       "revision": 1,
       "title": "Neural Signal Viewer",
-      "unlockUnit": 5,
       "prerequisites": [
         "bci-path-01-time-series",
         "bci-path-02-spike-detection",
@@ -234,7 +233,6 @@
       "id": "spike-detector",
       "revision": 2,
       "title": "Spike Detector + Feature Vector",
-      "unlockUnit": 7,
       "prerequisites": [
         "bci-path-01-time-series",
         "bci-path-02-spike-detection",
@@ -923,7 +921,6 @@
       "id": "noise-smoother",
       "revision": 1,
       "title": "Noise Smoother & Drift Corrector",
-      "unlockUnit": 9,
       "prerequisites": [
         "bci-path-01-time-series",
         "bci-path-02-spike-detection",
@@ -1377,7 +1374,6 @@
       "id": "leftright-decoder",
       "revision": 1,
       "title": "Weighted Linear Decoder",
-      "unlockUnit": 10,
       "prerequisites": [
         "bci-path-01-time-series",
         "bci-path-02-spike-detection",
@@ -1802,7 +1798,6 @@
       "id": "cursor-simulator",
       "revision": 1,
       "title": "Cursor Simulator + Latency",
-      "unlockUnit": 12,
       "prerequisites": [
         "bci-path-01-time-series",
         "bci-path-02-spike-detection",
@@ -3105,7 +3100,6 @@
       "id": "closed-loop-capstone",
       "revision": 1,
       "title": "Closed-Loop BCI Capstone",
-      "unlockUnit": 20,
       "prerequisites": [
         "bci-path-01-time-series",
         "bci-path-02-spike-detection",

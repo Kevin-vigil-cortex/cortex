@@ -67,15 +67,20 @@ function harness(saved = new Map(), content = data) {
     },
   };
 }
+// The size of the course. The Activity page repeats these numbers so it can open without the course file.
+const COURSE = { units: 25, exercises: 35, labs: 31, projects: 6 };
+const PLAIN_EXERCISES = 27;
 (async () => {
-  assert.equal(data.learningPaths[0].steps.length, 20);
-  assert.equal(data.neuroCodeLessons.length, 30);
-  assert.equal(
-    data.neuroCodeLessons.filter(lesson => !lesson.packages).length,
-    22,
-    'Twenty-two plain-Python exercises'
+  assert.equal(data.learningPaths[0].steps.length, COURSE.units);
+  assert.equal(data.neuroCodeLessons.length, COURSE.exercises);
+  assert.equal(data.neuroCodeLessons.filter(lesson => !lesson.packages).length, PLAIN_EXERCISES);
+  assert.equal(data.simulations.length, COURSE.labs);
+  assert.equal(JSON.parse(fs.readFileSync('data/neuro-milestones.json')).milestones.length, COURSE.projects);
+  assert.deepEqual(
+    { ...vm.runInNewContext(`(${fs.readFileSync('app.js', 'utf8').match(/const NEURO_TOTALS = (\{[^}]+\})/)[1]})`) },
+    COURSE,
+    'The Activity page counts the same course'
   );
-  assert.equal(data.simulations.length, 26);
   // Every unit owns its checks, code exercise and simulation: none is shared with another unit (2.38.0).
   const steps = data.learningPaths[0].steps;
   const shared = key => steps.map(step => step[key]).filter((id, i, all) => id && all.indexOf(id) !== i);
@@ -89,12 +94,15 @@ function harness(saved = new Map(), content = data) {
     'No library simulation is reused across units'
   );
   const checkIds = steps.flatMap(step => data.unitLessons[String(step.order)].checks.map(q => q.id));
-  assert.equal(new Set(checkIds).size, 40, 'Forty unit-specific checks');
-  const answers = steps.slice(5).flatMap(step => data.unitLessons[String(step.order)].checks.map(q => q.correctIndex));
-  assert.ok(new Set(answers).size === 4, 'Correct answers for units 6 to 20 use every position');
+  assert.equal(new Set(checkIds).size, 2 * COURSE.units, 'Two checks of its own for every unit');
+  const answers = steps.flatMap(step => data.unitLessons[String(step.order)].checks.map(q => q.correctIndex));
+  for (const position of [0, 1, 2, 3]) {
+    const share = answers.filter(index => index === position).length / answers.length;
+    assert.ok(share > 0.15 && share < 0.4, `Correct answers use position ${position + 1} evenly (${share})`);
+  }
   const old = {
     pathStarted: true,
-    pathDone: [data.learningPaths[0].steps[19].id, data.learningPaths[0].steps[19].id, 'retired-unit'],
+    pathDone: [steps.at(-1).id, steps.at(-1).id, 'retired-unit'],
     topicQuiz: { legacy: { c: 3, t: 4 } },
     topicAtlas: {},
     sims: {},
@@ -241,8 +249,8 @@ function harness(saved = new Map(), content = data) {
     'Saved applications remain frozen when the catalog changes'
   );
   assert.equal(reload.run('NEURO_PROG.units[firstId].recall[0].draft'), 'First written explanation 0');
-  assert.equal(reload.run('NEURO_PROG.pathDone.length'), 22, 'Legacy IDs remain stored unchanged');
-  assert.equal(reload.run('pathProgress().done'), 20);
+  assert.equal(reload.run('NEURO_PROG.pathDone.length'), COURSE.units + 2, 'Legacy IDs remain stored unchanged');
+  assert.equal(reload.run('pathProgress().done'), COURSE.units);
   // Records saved before 2.37.0 used nine stages (orientation, lesson, mental, worked, recall, ...).
   const legacy = JSON.parse(saved.get('cs-neuro'));
   const legacyUnit = legacy.units[firstId];
@@ -273,7 +281,7 @@ function harness(saved = new Map(), content = data) {
   assert.equal(bad.invalid, 1);
   assert.equal(corrupted.get('cs-neuro'), JSON.stringify(damaged));
   console.log(
-    `Neuro units: 20 complete state journeys, ${cases} Python reference cases, wrong-code counterexamples, first-answer retention, immutable content, legacy progress, loading retry and damaged-record protection passed. Browser walkthroughs remain separate.`
+    `Neuro units: ${COURSE.units} complete state journeys, ${cases} Python reference cases, wrong-code counterexamples, first-answer retention, immutable content, legacy progress, loading retry and damaged-record protection passed. Browser walkthroughs remain separate.`
   );
 })().catch(error => {
   console.error(error);
