@@ -1947,7 +1947,7 @@
           "url": "https://numpy.org/doc/stable/reference/generated/numpy.convolve.html"
         }
       ],
-      "provenance": "Computed for this course from a formula: a straight slope, a small sine wave and two pulses (signal() in scripts/build-neuro-projects.py). No person, animal or device was recorded.",
+      "provenance": "Computed for this course from a formula: a straight slope, a small sine wave and two pulses. No person, animal or device was recorded.",
       "preview": {
         "kind": "signal",
         "samples": [
@@ -9565,7 +9565,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/26170261/"
         }
       ],
-      "provenance": "Computed for this course from a formula: slope, small sine wave and pulses for every channel (signal() and pipeline_input() in scripts/build-neuro-projects.py). No person, animal or device was recorded.",
+      "provenance": "Computed for this course from a formula: slope, small sine wave and pulses for every channel. No person, animal or device was recorded.",
       "preview": {
         "kind": "pipeline",
         "example": {

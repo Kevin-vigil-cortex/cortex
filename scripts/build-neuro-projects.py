@@ -391,7 +391,7 @@ def build():
              limitation='The moving average cannot tell drift from signal, so it takes away a part of every pulse. With window 1 nothing is left at all. A small residual is therefore not a sign of a good result.',
              next='Compare the windows 5, 15 and 30 on the same signal. For each, note the depth of the pulses and the drift that is left. Choose one, then test it on a signal with a steeper slope.'),
         [filter_source],
-        'Computed for this course from a formula: a straight slope, a small sine wave and two pulses (signal() in scripts/build-neuro-projects.py). No person, animal or device was recorded.',
+        'Computed for this course from a formula: a straight slope, a small sine wave and two pulses. No person, animal or device was recorded.',
         dict(kind='signal', samples=ramp, sampleRateHz=1000, units='µV', note='64 made-up samples. The signal climbs by 0.16 µV per sample, and two pulses of 18 µV point down.'), 'spike-detector')
 
     train = [[4, 1], [3, 1], [5, 2], [1, 4], [1, 3], [2, 5]]
@@ -580,7 +580,7 @@ def build():
              limitation='The trials come from a formula, and there are only four for testing. The threshold uses the whole trial at once, so this detection could not run live.',
              next='Add a rule that holds the cursor still when the score is close to 0. Then test it on new sessions with weaker pulses, and count wrong moves and missed moves separately.'),
         [stats_source, filter_source, decoder_source, split_source, delay_sources[0]],
-        'Computed for this course from a formula: slope, small sine wave and pulses for every channel (signal() and pipeline_input() in scripts/build-neuro-projects.py). No person, animal or device was recorded.',
+        'Computed for this course from a formula: slope, small sine wave and pulses for every channel. No person, animal or device was recorded.',
         dict(kind='pipeline', example=pipeline, testLabels=[-1, 1, -1, 1], units='µV samples → event counts → cursor units'), 'cursor-simulator')
 
     for project in projects:

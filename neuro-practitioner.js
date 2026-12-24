@@ -1015,7 +1015,7 @@ def check_same(got, wanted):
 def check_text(value):
     """A result as short text: numbers rounded, long lists cut."""
     if isinstance(value, float):
-        return f"{value:.5g}"
+        return f"{value + 0:.5g}"
     if isinstance(value, dict):
         return "{" + ", ".join(f"{key} {check_text(item)}" for key, item in value.items()) + "}"
     if isinstance(value, list):
@@ -1086,14 +1086,19 @@ function projectExportPython(work) {
   const cases = p.checks.cases.map(item => {
     const inputs = item.args.map((value, i) => {
       const key = names[i] || `input_${i + 1}`;
-      if (!value || typeof value !== 'object' || Array.isArray(value)) return `"${key}": ${refer(key, value, 12)},`;
+      if (!value || typeof value !== 'object' || Array.isArray(value)) return `"${key}": ${refer(key, value, 12)}`;
       const entries = Object.entries(value).map(
         ([part, inner]) => `                "${part}": ${refer(part, inner, 16)},\n`
       );
-      return `"${key}": {\n${entries.join('')}            },`;
+      return `"${key}": {\n${entries.join('')}            }`;
     });
+    const short = `"inputs": {${inputs.join(', ')}},`,
+      given =
+        short.length <= 90 && !short.includes('\n')
+          ? short
+          : `"inputs": {\n${inputs.map(line => `            ${line},\n`).join('')}        },`;
     const wanted = item.raises ? `"raises": "${item.raises}",` : `"expected": ${projectPy(item.expected, 8, 12)},`;
-    return `    {\n        "name": ${JSON.stringify(item.label)},\n        "inputs": {\n${inputs.map(line => `            ${line}\n`).join('')}        },\n        ${wanted}\n    },\n`;
+    return `    {\n        "name": ${JSON.stringify(item.label)},\n        ${given}\n        ${wanted}\n    },\n`;
   });
   return `"""${p.title}
 
