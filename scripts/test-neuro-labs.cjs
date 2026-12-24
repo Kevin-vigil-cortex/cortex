@@ -6,6 +6,7 @@ const { spawnSync } = require('node:child_process');
 const data = JSON.parse(fs.readFileSync('data/neuro.json'));
 const source = fs.readFileSync('neuro.js', 'utf8');
 const evaluator = fs.readFileSync('code-evaluator.js', 'utf8');
+const instruments = fs.readFileSync('neuro-instruments.js', 'utf8');
 const plain = value => JSON.parse(JSON.stringify(value));
 function python(code) {
   const result = spawnSync('python3', ['-'], { input: code, encoding: 'utf8', timeout: 5000 });
@@ -166,6 +167,7 @@ function harness(saved = new Map(), content = data) {
     },
   });
   vm.runInContext(evaluator, context);
+  vm.runInContext(instruments, context);
   vm.runInContext(source, context);
   return {
     context,
@@ -220,20 +222,37 @@ function harness(saved = new Map(), content = data) {
     );
     assert.ok(lesson.sources.every(item => item.url.startsWith('https://')));
   }
+  // One typical slip per exercise. A check that lets it through would call a wrong program right.
   const wrong = {
-    'code-variables-voltage': 'def voltage_difference(a,b):\n    return a-b',
-    'code-plotting-eeg-series': 'def time_axis(n,r):\n    return [(i+1)/r for i in range(n)]',
+    'code-variables-voltage': 'def voltage_difference(a, b):\n    return a - b',
+    'code-plotting-eeg-series': 'def time_axis(n, r):\n    return [(i + 1) / r for i in range(n)]',
     'code-feature-extraction':
-      'def window_features(x):\n    m=sum(x)/len(x)\n    return [m,abs(m),sum(v>=m for v in x)]',
+      'def window_features(x):\n    m = sum(x) / len(x)\n    return [m, abs(m), sum(v >= m for v in x)]',
     'code-simple-bci-decoder':
-      'def linear_command(f,w,b):\n    s=f[0]*w[0]+f[1]*w[1]+b\n    return [s,"right" if s>=0 else "left"]',
-    'code-weighted-linear-decoder': 'def accuracy(t,w,b):\n    return 1.0',
-    'code-closed-loop-rule': 'def gate_output(f,t,b,a):\n    return f>t or b>20 or a',
-    'code-decoder-drift': 'def corrected_feature(o,r,c):\n    return o-c',
-    'code-data-minimization':
-      'def select_features(r,a,p):\n    return [x for x in r if x["channel"] in a] if p!="raw_waveforms" else []',
+      'def linear_command(f, w, b):\n    s = f[0] * w[0] + f[1] * w[1] + b\n    return [s, "right" if s >= 0 else "left"]',
+    'code-weighted-linear-decoder': 'def accuracy(t, w, b):\n    return 1.0',
+    'code-closed-loop-rule':
+      'def count_outcomes(s, r, t):\n    alarms = [v > t for v in s]\n    return [sum(a and e for a, e in zip(alarms, r)), sum(a and not e for a, e in zip(alarms, r)), sum(e and not a for a, e in zip(alarms, r))]',
+    'code-decoder-drift': 'def channel_changes(b, n):\n    return [[y[0] - x[0], y[1] / x[1]] for x, y in zip(b, n)]',
+    'code-data-minimization': 'def select_features(r, needed):\n    return {name: r.get(name) for name in needed}',
+    'code-adc-microvolts':
+      'def to_microvolts(codes, bits, mv):\n    if bits < 1:\n        raise ValueError\n    return [c * mv / 2 ** bits for c in codes]',
+    'code-alias': 'def apparent_frequency(hz, rate):\n    return abs(rate - hz)',
+    'code-leaky-filter':
+      'def leaky_average(x, a):\n    y, out = 0, []\n    for v in x:\n        y += a * (v - y)\n        out.append(y)\n    return out',
+    'code-robust-noise': 'def noise_size(x):\n    return sorted(x)[len(x) // 2] / 0.6745',
+    'code-refractory': 'def count_short(t):\n    return sum(t[i + 1] - t[i] <= 2 for i in range(len(t) - 1))',
+    'code-fit-line':
+      'def fit_line(r, s):\n    slope = (s[-1] - s[0]) / (r[-1] - r[0])\n    return [slope, s[0] - slope * r[0]]',
+    'code-p-value':
+      'import math\ndef p_value(right, trials):\n    if right > trials:\n        raise ValueError\n    return math.comb(trials, right) / 2 ** trials',
+    'code-kalman-step':
+      'def kalman_step(e, v, r, c, n):\n    if n <= 0:\n        raise ValueError\n    g = v / (v + n)\n    return [e + g * (r - e), (1 - g) * v]',
+    'code-collapse':
+      'def collapse(s):\n    out = ""\n    for c in s:\n        if c != "_" and not out.endswith(c):\n            out += c\n    return out',
   };
-  for (const [id, code] of Object.entries(wrong))
+  for (const [id, code] of Object.entries(wrong)) {
+    assert.equal(python(code).ok, true, id + ' slip is Python that runs');
     assert.equal(
       (
         await h.context.neuroCodeEvaluateOJT(
@@ -244,15 +263,15 @@ function harness(saved = new Map(), content = data) {
       false,
       id + ' common mistake is detected'
     );
-  const feature = data.neuroCodeLessons.find(x => x.id === 'code-feature-extraction');
-  const values = feature.series.values,
-    mean = values.reduce((a, b) => a + b, 0) / values.length;
-  assert.equal(mean, 3);
-  assert.equal(
-    values.reduce((a, b) => a + b * b, 0),
-    180
-  );
-  assert.equal(values.filter(x => x > mean).length, 3);
+  }
+  const plot = {
+    title: 'Five values',
+    description: 'Made up for this test.',
+    values: [2, -1, 8, 3, -2],
+    sampleRateHz: 5,
+    unit: 'µV',
+  };
+  assert.equal(h.context.neuroValidSeries(plot), true);
   for (const series of [...data.neuroCodeLessons, ...data.simulations].map(x => x.series).filter(Boolean)) {
     assert.equal(h.context.neuroValidSeries(series), true);
     const markup = h.context.neuroSeriesMarkup(series);
@@ -287,13 +306,17 @@ function harness(saved = new Map(), content = data) {
       assert.match(markup, /nx-pic-credit/, figure.title + ' credits its source');
       continue;
     }
+    if (figure.kind === 'flow') {
+      for (const step of figure.steps) assert.ok(markup.includes(step.name), figure.title + ' shows ' + step.name);
+      continue;
+    }
     assert.match(markup, /<svg /, figure.title);
     assert.match(markup, /scope="col"/, figure.title + ' has an exact-values table');
     assert.ok(!/NaN|Infinity|undefined/.test(markup), figure.title + ' renders only finite values');
   }
   assert.deepEqual(
     [...new Set(figures.map(figure => figure.kind))].sort(),
-    ['bars', 'events', 'picture', 'scatter', 'series'],
+    ['bars', 'events', 'flow', 'live', 'picture', 'scatter', 'series'],
     'Every figure kind is exercised'
   );
   for (const bad of [
@@ -321,10 +344,10 @@ function harness(saved = new Map(), content = data) {
     { kind: 'pie', title: 'x', description: 'y' },
   ])
     assert.equal(h.context.neuroFigureMarkup(bad), '', 'Malformed figures render nothing');
-  assert.equal(h.context.neuroValidSeries({ ...feature.series, sampleRateHz: 0 }), false);
-  assert.equal(h.context.neuroValidSeries({ ...feature.series, values: [NaN] }), false);
+  assert.equal(h.context.neuroValidSeries({ ...plot, sampleRateHz: 0 }), false);
+  assert.equal(h.context.neuroValidSeries({ ...plot, values: [NaN] }), false);
   assert.equal(h.context.neuroSeriesMarkup(null), '');
-  assert.match(h.context.neuroSeriesMarkup({ ...feature.series, values: [0] }), /<circle/);
+  assert.match(h.context.neuroSeriesMarkup({ ...plot, values: [0] }), /<circle/);
   for (const sim of data.simulations) {
     assert.ok(
       data.topics.some(topic => topic.id === sim.relatedTopicId),
@@ -462,7 +485,7 @@ function harness(saved = new Map(), content = data) {
   editor.oninput();
   await button('check-code').onclick();
   assert.equal(work.attempts.at(-1).passed, true);
-  assert.match(c.context.neuroCodeEvidenceLabel(work), /5\/5/);
+  assert.ok(c.context.neuroCodeEvidenceLabel(work).includes(`${code.checks.cases.length}/${code.checks.cases.length}`));
   const stored = harness(c.saved);
   assert.equal(stored.invalid, 0);
   assert.equal(stored.run('NEURO_PROG.code')[code.id].current.manualTrace.completedAt, traceAt);
@@ -470,7 +493,7 @@ function harness(saved = new Map(), content = data) {
   malformed.code[code.id].current.manualTrace.predictions = [];
   assert.equal(harness(new Map([['cs-neuro', JSON.stringify(malformed)]])).invalid, 1);
   console.log(
-    `Neuro labs: ${data.neuroCodeLessons.length} reference functions / ${cases} CPython cases, eight wrong algorithms, ${data.simulations.length} saved simulation journeys, immutable first choices/content, plot math/labels, recovery/routes, manual trace without false pass and Stop/retry handlers passed. Browser/Pyodide checks remain separate.`
+    `Neuro labs: ${data.neuroCodeLessons.length} reference functions / ${cases} CPython cases, ${Object.keys(wrong).length} wrong algorithms, ${data.simulations.length} saved simulation journeys, immutable first choices/content, plot math/labels, recovery/routes, manual trace without false pass and Stop/retry handlers passed. Browser/Pyodide checks remain separate.`
   );
 })().catch(error => {
   console.error(error);

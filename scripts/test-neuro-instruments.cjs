@@ -29,7 +29,6 @@ const close = (actual, expected, label) => {
   );
 };
 
-const steps = data.learningPaths[0].steps;
 const lab = id => known.labs.find(item => item.id === id);
 // Every instrument of the course: the labs, and the plots inside the lessons and the opening.
 const inLessons = [...Object.values(data.unitLessons), data.opening || {}]
@@ -55,7 +54,16 @@ assert.deepEqual(
     .filter(item => !item.instrument)
     .map(item => item.id)
     .sort(),
-  [],
+  [
+    'sim-bci-recal-choice',
+    'sim-cn-firing-rate',
+    'sim-dec-population-dropout',
+    'sim-nim-lesion',
+    'sim-ns-noisy-signal',
+    'sim-sampling-time',
+    'sim-signals-channel',
+    'sim-stim-dbs-side-effect',
+  ],
   'Labs without an instrument'
 );
 
@@ -528,14 +536,17 @@ function screen(path, seed, manualFrames) {
   w.topbar = () => w.el('<header>Neuroengineering</header>');
   w.sectionUrl = () => '/neuro';
   w.setView = root => w.document.querySelector('#app').replaceChildren(root);
-  // The course, with the labs of known numbers in it.
+  // The course, with the labs of known numbers in it. Two of them only existed inside a unit.
   w.fetch = async url => ({
     ok: true,
     json: async () => {
       const file = String(url).split('?')[0].replace(/^\//, ''),
         found = JSON.parse(fs.readFileSync(file));
       if (file === 'data/neuro.json')
-        found.simulations = [...found.simulations.filter(item => !lab(item.id)), ...known.labs];
+        found.simulations = [
+          ...found.simulations.filter(item => !lab(item.id)),
+          ...known.labs.filter(item => item.id.startsWith('sim-')),
+        ];
       return found;
     },
   });

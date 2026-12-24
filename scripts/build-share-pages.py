@@ -83,8 +83,8 @@ PAGES = {
         'card': 'neuro',
         'title': 'Neuroengineering — Cortex Medical Academy',
         'description': (
-            'Move from neurons and signals to code, simulations and reproducible analysis: foundation units, '
-            'checked Python exercises that run in the browser, decision labs and projects. Free, no account.'
+            'Learn how brain-computer interfaces work, from one neuron to a toy BCI you build and test yourself. '
+            'Lessons from zero, Python exercises that run in the browser, labs and projects. Free, no account.'
         ),
         'keywords': 'neuroengineering course, brain-computer interface, computational neuroscience, neural signal processing, Python for neuroscience, action potential simulation',
         'theme': '#0b0b0d',

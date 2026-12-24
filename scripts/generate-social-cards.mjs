@@ -504,7 +504,7 @@ export const CARDS = [
   },
   {
     id: 'neuro',
-    rev: 1,
+    rev: 2,
     build: neuro,
     alt: f =>
       `Cortex Medical Academy, Neuroengineering. Where the mind meets the machine: ${f.neuro.units} units, ${f.neuro.exercises} Python exercises, ${f.neuro.labs} labs and ${f.neuro.projects} projects.`,

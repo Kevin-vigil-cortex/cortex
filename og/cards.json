@@ -47,9 +47,9 @@
    "bankFloor": 2600
   },
   "neuro": {
-   "units": 20,
-   "exercises": 30,
-   "labs": 26,
+   "units": 35,
+   "exercises": 65,
+   "labs": 45,
    "projects": 6,
    "course": "IV"
   }
@@ -81,9 +81,9 @@
    "sha256": "cc6c16092c9605a6fb8b39b8a048933877ba338403985e667af1e0674a7c2437"
   },
   "neuro": {
-   "file": "og/neuro-1.jpg",
-   "alt": "Cortex Medical Academy, Neuroengineering. Where the mind meets the machine: 20 units, 30 Python exercises, 26 labs and 6 projects.",
-   "sha256": "5da99b7fe98c260173cac8c10320f914b733170967d8f74b2b6529c398527cfa"
+   "file": "og/neuro-2.jpg",
+   "alt": "Cortex Medical Academy, Neuroengineering. Where the mind meets the machine: 35 units, 65 Python exercises, 45 labs and 6 projects.",
+   "sha256": "d8e3a2f4781911d1d1da502ab97d0028c478dbb98a5a005b49fe5e06e8c6af3a"
   },
   "lab": {
    "file": "og/lab-2.jpg",

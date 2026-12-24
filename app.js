@@ -2477,7 +2477,7 @@ function pedStatsFromStorage() {
 
 // The size of the Neuroengineering course, for pages that open without loading it. A test compares it
 // with data/neuro.json and data/neuro-milestones.json.
-const NEURO_TOTALS = { units: 25, exercises: 35, labs: 31, projects: 6 };
+const NEURO_TOTALS = { units: 35, exercises: 65, labs: 45, projects: 6 };
 function neuroStatsSnapshot() {
   const prog = loadJSON('cs-neuro', { pathDone: [], topicQuiz: {}, sims: {}, code: {}, milestones: {} });
   const pathDone = prog.pathDone?.length || 0;

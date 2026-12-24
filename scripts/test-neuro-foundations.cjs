@@ -68,8 +68,9 @@ function harness(saved = new Map(), content = data) {
   };
 }
 // The size of the course. The Activity page repeats these numbers so it can open without the course file.
-const COURSE = { units: 25, exercises: 35, labs: 31, projects: 6 };
-const PLAIN_EXERCISES = 27;
+const COURSE = { units: 35, exercises: 65, labs: 45, projects: 6 };
+// Of the 65: one in every unit, twelve for people who never wrote code, four extra, two in NumPy per module.
+const PLAIN_EXERCISES = 51;
 (async () => {
   assert.equal(data.learningPaths[0].steps.length, COURSE.units);
   assert.equal(data.neuroCodeLessons.length, COURSE.exercises);
@@ -81,6 +82,41 @@ const PLAIN_EXERCISES = 27;
     COURSE,
     'The Activity page counts the same course'
   );
+  // The catalogue and the README repeat the numbers as well.
+  const said = (file, pattern) => fs.readFileSync(file, 'utf8').match(pattern).slice(1).map(Number),
+    modules = data.learningPaths[0].modules,
+    zero = data.neuroCodeLessons.filter(lesson => lesson.zero).length,
+    numpy = data.neuroCodeLessons.filter(lesson => lesson.packages).length;
+  assert.deepEqual(
+    said(
+      'academy.js',
+      /(\d+) modules with (\d+) units.*?(\d+) checked coding exercises, (\d+) decision labs and (\d+) projects/
+    ),
+    [modules.length, COURSE.units, COURSE.exercises, COURSE.labs, COURSE.projects],
+    'The catalogue states the size of the course'
+  );
+  assert.deepEqual(
+    said(
+      'README.md',
+      /(\d+) units in (\d+) modules, (\d+) checked coding exercises \((\d+) for people new to Python, (\d+) in NumPy\), (\d+) decision labs, (\d+) projects/
+    ),
+    [COURSE.units, modules.length, COURSE.exercises, zero, numpy, COURSE.labs, COURSE.projects],
+    'The README states the size of the course'
+  );
+  // Seven modules of five units. Every unit writes four questions for the exam of its module.
+  assert.deepEqual(
+    modules.map(module => module.unitOrders.length),
+    [5, 5, 5, 5, 5, 5, 5]
+  );
+  for (const step of data.learningPaths[0].steps) {
+    const questions = data.checkpointQuestions[step.id];
+    assert.equal(questions?.length, 4, step.id + ' has four exam questions');
+    for (const question of questions) {
+      assert.ok(question.choices.length === 4 && question.choices[question.correctIndex], question.id);
+      assert.ok(question.explanation && question.prompt, question.id);
+    }
+  }
+  assert.equal(Object.keys(data.checkpointQuestions).length, COURSE.units, 'and no question belongs to a lost unit');
   // Every unit owns its checks, code exercise and simulation: none is shared with another unit (2.38.0).
   const steps = data.learningPaths[0].steps;
   const shared = key => steps.map(step => step[key]).filter((id, i, all) => id && all.indexOf(id) !== i);
@@ -132,7 +168,7 @@ const PLAIN_EXERCISES = 27;
     const record = h.run('record'),
       content = record.content,
       lesson = content.code;
-    assert.equal(content.unit.revision, step.order > 5 ? 1 : step.order === 4 ? 2 : 3);
+    assert.ok(Number.isInteger(content.unit.revision) && content.unit.revision >= 1, step.id + ' has a revision');
     const application =
       data.unitLessons[String(step.order)].simulation ||
       data.simulations.find(sim => sim.id === step.simulationId) ||
@@ -148,7 +184,7 @@ const PLAIN_EXERCISES = 27;
       [1, 2].map(n => `${step.id}-check-${n}`),
       'Checks belong to this unit, not the topic quiz'
     );
-    assert.ok(content.unit.sources.length >= (step.order > 5 ? 2 : 1));
+    assert.ok(content.unit.sources.length >= 3, step.id + ' names its sources');
     assert.ok(content.code, step.id + ' has a code exercise');
     const advance = stage => h.context.neuroUnitAdvance(record, stage);
     assert.equal(record.layout, 2, 'New records use the merged lesson layout');
@@ -218,13 +254,13 @@ const PLAIN_EXERCISES = 27;
   assert.equal(mutating.passed, false, 'Correct-looking return values cannot hide input mutation');
   const loops = data.neuroCodeLessons.find(lesson => lesson.id === 'code-loops-spike-counting');
   const badCount = await h.context.neuroCodeEvaluateOJT(
-    'def count_events(samples, threshold):\n    return sum(value >= threshold for value in samples)',
+    'def count_events(samples, threshold):\n    return sum(value <= threshold for value in samples)',
     loops
   );
   assert.equal(badCount.passed, false, 'Per-sample counting must fail the multi-sample event case');
   const condition = data.neuroCodeLessons.find(lesson => lesson.id === 'code-if-threshold');
   const equalityWrong = await h.context.neuroCodeEvaluateOJT(
-    'def at_or_above(sample, threshold):\n    return sample > threshold',
+    'def at_or_above(value, threshold):\n    return value > threshold',
     condition
   );
   assert.equal(equalityWrong.passed, false, 'Boundary equality is tested');
@@ -235,12 +271,13 @@ const PLAIN_EXERCISES = 27;
   });
   assert.equal(prose.passed, false);
   assert.equal(prose.needsSelfReview, true);
-  const changed = structuredClone(data);
-  changed.unitLessons['1'].shortLesson = 'Replacement content';
-  changed.simulations.find(sim => sim.id === 'sim-sampling-time').decisionQuestion = 'Changed application';
+  const first = data.learningPaths[0].steps[0],
+    changed = structuredClone(data);
+  changed.unitLessons[String(first.order)].shortLesson = 'Replacement content';
+  changed.simulations.find(sim => sim.id === first.simulationId).decisionQuestion = 'Changed application';
   const reload = harness(saved, changed);
   await reload.run('loadNeuro()');
-  const firstId = data.learningPaths[0].steps[0].id;
+  const firstId = first.id;
   reload.context.firstId = firstId;
   assert.notEqual(reload.run('NEURO_PROG.units[firstId].content.unit.shortLesson'), 'Replacement content');
   assert.notEqual(

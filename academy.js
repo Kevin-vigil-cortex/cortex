@@ -91,12 +91,13 @@
       path: 'neuro',
       name: 'Neuroengineering',
       available: true,
-      description: 'Move from neurons and signals to code, simulations, and reproducible analysis.',
+      description:
+        'Learn how brain-computer interfaces work, from one neuron to a decoder you build and test yourself.',
       audience: 'Learners exploring neuroscience and engineering.',
-      prerequisites: 'Foundations introduce the science and coding; later projects build on those units.',
+      prerequisites: 'None. The brain science and the Python both start from zero.',
       scope:
-        'Four modules and twenty units, from neural time series to a closed-loop toy BCI; 30 checked coding exercises, 26 decision labs and six projects. Not yet independently reviewed.',
-      time: 'Start with the foundations',
+        '7 modules with 35 units, from a map of the brain to a toy BCI that runs from end to end; 65 checked coding exercises, 45 decision labs and 6 projects. Not yet independently reviewed.',
+      time: 'Start with the brain, or with Python from zero',
       action: 'Explore neuroengineering',
       kind: 'Engineering',
     },

@@ -17,21 +17,32 @@ const SHIFT_ENCOUNTERS = JSON.parse(fs.readFileSync('data/clinical-shift-pilot.j
   0
 );
 
+// So is the neuroengineering course: units, exercises, labs and projects.
+const neuro = JSON.parse(fs.readFileSync('data/neuro.json'));
+const NEURO_ENTRIES =
+  neuro.learningPaths[0].steps.length +
+  neuro.neuroCodeLessons.length +
+  neuro.simulations.length +
+  JSON.parse(fs.readFileSync('data/neuro-projects.json')).projects.length;
+const ENTRIES = 128 + NEURO_ENTRIES + SHIFT_ENCOUNTERS + DAT_UNITS;
+// Nothing in the index is a draft any more, so the draft rules are tested on a copy that has one.
+const withDraft = () => {
+  const copy = clone(data);
+  copy.entries.find(entry => entry.id === 'neuro-sim:sim-dec-overfit').status = 'draft';
+  return copy;
+};
+
 test('index resolves all current lesson IDs and keeps drafts distinct from revised material', () => {
   assert.equal(Core.validate(data), data);
-  assert.equal(data.entries.length, 210 + SHIFT_ENCOUNTERS + DAT_UNITS);
+  assert.equal(data.entries.length, ENTRIES);
+  assert.equal(data.entries.filter(e => e.track === 'neuro').length, NEURO_ENTRIES);
   assert.equal(data.entries.filter(e => e.track === 'dat').length, DAT_UNITS);
   assert.equal(data.cards.length, 12);
   assert.equal(data.connections.length, 23);
   assert.equal(new Set(data.entries.map(e => e.track)).size, DAT_UNITS ? 7 : 6);
-  assert.equal(data.entries.filter(e => e.status === 'draft').length, 9);
+  assert.equal(data.entries.filter(e => e.status === 'draft').length, 0);
   assert.equal(data.entries.filter(e => e.track === 'reference' && e.kind === 'Lesson').length, 22);
   assert.ok(data.entries.every(e => /pending/.test(e.reviewStatus)));
-  assert.equal(
-    data.entries.find(e => e.id === 'neuro-sim:sim-dec-overfit').status,
-    'draft',
-    'A citation or narrow copy correction does not promote a wider draft scenario'
-  );
   for (const e of data.entries) assert.equal(Core.contextKey(e.url), e.id);
   for (const card of data.cards) assert.ok(new Set(card.links.map(e => e.track)).size > 1);
 });
@@ -51,8 +62,9 @@ test('missing prerequisites, cycles, invalid destinations and broken connections
   }
 });
 test('search honors intersecting track, preparation, text and shared-objective filters', () => {
-  assert.equal(Core.search(data).length, 201 + SHIFT_ENCOUNTERS + DAT_UNITS);
-  assert.equal(Core.search(data, { drafts: true }).length, 210 + SHIFT_ENCOUNTERS + DAT_UNITS);
+  assert.equal(Core.search(data).length, ENTRIES);
+  assert.equal(Core.search(withDraft()).length, ENTRIES - 1, 'A draft stays out of the search');
+  assert.equal(Core.search(withDraft(), { drafts: true }).length, ENTRIES, 'unless it is asked for');
   const result = Core.search(data, {
     track: 'reference',
     level: 'applied',
@@ -63,8 +75,9 @@ test('search honors intersecting track, preparation, text and shared-objective f
   assert.ok(
     result.every(e => e.track === 'reference' && e.level === 'applied' && e.objectives.includes('measurement-artifact'))
   );
-  assert.equal(Core.search(data, { track: 'neuro', level: 'advanced' }).length, 15);
-  assert.equal(Core.search(data, { track: 'neuro', level: 'advanced', drafts: true }).length, 15);
+  // The first three modules are the foundation: the brain, signals, clean signals.
+  const later = neuro.learningPaths[0].modules.slice(3).flatMap(module => module.unitOrders);
+  assert.equal(Core.search(data, { track: 'neuro', level: 'advanced' }).length, later.length);
   assert.equal(Core.search(data, { q: 'no-such-phrase' }).length, 0);
 });
 test('search leaves out closed courses, even when drafts are included or the course is asked for by name', () => {

@@ -141,7 +141,7 @@
         .join('')}</select></label>
       <label for="connect-level">Preparation level<select id="connect-level" name="level"><option value="">All levels</option>${Core.levels.map(l => `<option value="${l}" ${filters.level === l ? 'selected' : ''}>${levelName(l)}</option>`).join('')}</select></label>
       <label for="connect-objective">Shared objective<select id="connect-objective" name="objective"><option value="">Any objective</option>${catalog.objectives.map(o => `<option value="${o.id}" ${filters.objective === o.id ? 'selected' : ''}>${esc(o.title)}</option>`).join('')}</select></label>
-      <label class="connect-check"><input name="drafts" type="checkbox" ${filters.drafts ? 'checked' : ''}>Include the separate draft library</label><button class="btn btn-solid" type="submit">Search</button><a data-connect-view href="${esc(academyUrl('curriculum', { context: context?.id }))}">Clear filters</a></form>
+      ${catalog.entries.some(entry => entry.status === 'draft') ? `<label class="connect-check"><input name="drafts" type="checkbox" ${filters.drafts ? 'checked' : ''}>Include the separate draft library</label>` : ''}<button class="btn btn-solid" type="submit">Search</button><a data-connect-view href="${esc(academyUrl('curriculum', { context: context?.id }))}">Clear filters</a></form>
       <p>Course answers and your private writing are not searched. Independent subject review remains pending. Downloaded packs include this catalog; opening another course offline requires that course’s pack.</p>
       ${
         context

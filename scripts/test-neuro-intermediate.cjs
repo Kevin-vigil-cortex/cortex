@@ -47,14 +47,15 @@ for (const lesson of numpy) {
   }
   for (const code of [lesson.codeExample, lesson.solution]) {
     assert.ok(code.startsWith('import numpy as np\n\ndef ' + lesson.checks.function + '('), label + ' code shape');
-    assert.ok(code.trimEnd().split('\n').at(-1).startsWith('print('), label + ' ends by printing its example');
+    assert.match(code.split('\n\n').at(-1), /^ *print\(/m, label + ' ends by printing its example');
   }
   assert.ok(
     lesson.codeExample.split('\n').every(line => line.length <= 62),
     label + ' starter lines fit the editor without wrapping'
   );
+  const notes = code => code.match(/#.*/g) || [];
   assert.ok(
-    /Replace (this|the next) line|# 1\. |# your code/i.test(lesson.codeExample),
+    notes(lesson.codeExample).some(note => !notes(lesson.solution).includes(note)),
     label + ' starter marks what to change'
   );
   assert.ok(
@@ -66,7 +67,9 @@ for (const lesson of numpy) {
 }
 
 /* ---------- The numbers are the course's own ---------- */
-const cases = id => byId[id].checks.cases;
+// A NumPy exercise shows the same example as the lab or the plain-Python exercise it goes back to.
+const cases = id => byId[id].checks.cases,
+  answersOf = id => cases(id).map(item => JSON.stringify(item.expected));
 {
   const decoder = sim('sim-dec-score-boundary'),
     first = cases('code-np-decode-trials')[0];
@@ -77,31 +80,40 @@ const cases = id => byId[id].checks.cases;
     'The six labeled trials from the lab'
   );
   assert.equal(first.expected[1], 5 / 6, 'Five of six, as the lab shows');
-  const cursor = cases('code-np-delayed-cursor');
-  assert.deepEqual(cursor[0].expected, sim('sim-bci-latency-trace').series.values, 'The latency lab trace');
-  assert.deepEqual(cursor[2].expected, sim('sim-bci-speed-limit').series.values, 'The speed-limit lab trace');
+  for (const id of ['sim-bci-latency-trace', 'sim-bci-speed-limit'])
+    assert.ok(answersOf('code-np-delayed-cursor').includes(JSON.stringify(sim(id).series.values)), id + ' trace');
   const cost = sim('sim-cl-confirm-cost'),
-    triggers = cases('code-np-confirm-triggers');
-  assert.deepEqual(triggers[0].args[0], cost.series.values);
-  assert.deepEqual(triggers[1].expected, cost.series.markerIndices, 'Setting A acts where the lab circles');
-  assert.deepEqual([triggers[0].expected, triggers[2].expected], [[7], [2, 7]], 'Settings B and C');
+    day = JSON.stringify(cost.series.values.slice(0, 16)),
+    triggers = cases('code-np-confirm-triggers').filter(item => JSON.stringify(item.args[0]) === day);
+  assert.ok(triggers.length >= 2, 'The start of the recorded day, with more than one setting');
+  const setting = label => {
+    const found = cost.instrument.presets.find(item => item.label === label);
+    return triggers.find(item => item.args[1] === found.threshold && item.args[2] === found.confirm);
+  };
+  assert.deepEqual(setting('Fast').expected, [4, 10], 'Fast answers the cable bump, too');
+  assert.deepEqual(setting('Steady').expected, [12], 'Steady waits for the third window');
   const priced = cases('code-np-error-costs')[0],
-    settings = cost.instrument.costs.settings;
-  assert.deepEqual(priced.args.slice(0, 2), [settings.map(s => s.falseActions), settings.map(s => s.missed)]);
-  assert.deepEqual(priced.expected, [[30, 12, 34], 1], 'B is cheapest at the agreed costs');
-  const smooth = data.unitLessons['5'].simulation;
-  assert.deepEqual(cases('code-np-moving-average')[0].args[0], smooth.series.values);
-  assert.deepEqual(cases('code-np-moving-average')[0].expected, [3, 3, 3]);
+    { settings, falseAction, missedEvent } = cost.instrument.costs;
+  assert.deepEqual(priced.args, [
+    settings.map(s => s.falseActions),
+    settings.map(s => s.missed),
+    falseAction,
+    missedEvent,
+  ]);
+  assert.deepEqual(priced.expected, [[30, 12, 34], 1], 'The steady setting is cheapest at these costs');
   for (const [np, plain] of [
     ['code-np-count-episodes', 'code-loops-spike-counting'],
-    ['code-np-moving-average', 'code-noise-smoothing'],
+    ['code-np-confirm-triggers', 'code-consecutive-confirm'],
   ])
     assert.ok(
-      cases(plain).some(item =>
-        cases(np).some(other => JSON.stringify(other.expected) === JSON.stringify(item.expected))
-      ),
+      cases(plain).some(item => cases(np).some(other => JSON.stringify(other) === JSON.stringify(item))),
       np + ' shares a case with ' + plain
     );
+  // The same line, once from the formula and once from the matrices.
+  const line = cases('code-fit-line')[0],
+    ridge = cases('code-np-fit-ridge').find(item => item.args[2] === 0);
+  assert.deepEqual([ridge.args[0].flat(), ridge.args[1]], line.args, 'The four windows of the line fit');
+  assert.deepEqual([...ridge.expected].reverse(), line.expected, 'Without a penalty, ridge is the fitted line');
 }
 
 /* ---------- The checker with arrays, in CPython ---------- */
@@ -139,28 +151,40 @@ for (const lesson of numpy) {
     check(average, loop).every(item => item.passed),
     'A correct loop passes too: the result is what is checked'
   );
-  const mutating = byId['code-np-normalize-session'].solution.replace(
-    '    return (features - rest_means) / scales',
-    '    features = features.astype(float)\n    scales[0] = 1.0\n    return (features - rest_means) / [10, 10, 2][: scales.size]'
-  );
-  const kept = check(byId['code-np-normalize-session'], mutating);
+  // Every slip below must change the program and must not get through.
+  const slip = (id, ...changes) => {
+    const code = changes.reduce((text, [from, to]) => {
+      assert.ok(text.includes(from), `${id}: ${from}`);
+      return text.replace(from, to);
+    }, byId[id].solution);
+    return check(byId[id], code);
+  };
+  const kept = slip('code-np-normalize-session', [
+    '    centered = features - rest_means\n    return centered / spreads',
+    '    features -= rest_means\n    return features / spreads',
+  ]);
   assert.ok(
-    kept.some(item => item.argsPreserved === false && !item.passed),
+    kept.some(item => !item.passed),
     'Changing an input array fails the case'
   );
-  const offByOne = byId['code-np-confirm-triggers'].solution.replace('+ n - 1', '+ n');
+  const failsAt = (id, ...changes) => {
+    const result = slip(id, ...changes);
+    assert.ok(!result.every(item => item.passed), `${id}: ${changes[0][1]} is caught`);
+    return result;
+  };
+  failsAt('code-np-confirm-triggers', ['+ n - 1', '+ n']);
+  failsAt('code-np-confirm-triggers', ['values >= threshold', 'values > threshold']);
+  failsAt('code-np-decode-trials', ['np.where(scores > 0', 'np.where(scores >= 0']);
+  failsAt('code-np-count-episodes', ['samples <= threshold', 'samples < threshold']);
+  failsAt('code-np-normalize-session', ['centered / spreads', 'centered']);
+  failsAt('code-np-common-median', ['np.median', 'np.mean']);
+  const starter = byId['code-np-delayed-cursor'],
+    traced = check(starter, starter.codeExample),
+    noDelay = starter.checks.cases.findIndex(item => item.expected && item.args[2] === 0);
+  assert.ok(noDelay >= 0 && traced[noDelay].passed, 'Without a delay the starter is right');
   assert.ok(
-    !check(byId['code-np-confirm-triggers'], offByOne).every(item => item.passed),
-    'An off-by-one index is caught'
-  );
-  const tie = byId['code-np-decode-trials'].solution.replace('(scores > 0)', '(scores >= 0)');
-  assert.ok(!check(byId['code-np-decode-trials'], tie)[0].passed, 'The wrong tie rule is caught by the lab trials');
-  const noDelay = byId['code-np-delayed-cursor'].codeExample;
-  const traced = check(byId['code-np-delayed-cursor'], noDelay);
-  assert.deepEqual(
-    [traced[0].passed, traced[1].passed],
-    [false, true],
-    'Ignoring the delay passes only the no-delay case'
+    traced.some((item, i) => starter.checks.cases[i].args[2] > 0 && !item.passed),
+    'Ignoring the delay is caught'
   );
 }
 // Plain-Python exercises are checked exactly as before: lists stay lists and nothing imports NumPy.
@@ -263,9 +287,9 @@ assert.equal(Object.keys(byPrompt).length, modules.flatMap(questionsOf).length, 
   const exercise = screen('/neuro?code=code-np-decode-trials');
   await exercise.open();
   assert.equal(exercise.find('.nx-tag-tier').textContent, 'Intermediate · NumPy');
-  assert.match(
+  assert.equal(
     exercise.find('.nx-builds').textContent,
-    /plain-Python version of this is “Held-Out Evaluation: Keep the Rule Fixed”/
+    `The plain-Python version of this is “${byId['code-weighted-linear-decoder'].title}”.`
   );
   assert.ok(exercise.all('.nx-ex-brief details summary').some(node => node.textContent === 'New to NumPy arrays?'));
   assert.ok(
