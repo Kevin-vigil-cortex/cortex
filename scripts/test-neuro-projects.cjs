@@ -27,6 +27,11 @@ const context = vm.createContext({
 });
 vm.runInContext(fs.readFileSync('code-evaluator.js', 'utf8'), context);
 const evaluate = (code, project) => context.neuroCodeEvaluateOJT(code, project, () => {});
+const memo = {
+  result: 'Eight of the 24 samples reach the threshold, and they form six separate bumps in the trace.',
+  limitation: 'The function only sees numbers, so it cannot tell a spike from a loose wire or a movement.',
+  next: 'I would raise the threshold in small steps and count the bumps again after every single step.',
+};
 const passed = project => ({
   passed: true,
   message: 'Listed cases passed.',
@@ -38,7 +43,7 @@ const passed = project => ({
   })),
 });
 
-test('all six reference implementations pass the 37 documented input cases in CPython', async () => {
+test('all six reference implementations pass the 38 documented input cases in CPython', async () => {
   assert.equal(projects.length, 6);
   let checks = 0;
   for (const project of projects) {
@@ -50,7 +55,7 @@ test('all six reference implementations pass the 37 documented input cases in CP
     checks += result.cases.length;
     assert.equal((await evaluate(project.starter, project)).passed, false, 'An unimplemented starter cannot pass');
   }
-  assert.equal(checks, 37);
+  assert.equal(checks, 38);
 });
 test('plausible wrong algorithms fail beyond the original example', async () => {
   const mutants = [
@@ -103,7 +108,9 @@ test('independent numerical checks verify sample duration, grouping, baseline ed
     detector.expected.events.map(e => e.width_samples)
   );
   for (const event of detector.expected.events) assert.equal(event.width_ms, event.width_samples / 2);
-  assert.deepEqual(projects[2].checks.cases[1].expected, { baseline: [2, 3, 5], residual: [0, 1, 1] });
+  const edge = projects[2].checks.cases.find(c => c.args[0].length === 3 && c.args[1] === 2);
+  assert.deepEqual(edge.args[0], [2, 4, 6]);
+  assert.deepEqual(edge.expected, { baseline: [2, 3, 5], residual: [0, 1, 1] });
   const decoder = projects[3].checks.cases[0],
     [rows, labels, heldout] = decoder.args;
   const centers = [-1, 1].map(label =>
@@ -170,7 +177,9 @@ test('project completion freezes the prediction, code result and memo without ch
   assert.equal(Core.edit(work, 'prediction', 'Rewrite after seeing output'), false);
   assert.equal(Core.finish(work, attempt.id, passed(work.content), 1300), true);
   assert.equal(Core.complete(work, 1400), false);
-  for (const key of Core.MEMO) Core.edit(work, key, 'My ' + key);
+  for (const key of Core.MEMO) Core.edit(work, key, 'ok');
+  assert.equal(Core.complete(work, 1400), false, 'Three times ok does not finish a project');
+  for (const key of Core.MEMO) Core.edit(work, key, memo[key]);
   Core.edit(work, 'draft', 'changed');
   assert.equal(Core.ready(work), false);
   Core.edit(work, 'draft', attempt.draft);
@@ -250,4 +259,142 @@ test('saved check strings mark truncation with the full length instead of cuttin
   const reference = await evaluate(project.solution, project);
   assert.match(reference.cases[long].actual, /truncated/);
   assert.equal(reference.cases[long].passed, true);
+});
+test('a memo answer needs 12 words, and the one about the result a number', () => {
+  const words = count => Array.from({ length: count }, (_, i) => 'word' + 'x'.repeat(i)).join(' ');
+  assert.deepEqual(Core.memoState('limitation', words(11)), { words: 11, number: true, done: false });
+  assert.deepEqual(Core.memoState('limitation', words(12)), { words: 12, number: true, done: true });
+  assert.deepEqual(Core.memoState('result', words(12)), { words: 12, number: false, done: false });
+  assert.equal(Core.memoState('result', words(11) + ' -62.0').done, true);
+  assert.equal(Core.memoState('next', '. , - ... ! ? ; : / ( ) * + =').words, 0, 'Punctuation is not a word');
+  assert.equal(Core.memoState('next', undefined).words, 0);
+});
+test('every project brings a starter with the right shape, steps, hints and a small example that is true', async () => {
+  for (const project of projects) {
+    const wanted = project.checks.cases[0].expected,
+      first = (await evaluate(project.starter, project)).cases[0].value;
+    assert.deepEqual(Object.keys(first).sort(), Object.keys(wanted).sort(), project.id);
+    for (const key of Object.keys(wanted))
+      assert.equal(
+        Array.isArray(first[key]) ? 'list' : typeof first[key],
+        Array.isArray(wanted[key]) ? 'list' : typeof wanted[key]
+      );
+    assert.ok(project.steps.length >= 3 && project.steps.length <= 5);
+    project.steps.forEach((_, i) => assert.ok(project.starter.includes(`    # ${i + 1}. `), project.id));
+    assert.ok(project.hints.length >= 1);
+    const small = { ...project, checks: { ...project.checks, cases: [project.example], captureResultIndices: [0] } };
+    assert.equal((await evaluate(project.solution, small)).passed, true, project.id);
+    assert.equal((await evaluate(project.starter, small)).passed, false, project.id);
+    for (const item of project.newPython) {
+      const shown = spawnSync('python3', ['-'], { input: item.code, encoding: 'utf8' });
+      assert.equal(shown.status, 0, item.code);
+      assert.ok(shown.stdout.trim(), 'A new piece of Python shows something');
+    }
+  }
+});
+test('the numbers in the project texts are the numbers in the data', () => {
+  const [viewer, detector, drift, decoder, cursor, capstone] = projects;
+  const says = (text, ...parts) =>
+    parts.forEach(part => assert.ok(text.includes(part), part + ' is missing in: ' + text));
+  const mean = values => values.reduce((a, b) => a + b, 0) / values.length,
+    spread = values => Math.sqrt(mean(values.map(v => (v - mean(values)) ** 2)));
+  assert.match(viewer.prompt, /sample_count counts the samples that reached the threshold, not all samples/);
+  assert.equal(viewer.checks.cases[0].expected.sample_count, 8);
+  // The fifth dip stays above the threshold because the spikes themselves widen the spread.
+  const { args, expected } = detector.checks.cases[0],
+    [samples] = args;
+  assert.equal(expected.events.length, 4);
+  assert.equal(samples[117], -62);
+  assert.ok(samples[117] > expected.threshold);
+  const quiet = samples.filter(v => v >= -30);
+  says(
+    detector.look.answer,
+    '-62.0',
+    expected.threshold.toFixed(1),
+    spread(samples).toFixed(1),
+    spread(quiet).toFixed(1)
+  );
+  const sizes = samples.map(Math.abs).sort((a, b) => a - b),
+    noise = (sizes[119] + sizes[120]) / 2 / 0.6745;
+  says(detector.extension, 'median', '0.6745', noise.toFixed(1), (-3.5 * noise).toFixed(1));
+  const dips = samples.filter((v, i) => v < -3.5 * noise && !(samples[i - 1] < -3.5 * noise)).length;
+  assert.equal(dips, 5, 'The median method finds all five');
+  // Windows 5, 1 and 15 on one and the same signal.
+  assert.deepEqual(
+    drift.checks.cases.slice(0, 3).map(c => c.args[1]),
+    [5, 1, 15]
+  );
+  drift.checks.cases.slice(1, 3).forEach(c => assert.deepEqual(c.args[0], drift.checks.cases[0].args[0]));
+  const residual = drift.checks.cases.slice(0, 3).map(c => c.expected.residual);
+  assert.ok(residual[1].every(v => v === 0));
+  assert.deepEqual(
+    residual.map(v => Math.round(v[11])),
+    [-11, 0, -14]
+  );
+  assert.deepEqual(
+    residual.map(v => mean(v.slice(-10)).toFixed(1)),
+    ['0.3', '0.0', '1.1']
+  );
+  says(drift.look.answer, '14 µV', '11 µV', '1.1 µV', '0.3 µV');
+  // One held-out point lies exactly on the line.
+  assert.match(decoder.prompt, /labels are the numbers -1 and \+1/);
+  const line = decoder.checks.cases[0].expected;
+  assert.equal(line.weights[0] * 3 + line.weights[1] * 3 + line.bias, 0);
+  assert.deepEqual(decoder.preview.test[2], [3, 3]);
+  assert.equal(decoder.preview.testLabels[2], -1);
+  assert.equal(line.test_predictions[2], 1);
+  says(decoder.look.answer, '(3, 3)', 'exactly on the line');
+  // How far the cursor shoots past the first target, for 80, 0 and 150 ms.
+  const past = cursor.checks.cases.slice(0, 3).map(c => Math.max(...c.expected.positions.slice(5, 61)) - 1);
+  assert.deepEqual(
+    past.map(v => Math.round(Math.max(0, v) * 100)),
+    [9, 0, 37]
+  );
+  says(cursor.look.answer, '9 %', '37 %');
+  assert.ok(cursor.sources.length >= 3);
+  assert.deepEqual(capstone.checks.cases[0].expected.predictions, [-1, 1, 1, 1]);
+  assert.deepEqual(capstone.preview.testLabels, [-1, 1, -1, 1]);
+});
+test('runs from the first edition stay valid, finished or not, and an unfinished one can be set aside', () => {
+  for (const project of projects) {
+    const old = clone(project);
+    for (const key of Core.TEACHING) delete old[key];
+    old.revision = 1;
+    const work = Core.create(old, 'old-run', 1000);
+    Core.edit(work, 'prediction', 'An old prediction');
+    Core.finish(work, Core.begin(work, 'old-check', 1100).id, passed(old), 1200);
+    // The first edition finished a project with any three non-empty answers.
+    const finished = clone(work);
+    for (const key of Core.MEMO) finished.memo[key] = 'ok';
+    finished.completedAt = 1300;
+    finished.completion = { attemptId: 'old-check', memo: clone(finished.memo), assisted: false };
+    finished.runId = 'old-finished-run';
+    assert.equal(Core.validateRecords({ [project.id]: { current: finished, history: [] } }), true);
+    assert.equal(Core.completed({ current: finished, history: [] }), true);
+    const records = {
+      [project.id]: { current: Core.create(project, 'new-run', 2000), history: [finished], earlier: [work] },
+    };
+    assert.equal(Core.validateRecords(records), true);
+    assert.throws(() =>
+      Core.validateRecords({ [project.id]: { ...records[project.id], earlier: [{ ...work, runId: 'new-run' }] } })
+    );
+    assert.throws(() => Core.validateRecords({ [project.id]: { ...records[project.id], history: [work] } }));
+  }
+  const broken = clone(projects[0]);
+  broken.steps = ['Only one step'];
+  assert.throws(() => Core.validateProject(broken));
+});
+test('a long evening of checks keeps the first check, the first pass and the last ten', () => {
+  const work = Core.create(projects[0], 'long-evening', 1000);
+  Core.edit(work, 'prediction', 'It will take a while');
+  for (let i = 0; i < 30; i++) {
+    Core.edit(work, 'draft', 'attempt ' + i);
+    const attempt = Core.begin(work, 'check-' + i, 1100 + i);
+    Core.finish(work, attempt.id, i === 7 ? passed(work.content) : { passed: false, message: 'Not yet' }, 1200 + i);
+  }
+  assert.deepEqual(
+    work.attempts.map(a => a.id),
+    ['check-0', 'check-7', ...Array.from({ length: 10 }, (_, i) => 'check-' + (20 + i))]
+  );
+  Core.validateWork(work);
 });

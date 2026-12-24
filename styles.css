@@ -6823,6 +6823,128 @@ main.nx-bench > :is(.connect-context, .connect-return) { max-width: 1180px; marg
 }
 
 /* =========================================================================
+   MIDNIGHT — Neuroengineering, the project pages
+   A project is an exercise page with more below it: the result right under the
+   editor, a memo, and two files to take along. Everything the pages add to the
+   workbench is in this block and stays inside .nx-project, so no name here can
+   change another page. Markup comes from neuro-practitioner.js.
+   ========================================================================= */
+.nx-project .nx-ex-brief > .neuro-prose { color: var(--nx-text); font-size: 18px; }
+.nx-project-start { margin-top: clamp(26px, 3.4vw, 40px); }
+.nx-project-look { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; min-width: 0; }
+.nx-project-look .neuro-series { margin: 0; }
+.nx-project .nx-stage-foot { margin-top: 22px; }
+.nx-project .nx-to-editor { margin: 0; }
+.nx-project .nx-rules { margin: 0; padding-left: 20px; color: var(--ne-prose); font-size: 16px; line-height: 1.6; }
+.nx-project .nx-rules li + li { margin-top: 8px; }
+.nx-project .nx-returns dt { font-family: var(--nx-mono); font-size: 13.5px; font-weight: 500; }
+.nx-project .nx-returns dd { font-size: 15px; overflow-wrap: anywhere; }
+.nx-project .nx-folds { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.nx-project .nx-folds .neuro-code { margin: 10px 0 0; padding: 12px 14px; border: 1px solid var(--nx-line); background: var(--nx-bg); color: #d7e0e8; font-family: var(--nx-mono); font-size: 12.5px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.nx-project .nx-folds .nx-raw,
+.nx-project .nx-checks .neuro-code,
+.nx-project .nx-solution .neuro-code { max-height: 420px; overflow: auto; }
+.nx-project .nx-inputs > ol { display: grid; gap: 16px; margin: 14px 0 0; padding: 0; list-style: none; }
+.nx-project .nx-inputs li { position: relative; padding-top: 14px; border-top: 1px solid var(--nx-line); color: var(--nx-sub); font-size: 14px; line-height: 1.5; }
+.nx-project .nx-inputs li > b { display: block; padding-right: 92px; color: var(--nx-text); font-weight: 600; }
+.nx-project .nx-inputs .nx-fine { display: block; margin-top: 8px; }
+.nx-project .nx-inputs .nx-copy { position: absolute; top: 8px; right: 0; min-height: 32px; padding: 0 12px; font-size: 12.5px; }
+.nx-project .nx-checks { display: grid; gap: 14px; margin: 14px 0 0; padding-left: 22px; color: var(--nx-sub); font-size: 14.5px; line-height: 1.6; }
+
+/* ----- in the editor window: your own functions, and what you expect ----- */
+.nx-project .nx-own { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--nx-line); }
+.nx-project .nx-own > span { margin-right: 4px; color: var(--nx-comment); font-family: var(--nx-mono); font-size: 11.5px; letter-spacing: .04em; }
+.nx-project .nx-own .btn { min-height: 34px; padding: 0 12px; font-size: 13px; }
+.nx-project .nx-predict { max-width: none; padding: 16px 18px 18px; border-top: 1px solid var(--nx-line); }
+.nx-project .nx-predict > label { font-size: 15px; }
+.nx-project .nx-predict .neuro-input { min-height: 76px; background: var(--nx-bg); }
+.nx-project .neuro-input[readonly] { border-style: dashed; color: var(--ne-prose); }
+.nx-project .neuro-input[aria-invalid="true"] { border-color: var(--nx-amber); box-shadow: 0 0 0 1px var(--nx-amber); }
+
+/* ----- hints, the question before the solution, the result ----- */
+#project-help { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; justify-items: start; }
+#project-help:empty,
+#project-result:empty { display: none; }
+.nx-project .sochint { max-width: none; margin: 0; }
+.nx-project .nx-solution { width: 100%; }
+.nx-project .nx-ask { width: 100%; padding: 16px 18px 18px; border: 1px solid var(--nx-line); border-left: 2px solid var(--nx-amber); box-sizing: border-box; background: rgba(242, 201, 125, .07); }
+.nx-project .nx-ask p { margin: 0 0 14px; color: var(--nx-text); font-size: 16px; line-height: 1.55; }
+.nx-project .nx-result { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.nx-project .nx-result > * { margin: 0; }
+.nx-project .nx-result > p,
+.nx-project .nx-finding > p,
+.nx-project .nx-further > p { max-width: 66ch; margin: 0; color: var(--ne-prose); font-size: 16px; line-height: 1.65; }
+#app .nx-project .nx-result > h2 { margin: 8px 0 -4px; color: var(--nx-text); font-family: var(--serif); font-size: clamp(28px, 2.8vw, 36px); font-weight: 500; line-height: 1.1; letter-spacing: -.005em; }
+#app .nx-project :is(.nx-finding, .nx-further) > h3 { margin: 0 0 8px; color: var(--nx-text); font-family: var(--sans); font-size: 18px; font-weight: 600; line-height: 1.35; }
+.nx-project .nx-further { padding: 16px 20px 18px; border: 1px solid var(--nx-line); background: var(--nx-panel); }
+.nx-project .nx-finding .neuro-series { margin-top: 16px; }
+.nx-project .nx-finding .nx-table { margin-top: 14px; }
+.nx-project .nx-finding tbody th { min-width: 110px; }
+.nx-project .nx-think { margin: 0; }
+.nx-project .nx-case-help { margin: 0; }
+.nx-project .nx-case-help.is-right { border-left-color: var(--green); background: rgba(111, 227, 160, .05); }
+.nx-project .nx-case-help.is-right > b { color: var(--green); }
+.nx-project .nx-call { margin: 0; padding: 12px 14px; border: 1px solid var(--nx-line); background: var(--nx-bg); color: #d7e0e8; font-family: var(--nx-mono); font-size: 13px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.nx-project .nx-case-help > .nx-call { margin-top: 12px; }
+.nx-project .nx-case-help > :is(.nx-table, .nx-returns) { margin-top: 14px; }
+.nx-project .nx-table :is(th, td) { font-variant-numeric: tabular-nums; overflow-wrap: break-word; }
+.nx-project .neuro-series > p:last-child { padding-bottom: 16px; }
+.nx-project .nx-table tr.is-off { background: rgba(255, 138, 147, .07); }
+.nx-project .nx-table tr.is-off > * { color: var(--nx-text); }
+.nx-project .nx-table tr.is-off > td:last-child { color: var(--red); }
+/* A result scrolls into view with its first lines, clear of the bar at the top. */
+#project-result h2,
+#project-help :is(.sochint, .nx-ask p, summary),
+#project-take h2,
+#project-prediction,
+.nx-project .nx-editor-win,
+.nx-project .nx-memo .neuro-input { scroll-margin: 128px 0 240px; }
+#project-result h2:focus,
+#project-help p:focus,
+#project-take h2:focus,
+.nx-project .nx-editor-win:focus { outline: none; }
+
+/* ----- pictures: runs that share one scale, points on two sides of a line ----- */
+.nx-project .nx-run { fill: none; stroke-width: 2; stroke-linejoin: round; }
+.nx-project .nx-run.is-target { stroke: var(--nx-sub); stroke-dasharray: 2 4; }
+.nx-project .nx-run.is-a { stroke: var(--nx-text); }
+.nx-project .nx-run.is-b { stroke: var(--nx-mint); }
+.nx-project .nx-run.is-c { stroke: var(--nx-amber); stroke-dasharray: 9 4; }
+.nx-project .nx-key { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; padding: 4px 20px 6px; color: var(--nx-text); font-size: 14px; line-height: 1.5; list-style: none; }
+.nx-project .nx-key li { display: flex; align-items: center; gap: 8px; }
+.nx-project .nx-key svg { flex: 0 0 34px; width: 34px; height: 10px; }
+.nx-project .nx-point.is-plus > :is(circle, rect) { fill: var(--nx-mint); }
+.nx-project .nx-point.is-minus > :is(circle, rect) { fill: var(--nx-panel); stroke: var(--nx-text); stroke-width: 2; }
+.nx-project .nx-point > .nx-point-ring.nx-point-ring { fill: none; stroke: var(--red); stroke-width: 2.5; }
+
+/* ----- below the workbench: memo, files, earlier runs ----- */
+.nx-project-part { margin-top: clamp(40px, 5vw, 60px); padding-top: clamp(28px, 3.2vw, 38px); border-top: 1px solid var(--nx-line); }
+#project-runs { padding-top: 24px; }
+#app .nx-project .nx-project-part > h2 { margin: 0; color: var(--nx-text); font-family: var(--serif); font-size: clamp(30px, 3.2vw, 42px); font-weight: 500; line-height: 1.08; letter-spacing: -.008em; }
+.nx-project-part.is-done > h2::before { content: ""; display: block; width: 54px; height: 2px; margin-bottom: 18px; background: var(--nx-mint); }
+.nx-project .nx-part-lead { max-width: 66ch; margin: 12px 0 0; color: var(--nx-sub); font-size: 16px; line-height: 1.65; }
+.nx-project .nx-memo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 24px; }
+.nx-project .nx-memo .nx-field { max-width: none; }
+.nx-project .nx-memo .neuro-input { min-height: 168px; }
+#project-model:not(:empty) { margin-top: 22px; }
+.nx-project .nx-take { display: flex; flex-wrap: wrap; gap: 10px; }
+.nx-project-part > .nx-take { margin-top: 22px; }
+.nx-project-part > .nx-fine { margin-top: 16px; max-width: 72ch; }
+.nx-project .nx-fine .nx-rail-lesson { font-size: inherit; font-weight: 500; }
+#project-gate { flex: 1 1 300px; }
+@media (min-width: 1100px) {
+  .nx-project .nx-to-editor { display: none; }
+  .nx-project .nx-memo { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .nx-project .nx-take .btn,
+  .nx-project .nx-result-go .btn { flex: 1 1 100%; width: 100%; min-height: 48px; }
+  .nx-project .nx-own .btn { flex: 1 1 auto; min-height: 44px; }
+  .nx-project .nx-inputs .nx-copy { min-height: 44px; }
+  .nx-project .nx-inputs li > b { min-height: 38px; }
+}
+
+/* =========================================================================
    MIDNIGHT — Neuroengineering, lab instruments (course update, step 2)
    The adjustable plot inside a lab: the plot drawn at its real size, a grip
    on the line the reader moves, sliders, live readouts and one task.

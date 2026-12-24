@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "status": "Local author revision; independent engineering review pending",
+  "status": "Written and checked by the author; independent engineering review pending",
   "projects": [
     {
       "id": "neural-signal-viewer",
-      "revision": 1,
+      "revision": 2,
       "title": "Neural Signal Viewer",
       "prerequisites": [
         "bci-path-01-time-series",
@@ -14,21 +14,98 @@
         "bci-path-05-filtering-smoothing"
       ],
       "previousProject": null,
-      "objective": "Describe a sampled signal with units and separate threshold samples from inferred biological events.",
-      "prompt": "Implement analyze_signal(samples, threshold, sample_rate_hz). Return mean, minimum, maximum, duration_s, above_indices and sample_count. An index is included when its sample is greater than or equal to the threshold. Duration is N/sample_rate_hz; the last sample time is (N-1)/sample_rate_hz. These are different quantities.",
+      "objective": "Turn a list of voltages into the six numbers and positions that describe it.",
+      "question": "How large is this signal, how long does it last, and which of its samples reach -50 mV?",
+      "prompt": "You get a recording as a list of samples, a threshold and the sample rate. Write analyze_signal(samples, threshold, sample_rate_hz). It returns a dictionary with six entries: the mean, the smallest and the largest value, the duration, the positions of the samples that reach the threshold, and how many these are. Careful with the last one. sample_count counts the samples that reached the threshold, not all samples of the recording.",
+      "steps": [
+        "Refuse a recording that cannot be described: an empty list, or a sample rate of 0 or less.",
+        "Work out the mean, the smallest and the largest value.",
+        "Work out the duration: the number of samples divided by the sample rate.",
+        "Collect the position of every sample at or above the threshold.",
+        "Put the six results into the dictionary."
+      ],
+      "returns": [
+        [
+          "mean",
+          "average of all samples, in the unit of the recording"
+        ],
+        [
+          "minimum",
+          "the smallest sample"
+        ],
+        [
+          "maximum",
+          "the largest sample"
+        ],
+        [
+          "duration_s",
+          "number of samples divided by the sample rate, in seconds"
+        ],
+        [
+          "above_indices",
+          "list of the positions whose sample is at or above the threshold. The first sample has position 0"
+        ],
+        [
+          "sample_count",
+          "how many samples reached the threshold. This is the length of above_indices, not of the recording"
+        ]
+      ],
       "method": [
-        "Preserve the original sample order and use zero-based indices.",
-        "Count qualifying samples, including adjacent samples separately. Do not label this count as neurons or action potentials.",
-        "Reject an empty signal, a nonfinite threshold, or a nonpositive/nonfinite sample rate."
+        "A sample exactly at the threshold counts as reached.",
+        "Count positions from 0 and keep the order of the recording.",
+        "Two neighbors above the threshold are two samples. Do not merge them.",
+        "The duration is the number of samples divided by the rate. The last sample is taken a little earlier, at (number of samples - 1) divided by the rate.",
+        "An empty list, or a sample rate of 0 or less, must raise ValueError."
       ],
-      "inputContract": "Use plain Python lists and dictionaries. Finite numeric values only; booleans are not numbers. Do not modify input arguments. Invalid cases listed below must raise ValueError. Floating results are compared with relative tolerance 1e-7 and absolute tolerance 1e-9.",
+      "inputContract": "Inputs are plain numbers, lists and dictionaries. Do not change the lists you are given. Return exactly the keys in the table. Results may differ from the expected ones in the last digits (relative tolerance 1e-7). NumPy is allowed. Its numbers and arrays are turned into plain ones before the comparison.",
       "rubric": [
-        "The function returns the documented structure and passes every listed input case.",
-        "The recorded prediction precedes the first check; the saved run identifies its exact code and input revision.",
-        "The memo describes the observed result, one limitation and a specific next test. Written quality requires human review."
+        "Every listed case gives the expected result.",
+        "You wrote down what you expect before the first check.",
+        "Your memo names a number, a limit and the next test. Nobody grades the text. It is for you and for your readers."
       ],
-      "starter": "def analyze_signal(samples, threshold, sample_rate_hz):\n    # Implement the documented method. Do not modify the inputs.\n    raise NotImplementedError(\"Build your analysis here\")\n",
+      "newPython": [
+        {
+          "code": "result = {\"mean\": 2.5, \"count\": 3}\nprint(result[\"mean\"])",
+          "text": "A dictionary keeps values under names, called keys. Curly brackets build it. Square brackets with a key read one value."
+        },
+        {
+          "code": "print(min([4, -2, 7]), max([4, -2, 7]))",
+          "text": "min and max give the smallest and the largest value of a list."
+        }
+      ],
+      "hints": [
+        "Do the small example by hand first: four samples, threshold -50. The positions 1 and 2 reach it, so sample_count is 2.",
+        "The mean is sum(samples) / len(samples). min(samples) and max(samples) give the smallest and the largest value.",
+        "Write above_indices = [] before a loop over range(len(samples)). Inside the loop append i whenever samples[i] >= threshold. After the loop, sample_count is len(above_indices)."
+      ],
+      "buildsOn": [
+        "code-if-threshold"
+      ],
+      "starter": "def analyze_signal(samples, threshold, sample_rate_hz):\n    # 1. No samples, or a sample rate of 0 or less:\n    #    raise ValueError(\"...\")\n    # 2. Mean, smallest and largest value.\n    # 3. Duration = number of samples / sample rate.\n    # 4. Positions of the samples at or above threshold.\n    # 5. Replace the empty values below by your results.\n    return {\n        \"mean\": 0.0,\n        \"minimum\": 0.0,\n        \"maximum\": 0.0,\n        \"duration_s\": 0.0,\n        \"above_indices\": [],\n        \"sample_count\": 0,\n    }\n",
       "solution": "import math\n\ndef _number(value):\n    return type(value) in (int, float) and math.isfinite(value)\n\ndef _values(samples, allow_empty=False):\n    if not isinstance(samples, list) or (not allow_empty and not samples) or not all(_number(x) for x in samples):\n        raise ValueError('Expected a list of finite numbers')\n\ndef analyze_signal(samples, threshold, sample_rate_hz):\n    _values(samples)\n    if not _number(threshold) or not _number(sample_rate_hz) or sample_rate_hz <= 0:\n        raise ValueError('Use a finite threshold and positive sample rate')\n    indices = [i for i, x in enumerate(samples) if x >= threshold]\n    return dict(mean=sum(samples) / len(samples), minimum=min(samples), maximum=max(samples),\n                duration_s=len(samples) / sample_rate_hz, above_indices=indices, sample_count=len(indices))\n",
+      "example": {
+        "args": [
+          [
+            -70,
+            -50,
+            -40,
+            -60
+          ],
+          -50,
+          100
+        ],
+        "expected": {
+          "mean": -55.0,
+          "minimum": -70,
+          "maximum": -40,
+          "duration_s": 0.04,
+          "above_indices": [
+            1,
+            2
+          ],
+          "sample_count": 2
+        }
+      },
       "checks": {
         "function": "analyze_signal",
         "preserveArgs": true,
@@ -38,7 +115,7 @@
         ],
         "cases": [
           {
-            "label": "Original 24-sample sequence",
+            "label": "The 24-sample recording",
             "args": [
               [
                 -72,
@@ -88,7 +165,7 @@
             }
           },
           {
-            "label": "Equality belongs to the threshold set",
+            "label": "A sample exactly at the threshold counts",
             "args": [
               [
                 -51,
@@ -113,7 +190,7 @@
             }
           },
           {
-            "label": "No threshold samples",
+            "label": "No sample reaches the threshold",
             "args": [
               [
                 -4,
@@ -133,7 +210,7 @@
             }
           },
           {
-            "label": "Different rate and positive samples",
+            "label": "Another sample rate, positive samples",
             "args": [
               [
                 1,
@@ -156,7 +233,7 @@
             }
           },
           {
-            "label": "Empty input is unresolved, not a zero signal",
+            "label": "An empty list is not a recording",
             "args": [
               [],
               0,
@@ -165,7 +242,7 @@
             "raises": "ValueError"
           },
           {
-            "label": "A zero sampling rate is invalid",
+            "label": "A sample rate of 0",
             "args": [
               [
                 1
@@ -177,10 +254,18 @@
           }
         ]
       },
+      "look": {
+        "question": "Eight samples reached the threshold. How many separate bumps is that?",
+        "answer": "Six. Positions 5 and 6 are neighbors, and so are 9 and 10, so each pair is one bump. Counting samples is not the same as counting events. In the next project you group neighbors into events."
+      },
+      "notShown": [
+        "The 24 samples are made up for teaching. Nobody was recorded.",
+        "A sample above a threshold is not yet a spike. Eight samples are neither eight spikes nor eight neurons."
+      ],
       "modelMemo": {
-        "result": "The original sequence has eight qualifying samples. Adjacent indices are still separate samples, so eight is not a validated event or neuron count.",
-        "limitation": "This toy membrane-like voltage sequence is not a cortical LFP recording or a physiologically resolved action-potential dataset. Its original values are retained to make the revised task comparable.",
-        "next": "Vary the threshold and sampling rate separately, then compare sample counts with grouped excursions while explaining the change in definition."
+        "result": "The recording lasts 0.024 s and has a mean of -60.2 mV. 8 of its 24 samples reach -50 mV. Some of them are neighbors, so 8 is a number of samples and not a number of events.",
+        "limitation": "Twenty-four samples are very few, and I was given the threshold of -50 mV without a reason. The function cannot say what made a sample large.",
+        "next": "Raise the threshold from -50 to -45 mV and compare sample_count with the number of separate bumps. Then change only the sample rate and see which results move."
       },
       "sources": [
         {
@@ -188,7 +273,7 @@
           "url": "https://docs.python.org/3/library/statistics.html"
         }
       ],
-      "provenance": "Original repository m1-recording.json samples retained exactly. Synthetic teaching sequence; the old LFP/spike labels are not adopted. The prior milestone pass remains a legacy output comparison.",
+      "provenance": "A teaching sequence of 24 samples written for this course. No person, animal or device was recorded.",
       "preview": {
         "kind": "signal",
         "samples": [
@@ -219,19 +304,19 @@
         ],
         "sampleRateHz": 1000,
         "units": "mV",
-        "note": "Toy membrane-like samples; no biological event labels."
+        "note": "24 made-up samples, one every millisecond."
       },
       "review": {
         "status": "pending",
         "reviewer": null,
         "reviewedOn": null,
-        "authorCheckedOn": "2026-09-07"
+        "authorCheckedOn": "2026-12-24"
       },
       "inputSha256": "9e05b7bcdda07a08a5f242e2ca24bb92061265aebb0a380c35c5378df45ae371"
     },
     {
       "id": "spike-detector",
-      "revision": 2,
+      "revision": 3,
       "title": "Spike Detector + Feature Vector",
       "prerequisites": [
         "bci-path-01-time-series",
@@ -243,21 +328,116 @@
         "bci-path-13-population-vectors"
       ],
       "previousProject": "neural-signal-viewer",
-      "objective": "Group threshold excursions and explain what a global statistical threshold can and cannot establish.",
-      "prompt": "Implement detect_runs(samples, multiplier, sample_rate_hz). Set threshold to mean minus multiplier times population standard deviation. Group consecutive samples strictly below that threshold into one candidate event. Return threshold and events, with each event containing index, amplitude, width_samples and width_ms. The index is the first minimum in the run; width_ms is 1000*width_samples/sample_rate_hz.",
+      "objective": "Group the samples below a threshold into events, and describe each event with four numbers.",
+      "question": "How many spikes does a threshold of mean minus 3.5 standard deviations find in this recording, and does it miss any?",
+      "prompt": "Recorded from outside a cell, a spike is a short dip. Write detect_runs(samples, multiplier, sample_rate_hz). First let the recording set its own threshold: the mean of all samples minus multiplier times their standard deviation. Then walk through the samples. Neighbors below the threshold belong to one event. Return the threshold and a list of events. Every event is a dictionary with four entries that describe it, and together they are its feature vector.",
+      "steps": [
+        "Refuse an empty list, and a multiplier or sample rate of 0 or less.",
+        "Work out the mean and the standard deviation of all samples.",
+        "Set the threshold: mean minus multiplier times standard deviation.",
+        "Walk through the samples and group neighbors below the threshold.",
+        "Describe every group with index, amplitude, width_samples and width_ms."
+      ],
+      "returns": [
+        [
+          "threshold",
+          "mean minus multiplier times standard deviation, in the unit of the recording"
+        ],
+        [
+          "events",
+          "list with one dictionary per event, in the order of the recording. Each one has these four keys:"
+        ],
+        [
+          "index",
+          "position of the lowest sample of the event"
+        ],
+        [
+          "amplitude",
+          "value of that lowest sample"
+        ],
+        [
+          "width_samples",
+          "how many neighbors lie below the threshold"
+        ],
+        [
+          "width_ms",
+          "the same width in milliseconds: 1000 * width_samples / sample_rate_hz"
+        ]
+      ],
       "method": [
-        "Use one global threshold for this recording. It is not an online adaptive threshold or a drift correction.",
-        "Close a final run at the end of the recording and break ties at the earliest trough.",
-        "Reject an empty signal or a nonpositive/nonfinite multiplier or sample rate. A constant signal has no strictly-below-threshold events."
+        "For the standard deviation divide by the number of samples, not by one less.",
+        "Below means strictly below. A sample exactly at the threshold does not count.",
+        "If two samples of an event are equally low, index is the earlier one.",
+        "An event that is still running at the last sample counts too.",
+        "An empty list, or a multiplier or sample rate of 0 or less, must raise ValueError."
       ],
-      "inputContract": "Use plain Python lists and dictionaries. Finite numeric values only; booleans are not numbers. Do not modify input arguments. Invalid cases listed below must raise ValueError. Floating results are compared with relative tolerance 1e-7 and absolute tolerance 1e-9.",
+      "inputContract": "Inputs are plain numbers, lists and dictionaries. Do not change the lists you are given. Return exactly the keys in the table. Results may differ from the expected ones in the last digits (relative tolerance 1e-7). NumPy is allowed. Its numbers and arrays are turned into plain ones before the comparison.",
       "rubric": [
-        "The function returns the documented structure and passes every listed input case.",
-        "The recorded prediction precedes the first check; the saved run identifies its exact code and input revision.",
-        "The memo describes the observed result, one limitation and a specific next test. Written quality requires human review."
+        "Every listed case gives the expected result.",
+        "You wrote down what you expect before the first check.",
+        "Your memo names a number, a limit and the next test. Nobody grades the text. It is for you and for your readers."
       ],
-      "starter": "def detect_runs(samples, multiplier, sample_rate_hz):\n    # Implement the documented method. Do not modify the inputs.\n    raise NotImplementedError(\"Build your analysis here\")\n",
+      "newPython": [
+        {
+          "code": "events = []\nevents.append({\"index\": 4, \"amplitude\": -9.5})\nprint(events[0][\"amplitude\"])",
+          "text": "A list can hold dictionaries. events[0] is the first one, and the key in square brackets reads one of its entries."
+        },
+        {
+          "code": "dip = [-7, -12, -12, -5]\nprint(min(dip), dip.index(min(dip)))",
+          "text": ".index gives the first position of a value in a list. The lowest value here is -12, and it first stands at position 1."
+        }
+      ],
+      "hints": [
+        "Do the small example by hand: 12 samples of 0 and three of -10. The mean is -2, the standard deviation is 4, and the threshold is -6.",
+        "Standard deviation: subtract the mean from every sample, square the differences, average the squares, then take ** 0.5.",
+        "Collect the positions of the current dip in a list called run. When the signal comes back up and run is not empty, the event is complete: append it to events and start again with run = []. Do the same once more after the loop."
+      ],
+      "buildsOn": [
+        "code-loops-spike-counting",
+        "code-feature-extraction"
+      ],
+      "starter": "def detect_runs(samples, multiplier, sample_rate_hz):\n    # 1. No samples, or multiplier or rate of 0 or less:\n    #    raise ValueError(\"...\")\n    # 2. Mean and standard deviation of all samples.\n    # 3. threshold = mean - multiplier * deviation\n    # 4. Walk through the samples. Neighbors below the\n    #    threshold belong to one event.\n    # 5. For every event:\n    #    events.append({\"index\": ..., \"amplitude\": ...,\n    #        \"width_samples\": ..., \"width_ms\": ...})\n    threshold = 0.0\n    events = []\n    return {\"threshold\": threshold, \"events\": events}\n",
       "solution": "import math\n\ndef _number(value):\n    return type(value) in (int, float) and math.isfinite(value)\n\ndef _values(samples, allow_empty=False):\n    if not isinstance(samples, list) or (not allow_empty and not samples) or not all(_number(x) for x in samples):\n        raise ValueError('Expected a list of finite numbers')\n\ndef detect_runs(samples, multiplier, sample_rate_hz):\n    _values(samples)\n    if not _number(multiplier) or multiplier <= 0 or not _number(sample_rate_hz) or sample_rate_hz <= 0:\n        raise ValueError('Multiplier and sample rate must be positive')\n    mean = sum(samples) / len(samples)\n    std = (sum((x - mean) ** 2 for x in samples) / len(samples)) ** 0.5\n    threshold = mean - multiplier * std\n    events = []\n    i = 0\n    while i < len(samples):\n        if samples[i] >= threshold:\n            i += 1\n            continue\n        start = i\n        while i < len(samples) and samples[i] < threshold:\n            i += 1\n        trough = min(range(start, i), key=lambda j: samples[j])\n        events.append(dict(index=trough, amplitude=samples[trough], width_samples=i - start,\n                           width_ms=1000 * (i - start) / sample_rate_hz))\n    return dict(threshold=threshold, events=events)\n",
+      "example": {
+        "args": [
+          [
+            0,
+            0,
+            0,
+            -10,
+            -10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            -10,
+            0,
+            0,
+            0,
+            0
+          ],
+          1,
+          1000
+        ],
+        "expected": {
+          "threshold": -6.0,
+          "events": [
+            {
+              "index": 3,
+              "amplitude": -10,
+              "width_samples": 2,
+              "width_ms": 2.0
+            },
+            {
+              "index": 10,
+              "amplitude": -10,
+              "width_samples": 1,
+              "width_ms": 1.0
+            }
+          ]
+        }
+      },
       "checks": {
         "function": "detect_runs",
         "preserveArgs": true,
@@ -267,7 +447,7 @@
         ],
         "cases": [
           {
-            "label": "Original 240-sample sequence",
+            "label": "The 240-sample recording",
             "args": [
               [
                 -0.9,
@@ -545,7 +725,7 @@
             }
           },
           {
-            "label": "Adjacent troughs and a final event",
+            "label": "A dip of two equal samples, and one at the very end",
             "args": [
               [
                 0,
@@ -578,7 +758,7 @@
             }
           },
           {
-            "label": "Constant signal has no events",
+            "label": "A flat signal has no events",
             "args": [
               [
                 2,
@@ -594,7 +774,7 @@
             }
           },
           {
-            "label": "Offset changes threshold but not event indices",
+            "label": "The same dips on a signal shifted up by 10",
             "args": [
               [
                 10,
@@ -627,7 +807,7 @@
             }
           },
           {
-            "label": "Empty signal is invalid",
+            "label": "An empty list is not a recording",
             "args": [
               [],
               1,
@@ -636,7 +816,7 @@
             "raises": "ValueError"
           },
           {
-            "label": "Multiplier must be positive",
+            "label": "A multiplier of 0",
             "args": [
               [
                 0,
@@ -649,18 +829,35 @@
           }
         ]
       },
+      "look": {
+        "question": "Your detector found four events, but the trace shows five dips. Why does the one at 58.5 ms slip through?",
+        "answer": "It reaches -62.0 µV, and the threshold lies at -63.8 µV. The spikes themselves push it down there. They are so large that they raise the standard deviation to 17.0 µV. Without the samples of the five dips it would be 6.9 µV. So the larger the spikes, the lower the threshold sinks, and a smaller spike stays above it."
+      },
+      "notShown": [
+        "The recording is made up. No electrode was in a brain.",
+        "An event is a group of samples below a line. That does not prove a spike, and it does not say which neuron it came from.",
+        "At 2,000 samples per second the events are only 1 or 2 samples wide. Spike recordings often use about 30,000 samples per second, so these widths say little about the shape of a spike."
+      ],
       "modelMemo": {
-        "result": "The original global threshold produces four candidate runs. A run can contain several samples, and its width is defined by the threshold crossing.",
-        "limitation": "Candidate runs are not sorted neurons. The global mean and standard deviation include the deflections and drift; a single threshold can miss small events or react to artifacts.",
-        "next": "Compare event indices under a controlled amplitude change and baseline drift. Distinguish false detections from changes caused only by the chosen definition."
+        "result": "The threshold came out at -63.8 µV and the function found 4 events, each 1 or 2 samples wide. The trace shows 5 dips, so one was missed. It reaches -62.0 µV.",
+        "limitation": "The threshold depends on the very spikes it should find, because they raise the standard deviation. And an event is only a dip below a line. It does not say which cell fired.",
+        "next": "Estimate the noise from the median instead and compare the two lists of events. Then halve all dips and look which events disappear first."
       },
       "sources": [
         {
           "title": "Python: arithmetic mean and population standard deviation",
           "url": "https://docs.python.org/3/library/statistics.html"
+        },
+        {
+          "title": "Quiroga et al. (2004): spike detection with a threshold from the median",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15228749/"
+        },
+        {
+          "title": "Quiroga (2007): spike sorting, an overview in Scholarpedia",
+          "url": "https://doi.org/10.4249/scholarpedia.3583"
         }
       ],
-      "provenance": "Original repository m2-recording.json samples retained exactly. Synthetic extracellular-like sequence, with no supported neuron identities. Original output-only completion remains legacy evidence.",
+      "provenance": "A teaching sequence of 240 samples written for this course. No person, animal or device was recorded.",
       "preview": {
         "kind": "signal",
         "samples": [
@@ -907,20 +1104,21 @@
         ],
         "sampleRateHz": 2000,
         "units": "µV",
-        "note": "Synthetic samples. Candidate event markers appear only after your analysis."
+        "note": "240 made-up samples at 2,000 samples per second. Your detector will mark the events."
       },
       "review": {
         "status": "pending",
         "reviewer": null,
         "reviewedOn": null,
-        "authorCheckedOn": "2026-09-07"
+        "authorCheckedOn": "2026-12-24"
       },
+      "extension": "Estimate the noise with a median. Take the absolute value of every sample, take the median of these values and divide it by 0.6745. A few large spikes hardly move a median, so the noise comes out at 6.2 µV. With the same multiplier of 3.5 the threshold is -21.8 µV, and all five spikes are found. Quiroga and colleagues proposed this kind of threshold in 2004. To try it, copy the inputs of case 1 into the editor, write a second function below the first one, and print its result with Run.",
       "inputSha256": "3ff58dff685a6aac7d7ad9f4bda88f9b1cc575d4df83bdca2c84c2a2757b6a21"
     },
     {
       "id": "noise-smoother",
-      "revision": 1,
-      "title": "Noise Smoother & Drift Corrector",
+      "revision": 2,
+      "title": "Drift Remover",
       "prerequisites": [
         "bci-path-01-time-series",
         "bci-path-02-spike-detection",
@@ -933,31 +1131,93 @@
         "bci-path-09-decoder-drift"
       ],
       "previousProject": "spike-detector",
-      "objective": "Implement a causal rolling baseline estimate and quantify its edge and waveform distortion.",
-      "prompt": "Implement remove_baseline(samples, window). For sample i, average the samples from max(0,i-window+1) through i, inclusive. Return baseline and residual arrays of the original length, where residual[i] = samples[i] - baseline[i]. Use only the available prefix near the start; do not pad with zeros or use future samples.",
+      "objective": "Estimate the slow drift under a signal with a moving average, and subtract it.",
+      "question": "How wide should the averaging window be if the drift has to go but the pulses should stay?",
+      "prompt": "Many recordings slowly rise or sink while the interesting signal rides on top. One fixed threshold then fits the start but not the end. Write remove_baseline(samples, window). For every position, average the current sample and up to window - 1 samples before it. This average is the baseline. The residual is what remains: the sample minus its baseline. Never use a later sample, because a device that works live has not measured it yet.",
+      "steps": [
+        "Refuse an empty list, and a window that is not a whole number of 1 or more.",
+        "For every position take the current sample and up to window - 1 samples before it.",
+        "Average them. That is the baseline at this position.",
+        "Subtract the baseline from the sample. That is the residual."
+      ],
+      "returns": [
+        [
+          "baseline",
+          "list with one average per sample"
+        ],
+        [
+          "residual",
+          "list of the same length: sample minus baseline"
+        ]
+      ],
       "method": [
-        "A positive integer window is required; window=1 gives residual zero.",
-        "This causal estimate includes the current sample. It can attenuate a real deflection and lag a rising baseline.",
-        "This is baseline subtraction, not proof that noise was removed or the underlying neural signal recovered. Reject empty input or a nonpositive/noninteger window."
+        "At the start fewer samples are available. Average only those, and do not fill up with zeros.",
+        "The current sample is part of its own average. So a pulse pulls the baseline along and comes out smaller.",
+        "Fast noise stays. This function removes slow changes only.",
+        "An empty list must raise ValueError. So must a window that is not a whole number of 1 or more. In Python True counts as 1, and type(window) is int tells the two apart."
       ],
-      "inputContract": "Use plain Python lists and dictionaries. Finite numeric values only; booleans are not numbers. Do not modify input arguments. Invalid cases listed below must raise ValueError. Floating results are compared with relative tolerance 1e-7 and absolute tolerance 1e-9.",
+      "inputContract": "Inputs are plain numbers, lists and dictionaries. Do not change the lists you are given. Return exactly the keys in the table. Results may differ from the expected ones in the last digits (relative tolerance 1e-7). NumPy is allowed. Its numbers and arrays are turned into plain ones before the comparison.",
       "rubric": [
-        "The function returns the documented structure and passes every listed input case.",
-        "The recorded prediction precedes the first check; the saved run identifies its exact code and input revision.",
-        "The memo describes the observed result, one limitation and a specific next test. Written quality requires human review."
+        "Every listed case gives the expected result.",
+        "You wrote down what you expect before the first check.",
+        "Your memo names a number, a limit and the next test. Nobody grades the text. It is for you and for your readers."
       ],
-      "starter": "def remove_baseline(samples, window):\n    # Implement the documented method. Do not modify the inputs.\n    raise NotImplementedError(\"Build your analysis here\")\n",
+      "newPython": [
+        {
+          "code": "samples = [7, 4, 9, 2, 6]\nprint(samples[1:4])",
+          "text": "samples[1:4] is a slice: a new list with the positions 1, 2 and 3. The end position itself is left out."
+        }
+      ],
+      "hints": [
+        "Do the small example by hand: [1, 2, 3, 10, 5] with window 3. At position 3 the average of 2, 3 and 10 is 5, so 5 remains of the 10.",
+        "The samples for position i are samples[max(0, i - window + 1):i + 1]. max(0, ...) keeps the start from slipping below the first sample.",
+        "Inside the loop: take this slice, divide its sum by its length, append the result to baseline, and append samples[i] minus the result to residual."
+      ],
+      "buildsOn": [
+        "code-noise-smoothing"
+      ],
+      "starter": "def remove_baseline(samples, window):\n    # 1. No samples, or a window that is no whole number\n    #    of 1 or more: raise ValueError(\"...\")\n    # 2. For every position take the current sample and up\n    #    to window - 1 samples before it.\n    # 3. Their average is the baseline at this position.\n    # 4. residual = sample - baseline\n    baseline = []\n    residual = []\n    return {\"baseline\": baseline, \"residual\": residual}\n",
       "solution": "import math\n\ndef _number(value):\n    return type(value) in (int, float) and math.isfinite(value)\n\ndef _values(samples, allow_empty=False):\n    if not isinstance(samples, list) or (not allow_empty and not samples) or not all(_number(x) for x in samples):\n        raise ValueError('Expected a list of finite numbers')\n\ndef remove_baseline(samples, window):\n    _values(samples)\n    if type(window) is not int or window < 1:\n        raise ValueError('Window must be a positive integer')\n    baseline = []\n    for i in range(len(samples)):\n        available = samples[max(0, i - window + 1):i + 1]\n        baseline.append(sum(available) / len(available))\n    return dict(baseline=baseline, residual=[x - b for x, b in zip(samples, baseline)])\n",
+      "example": {
+        "args": [
+          [
+            1,
+            2,
+            3,
+            10,
+            5
+          ],
+          3
+        ],
+        "expected": {
+          "baseline": [
+            1.0,
+            1.5,
+            2.0,
+            5.0,
+            6.0
+          ],
+          "residual": [
+            0.0,
+            0.5,
+            1.0,
+            5.0,
+            -1.0
+          ]
+        }
+      },
       "checks": {
         "function": "remove_baseline",
         "preserveArgs": true,
         "captureExampleResult": true,
         "captureResultIndices": [
-          0
+          0,
+          1,
+          2
         ],
         "cases": [
           {
-            "label": "Drift plus two synthetic pulse groups",
+            "label": "Drift and two pulses, window 5",
             "args": [
               [
                 4.0,
@@ -1163,7 +1423,419 @@
             }
           },
           {
-            "label": "Prefix boundary uses available samples",
+            "label": "The same signal, window 1",
+            "args": [
+              [
+                4.0,
+                4.38548,
+                4.66491,
+                4.78212,
+                4.75725,
+                4.67723,
+                4.65495,
+                4.77614,
+                5.05906,
+                5.44588,
+                -6.17005,
+                -11.89414,
+                0.21911,
+                6.19168,
+                6.11173,
+                6.09211,
+                6.21729,
+                6.50365,
+                6.89177,
+                7.27435,
+                7.54671,
+                7.65601,
+                7.62609,
+                7.54628,
+                7.52935,
+                7.65853,
+                7.94831,
+                8.33765,
+                -3.28131,
+                -9.01253,
+                3.09283,
+                9.06047,
+                8.98086,
+                8.96668,
+                9.09987,
+                9.39302,
+                9.78352,
+                10.16296,
+                10.42813,
+                10.52956,
+                10.49482,
+                10.41548,
+                10.40411,
+                10.54131,
+                10.8378,
+                11.22939,
+                11.60716,
+                11.86868,
+                11.96622,
+                11.92914,
+                11.85014,
+                11.84162,
+                11.98284,
+                12.28263,
+                12.67525,
+                13.05129,
+                13.30915,
+                13.40279,
+                13.36344,
+                13.28484,
+                13.27922,
+                13.42446,
+                13.72752,
+                14.1211
+              ],
+              1
+            ],
+            "expected": {
+              "baseline": [
+                4.0,
+                4.38548,
+                4.66491,
+                4.78212,
+                4.75725,
+                4.67723,
+                4.65495,
+                4.77614,
+                5.05906,
+                5.44588,
+                -6.17005,
+                -11.89414,
+                0.21911,
+                6.19168,
+                6.11173,
+                6.09211,
+                6.21729,
+                6.50365,
+                6.89177,
+                7.27435,
+                7.54671,
+                7.65601,
+                7.62609,
+                7.54628,
+                7.52935,
+                7.65853,
+                7.94831,
+                8.33765,
+                -3.28131,
+                -9.01253,
+                3.09283,
+                9.06047,
+                8.98086,
+                8.96668,
+                9.09987,
+                9.39302,
+                9.78352,
+                10.16296,
+                10.42813,
+                10.52956,
+                10.49482,
+                10.41548,
+                10.40411,
+                10.54131,
+                10.8378,
+                11.22939,
+                11.60716,
+                11.86868,
+                11.96622,
+                11.92914,
+                11.85014,
+                11.84162,
+                11.98284,
+                12.28263,
+                12.67525,
+                13.05129,
+                13.30915,
+                13.40279,
+                13.36344,
+                13.28484,
+                13.27922,
+                13.42446,
+                13.72752,
+                14.1211
+              ],
+              "residual": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "label": "The same signal, window 15",
+            "args": [
+              [
+                4.0,
+                4.38548,
+                4.66491,
+                4.78212,
+                4.75725,
+                4.67723,
+                4.65495,
+                4.77614,
+                5.05906,
+                5.44588,
+                -6.17005,
+                -11.89414,
+                0.21911,
+                6.19168,
+                6.11173,
+                6.09211,
+                6.21729,
+                6.50365,
+                6.89177,
+                7.27435,
+                7.54671,
+                7.65601,
+                7.62609,
+                7.54628,
+                7.52935,
+                7.65853,
+                7.94831,
+                8.33765,
+                -3.28131,
+                -9.01253,
+                3.09283,
+                9.06047,
+                8.98086,
+                8.96668,
+                9.09987,
+                9.39302,
+                9.78352,
+                10.16296,
+                10.42813,
+                10.52956,
+                10.49482,
+                10.41548,
+                10.40411,
+                10.54131,
+                10.8378,
+                11.22939,
+                11.60716,
+                11.86868,
+                11.96622,
+                11.92914,
+                11.85014,
+                11.84162,
+                11.98284,
+                12.28263,
+                12.67525,
+                13.05129,
+                13.30915,
+                13.40279,
+                13.36344,
+                13.28484,
+                13.27922,
+                13.42446,
+                13.72752,
+                14.1211
+              ],
+              15
+            ],
+            "expected": {
+              "baseline": [
+                4.0,
+                4.192740000000001,
+                4.35013,
+                4.4581275,
+                4.517951999999999,
+                4.544498333333333,
+                4.560277142857143,
+                4.58726,
+                4.6396822222222225,
+                4.720302,
+                3.73027,
+                2.4282358333333334,
+                2.258303076923077,
+                2.5392585714285714,
+                2.777423333333333,
+                2.916897333333333,
+                3.039018,
+                3.1616006666666667,
+                3.302244,
+                3.4700506666666664,
+                3.6613493333333333,
+                3.8614200000000003,
+                4.051416666666666,
+                4.217231333333333,
+                4.356129333333333,
+                5.278034666666667,
+                6.600864666666666,
+                7.142100666666667,
+                6.510568,
+                5.502284,
+                5.302332000000001,
+                5.491877333333334,
+                5.6570246666666675,
+                5.795351999999999,
+                5.917053333333333,
+                6.040140666666667,
+                6.181974666666666,
+                6.351099333333334,
+                6.543222666666667,
+                6.743236666666666,
+                6.932322666666667,
+                7.096800666666667,
+                7.2345646666666665,
+                8.156072666666667,
+                9.479428,
+                10.021865333333333,
+                10.191644666666667,
+                10.384165999999999,
+                10.584135333333334,
+                10.772753333333332,
+                10.936561333333334,
+                11.073768,
+                11.195093333333334,
+                11.318726666666667,
+                11.461772666666667,
+                11.632204,
+                11.825115333333335,
+                12.025027333333332,
+                12.213169333333333,
+                12.376305333333333,
+                12.512960666666666,
+                12.634114,
+                12.758036666666667,
+                12.901695333333333
+              ],
+              "residual": [
+                0.0,
+                0.1927399999999997,
+                0.31477999999999984,
+                0.3239925000000001,
+                0.23929800000000068,
+                0.13273166666666647,
+                0.09467285714285723,
+                0.18888000000000016,
+                0.4193777777777772,
+                0.7255779999999996,
+                -9.90032,
+                -14.322375833333334,
+                -2.039193076923077,
+                3.6524214285714285,
+                3.3343066666666665,
+                3.175212666666667,
+                3.178272,
+                3.3420493333333336,
+                3.589526,
+                3.8042993333333337,
+                3.8853606666666667,
+                3.79459,
+                3.574673333333333,
+                3.329048666666667,
+                3.1732206666666674,
+                2.380495333333333,
+                1.3474453333333338,
+                1.1955493333333331,
+                -9.791878,
+                -14.514814000000001,
+                -2.2095020000000005,
+                3.5685926666666665,
+                3.3238353333333324,
+                3.171328000000001,
+                3.1828166666666666,
+                3.352879333333333,
+                3.601545333333333,
+                3.811860666666666,
+                3.8849073333333326,
+                3.7863233333333337,
+                3.562497333333334,
+                3.3186793333333338,
+                3.1695453333333328,
+                2.3852373333333325,
+                1.3583719999999992,
+                1.207524666666668,
+                1.4155153333333335,
+                1.4845140000000008,
+                1.3820846666666657,
+                1.156386666666668,
+                0.9135786666666661,
+                0.7678520000000013,
+                0.7877466666666653,
+                0.9639033333333327,
+                1.2134773333333335,
+                1.419086,
+                1.4840346666666662,
+                1.3777626666666674,
+                1.1502706666666676,
+                0.908534666666668,
+                0.7662593333333341,
+                0.7903459999999995,
+                0.9694833333333328,
+                1.2194046666666676
+              ]
+            }
+          },
+          {
+            "label": "The first sample has nothing before it",
             "args": [
               [
                 2,
@@ -1186,7 +1858,7 @@
             }
           },
           {
-            "label": "Window longer than recording",
+            "label": "A window longer than the recording",
             "args": [
               [
                 2,
@@ -1209,30 +1881,7 @@
             }
           },
           {
-            "label": "Unit window removes everything",
-            "args": [
-              [
-                2,
-                -4,
-                6
-              ],
-              1
-            ],
-            "expected": {
-              "baseline": [
-                2.0,
-                -4.0,
-                6.0
-              ],
-              "residual": [
-                0.0,
-                0.0,
-                0.0
-              ]
-            }
-          },
-          {
-            "label": "Future sample must not change earlier output",
+            "label": "A later sample must not change earlier results",
             "args": [
               [
                 2,
@@ -1255,7 +1904,7 @@
             }
           },
           {
-            "label": "Zero window is invalid",
+            "label": "A window of 0",
             "args": [
               [
                 2,
@@ -1266,7 +1915,7 @@
             "raises": "ValueError"
           },
           {
-            "label": "Boolean is not a window",
+            "label": "True is not a window",
             "args": [
               [
                 2,
@@ -1278,10 +1927,19 @@
           }
         ]
       },
+      "look": {
+        "question": "Compare the three windows in the table. Why does the widest one keep the pulses best, and what does that cost?",
+        "answer": "Every pulse was drawn 18 µV deep. In a wide window one pulse is a small part of the average, so the baseline follows it less. About 14 µV of the pulse remain with window 15, but only about 11 µV with window 5. The cost is lag. A wide average trails the drift by several samples, so 1.1 µV of drift are left at the end instead of 0.3 µV. Window 1 is no choice at all. Every sample is its own average, and nothing remains."
+      },
+      "notShown": [
+        "The signal is made up: a straight slope, a small wave and two pulses.",
+        "Real drift is rarely a straight line. A window that fits here can fail on a real recording.",
+        "Subtracting a baseline does not remove fast noise, and it does not prove that the rest is a neural signal."
+      ],
       "modelMemo": {
-        "result": "The residual removes a local average. The initial baseline uses fewer samples, and a unit window produces zero everywhere rather than an ideal clean signal.",
-        "limitation": "The moving baseline absorbs some pulse amplitude and creates a post-pulse response. Drift can remain because the estimate lags; zero residual is not evidence of excellent denoising.",
-        "next": "Compare windows 1, 5 and 15 on the same frozen waveform. Report pulse-amplitude change and residual baseline behavior instead of selecting a window from a prettier plot."
+        "result": "With window 5 only 0.3 µV of drift remain at the end. But the pulses shrink from 18 to about 11 µV, and a false bump of 7.4 µV follows each of them.",
+        "limitation": "The moving average cannot tell drift from signal, so it takes away a part of every pulse. With window 1 nothing is left at all. A small residual is therefore not a sign of a good result.",
+        "next": "Compare the windows 5, 15 and 30 on the same signal. For each, note the depth of the pulses and the drift that is left. Choose one, then test it on a signal with a steeper slope."
       },
       "sources": [
         {
@@ -1289,7 +1947,7 @@
           "url": "https://numpy.org/doc/stable/reference/generated/numpy.convolve.html"
         }
       ],
-      "provenance": "Original deterministic 64-sample waveform generated by signal() in scripts/build-neuro-projects.py. No people, devices or external recordings are involved. Boundary convention is authored explicitly; it is not numpy.convolve(mode=\"same\").",
+      "provenance": "Computed for this course from a formula: a straight slope, a small sine wave and two pulses. No person, animal or device was recorded.",
       "preview": {
         "kind": "signal",
         "samples": [
@@ -1360,19 +2018,19 @@
         ],
         "sampleRateHz": 1000,
         "units": "µV",
-        "note": "Synthetic ramp, bounded sinusoidal variation and inserted pulses."
+        "note": "64 made-up samples. The signal climbs by 0.16 µV per sample, and two pulses of 18 µV point down."
       },
       "review": {
         "status": "pending",
         "reviewer": null,
         "reviewedOn": null,
-        "authorCheckedOn": "2026-09-07"
+        "authorCheckedOn": "2026-12-24"
       },
       "inputSha256": "28cf9fb95821d6664476283128befa995074920228f788afd1065365f8238aad"
     },
     {
       "id": "leftright-decoder",
-      "revision": 1,
+      "revision": 2,
       "title": "Weighted Linear Decoder",
       "prerequisites": [
         "bci-path-01-time-series",
@@ -1387,21 +2045,119 @@
         "bci-path-14-weighted-decoder"
       ],
       "previousProject": "noise-smoother",
-      "objective": "Fit an inspectable two-class linear rule using training data only and keep the held-out result separate.",
-      "prompt": "Implement fit_decoder(train_x, train_y, test_x). Compute each class centroid from its training rows. Set weights = centroid(+1) - centroid(-1) and bias = -0.5*(sum(centroid(+1)^2)-sum(centroid(-1)^2)). Predict +1 when dot(weights,x)+bias >= 0, else -1. Return weights, bias, train_predictions and test_predictions. This is the equal-prior Euclidean nearest-centroid boundary with an explicit +1 tie rule.",
+      "objective": "Fit a straight-line decoder to labeled examples, then test it on points it has not seen.",
+      "question": "Can a line fitted to six labeled points sort four new points correctly?",
+      "prompt": "Every row holds the features of one trial, for example the spike counts of two channels. The label says which direction the trial belongs to. Here the labels are the numbers -1 and +1, where the units say left and right. Write fit_decoder(train_x, train_y, test_x). Average the training rows of each label. These two averages are called centroids, the middle of each group. The weights point from the -1 centroid to the +1 centroid, and the bias puts the line halfway between them. Then give every row a score and a prediction.",
+      "steps": [
+        "Refuse training data with only one of the two labels, and rows of different length.",
+        "Average the +1 rows and the -1 rows, feature by feature. These are the two centroids.",
+        "Weights: +1 centroid minus -1 centroid. The bias follows from the sums of squares of both.",
+        "Score every row: weights times features, added up, plus bias.",
+        "Predict +1 if the score is 0 or more, otherwise -1."
+      ],
+      "returns": [
+        [
+          "weights",
+          "one number per feature: +1 centroid minus -1 centroid"
+        ],
+        [
+          "bias",
+          "-0.5 * (sum of squares of the +1 centroid - sum of squares of the -1 centroid)"
+        ],
+        [
+          "train_predictions",
+          "-1 or +1 for every training row"
+        ],
+        [
+          "test_predictions",
+          "-1 or +1 for every held-out row"
+        ]
+      ],
       "method": [
-        "Rows must have equal nonzero dimensions and finite values. Both integer labels -1 and +1 must occur in training; their count must match train_x.",
-        "test_x may be empty. Test labels are never an input to this function.",
-        "Report small synthetic train and held-out proportions separately. The exercise does not demonstrate generalization to biological recordings, calibrate confidence, or estimate a deployed BCI accuracy."
+        "A tie counts as +1: a score of exactly 0 gives +1. In the units a score of 0 meant left, so watch this one.",
+        "Multiplying weights and features pair by pair and adding everything up is called a dot product.",
+        "The function never sees the labels of the held-out rows. The page compares them after the check.",
+        "Rows can have one, two or more features, but all rows equally many. test_x may be empty.",
+        "If one of the two labels is missing in training, or a row has a different length, raise ValueError."
       ],
-      "inputContract": "Use plain Python lists and dictionaries. Finite numeric values only; booleans are not numbers. Do not modify input arguments. Invalid cases listed below must raise ValueError. Floating results are compared with relative tolerance 1e-7 and absolute tolerance 1e-9.",
+      "inputContract": "Inputs are plain numbers, lists and dictionaries. Do not change the lists you are given. Return exactly the keys in the table. Results may differ from the expected ones in the last digits (relative tolerance 1e-7). NumPy is allowed. Its numbers and arrays are turned into plain ones before the comparison.",
       "rubric": [
-        "The function returns the documented structure and passes every listed input case.",
-        "The recorded prediction precedes the first check; the saved run identifies its exact code and input revision.",
-        "The memo describes the observed result, one limitation and a specific next test. Written quality requires human review."
+        "Every listed case gives the expected result.",
+        "You wrote down what you expect before the first check.",
+        "Your memo names a number, a limit and the next test. Nobody grades the text. It is for you and for your readers."
       ],
-      "starter": "def fit_decoder(train_x, train_y, test_x):\n    # Implement the documented method. Do not modify the inputs.\n    raise NotImplementedError(\"Build your analysis here\")\n",
+      "newPython": [
+        {
+          "code": "rows = [[4, 1], [2, 1]]\nprint([row[0] for row in rows])",
+          "text": "A list built in one line: take row[0] from every row in rows. Here that gives the first feature of every trial."
+        }
+      ],
+      "hints": [
+        "In the small example the -1 rows are [4, 1] and [2, 1]. Their average is [3, 1]. The +1 rows average to [1, 4]. So the weights are [1 - 3, 4 - 1], which is [-2, 3].",
+        "Write a helper centroid(rows) first. For every feature j it adds up row[j] over all rows and divides by the number of rows.",
+        "Write a second helper predict(row). It goes through zip(weights, row), adds up w * x, adds the bias, and returns 1 if the score is 0 or more, otherwise -1. Call it for every row of train_x and test_x."
+      ],
+      "buildsOn": [
+        "code-simple-bci-decoder",
+        "code-weighted-linear-decoder"
+      ],
+      "starter": "def fit_decoder(train_x, train_y, test_x):\n    # 1. Only one label, or rows of different length:\n    #    raise ValueError(\"...\")\n    # 2. Average the +1 rows and the -1 rows, feature by\n    #    feature. These are the two centroids.\n    # 3. weights = centroid(+1) - centroid(-1)\n    #    bias = -0.5 * (sum of squares of centroid(+1)\n    #                   - sum of squares of centroid(-1))\n    # 4. score = sum of weight * feature, plus bias\n    # 5. +1 if the score is 0 or more, otherwise -1.\n    return {\n        \"weights\": [],\n        \"bias\": 0.0,\n        \"train_predictions\": [],\n        \"test_predictions\": [],\n    }\n",
       "solution": "import math\n\ndef _number(value):\n    return type(value) in (int, float) and math.isfinite(value)\n\ndef _values(samples, allow_empty=False):\n    if not isinstance(samples, list) or (not allow_empty and not samples) or not all(_number(x) for x in samples):\n        raise ValueError('Expected a list of finite numbers')\n\ndef fit_decoder(train_x, train_y, test_x):\n    if not isinstance(train_x, list) or not train_x or not isinstance(test_x, list):\n        raise ValueError('Training and test inputs must be lists')\n    _values(train_x[0])\n    dimensions = len(train_x[0])\n    for row in train_x + test_x:\n        _values(row)\n        if len(row) != dimensions:\n            raise ValueError('Feature dimensions must agree')\n    if not isinstance(train_y, list) or len(train_y) != len(train_x) or any(type(y) is not int or y not in (-1, 1) for y in train_y) or set(train_y) != {-1, 1}:\n        raise ValueError('Training labels must include both -1 and +1')\n    means = {}\n    for label in (-1, 1):\n        rows = [row for row, y in zip(train_x, train_y) if y == label]\n        means[label] = [sum(row[j] for row in rows) / len(rows) for j in range(dimensions)]\n    weights = [p - n for p, n in zip(means[1], means[-1])]\n    bias = -0.5 * (sum(x * x for x in means[1]) - sum(x * x for x in means[-1]))\n    def predict(rows):\n        return [1 if sum(w * x for w, x in zip(weights, row)) + bias >= 0 else -1 for row in rows]\n    return dict(weights=weights, bias=bias, train_predictions=predict(train_x), test_predictions=predict(test_x))\n",
+      "example": {
+        "args": [
+          [
+            [
+              4,
+              1
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              5
+            ]
+          ],
+          [
+            -1,
+            -1,
+            1,
+            1
+          ],
+          [
+            [
+              3,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        ],
+        "expected": {
+          "weights": [
+            -2.0,
+            3.0
+          ],
+          "bias": -3.5,
+          "train_predictions": [
+            -1,
+            -1,
+            1,
+            1
+          ],
+          "test_predictions": [
+            -1,
+            1
+          ]
+        }
+      },
       "checks": {
         "function": "fit_decoder",
         "preserveArgs": true,
@@ -1411,7 +2167,7 @@
         ],
         "cases": [
           {
-            "label": "Separate synthetic training and held-out rows",
+            "label": "Six training points, four held-out points",
             "args": [
               [
                 [
@@ -1489,7 +2245,7 @@
             }
           },
           {
-            "label": "Translation requires the bias term",
+            "label": "One feature: only the bias puts the line in the right place",
             "args": [
               [
                 [
@@ -1532,7 +2288,7 @@
             }
           },
           {
-            "label": "Unequal class counts use separate centroids",
+            "label": "Two rows of one label, one of the other",
             "args": [
               [
                 [
@@ -1582,7 +2338,7 @@
             }
           },
           {
-            "label": "Three features and reversed labels",
+            "label": "Three features, labels the other way round",
             "args": [
               [
                 [
@@ -1631,7 +2387,7 @@
             }
           },
           {
-            "label": "Empty held-out set is permitted",
+            "label": "No held-out rows",
             "args": [
               [
                 [
@@ -1660,7 +2416,7 @@
             }
           },
           {
-            "label": "One training class is insufficient",
+            "label": "Only one label in training",
             "args": [
               [
                 [
@@ -1683,7 +2439,7 @@
             "raises": "ValueError"
           },
           {
-            "label": "Mismatched feature dimensions are invalid",
+            "label": "A held-out row with one feature too many",
             "args": [
               [
                 [
@@ -1708,10 +2464,19 @@
           }
         ]
       },
+      "look": {
+        "question": "One of the four held-out points comes out wrong. Look at its score. Is that a mistake in your code?",
+        "answer": "No. The point (3, 3) lies exactly on the line, so its score is 0. The rule sends ties to +1, and this point happens to be labeled -1. With the opposite rule all four would be right. When one point on the line decides between 3 of 4 and 4 of 4, four points are too few to judge a decoder."
+      },
+      "notShown": [
+        "The points are made up. They are not measurements from a brain.",
+        "3 of 4 is no accuracy to expect from a real decoder. Four points are far too few, and one of them lies exactly on the line.",
+        "Whoever changes the decoder after seeing these four labels needs new held-out points."
+      ],
       "modelMemo": {
-        "result": "The initial split uses six training rows and four held-out rows. The coefficients are inspectable and are derived only from the training centroids.",
-        "limitation": "Repeatedly choosing parameters after seeing the four held-out labels would turn them into development data. Their observed proportion is not an unbiased final deployment estimate, and a centroid model can underfit or fail under distribution change.",
-        "next": "Write down a new frozen session split and evaluation rule before inspecting its labels. Compare errors and class balance, not only a single accuracy number."
+        "result": "The weights are -2.67 and 2.67 and the bias is 0, so the line runs where both features are equal. All 6 training points are right, and 3 of the 4 held-out points.",
+        "limitation": "The wrong point (3, 3) lies exactly on the line, so the result of 3 of 4 hangs on the rule for ties. Four held-out points are too few to say how good the decoder is.",
+        "next": "Fix the rule for ties, then collect many more held-out points and look at their labels only once. Count the errors for each label separately."
       },
       "sources": [
         {
@@ -1723,7 +2488,7 @@
           "url": "https://scikit-learn.org/stable/common_pitfalls.html#data-leakage"
         }
       ],
-      "provenance": "Original synthetic feature rows with designated labels; no human or animal data. Training rows are fixed independently of the four displayed evaluation labels.",
+      "provenance": "Six training points and four held-out points written for this course. No person, animal or device was recorded.",
       "preview": {
         "kind": "decoder",
         "train": [
@@ -1790,13 +2555,13 @@
         "status": "pending",
         "reviewer": null,
         "reviewedOn": null,
-        "authorCheckedOn": "2026-09-07"
+        "authorCheckedOn": "2026-12-24"
       },
       "inputSha256": "a6ae1ef18cae9808257dc80f52a137699a5e11ff560c6ca6311699740f84ffd2"
     },
     {
       "id": "cursor-simulator",
-      "revision": 1,
+      "revision": 2,
       "title": "Cursor Simulator + Latency",
       "prerequisites": [
         "bci-path-01-time-series",
@@ -1813,21 +2578,83 @@
         "bci-path-16-latency-and-timing"
       ],
       "previousProject": "leftright-decoder",
-      "objective": "Reproduce a delayed-feedback trajectory and distinguish model time from execution time.",
-      "prompt": "Implement control_cursor(targets, gain, delay_steps, max_speed, dt). Start positions=[0.0]. At step t, observe positions[max(0,t-delay_steps)], compute gain*(targets[t]-observed), clip that velocity to [-max_speed,max_speed], and append positions[-1]+velocity*dt. Return positions (N+1 entries) and commands (N entries). Recompute the command from the delayed observation at each step.",
+      "objective": "Simulate a cursor that steers by an old picture of itself, and measure what the delay does.",
+      "question": "What do 80 or 150 ms of delay do to a cursor that steers by what it sees?",
+      "prompt": "A cursor should follow a target that jumps from 0 to 1 and later to -0.5. At every step the controller looks at the cursor, but the picture it gets is a few steps old. Write control_cursor(targets, gain, delay_steps, max_speed, dt). The cursor starts at 0. At step t, take the position from delay_steps steps earlier, or the first one if there is none that old. The velocity is gain times the distance from this old position to targets[t], limited to max_speed in both directions. Then move the cursor by velocity times dt.",
+      "steps": [
+        "Refuse a negative gain or delay, and a max_speed or dt of 0 or less.",
+        "At every step t, look up the old position from delay_steps steps earlier.",
+        "Velocity: gain times the distance from the old position to the target, limited to max_speed in both directions.",
+        "Store the velocity in commands, and the new position in positions: last position plus velocity times dt."
+      ],
+      "returns": [
+        [
+          "positions",
+          "the start 0.0 and the position after every step, so one value more than targets"
+        ],
+        [
+          "commands",
+          "the limited velocity of every step"
+        ]
+      ],
       "method": [
-        "gain is finite and nonnegative. max_speed and dt are finite and positive. delay_steps is a nonnegative integer, not a boolean.",
-        "At dt=0.01 s, delays 0, 8 and 15 steps represent 0, 80 and 150 ms of modeled observation delay.",
-        "Targets and positions are arbitrary cursor units, velocity is units/s and gain is 1/s. No inertia, physiological adaptation, transport jitter or real network latency is modeled. An empty target list returns the initial position and no commands."
+        "With dt = 0.01 s, a delay of 8 steps is 80 ms and 15 steps are 150 ms.",
+        "Compare the target with the old position, but move on from the newest one.",
+        "Positions are in cursor units, velocities in cursor units per second.",
+        "With an empty list of targets, positions is [0.0] and commands is empty.",
+        "A negative gain or delay, or a max_speed or dt of 0 or less, must raise ValueError."
       ],
-      "inputContract": "Use plain Python lists and dictionaries. Finite numeric values only; booleans are not numbers. Do not modify input arguments. Invalid cases listed below must raise ValueError. Floating results are compared with relative tolerance 1e-7 and absolute tolerance 1e-9.",
+      "inputContract": "Inputs are plain numbers, lists and dictionaries. Do not change the lists you are given. Return exactly the keys in the table. Results may differ from the expected ones in the last digits (relative tolerance 1e-7). NumPy is allowed. Its numbers and arrays are turned into plain ones before the comparison.",
       "rubric": [
-        "The function returns the documented structure and passes every listed input case.",
-        "The recorded prediction precedes the first check; the saved run identifies its exact code and input revision.",
-        "The memo describes the observed result, one limitation and a specific next test. Written quality requires human review."
+        "Every listed case gives the expected result.",
+        "You wrote down what you expect before the first check.",
+        "Your memo names a number, a limit and the next test. Nobody grades the text. It is for you and for your readers."
       ],
-      "starter": "def control_cursor(targets, gain, delay_steps, max_speed, dt):\n    # Implement the documented method. Do not modify the inputs.\n    raise NotImplementedError(\"Build your analysis here\")\n",
+      "newPython": [
+        {
+          "code": "positions = [0.0, 0.4, 0.8]\nprint(positions[-1])",
+          "text": "The index -1 reads the last entry of a list, however long the list is."
+        }
+      ],
+      "hints": [
+        "Do the small example by hand: gain 5, one step of delay, at most 4 units per second, dt 0.1. The first two velocities are both 4, because at step 1 the controller still sees the cursor at 0.",
+        "velocity = max(-max_speed, min(max_speed, gain * (targets[t] - old))) limits it in both directions.",
+        "Loop over range(len(targets)). Inside: look up old, work out the velocity, append it to commands, then append positions[-1] + velocity * dt to positions."
+      ],
+      "buildsOn": [
+        "code-cursor-step"
+      ],
+      "starter": "def control_cursor(targets, gain, delay_steps, max_speed, dt):\n    # 1. A negative gain or delay, or max_speed or dt of\n    #    0 or less: raise ValueError(\"...\")\n    # 2. For every step t look up the old position:\n    #    positions[max(0, t - delay_steps)]\n    # 3. velocity = gain * (targets[t] - old position),\n    #    limited to the range -max_speed to max_speed.\n    # 4. Append the velocity to commands, and the last\n    #    position + velocity * dt to positions.\n    positions = [0.0]\n    commands = []\n    return {\"positions\": positions, \"commands\": commands}\n",
       "solution": "import math\n\ndef _number(value):\n    return type(value) in (int, float) and math.isfinite(value)\n\ndef _values(samples, allow_empty=False):\n    if not isinstance(samples, list) or (not allow_empty and not samples) or not all(_number(x) for x in samples):\n        raise ValueError('Expected a list of finite numbers')\n\ndef control_cursor(targets, gain, delay_steps, max_speed, dt):\n    _values(targets, allow_empty=True)\n    if not _number(gain) or gain < 0 or type(delay_steps) is not int or delay_steps < 0 or not _number(max_speed) or max_speed <= 0 or not _number(dt) or dt <= 0:\n        raise ValueError('Invalid controller parameters')\n    positions = [0.0]\n    commands = []\n    for t, target in enumerate(targets):\n        observed = positions[max(0, t - delay_steps)]\n        command = max(-max_speed, min(max_speed, gain * (target - observed)))\n        commands.append(command)\n        positions.append(positions[-1] + command * dt)\n    return dict(positions=positions, commands=commands)\n",
+      "example": {
+        "args": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          5,
+          1,
+          4,
+          0.1
+        ],
+        "expected": {
+          "positions": [
+            0.0,
+            0.4,
+            0.8,
+            1.1,
+            1.2000000000000002
+          ],
+          "commands": [
+            4,
+            4,
+            3.0,
+            0.9999999999999998
+          ]
+        }
+      },
       "checks": {
         "function": "control_cursor",
         "preserveArgs": true,
@@ -1839,7 +2666,7 @@
         ],
         "cases": [
           {
-            "label": "80 ms modeled observation delay",
+            "label": "80 ms delay",
             "args": [
               [
                 0.0,
@@ -2187,7 +3014,7 @@
             }
           },
           {
-            "label": "No modeled delay",
+            "label": "No delay",
             "args": [
               [
                 0.0,
@@ -2535,7 +3362,7 @@
             }
           },
           {
-            "label": "150 ms modeled observation delay",
+            "label": "150 ms delay",
             "args": [
               [
                 0.0,
@@ -2883,7 +3710,7 @@
             }
           },
           {
-            "label": "Velocity saturation and sign changes",
+            "label": "The speed limit holds in both directions",
             "args": [
               [
                 2,
@@ -2910,7 +3737,7 @@
             }
           },
           {
-            "label": "Zero gain holds the initial position",
+            "label": "With gain 0 the cursor stays at 0",
             "args": [
               [
                 1,
@@ -2934,7 +3761,7 @@
             }
           },
           {
-            "label": "Empty target sequence",
+            "label": "No targets",
             "args": [
               [],
               8,
@@ -2950,7 +3777,7 @@
             }
           },
           {
-            "label": "Negative delay is invalid",
+            "label": "A negative delay",
             "args": [
               [
                 1
@@ -2964,13 +3791,35 @@
           }
         ]
       },
-      "modelMemo": {
-        "result": "The three delay scenarios use identical targets, gain, speed limit and time step. Their different trajectories therefore reflect this model’s observation delay.",
-        "limitation": "These are deterministic numerical trajectories, not measurements of a human-controlled BCI. Runtime speed does not measure the modeled latency, and clipping can hide some effects of a high gain.",
-        "next": "Change gain while holding dt and target sequence fixed, then compare tracking error and overshoot. State the missing plant and human-feedback assumptions before generalizing."
+      "look": {
+        "question": "Gain, speed limit and target are the same in all three runs. Why does only the delayed cursor shoot past the target?",
+        "answer": "It steers by where it was, not by where it is. When it reaches the target, the picture still shows it 80 or 150 ms further back, so it keeps pushing. With 80 ms it goes 9 % too far at the first jump, with 150 ms 37 %. A lower gain helps: with gain 4 instead of 8 the 150 ms cursor overshoots by 13 %. Marathe and Taylor tested this in 2015 with people who steered a disturbed cursor. A delay often cost them about ten times its own length, and a slower cursor could reach the target sooner."
       },
-      "sources": [],
-      "provenance": "Original discrete proportional-control recurrence fully specified in the prompt. The chosen 0/80/150 ms scenarios are teaching parameters, not empirical safety thresholds.",
+      "notShown": [
+        "No person steered this cursor, and no brain signal was involved. The controller is one line of arithmetic.",
+        "People notice a delay and adapt to it. This model cannot.",
+        "The delays of 80 and 150 ms are teaching values, not limits for safe use."
+      ],
+      "modelMemo": {
+        "result": "At the first jump the cursor goes 9 % too far with 80 ms of delay and 37 % with 150 ms. Without a delay it does not overshoot. With 150 ms it has not settled when the target jumps again.",
+        "limitation": "The controller always reacts in the same way. A person would notice the delay, slow down and predict where the cursor is. The model also has no noise and no inertia.",
+        "next": "Keep the delay of 150 ms and lower the gain from 8 to 4. If the overshoot drops a lot while the cursor still arrives in time, the gain has to be chosen to fit the delay."
+      },
+      "sources": [
+        {
+          "title": "Marathe and Taylor (2015): processing delays and speed scaling in cursor control",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26170261/"
+        },
+        {
+          "title": "Cunningham et al. (2011): a closed-loop simulator with people in the loop",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20943945/"
+        },
+        {
+          "title": "Willett et al. (2017): how people with a BCI steer and avoid overshooting",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27900953/"
+        }
+      ],
+      "provenance": "Computed for this course with the rule in the task. The target sequence and the delays are teaching values.",
       "preview": {
         "kind": "cursor",
         "targets": [
@@ -3092,13 +3941,13 @@
         "status": "pending",
         "reviewer": null,
         "reviewedOn": null,
-        "authorCheckedOn": "2026-09-07"
+        "authorCheckedOn": "2026-12-24"
       },
       "inputSha256": "25a214508155bedc6828f75c1e77defaacc3d3e99f1ac9ce1c5e721e025da414"
     },
     {
       "id": "closed-loop-capstone",
-      "revision": 1,
+      "revision": 2,
       "title": "Closed-Loop BCI Capstone",
       "prerequisites": [
         "bci-path-01-time-series",
@@ -3123,22 +3972,273 @@
         "bci-path-20-unit20-capstone"
       ],
       "previousProject": "cursor-simulator",
-      "objective": "Reproduce a bounded synthetic pipeline and trace how preprocessing, detection and decoding affect its cursor output.",
-      "prompt": "Implement run_pipeline(data), reusing your earlier functions or equivalent code. Each trial has exactly two channels. Apply remove_baseline(channel, window), then detect_runs(residual, multiplier, sample_rate_hz); the two event counts are its feature vector. Fit the centroid decoder using train_trials and train_labels only. Repeat each test prediction as a cursor target for hold_steps, then apply the documented delayed-feedback controller. Return train_features, test_features, weights, bias, predictions, targets, positions and commands.",
+      "objective": "Connect four functions into one pipeline, from raw channels to a moving cursor.",
+      "question": "What happens to the cursor when one trial is decoded wrongly, and where does the error start?",
+      "prompt": "Now your pieces work together. Write run_pipeline(data). data is a dictionary with training trials, their labels, test trials and all settings. Every trial has two channels. For each channel, remove the drift and then detect the dips. The number of events is one feature, so a trial becomes two numbers. Fit the decoder to the training trials only and let it predict the test trials. Every prediction, -1 or +1, is the target of the cursor for hold_steps steps. Let the cursor follow, and return every result on the way.",
+      "steps": [
+        "Refuse a hold_steps below 1, and trials that do not have two channels.",
+        "Turn every trial into two event counts: remove the drift, then detect the dips.",
+        "Fit the decoder to the training trials and predict the test trials.",
+        "Repeat every prediction hold_steps times. These are the targets.",
+        "Let the cursor follow the targets and return all results."
+      ],
+      "returns": [
+        [
+          "train_features",
+          "two event counts for every training trial"
+        ],
+        [
+          "test_features",
+          "two event counts for every test trial"
+        ],
+        [
+          "weights",
+          "from fit_decoder"
+        ],
+        [
+          "bias",
+          "from fit_decoder"
+        ],
+        [
+          "predictions",
+          "-1 or +1 for every test trial"
+        ],
+        [
+          "targets",
+          "every prediction, repeated hold_steps times"
+        ],
+        [
+          "positions",
+          "from control_cursor"
+        ],
+        [
+          "commands",
+          "from control_cursor"
+        ]
+      ],
       "method": [
-        "Return intermediate arrays so each stage can be inspected. Do not fit or tune with evaluation labels; they are absent from data.",
-        "Use the preceding projects’ definitions exactly: causal available-prefix baseline, strict global threshold, first-trough grouping, explicit centroid tie rule and delayed observed position.",
-        "This is a batch signal pipeline feeding a closed-loop cursor model. It is not a live neural decoder, person-specific BCI, safety certification or clinical device. A neuron identity is never inferred from a candidate event count.",
-        "hold_steps must be a positive integer. Each trial must contain two valid channels. Other invalid input rules carry over from the component functions."
+        "The settings in data are window, multiplier, sample_rate_hz, hold_steps, gain, delay_steps, max_speed and dt.",
+        "The labels of the test trials are not in data. So the function cannot use them, not even by accident.",
+        "Use the four functions exactly as in their own projects. The buttons above the editor insert your versions.",
+        "If hold_steps is below 1, or a trial does not have two channels, raise ValueError. fit_decoder already refuses a missing label."
       ],
-      "inputContract": "Use plain Python lists and dictionaries. Finite numeric values only; booleans are not numbers. Do not modify input arguments. Invalid cases listed below must raise ValueError. Floating results are compared with relative tolerance 1e-7 and absolute tolerance 1e-9.",
+      "inputContract": "Inputs are plain numbers, lists and dictionaries. Do not change the lists you are given. Return exactly the keys in the table. Results may differ from the expected ones in the last digits (relative tolerance 1e-7). NumPy is allowed. Its numbers and arrays are turned into plain ones before the comparison.",
       "rubric": [
-        "The function returns the documented structure and passes every listed input case.",
-        "The recorded prediction precedes the first check; the saved run identifies its exact code and input revision.",
-        "The memo describes the observed result, one limitation and a specific next test. Written quality requires human review."
+        "Every listed case gives the expected result.",
+        "You wrote down what you expect before the first check.",
+        "Your memo names a number, a limit and the next test. Nobody grades the text. It is for you and for your readers."
       ],
-      "starter": "def run_pipeline(data):\n    # Implement the documented method. Do not modify the inputs.\n    raise NotImplementedError(\"Build your analysis here\")\n",
+      "newPython": [
+        {
+          "code": "data = {\"window\": 5, \"gain\": 8}\nprint(data[\"window\"] + 1)",
+          "text": "All settings arrive in one dictionary. data[\"window\"] reads one of them."
+        }
+      ],
+      "hints": [
+        "Insert your four functions first. run_pipeline then only has to call them one after the other.",
+        "Write a helper features(trials). For every channel of every trial: residual = remove_baseline(channel, data[\"window\"])[\"residual\"], and the count is len(detect_runs(residual, data[\"multiplier\"], data[\"sample_rate_hz\"])[\"events\"]).",
+        "For the targets go through the predictions and add [float(prediction)] * data[\"hold_steps\"] to the list. [1.0] * 3 is [1.0, 1.0, 1.0]."
+      ],
+      "buildsOn": [
+        "noise-smoother",
+        "spike-detector",
+        "leftright-decoder",
+        "cursor-simulator"
+      ],
+      "starter": "def run_pipeline(data):\n    # 1. hold_steps below 1, or a trial without exactly\n    #    two channels: raise ValueError(\"...\")\n    # 2. Features: for every channel call remove_baseline,\n    #    then detect_runs on the residual. Count the events.\n    # 3. fit_decoder with the training features and labels\n    #    gives the predictions for the test trials.\n    # 4. targets: every prediction, hold_steps times.\n    # 5. control_cursor follows the targets.\n    return {\n        \"train_features\": [],\n        \"test_features\": [],\n        \"weights\": [],\n        \"bias\": 0.0,\n        \"predictions\": [],\n        \"targets\": [],\n        \"positions\": [0.0],\n        \"commands\": [],\n    }\n",
       "solution": "import math\n\ndef _number(value):\n    return type(value) in (int, float) and math.isfinite(value)\n\ndef _values(samples, allow_empty=False):\n    if not isinstance(samples, list) or (not allow_empty and not samples) or not all(_number(x) for x in samples):\n        raise ValueError('Expected a list of finite numbers')\n\ndef detect_runs(samples, multiplier, sample_rate_hz):\n    _values(samples)\n    if not _number(multiplier) or multiplier <= 0 or not _number(sample_rate_hz) or sample_rate_hz <= 0:\n        raise ValueError('Multiplier and sample rate must be positive')\n    mean = sum(samples) / len(samples)\n    std = (sum((x - mean) ** 2 for x in samples) / len(samples)) ** 0.5\n    threshold = mean - multiplier * std\n    events = []\n    i = 0\n    while i < len(samples):\n        if samples[i] >= threshold:\n            i += 1\n            continue\n        start = i\n        while i < len(samples) and samples[i] < threshold:\n            i += 1\n        trough = min(range(start, i), key=lambda j: samples[j])\n        events.append(dict(index=trough, amplitude=samples[trough], width_samples=i - start,\n                           width_ms=1000 * (i - start) / sample_rate_hz))\n    return dict(threshold=threshold, events=events)\n\n\ndef remove_baseline(samples, window):\n    _values(samples)\n    if type(window) is not int or window < 1:\n        raise ValueError('Window must be a positive integer')\n    baseline = []\n    for i in range(len(samples)):\n        available = samples[max(0, i - window + 1):i + 1]\n        baseline.append(sum(available) / len(available))\n    return dict(baseline=baseline, residual=[x - b for x, b in zip(samples, baseline)])\n\n\ndef fit_decoder(train_x, train_y, test_x):\n    if not isinstance(train_x, list) or not train_x or not isinstance(test_x, list):\n        raise ValueError('Training and test inputs must be lists')\n    _values(train_x[0])\n    dimensions = len(train_x[0])\n    for row in train_x + test_x:\n        _values(row)\n        if len(row) != dimensions:\n            raise ValueError('Feature dimensions must agree')\n    if not isinstance(train_y, list) or len(train_y) != len(train_x) or any(type(y) is not int or y not in (-1, 1) for y in train_y) or set(train_y) != {-1, 1}:\n        raise ValueError('Training labels must include both -1 and +1')\n    means = {}\n    for label in (-1, 1):\n        rows = [row for row, y in zip(train_x, train_y) if y == label]\n        means[label] = [sum(row[j] for row in rows) / len(rows) for j in range(dimensions)]\n    weights = [p - n for p, n in zip(means[1], means[-1])]\n    bias = -0.5 * (sum(x * x for x in means[1]) - sum(x * x for x in means[-1]))\n    def predict(rows):\n        return [1 if sum(w * x for w, x in zip(weights, row)) + bias >= 0 else -1 for row in rows]\n    return dict(weights=weights, bias=bias, train_predictions=predict(train_x), test_predictions=predict(test_x))\n\n\ndef control_cursor(targets, gain, delay_steps, max_speed, dt):\n    _values(targets, allow_empty=True)\n    if not _number(gain) or gain < 0 or type(delay_steps) is not int or delay_steps < 0 or not _number(max_speed) or max_speed <= 0 or not _number(dt) or dt <= 0:\n        raise ValueError('Invalid controller parameters')\n    positions = [0.0]\n    commands = []\n    for t, target in enumerate(targets):\n        observed = positions[max(0, t - delay_steps)]\n        command = max(-max_speed, min(max_speed, gain * (target - observed)))\n        commands.append(command)\n        positions.append(positions[-1] + command * dt)\n    return dict(positions=positions, commands=commands)\n\n\ndef run_pipeline(data):\n    required = {'train_trials', 'train_labels', 'test_trials', 'window', 'multiplier', 'sample_rate_hz', 'hold_steps', 'gain', 'delay_steps', 'max_speed', 'dt'}\n    if not isinstance(data, dict) or not required.issubset(data) or type(data.get('hold_steps')) is not int or data['hold_steps'] < 1:\n        raise ValueError('A positive integer hold_steps is required')\n    def features(trials):\n        if not isinstance(trials, list):\n            raise ValueError('Trials must be a list')\n        result = []\n        for trial in trials:\n            if not isinstance(trial, list) or len(trial) != 2:\n                raise ValueError('Each trial must contain exactly two channels')\n            row = []\n            for channel in trial:\n                residual = remove_baseline(channel, data['window'])['residual']\n                row.append(len(detect_runs(residual, data['multiplier'], data['sample_rate_hz'])['events']))\n            result.append(row)\n        return result\n    train = features(data['train_trials'])\n    test = features(data['test_trials'])\n    decoder = fit_decoder(train, data['train_labels'], test)\n    targets = [float(label) for label in decoder['test_predictions'] for _ in range(data['hold_steps'])]\n    cursor = control_cursor(targets, data['gain'], data['delay_steps'], data['max_speed'], data['dt'])\n    return dict(train_features=train, test_features=test, weights=decoder['weights'], bias=decoder['bias'],\n                predictions=decoder['test_predictions'], targets=targets, positions=cursor['positions'], commands=cursor['commands'])\n",
+      "example": {
+        "args": [
+          {
+            "train_trials": [
+              [
+                [
+                  0,
+                  0,
+                  -9,
+                  0,
+                  0,
+                  0,
+                  0,
+                  -9,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  -9,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  -9,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  -9,
+                  0,
+                  0,
+                  0,
+                  0,
+                  -9,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            "train_labels": [
+              -1,
+              1
+            ],
+            "test_trials": [
+              [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  -9,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  -9,
+                  0,
+                  0,
+                  0,
+                  0,
+                  -9,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              [
+                [
+                  0,
+                  0,
+                  -9,
+                  0,
+                  0,
+                  0,
+                  0,
+                  -9,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  -9,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            "window": 4,
+            "multiplier": 1,
+            "sample_rate_hz": 1000,
+            "hold_steps": 2,
+            "gain": 5,
+            "delay_steps": 1,
+            "max_speed": 4,
+            "dt": 0.1
+          }
+        ],
+        "expected": {
+          "train_features": [
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "test_features": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "weights": [
+            -1.0,
+            1.0
+          ],
+          "bias": -0.0,
+          "predictions": [
+            1,
+            -1
+          ],
+          "targets": [
+            1.0,
+            1.0,
+            -1.0,
+            -1.0
+          ],
+          "positions": [
+            0.0,
+            0.4,
+            0.8,
+            0.4,
+            0.0
+          ],
+          "commands": [
+            4,
+            4,
+            -4,
+            -4
+          ]
+        }
+      },
       "checks": {
         "function": "run_pipeline",
         "preserveArgs": true,
@@ -3150,7 +4250,7 @@
         ],
         "cases": [
           {
-            "label": "Frozen training and held-out synthetic sessions",
+            "label": "Session 1: 80 ms delay",
             "args": [
               {
                 "train_trials": [
@@ -4543,7 +5643,7 @@
             }
           },
           {
-            "label": "Changed baseline drift and no observation delay",
+            "label": "Session 2: three times the drift, no delay",
             "args": [
               {
                 "train_trials": [
@@ -5936,7 +7036,7 @@
             }
           },
           {
-            "label": "Signal-poor test session and 150 ms delay",
+            "label": "Session 3: test trials without any spikes, 150 ms delay",
             "args": [
               {
                 "train_trials": [
@@ -7329,7 +8429,7 @@
             }
           },
           {
-            "label": "Invalid one-class training cannot silently produce a decoder",
+            "label": "Only one label in training",
             "args": [
               {
                 "train_trials": [
@@ -8428,10 +9528,20 @@
           }
         ]
       },
+      "look": {
+        "question": "Trial 3 is labeled -1, but the decoder says +1. Where in the chain does the error start?",
+        "answer": "In the trial itself. Both channels show two dips, so it lies exactly between the two groups. Its score is 0, the rule for ties says +1, and the cursor follows the wrong target. The detector counted correctly and the controller did its job. A safer system would not guess here. It would hold still. Session 3 shows the same problem in full: without any spikes every trial is a tie, and the cursor still moves."
+      },
+      "notShown": [
+        "All trials are made up. No person, animal or device was recorded.",
+        "Four test trials cannot show how well a decoder works.",
+        "The threshold uses a whole trial at once. So only the cursor part runs step by step, and the detection could not run live like this.",
+        "This is a learning exercise, not a medical device."
+      ],
       "modelMemo": {
-        "result": "The saved output exposes the feature counts, coefficients, predictions and complete cursor trajectory. A prediction error becomes the wrong cursor target even when the controller implements its recurrence correctly.",
-        "limitation": "A tiny synthetic split and an authored pulse generator cannot establish robustness to real recordings. Whole-trial threshold statistics use the complete trial, so the signal pipeline is batch processing; the cursor feedback loop does not make neural decoding online.",
-        "next": "Specify a new session generator, frozen evaluation protocol and failure criterion before testing. Separate channel dropout, changing pulse amplitude, drift and observation delay so an error can be traced to its cause."
+        "result": "In session 1 the decoder gets 3 of 4 test trials right. Trial 3 has two events on each channel, its score is 0, and the tie goes to +1. The cursor then follows the wrong target for 20 steps.",
+        "limitation": "The trials come from a formula, and there are only four for testing. The threshold uses the whole trial at once, so this detection could not run live.",
+        "next": "Add a rule that holds the cursor still when the score is close to 0. Then test it on new sessions with weaker pulses, and count wrong moves and missed moves separately."
       },
       "sources": [
         {
@@ -8449,9 +9559,13 @@
         {
           "title": "scikit-learn: keeping training and test information separate",
           "url": "https://scikit-learn.org/stable/common_pitfalls.html#data-leakage"
+        },
+        {
+          "title": "Marathe and Taylor (2015): processing delays and speed scaling in cursor control",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26170261/"
         }
       ],
-      "provenance": "Original deterministic two-channel trials generated by signal() and pipeline_input() in this builder. Four training trials and four held-out trials; labels are design annotations, not biological intentions.",
+      "provenance": "Computed for this course from a formula: slope, small sine wave and pulses for every channel. No person, animal or device was recorded.",
       "preview": {
         "kind": "pipeline",
         "example": {
@@ -9552,13 +10666,13 @@
           -1,
           1
         ],
-        "units": "µV samples → candidate counts → arbitrary cursor units"
+        "units": "µV samples → event counts → cursor units"
       },
       "review": {
         "status": "pending",
         "reviewer": null,
         "reviewedOn": null,
-        "authorCheckedOn": "2026-09-07"
+        "authorCheckedOn": "2026-12-24"
       },
       "inputSha256": "a245f98268afeb446a57d5af3c2640c89b5adeb74f0228383d319a7b0681c76c"
     }
