@@ -549,23 +549,22 @@ function neuroTrackRows(pg, modules = neuroModules(), headers = true) {
   return modules
     .map(module => {
       const mp = neuroModuleProgress(module);
-      const head = headers
-        ? `<button class="neuro-trackmod" type="button" data-module="${esc(module.id)}">
-        <span class="neuro-trackmod-num mono">Module ${module.index}</span>
-        <span class="neuro-trackmod-title">${esc(module.title)}</span>
-        <span class="neuro-trackmod-stat mono">${mp.done}/${mp.total} &rarr;</span>
-      </button>`
-        : '';
-      return (
-        head +
+      const rows =
         module.steps
           .map(step => {
             const ms = msByUnit[step.id];
             return neuroTrackUnitRow(step, pg) + (ms ? neuroTrackMilestoneRow(ms, pg) : '');
           })
-          .join('') +
-        neuroTrackCheckpointRow(module)
-      );
+          .join('') + neuroTrackCheckpointRow(module);
+      // The whole course is a long list, so only the module under way stands open.
+      return headers
+        ? `<details class="neuro-trackgroup" ${module.steps.some(step => step.id === pg.next?.id) ? 'open' : ''}>
+        <summary class="neuro-trackmod">
+          <span class="neuro-trackmod-num mono">Module ${module.index}</span>
+          <span class="neuro-trackmod-title">${esc(module.title)}</span>
+          <span class="neuro-trackmod-stat mono">${mp.done}/${mp.total} <i aria-hidden="true">&darr;</i></span>
+        </summary>${rows}</details>`
+        : rows;
     })
     .join('');
 }

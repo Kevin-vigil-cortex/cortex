@@ -4427,6 +4427,14 @@ button.neuro-trackms.open:hover { background: var(--ne-surface); }
 .neuro-trackmod-stat { font-size: 11px; color: var(--ne-meta); }
 .neuro-trackmod:hover .neuro-trackmod-stat, .neuro-trackmod:focus-visible .neuro-trackmod-stat { color: var(--ne-text); }
 .neuro-trackmod + .neuro-trackrow, .neuro-page .neuro-trackmod + .neuro-rows { margin-top: 0; }
+.neuro-trackgroup > .neuro-trackmod { margin-top: 0; padding: 20px 2px 16px; border-bottom-color: var(--ne-line); list-style: none; }
+.neuro-trackgroup > .neuro-trackmod::-webkit-details-marker { display: none; }
+.neuro-trackgroup > .neuro-trackmod:hover { border-bottom-color: var(--ne-text); }
+.neuro-trackgroup > .neuro-trackmod:focus-visible { outline: 2px solid var(--ne-text); outline-offset: 2px; }
+.neuro-trackgroup > .neuro-trackmod i { display: inline-block; margin-left: 8px; font-style: normal; transition: transform .16s ease; }
+.neuro-trackgroup[open] > .neuro-trackmod { border-bottom-color: var(--ne-text); }
+.neuro-trackgroup[open] > .neuro-trackmod i { transform: rotate(180deg); }
+.neuro-trackgroup[open] + .neuro-trackgroup { margin-top: 18px; }
 /* the same line above a group of exercises or labs is a plain heading, not a link */
 .neuro-page h2.neuro-trackmod, .neuro-page h3.neuro-trackmod { margin-bottom: 0; font: inherit; cursor: default; }
 #nesimlib { margin-top: 28px; }

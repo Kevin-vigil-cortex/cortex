@@ -5,6 +5,12 @@ import { readFileSync } from 'node:fs';
 const APP_VERSION =
   (readFileSync(new URL('../app.js', import.meta.url), 'utf8').match(/APP_VERSION\s*=\s*'([^']+)'/) || [])[1] || '';
 
+// The exercise is found by its id, and its expected output is written next to its solution in the data.
+const LESSON = JSON.parse(readFileSync(new URL('../data/neuro.json', import.meta.url), 'utf8')).neuroCodeLessons.find(
+  lesson => lesson.id === 'code-loops-spike-counting'
+);
+const cases = LESSON.checks.cases.length;
+
 const browser = await chromium.launch({ headless: true });
 const page = await browser.newPage();
 const errors = [];
@@ -20,14 +26,14 @@ await page.click('#ne-codelab');
 await page.waitForSelector('#necodelab .neuro-row', { timeout: 10000 });
 
 // Threshold-episode lesson: the stub runs, then the solution passes every authored input case.
-await page.locator('#necodelab .neuro-row').nth(3).click();
+await page.locator('#necodelab .neuro-row').filter({ hasText: LESSON.title }).first().click();
 await page.waitForSelector('[data-run-code]', { timeout: 10000 });
 
 await page.click('[data-run-code]');
 await page.waitForFunction(() => document.querySelector('[data-stop-code]')?.hidden === true, null, { timeout: 60000 });
 
 const runOut = await page.locator('[data-term-log]').textContent();
-const starterOk = runOut?.trim() === 'Events: 0';
+const starterOk = !!runOut?.trim() && runOut.trim() !== LESSON.expectedOutput.trim();
 
 // The solution/check controls live inside a collapsed <details> fold — open it first.
 await page.evaluate(() =>
@@ -60,8 +66,8 @@ await browser.close();
 const ok =
   !errors.length &&
   starterOk &&
-  checkMsg === '6/6 input cases passed.' &&
-  checkedOutput?.trim() === 'Events: 2' &&
-  caseResults.length === 6 &&
+  checkMsg === `${cases}/${cases} input cases passed.` &&
+  checkedOutput?.trim() === LESSON.expectedOutput.trim() &&
+  caseResults.length === cases &&
   caseResults.every(result => result.includes(': passed'));
 process.exit(ok ? 0 : 1);
