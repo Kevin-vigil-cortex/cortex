@@ -633,6 +633,14 @@ test('2: the first failed case is open, with its call and one sentence that name
     rows.join(' | ')
   );
   assert.ok(rows.some(text => /^sample_counts8nobody asked for itdifferent$/.test(text)));
+  assert.deepEqual(
+    rows.slice(0, 2).map(text => /different$/.test(text)),
+    [true, true],
+    'What differs comes first'
+  );
+  // Equal numbers in round brackets: only Python's own text shows the difference.
+  await checked(h, swap('above_indices=indices', 'above_indices=tuple(indices)'));
+  assert.match(h.text('.nx-case-help'), /'above_indices': \(3, 5, 6, 9, 10, 13, 16, 19\)/);
   // Cases that should stop with an error say how, and Python that never reached the function says where.
   await checked(h, swap('or sample_rate_hz <= 0', ''));
   assert.match(h.text('.nx-case-help > b'), /case 6: A sample rate of 0/);
@@ -830,21 +838,21 @@ test('6: results are pictures and tables, and the raw data is folded away', asyn
       ['Their positions', '3, 5, 6, 9, 10, 13, 16, 19'],
     ],
     'spike-detector': [
-      ['1', '28', '14 ms', '-82.6 µV', '1 sample, 0.5 ms'],
-      ['2', '71', '35.5 ms', '-93 µV', '2 samples, 1 ms'],
-      ['3', '163', '81.5 ms', '-87.4 µV', '2 samples, 1 ms'],
-      ['4', '209', '104.5 ms', '-71.8 µV', '1 sample, 0.5 ms'],
+      ['Event 1', '28', '14 ms', '-82.6 µV', '1 sample, 0.5 ms'],
+      ['Event 2', '71', '35.5 ms', '-93 µV', '2 samples, 1 ms'],
+      ['Event 3', '163', '81.5 ms', '-87.4 µV', '2 samples, 1 ms'],
+      ['Event 4', '209', '104.5 ms', '-71.8 µV', '1 sample, 0.5 ms'],
     ],
     'noise-smoother': [
-      ['1', '0 µV', '0 µV', '0 µV'],
-      ['5', '11.3 µV', '7.4 µV', '0.3 µV'],
-      ['15', '14.3 µV', '3.9 µV', '1.1 µV'],
+      ['Window 1', '0 µV', '0 µV', '0 µV'],
+      ['Window 5', '11.3 µV', '7.4 µV', '0.3 µV'],
+      ['Window 15', '14.3 µV', '3.9 µV', '1.1 µV'],
     ],
     'leftright-decoder': [
-      ['A', '(4, 2)', '-5.33', '-1', '-1', 'right'],
-      ['B', '(2, 4)', '5.33', '+1', '+1', 'right'],
-      ['C', '(3, 3)', '0', '+1', '-1', 'wrong, exactly on the line'],
-      ['D', '(5, 1)', '-10.67', '-1', '-1', 'right'],
+      ['Point A', '(4, 2)', '-5.33', '-1', '-1', 'right'],
+      ['Point B', '(2, 4)', '5.33', '+1', '+1', 'right'],
+      ['Point C', '(3, 3)', '0', '+1', '-1', 'wrong, exactly on the line'],
+      ['Point D', '(5, 1)', '-10.67', '-1', '-1', 'right'],
     ],
     'cursor-simulator': [
       ['No delay', '0 %', '0.41 s', '0 %', '0.48 s'],
@@ -852,10 +860,10 @@ test('6: results are pictures and tables, and the raw data is folded away', asyn
       ['150 ms delay', '37 %', 'not before the next jump', '21 %', 'not before the end'],
     ],
     'closed-loop-capstone': [
-      ['1', '3 and 1', '-4', '-1', '-1', 'right'],
-      ['2', '1 and 3', '4', '+1', '+1', 'right'],
-      ['3', '2 and 2', '0', '+1', '-1', 'wrong, exactly on the line'],
-      ['4', '1 and 3', '4', '+1', '+1', 'right'],
+      ['Trial 1', '3 and 1', '-4', '-1', '-1', 'right'],
+      ['Trial 2', '1 and 3', '4', '+1', '+1', 'right'],
+      ['Trial 3', '2 and 2', '0', '+1', '-1', 'wrong, exactly on the line'],
+      ['Trial 4', '1 and 3', '4', '+1', '+1', 'right'],
     ],
   };
   for (const p of projects) {
@@ -880,6 +888,23 @@ test('6: results are pictures and tables, and the raw data is folded away', asyn
     'One ring for the wrong point'
   );
   assert.equal(h.w.document.querySelectorAll('.nx-finding tr.is-off').length, 1);
+  // The name of a point never stands on another point, in the wide and in the narrow picture.
+  for (const id of ['leftright-decoder', 'closed-loop-capstone']) {
+    await h.open(id);
+    for (const svg of figures()[0].querySelectorAll('.neuro-series-plot svg')) {
+      const number = (node, key) => Number(node.getAttribute(key)),
+        spots = [...svg.querySelectorAll('.nx-point > :is(circle, rect):not(.nx-point-ring)')].map(node =>
+          node.tagName === 'rect'
+            ? [number(node, 'x') + 5.5, number(node, 'y') + 5.5]
+            : [number(node, 'cx'), number(node, 'cy')]
+        ),
+        names = [...svg.querySelectorAll('.nx-point text')].map(node => [number(node, 'x'), number(node, 'y') - 5]);
+      assert.equal(names.length, 4);
+      for (const [nx, ny] of names)
+        for (const [cx, cy] of spots)
+          assert.ok(Math.abs(nx - cx) >= 10 || Math.abs(ny - cy) >= 11, `${id} ${nx} ${ny}`);
+    }
+  }
   // A class of these pictures that another part of the site styles can hide them. That happened once.
   const css = fs.readFileSync('styles.css', 'utf8'),
     from = css.indexOf('MIDNIGHT — Neuroengineering, the project pages'),

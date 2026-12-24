@@ -6841,7 +6841,8 @@ main.nx-bench > :is(.connect-context, .connect-return) { max-width: 1180px; marg
 .nx-project .nx-case-help > :is(.nx-table, .nx-returns) { margin-top: 14px; }
 .nx-project .nx-table :is(th, td) { font-variant-numeric: tabular-nums; overflow-wrap: break-word; }
 .nx-project .neuro-series > p:last-child { padding-bottom: 16px; }
-.nx-project .nx-table tr.is-off > * { background: rgba(255, 138, 147, .07); color: var(--nx-text); }
+.nx-project .nx-table tr.is-off { background: rgba(255, 138, 147, .07); }
+.nx-project .nx-table tr.is-off > * { color: var(--nx-text); }
 .nx-project .nx-table tr.is-off > td:last-child { color: var(--red); }
 /* A result scrolls into view with its first lines, clear of the bar at the top. */
 #project-result h2,
@@ -6849,7 +6850,7 @@ main.nx-bench > :is(.connect-context, .connect-return) { max-width: 1180px; marg
 #project-take h2,
 #project-prediction,
 .nx-project .nx-editor-win,
-.nx-project .nx-memo .neuro-input { scroll-margin: 110px 0 240px; }
+.nx-project .nx-memo .neuro-input { scroll-margin: 128px 0 240px; }
 #project-result h2:focus,
 #project-help p:focus,
 #project-take h2:focus,

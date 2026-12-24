@@ -390,15 +390,33 @@ function projectPoints({ title, description, source, points, weights, bias, xLab
     const x = value => L + ((value - x0) / (x1 - x0)) * (R - 10 - L),
       clip = `neuro-fig-clip-${++neuroFigureCount}`,
       seen = {};
-    const marks = points.map(point => {
-      const at = `${point.x},${point.y}`,
-        // Points in the same place are drawn side by side.
-        cx = x(point.x) + 17 * (seen[at] = (seen[at] ?? -1) + 1),
-        cy = y(point.y),
+    const spots = points.map(point => {
+      const at = `${point.x},${point.y}`;
+      // Points in the same place are drawn side by side.
+      seen[at] = (seen[at] ?? -1) + 1;
+      return [x(point.x) + 17 * seen[at], y(point.y), point.wrong ? 12 : 6];
+    });
+    // The name of a point stands above it, or on another side if a point is in the way there.
+    const nameAt = ([cx, cy, reach]) => {
+      const sides = [
+        [cx, cy - reach - 10],
+        [cx + reach + 9, cy],
+        [cx - reach - 9, cy],
+        [cx, cy + reach + 10],
+      ];
+      return (
+        sides.find(([nx, ny]) =>
+          spots.every(([ox, oy, r]) => Math.abs(ox - nx) >= r + 5 || Math.abs(oy - ny) >= r + 6)
+        ) || sides[0]
+      );
+    };
+    const marks = points.map((point, i) => {
+      const [cx, cy] = spots[i],
+        [nx, ny] = nameAt(spots[i]),
         shape = point.held
           ? `<rect x="${cx - 5.5}" y="${cy - 5.5}" width="11" height="11"`
           : `<circle cx="${cx}" cy="${cy}" r="6"`;
-      return `<g class="nx-point is-${point.label > 0 ? 'plus' : 'minus'}${point.wrong ? ' is-wrong' : ''}">${point.wrong ? `<circle class="nx-point-ring" cx="${cx}" cy="${cy}" r="12"/>` : ''}${shape}/><title>${esc(`${point.held ? 'Held-out' : 'Training'} point ${point.name || ''} (${neuroNumber(point.x)}, ${neuroNumber(point.y)}), label ${point.label > 0 ? '+1' : '-1'}${point.wrong ? ', predicted wrongly' : ''}`)}</title>${point.name ? `<text class="neuro-fig-text" font-size="13" x="${cx}" y="${cy - (point.wrong ? 17 : 12)}" text-anchor="middle">${esc(point.name)}</text>` : ''}</g>`;
+      return `<g class="nx-point is-${point.label > 0 ? 'plus' : 'minus'}${point.wrong ? ' is-wrong' : ''}">${point.wrong ? `<circle class="nx-point-ring" cx="${cx}" cy="${cy}" r="12"/>` : ''}${shape}/><title>${esc(`${point.held ? 'Held-out' : 'Training'} point ${point.name || ''} (${neuroNumber(point.x)}, ${neuroNumber(point.y)}), label ${point.label > 0 ? '+1' : '-1'}${point.wrong ? ', predicted wrongly' : ''}`)}</title>${point.name ? `<text class="neuro-fig-text" font-size="13" x="${nx}" y="${ny + 5}" text-anchor="middle">${esc(point.name)}</text>` : ''}</g>`;
     });
     return `<svg viewBox="0 0 ${W} 245" role="img" aria-label="${esc(title)}: ${esc(xLabel)} against ${esc(yLabel)}">
       <title>${esc(title)}</title><desc>${esc(description)}</desc>
@@ -485,7 +503,7 @@ const PROJECT_FINDINGS = {
           }),
           head: ['Event', 'Position', 'Time', 'Amplitude', 'Width'],
           rows: value.events.map((event, i) => [
-            String(i + 1),
+            `Event ${i + 1}`,
             projectCell(event?.index),
             `${projectCell((1000 * event?.index) / rate)} ms`,
             `${projectCell(event?.amplitude)} ${units}`,
@@ -529,7 +547,7 @@ const PROJECT_FINDINGS = {
         }),
         head: ['Window', 'Depth of the first pulse', 'False bump after it', 'Drift left at the end'],
         rows: same.map(({ args, value: { residual } }) => [
-          String(args[1]),
+          `Window ${args[1]}`,
           `${neuroNumber((-Math.min(...residual.slice(0, 20))).toFixed(1))} ${units}`,
           `${neuroNumber(Math.max(...residual.slice(dip + 1, dip + 17)).toFixed(1))} ${units}`,
           `${neuroNumber(mean(residual.slice(-10)).toFixed(1))} ${units}`,
@@ -568,7 +586,7 @@ const PROJECT_FINDINGS = {
         }),
         head: ['Point', 'Features', 'Score', 'Your prediction', 'Label', 'Result'],
         rows: held.map(point => [
-          point.name,
+          `Point ${point.name}`,
           `(${point.x}, ${point.y})`,
           neuroNumber(point.score.toFixed(2)),
           projectSigned(point.called),
@@ -665,7 +683,7 @@ const PROJECT_FINDINGS = {
         }),
         head: ['Test trial', 'Events on channel 1 and 2', 'Score', 'Your prediction', 'Label', 'Result'],
         rows: held.map(point => [
-          point.name,
+          `Trial ${point.name}`,
           `${point.x} and ${point.y}`,
           neuroNumber(point.score.toFixed(2)),
           projectSigned(point.called),
@@ -1307,32 +1325,35 @@ const projectOutput = result =>
     : '';
 // One case, opened: the call, a sentence on what went wrong, and both results next to each other.
 function projectCaseMarkup(p, spec, item, draft, title) {
-  const both =
-      Object.hasOwn(item, 'value') &&
-      projectKind(item.value) === 'a dictionary' &&
-      projectKind(spec.expected) === 'a dictionary',
-    keys = both ? [...new Set([...Object.keys(spec.expected), ...Object.keys(item.value)])] : [],
-    off = keys.flatMap((key, i) =>
-      Object.hasOwn(spec.expected, key) &&
-      Object.hasOwn(item.value, key) &&
-      !projectDifference(spec.expected[key], item.value[key])
-        ? []
-        : [i]
-    ),
+  const has = Object.hasOwn(item, 'value'),
+    // Equal values that still do not pass: round brackets or a changed input. Only Python's own text shows that.
+    same = has && !item.passed && !projectDifference(spec.expected, item.value),
+    both = has && !same && [item.value, spec.expected].every(value => projectKind(value) === 'a dictionary'),
     cell = (from, key, none) => (Object.hasOwn(from, key) ? projectShort(from[key], 40) : none);
-  const table = both
-    ? projectTable(
-        title,
-        ['Key', 'Your function returned', 'Expected', 'Result'],
-        keys.map((key, i) => [
-          key,
-          cell(item.value, key, 'missing'),
-          cell(spec.expected, key, 'nobody asked for it'),
-          off.includes(i) ? 'different' : 'right',
-        ]),
-        off
-      )
-    : `<dl class="nx-terms nx-returns"><dt>Your function returned</dt><dd>${esc(Object.hasOwn(item, 'value') ? projectShort(item.value, 200) : item.actual.slice(0, 300))}</dd><dt>Expected</dt><dd>${esc(spec.raises ? `raise ${spec.raises}("…")` : projectShort(spec.expected, 200))}</dd></dl>`;
+  let table;
+  if (both) {
+    // The keys that differ come first.
+    const keys = [...new Set([...Object.keys(spec.expected), ...Object.keys(item.value)])],
+      right = keys.filter(
+        key =>
+          Object.hasOwn(spec.expected, key) &&
+          Object.hasOwn(item.value, key) &&
+          !projectDifference(spec.expected[key], item.value[key])
+      ),
+      off = keys.filter(key => !right.includes(key));
+    table = projectTable(
+      title,
+      ['Key', 'Your function returned', 'Expected', 'Result'],
+      [...off, ...right].map(key => [
+        key,
+        cell(item.value, key, 'missing'),
+        cell(spec.expected, key, 'nobody asked for it'),
+        off.includes(key) ? 'different' : 'right',
+      ]),
+      off.map((_, i) => i)
+    );
+  } else
+    table = `<dl class="nx-terms nx-returns"><dt>Your function returned</dt><dd>${esc(has && !same ? projectShort(item.value, 200) : item.actual.slice(0, 300))}</dd><dt>Expected</dt><dd>${esc(spec.raises ? `raise ${spec.raises}("…")` : projectShort(spec.expected, 200))}</dd></dl>`;
   return `<div class="nx-case-help${item.passed ? ' is-right' : ''}"><b>${esc(title)}</b>${item.passed ? '' : `<p>${esc(projectCaseSay(item, spec, draft))}</p>`}
     <pre class="nx-call">${esc(projectCall(p, spec.args))}</pre>${table}</div>`;
 }
