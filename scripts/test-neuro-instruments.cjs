@@ -290,6 +290,85 @@ assert.equal(new Set(labs.map(item => item.id)).size, labs.length, 'Lab ids are 
   assert.match(spec.done, /one output: 9 \/ 5 = 1\.8/);
 }
 
+/* ---------- The brain: a neuron, two inputs, a tuned cell, an electrode and a map ---------- */
+{
+  const membrane = bench('neuroBenchMembrane'),
+    same = bench('neuroBenchSameRates'),
+    heard = bench('neuroBenchHeard'),
+    near = (a, b, size, label) => assert.ok(Math.abs(a - b) <= size, `${label}: ${a} vs ${b}`);
+  const drive = lab('sim-brain-threshold'),
+    cell = drive.instrument.cell,
+    run100 = mv => membrane({ ...cell, dt: drive.instrument.dt, steps: drive.instrument.steps, drive: mv });
+  drive.series.values.forEach((value, n) => near(run100(10).volts[n], value, 0.0051, 'Plotted voltage ' + n));
+  assert.deepEqual([run100(10).settle, run100(10).spikes.length], [-60, 0], 'A drive of 10 mV levels off at -60 mV');
+  assert.deepEqual([run100(20).spikes.length, run100(40).spikes.length], [5, 12], '12 spikes in 100 ms instead of 5');
+  assert.match(drive.choices[drive.bestAnswerIndex].label, /12 spikes in 100 ms instead of 5/);
+  for (let mv = drive.instrument.drive.min; mv <= drive.instrument.drive.max; mv++)
+    assert.equal(run100(mv).spikes.length > 0, mv >= 16, 'It fires from 16 mV on: ' + mv);
+  assert.equal(run100(15).settle, cell.threshold, 'At 15 mV it closes in on the threshold');
+  assert.match(drive.scenario, /rests at -70 mV and fires at -55 mV.*restarts at -75 mV and is held there for 2 ms/);
+  assert.deepEqual([cell.rest, cell.threshold, cell.reset, cell.hold], [-70, -55, -75, 2]);
+
+  const pair = lab('sim-brain-coincidence'),
+    spec = pair.instrument,
+    apart = gap =>
+      membrane({
+        ...spec.cell,
+        dt: spec.dt,
+        steps: spec.steps,
+        kicks: [0, gap].map(late => ({ step: spec.first + late, size: spec.kick })),
+      });
+  pair.series.values.forEach((value, n) => near(apart(20).volts[n], value, 0.0051, 'Plotted voltage ' + n));
+  for (let gap = spec.gap.min; gap <= spec.gap.max; gap++)
+    assert.equal(apart(gap).spikes.length, gap <= 6 ? 1 : 0, 'Fires up to a gap of 6 ms: ' + gap);
+  const miss = spec.cell.threshold - apart(7).peak;
+  assert.ok(miss > 0 && miss < 0.3, 'At 7 ms it comes within 0.3 mV');
+
+  const tuned = lab('sim-brain-tuning').instrument,
+    rate = bench('neuroBenchTuned');
+  near(rate(tuned.cells[0], 45), 30.6, 0.05, 'Cell A at 45 degrees');
+  assert.equal(rate(tuned.cells[0], 90), 35);
+  assert.deepEqual(plain(same([tuned.cells[0]], 45, 15)), [45, 135], 'One cell leaves two directions');
+  const angles = Array.from({ length: 24 }, (_, i) => i * 15);
+  assert.deepEqual(
+    angles.filter(angle => same([tuned.cells[0]], angle, 15).length !== 2),
+    [90, 270],
+    'Only the top and the bottom of the curve belong to one direction'
+  );
+  assert.ok(
+    angles.every(angle => same(tuned.cells, angle, 15).length === 1),
+    'Two cells always leave one direction'
+  );
+
+  const tip = lab('sim-brain-electrode').instrument,
+    at = depth =>
+      heard(tip, depth)
+        .map((cell, i) => (cell.heard ? tip.cells[i].name : ''))
+        .join('');
+  assert.deepEqual([at(60), at(100), at(140)], ['A', 'AB', 'B'], 'A shift of 40 micrometers loses one of two cells');
+  for (let depth = tip.tip.min; depth <= tip.tip.max; depth += tip.tip.step)
+    assert.equal(at(depth) === 'C', depth >= 180 && depth <= 260, 'Only cell C from 180 to 260: ' + depth);
+  near(tip.full / (1 + (25 / tip.reach) ** 2), 100, 1e-9, 'Half the size at 25 micrometers');
+
+  const map = lab('sim-brain-map').instrument;
+  assert.equal(map.spots.length, 6);
+  assert.match(map.spots[map.goal[0][2] - 1].name, /^Touch strip/);
+  assert.ok(fs.existsSync(map.src), 'The picture is part of the site');
+
+  // A trace made of two waves gives back exactly those two, at their own sizes.
+  const waves = bench('neuroBenchWaves'),
+    probe = bench('neuroBenchProbe'),
+    trace = waves(
+      [
+        { hz: 10, size: 20, turn: 0.1 },
+        { hz: 60, size: 14, turn: 0.6 },
+      ],
+      250,
+      1
+    );
+  for (let hz = 2; hz <= 70; hz += 2) near(probe(trace, 250, hz), { 10: 20, 60: 14 }[hz] || 0, 1e-6, hz + ' Hz');
+}
+
 /* ---------- Steering by hand: the view is the position `delay` seconds ago ---------- */
 {
   const seen = bench('neuroBenchSeen'),

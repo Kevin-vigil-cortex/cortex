@@ -132,7 +132,7 @@ function neuroModuleProgress(module) {
   return { done, total: module.steps.length, next };
 }
 const neuroCount = n =>
-  ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'][n] || String(n);
+  ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'][n] || String(n);
 function neuroAboutLine() {
   return '<p class="neuro-about-line"><a href="/neuro?view=about" data-neuro-about>About this course</a> &middot; how it was written and reviewed</p>';
 }
@@ -671,7 +671,7 @@ async function renderNeuroEngineering(options = {}) {
           ? `<div class="nx-track">
         <div class="nx-track-head" data-reveal>
           <span class="neuro-section-label">The track</span>
-          <h2>From raw samples <em>to a closed loop.</em></h2>
+          <h2>From a single neuron <em>to a closed loop.</em></h2>
           <p>${neuroCount(modules.length)} modules follow one workflow, ending in a closed-loop toy BCI. No account, no paywall.</p>
         </div>
         <div class="nx-modules" data-reveal>${modules
@@ -822,11 +822,13 @@ function renderNeuroModule(moduleId) {
 }
 
 /* ---------- module checkpoints ----------
-   A mixed review at the end of a module: six questions drawn from the module's units, at least
-   one from every unit, in a new mix on each attempt. The first answer to each question
-   counts and five right passes. Only ids, option orders and answers are saved. The questions
-   themselves are read from the course, so an attempt is redrawn if one of them no longer exists. */
-const NEURO_CHECKPOINT = { questions: 6, pass: 5 };
+   A mixed review at the end of a module: ten questions drawn from the module's units, two from
+   every unit, in a new mix on each attempt. The first answer to each question counts and eight
+   right passes. Only ids, option orders and answers are saved. The questions themselves are read
+   from the course, so an attempt is redrawn if one of them no longer exists. Results from before
+   December 2026 are out of six; `total` says what a saved best is out of. */
+const NEURO_CHECKPOINT = { questions: 10, pass: 8 };
+const neuroCheckpointBest = saved => `${saved.best}/${saved.total || 6}`;
 function neuroCheckpointPool(module) {
   return module.steps.flatMap(step =>
     // A unit's own checkpoint questions are new to the student. Its quick checks stand in until it has some.
@@ -845,17 +847,17 @@ function neuroShuffled(list) {
   }
   return out;
 }
-// One question from every unit first, then more until the count is reached. Questions from the
-// previous attempt rank last, so a retake is mostly new.
+// One question from every unit, then a second from every unit, until the count is reached.
+// Questions from the previous attempt rank last, so a retake is mostly new.
 function neuroCheckpointDraw(module, previous = []) {
   const repeat = question => (previous.includes(question.id) ? 1 : 0),
     ranked = neuroShuffled(neuroCheckpointPool(module)).sort((a, b) => repeat(a) - repeat(b)),
     picked = [];
-  for (const step of module.steps) {
-    const question = ranked.find(item => item.stepId === step.id);
-    if (question) picked.push(question);
-  }
-  for (const question of ranked) if (!picked.includes(question)) picked.push(question);
+  while (picked.length < Math.min(NEURO_CHECKPOINT.questions, ranked.length))
+    for (const step of module.steps) {
+      const question = ranked.find(item => item.stepId === step.id && !picked.includes(item));
+      if (question) picked.push(question);
+    }
   const chosen = neuroShuffled(picked.slice(0, NEURO_CHECKPOINT.questions));
   return {
     ids: chosen.map(question => question.id),
@@ -873,6 +875,7 @@ function neuroValidCheckpoint(record) {
     object(record) &&
     whole(record.attempts) &&
     whole(record.best) &&
+    (record.total == null || whole(record.total)) &&
     (record.passedAt == null || Number.isFinite(record.passedAt)) &&
     ids(record.last) &&
     (run == null ||
@@ -929,7 +932,8 @@ function neuroCheckpointChoose(module, questionId, choice) {
   if (score.answered === score.questions.length) {
     run.finishedAt = Date.now();
     record.attempts += 1;
-    record.best = Math.max(record.best, score.right);
+    record.best = record.total === score.questions.length ? Math.max(record.best, score.right) : score.right;
+    record.total = score.questions.length;
     record.last = [...run.ids];
     if (score.right >= NEURO_CHECKPOINT.pass) record.passedAt ||= run.finishedAt;
   }
@@ -946,9 +950,9 @@ function neuroTrackCheckpointRow(module) {
   const saved = neuroCheckpointSaved(module),
     total = Math.min(NEURO_CHECKPOINT.questions, neuroCheckpointPool(module).length),
     sub = saved?.passedAt
-      ? `Passed &middot; best ${saved.best}/${total}`
+      ? `Passed &middot; best ${neuroCheckpointBest(saved)}`
       : saved?.attempts
-        ? `Best ${saved.best}/${total} &middot; try a new mix &rarr;`
+        ? `Best ${neuroCheckpointBest(saved)} &middot; try a new mix &rarr;`
         : saved?.current && Object.keys(saved.current.answers).length
           ? 'Continue &rarr;'
           : `${total} mixed questions &rarr;`;
@@ -1027,7 +1031,7 @@ function renderNeuroCheckpoint(moduleId) {
             : ''
         }
       </section>`;
-    body.innerHTML = `<p class="neuro-unit-meta mono" id="necpmeta" role="status">${run.finishedAt ? `Attempt ${record.attempts} finished` : `${score.answered} of ${total} answered`}${record.passedAt ? ' &middot; passed' : record.attempts ? ` &middot; best so far ${record.best}/${total}` : ''}</p>
+    body.innerHTML = `<p class="neuro-unit-meta mono" id="necpmeta" role="status">${run.finishedAt ? `Attempt ${record.attempts} finished` : `${score.answered} of ${total} answered`}${record.passedAt ? ' &middot; passed' : record.attempts ? ` &middot; best so far ${neuroCheckpointBest(record)}` : ''}</p>
       <div id="necpquestions">${score.questions.map(block).join('')}</div>${result}`;
     body.querySelectorAll('[data-cp-choice]').forEach(button => {
       const n = Number(button.closest('[data-q]').dataset.q);
@@ -1092,7 +1096,7 @@ async function renderNeuroAbout() {
     <h1 class="neuro-h1">About this course.</h1>
     <p class="neuro-lede">A free introduction to how brain&ndash;computer interfaces work, built around one question: how does measured neural activity become an action?</p>
     <h2>How it works</h2>
-    <p>${modules.length} modules, ${steps.length} units. Each unit pairs a short lesson with recall prompts, quick checks, a Python exercise and a decision lab. Each module ends with a checkpoint: a mixed review drawn from its units&rsquo; questions, in a new mix on every attempt. Six practitioner projects ask you to build one piece of the pipeline, check it against several inputs and write a short engineering memo.</p>
+    <p>${modules.length} modules, ${steps.length} units. Each unit pairs a short lesson with recall prompts, quick checks, a Python exercise and a decision lab. Each module ends with a checkpoint: questions you have not met in its units, in a new mix on every attempt. Six practitioner projects ask you to build one piece of the pipeline, check it against several inputs and write a short engineering memo.</p>
     <p>Python runs in your browser, in a separate worker, using Pyodide. The first run downloads the runtime. The unit exercises and the projects use only the Python standard library: plain lists and loops. ${numpyCount ? `${numpyCount} optional intermediate exercises redo the same computations with NumPy, which the runtime loads only for them.` : ''}</p>
     <h2>Review status</h2>
     <p>The course is written and maintained by Cortex Medical Academy. ${revised} of ${steps.length} units have been revised line by line against the sources they cite.${revised < steps.length ? ' The rest are first drafts being rewritten to the same standard.' : ''} No independent subject-matter expert has reviewed the course yet. When one does, this page will say who and when.</p>
@@ -3614,7 +3618,7 @@ function neuroOpened(step) {
     cards.push({
       tag: `Module ${module.index} complete`,
       title: 'Take the checkpoint',
-      text: `Six mixed questions from ${module.title}. Five right is a pass.`,
+      text: `${neuroCount(Math.min(NEURO_CHECKPOINT.questions, neuroCheckpointPool(module).length))} mixed questions from ${module.title}. ${neuroCount(NEURO_CHECKPOINT.pass)} right is a pass.`,
       go: () => renderNeuroCheckpoint(module.id),
     });
   return cards;

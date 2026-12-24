@@ -1,0 +1,390 @@
+/* What a reader of the Neuroengineering course can do besides moving forward: play with an instrument
+ * inside a lesson, look terms up, go back to a finished stage, take a rewritten unit again without
+ * losing the old answers, learn Python from the first line, and read an error in plain words.
+ * The pages run in jsdom with a small course made for this test, so new lessons do not change it. */
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const { JSDOM } = require('jsdom');
+
+const LIVE = JSON.parse(fs.readFileSync('data/neuro.json'));
+const copy = value => JSON.parse(JSON.stringify(value));
+const squash = node => node.textContent.replace(/\s+/g, ' ').trim();
+const esc = value =>
+  String(value ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('"', '&quot;');
+
+const SWEEP = {
+  kind: 'sweep',
+  gate: 'open',
+  title: 'Which waves are in this trace?',
+  unit: 'µV',
+  rateHz: 250,
+  seconds: 1,
+  frequency: { value: 2, min: 2, max: 70, step: 2 },
+  parts: [
+    { hz: 10, size: 20, turn: 0.1 },
+    { hz: 60, size: 14, turn: 0.6 },
+  ],
+  explore: 'Move the test wave.',
+  task: 'Find the wave above 40 Hz.',
+  goal: [['hz', '>=', 60]],
+  done: 'That is mains hum.',
+};
+const liveFigure = id => ({ kind: 'live', id, title: 'Waves', description: 'Move the slider.', instrument: SWEEP });
+const FLOW = {
+  kind: 'flow',
+  title: 'The loop',
+  description: 'Three steps in a circle.',
+  loop: true,
+  steps: [
+    { name: 'Record', text: 'Microvolts arrive.' },
+    { name: 'Decode', text: 'Numbers become a direction.' },
+    { name: 'Act', text: 'The cursor moves.' },
+  ],
+};
+// The first unit of the real course, rewritten with one of everything a lesson can hold.
+function course(change = () => {}) {
+  const data = copy(LIVE),
+    path = data.learningPaths[0],
+    unit = data.unitLessons[String(path.steps[0].order)];
+  unit.sections = [
+    { title: 'First idea', text: 'One paragraph.\n\nA second one.', figure: liveFigure('test-live-one') },
+    {
+      title: 'Second idea',
+      text: 'With a chain.',
+      figure: FLOW,
+      table: {
+        head: ['Signal', 'Size'],
+        rows: [
+          ['EEG', '10 µV'],
+          ['Spike', '100 µV'],
+        ],
+      },
+    },
+    {
+      title: 'Third idea',
+      text: 'Another instrument.',
+      figure: liveFigure('test-live-two'),
+      think: { question: 'Why?', answer: 'Because.' },
+    },
+  ];
+  unit.keyTerms = [{ term: 'spike', meaning: 'A short pulse from one neuron.' }, 'plain term'];
+  unit.workedExample = 'Start with 10. Add 5.\n\nThe sum is 15.\n\nHalf of it is 7.5.';
+  data.neuroCodeLessons = data.neuroCodeLessons.filter(lesson => !lesson.zero);
+  const base = data.neuroCodeLessons.find(lesson => lesson.id === path.steps[0].neuroCodeLessonId);
+  for (const [i, title] of ['Numbers and names', 'Give a value back', 'Lists'].entries())
+    data.neuroCodeLessons.push({ ...copy(base), id: `py-test-${i + 1}`, title, zero: i + 1 });
+  data.opening = {
+    title: 'Why listen to a brain?',
+    lede: 'A short start.',
+    sections: [{ title: 'A person', text: 'Who cannot speak.', figure: FLOW }],
+    sources: [{ title: 'A paper', url: 'https://example.org/paper' }],
+  };
+  data.topics[0].sources = [{ title: 'A topic paper', url: 'https://example.org/topic' }];
+  change(data);
+  return data;
+}
+
+function screen(route, { data = course(), saved, python } = {}) {
+  const dom = new JSDOM('<!doctype html><body><div id="app"></div></body>', {
+    url: 'http://localhost' + route,
+    runScripts: 'outside-only',
+    pretendToBeVisual: true,
+  });
+  const w = dom.window,
+    errors = [];
+  if (saved) w.localStorage.setItem('cs-neuro', JSON.stringify(saved));
+  w.addEventListener('error', event => errors.push(event.error || event.message));
+  w.scrollTo = () => {};
+  w.HTMLElement.prototype.scrollIntoView = () => {};
+  w.HTMLDialogElement.prototype.showModal = function () {
+    this.setAttribute('open', '');
+  };
+  w.HTMLDialogElement.prototype.close = function () {
+    this.removeAttribute('open');
+  };
+  w.el = html => {
+    const template = w.document.createElement('template');
+    template.innerHTML = html;
+    return template.content.firstElementChild;
+  };
+  w.esc = esc;
+  w.LETTERS = ['A', 'B', 'C', 'D', 'E'];
+  w.topbar = () => w.el('<header>Neuroengineering</header>');
+  w.sectionUrl = () => '/neuro';
+  w.setView = root => w.document.querySelector('#app').replaceChildren(root);
+  w.fetch = async url => {
+    const file = String(url).split('?')[0].replace(/^\//, '');
+    return {
+      ok: true,
+      json: async () => (file === 'data/neuro.json' ? copy(data) : JSON.parse(fs.readFileSync(file))),
+    };
+  };
+  const ctx = dom.getInternalVMContext();
+  for (const file of [
+    'study-storage.js',
+    'code-evaluator.js',
+    'neuro-project-engine.js',
+    'neuro-practitioner.js',
+    'neuro-instruments.js',
+    'neuro.js',
+  ])
+    vm.runInContext(fs.readFileSync(file, 'utf8'), ctx);
+  w.runPythonCode = async code => (python ? python(code) : { ok: true, stdout: '', stderr: '' });
+  const find = selector => w.document.querySelector(selector);
+  return {
+    w,
+    find,
+    errors,
+    all: selector => [...w.document.querySelectorAll(selector)],
+    open: () => w.renderNeuroEngineering({ fromUrl: true }),
+    saved: () => JSON.parse(w.localStorage.getItem('cs-neuro')),
+    run: code => vm.runInContext(code, ctx),
+  };
+}
+const FIRST = LIVE.learningPaths[0].steps[0].id;
+async function opened(route, options) {
+  const page = screen(route, options);
+  await page.open();
+  return page;
+}
+// Marks the first unit finished without walking it: the record is the one the site itself makes.
+function finish(page) {
+  page.run(`(() => { const step = neuroPath().steps[0], record = neuroUnitRecord(step);
+    record.stageIdx = neuroStageKeys(record.content).length; record.completedAt = 1; NEURO_PROG.pathDone = [step.id]; saveNeuroProg(); })()`);
+  return page.saved();
+}
+
+test('a lesson holds sections, a table, a chain of steps, terms with meanings and grouped steps', async () => {
+  const page = await opened(`/neuro?unit=${FIRST}`);
+  const titles = page.all('.nx-sec > h2').map(squash);
+  assert.deepEqual(titles.slice(0, 4), ['Why it matters', 'First idea', 'Second idea', 'Third idea']);
+  assert.equal(page.all('.nx-sec')[1].querySelectorAll(':scope > p').length, 2, 'A blank line starts a new paragraph');
+  assert.deepEqual(page.all('.nx-table thead th').map(squash), ['Signal', 'Size']);
+  assert.equal(page.all('.nx-table tbody tr').length, 2);
+  assert.deepEqual(page.all('.nx-flow-steps li b').map(squash), ['Record', 'Decode', 'Act']);
+  assert.match(squash(page.find('.nx-flow-back')), /back to the first step: Record/);
+  assert.equal(squash(page.find('.nx-terms dt')), 'spike');
+  assert.equal(squash(page.find('.nx-terms dd')), 'A short pulse from one neuron.');
+  assert.ok(page.find('.nx-lesson-aside').textContent.includes('plain term'), 'A term without a meaning still shows');
+  assert.deepEqual(
+    page.all('.nx-steps li').map(squash),
+    ['Start with 10. Add 5.', 'The sum is 15.', 'Half of it is 7.5.'],
+    'The author decides what one step is'
+  );
+  assert.equal(squash(page.find('.nx-think summary span')), 'Why?');
+  assert.deepEqual(page.errors, []);
+});
+
+test('two instruments in one lesson move on their own, and a task is marked when it is solved', async () => {
+  const page = await opened(`/neuro?unit=${FIRST}`);
+  const hosts = page.all('[data-live]');
+  assert.deepEqual(
+    hosts.map(host => host.dataset.live),
+    ['test-live-one', 'test-live-two']
+  );
+  const sliders = hosts.map(host => host.querySelector('[data-bench-control="hz"]'));
+  assert.equal(new Set(page.all('[id]').map(node => node.id)).size, page.all('[id]').length, 'No id twice on the page');
+  assert.ok(hosts.every(host => host.querySelector('[data-bench-won]').hidden));
+  sliders[0].value = '60';
+  sliders[0].dispatchEvent(new page.w.Event('input', { bubbles: true }));
+  assert.equal(hosts[0].querySelector('[data-bench-won]').hidden, false);
+  assert.match(squash(hosts[0]), /That is mains hum\./);
+  assert.equal(hosts[1].querySelector('[data-bench-won]').hidden, true, 'The second one is untouched');
+  assert.equal(sliders[1].value, '2');
+  assert.ok(!hosts[0].querySelector('svg').outerHTML.includes('NaN'));
+  assert.deepEqual(page.errors, []);
+});
+
+test('the site refuses figures it cannot draw', async () => {
+  const page = await opened('/neuro');
+  const valid = figure => page.run(`neuroValidFigure(${JSON.stringify(figure)}) === true`);
+  assert.equal(valid(FLOW), true);
+  assert.equal(valid(liveFigure('fine')), true);
+  for (const broken of [
+    { ...FLOW, steps: FLOW.steps.slice(0, 1) },
+    { ...FLOW, steps: Array(8).fill(FLOW.steps[0]) },
+    { ...FLOW, steps: [{ name: 'Only a name' }, FLOW.steps[0]] },
+    { ...FLOW, title: undefined },
+    { ...liveFigure('Bad Id') },
+    { ...liveFigure('fine'), instrument: { ...SWEEP, kind: 'unknown' } },
+    { ...liveFigure('fine'), instrument: { ...SWEEP, rateHz: 0 } },
+    { ...liveFigure('fine'), instrument: null },
+  ])
+    assert.equal(valid(broken), false, JSON.stringify(broken).slice(0, 90));
+});
+
+test('finished stages open again, the address names them, and nothing is lost', async () => {
+  const page = await opened(`/neuro?unit=${FIRST}`);
+  page.find('#neuro-unit-next').click();
+  assert.ok(page.find('.nx-s-recall'));
+  page.find('#neuro-recall').value = 'My own words';
+  page.find('#neuro-recall').dispatchEvent(new page.w.Event('input', { bubbles: true }));
+  page.run(`renderNeuroUnit('${FIRST}', { stage: 'lesson' })`);
+  assert.ok(page.find('.nx-s-lesson'), 'The lesson is back');
+  assert.equal(new URLSearchParams(page.w.location.search).get('stage'), 'lesson');
+  assert.equal(page.saved().units[FIRST].stageIdx, 1, 'Looking back does not move the student back');
+  page.find('#neuro-unit-next').click();
+  assert.equal(page.find('#neuro-recall').value, 'My own words');
+  assert.equal(
+    new URLSearchParams(page.w.location.search).get('stage'),
+    'recall',
+    'The address names the stage in progress'
+  );
+  const reload = await opened(`/neuro?unit=${FIRST}&stage=lesson`, { saved: page.saved() });
+  assert.ok(reload.find('.nx-s-lesson'), 'The address alone opens the lesson');
+  const ahead = await opened(`/neuro?unit=${FIRST}&stage=debrief`, { saved: page.saved() });
+  assert.ok(ahead.find('.nx-s-recall'), 'A stage that is not done yet cannot be jumped to');
+});
+
+test('a unit that was rewritten can be taken again and the earlier record stays', async () => {
+  const before = finish(await opened(`/neuro?unit=${FIRST}`)),
+    order = String(LIVE.learningPaths[0].steps[0].order);
+  const newer = course(data => {
+    data.unitLessons[order].revision = (data.unitLessons[order].revision || 1) + 1;
+    data.unitLessons[order].sections[0].title = 'The new first idea';
+  });
+  const page = await opened(`/neuro?unit=${FIRST}`, { data: newer, saved: before });
+  assert.match(squash(page.find('.nx-s-done')), /rewritten since you finished it/);
+  assert.deepEqual(page.saved().pathDone, [FIRST], 'It still counts as done');
+  assert.equal(page.run(`neuroUnitRestart(neuroPath().steps[0])`), true);
+  const record = page.saved().units[FIRST];
+  assert.equal(record.stageIdx, 0);
+  assert.equal(record.before.completedAt, 1, 'The finished record is kept inside the new one');
+  assert.equal(record.content.unit.sections[0].title, 'The new first idea');
+  const same = await opened(`/neuro?unit=${FIRST}`, { saved: before });
+  assert.ok(!/rewritten since/.test(squash(same.find('.nx-s-done'))), 'An unchanged unit says nothing');
+});
+
+test('a rewritten exercise is offered next to the saved code, and an untouched copy refreshes silently', async () => {
+  const id = LIVE.neuroCodeLessons.find(lesson => lesson.checks && !lesson.packages && !lesson.zero).id;
+  const page = await opened(`/neuro?code=${id}`);
+  const editor = page.find('#neuro-code-editor');
+  editor.value = 'def mine():\n    return 1';
+  editor.dispatchEvent(new page.w.Event('input', { bubbles: true }));
+  const newer = course(data => {
+    const lesson = data.neuroCodeLessons.find(item => item.id === id);
+    lesson.revision = (lesson.revision || 1) + 1;
+    lesson.codeExample = 'def fresh():\n    return 2';
+  });
+  const again = await opened(`/neuro?code=${id}`, { data: newer, saved: page.saved() });
+  assert.match(again.find('#neuro-code-editor').value, /def mine/);
+  again.find('[data-code-again]').click();
+  assert.match(again.find('#neuro-code-editor').value, /def fresh/);
+  assert.match(again.saved().code[id].before.draft, /def mine/);
+  const untouched = await opened(`/neuro?code=${id}`);
+  untouched.run('saveNeuroProg()');
+  const silent = await opened(`/neuro?code=${id}`, { data: newer, saved: untouched.saved() });
+  assert.equal(silent.find('[data-code-again]'), null);
+  assert.match(silent.find('#neuro-code-editor').value, /def fresh/);
+});
+
+test('the first lines of Python: an ordered list, the next lesson, and no duplicate in the normal list', async () => {
+  const page = await opened('/neuro?view=python');
+  assert.deepEqual(page.all('#neuro-zero .neuro-row-title').map(squash), [
+    '1. Numbers and names',
+    '2. Give a value back',
+    '3. Lists',
+  ]);
+  assert.equal(squash(page.find('#neuro-zero-go')), 'Start: Numbers and names');
+  page.run("neuroCodeEntry('py-test-1').latest = { passed: true }; saveNeuroProg()");
+  const later = await opened('/neuro?view=python', { saved: page.saved() });
+  assert.equal(squash(later.find('#neuro-zero-go')), 'Continue: Give a value back');
+  assert.equal(squash(later.find('#neuro-zero .pill')), 'done');
+  later.find('#neuro-zero-go').click();
+  assert.match(squash(later.find('.nx-ex-brief .neuro-eyebrow')), /^Python from zero · 2 of 3/);
+  assert.match(squash(later.find('#neback')), /Back to Python from zero/);
+  const list = await opened('/neuro?view=code');
+  assert.ok(!list.all('#necodelab [data-code]').some(row => row.dataset.code.startsWith('py-test')));
+  assert.match(squash(list.find('.neuro-body')), /Python from zero has 3 short lessons/);
+  assert.deepEqual([...page.errors, ...later.errors, ...list.errors], []);
+});
+
+test('the opening page and the library name their sources', async () => {
+  const page = await opened('/neuro?view=primer');
+  assert.equal(squash(page.find('h1')), 'Why listen to a brain?');
+  assert.ok(page.find('.nx-flow') && page.find('main.nx-bench .neuro-body'));
+  assert.equal(page.find('.nx-sources a').href, 'https://example.org/paper');
+  page.find('#primer-next').click();
+  assert.equal(new URLSearchParams(page.w.location.search).get('unit'), FIRST);
+  const topic = await opened(`/neuro?topic=${LIVE.topics[0].id}`);
+  assert.ok(topic.all('.nx-sources a').some(link => link.href === 'https://example.org/topic'));
+});
+
+test('the last stage of a module opens the next thing worth doing', async () => {
+  const path = LIVE.learningPaths[0],
+    orders = path.modules[0].unitOrders,
+    ids = path.steps.filter(step => orders.includes(step.order)).map(step => step.id);
+  const page = await opened('/neuro');
+  const cards = done =>
+    page.run(
+      `(() => { NEURO_PROG.pathDone = ${JSON.stringify(done)}; return JSON.stringify(neuroOpened(neuroPath().steps.find(step => step.id === ${JSON.stringify(ids.at(-1))})).map(card => [card.tag, card.title, card.text])); })()`
+    );
+  assert.deepEqual(JSON.parse(cards(ids.slice(0, -1))), [], 'Nothing opens while a unit is missing');
+  const open = JSON.parse(cards(ids));
+  assert.ok(open.some(card => card[0] === 'Module 1 complete' && card[1] === 'Take the checkpoint'));
+  assert.match(open.at(-1)[2], /^Ten mixed questions from .+\. Eight right is a pass\.$/);
+  // Projects ask for named units, so a course that grows in front does not lock them again.
+  const requires = JSON.parse(fs.readFileSync('data/neuro-milestones.json')).milestones[0].requires;
+  const unlocked = done =>
+    page.run(
+      `(() => { NEURO_PROG.pathDone = ${JSON.stringify(done)}; return neuroMilestoneUnlocked(NEURO.milestones.milestones[0]); })()`
+    );
+  assert.equal(unlocked(requires), true);
+  assert.equal(unlocked(requires.slice(1)), false);
+});
+
+test('a checkpoint result from the time of six questions keeps its own total', async () => {
+  const id = LIVE.learningPaths[0].modules[0].id;
+  const saved = await opened('/neuro').then(page => {
+    page.run('saveNeuroProg()');
+    return page.saved();
+  });
+  saved.checkpoints = { [id]: { attempts: 1, best: 5, passedAt: 5, last: [], current: null } };
+  const page = await opened('/neuro', { saved });
+  assert.match(squash(page.find(`[data-checkpoint="${id}"]`)), /Passed · best 5\/6/);
+  page.find(`[data-checkpoint="${id}"]`).click();
+  assert.equal(page.all('#necpquestions [data-q]').length, 10);
+  const right = Object.fromEntries(
+    JSON.parse(page.run(`JSON.stringify(neuroCheckpointPool(neuroModules()[0]))`)).map(item => [
+      item.prompt,
+      item.correctIndex,
+    ])
+  );
+  for (let n = 0; n < 10; n++) {
+    const block = page.find(`#necpquestions [data-q="${n}"]`);
+    block.querySelector(`[data-cp-choice="${right[block.querySelector('p.q').textContent]}"]`).click();
+  }
+  const record = page.saved().checkpoints[id];
+  assert.deepEqual([record.best, record.total, record.passedAt, record.attempts], [10, 10, 5, 2]);
+});
+
+test('Python errors arrive as the student’s own line, the message and one plain sentence', async () => {
+  const page = await opened('/neuro');
+  const trace = [
+    'Traceback (most recent call last):',
+    '  File "/lib/python312.zip/_pyodide/_base.py", line 501, in eval_code',
+    '  File "<exec>", line 3, in <module>',
+    '  File "<exec>", line 2, in rate',
+    "NameError: name 'cout' is not defined",
+  ].join('\n');
+  const report = page.run(
+    `neuroPythonReport(${JSON.stringify(trace)}, ${JSON.stringify('def rate(count):\n    return cout\nrate(3)')})`
+  );
+  assert.equal(
+    report,
+    "Line 2:  return cout\nNameError: name 'cout' is not defined\n\nPython does not know the name cout at this point. Check the spelling, and give it a value on an earlier line."
+  );
+  const advice = item => page.run(`neuroCaseAdvice(${JSON.stringify(item)})`);
+  assert.match(advice({ expected: '3', actual: 'None' }), /print only shows it/);
+  assert.match(advice({ expected: 'True', actual: "'True'" }), /quotation marks/);
+  assert.match(advice({ expected: '[1, 2]', actual: '[1, 2]', argsPreserved: false }), /Build a new list/);
+  assert.match(advice({ expected: 'ValueError', actual: '3' }), /raise ValueError/);
+  assert.match(advice({ expected: '[1]', actual: '1' }), /A list was expected/);
+  assert.equal(advice({ expected: '3', actual: '4' }), '', 'No guess where none is safe');
+  assert.equal(advice({ passed: true, expected: '3', actual: '3' }), '');
+});
