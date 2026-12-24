@@ -5,6 +5,21 @@
 
 const CHANGELOG = [
   {
+    version: '2.48.0',
+    tag: 'NEW',
+    date: 'December 24, 2026',
+    title: 'Neuroengineering, rebuilt from the first line',
+    items: [
+      'The course has grown from 20 units to 35, in seven modules. The brain, Clean signals and Trained decoders are new, and every older unit has been rewritten.',
+      'You can start without ever having written code. Twelve short lessons teach Python from the first line, and every exercise shows what is new in it before you need it.',
+      'There are 65 checked coding exercises and 45 decision labs. Many lessons have drawings you can move: a neuron, a spectrum, a filter, a decoder, a cursor that sees itself late.',
+      'When your Python stops with an error, the page names the line and says in plain words what it means. When a check fails, you see the input, your result and what to look at.',
+      'Finished units stay finished. You can read the new version of a unit or work through it again, and your earlier answers stay saved.',
+      'Fixed: on iPhones, Hint, Reveal solution, Load solution and Reset editor did nothing in the coding exercises. A Python error could also keep “Prepare study backup” from working.',
+      'Independent review of the material is still pending.',
+    ],
+  },
+  {
     version: '2.47.0',
     tag: 'NEW',
     date: 'December 24, 2026',

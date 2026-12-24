@@ -105,7 +105,7 @@ const SECTION_INFO = {
   },
 };
 // Public version; independent subject acceptance remains separate.
-const APP_VERSION = '2.47.0';
+const APP_VERSION = '2.48.0';
 function cortexFreeNote(sectionPill, sectionName) {
   return `<p class="free-note"><span class="free-pill">MCAT always free</span><span class="free-pill free-pill--soft">${sectionPill} &middot; free</span><span class="free-note-txt">${sectionName} is free to use — no account, no paywall, no catch.</span></p>`;
 }
@@ -206,7 +206,7 @@ const SECTION_SCRIPTS = {
   academy: [
     'study-storage.js?v=7',
     'academy-today.js?v=13',
-    'study-backup.js?v=18',
+    'study-backup.js?v=19',
     'academy-storage.js?v=5',
     'academy-portfolio-core.js?v=5',
     'academy-portfolio.js?v=4',
@@ -266,12 +266,12 @@ const SECTION_SCRIPTS = {
   socrates: ['study-storage.js?v=7', 'socrates.js?v=51'],
   neuro: [
     'study-storage.js?v=7',
-    'python-runtime.js?v=6',
-    'code-evaluator.js?v=10',
-    'neuro-project-engine.js?v=3',
-    'neuro-practitioner.js?v=14',
-    'neuro-instruments.js?v=1',
-    'neuro.js?v=50',
+    'python-runtime.js?v=7',
+    'code-evaluator.js?v=11',
+    'neuro-project-engine.js?v=4',
+    'neuro-practitioner.js?v=15',
+    'neuro-instruments.js?v=2',
+    'neuro.js?v=51',
   ],
   lab: [
     'study-storage.js?v=7',

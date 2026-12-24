@@ -579,16 +579,13 @@ test('the last unit closes the course, or names the units that are still open', 
   const page = await ended(ids);
   assert.equal(squash(page.find('.nx-s-done > h2')), 'The circle is closed');
   assert.deepEqual(page.all('.nx-done-end').map(squash), ['You began with a question.', 'Answer it now.']);
-  assert.ok(page.all('.nx-next-card').length, 'The project and the checkpoint of the last module wait below');
-  assert.ok(!page.find('#neuro-after-path'), 'so no button repeats them');
+  assert.match(squash(page.find('#neuro-after-path')), /^Next project: /);
+  assert.match(squash(page.find('.nx-next')), /Take the checkpoint/);
   page.find('#neuro-opening').click();
   assert.equal(squash(page.find('h1')), 'Why listen to a brain?');
-  // Without cards of its own the page still leads on.
-  const free = await ended(
-    ids,
-    `NEURO.milestones.milestones.forEach(ms => { ms.requires = ms.requires.slice(0, 1); }); neuroOpened = () => []`
-  );
-  assert.match(squash(free.find('#neuro-after-path')), /^Next project: /);
+  // A card below already leads to the same place: no button repeats it.
+  const once = await ended(ids, 'neuroOpened = () => [{ id: neuroAfterPath().id, tag: "", title: "", text: "" }]');
+  assert.ok(once.find('.nx-next-card') && !once.find('#neuro-after-path'));
   // Somebody who took the units out of order is led back, and the course does not say it is over.
   const early = await ended(ids.filter((_, i) => i !== 3 && i !== 5));
   assert.equal(squash(early.find('.nx-s-done > h2')), `Unit ${ids.length} complete`);

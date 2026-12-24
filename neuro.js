@@ -53,7 +53,7 @@ async function loadNeuro() {
   if (neuroLoading) return neuroLoading;
   neuroLoading = (async () => {
     const results = await Promise.allSettled(
-      ['data/neuro.json?v=14', 'data/neuro-milestones.json?v=5'].map(async file => {
+      ['data/neuro.json?v=15', 'data/neuro-milestones.json?v=6'].map(async file => {
         const response = await fetch(file);
         if (!response.ok) throw new Error('Neuroengineering lessons did not download');
         return response.json();
@@ -782,7 +782,7 @@ async function renderNeuroEngineering(options = {}) {
     const button = event.currentTarget;
     button.disabled = true;
     try {
-      const response = await fetch('data/neuro-milestones.json?v=5');
+      const response = await fetch('data/neuro-milestones.json?v=6');
       if (!response.ok) throw new Error('Unavailable');
       const data = await response.json();
       if (!Array.isArray(data?.milestones)) throw new Error('Invalid project list');
@@ -3824,6 +3824,7 @@ function neuroOpened(step) {
     );
   if (project)
     cards.push({
+      id: project.id,
       tag: 'Project unlocked',
       title: project.title,
       text: project.shortDescription,
@@ -3831,6 +3832,7 @@ function neuroOpened(step) {
     });
   if (module && !neuroModuleProgress(module).next && !neuroCheckpointSaved(module)?.passedAt)
     cards.push({
+      id: module.id,
       tag: `Module ${module.index} complete`,
       title: 'Take the checkpoint',
       text: `${neuroCount(Math.min(NEURO_CHECKPOINT.questions, neuroCheckpointPool(module).length))} mixed questions from ${module.title}. ${neuroCount(NEURO_CHECKPOINT.pass)} right is a pass.`,
@@ -3844,8 +3846,10 @@ function neuroAfterPath() {
       ms => neuroMilestoneUnlocked(ms) && !neuroMilestonePassed(ms.id)
     ),
     module = neuroModules().find(item => !neuroCheckpointSaved(item)?.passedAt);
-  if (project) return { label: `Next project: ${project.title}`, go: () => renderNeuroMilestone(project.id) };
-  if (module) return { label: `Checkpoint: Module ${module.index}`, go: () => renderNeuroCheckpoint(module.id) };
+  if (project)
+    return { id: project.id, label: `Next project: ${project.title}`, go: () => renderNeuroMilestone(project.id) };
+  if (module)
+    return { id: module.id, label: `Checkpoint: Module ${module.index}`, go: () => renderNeuroCheckpoint(module.id) };
   return { label: 'More practice', go: renderNeuroLibrary };
 }
 function neuroUnitFinish() {
@@ -3863,7 +3867,8 @@ function neuroUnitFinish() {
   const path = index >= 0 && !next ? pathProgress() : null,
     left = path?.next ? path.total - path.done : 0,
     ending = path && !path.next ? NEURO.data?.opening?.ending : null,
-    after = ending && !opened.length ? neuroAfterPath() : null;
+    onward = ending ? neuroAfterPath() : null,
+    after = opened.some(card => card.id === onward?.id) ? null : onward;
   const node =
     el(`<section class="neuro-stage nx-stage nx-s-done"><span class="nx-done-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22.5"/><path d="M14.5 24.5l6.5 6.5 12.5-13.5"/></svg></span>
     ${

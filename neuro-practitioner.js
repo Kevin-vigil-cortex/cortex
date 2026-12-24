@@ -60,7 +60,7 @@ function neuroProjectRoute(id, runId) {
 async function loadNeuroProjects() {
   if (neuroProjectCatalog) return neuroProjectCatalog;
   if (!neuroProjectLoading)
-    neuroProjectLoading = fetch('data/neuro-projects.json?v=4')
+    neuroProjectLoading = fetch('data/neuro-projects.json?v=5')
       .then(async response => {
         if (!response.ok) throw Error('The project collection did not download.');
         const data = await response.json();
