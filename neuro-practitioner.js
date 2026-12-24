@@ -774,10 +774,11 @@ function projectPreview(p) {
 // The top-level statements of a program, each with the comment lines directly above it.
 function projectStatements(code) {
   // Comments and strings are blanked out first, so a bracket or a def inside them does not count.
+  // A long string leaves a backslash at the start of every further line, and that line starts nothing new.
   const bare = code
     .replace(
       /"""[\s\S]*?(?:"""|$)|'''[\s\S]*?(?:'''|$)|"(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?|#[^\n]*/g,
-      hit => (hit[0] === '#' ? ' ' : 's') + hit.slice(1).replace(/[^\n]/g, ' ')
+      hit => (hit[0] === '#' ? ' ' : 's') + hit.slice(1).replace(/[^\n]/g, ' ').replace(/\n/g, '\n\\')
     )
     .split('\n');
   const lines = code.split('\n'),
@@ -791,7 +792,8 @@ function projectStatements(code) {
       note = /^#/.test(lines[i]) && depth === 0 ? (note < 0 ? i : note) : -1;
       return;
     }
-    if (depth === 0 && /^[^\s)\]}]/.test(line) && !/^(?:else|elif|except|finally)\b/.test(line)) {
+    const goesOn = /^(?:[\s)\]}\\]|(?:else|elif|except|finally)\b)/.test(line) || /\\$/.test(bare[i - 1] || '');
+    if (depth === 0 && !goesOn) {
       if (last && /^@/.test(last.head)) last.head = line;
       else found.push({ from: note < 0 ? i : note, head: line });
     }
@@ -1257,6 +1259,7 @@ function projectBrief(work, isCurrent) {
     ${legacy ? '<p class="nx-fine">You finished an earlier form of this project, which only compared an output. That stays on your record.</p>' : ''}
     <p class="neuro-prose">${esc(p.objective)}</p>
     <div class="neuro-block nx-task"><span class="label">Your task</span><p class="neuro-prose">${esc(p.prompt)}</p></div>
+    <p class="nx-to-editor"><button type="button" class="nx-rail-lesson" data-project-editor>Go to the editor</button></p>
     ${p.steps ? `<div class="neuro-block"><span class="label">Step by step</span><ol class="nx-steps">${p.steps.map(text => `<li>${esc(text)}</li>`).join('')}</ol></div>` : ''}
     ${p.returns ? `<div class="neuro-block"><span class="label">What it returns</span><dl class="nx-terms nx-returns">${p.returns.map(([key, text]) => `<dt>${esc(key)}</dt><dd>${esc(text)}</dd>`).join('')}</dl></div>` : ''}
     <div class="neuro-block"><span class="label">Good to know</span><ul class="nx-rules">${p.method.map(text => `<li>${esc(text)}</li>`).join('')}</ul></div>
@@ -1272,7 +1275,7 @@ function projectWorkspace(work, editable) {
       : [],
     from = own.some(item => projectIds.includes(item.id)) ? 'projects' : 'exercises';
   return `<div class="neuro-sandbox nx-work">
-    <div class="nx-win nx-editor-win">
+    <div class="nx-win nx-editor-win" tabindex="-1">
       <div class="nx-win-bar"><i></i><i></i><i></i><span class="nx-win-tab">${esc(projectFile(p))}.py</span>${editable ? '<span class="neuro-editor-hint mono">Tab indents &middot; Esc then Tab leaves</span>' : ''}</div>
       ${own.length ? `<div class="nx-own" role="group" aria-label="Your own functions"><span>From your ${from}</span>${own.length > 1 ? '<button type="button" class="btn" data-project-insert="">Insert all</button>' : ''}${own.map(item => `<button type="button" class="btn" data-project-insert="${esc(item.id)}">Insert my ${esc(item.own.name)}</button>`).join('')}</div>` : ''}
       <label class="nx-sr" for="project-code">Your Python code</label>
@@ -1425,9 +1428,9 @@ function neuroProjectRestart(work, project) {
   renderNeuroProjectWork(fresh, true);
 }
 // Moves the page only as far as needed to show where a part begins. The distances are in the style sheet.
-function projectShow(node) {
+function projectShow(node, block = 'nearest') {
   node.focus({ preventScroll: true });
-  node.scrollIntoView({ behavior: 'auto', block: 'nearest' });
+  node.scrollIntoView({ behavior: 'auto', block });
 }
 function renderNeuroProjectWork(work, isCurrent) {
   const Core = projectCore(),
@@ -1456,20 +1459,23 @@ function renderNeuroProjectWork(work, isCurrent) {
   const gate = () => {
     const button = find('#project-finish');
     if (!button) return;
-    const missing = [];
-    const last = work.attempts.at(-1);
+    const missing = [],
+      open = [],
+      last = work.attempts.at(-1);
     if (last?.status !== 'done' || !last.result.passed) missing.push('a check with all cases passed');
     else if (last.draft !== work.draft) missing.push('a new check, because you changed the code');
     for (const key of Core.MEMO) {
       const { words, number, done } = Core.memoState(key, work.memo[key]);
       find(`#project-count-${key}`).textContent = done
         ? `${words} words. That is enough.`
-        : `${words} of ${Core.MEMO_WORDS} words${number ? '' : ', and a number from your result is missing'}`;
-      if (!done) missing.push(`your answer to “${projectLabels[key]}”`);
+        : `${words}${words < Core.MEMO_WORDS ? ` of ${Core.MEMO_WORDS}` : ''} words${number ? '' : ', and a number from your result is missing'}`;
+      if (!done) open.push(`“${projectLabels[key]}”`);
     }
+    if (open.length)
+      missing.push(open.length === Core.MEMO.length ? 'your three answers' : `your answer to ${open.join(' and ')}`);
     button.disabled = !Core.ready(work) || StudyStorage.paused;
     find('#project-gate').textContent = missing.length
-      ? `Still missing: ${missing.join(', ')}.`
+      ? `Still missing: ${missing.join(', and ')}.`
       : 'Everything is there.';
   };
   const save = text => {
@@ -1704,9 +1710,11 @@ function renderNeuroProjectWork(work, isCurrent) {
     if (!button || button.disabled) return;
     if (more?.open && more.contains(button)) more.open = false;
     if (Object.hasOwn(actions, button.id)) return actions[button.id]();
-    const { projectHint, projectInsert: id, projectCopy: copy, projectHistory: run, projectWrite } = button.dataset;
+    const { projectHint, projectInsert: id, projectCopy: copy, projectHistory: run } = button.dataset,
+      { projectWrite, projectEditor } = button.dataset;
     if (projectHint !== undefined) return hint();
     if (projectWrite !== undefined) return projectShow(find('[data-project-memo]'));
+    if (projectEditor !== undefined) return projectShow(find('.nx-editor-win'), 'start');
     if (id !== undefined) return insert(id);
     if (run) {
       neuroProjectRoute(p.id, run);

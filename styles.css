@@ -6787,6 +6787,7 @@ main.nx-bench > :is(.connect-context, .connect-return) { max-width: 1180px; marg
 .nx-project-look { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; min-width: 0; }
 .nx-project-look .neuro-series { margin: 0; }
 .nx-project .nx-stage-foot { margin-top: 22px; }
+.nx-to-editor { margin: 0; }
 .nx-project .nx-rules { margin: 0; padding-left: 20px; color: var(--ne-prose); font-size: 16px; line-height: 1.6; }
 .nx-project .nx-rules li + li { margin-top: 8px; }
 .nx-project .nx-returns dt { font-family: var(--nx-mono); font-size: 13.5px; font-weight: 500; }
@@ -6845,10 +6846,12 @@ main.nx-bench > :is(.connect-context, .connect-return) { max-width: 1180px; marg
 #project-help :is(.sochint, .nx-ask p, summary),
 #project-take h2,
 #project-prediction,
+.nx-editor-win,
 .nx-memo .neuro-input { scroll-margin: 110px 0 240px; }
 #project-result h2:focus,
 #project-help p:focus,
-#project-take h2:focus { outline: none; }
+#project-take h2:focus,
+.nx-editor-win:focus { outline: none; }
 
 /* ----- pictures: runs that share one scale, points on two sides of a line ----- */
 .nx-run { fill: none; stroke-width: 2; stroke-linejoin: round; }
@@ -6879,6 +6882,7 @@ main.nx-bench > :is(.connect-context, .connect-return) { max-width: 1180px; marg
 .nx-project .nx-fine .nx-rail-lesson { font-size: inherit; font-weight: 500; }
 #project-gate { flex: 1 1 300px; }
 @media (min-width: 1100px) {
+  .nx-to-editor { display: none; }
   .nx-memo { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 720px) {
