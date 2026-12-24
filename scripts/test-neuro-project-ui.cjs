@@ -267,6 +267,9 @@ test('all six projects check, finish, export and preserve prior completion recor
     assert.equal(reproduced.ok, true, reproduced.stderr);
     assert.match(reproduced.stdout, new RegExp(`${p.checks.cases.length} of ${p.checks.cases.length} cases passed`));
     assert.equal(JSON.parse(h.download('#project-record').text).work.runId, work.runId);
+    // Both files are for other people. They speak in the student's voice and never to the student.
+    for (const text of [file.text, h.download('#project-report').text])
+      assert.doesNotMatch(text, /\byou(?:r|rs)?\b/i, p.id);
   }
   assert.deepEqual(h.state().milestones['neural-signal-viewer'], { passed: true, ts: 50 });
   assert.equal(h.executions, 6);
@@ -1062,6 +1065,7 @@ for index in result["above_indices"]:
   assert.ok(report.text.includes('| Duration | 0.024 s |'));
   assert.ok(report.text.includes('expected result in 6 of 6 listed cases'));
   for (const key of Core.MEMO) assert.ok(report.text.includes(MEMO[key]));
+  assert.ok(report.text.includes(`**What I found**\n\n${MEMO.result}\n`));
   assert.match(report.text, new RegExp(`\\d{1,2} [A-Z][a-z]+ ${new Date().getFullYear()}`));
   for (const text of [file.text, report.text]) {
     assert.doesNotMatch(text, /test-owner|localhost|@|undefined|\[object/);

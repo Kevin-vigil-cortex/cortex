@@ -518,7 +518,7 @@ def build():
     pipeline = pipeline_input()
     invalid = copy.deepcopy(pipeline); invalid['train_labels'] = [1, 1, 1, 1]
     add('closed-loop-capstone', 'Closed-Loop BCI Capstone', run_pipeline,
-        'Connect your four functions into one pipeline, from raw channels to a moving cursor.',
+        'Connect four functions into one pipeline, from raw channels to a moving cursor.',
         'What happens to the cursor when one trial is decoded wrongly, and where does the error start?',
         'Now your pieces work together. Write run_pipeline(data). data is a dictionary with training trials, their labels, test trials and all '
         'settings. Every trial has two channels. For each channel, remove the drift and then detect the dips. The number of events is one '

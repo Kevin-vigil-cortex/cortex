@@ -3972,7 +3972,7 @@
         "bci-path-20-unit20-capstone"
       ],
       "previousProject": "cursor-simulator",
-      "objective": "Connect your four functions into one pipeline, from raw channels to a moving cursor.",
+      "objective": "Connect four functions into one pipeline, from raw channels to a moving cursor.",
       "question": "What happens to the cursor when one trial is decoded wrongly, and where does the error start?",
       "prompt": "Now your pieces work together. Write run_pipeline(data). data is a dictionary with training trials, their labels, test trials and all settings. Every trial has two channels. For each channel, remove the drift and then detect the dips. The number of events is one feature, so a trial becomes two numbers. Fit the decoder to the training trials only and let it predict the test trials. Every prediction, -1 or +1, is the target of the cursor for hold_steps steps. Let the cursor follow, and return every result on the way.",
       "steps": [

@@ -17,6 +17,12 @@ const projectLabels = {
   limitation: 'What can this result not tell you?',
   next: 'What would you test next?',
 };
+// The same three answers in the report, which the student shows to other people.
+const projectReportLabels = {
+  result: 'What I found',
+  limitation: 'What this result cannot tell',
+  next: 'What I would test next',
+};
 const projectId = prefix => `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 function neuroMilestonePassed(id) {
   return projectCore().completed(NEURO_PROG.projects?.[id]);
@@ -453,8 +459,9 @@ function projectDecoded(points, value) {
 }
 const projectVerdict = point =>
   point.wrong ? (projectSame(point.score, 0) ? 'wrong, exactly on the line' : 'wrong') : 'right';
-/* What a result shows: parts with a title, a picture, a sentence and a table. The page draws them, the
-   report prints their tables. A result of the wrong shape has nothing to show and gives an empty list. */
+/* What a result shows: parts with a title, a picture, a sentence and a table. The page draws them. The
+   report prints them without the picture for other people, so the words never say "you". A result of the
+   wrong shape has nothing to show and gives an empty list. */
 const PROJECT_FINDINGS = {
   signal(p, runs) {
     const value = runs[0]?.value,
@@ -465,7 +472,7 @@ const PROJECT_FINDINGS = {
       const threshold = runs[0].args[1];
       return [
         {
-          title: 'Your numbers for the recording',
+          title: 'The recording in numbers',
           figure: picture({
             title: 'The recording and what you counted',
             source: 'your result',
@@ -490,8 +497,8 @@ const PROJECT_FINDINGS = {
     if (Array.isArray(value.events) && Number.isFinite(value.threshold))
       return [
         {
-          title: 'The events you found',
-          lead: `Your threshold is ${neuroNumber(value.threshold)} ${units}. Below it lie ${value.events.length} events.`,
+          title: 'The events in the recording',
+          lead: `The threshold is ${neuroNumber(value.threshold)} ${units}. Events below it: ${value.events.length}.`,
           figure: picture({
             title: 'The recording and your events',
             source: 'your result',
@@ -572,7 +579,7 @@ const PROJECT_FINDINGS = {
       right = list => `${list.filter(point => !point.wrong).length} of ${list.length}`;
     return [
       {
-        title: 'Your line and the new points',
+        title: 'The line and the new points',
         lead: `Training points right: ${right(seen)}. Held-out points right: ${right(held)}. Weights: ${value.weights.map(neuroNumber).join(' and ')}. Bias: ${neuroNumber(value.bias)}.`,
         figure: projectPoints({
           title: 'Points, labels and your line',
@@ -584,7 +591,7 @@ const PROJECT_FINDINGS = {
           xLabel: 'Feature 1',
           yLabel: 'Feature 2',
         }),
-        head: ['Point', 'Features', 'Score', 'Your prediction', 'Label', 'Result'],
+        head: ['Point', 'Features', 'Score', 'Prediction', 'Label', 'Result'],
         rows: held.map(point => [
           `Point ${point.name}`,
           `(${point.x}, ${point.y})`,
@@ -681,7 +688,7 @@ const PROJECT_FINDINGS = {
           xLabel: 'Events on channel 1',
           yLabel: 'Events on channel 2',
         }),
-        head: ['Test trial', 'Events on channel 1 and 2', 'Score', 'Your prediction', 'Label', 'Result'],
+        head: ['Test trial', 'Events on channel 1 and 2', 'Score', 'Prediction', 'Label', 'Result'],
         rows: held.map(point => [
           `Trial ${point.name}`,
           `${point.x} and ${point.y}`,
@@ -1220,7 +1227,7 @@ ${findings.length ? `${findings.join('\n\n')}\n\n` : ''}${
 ## What I make of it
 
 ${projectCore()
-  .MEMO.map(key => `**${projectLabels[key]}**\n\n${said(work.memo[key])}`)
+  .MEMO.map(key => `**${projectReportLabels[key]}**\n\n${said(work.memo[key])}`)
   .join('\n\n')}
 
 ## What this does not show
