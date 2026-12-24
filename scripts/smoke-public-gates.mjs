@@ -151,16 +151,7 @@ for (const viewport of viewports) {
   );
   if (
     JSON.stringify(record.catalogStatuses) !==
-      JSON.stringify([
-        'Beta',
-        'Beta',
-        'Beta',
-        'Beta',
-        'Beta',
-        'Under construction',
-        'Under construction',
-        'Under construction',
-      ]) ||
+      JSON.stringify(['Under construction', 'Under construction', 'Under construction']) ||
     record.catalogActions.filter(t => t === 'View course status').length !== 3
   )
     fail('Academy catalog', { statuses: record.catalogStatuses, actions: record.catalogActions });

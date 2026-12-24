@@ -4,7 +4,7 @@ Free, browser-based study tracks for pre-meds, medical students and people learn
 neuroengineering. Live at **https://cortexmedical.academy**.
 
 MCAT preparation is free with no account. Progress is saved in the browser; an optional
-account (email with a password, or Google once it is switched on) syncs it across devices. Beta availability is not an
+account (email with a password, or Google once it is switched on) syncs it across devices. Availability is not an
 accreditation, a clinical qualification or a demonstrated learning outcome: independent
 subject review and learner pilots are still pending, and the content is not a substitute
 for official AAMC materials or clinical judgment.
@@ -14,12 +14,12 @@ for official AAMC materials or clinical judgment.
 | Path | Route | Scope |
 | --- | --- | --- |
 | MCAT | `/mcat` | 45 lessons across 15 chapters, coverage mapping, passage coaching, quantitative practice, weekly planning, concept repair, a 230-question rehearsal |
-| DAT | `/dat` | Timed science drills (216 items), six perceptual-ability generators, three reading-comprehension passages (50 questions), quantitative reasoning with the exam calculator |
+| DAT | `/dat` | Timed science drills (216 items), six perceptual-ability generators, three reading-comprehension passages (50 questions), quantitative reasoning with the exam calculator, the first 21 lessons (all of Biology, one for each other section) and a coverage map of the 37 outline areas |
 | Learn to Learn | `/learn` | General, Business and Medical learning-method courses |
 | Clinical Scenarios | `/practice` | 87 Clinical Shift patients across 26 rotations, three longitudinal patient timelines, and a separately labeled classic bank of 2,600 cases in 26 specialties |
 | Anatomy | `/anatomy` | 12 foundation and regional lessons plus draft atlas explorers |
 | Medicine | `/medicine` | 22 mechanism and interpretation lessons, 20 synthetic ECG patterns, a draft reference pathway |
-| Neuroengineering | `/neuro` | Five revised foundations, 13 coding exercises, 15 simulations, six synthetic projects |
+| Neuroengineering | `/neuro` | Twenty units in four modules, 30 checked coding exercises, 26 decision labs, six projects |
 | Alzheimer's Histology Lab | `/lab` | Two guided CPS I and CPS II silver stain tutorials, a virtual microscope and six illustrated comparisons based on Velasco (1992) |
 
 MCAT, DAT, Clinical Scenarios, Neuroengineering and the Alzheimer's Histology Lab are open on the
@@ -69,6 +69,9 @@ netlify/, _redirects, _headers
                       hosting rules: SPA fallback, retired-route redirects, cache policy,
                       per-path share pages
 og/                   share cards, one per main area (scripts/generate-social-cards.mjs)
+iphone-support.html, iphone-privacy.html
+                      help and privacy pages of the iPhone app; the App Store listing links to
+                      them, and the app carries the same two files
 scripts/              tests, content checks, generators and dev tooling (scripts/README.md)
 supabase/             database schema and sync notes
 ```
@@ -130,7 +133,7 @@ fallback and `scripts/serve.py` mirrors it locally.
 Course JSON, correction records and review queues keep stable item and revision ids so
 learner records survive content updates. Authoring contracts live in `content/`; image
 sources and licenses in `assets/CREDITS.md`. Draft material does not inherit sign-off from
-a beta release.
+a release.
 
 Study backups and downloaded course packs are managed at `/academy?view=storage`. The
 Python runtime for Neuroengineering exercises is an external dependency. Browser storage

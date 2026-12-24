@@ -2,16 +2,303 @@
   "format": "dat-cards",
   "version": 1,
   "chapter": "bio-systems",
-  "authoredOn": "2026-09-16",
+  "authoredOn": "2026-12-23",
   "author": "coding agent (Claude), original text",
   "reviewStatus": "Local authored-content check only; independent subject review pending.",
-  "sourceCheckedOn": "2026-09-16",
+  "sourceCheckedOn": "2026-12-23",
   "contentNote": "Original Cortex flashcard text. The ADA DAT outline is the alignment target only; no ADA, prep-company or forum material is reproduced.",
   "sources": [
     {
       "title": "OpenStax Biology 2e",
       "url": "https://openstax.org/books/biology-2e"
+    },
+    {
+      "title": "OpenStax Biology 2e · How Neurons Communicate",
+      "url": "https://openstax.org/books/biology-2e/pages/35-2-how-neurons-communicate"
+    },
+    {
+      "title": "OpenStax Biology 2e · How Hormones Work",
+      "url": "https://openstax.org/books/biology-2e/pages/37-2-how-hormones-work"
+    },
+    {
+      "title": "OpenStax Biology 2e · Mammalian Heart and Blood Vessels",
+      "url": "https://openstax.org/books/biology-2e/pages/40-3-mammalian-heart-and-blood-vessels"
+    },
+    {
+      "title": "OpenStax Biology 2e · Transport of Gases in Human Bodily Fluids",
+      "url": "https://openstax.org/books/biology-2e/pages/39-4-transport-of-gases-in-human-bodily-fluids"
+    },
+    {
+      "title": "OpenStax Biology 2e · Adaptive Immune Response",
+      "url": "https://openstax.org/books/biology-2e/pages/42-2-adaptive-immune-response"
+    },
+    {
+      "title": "OpenStax Biology 2e · Digestive System Processes",
+      "url": "https://openstax.org/books/biology-2e/pages/34-3-digestive-system-processes"
+    },
+    {
+      "title": "OpenStax Biology 2e · The Kidneys and Osmoregulatory Organs",
+      "url": "https://openstax.org/books/biology-2e/pages/41-2-the-kidneys-and-osmoregulatory-organs"
+    },
+    {
+      "title": "OpenStax Biology 2e · Hormonal Control of Human Reproduction",
+      "url": "https://openstax.org/books/biology-2e/pages/43-4-hormonal-control-of-human-reproduction"
+    },
+    {
+      "title": "OpenStax Biology 2e · Bone",
+      "url": "https://openstax.org/books/biology-2e/pages/38-2-bone"
+    },
+    {
+      "title": "OpenStax Biology 2e · Muscle Contraction and Locomotion",
+      "url": "https://openstax.org/books/biology-2e/pages/38-4-muscle-contraction-and-locomotion"
+    },
+    {
+      "title": "OpenStax Anatomy and Physiology 2e · Layers of the Skin",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin"
     }
   ],
-  "cards": []
+  "cards": [
+    {
+      "id": "sys-nerve-1",
+      "front": "The action potential in order",
+      "back": "Rest near −70 mV → threshold → Na+ rushes in (depolarization) → K+ leaves (repolarization) → brief dip below rest (hyperpolarization).",
+      "section": "bio",
+      "category": "BIO-3",
+      "topic": "Nervous/sensory"
+    },
+    {
+      "id": "sys-nerve-2",
+      "front": "How does a neuron signal a stronger stimulus?",
+      "back": "It fires more often. Each action potential is all-or-none and stays the same size.",
+      "section": "bio",
+      "category": "BIO-3",
+      "topic": "Nervous/sensory"
+    },
+    {
+      "id": "sys-nerve-3",
+      "front": "What happens at a chemical synapse?",
+      "back": "The action potential opens Ca2+ channels, Ca2+ makes vesicles release neurotransmitter, and the transmitter binds receptors on the next cell. Enzymes or reuptake then clear it.",
+      "section": "bio",
+      "category": "BIO-3",
+      "topic": "Nervous/sensory"
+    },
+    {
+      "id": "sys-nerve-4",
+      "front": "Sympathetic versus parasympathetic",
+      "back": "Sympathetic (fight or flight): faster heart, wider pupils and airways, slower digestion. Parasympathetic (rest and digest): the reverse.",
+      "section": "bio",
+      "category": "BIO-3",
+      "topic": "Nervous/sensory"
+    },
+    {
+      "id": "sys-nerve-5",
+      "front": "Cerebrum, cerebellum, medulla and hypothalamus: one job each",
+      "back": "Cerebrum: thought, sensation and voluntary movement. Cerebellum: balance and coordination. Medulla: breathing and heart rate. Hypothalamus: temperature, hunger, thirst and control of the pituitary.",
+      "section": "bio",
+      "category": "BIO-3",
+      "topic": "Nervous/sensory"
+    },
+    {
+      "id": "sys-hormones-1",
+      "front": "Which hormones come from the anterior pituitary, and which from the posterior?",
+      "back": "Anterior: FSH, LH, ACTH, TSH, prolactin, growth hormone. Posterior: ADH and oxytocin, which the hypothalamus makes and the posterior pituitary stores and releases.",
+      "section": "bio",
+      "category": "BIO-3",
+      "topic": "Endocrine"
+    },
+    {
+      "id": "sys-hormones-2",
+      "front": "Which hormones raise and lower blood glucose and blood calcium?",
+      "back": "Glucose: insulin lowers it; glucagon raises it. Calcium: parathyroid hormone raises it; calcitonin lowers it.",
+      "section": "bio",
+      "category": "BIO-3",
+      "topic": "Endocrine"
+    },
+    {
+      "id": "sys-hormones-3",
+      "front": "Thyroid hormone is low. What does TSH tell you?",
+      "back": "High TSH: the thyroid is failing and the pituitary is responding. Low TSH: the problem is in the pituitary or hypothalamus.",
+      "section": "bio",
+      "category": "BIO-3",
+      "topic": "Endocrine"
+    },
+    {
+      "id": "sys-heart-1",
+      "front": "Path of blood through the heart and lungs",
+      "back": "Venae cavae → right atrium → right ventricle → pulmonary arteries → lungs → pulmonary veins → left atrium → left ventricle → aorta.",
+      "section": "bio",
+      "category": "BIO-3",
+      "topic": "Circulatory",
+      "tag": "cheat-sheet"
+    },
+    {
+      "id": "sys-heart-2",
+      "front": "SA node versus AV node",
+      "back": "The SA node sets the pace. The AV node delays the signal briefly, so the ventricles fill before they contract.",
+      "section": "bio",
+      "category": "BIO-3",
+      "topic": "Circulatory"
+    },
+    {
+      "id": "sys-vessels-1",
+      "front": "Artery, capillary and vein: how does structure fit function?",
+      "back": "Arteries: thick, elastic walls for high pressure. Capillaries: one cell thick for exchange. Veins: thin walls with valves that stop backflow at low pressure.",
+      "section": "bio",
+      "category": "BIO-3",
+      "topic": "Circulatory"
+    },
+    {
+      "id": "sys-gases-1",
+      "front": "What makes air enter the lungs?",
+      "back": "The diaphragm and external intercostal muscles contract, chest volume rises, and lung pressure falls below atmospheric pressure.",
+      "section": "bio",
+      "category": "BIO-3",
+      "topic": "Respiratory"
+    },
+    {
+      "id": "sys-gases-2",
+      "front": "What makes hemoglobin release more oxygen in active tissue?",
+      "back": "More carbon dioxide, lower pH and higher temperature. The dissociation curve shifts to the right.",
+      "section": "bio",
+      "category": "BIO-3",
+      "topic": "Respiratory"
+    },
+    {
+      "id": "sys-gases-3",
+      "front": "How is most carbon dioxide carried in blood?",
+      "back": "As bicarbonate ions in plasma. Red blood cells form it using carbonic anhydrase. The rest is bound to hemoglobin or dissolved.",
+      "section": "bio",
+      "category": "BIO-3",
+      "topic": "Respiratory"
+    },
+    {
+      "id": "sys-immune-1",
+      "front": "Helper T, cytotoxic T, B and plasma cells: one job each",
+      "back": "Helper T: activates other immune cells. Cytotoxic T: kills infected cells. B: recognizes antigen and divides. Plasma cell: an activated B cell that secretes antibodies.",
+      "section": "bio",
+      "category": "BIO-3",
+      "topic": "Lymphatic/immune"
+    },
+    {
+      "id": "sys-immune-2",
+      "front": "Active versus passive immunity",
+      "back": "Active: the body makes its own response after infection or vaccination, and memory lasts. Passive: ready-made antibodies are received, as through the placenta; protection is immediate but temporary.",
+      "section": "bio",
+      "category": "BIO-3",
+      "topic": "Lymphatic/immune"
+    },
+    {
+      "id": "sys-digestion-1",
+      "front": "Where does digestion of starch, protein and fat begin?",
+      "back": "Starch: mouth (salivary amylase). Protein: stomach (pepsin). Fat: a little in the stomach, but nearly all of it in the small intestine (pancreatic lipase, helped by bile).",
+      "section": "bio",
+      "category": "BIO-3",
+      "topic": "Digestive"
+    },
+    {
+      "id": "sys-digestion-2",
+      "front": "Bile: made where, stored where, does what?",
+      "back": "Made in the liver, stored in the gallbladder, released into the duodenum. It breaks fat into small droplets. It is not an enzyme.",
+      "section": "bio",
+      "category": "BIO-3",
+      "topic": "Digestive"
+    },
+    {
+      "id": "sys-digestion-3",
+      "front": "After absorption, where do sugars and amino acids go, and where do most fats go?",
+      "back": "Sugars and amino acids: capillaries, then the hepatic portal vein to the liver. Most fats: lacteals, then the lymphatic system, then the blood.",
+      "section": "bio",
+      "category": "BIO-3",
+      "topic": "Digestive"
+    },
+    {
+      "id": "sys-kidney-1",
+      "front": "Nephron: what does each part do?",
+      "back": "Glomerulus: filters. Proximal tubule: reclaims most water and salt and all glucose. Loop of Henle: makes the medulla salty. Distal tubule and collecting duct: fine-tune under hormone control.",
+      "section": "bio",
+      "category": "BIO-3",
+      "topic": "Urinary",
+      "tag": "cheat-sheet"
+    },
+    {
+      "id": "sys-kidney-2",
+      "front": "ADH versus aldosterone",
+      "back": "ADH makes the collecting duct permeable to water, so urine is concentrated. Aldosterone makes the kidney keep sodium, with water following, and lose potassium.",
+      "section": "bio",
+      "category": "BIO-3",
+      "topic": "Urinary"
+    },
+    {
+      "id": "sys-reproduction-1",
+      "front": "What do FSH, LH, estrogen and progesterone do in the ovarian cycle?",
+      "back": "FSH: grows the follicle. Estrogen: rebuilds the uterine lining, and at a high level triggers the LH surge. LH surge: ovulation. Progesterone: maintains the lining.",
+      "section": "bio",
+      "category": "BIO-3",
+      "topic": "Reproductive"
+    },
+    {
+      "id": "sys-reproduction-2",
+      "front": "What does hCG do?",
+      "back": "The early embryo releases it. It keeps the corpus luteum alive, so progesterone continues and the uterine lining is not shed.",
+      "section": "bio",
+      "category": "BIO-3",
+      "topic": "Reproductive"
+    },
+    {
+      "id": "sys-bone-1",
+      "front": "Osteoblast, osteoclast and osteocyte",
+      "back": "Osteoblast: builds bone. Osteoclast: breaks bone down and releases calcium. Osteocyte: a mature cell that maintains it.",
+      "section": "bio",
+      "category": "BIO-3",
+      "topic": "Skeletal"
+    },
+    {
+      "id": "sys-bone-2",
+      "front": "Tendon, ligament and cartilage",
+      "back": "Tendon: muscle to bone. Ligament: bone to bone. Cartilage: cushions joints, and heals slowly because it has no blood vessels.",
+      "section": "bio",
+      "category": "BIO-3",
+      "topic": "Skeletal"
+    },
+    {
+      "id": "sys-muscle-1",
+      "front": "Skeletal, cardiac and smooth muscle",
+      "back": "Skeletal: striated, voluntary, many nuclei per cell. Cardiac: striated, involuntary, intercalated discs. Smooth: not striated, involuntary, one nucleus per cell.",
+      "section": "bio",
+      "category": "BIO-3",
+      "topic": "Muscular"
+    },
+    {
+      "id": "sys-muscle-2",
+      "front": "What happens to the sarcomere bands in a contraction?",
+      "back": "The A band stays the same width. The I band and the H zone get narrower, and the Z lines move closer together. The filaments slide; they do not shorten.",
+      "section": "bio",
+      "category": "BIO-3",
+      "topic": "Muscular"
+    },
+    {
+      "id": "sys-muscle-3",
+      "front": "What do calcium and ATP each do in contraction?",
+      "back": "Calcium binds troponin, which moves tropomyosin off the binding sites on actin. ATP releases the myosin head from actin and re-cocks it.",
+      "section": "bio",
+      "category": "BIO-3",
+      "topic": "Muscular"
+    },
+    {
+      "id": "sys-skin-1",
+      "front": "Epidermis, dermis and hypodermis",
+      "back": "Epidermis: layered cells with keratin, no blood vessels, melanocytes. Dermis: collagen, vessels, glands, follicles, receptors. Hypodermis: fat for insulation and cushioning.",
+      "section": "bio",
+      "category": "BIO-3",
+      "topic": "Integumentary"
+    },
+    {
+      "id": "sys-skin-2",
+      "front": "How does skin help control temperature?",
+      "back": "Too hot: vessels in the dermis widen and sweat evaporates. Too cold: the vessels narrow, and fat in the hypodermis slows heat loss.",
+      "section": "bio",
+      "category": "BIO-3",
+      "topic": "Integumentary"
+    }
+  ]
 }

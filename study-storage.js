@@ -7,6 +7,7 @@ const StudyStorage = (() => {
     'cs-dat-log': 'DAT attempt log',
     'cs-dat-q': 'DAT question history',
     'cs-dat-srs': 'DAT mistake-review schedule',
+    'cs-dat-course-v1': 'DAT lesson record',
     'cs-dat-r-drill': 'Unfinished science drill',
     'cs-dat-r-review': 'Unfinished mistake review',
     'cs-dat-r-pat': 'Unfinished perceptual-ability set',

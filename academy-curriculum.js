@@ -193,6 +193,7 @@
     if (url.pathname === '/practice' && p.get('view') === 'longitudinal' && p.get('case') && !p.get('run'))
       return 'practice-timeline:' + p.get('case');
     if (url.pathname === '/neuro' && p.get('project') && !p.get('run')) return 'neuro-project:' + p.get('project');
+    if (p.get('unit') === 'starting-check') return '';
     if (url.pathname === '/mcat' && p.get('view') === 'course' && p.get('unit')) return 'mcat:' + p.get('unit');
     if (url.pathname === '/dat' && p.get('view') === 'course' && p.get('unit')) return 'dat:' + p.get('unit');
     if (url.pathname === '/learn' && p.get('track') && p.get('lesson'))

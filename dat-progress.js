@@ -87,6 +87,18 @@
         .join('')}</tbody></table></div></section>`;
   }
 
+  // Lesson work is kept apart from the drill estimates: finishing a lesson is not a score.
+  function lessonSection() {
+    const m = window.DatCourse?.metrics();
+    if (!m) return '';
+    const later = m.delayed.total ? ` · ${m.delayed.correct}/${m.delayed.total} later checks correct` : '';
+    const answers = m.first.total
+      ? `${m.first.correct}/${m.first.total} first answers correct${later}`
+      : 'no lesson questions answered yet';
+    return `<section class="dat-progress-log" aria-labelledby="dat-progress-lessons-title"><h2 id="dat-progress-lessons-title">Lessons</h2>
+      <p id="dat-progress-lessons">${m.completed} of ${m.available} complete · ${answers}. <a data-dat-go href="${esc(datUrl({ view: 'course' }))}">Open lessons</a></p></section>`;
+  }
+
   function render() {
     const ready = !!Score && Score.load(window.DAT?.scoreTables);
     const log = readLog(),
@@ -121,6 +133,7 @@
         .map(s => sectionRow(s, counts[s] || { correct: 0, total: 0, ms: 0, timed: 0 }, estimates[s], pace[s]))
         .join('')}</tbody></table></div></section>
       ${patTable(log)}
+      ${lessonSection()}
       <section class="dat-progress-log" aria-labelledby="dat-progress-log-title"><h2 id="dat-progress-log-title">Mistake log</h2>
       <p><span id="dat-progress-due">${due}</span> due now · ${records.length} in the log. <a data-dat-go href="${esc(datUrl({ view: 'mistakes' }))}">Open the mistake log</a></p></section>
       <div class="dat-progress-notes">

@@ -27,7 +27,7 @@
       audience: 'Students preparing for the U.S. Dental Admission Test.',
       prerequisites: 'One year of biology, general chemistry and organic chemistry.',
       scope:
-        '216 original questions across biology, both chemistries and quantitative reasoning; six perceptual-ability generators that draw unlimited new figures; three reading-comprehension passages with 50 questions; the exam\u2019s on-screen calculator. Lessons, scheduling, score estimates and full-length tests are still being built.',
+        '216 original questions across biology, both chemistries and quantitative reasoning; six perceptual-ability generators that draw unlimited new figures; three reading-comprehension passages with 50 questions; the exam\u2019s on-screen calculator. The first lessons, a study schedule and score estimates are open; more lessons and full-length tests are still being built.',
       time: 'Start with a 15-minute drill',
       action: 'Open DAT',
       kind: 'Exam preparation',
@@ -95,7 +95,7 @@
       audience: 'Learners exploring neuroscience and engineering.',
       prerequisites: 'Foundations introduce the science and coding; later projects build on those units.',
       scope:
-        'Four modules and twenty units, from neural time series to a closed-loop toy BCI; 22 checked coding exercises, 26 decision labs and six projects. Not yet independently reviewed.',
+        'Four modules and twenty units, from neural time series to a closed-loop toy BCI; 30 checked coding exercises, 26 decision labs and six projects. Not yet independently reviewed.',
       time: 'Start with the foundations',
       action: 'Explore neuroengineering',
       kind: 'Engineering',
@@ -119,9 +119,10 @@
 
   // A reviewer grant (app.js PREVIEW_COURSES) opens a closed course for one signed-in account.
   const granted = id => typeof PREVIEW_COURSES !== 'undefined' && PREVIEW_COURSES.has(id);
+  // An open course needs no label; '' means the pages show none.
   function status(track) {
     if (!track) return 'Archived';
-    if (track.available) return 'Beta';
+    if (track.available) return '';
     if (IS_LOCAL_PREVIEW) return 'Local preview';
     return granted(track.id) ? 'Preview' : 'Under construction';
   }
@@ -166,7 +167,7 @@
             <span class="academy-course-num" aria-hidden="true">${track.available ? numerals[i] : ''}</span>
             <div class="academy-course-head">
               <h2><a href="${esc(sectionUrl(track.id))}" data-course="${track.id}">${esc(track.name)}</a></h2>
-              <div class="academy-course-top"><span>${esc(track.kind)}</span><span class="academy-status">${status(track)}</span></div>
+              <div class="academy-course-top"><span>${esc(track.kind)}</span>${status(track) ? `<span class="academy-status">${status(track)}</span>` : ''}</div>
             </div>
             <div class="academy-course-copy">
               <p>${esc(track.description)}</p>
@@ -188,7 +189,7 @@
         </div>
         <details class="academy-review-note">
           <summary>About course status and review</summary>
-          <p>Beta material is available for evaluation. Not yet independently reviewed. A course's presence here describes its available material, not a qualification or a guarantee of learning outcomes.</p>
+          <p>Course material is not yet independently reviewed. A course's presence here describes its available material, not a qualification or a guarantee of learning outcomes.</p>
           <p>MCAT preparation is free forever. Your work stays on this device unless you choose to use an account or share it.</p>
         </details>
       </div>

@@ -2,16 +2,303 @@
   "format": "dat-cards",
   "version": 1,
   "chapter": "bio-cell",
-  "authoredOn": "2026-09-16",
+  "authoredOn": "2026-12-23",
   "author": "coding agent (Claude), original text",
   "reviewStatus": "Local authored-content check only; independent subject review pending.",
-  "sourceCheckedOn": "2026-09-16",
+  "sourceCheckedOn": "2026-12-23",
   "contentNote": "Original Cortex flashcard text. The ADA DAT outline is the alignment target only; no ADA, prep-company or forum material is reproduced.",
   "sources": [
     {
       "title": "OpenStax Biology 2e",
       "url": "https://openstax.org/books/biology-2e"
+    },
+    {
+      "title": "OpenStax Biology 2e · Eukaryotic Cells",
+      "url": "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells"
+    },
+    {
+      "title": "OpenStax Biology 2e · Passive Transport",
+      "url": "https://openstax.org/books/biology-2e/pages/5-2-passive-transport"
+    },
+    {
+      "title": "OpenStax Biology 2e · Signaling Molecules and Cellular Receptors",
+      "url": "https://openstax.org/books/biology-2e/pages/9-1-signaling-molecules-and-cellular-receptors"
+    },
+    {
+      "title": "OpenStax Biology 2e · Enzymes",
+      "url": "https://openstax.org/books/biology-2e/pages/6-5-enzymes"
+    },
+    {
+      "title": "OpenStax Biology 2e · Oxidative Phosphorylation",
+      "url": "https://openstax.org/books/biology-2e/pages/7-4-oxidative-phosphorylation"
+    },
+    {
+      "title": "OpenStax Biology 2e · Metabolism without Oxygen",
+      "url": "https://openstax.org/books/biology-2e/pages/7-5-metabolism-without-oxygen"
+    },
+    {
+      "title": "OpenStax Biology 2e · The Light-Dependent Reactions of Photosynthesis",
+      "url": "https://openstax.org/books/biology-2e/pages/8-2-the-light-dependent-reactions-of-photosynthesis"
+    },
+    {
+      "title": "OpenStax Biology 2e · Using Light Energy to Make Organic Molecules",
+      "url": "https://openstax.org/books/biology-2e/pages/8-3-using-light-energy-to-make-organic-molecules"
+    },
+    {
+      "title": "OpenStax Biology 2e · The Cell Cycle",
+      "url": "https://openstax.org/books/biology-2e/pages/10-2-the-cell-cycle"
+    },
+    {
+      "title": "OpenStax Biology 2e · The Process of Meiosis",
+      "url": "https://openstax.org/books/biology-2e/pages/11-1-the-process-of-meiosis"
+    },
+    {
+      "title": "OpenStax Biology 2e · Control of the Cell Cycle",
+      "url": "https://openstax.org/books/biology-2e/pages/10-3-control-of-the-cell-cycle"
     }
   ],
-  "cards": []
+  "cards": [
+    {
+      "id": "cell-biomolecules-1",
+      "front": "The four biomolecules: building block and bond",
+      "back": "Carbohydrates: monosaccharides, glycosidic bonds. Proteins: amino acids, peptide bonds. Nucleic acids: nucleotides, phosphodiester bonds. Lipids are not polymers; they are grouped because they are hydrophobic.",
+      "section": "bio",
+      "category": "BIO-1",
+      "topic": "Biomolecules"
+    },
+    {
+      "id": "cell-biomolecules-2",
+      "front": "Storage versus structural polysaccharides",
+      "back": "Storage: starch in plants, glycogen in animals and fungi. Structure: cellulose in plant walls, chitin in fungal walls and arthropod exoskeletons.",
+      "section": "bio",
+      "category": "BIO-1",
+      "topic": "Biomolecules"
+    },
+    {
+      "id": "cell-organelles-1",
+      "front": "Route of a secreted protein",
+      "back": "Ribosome on the rough ER → vesicle → Golgi apparatus (modify and sort) → secretory vesicle → plasma membrane, released by exocytosis.",
+      "section": "bio",
+      "category": "BIO-1",
+      "topic": "Cell structure and function"
+    },
+    {
+      "id": "cell-organelles-2",
+      "front": "Smooth ER, lysosome and peroxisome: one job each",
+      "back": "Smooth ER makes lipids, detoxifies and stores calcium. Lysosomes digest with acid hydrolases. Peroxisomes break down fatty acids and convert hydrogen peroxide to water and oxygen.",
+      "section": "bio",
+      "category": "BIO-1",
+      "topic": "Cell structure and function"
+    },
+    {
+      "id": "cell-cytoskeleton-1",
+      "front": "The three cytoskeletal fibers",
+      "back": "Microfilaments (actin): shape, movement, muscle contraction. Intermediate filaments: resist tension. Microtubules (tubulin): vesicle tracks, cilia and flagella, mitotic spindle.",
+      "section": "bio",
+      "category": "BIO-1",
+      "topic": "Cell structure and function"
+    },
+    {
+      "id": "cell-transport-1",
+      "front": "What crosses a lipid bilayer without help?",
+      "back": "Small nonpolar molecules such as oxygen and carbon dioxide. Ions and larger polar molecules such as glucose need a channel, a carrier or a pump.",
+      "section": "bio",
+      "category": "BIO-1",
+      "topic": "Cellular processes (including membrane transport, signal transduction)"
+    },
+    {
+      "id": "cell-transport-2",
+      "front": "Primary versus secondary active transport",
+      "back": "Primary uses ATP directly: the Na+/K+ pump moves 3 Na+ out and 2 K+ in per ATP. Secondary uses the gradient a pump built, letting one solute run downhill to drag another uphill.",
+      "section": "bio",
+      "category": "BIO-1",
+      "topic": "Cellular processes (including membrane transport, signal transduction)"
+    },
+    {
+      "id": "cell-signals-1",
+      "front": "Where is the receptor for a steroid, and for a peptide hormone?",
+      "back": "Steroid: inside the cell, because it is hydrophobic and crosses the membrane. Peptide: on the cell surface, where binding starts a cascade that often uses a second messenger such as cyclic AMP.",
+      "section": "bio",
+      "category": "BIO-1",
+      "topic": "Cellular processes (including membrane transport, signal transduction)"
+    },
+    {
+      "id": "cell-freeenergy-1",
+      "front": "What does the sign of ΔG tell you, and what does it not tell you?",
+      "back": "Negative: the reaction releases free energy and is spontaneous. Positive: it needs an energy input. The sign says nothing about how fast the reaction goes.",
+      "section": "bio",
+      "category": "BIO-1",
+      "topic": "Thermodynamics"
+    },
+    {
+      "id": "cell-freeenergy-2",
+      "front": "The first two laws of thermodynamics, as they apply to cells",
+      "back": "First: energy changes form but is not created or destroyed. Second: every energy transfer increases the total entropy of the universe, usually by losing some energy as heat. Cells stay ordered by taking in energy.",
+      "section": "bio",
+      "category": "BIO-1",
+      "topic": "Thermodynamics"
+    },
+    {
+      "id": "cell-enzymes-1",
+      "front": "What does an enzyme change, and what does it leave alone?",
+      "back": "It lowers the activation energy, so equilibrium is reached sooner. It does not change ΔG, the equilibrium position or the products, and it is not used up.",
+      "section": "bio",
+      "category": "BIO-1",
+      "topic": "Cell metabolism (including photosynthesis, enzymology)"
+    },
+    {
+      "id": "cell-enzymes-2",
+      "front": "Competitive versus noncompetitive inhibition",
+      "back": "Competitive: binds the active site, and extra substrate overcomes it. Noncompetitive: binds elsewhere and lowers the maximum rate, and extra substrate does not restore it.",
+      "section": "bio",
+      "category": "BIO-1",
+      "topic": "Cell metabolism (including photosynthesis, enzymology)"
+    },
+    {
+      "id": "cell-respiration-1",
+      "front": "Where does each stage of aerobic respiration happen in a eukaryotic cell?",
+      "back": "Glycolysis: cytosol. Pyruvate oxidation and the citric acid cycle: mitochondrial matrix. Electron transport and ATP synthase: inner mitochondrial membrane.",
+      "section": "bio",
+      "category": "BIO-1",
+      "topic": "Cell metabolism (including photosynthesis, enzymology)"
+    },
+    {
+      "id": "cell-respiration-2",
+      "front": "Role of oxygen in respiration",
+      "back": "It is the final electron acceptor. It takes electrons and protons at the end of the transport chain and becomes water. The carbon dioxide released comes from the fuel, not from this oxygen.",
+      "section": "bio",
+      "category": "BIO-1",
+      "topic": "Cell metabolism (including photosynthesis, enzymology)"
+    },
+    {
+      "id": "cell-fermentation-1",
+      "front": "Why do cells ferment?",
+      "back": "To turn NADH back into NAD+ so glycolysis can keep making 2 ATP per glucose. Muscle makes lactate; yeast makes ethanol and carbon dioxide.",
+      "section": "bio",
+      "category": "BIO-1",
+      "topic": "Cell metabolism (including photosynthesis, enzymology)"
+    },
+    {
+      "id": "cell-experiments-1",
+      "front": "Oxygen use stops but carbon dioxide is still released by yeast. What does this show?",
+      "back": "The yeast have switched to alcohol fermentation, which releases carbon dioxide from pyruvate without using oxygen.",
+      "section": "bio",
+      "category": "BIO-1",
+      "topic": "Experimental cell biology"
+    },
+    {
+      "id": "cell-photosynthesis-1",
+      "front": "Light reactions: where, what goes in, what comes out?",
+      "back": "Thylakoid membrane. In: light, water, NADP+, ADP. Out: oxygen, NADPH, ATP.",
+      "section": "bio",
+      "category": "BIO-1",
+      "topic": "Cell metabolism (including photosynthesis, enzymology)",
+      "tag": "cheat-sheet"
+    },
+    {
+      "id": "cell-photosynthesis-2",
+      "front": "Calvin cycle: where, what goes in, what comes out?",
+      "back": "Stroma. In: carbon dioxide, ATP, NADPH. Out: G3P (a three-carbon sugar), ADP, NADP+. Light is not used directly.",
+      "section": "bio",
+      "category": "BIO-1",
+      "topic": "Cell metabolism (including photosynthesis, enzymology)"
+    },
+    {
+      "id": "cell-photosynthesis-3",
+      "front": "Where does the oxygen from photosynthesis come from?",
+      "back": "From water, split at photosystem II to replace the electrons the photosystem loses.",
+      "section": "bio",
+      "category": "BIO-1",
+      "topic": "Cell metabolism (including photosynthesis, enzymology)"
+    },
+    {
+      "id": "cell-photosynthesis-4",
+      "front": "What does rubisco do?",
+      "back": "It joins carbon dioxide to the five-carbon RuBP, the first step of the Calvin cycle. It can also bind oxygen, which starts wasteful photorespiration.",
+      "section": "bio",
+      "category": "BIO-1",
+      "topic": "Cell metabolism (including photosynthesis, enzymology)"
+    },
+    {
+      "id": "cell-photosynthesis-5",
+      "front": "Cyclic electron flow",
+      "back": "Electrons from photosystem I return to the transport chain. ATP is made; NADPH and oxygen are not.",
+      "section": "bio",
+      "category": "BIO-1",
+      "topic": "Cell metabolism (including photosynthesis, enzymology)"
+    },
+    {
+      "id": "cell-photosynthesis-6",
+      "front": "C4 versus CAM plants",
+      "back": "C4 (corn, sugarcane): separated by place, with capture in mesophyll cells and the Calvin cycle in bundle-sheath cells. CAM (cacti, pineapple): separated by time, with stomata open at night and the Calvin cycle by day.",
+      "section": "bio",
+      "category": "BIO-1",
+      "topic": "Cell metabolism (including photosynthesis, enzymology)"
+    },
+    {
+      "id": "cell-photosynthesis-7",
+      "front": "Which way do protons flow in a chloroplast?",
+      "back": "They are pumped from the stroma into the thylakoid space and flow back out to the stroma through ATP synthase, which makes ATP in the stroma.",
+      "section": "bio",
+      "category": "BIO-1",
+      "topic": "Cell metabolism (including photosynthesis, enzymology)"
+    },
+    {
+      "id": "cell-cycle-1",
+      "front": "What happens in G1, S, G2 and M?",
+      "back": "G1: growth and normal work. S: DNA is copied. G2: final checks and preparation. M: mitosis, usually followed by cytokinesis. Cells that stop dividing sit in G0.",
+      "section": "bio",
+      "category": "BIO-1",
+      "topic": "Mitosis/meiosis"
+    },
+    {
+      "id": "cell-cycle-2",
+      "front": "What does each checkpoint ask?",
+      "back": "G1: is the cell big enough, and is the DNA undamaged? G2: is all the DNA copied? Spindle checkpoint: is every chromosome attached to the spindle?",
+      "section": "bio",
+      "category": "BIO-1",
+      "topic": "Mitosis/meiosis"
+    },
+    {
+      "id": "cell-cycle-3",
+      "front": "Tumor suppressor gene versus oncogene",
+      "back": "Tumor suppressors such as p53 are brakes; cancer usually needs both copies lost. Proto-oncogenes are accelerators; one overactive copy, called an oncogene, can be enough.",
+      "section": "bio",
+      "category": "BIO-1",
+      "topic": "Integrated relationships"
+    },
+    {
+      "id": "cell-mitosis-1",
+      "front": "How do you count chromosomes during division?",
+      "back": "Count centromeres. A chromosome with two sister chromatids still joined is one chromosome with two DNA molecules.",
+      "section": "bio",
+      "category": "BIO-1",
+      "topic": "Mitosis/meiosis"
+    },
+    {
+      "id": "cell-meiosis-1",
+      "front": "What separates in meiosis I, meiosis II and mitosis?",
+      "back": "Meiosis I: homologous chromosomes, so the number is halved. Meiosis II: sister chromatids. Mitosis: sister chromatids, so the number is unchanged.",
+      "section": "bio",
+      "category": "BIO-1",
+      "topic": "Mitosis/meiosis",
+      "tag": "cheat-sheet"
+    },
+    {
+      "id": "cell-meiosis-2",
+      "front": "Three sources of genetic variation in sexual reproduction",
+      "back": "Crossing over in prophase I, independent assortment of homologous pairs in metaphase I, and random fertilization.",
+      "section": "bio",
+      "category": "BIO-1",
+      "topic": "Mitosis/meiosis"
+    },
+    {
+      "id": "cell-meiosis-3",
+      "front": "Nondisjunction in meiosis I versus meiosis II: what do the four gametes look like?",
+      "back": "Meiosis I error: two have one extra and two are missing one. Meiosis II error in one cell: one extra, one missing, two normal.",
+      "section": "bio",
+      "category": "BIO-1",
+      "topic": "Mitosis/meiosis"
+    }
+  ]
 }

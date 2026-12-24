@@ -2,7 +2,7 @@
   "version": 2,
   "title": "Location, regions and function",
   "description": "Six starting lessons and six regional applications. Compare relationship views, connect structures with function and use bounded localization models. Every core task works with text and ordinary keyboard controls.",
-  "reviewStatus": "Local source and consistency check: September 7, 2026. Independent anatomy review is pending. Existing atlas labels and hotspot geometry have separate draft status.",
+  "reviewStatus": "Local source and consistency check: December 23, 2026. Independent anatomy review is pending. The picture atlas has its own status note.",
   "authorship": "Original Cortex explanations, relationship diagrams and questions, with primary sources linked for factual review. No new third-party figures are reproduced.",
   "groups": [
     {
@@ -20,7 +20,7 @@
     {
       "id": "anat-position-forearm",
       "title": "Orientation and the forearm",
-      "revision": 1,
+      "revision": 2,
       "objective": "Use the person’s anatomical position to describe the radius and ulna.",
       "minutes": 6,
       "group": "foundations",
@@ -32,6 +32,10 @@
         {
           "title": "OpenStax Anatomy and Physiology 2e: Bones of the upper limb",
           "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-2-bones-of-the-upper-limb"
+        },
+        {
+          "title": "OpenStax Anatomy and Physiology 2e: Types of body movements",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/9-5-types-of-body-movements"
         }
       ],
       "steps": [
@@ -39,9 +43,50 @@
           "id": "anat-position-forearm-orientation",
           "kind": "read",
           "paragraphs": [
-            "Anatomical position means standing upright with palms forward. Left and right belong to the person being described. Facing a person does not exchange their anatomical sides.",
-            "In this position, the radius is the forearm bone on the thumb side, lateral to the ulna. The ulna is nearer the body’s midline."
-          ]
+            "Anatomical position means standing upright with toes forward, arms at the sides and palms forward. Left and right belong to the person being described. When someone stands facing you, their right side is on your left.",
+            "In the anatomical position, the radius is the forearm bone on the thumb side. It is lateral to the ulna, meaning farther from the body’s midline, the imaginary line down the middle of the body. The ulna is medial, meaning nearer the midline."
+          ],
+          "table": {
+            "caption": "Direction words",
+            "columns": [
+              "Word",
+              "Meaning"
+            ],
+            "rows": [
+              [
+                "Anterior",
+                "Toward the front of the body"
+              ],
+              [
+                "Posterior",
+                "Toward the back of the body"
+              ],
+              [
+                "Superior",
+                "Toward the head; above"
+              ],
+              [
+                "Inferior",
+                "Toward the feet; below"
+              ],
+              [
+                "Medial",
+                "Nearer the midline"
+              ],
+              [
+                "Lateral",
+                "Farther from the midline"
+              ],
+              [
+                "Proximal",
+                "Nearer to where a limb joins the trunk"
+              ],
+              [
+                "Distal",
+                "Farther from where a limb joins the trunk"
+              ]
+            ]
+          }
         },
         {
           "id": "anat-position-forearm-locate",
@@ -54,19 +99,19 @@
             "Scapula"
           ],
           "answer": 1,
-          "explanation": "Use the person’s thumb side. The humerus is in the upper arm; the scapula is at the shoulder."
+          "explanation": "The thumb side is the lateral side in this position, so the lateral bone is the radius; the ulna is medial. The humerus is in the upper arm; the scapula is at the shoulder."
         },
         {
           "id": "anat-position-forearm-function",
           "kind": "read",
           "paragraphs": [
-            "During forearm pronation, the radius crosses over the ulna. Describing a palm-down arm still uses anatomical-position terminology. Position and movement are related but different descriptions."
+            "Pronation turns the palm to face backward, or downward when the elbow is bent. During this movement the radius crosses over the ulna. Direction words still refer to the anatomical position, so the radius is called the lateral bone even while the palm faces down."
           ]
         },
         {
           "id": "anat-position-forearm-apply",
           "kind": "check",
-          "prompt": "A palm turns from facing forward to facing backward while the elbow stays at the side. What changes?",
+          "prompt": "A palm turns from facing forward to facing backward while the upper arm stays still. What happens?",
           "options": [
             "The radius crosses the ulna",
             "The forearm bones fuse together",
@@ -74,7 +119,7 @@
             "The humerus crosses the ulna"
           ],
           "answer": 0,
-          "explanation": "Rotation changes the relationship between the two forearm bones; it does not rename the side or bones."
+          "explanation": "This movement is pronation: the radius crosses over the ulna, so the two bones no longer lie parallel. The side and the bone names do not change."
         },
         {
           "id": "anat-position-forearm-explain",
@@ -87,7 +132,7 @@
     {
       "id": "anat-leg-load",
       "title": "The leg: location and load",
-      "revision": 1,
+      "revision": 2,
       "objective": "Locate the tibia and fibula and distinguish their main structural roles.",
       "minutes": 6,
       "group": "foundations",
@@ -95,6 +140,10 @@
         {
           "title": "OpenStax Anatomy and Physiology 2e: Bones of the lower limb",
           "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-4-bones-of-the-lower-limb"
+        },
+        {
+          "title": "OpenStax Anatomy and Physiology 2e: Anatomy of selected synovial joints",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/9-6-anatomy-of-selected-synovial-joints"
         }
       ],
       "steps": [
@@ -102,8 +151,8 @@
           "id": "anat-leg-load-orientation",
           "kind": "read",
           "paragraphs": [
-            "The anatomical leg runs from knee to ankle. The tibia lies medially; the slender fibula lies laterally.",
-            "The tibia receives most of the load passing from the femur toward the ankle. The fibula also has important muscle attachments and contributes to ankle stability."
+            "In anatomy, the leg is the part from the knee to the ankle; the part above the knee is the thigh. The tibia (shinbone) lies medially, nearer the midline; the slender fibula lies laterally.",
+            "The tibia receives most of the load passing from the femur (thighbone) toward the ankle. The fibula matters too: important muscles attach to it, and it helps keep the ankle stable."
           ]
         },
         {
@@ -117,19 +166,19 @@
             "Ulna"
           ],
           "answer": 2,
-          "explanation": "The tibia is the medial shinbone. The radius and ulna are in the forearm."
+          "explanation": "The tibia, or shinbone, is the medial leg bone. The radius and ulna are in the forearm."
         },
         {
           "id": "anat-leg-load-function",
           "kind": "read",
           "paragraphs": [
-            "At the ankle, the tibia forms the medial malleolus and the fibula forms the lateral malleolus. Both help frame the joint with the talus."
+            "The bony bump on each side of the ankle is called a malleolus. The tibia forms the medial malleolus and the fibula forms the lateral malleolus. Both help frame the ankle joint around the talus, the foot bone that sits between them."
           ]
         },
         {
           "id": "anat-leg-load-apply",
           "kind": "check",
-          "prompt": "Which pairing correctly locates an ankle landmark?",
+          "prompt": "Which pairing matches a bony bump at the ankle with the bone that forms it?",
           "options": [
             "Lateral malleolus — tibia",
             "Medial malleolus — fibula",
@@ -137,21 +186,21 @@
             "Medial malleolus — tibia"
           ],
           "answer": 3,
-          "explanation": "The medial ankle projection belongs to the tibia. The lateral projection belongs to the fibula."
+          "explanation": "The tibia forms the medial malleolus, the bump on the inner side of the ankle. The fibula forms the lateral malleolus, the bump on the outer side."
         },
         {
           "id": "anat-leg-load-explain",
           "kind": "reflect",
           "prompt": "Explain why “the fibula is smaller” does not mean “the fibula has no function.”",
-          "model": "Size alone does not determine importance. The fibula contributes to ankle stability and provides attachments even though the tibia carries most axial load."
+          "model": "Size alone does not determine importance. The fibula contributes to ankle stability and provides muscle attachments even though the tibia carries most of the load."
         }
       ]
     },
     {
       "id": "anat-elbow-muscles",
       "title": "Muscles that move the elbow",
-      "revision": 2,
-      "objective": "Connect the location of biceps and triceps with flexion and extension.",
+      "revision": 3,
+      "objective": "Connect where biceps and triceps lie with how they bend and straighten the elbow.",
       "minutes": 6,
       "group": "foundations",
       "sources": [
@@ -169,7 +218,8 @@
           "id": "anat-elbow-muscles-orientation",
           "kind": "read",
           "paragraphs": [
-            "Biceps brachii lies in the anterior arm. It helps flex the elbow and supinate the forearm. Triceps brachii lies mainly posteriorly and extends the elbow."
+            "In anatomy, the arm is only the part from the shoulder to the elbow, which everyday speech calls the upper arm. Biceps brachii lies in the anterior arm, at the front. It helps flex (bend) the elbow and supinate the forearm, turning the palm to face forward or up. Triceps brachii lies mainly in the posterior arm, at the back, and extends (straightens) the elbow.",
+            "When a muscle that crosses the front of the elbow shortens, the elbow bends. When one that crosses the back shortens, the elbow straightens. Muscles that bend a joint are called flexors, and muscles that straighten it are called extensors."
           ]
         },
         {
@@ -183,19 +233,19 @@
             "Brachioradialis"
           ],
           "answer": 1,
-          "explanation": "Triceps acts across the elbow to straighten it. The other listed muscles contribute to elbow flexion."
+          "explanation": "Triceps straightens the elbow. The other three muscles help bend it."
         },
         {
           "id": "anat-elbow-muscles-function",
           "kind": "read",
           "paragraphs": [
-            "An elbow flexor can contract while lengthening to lower a load slowly. Movement direction alone does not tell you which muscle is actively controlling the movement."
+            "A muscle contracts when it actively produces tension. It does not have to get shorter: an elbow flexor can contract while it lengthens, as when you lower a load slowly. Movement direction alone does not tell you which muscle is actively controlling the movement."
           ]
         },
         {
           "id": "anat-elbow-muscles-apply",
           "kind": "check",
-          "prompt": "You slowly lower a weight from a bent elbow toward extension. What can the elbow flexors do?",
+          "prompt": "You slowly lower a weight, letting your bent elbow straighten. What do the elbow flexors do?",
           "options": [
             "Lengthen while producing tension",
             "Shorten while the elbow extends",
@@ -203,21 +253,21 @@
             "Stay inactive throughout the lowering"
           ],
           "answer": 0,
-          "explanation": "Controlled lowering can involve eccentric flexor activity. Active tension does not require muscle shortening."
+          "explanation": "During controlled lowering, the elbow flexors stay active while they lengthen. This is called eccentric contraction. Active tension does not require muscle shortening."
         },
         {
           "id": "anat-elbow-muscles-explain",
           "kind": "reflect",
           "prompt": "Connect muscle location, action and control in one example.",
-          "model": "An anterior elbow flexor can help lift a load by shortening and lower it slowly by lengthening under tension. The action depends on the task and load."
+          "model": "An anterior elbow flexor can help lift a load by shortening and lower it slowly by lengthening under tension. Whether the muscle shortens or lengthens depends on the task and load."
         }
       ]
     },
     {
       "id": "anat-breathing",
       "title": "The diaphragm and quiet breathing",
-      "revision": 1,
-      "objective": "Relate diaphragm movement to thoracic volume and airflow.",
+      "revision": 2,
+      "objective": "Connect the movement of the diaphragm with the size of the chest and the flow of air.",
       "minutes": 6,
       "group": "foundations",
       "sources": [
@@ -231,7 +281,7 @@
           "id": "anat-breathing-orientation",
           "kind": "read",
           "paragraphs": [
-            "The diaphragm separates the thoracic and abdominal cavities. During quiet inspiration it contracts and moves downward, increasing thoracic volume."
+            "The diaphragm is a dome-shaped muscle between the chest (thoracic) cavity and the abdominal cavity. During quiet inspiration, or breathing in at rest, it contracts and moves downward, which makes the chest cavity larger."
           ]
         },
         {
@@ -251,13 +301,13 @@
           "id": "anat-breathing-function",
           "kind": "read",
           "paragraphs": [
-            "Lung expansion lowers alveolar pressure briefly below atmospheric pressure, so air flows inward. During quiet expiration, relaxation and elastic recoil usually allow air to leave without forced expiratory effort."
+            "The lungs expand along with the chest. The air already inside them then has more room, so alveolar pressure (the pressure in the alveoli, the lungs’ tiny air sacs) falls briefly below atmospheric pressure (the pressure of the outside air), and air flows inward. During quiet expiration, or breathing out, the diaphragm relaxes and the stretched lungs spring back. This elastic recoil usually lets air leave without forced effort."
           ]
         },
         {
           "id": "anat-breathing-apply",
           "kind": "check",
-          "prompt": "Air moves into the lungs when alveolar pressure is:",
+          "prompt": "In quiet breathing, air moves into the lungs when alveolar pressure is:",
           "options": [
             "Above atmospheric pressure",
             "Equal to atmospheric pressure throughout inspiration",
@@ -265,27 +315,31 @@
             "Unrelated to atmospheric pressure"
           ],
           "answer": 2,
-          "explanation": "Air moves down a pressure gradient. Expansion creates the small pressure difference needed for inflow."
+          "explanation": "Air moves from higher to lower pressure. As the lungs expand, the air already inside has more room, so alveolar pressure drops slightly below atmospheric pressure and outside air flows in."
         },
         {
           "id": "anat-breathing-explain",
           "kind": "reflect",
           "prompt": "Trace the connection from muscle contraction to airflow.",
-          "model": "Diaphragm contraction expands the thorax. The lungs expand with it, alveolar pressure falls below atmospheric pressure, and air flows inward."
+          "model": "Diaphragm contraction expands the chest (thorax). The lungs expand with it, alveolar pressure falls below atmospheric pressure, and air flows inward."
         }
       ]
     },
     {
       "id": "anat-heart-route",
       "title": "Trace blood through the heart",
-      "revision": 1,
-      "objective": "Connect chambers and vessels in the adult pulmonary and systemic circuits.",
+      "revision": 2,
+      "objective": "Follow blood through the heart, to the lungs and back, and to the body and back.",
       "minutes": 6,
       "group": "foundations",
       "sources": [
         {
           "title": "OpenStax Anatomy and Physiology 2e: Heart anatomy",
           "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy"
+        },
+        {
+          "title": "OpenStax Anatomy and Physiology 2e: Structure and function of blood vessels",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels"
         }
       ],
       "steps": [
@@ -293,7 +347,8 @@
           "id": "anat-heart-route-orientation",
           "kind": "read",
           "paragraphs": [
-            "In the normal adult circulation, the right ventricle pumps toward the lungs and the left ventricle pumps toward the body. Anatomical right and left refer to the person’s sides."
+            "The heart has four chambers. The right and left atria (singular: atrium) receive blood; the right and left ventricles pump it out. Right and left mean the person’s own sides.",
+            "In the normal adult circulation, the right ventricle pumps blood toward the lungs through the pulmonary trunk, and the left ventricle pumps blood toward the body through the aorta. The pulmonary trunk and the aorta are large arteries that leave the heart. The route to the lungs and back is the pulmonary circuit; the route to the body and back is the systemic circuit."
           ]
         },
         {
@@ -313,12 +368,13 @@
           "id": "anat-heart-route-function",
           "kind": "read",
           "paragraphs": [
-            "Arteries carry blood away from the heart; veins carry it toward the heart. The terms describe direction rather than oxygen content."
+            "Arteries carry blood away from the heart; veins carry it toward the heart. The terms describe direction rather than oxygen content. Blood picks up oxygen in the lungs and delivers it to the rest of the body, so blood returning from the body carries less oxygen until it passes through the lungs again.",
+            "The venae cavae are the two large veins that return blood from the body. The pulmonary trunk splits into two pulmonary arteries, one for each lung. Blood leaves each chamber through a valve, which opens one way and keeps blood from flowing back."
           ],
           "sequence": [
             "Body → venae cavae → right atrium",
             "Right atrium → tricuspid valve → right ventricle",
-            "Right ventricle → pulmonary valve → pulmonary arteries → lungs",
+            "Right ventricle → pulmonary valve → pulmonary trunk → pulmonary arteries → lungs",
             "Lungs → pulmonary veins → left atrium",
             "Left atrium → mitral valve → left ventricle",
             "Left ventricle → aortic valve → aorta → body"
@@ -341,15 +397,15 @@
           "id": "anat-heart-route-explain",
           "kind": "reflect",
           "prompt": "Why is “all arteries carry oxygen-rich blood” an unreliable rule?",
-          "model": "Vessels are named by flow direction. Pulmonary arteries carry blood away from the heart toward the lungs, before gas exchange raises its oxygen content."
+          "model": "Arteries and veins are named by the direction of flow. The pulmonary arteries carry blood away from the heart toward the lungs, before it has picked up oxygen there."
         }
       ]
     },
     {
       "id": "anat-brain-relationships",
       "title": "Brain regions and relationships",
-      "revision": 1,
-      "objective": "Locate two major brain regions without relying on diagram colors.",
+      "revision": 2,
+      "objective": "Locate the cerebellum and the occipital lobes without relying on the colors in a diagram.",
       "minutes": 6,
       "group": "foundations",
       "sources": [
@@ -363,7 +419,8 @@
           "id": "anat-brain-relationships-orientation",
           "kind": "read",
           "paragraphs": [
-            "The occipital lobes lie at the posterior cerebrum and contain primary visual cortex. The cerebellum lies posterior to the brainstem and inferior to the posterior cerebrum."
+            "The cerebrum is the large upper part of the brain. It has two halves, and each half is divided into regions called lobes. Its folded outer layer is called the cerebral cortex. The occipital lobes lie at the back and contain the primary visual cortex, the main receiving area for visual signals.",
+            "The brainstem connects the rest of the brain with the spinal cord. The cerebellum lies posterior to (behind) the brainstem and inferior to (below) the back of the cerebrum."
           ]
         },
         {
@@ -377,19 +434,19 @@
             "Within the corpus callosum"
           ],
           "answer": 2,
-          "explanation": "Use its relationship to the brainstem, not a diagram’s color or screen position."
+          "explanation": "The cerebellum lies behind the brainstem and below the back of the cerebrum. Use that relationship, not a diagram’s color or screen position. The frontal lobes are at the front of the cerebrum, and the corpus callosum is the large band of nerve fibers that joins its two halves."
         },
         {
           "id": "anat-brain-relationships-function",
           "kind": "read",
           "paragraphs": [
-            "The cerebellum contributes to coordination and correction of movement. Brain functions involve connected systems; a short region label does not capture every function or diagnose a lesion."
+            "The cerebellum helps coordinate and correct movement. Brain functions depend on several areas working together, so a one-line label for a region never covers everything it does. Such a label is also not enough to work out where a patient’s brain is damaged."
           ]
         },
         {
           "id": "anat-brain-relationships-apply",
           "kind": "check",
-          "prompt": "Which pairing connects a region with an important function?",
+          "prompt": "Which pairing matches a region with one of its main functions?",
           "options": [
             "Occipital cortex — primary auditory processing",
             "Cerebellum — coordination of movement",
@@ -397,7 +454,7 @@
             "Occipital cortex — primary motor commands"
           ],
           "answer": 1,
-          "explanation": "The cerebellum participates in movement coordination. Primary visual processing involves occipital cortex."
+          "explanation": "The cerebellum helps coordinate movement. The occipital cortex, the cortex of the occipital lobes, handles primary visual processing, not hearing or motor commands."
         },
         {
           "id": "anat-brain-relationships-explain",
@@ -410,8 +467,8 @@
     {
       "id": "anat-shoulder-cuff",
       "title": "The shoulder: movement and support",
-      "objective": "Use anterior and posterior relationships to connect shoulder muscles with rotation and stability.",
-      "revision": 2,
+      "objective": "Connect where the four rotator cuff muscles lie with how they move the arm and steady the shoulder.",
+      "revision": 3,
       "minutes": 9,
       "group": "regions",
       "sources": [
@@ -428,18 +485,18 @@
         {
           "kind": "read",
           "paragraphs": [
-            "The glenohumeral joint connects the humeral head with the shallow glenoid cavity of the scapula. A large range of movement depends on support from the capsule, labrum and muscles crossing the joint.",
-            "Subscapularis lies on the anterior scapula and contributes to medial rotation of the humerus. Infraspinatus and teres minor lie posteriorly and contribute to lateral rotation. Supraspinatus is superior to the scapular spine and contributes to abduction. Together these four muscles form the rotator cuff."
+            "At the shoulder joint (glenohumeral joint), the ball-shaped head of the humerus (upper arm bone) meets the glenoid cavity, a shallow socket on the scapula (shoulder blade). The shallow socket allows a large range of movement, but stability then depends on the joint capsule (a sleeve of tissue around the joint), the labrum (a rim of tough cartilage that deepens the socket) and the muscles crossing the joint.",
+            "Subscapularis lies on the anterior scapula and contributes to medial rotation, which turns the front of the humerus toward the midline. Infraspinatus and teres minor lie posteriorly and contribute to lateral rotation, which turns the front of the humerus away from the midline. Supraspinatus lies superior to the scapular spine, a bony ridge across the back of the scapula, and contributes to abduction, lifting the arm out to the side. Together these four muscles form the rotator cuff."
           ],
           "views": [
             {
               "id": "anterior",
               "title": "Anterior relationships",
-              "description": "Use the person’s anterior and posterior directions; these boxes are statements, not a front-view anatomical drawing.",
+              "description": "These boxes are statements, not a drawing. Anterior means toward the front of the person’s own body.",
               "rows": [
                 {
                   "from": "Subscapularis",
-                  "relation": "arises from the",
+                  "relation": "lies on the",
                   "to": "Anterior scapula"
                 },
                 {
@@ -448,16 +505,16 @@
                   "to": "Medial rotation"
                 },
                 {
-                  "from": "Humeral head",
-                  "relation": "articulates with",
-                  "to": "Glenoid cavity"
+                  "from": "Subscapularis",
+                  "relation": "crosses the front of the",
+                  "to": "Shoulder joint"
                 }
               ]
             },
             {
               "id": "posterior",
               "title": "Posterior relationships",
-              "description": "The scapular spine helps distinguish the named posterior fossae.",
+              "description": "The scapular spine separates supraspinatus above from infraspinatus below.",
               "rows": [
                 {
                   "from": "Supraspinatus",
@@ -481,7 +538,7 @@
         },
         {
           "kind": "check",
-          "prompt": "A labeled structure lies on the anterior surface of the scapula and contributes to medial rotation. Which cuff muscle fits?",
+          "prompt": "One cuff muscle lies on the anterior surface of the scapula and contributes to medial rotation. Which one is it?",
           "options": [
             "Infraspinatus",
             "Teres minor",
@@ -489,40 +546,40 @@
             "Supraspinatus"
           ],
           "answer": 2,
-          "explanation": "Subscapularis matches both the anterior location and medial-rotation function. Use both clues instead of identifying a muscle from the direction of a diagram alone.",
+          "explanation": "Subscapularis matches both clues: the anterior location and medial rotation. Use both instead of judging only by where a muscle appears in a diagram.",
           "id": "anat-shoulder-cuff-2"
         },
         {
           "kind": "read",
           "paragraphs": [
-            "The cuff also helps keep the humeral head positioned against the glenoid during movement. Movement and stabilization are not competing labels for a muscle; the same contraction can contribute to both.",
-            "The deltoid is a major abductor, but it is not one of the four cuff muscles. A rounded surface contour and a deep stabilizing group describe different anatomy."
+            "The cuff also helps keep the humeral head centered in its socket, the glenoid cavity, during movement. Moving the arm and steadying the joint are not competing jobs: the same contraction can do both.",
+            "The deltoid is a major abductor, a muscle that lifts the arm out to the side, but it is not one of the four cuff muscles. The deltoid forms the rounded contour of the shoulder; the cuff is a deeper group that stabilizes the joint."
           ],
           "id": "anat-shoulder-cuff-3"
         },
         {
           "kind": "check",
-          "prompt": "Which statement best explains why naming an arm movement does not fully describe the cuff’s role?",
+          "prompt": "The cuff muscles move the arm. What else is true of them?",
           "options": [
-            "The cuff also helps stabilize the humeral head",
-            "Each cuff muscle performs exactly the same action",
-            "The cuff produces tension only after movement stops",
-            "Cuff function depends solely on the size of each muscle"
+            "They help hold the humeral head in its socket",
+            "They all perform exactly the same action",
+            "They produce tension only after movement stops",
+            "Their function depends only on the size of each muscle"
           ],
           "answer": 0,
-          "explanation": "The cuff crosses the joint and contributes dynamic support while the arm moves. The four muscles have different actions, they produce tension during movement rather than only after it stops, and their role is not determined by size alone.",
+          "explanation": "The cuff crosses the joint and helps steady it while the arm moves. The four muscles do not all share one action, they produce tension during movement rather than only after it stops, and their role is not determined by size alone.",
           "id": "anat-shoulder-cuff-4"
         },
         {
           "kind": "read",
           "paragraphs": [
-            "A report of weak lateral rotation suggests a function worth examining. It does not, by itself, distinguish muscle injury, tendon injury, pain-limited effort or impaired nerve supply. This lesson maps anatomy; it does not diagnose a shoulder complaint."
+            "If a person’s lateral rotation is weak, the muscles that produce it are worth examining. Weakness alone does not show the cause, though. It could be an injured muscle, an injured tendon (the cord that joins a muscle to bone), pain that limits the effort or a problem with the nerve supply. This lesson maps anatomy; it does not diagnose a shoulder complaint."
           ],
           "id": "anat-shoulder-cuff-5"
         },
         {
           "kind": "check",
-          "prompt": "In a supplied model, only infraspinatus and teres minor output is reduced. Which action is most directly affected?",
+          "prompt": "Imagine that only infraspinatus and teres minor produce less force than usual. Which action is most directly affected?",
           "options": [
             "Shoulder medial rotation",
             "Elbow extension",
@@ -530,13 +587,13 @@
             "Shoulder lateral rotation"
           ],
           "answer": 3,
-          "explanation": "The model selectively reduces two lateral rotators of the humerus. The other options belong to different movements and regions.",
+          "explanation": "Infraspinatus and teres minor both contribute to lateral rotation, so that is the action most directly affected. The other options are different movements: medial rotation turns the arm the opposite way, shoulder flexion lifts the arm forward, and elbow extension straightens the elbow.",
           "id": "anat-shoulder-cuff-6"
         },
         {
           "kind": "reflect",
           "prompt": "Explain how one shoulder muscle can contribute to both movement and joint support.",
-          "model": "A cuff muscle pulls across the joint and can create a rotational effect while helping center the humeral head against the glenoid. Describe the muscle’s location and line of action, then keep real clinical conclusions separate from this simplified model.",
+          "model": "A cuff muscle pulls across the joint. The same pull can turn or lift the arm and help keep the humeral head centered in its socket. To describe a cuff muscle, say where it lies and which way it pulls. Finding out what is wrong in a real shoulder is a separate question.",
           "id": "anat-shoulder-cuff-7"
         }
       ]
@@ -544,8 +601,8 @@
     {
       "id": "anat-knee-extension",
       "title": "The knee: trace force through the extensor mechanism",
-      "objective": "Trace the anterior extensor connection and distinguish force transmission from joint-surface support.",
-      "revision": 1,
+      "objective": "Follow the pull of the quadriceps across the front of the knee, and tell that pathway apart from the joint surfaces.",
+      "revision": 2,
       "minutes": 9,
       "group": "regions",
       "sources": [
@@ -562,8 +619,8 @@
         {
           "kind": "read",
           "paragraphs": [
-            "Quadriceps force reaches the patella through the quadriceps tendon and continues through the patellar ligament to the tibial tuberosity. The patella lies anterior to the distal femur within the extensor mechanism.",
-            "The patella articulates with the femur. The menisci lie between the femoral and tibial surfaces; they are not the connection between the patella and tibial tuberosity."
+            "The quadriceps is the large muscle group on the front of the thigh. Its force reaches the patella (kneecap) through the quadriceps tendon and continues through the patellar ligament to the tibial tuberosity, a bony bump on the front of the upper tibia. This chain is called the extensor mechanism because it extends (straightens) the knee. A tendon joins muscle to bone and a ligament joins bone to bone, which is why the name changes at the patella. The patella lies in front of the distal (lower) end of the femur.",
+            "The knee joint has two parts: the femur meets the tibia, and the back of the patella glides on the front of the femur. The areas where the bones meet are called joint surfaces. The menisci (singular: meniscus), two crescent-shaped pads of tough cartilage, lie between the femur and tibia, where they cushion and support the joint. They do not connect the patella to the tibial tuberosity."
           ],
           "views": [
             {
@@ -578,7 +635,7 @@
                 },
                 {
                   "from": "Quadriceps tendon",
-                  "relation": "contains the",
+                  "relation": "attaches to the",
                   "to": "Patella"
                 },
                 {
@@ -591,11 +648,11 @@
             {
               "id": "surfaces",
               "title": "Joint relationships",
-              "description": "Distinguish the anterior extensor connection from the tibiofemoral joint surfaces.",
+              "description": "The first two statements describe the joint itself. The last one does not: the tibial tuberosity is where the extensor mechanism attaches to the tibia, not a joint surface.",
               "rows": [
                 {
                   "from": "Patella",
-                  "relation": "articulates with the",
+                  "relation": "forms a joint with the",
                   "to": "Distal femur"
                 },
                 {
@@ -623,40 +680,40 @@
             "Quadriceps muscle belly"
           ],
           "answer": 1,
-          "explanation": "The patellar ligament continues the extensor connection below the patella. The meniscus and cruciate ligament have different locations and roles.",
+          "explanation": "The patellar ligament continues the extensor mechanism below the patella. A meniscus lies between the femur and tibia, the anterior cruciate ligament connects the femur to the tibia inside the joint, and the belly of the quadriceps, the thick fleshy part of the muscle, lies above the patella.",
           "id": "anat-knee-extension-2"
         },
         {
           "kind": "read",
           "paragraphs": [
-            "Think of force transmission as a connected path. An intact contracting muscle cannot transmit its normal effect through a completely interrupted downstream connection.",
-            "This is a mechanical model. Clinical assessment also needs pain, nerve function, partial versus complete injury, and the remaining soft-tissue connections."
+            "Think of the pull as traveling along a connected path. If the path is completely interrupted, the muscle can still contract, but its pull does not get past the interruption.",
+            "This is a simplified picture. With a real injury you would also have to consider pain, nerve function, whether the damage is partial or complete, and which other tissues still connect the parts."
           ],
           "id": "anat-knee-extension-3"
         },
         {
           "kind": "check",
-          "prompt": "Assume a model completely interrupts the patella-to-tibia connection while the quadriceps still contracts. What most directly fails?",
+          "prompt": "Imagine that the link from the patella to the tibia is completely cut while the quadriceps still contracts. What fails most directly?",
           "options": [
-            "Resistance to posterior tibial translation",
+            "Resistance to the tibia sliding backward",
             "Sensory input from the skin over the knee",
-            "The modeled transmission of extensor force to the tibia",
+            "The transfer of the quadriceps’ pull to the tibia",
             "Every remaining ligament’s resistance to rotation"
           ],
           "answer": 2,
-          "explanation": "The interrupted connection is in the specified force pathway. The conclusion should stay within that model rather than claiming every knee function is absent.",
+          "explanation": "The quadriceps still contracts, but with the link from patella to tibia cut, its pull no longer reaches the tibia. Keeping the tibia from sliding or twisting is mainly the job of other ligaments, so this imagined case does not mean that every knee function is lost.",
           "id": "anat-knee-extension-4"
         },
         {
           "kind": "read",
           "paragraphs": [
-            "A diagram can emphasize either the extensor mechanism or the articular surfaces. Changing the view does not move the patella to the posterior knee or turn a meniscus into a tendon."
+            "One diagram may show the extensor mechanism, another the joint (articular) surfaces. The structures themselves stay where they are: the patella is always at the front of the knee, and the menisci always lie between the femur and tibia."
           ],
           "id": "anat-knee-extension-5"
         },
         {
           "kind": "check",
-          "prompt": "A new diagram highlights the tissue between the femoral and tibial condyles. Which structure belongs there?",
+          "prompt": "Imagine a diagram that highlights the tissue between the femoral and tibial condyles, the broad bone ends that meet at the knee joint. Which structure belongs there?",
           "options": [
             "A meniscus",
             "The patellar ligament",
@@ -664,13 +721,13 @@
             "The fibular collateral ligament"
           ],
           "answer": 0,
-          "explanation": "Menisci occupy the tibiofemoral joint. The fibular collateral ligament follows the lateral side of the knee, while the named extensor tendon and ligament follow the anterior extensor connection.",
+          "explanation": "The menisci lie between the femur and tibia. The fibular collateral ligament runs along the lateral side of the knee, while the quadriceps tendon and patellar ligament belong to the extensor mechanism at the front.",
           "id": "anat-knee-extension-6"
         },
         {
           "kind": "reflect",
           "prompt": "Explain the difference between tracing a force pathway and identifying a joint surface.",
-          "model": "The extensor pathway connects quadriceps, tendon, patella, patellar ligament and tibia. A joint-surface view instead asks which bones articulate and where menisci lie. Both descriptions concern the knee, but they answer different questions.",
+          "model": "The extensor pathway connects quadriceps, tendon, patella, patellar ligament and tibia. A joint-surface view instead asks which bones meet and where the menisci lie. Both descriptions concern the knee, but they answer different questions.",
           "id": "anat-knee-extension-7"
         }
       ]
@@ -678,8 +735,8 @@
     {
       "id": "anat-pleural-layers",
       "title": "The thorax: layers around a lung",
-      "objective": "Distinguish pleural relationships from the airway route and explain their mechanical relevance.",
-      "revision": 1,
+      "objective": "Tell the pleural layers and the space between them apart from the airways, and explain how that space helps keep the lung open.",
+      "revision": 2,
       "minutes": 9,
       "group": "regions",
       "sources": [
@@ -696,14 +753,14 @@
         {
           "kind": "read",
           "paragraphs": [
-            "Visceral pleura covers the lung surface. Parietal pleura lines the inner thoracic boundary, including the chest wall and diaphragm. A thin fluid-containing pleural space lies between these layers.",
-            "The pleural space is not the normal route for inspired air. Air reaches alveoli through the conducting airways. These are two different spaces with different roles."
+            "Inside the chest (thorax), each lung is surrounded by the pleura, a thin membrane with two layers. The visceral pleura covers the surface of the lung; visceral refers to an organ. The parietal pleura lines the inside of the chest cavity, including the chest wall and diaphragm; parietal refers to a wall. Between the layers lies the pleural space, which normally holds only a thin film of fluid.",
+            "The pleural space is not the normal route for inhaled air. Air reaches the alveoli, the tiny air sacs of the lung, through the trachea (windpipe), the bronchi it divides into, and their finer branches. The pleural space and the airways are two different spaces with different roles."
           ],
           "views": [
             {
               "id": "layers",
               "title": "Layer relationships",
-              "description": "Read from the thoracic wall toward the lung surface; the real pleural space is much thinner than these boxes imply.",
+              "description": "These statements start at the chest (thoracic) wall and end at the lung. They are not a picture: the real pleural space is very thin.",
               "rows": [
                 {
                   "from": "Inner thoracic wall",
@@ -725,17 +782,17 @@
             {
               "id": "airway",
               "title": "Airway and pleural spaces",
-              "description": "Compare routes without treating every thoracic space as an airway.",
+              "description": "Not every space in the chest is an airway. Compare where inhaled air goes with where the pleural fluid is.",
               "rows": [
                 {
-                  "from": "Inspired air",
+                  "from": "Inhaled air",
                   "relation": "travels through",
                   "to": "Trachea and branching airways"
                 },
                 {
                   "from": "Alveoli",
                   "relation": "contain",
-                  "to": "Air for gas exchange"
+                  "to": "Air that exchanges gases with the blood"
                 },
                 {
                   "from": "Normal pleural space",
@@ -749,7 +806,7 @@
         },
         {
           "kind": "check",
-          "prompt": "Which pleural layer remains directly associated with the lung surface?",
+          "prompt": "Which layer directly covers the surface of the lung?",
           "options": [
             "Parietal pleura",
             "Visceral pericardium",
@@ -757,20 +814,20 @@
             "Visceral pleura"
           ],
           "answer": 3,
-          "explanation": "Visceral pleura covers the lung. Parietal pleura follows the thoracic boundary; pericardium and peritoneum name different serous membranes.",
+          "explanation": "The visceral pleura covers the lung. The parietal pleura lines the chest cavity. The pericardium surrounds the heart, and the peritoneum lines the abdomen and covers most of its organs.",
           "id": "anat-pleural-layers-2"
         },
         {
           "kind": "read",
           "paragraphs": [
-            "The pressure difference across the lung surface helps oppose the lung’s inward elastic recoil. In a simplified model, raising pleural pressure toward alveolar pressure reduces that distending pressure.",
-            "An air collection in the pleural space therefore concerns mechanics outside the airways. Its clinical effects depend on amount, pressure, cause and the person’s condition; the relationship map alone is not a treatment guide."
+            "Pressure in the pleural space is normally a little lower than the pressure inside the alveoli. The difference, alveolar pressure minus pleural pressure, is called the distending pressure. It holds the lung open against its elastic recoil, its natural tendency to shrink.",
+            "Normally there is no air in the pleural space. If air gets in, for example through a hole in the lung or the chest wall, it can raise the pleural pressure, so the lung recoils inward and cannot expand fully. How serious this is depends on the amount of air, its pressure, the cause and the person’s condition. This lesson is not a treatment guide."
           ],
           "id": "anat-pleural-layers-3"
         },
         {
           "kind": "check",
-          "prompt": "In the supplied model, alveolar pressure is fixed while pleural pressure rises toward it. What happens to alveolar minus pleural pressure?",
+          "prompt": "Imagine that alveolar pressure stays the same while pleural pressure rises toward it. What happens to the distending pressure that holds the lung open?",
           "options": [
             "It increases",
             "It decreases",
@@ -778,33 +835,33 @@
             "It equals the initial pleural pressure"
           ],
           "answer": 1,
-          "explanation": "Subtracting a larger pleural pressure from the same alveolar pressure gives a smaller distending pressure. This is an explicit two-pressure model.",
+          "explanation": "Distending pressure is alveolar pressure minus pleural pressure. Subtracting a larger pleural pressure from the same alveolar pressure leaves a smaller difference, so less pressure holds the lung open.",
           "id": "anat-pleural-layers-4"
         },
         {
           "kind": "read",
           "paragraphs": [
-            "To interpret a new view, identify the space first and then ask what is in it. Fluid between pleural layers, fluid inside alveoli and air in the pleural space are not interchangeable descriptions."
+            "With a new picture or report, first name the space, then ask what is in it. Fluid inside the alveoli and air between the pleural layers, for example, are different findings in two different spaces."
           ],
           "id": "anat-pleural-layers-5"
         },
         {
           "kind": "check",
-          "prompt": "A fictional image description says fluid lies between the parietal and visceral pleura. Which location is described?",
+          "prompt": "Imagine a report that describes fluid between the parietal and visceral pleura. Which location does it mean?",
           "options": [
-            "The bronchial lumen",
-            "The pericardial cavity",
+            "The inside of a bronchus",
+            "The pericardial cavity around the heart",
             "The pleural space",
-            "The interior of an alveolus"
+            "The inside of an alveolus"
           ],
           "answer": 2,
-          "explanation": "The two named pleural layers bound the pleural space. The description does not place the fluid inside an airway or the heart’s surrounding sac.",
+          "explanation": "The space between these two layers is the pleural space. The other options are different places: a bronchus is an airway, an alveolus is an air sac, and the pericardial cavity is the space around the heart.",
           "id": "anat-pleural-layers-6"
         },
         {
           "kind": "reflect",
-          "prompt": "Explain why air reaching the alveoli and air entering the pleural space have different implications.",
-          "model": "Alveolar air arrives through the normal airway route. Pleural air occupies a different compartment outside the lung surface and can change the pressure supporting lung expansion. Name the compartment before inferring a mechanism.",
+          "prompt": "Explain why air reaching the alveoli and air entering the pleural space mean different things.",
+          "model": "Air in the alveoli has arrived by the normal route. Air in the pleural space lies outside the lung and can raise the pressure there, so the lung cannot expand fully. Name the space first, then work out what follows.",
           "id": "anat-pleural-layers-7"
         }
       ]
@@ -812,8 +869,8 @@
     {
       "id": "anat-urinary-route",
       "title": "Abdomen and pelvis: follow urine and locate the organs",
-      "objective": "Separate the urine pathway from the position of the kidneys and ureters relative to the peritoneum.",
-      "revision": 1,
+      "objective": "Follow urine from the kidney out of the body, and describe where the kidneys and ureters lie.",
+      "revision": 2,
       "minutes": 9,
       "group": "regions",
       "sources": [
@@ -830,14 +887,14 @@
         {
           "kind": "read",
           "paragraphs": [
-            "The kidneys lie against the posterior abdominal region behind the parietal peritoneum. The ureters continue from the renal pelvis toward the bladder and are also retroperitoneal.",
-            "Urine drains from collecting spaces within a kidney into the renal pelvis, then passes through a ureter to the bladder. The urethra is the downstream route from the bladder to the exterior."
+            "The kidneys lie against the back wall of the abdomen, behind the parietal peritoneum, the membrane lining the abdominal cavity. This position is called retroperitoneal. The ureters, the tubes that run from the kidneys to the bladder, are also retroperitoneal. The bladder lies lower down, in the pelvic cavity, the space inside the bony pelvis.",
+            "Within a kidney, urine drains from small, cup-shaped spaces, the calyces, into a larger, funnel-shaped space at the kidney’s exit, the renal pelvis. Together these are the kidney’s collecting spaces. From the renal pelvis, urine passes through a ureter to the bladder, and the urethra then carries it out of the body. “Renal” means “of the kidney,” so the renal pelvis is not the bony pelvis of the hips."
           ],
           "views": [
             {
               "id": "route",
               "title": "Urine pathway",
-              "description": "Follow the connected spaces after urine reaches the kidney’s collecting system.",
+              "description": "Follow the urine from the kidney’s collecting spaces out of the body.",
               "rows": [
                 {
                   "from": "Calyces",
@@ -864,7 +921,7 @@
             {
               "id": "position",
               "title": "Position and relationship",
-              "description": "These are compartment descriptions, not a section image or a statement about the location of pain.",
+              "description": "These statements say where each organ lies. They are not a picture.",
               "rows": [
                 {
                   "from": "Kidneys",
@@ -878,8 +935,8 @@
                 },
                 {
                   "from": "Bladder",
-                  "relation": "receives urine from",
-                  "to": "Two ureters"
+                  "relation": "lies in the",
+                  "to": "Pelvic cavity"
                 }
               ]
             }
@@ -902,48 +959,48 @@
         {
           "kind": "read",
           "paragraphs": [
-            "Ureteric smooth muscle produces peristaltic contractions that help propel urine. Transport does not rely only on a person standing upright.",
-            "Flow direction and anatomical position answer separate questions. “Retroperitoneal” describes a relationship to the peritoneum; it does not mean that urine flows backward."
+            "The wall of the ureter contains smooth muscle, a kind of muscle you cannot control at will. It contracts in waves of squeezing, called peristalsis, that push urine toward the bladder. Transport does not depend on standing upright.",
+            "Flow direction and organ location answer separate questions. “Retroperitoneal” means behind the peritoneum; it does not mean that urine flows backward."
           ],
           "id": "anat-urinary-route-3"
         },
         {
           "kind": "check",
-          "prompt": "A person lies flat. Which anatomical feature helps urine continue moving along a ureter?",
+          "prompt": "A person lies flat. What keeps urine moving along a ureter?",
           "options": [
             "Backward bladder contractions provide the normal propulsion",
             "Only the height difference between kidney and bladder matters",
-            "Ciliary beating replaces contractions along the ureter",
-            "Ureteric smooth muscle produces peristalsis"
+            "Beating cilia (tiny hair-like projections on cells) replace contractions along the ureter",
+            "Smooth muscle in the ureter produces peristalsis"
           ],
           "answer": 3,
-          "explanation": "Ureteric smooth muscle can propel contents without relying solely on a vertical gravity gradient. The model does not depend on backward bladder contractions or cilia replacing peristalsis.",
+          "explanation": "Peristalsis keeps urine moving along the ureter even when a person lies flat, so a height difference is not required. Backward bladder contractions and cilia do not do this job.",
           "id": "anat-urinary-route-4"
         },
         {
           "kind": "read",
           "paragraphs": [
-            "In a supplied one-sided obstruction model, blocking a ureter lies upstream of the bladder and downstream of that kidney’s collecting spaces. An anatomic route can help predict which side is upstream, but it cannot establish a patient’s diagnosis from pain location alone."
+            "Now imagine that one ureter is blocked. Upstream of the blockage means before it, toward the kidney; downstream means after it, toward the bladder. Urine backs up in the spaces upstream. The route tells you which spaces those are, but a real diagnosis needs more than the route and the place where it hurts."
           ],
           "id": "anat-urinary-route-5"
         },
         {
           "kind": "check",
-          "prompt": "If a model blocks only the right ureter before its entry into the bladder, which collecting space is directly upstream of that blockage?",
+          "prompt": "Imagine that only the right ureter is blocked, just before it enters the bladder. Which of these spaces lies upstream of the blockage?",
           "options": [
             "The left renal pelvis",
             "The right renal pelvis",
-            "The distal urethra",
+            "The urethra",
             "The inferior vena cava"
           ],
           "answer": 1,
-          "explanation": "Follow the specified right-sided route backward from the obstruction. The left collecting system and urethra are not the directly upstream segment.",
+          "explanation": "Urine reaches the right ureter from the right renal pelvis. The left renal pelvis drains into the other ureter, the urethra lies downstream of the bladder, and the inferior vena cava carries blood, not urine.",
           "id": "anat-urinary-route-6"
         },
         {
           "kind": "reflect",
           "prompt": "Explain the difference between “ureter,” “urethra” and “retroperitoneal.”",
-          "model": "Ureter and urethra name different parts of the urine route. Retroperitoneal describes where a structure lies relative to the peritoneum. Keep the pathway and compartment descriptions separate.",
+          "model": "A ureter carries urine from a kidney to the bladder; the urethra carries it from the bladder out of the body. Retroperitoneal means a structure lies behind the peritoneum. Keep the direction of flow separate from the location of an organ.",
           "id": "anat-urinary-route-7"
         }
       ]
@@ -951,8 +1008,8 @@
     {
       "id": "anat-spinal-roots",
       "title": "Spinal roots: sensory entry and motor exit",
-      "objective": "Distinguish a sensory root, a motor root and a mixed spinal nerve in a supplied somatic pathway.",
-      "revision": 1,
+      "objective": "Tell apart the sensory root, the motor root and the mixed spinal nerve that they form.",
+      "revision": 2,
       "minutes": 9,
       "group": "regions",
       "sources": [
@@ -963,20 +1020,25 @@
         {
           "title": "OpenStax Anatomy and Physiology 2e · Nervous-system organization",
           "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-1-basic-structure-and-function-of-the-nervous-system"
+        },
+        {
+          "title": "StatPearls · Neuroanatomy, Spinal Nerves",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK542218/"
         }
       ],
       "steps": [
         {
           "kind": "read",
           "paragraphs": [
-            "Sensory axons enter the spinal cord through a dorsal root. Many of their cell bodies lie in a dorsal root ganglion outside the cord. Somatic motor axons leave through a ventral root from motor neurons whose cell bodies lie in the ventral horn.",
-            "Dorsal and ventral roots join into a mixed spinal nerve. Root and ramus are different labels: the dorsal ramus is a branch of that mixed nerve and is not a sensory-only dorsal root. This diagram follows somatic signals; ventral roots also carry autonomic efferent fibers at relevant levels."
+            "A neuron (nerve cell) has a cell body, which holds the nucleus, and a fiber, called an axon, that carries its signals. Sensory axons enter the spinal cord through a dorsal (posterior) root, a bundle of axons attached to the back of the cord. Their cell bodies lie just outside the cord in a dorsal root ganglion, a cluster of nerve cell bodies.",
+            "Somatic motor axons, which control skeletal muscle (the kind you move at will), leave through a ventral (anterior) root at the front of the cord. Their cell bodies lie inside the cord in the ventral horn, the front part of the gray matter. Gray matter is the inner tissue that holds the cord’s nerve cell bodies.",
+            "The spinal cord is divided into levels, each with its own pair of spinal nerves. At each level, the dorsal and ventral roots of one side join into one mixed spinal nerve, which carries both sensory and motor axons. That nerve soon splits into branches called rami (singular: ramus)."
           ],
           "views": [
             {
               "id": "signals",
-              "title": "Signal direction",
-              "description": "The arrows describe sensory entry and somatic motor exit, not the direction every axon runs in an entire peripheral nerve.",
+              "title": "How the parts connect",
+              "description": "These statements say where signals enter and leave the cord and what the roots become. Farther out, a mixed nerve carries signals in both directions.",
               "rows": [
                 {
                   "from": "Sensory axons",
@@ -992,13 +1054,18 @@
                   "from": "Dorsal and ventral roots",
                   "relation": "join to form a",
                   "to": "Mixed spinal nerve"
+                },
+                {
+                  "from": "Dorsal ramus",
+                  "relation": "branches from the",
+                  "to": "Mixed spinal nerve"
                 }
               ]
             },
             {
               "id": "bodies",
               "title": "Cell-body locations",
-              "description": "Keep a peripheral ganglion distinct from gray matter inside the cord.",
+              "description": "The ganglion lies outside the cord. The ventral horn is gray matter inside the cord.",
               "rows": [
                 {
                   "from": "Dorsal root ganglion",
@@ -1009,11 +1076,6 @@
                   "from": "Ventral horn",
                   "relation": "contains",
                   "to": "Somatic motor neuron cell bodies"
-                },
-                {
-                  "from": "Dorsal ramus",
-                  "relation": "branches from the",
-                  "to": "Mixed spinal nerve"
                 }
               ]
             }
@@ -1022,48 +1084,49 @@
         },
         {
           "kind": "check",
-          "prompt": "Which structure contains the cell bodies of the primary sensory neurons described here?",
+          "prompt": "Which structure contains the cell bodies of the sensory neurons that carry signals into the spinal cord?",
           "options": [
             "The ventral root",
-            "The ventral horn motor pool",
+            "The ventral horn",
             "The dorsal root ganglion",
-            "The dorsal horn inside the cord"
+            "The dorsal horn"
           ],
           "answer": 2,
-          "explanation": "The dorsal root ganglion is outside the cord and contains these sensory cell bodies. A root is an axon pathway; the ventral horn is the somatic motor-cell location in this model.",
+          "explanation": "The dorsal root ganglion lies outside the cord and contains these sensory cell bodies. A root is a bundle of axons. Inside the cord, the ventral horn holds somatic motor cell bodies, and the dorsal horn, at the back, holds other neurons that receive the incoming sensory signals.",
           "id": "anat-spinal-roots-2"
         },
         {
           "kind": "read",
           "paragraphs": [
-            "A selective interruption helps test the model. If only a dorsal root is interrupted, sensory entry through that root is affected while the adjacent ventral root is not directly cut. This differs from interrupting the mixed spinal nerve, which contains both categories of axon.",
-            "Real deficits can overlap across roots and peripheral nerves. These simplified contrasts are not a full neurologic examination or a diagnostic rule."
+            "Imagine a selective interruption: a cut or block that affects one structure and spares its neighbors. If only a ventral root is interrupted, somatic motor exit through that root is affected while the dorsal root beside it is not. This differs from interrupting the mixed spinal nerve, which contains both kinds of axon.",
+            "In a real person, neighboring roots serve overlapping areas of skin and muscle, so losing one root may cause only a partial loss. This lesson also leaves out autonomic fibers, which control internal organs and glands; at some levels they leave through the ventral roots too. These simplified contrasts are not a full neurologic examination or a diagnostic rule."
           ],
           "id": "anat-spinal-roots-3"
         },
         {
           "kind": "check",
-          "prompt": "In the stated model, only one dorsal root is interrupted and its ventral root is intact. Which pathway is directly interrupted?",
+          "prompt": "Now imagine that only one dorsal root is interrupted, at one level on one side. The ventral root beside it is intact. What is directly interrupted?",
           "options": [
-            "Sensory entry through that dorsal root",
-            "Somatic motor exit through the intact ventral root",
+            "Sensory entry at that level, on that side",
+            "Somatic motor exit at that level, on that side",
             "Every motor axon in the mixed spinal nerve",
             "Motor neuron cell bodies inside the ventral horn"
           ],
           "answer": 0,
-          "explanation": "The conclusion follows the sensory root selectively interrupted. Do not broaden the modeled injury to an intact motor root or motor neuron cell bodies inside the cord.",
+          "explanation": "The dorsal root carries sensory axons into the cord, so interrupting it blocks sensory entry there. Motor axons leave through the intact ventral root, and their cell bodies lie inside the cord.",
           "id": "anat-spinal-roots-4"
         },
         {
           "kind": "read",
           "paragraphs": [
-            "In a second model the interruption occurs after the roots join but before the mixed spinal nerve branches. The affected bundle now contains both sensory and motor axons. Changing the site changes the expected categories of signal affected."
+            "The mixed spinal nerve has two main branches. The dorsal ramus serves the back. The ventral ramus serves the limbs and the front and sides of the trunk. Both carry sensory and motor axons, so a dorsal ramus is not the same as a dorsal root, which is sensory only.",
+            "Now move the interruption. This time it comes after the two roots have joined but before the spinal nerve splits into its branches. Work out which kinds of axon run through that stretch. Changing the place changes which signals are affected."
           ],
           "id": "anat-spinal-roots-5"
         },
         {
           "kind": "check",
-          "prompt": "Which description best fits this second, mixed-spinal-nerve interruption?",
+          "prompt": "The interruption now comes after the dorsal and ventral roots join but before the spinal nerve splits into its branches. Which description fits it best?",
           "options": [
             "It can affect sensory axons only",
             "It can affect motor axons only",
@@ -1071,13 +1134,13 @@
             "It can affect both sensory and motor axons"
           ],
           "answer": 3,
-          "explanation": "Both categories travel in the mixed nerve after the roots join. This is a pathway distinction, not a claim that every real clinical deficit will be complete.",
+          "explanation": "Both kinds of axon travel in the mixed nerve after the roots join. This describes the pathway; it does not claim that every real injury causes a complete loss.",
           "id": "anat-spinal-roots-6"
         },
         {
           "kind": "reflect",
           "prompt": "Explain why “dorsal root” and “dorsal ramus” should not be used interchangeably.",
-          "model": "The dorsal root carries sensory axons toward the cord. The dorsal ramus is a branch formed after sensory and motor roots join into a mixed spinal nerve, so its fibers are not defined by the sensory-only root rule.",
+          "model": "The dorsal root carries sensory axons toward the cord. The dorsal ramus is a branch formed after sensory and motor roots join into a mixed spinal nerve, so it carries both sensory and motor axons.",
           "id": "anat-spinal-roots-7"
         }
       ]
@@ -1085,8 +1148,8 @@
     {
       "id": "anat-motor-crossing",
       "title": "Motor pathways: locate the crossing before choosing a side",
-      "objective": "Use the major lateral corticospinal route to reason about a supplied selective interruption above or below its crossing.",
-      "revision": 1,
+      "objective": "Follow the main crossed pathway for voluntary movement, and work out which side of the body an interruption above or below the crossing affects.",
+      "revision": 2,
       "minutes": 9,
       "group": "regions",
       "sources": [
@@ -1103,18 +1166,18 @@
         {
           "kind": "read",
           "paragraphs": [
-            "Most corticospinal fibers cross near the junction of the medulla and spinal cord, then descend on the opposite side in the lateral corticospinal tract. This lesson follows that major crossed route rather than every descending motor pathway.",
-            "For example, fibers from the left motor cortex in this route cross to the right lateral spinal cord. Connections to lower motor neurons then influence right-sided muscles. Name both the side and whether the location is before or after the crossing."
+            "Corticospinal fibers run mainly from the motor areas of the cerebral cortex, the folded outer layer of the cerebrum, down to the spinal cord. Most of them cross to the opposite side where the medulla, the lowest part of the brainstem, meets the spinal cord. They then descend in the lateral corticospinal tract. A tract is a bundle of nerve fibers inside the brain or spinal cord. This lesson follows that major crossed route rather than every descending motor pathway.",
+            "For example, fibers from the left motor cortex cross and descend in the right half of the spinal cord. There they connect, directly or through other neurons, with lower motor neurons. These are the nerve cells in the ventral horn (the front of the cord’s gray matter) whose axons carry signals out to skeletal muscles. Those on the right side of the cord control right-sided muscles. To locate an interruption, name both its side and whether it lies above or below the crossing."
           ],
           "views": [
             {
               "id": "left-origin",
-              "title": "Left cortical origin",
-              "description": "Follow the major crossed pathway from cortex toward the spinal motor system.",
+              "title": "From the left cortex",
+              "description": "Follow the major crossed pathway from the left motor cortex to the muscles it influences.",
               "rows": [
                 {
                   "from": "Left motor cortex",
-                  "relation": "descends toward the",
+                  "relation": "sends fibers down to the",
                   "to": "Medullary crossing"
                 },
                 {
@@ -1123,20 +1186,20 @@
                   "to": "Right lateral corticospinal tract"
                 },
                 {
-                  "from": "Right spinal motor connections",
-                  "relation": "influence",
+                  "from": "Lower motor neurons on the right",
+                  "relation": "control",
                   "to": "Right-sided muscles"
                 }
               ]
             },
             {
               "id": "right-origin",
-              "title": "Right cortical origin",
-              "description": "Reverse the cortical origin while keeping the same crossing rule.",
+              "title": "From the right cortex",
+              "description": "Now start on the other side. The crossing rule stays the same.",
               "rows": [
                 {
                   "from": "Right motor cortex",
-                  "relation": "descends toward the",
+                  "relation": "sends fibers down to the",
                   "to": "Medullary crossing"
                 },
                 {
@@ -1145,8 +1208,8 @@
                   "to": "Left lateral corticospinal tract"
                 },
                 {
-                  "from": "Left spinal motor connections",
-                  "relation": "influence",
+                  "from": "Lower motor neurons on the left",
+                  "relation": "control",
                   "to": "Left-sided muscles"
                 }
               ]
@@ -1156,7 +1219,7 @@
         },
         {
           "kind": "check",
-          "prompt": "In the major crossed route shown, left motor-cortical fibers descend in which lateral corticospinal tract after the medullary crossing?",
+          "prompt": "In this major crossed route, fibers from the left motor cortex descend in which lateral corticospinal tract after they cross at the medulla?",
           "options": [
             "Left",
             "Right",
@@ -1164,20 +1227,20 @@
             "Neither; the tract ends in the medulla"
           ],
           "answer": 1,
-          "explanation": "The modeled fibers have crossed from left to right. Some corticospinal fibers follow other routes, which is why the scope is stated explicitly.",
+          "explanation": "These fibers have crossed from left to right, so they descend on the right. Some corticospinal fibers take other routes, which is why the question names the major crossed one.",
           "id": "anat-motor-crossing-2"
         },
         {
           "kind": "read",
           "paragraphs": [
-            "A selective interruption above this crossing is related to the opposite body side in the model. A selective interruption of a lateral corticospinal tract within the spinal cord is related to the same body side below that level.",
-            "This reasoning describes a pathway effect, not a complete lesion syndrome. Other motor systems, sensory tracts, lower motor neurons and examination findings matter in an actual patient."
+            "If only this route is interrupted above the crossing, movement is affected on the side of the body opposite the interruption, the contralateral side. If only a lateral corticospinal tract is interrupted within the spinal cord, movement below that level is affected on the same side as the interruption, the ipsilateral side.",
+            "This describes the effect on one pathway, not everything a real injury would cause. Other motor systems, sensory tracts, lower motor neurons and examination findings matter in an actual patient."
           ],
           "id": "anat-motor-crossing-3"
         },
         {
           "kind": "check",
-          "prompt": "Assume a selective interruption of the left lateral corticospinal tract in the spinal cord, below the crossing. Which side’s motor pathway below that level is directly affected?",
+          "prompt": "Imagine that only the left lateral corticospinal tract is interrupted, in the spinal cord below the crossing. On which side of the body is movement below that level affected?",
           "options": [
             "Right, after a second crossing at that spinal level",
             "Both sides equally, because this tract is uncrossed",
@@ -1185,19 +1248,19 @@
             "Right, because the crossing has not yet occurred"
           ],
           "answer": 2,
-          "explanation": "At this location the tract has already crossed. The left lateral tract serves the left-sided spinal motor pathway in this model; “motor means contralateral” is not a sufficient rule.",
+          "explanation": "In the spinal cord these fibers have already crossed, so the left tract serves muscles on the left side. The rule “motor means the opposite side” works only above the crossing.",
           "id": "anat-motor-crossing-4"
         },
         {
           "kind": "read",
           "paragraphs": [
-            "Now move the hypothetical interruption to the right cerebral corticospinal route before the medullary crossing. Trace where those fibers would have gone before choosing the expected side. Do not infer a specific disease or severity from this single tract model."
+            "Now imagine the interruption on the right side of the brain, in the corticospinal fibers above their crossing. First trace where those fibers normally go. Then choose the side of the body that is affected. This single-tract model cannot tell you which disease is present or how severe it is."
           ],
           "id": "anat-motor-crossing-5"
         },
         {
           "kind": "check",
-          "prompt": "Which side’s major crossed motor route is downstream of that right cerebral interruption?",
+          "prompt": "The corticospinal fibers are interrupted on the right side of the brain, above the crossing. Which side of the body is affected through the major crossed route?",
           "options": [
             "Left",
             "Right",
@@ -1205,13 +1268,13 @@
             "Neither; cortical fibers do not enter a spinal pathway"
           ],
           "answer": 0,
-          "explanation": "The right cerebral fibers in the modeled route would cross to the left spinal side. The answer follows connectivity, not the viewer’s position.",
+          "explanation": "In this route, fibers from the right side of the brain cross to the left side of the spinal cord and influence left-sided muscles, so the left side of the body is affected. The answer follows the connections, not the viewer’s position.",
           "id": "anat-motor-crossing-6"
         },
         {
           "kind": "reflect",
-          "prompt": "Create a two-step rule that avoids confusing ipsilateral and contralateral effects.",
-          "model": "First locate the interruption relative to the crossing and name its anatomical side. Then trace the modeled fibers to their downstream spinal motor connections. Keep that tract-specific inference separate from a complete clinical diagnosis.",
+          "prompt": "Create a two-step rule that avoids confusing same-side (ipsilateral) and opposite-side (contralateral) effects.",
+          "model": "First, find the interruption: name its side and whether it lies above or below the crossing. Then follow the fibers. Above the crossing, the opposite side of the body is affected; below it, the same side. This rule covers one tract, not a complete diagnosis.",
           "id": "anat-motor-crossing-7"
         }
       ]

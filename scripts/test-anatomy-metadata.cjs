@@ -82,7 +82,7 @@ test('new atlas sessions snapshot their view and saved historical explanations s
   reloaded.run("startAnat('brain-lateral', 'explore')");
   assert.equal(reloaded.run("anatMeta('cerebellum').blurb"), lateral.blurb);
   reloaded.run("startAnat('brain-sagittal', 'find')");
-  const sagittal = records.find(row => row.id === 'cerebellum' && row.view === 'brain-sagittal');
-  assert.equal(reloaded.run('anat.metadata.cerebellum.blurb'), sagittal.blurb);
+  const sagittal = records.find(row => row.id === 'pons' && row.view === 'brain-sagittal');
+  assert.equal(reloaded.run('anat.metadata.pons.blurb'), sagittal.blurb);
   assert.equal(reloaded.invalid(), 0);
 });

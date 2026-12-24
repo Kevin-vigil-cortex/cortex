@@ -2,16 +2,315 @@
   "format": "dat-cards",
   "version": 1,
   "chapter": "bio-genetics",
-  "authoredOn": "2026-09-16",
+  "authoredOn": "2026-12-23",
   "author": "coding agent (Claude), original text",
   "reviewStatus": "Local authored-content check only; independent subject review pending.",
-  "sourceCheckedOn": "2026-09-16",
+  "sourceCheckedOn": "2026-12-23",
   "contentNote": "Original Cortex flashcard text. The ADA DAT outline is the alignment target only; no ADA, prep-company or forum material is reproduced.",
   "sources": [
     {
       "title": "OpenStax Biology 2e",
       "url": "https://openstax.org/books/biology-2e"
+    },
+    {
+      "title": "OpenStax Biology 2e · Laws of Inheritance",
+      "url": "https://openstax.org/books/biology-2e/pages/12-3-laws-of-inheritance"
+    },
+    {
+      "title": "OpenStax Biology 2e · Chromosomal Theory and Genetic Linkage",
+      "url": "https://openstax.org/books/biology-2e/pages/13-1-chromosomal-theory-and-genetic-linkage"
+    },
+    {
+      "title": "OpenStax Biology 2e · Ribosomes and Protein Synthesis",
+      "url": "https://openstax.org/books/biology-2e/pages/15-5-ribosomes-and-protein-synthesis"
+    },
+    {
+      "title": "OpenStax Biology 2e · Eukaryotic Epigenetic Gene Regulation",
+      "url": "https://openstax.org/books/biology-2e/pages/16-3-eukaryotic-epigenetic-gene-regulation"
+    },
+    {
+      "title": "OpenStax Biology 2e · Mapping Genomes",
+      "url": "https://openstax.org/books/biology-2e/pages/17-2-mapping-genomes"
+    },
+    {
+      "title": "OpenStax Biology 2e · Fertilization and Early Embryonic Development",
+      "url": "https://openstax.org/books/biology-2e/pages/43-6-fertilization-and-early-embryonic-development"
+    },
+    {
+      "title": "OpenStax Biology 2e · Understanding Evolution",
+      "url": "https://openstax.org/books/biology-2e/pages/18-1-understanding-evolution"
+    },
+    {
+      "title": "OpenStax Biology 2e · Formation of New Species",
+      "url": "https://openstax.org/books/biology-2e/pages/18-2-formation-of-new-species"
+    },
+    {
+      "title": "OpenStax Biology 2e · Population Genetics",
+      "url": "https://openstax.org/books/biology-2e/pages/19-2-population-genetics"
+    },
+    {
+      "title": "OpenStax Biology 2e · Environmental Limits to Population Growth",
+      "url": "https://openstax.org/books/biology-2e/pages/45-3-environmental-limits-to-population-growth"
+    },
+    {
+      "title": "OpenStax Biology 2e · Community Ecology",
+      "url": "https://openstax.org/books/biology-2e/pages/45-6-community-ecology"
+    },
+    {
+      "title": "OpenStax Biology 2e · Energy Flow through Ecosystems",
+      "url": "https://openstax.org/books/biology-2e/pages/46-2-energy-flow-through-ecosystems"
+    },
+    {
+      "title": "OpenStax Biology 2e · Biogeochemical Cycles",
+      "url": "https://openstax.org/books/biology-2e/pages/46-3-biogeochemical-cycles"
+    },
+    {
+      "title": "OpenStax Biology 2e · Behavioral Biology: Proximate and Ultimate Causes of Behavior",
+      "url": "https://openstax.org/books/biology-2e/pages/45-7-behavioral-biology-proximate-and-ultimate-causes-of-behavior"
     }
   ],
-  "cards": []
+  "cards": [
+    {
+      "id": "gen-crosses-1",
+      "front": "Ratios from Aa × Aa, Aa × aa and AaBb × AaBb with complete dominance",
+      "back": "Aa × Aa: 3 dominant to 1 recessive. Aa × aa: 1 to 1. AaBb × AaBb with independent assortment: 9 to 3 to 3 to 1.",
+      "section": "bio",
+      "category": "BIO-4",
+      "topic": "Classical genetics",
+      "tag": "cheat-sheet"
+    },
+    {
+      "id": "gen-crosses-2",
+      "front": "Incomplete dominance versus codominance",
+      "back": "Incomplete: the heterozygote is in between, such as pink flowers from red and white. Codominant: both forms show fully, as in type AB blood.",
+      "section": "bio",
+      "category": "BIO-4",
+      "topic": "Classical genetics"
+    },
+    {
+      "id": "gen-pedigrees-1",
+      "front": "Pedigree clues for three inheritance patterns",
+      "back": "Autosomal recessive: can skip generations. Autosomal dominant: every affected person has an affected parent. X-linked recessive: mostly males, and never passed from father to son.",
+      "section": "bio",
+      "category": "BIO-4",
+      "topic": "Human genetics"
+    },
+    {
+      "id": "gen-chromosomes-1",
+      "front": "What does recombination frequency tell you?",
+      "back": "How far apart two genes are on a chromosome: 1 percent is about 1 map unit. At 50 percent the genes assort independently.",
+      "section": "bio",
+      "category": "BIO-4",
+      "topic": "Chromosomal genetics"
+    },
+    {
+      "id": "gen-chromosomes-2",
+      "front": "Four changes in chromosome structure",
+      "back": "Deletion: a piece is lost. Duplication: a piece is repeated. Inversion: a piece is flipped. Translocation: a piece moves to a different chromosome.",
+      "section": "bio",
+      "category": "BIO-4",
+      "topic": "Chromosomal genetics"
+    },
+    {
+      "id": "gen-molecular-1",
+      "front": "Replication enzymes in order",
+      "back": "Helicase unwinds, primase lays an RNA primer, DNA polymerase adds nucleotides 5′ to 3′, and ligase seals the gaps. The lagging strand is made in Okazaki fragments.",
+      "section": "bio",
+      "category": "BIO-4",
+      "topic": "Molecular genetics"
+    },
+    {
+      "id": "gen-molecular-2",
+      "front": "Silent, missense, nonsense and frameshift mutations",
+      "back": "Silent: same amino acid. Missense: a different amino acid. Nonsense: an early stop codon. Frameshift: an insertion or deletion not in a multiple of three shifts every later codon.",
+      "section": "bio",
+      "category": "BIO-4",
+      "topic": "Molecular genetics"
+    },
+    {
+      "id": "gen-expression-1",
+      "front": "How is a eukaryotic mRNA processed before it leaves the nucleus?",
+      "back": "A 5′ cap and a poly-A tail are added, and introns are cut out so that exons are joined. Joining different exons can give more than one protein from one gene.",
+      "section": "bio",
+      "category": "BIO-4",
+      "topic": "Gene expression"
+    },
+    {
+      "id": "gen-technology-1",
+      "front": "What are restriction enzymes, PCR and gel electrophoresis for?",
+      "back": "Restriction enzymes cut DNA at specific sequences. PCR makes many copies of one segment. Gel electrophoresis sorts fragments by size, with the smallest traveling farthest.",
+      "section": "bio",
+      "category": "BIO-4",
+      "topic": "Genetic technology"
+    },
+    {
+      "id": "gen-genomics-1",
+      "front": "Genome, transcriptome and proteome",
+      "back": "Genome: all the DNA. Transcriptome: all the RNA present in a cell at one time. Proteome: all the proteins. The genome is nearly the same in every body cell; the other two differ.",
+      "section": "bio",
+      "category": "BIO-4",
+      "topic": "Genomics"
+    },
+    {
+      "id": "gen-genomics-2",
+      "front": "What does a sequence that is nearly identical across distant species suggest?",
+      "back": "It probably has an important function, so natural selection has removed most changes to it.",
+      "section": "bio",
+      "category": "BIO-4",
+      "topic": "Genomics"
+    },
+    {
+      "id": "gen-genomics-3",
+      "front": "What does a genome-wide association study show, and what does it not show?",
+      "back": "It finds variants that are more common in people with a trait. It shows association; it does not prove that a variant causes the trait.",
+      "section": "bio",
+      "category": "BIO-4",
+      "topic": "Genomics"
+    },
+    {
+      "id": "gen-epigenetics-1",
+      "front": "Histone acetylation versus DNA methylation",
+      "back": "Acetylation loosens chromatin and usually turns genes on. DNA methylation usually turns genes off. Neither changes the base sequence.",
+      "section": "bio",
+      "category": "BIO-4",
+      "topic": "Epigenetics"
+    },
+    {
+      "id": "gen-epigenetics-2",
+      "front": "X inactivation",
+      "back": "In each cell of an XX mammal, one X is condensed into a Barr body early in development, and descendants of that cell keep the same X inactive. This causes the patches of a calico cat.",
+      "section": "bio",
+      "category": "BIO-4",
+      "topic": "Epigenetics"
+    },
+    {
+      "id": "gen-development-1",
+      "front": "What does each germ layer become?",
+      "back": "Ectoderm: epidermis and nervous system. Mesoderm: muscle, bone, blood, heart and kidneys. Endoderm: lining of the gut and lungs, liver and pancreas.",
+      "section": "bio",
+      "category": "BIO-4",
+      "topic": "Developmental mechanisms"
+    },
+    {
+      "id": "gen-development-2",
+      "front": "What do Hox genes do?",
+      "back": "They set the identity of each region along the head-to-tail axis. A mutation can put a body part in the wrong place.",
+      "section": "bio",
+      "category": "BIO-4",
+      "topic": "Developmental mechanisms"
+    },
+    {
+      "id": "gen-selection-1",
+      "front": "What does natural selection need in order to act?",
+      "back": "Variation in a trait, inheritance of that trait, and a difference in reproductive success between those who have it and those who do not.",
+      "section": "bio",
+      "category": "BIO-5",
+      "topic": "Natural selection"
+    },
+    {
+      "id": "gen-selection-2",
+      "front": "Directional, stabilizing and disruptive selection",
+      "back": "Directional: one extreme is favored. Stabilizing: the middle is favored. Disruptive: both extremes are favored over the middle.",
+      "section": "bio",
+      "category": "BIO-5",
+      "topic": "Natural selection"
+    },
+    {
+      "id": "gen-selection-3",
+      "front": "Homologous versus analogous structures",
+      "back": "Homologous: same origin, possibly different use (human arm and bat wing). Analogous: same use, separate origin (bird wing and insect wing), from convergent evolution.",
+      "section": "bio",
+      "category": "BIO-5",
+      "topic": "Natural selection"
+    },
+    {
+      "id": "gen-populations-1",
+      "front": "Hardy-Weinberg equations, and where to start",
+      "back": "p + q = 1 and p² + 2pq + q² = 1. Start from the recessive phenotype, which equals q², and take the square root to get q.",
+      "section": "bio",
+      "category": "BIO-5",
+      "topic": "Population genetics/speciation",
+      "tag": "cheat-sheet"
+    },
+    {
+      "id": "gen-populations-2",
+      "front": "Five conditions for Hardy-Weinberg equilibrium",
+      "back": "No mutation, no migration, no natural selection, random mating and a very large population.",
+      "section": "bio",
+      "category": "BIO-5",
+      "topic": "Population genetics/speciation"
+    },
+    {
+      "id": "gen-populations-3",
+      "front": "Bottleneck, founder effect and gene flow",
+      "back": "Bottleneck: a disaster leaves a few random survivors. Founder effect: a few individuals start a new population. Both are genetic drift. Gene flow: migrants move alleles between populations and make them more alike.",
+      "section": "bio",
+      "category": "BIO-5",
+      "topic": "Population genetics/speciation"
+    },
+    {
+      "id": "gen-speciation-1",
+      "front": "Prezygotic versus postzygotic barriers",
+      "back": "Prezygotic barriers prevent mating or fertilization: habitat, timing, behavior, anatomy, gametes. Postzygotic barriers act after it: the hybrid dies early or is sterile, like a mule.",
+      "section": "bio",
+      "category": "BIO-5",
+      "topic": "Population genetics/speciation"
+    },
+    {
+      "id": "gen-ecology-1",
+      "front": "Density-dependent versus density-independent factors",
+      "back": "Dependent: the effect grows with crowding (disease, competition, predation). Independent: the effect is the same at any density (frost, fire, flood).",
+      "section": "bio",
+      "category": "BIO-5",
+      "topic": "Ecology (population, community, and ecosystem ecology)"
+    },
+    {
+      "id": "gen-ecology-2",
+      "front": "Mutualism, commensalism, parasitism and competition",
+      "back": "Mutualism: both benefit. Commensalism: one benefits and the other is unaffected. Parasitism: one benefits and the other is harmed. Competition: both are harmed.",
+      "section": "bio",
+      "category": "BIO-5",
+      "topic": "Ecology (population, community, and ecosystem ecology)"
+    },
+    {
+      "id": "gen-ecology-3",
+      "front": "How do energy and matter move through an ecosystem?",
+      "back": "Energy flows one way and leaves as heat; only about 10 percent passes to the next level. Matter such as carbon and nitrogen is recycled.",
+      "section": "bio",
+      "category": "BIO-5",
+      "topic": "Ecology (population, community, and ecosystem ecology)"
+    },
+    {
+      "id": "gen-ecology-4",
+      "front": "Nitrogen cycle: which bacteria do what?",
+      "back": "Fixation: nitrogen gas to ammonia. Nitrification: ammonia to nitrite to nitrate. Denitrification: nitrate back to nitrogen gas.",
+      "section": "bio",
+      "category": "BIO-5",
+      "topic": "Ecology (population, community, and ecosystem ecology)"
+    },
+    {
+      "id": "gen-ecology-5",
+      "front": "Primary versus secondary succession",
+      "back": "Primary: starts on bare rock with no soil, often with lichens. Secondary: starts where soil remains after a disturbance such as a fire, so it is faster.",
+      "section": "bio",
+      "category": "BIO-5",
+      "topic": "Ecology (population, community, and ecosystem ecology)"
+    },
+    {
+      "id": "gen-behavior-1",
+      "front": "Fixed action pattern, imprinting and habituation",
+      "back": "Fixed action pattern: an innate sequence that runs to the end once triggered. Imprinting: learned in a short early window. Habituation: a response fades to a harmless repeated stimulus.",
+      "section": "bio",
+      "category": "BIO-5",
+      "topic": "Animal behavior"
+    },
+    {
+      "id": "gen-behavior-2",
+      "front": "Classical versus operant conditioning",
+      "back": "Classical: a neutral signal becomes linked to a stimulus that already causes a response. Operant: a behavior changes because of its reward or punishment.",
+      "section": "bio",
+      "category": "BIO-5",
+      "topic": "Animal behavior"
+    }
+  ]
 }

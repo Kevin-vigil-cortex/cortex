@@ -157,6 +157,81 @@ test('done marks survive a rebuild and an unknown task type is rejected before i
   assert.equal(Core.validPlan(plan), true);
 });
 
+const UNITS = Array.from({ length: 21 }, (_, i) => ({
+  id: 'u' + (i + 1),
+  title: 'Lesson ' + i,
+  minutes: 12 + (i % 2) * 3,
+}));
+const WITH_LESSONS = { ...BASE, features: [...BASE.features, 'course'] };
+const lessons = plan => flat(plan).filter(t => t.type === 'course');
+
+test('lessons are handed out in order, for their own length, and only from today on', () => {
+  const plan = Core.build(WITH_LESSONS, { units: UNITS, today: '2026-10-21' });
+  assert.deepEqual(
+    lessons(plan).map(t => [t.unit, t.minutes]),
+    UNITS.map(u => [u.id, u.minutes])
+  );
+  assert.equal(lessons(plan)[0].date, '2026-10-21');
+  assert.equal(plan.warnings, undefined);
+  assert.equal(Core.validPlan(plan), true);
+});
+
+test('a lesson that does not fit a day waits for the next one, and the rest are counted in a notice', () => {
+  const counts = {};
+  for (let hoursPerWeek = 1; hoursPerWeek <= 60; hoursPerWeek++) {
+    const plan = Core.build({ ...WITH_LESSONS, hoursPerWeek }, { units: UNITS });
+    const placed = lessons(plan).map(t => t.unit);
+    assert.deepEqual(
+      placed,
+      UNITS.slice(0, placed.length).map(u => u.id),
+      `${hoursPerWeek} hours skips a lesson`
+    );
+    const left = (plan.warnings || []).join(' ').match(/(\d+) lessons? do(?:es)? not fit/);
+    assert.equal(placed.length + Number(left?.[1] || 0), UNITS.length, `${hoursPerWeek} hours`);
+    counts[hoursPerWeek] = placed.length;
+  }
+  assert.equal(counts[7], UNITS.length);
+  const short = Core.build({ ...WITH_LESSONS, testDate: '2026-10-05' }, { units: UNITS });
+  assert.match(short.warnings.join(' '), /9 lessons do not fit/);
+});
+
+test('a rebuild keeps ticked lessons on their day and gives the missed ones a new day', () => {
+  let plan = Core.build(WITH_LESSONS, { units: UNITS });
+  const [first, second, third] = lessons(plan);
+  for (const t of [first, third]) plan = Core.markDone(plan, t.date, t.id, 1);
+  const today = Core.addDays(third.date, 1);
+  const again = Core.regenerate(plan, null, { units: UNITS, today });
+  assert.deepEqual(
+    lessons(again)
+      .slice(0, 3)
+      .map(t => [t.unit, t.date]),
+    [
+      [first.unit, first.date],
+      [third.unit, third.date],
+      [second.unit, today],
+    ]
+  );
+  assert.deepEqual(new Set(lessons(again).map(t => t.unit)), new Set(UNITS.map(u => u.id)));
+  assert.equal(lessons(again).length, UNITS.length);
+  assert.equal(Core.validPlan(again), true);
+});
+
+test('a ticked lesson survives a rebuild with few hours and changes no notice about them', () => {
+  let plan = Core.build(WITH_LESSONS, { units: UNITS });
+  for (const t of lessons(plan).slice(0, 10)) plan = Core.markDone(plan, t.date, t.id, 1);
+  const ticked = lessons(plan).slice(0, 10);
+  const today = Core.addDays(ticked[9].date, 1);
+  for (const hoursPerWeek of [22, 7, 5, 2]) {
+    const again = Core.regenerate(plan, { hoursPerWeek }, { units: UNITS, today });
+    for (const t of ticked)
+      assert.equal(again.days[t.date].filter(row => row.id === t.id).length, 1, `${hoursPerWeek} hours, ${t.date}`);
+    const bare = Core.build({ ...WITH_LESSONS, hoursPerWeek }, { units: [] });
+    const hours = p => (p.warnings || []).filter(w => /shortest available/.test(w)).length;
+    assert.equal(hours(again), hours(bare), `${hoursPerWeek} hours`);
+    assert.equal(Core.validPlan(again), true);
+  }
+});
+
 test('the lowest of the six scores leads, and perceptual ability is one of the six', () => {
   const chemistry = Core.build(BASE, {
     exams: [
@@ -215,8 +290,12 @@ function ui(now = '2026-09-23T12:00:00') {
   };
   const context = dom.getInternalVMContext();
   const store = new Map();
-  let failed = 0;
+  let failed = 0,
+    notices = 0;
   Object.assign(w, {
+    datDataNotice() {
+      notices += 1;
+    },
     DAT: {
       attemptStores: null,
       outline: {
@@ -272,6 +351,7 @@ function ui(now = '2026-09-23T12:00:00') {
     w,
     store,
     failed: () => failed,
+    notices: () => notices,
     close: () => dom.window.close(),
   };
 }
@@ -326,6 +406,38 @@ test('the schedule page builds a week grid, Today launches three runners, and a 
   assert.equal(page.w.document.querySelector('#dat-plan-focus').dataset.datFocus, 'gchem');
   assert.match(page.w.document.querySelector('#dat-plan-focus').textContent, /General chemistry leads/);
   assert.equal(page.failed(), 0);
+  page.close();
+});
+
+test('Today lists the lesson of the day, and a finished lesson is not scheduled again', () => {
+  const page = ui();
+  // A schedule from before the lessons says how to get them.
+  page.store.set('cs-dat-plan', JSON.stringify(Core.build(BASE, {})));
+  page.w.DAT.course = { units: UNITS };
+  page.w.renderDatCourseHome = () => {};
+  page.w.DatPlan.render();
+  assert.match(page.w.document.querySelector('#dat-plan-lessons').textContent, /Rebuild this schedule/);
+  page.store.set('cs-dat-course-v1', JSON.stringify({ units: { u1: { completedAt: 1 }, u2: { completedAt: null } } }));
+  page.w.DatPlan.render();
+  page.w.document.querySelector('#dat-plan-start').value = '2026-09-21';
+  page.w.document.querySelector('#dat-plan-date').value = '2026-12-02';
+  page.w.document
+    .querySelector('#dat-plan-form')
+    .dispatchEvent(new page.w.Event('submit', { bubbles: true, cancelable: true }));
+  const plan = JSON.parse(page.store.get('cs-dat-plan'));
+  assert.deepEqual(
+    lessons(plan).map(t => t.unit),
+    UNITS.slice(1).map(u => u.id)
+  );
+  assert.equal(lessons(plan)[0].date, '2026-09-23', 'today, not the start date');
+  assert.equal(page.w.document.querySelector('#dat-plan-lessons'), null);
+  assert.equal(page.w.DatPlan.today(), true);
+  const links = [...page.w.document.querySelectorAll('.dat-today-task a')].map(a => a.getAttribute('href'));
+  assert.equal(links.length, 4);
+  assert.equal(links[3], '/dat?view=course&unit=u2');
+  const before = page.notices();
+  page.w.DatPlan.render();
+  assert.equal(page.notices(), before + 1, 'the schedule page asks for the missing-material notice');
   page.close();
 });
 

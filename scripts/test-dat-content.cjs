@@ -190,7 +190,11 @@ test('the DAT-02 seeds are in place: six units (one per section) and twenty item
       id
     );
   assert.deepEqual(new Set(data.course.units.map(u => u.section)).size, 6, 'one seed unit per section');
-  assert.ok(data.course.units.every(u => u.placementEligible === true));
+  // The starting check asks one question per chapter: its first lesson's (AUTHORING.md 2.1).
+  for (const chapter of data.course.chapters)
+    chapter.units.forEach((id, i) =>
+      assert.equal(data.course.units.find(u => u.id === id).placementEligible, i === 0, id + ' placement')
+    );
   // The seeds are the floor; content sessions grow every count from here.
   const seedIds = [
     'bio-cell-1',

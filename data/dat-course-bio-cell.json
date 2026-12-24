@@ -8,17 +8,644 @@
     "description": "Follow energy and information through the cell, then track how one cell becomes two.",
     "prerequisites": []
   },
-  "authoredOn": "2026-09-16",
+  "authoredOn": "2026-12-23",
   "author": "coding agent (Claude), original text",
-  "status": "Empty fragment: chapter metadata only; units arrive with content session C1.",
+  "status": "Complete: four lessons.",
   "reviewStatus": "Local authored-content check only; independent subject review pending.",
-  "sourceCheckedOn": "2026-09-16",
+  "sourceCheckedOn": "2026-12-23",
   "contentNote": "Original Cortex lesson text and questions. The ADA DAT outline is the alignment target only; no ADA, prep-company or forum material is reproduced.",
   "sources": [
     {
       "title": "OpenStax Biology 2e",
       "url": "https://openstax.org/books/biology-2e"
+    },
+    {
+      "title": "OpenStax Biology 2e · Eukaryotic Cells",
+      "url": "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells"
+    },
+    {
+      "title": "OpenStax Biology 2e · Passive Transport",
+      "url": "https://openstax.org/books/biology-2e/pages/5-2-passive-transport"
+    },
+    {
+      "title": "OpenStax Biology 2e · Signaling Molecules and Cellular Receptors",
+      "url": "https://openstax.org/books/biology-2e/pages/9-1-signaling-molecules-and-cellular-receptors"
+    },
+    {
+      "title": "OpenStax Biology 2e · Enzymes",
+      "url": "https://openstax.org/books/biology-2e/pages/6-5-enzymes"
+    },
+    {
+      "title": "OpenStax Biology 2e · Oxidative Phosphorylation",
+      "url": "https://openstax.org/books/biology-2e/pages/7-4-oxidative-phosphorylation"
+    },
+    {
+      "title": "OpenStax Biology 2e · Metabolism without Oxygen",
+      "url": "https://openstax.org/books/biology-2e/pages/7-5-metabolism-without-oxygen"
+    },
+    {
+      "title": "OpenStax Biology 2e · The Light-Dependent Reactions of Photosynthesis",
+      "url": "https://openstax.org/books/biology-2e/pages/8-2-the-light-dependent-reactions-of-photosynthesis"
+    },
+    {
+      "title": "OpenStax Biology 2e · Using Light Energy to Make Organic Molecules",
+      "url": "https://openstax.org/books/biology-2e/pages/8-3-using-light-energy-to-make-organic-molecules"
+    },
+    {
+      "title": "OpenStax Biology 2e · The Cell Cycle",
+      "url": "https://openstax.org/books/biology-2e/pages/10-2-the-cell-cycle"
+    },
+    {
+      "title": "OpenStax Biology 2e · The Process of Meiosis",
+      "url": "https://openstax.org/books/biology-2e/pages/11-1-the-process-of-meiosis"
+    },
+    {
+      "title": "OpenStax Biology 2e · Control of the Cell Cycle",
+      "url": "https://openstax.org/books/biology-2e/pages/10-3-control-of-the-cell-cycle"
     }
   ],
-  "units": []
+  "units": [
+    {
+      "id": "cell-structure",
+      "section": "bio",
+      "chapter": "bio-cell",
+      "categories": [
+        "BIO-1"
+      ],
+      "title": "Cell structure and transport",
+      "subtitle": "Know what each part is made of, what it does and what gets past the membrane.",
+      "minutes": 12,
+      "prerequisites": [],
+      "blocks": [
+        {
+          "title": "Four biomolecules, four jobs",
+          "text": "Carbohydrates are simple sugars and the chains built from them. Starch and glycogen store energy; cellulose and chitin build walls and shells. Proteins are chains of amino acids joined by peptide bonds, and the folded shape decides the job: enzyme, channel, receptor or fiber. Nucleic acids are chains of nucleotides that store and carry information. Lipids are the odd group. They are not long chains of repeating units, and what they share is that they avoid water: triglycerides store energy, phospholipids form membranes, and cholesterol steadies membranes and is the starting point for steroid hormones. Cells build polymers by dehydration synthesis, which removes a water for each bond made, and break them by hydrolysis, which adds one back."
+        },
+        {
+          "title": "Read a cell by its organelles",
+          "text": "Every cell has a plasma membrane, cytoplasm, DNA and ribosomes. Only eukaryotic cells add a nucleus and membrane-bound organelles. The most useful route to know is the one a secreted protein takes: a ribosome on the rough ER makes it, a vesicle carries it to the Golgi apparatus for modification and sorting, and a second vesicle fuses with the plasma membrane to release it. The smooth ER makes lipids and stores calcium. Mitochondria make most of the ATP, lysosomes digest, and peroxisomes break down fatty acids and hydrogen peroxide. Plant cells add chloroplasts, a cellulose wall and a large central vacuole. Three fibers hold the shape: thin actin microfilaments, tension-bearing intermediate filaments and hollow microtubules, which also form cilia and the mitotic spindle."
+        },
+        {
+          "title": "Cross a membrane, or send a message across it",
+          "text": "Small nonpolar molecules such as oxygen slip through the bilayer. Ions and larger polar molecules such as glucose need a protein. If a substance moves down its gradient the process is passive, with or without a protein. Osmosis is the same idea for water, which moves toward the side with more dissolved solute. Moving a substance up its gradient is active transport. The Na+/K+ pump spends ATP directly, sending three sodium ions out and two potassium ions in. Secondary active transport spends the gradient that a pump has already built. Signals follow the same chemistry. A hydrophobic steroid crosses the membrane and binds a receptor inside the cell, while a water-soluble hormone binds a surface receptor and starts a relay of molecules within."
+        }
+      ],
+      "example": {
+        "prompt": "Cells are given radioactive amino acids for a few minutes, and the label is followed over time. It appears first in the rough ER. If the protein is destined for secretion, where does the label appear next, and what happens if vesicles can no longer leave the Golgi apparatus?",
+        "reasoning": "The next stop is the Golgi apparatus, then secretory vesicles, then the outside of the cell. If vesicles cannot leave the Golgi, labelled protein piles up there and none is secreted, because the membrane route has no detour around that step."
+      },
+      "prediction": "Predict what happens to glucose uptake through a sodium-glucose cotransporter when the Na+/K+ pump stops working.",
+      "lab": null,
+      "questions": [
+        {
+          "id": "cell-structure-0",
+          "kind": "diagnostic",
+          "stem": "A cell makes a large amount of a protein that it secretes. Which path does the protein take?",
+          "options": [
+            "Smooth ER, lysosome, vesicle, plasma membrane",
+            "Rough ER, Golgi apparatus, vesicle, plasma membrane",
+            "Golgi apparatus, rough ER, vesicle, plasma membrane",
+            "Nucleus, mitochondrion, vesicle, plasma membrane"
+          ],
+          "answer": 1,
+          "explanation": "Ribosomes on the rough ER make the protein, and the Golgi apparatus modifies and sorts it before a vesicle carries it to the membrane. Reversing the ER and the Golgi is the common slip; the Golgi receives finished chains and does not make them."
+        },
+        {
+          "id": "cell-structure-1",
+          "kind": "check",
+          "stem": "Which substance crosses a phospholipid bilayer most readily without a transport protein?",
+          "options": [
+            "Glucose",
+            "Sodium ion",
+            "Oxygen",
+            "Chloride ion"
+          ],
+          "answer": 2,
+          "explanation": "Oxygen is small and nonpolar, so it dissolves in the hydrophobic core of the membrane and passes through. Glucose is polar and fairly large, and ions carry a charge, so all of those need a protein. Size alone is the trap: sodium is tiny, but its charge keeps it out."
+        },
+        {
+          "id": "cell-structure-2",
+          "kind": "check",
+          "stem": "A membrane protein moves glucose into a cell against its gradient while sodium ions flow in down theirs. The protein itself does not use ATP. Which process is this?",
+          "options": [
+            "Secondary active transport",
+            "Primary active transport",
+            "Facilitated diffusion",
+            "Osmosis"
+          ],
+          "answer": 0,
+          "explanation": "Glucose is moving uphill, so the transport is active, and the energy comes from the sodium gradient instead of from ATP directly. Facilitated diffusion also uses a protein without ATP, but it can only move a substance down its gradient."
+        },
+        {
+          "id": "cell-structure-later-1",
+          "kind": "delayed",
+          "stem": "Where does a steroid hormone usually bind its receptor?",
+          "options": [
+            "On the outer face of the plasma membrane",
+            "In the fluid around the target cell",
+            "Inside the target cell",
+            "On the surface of a red blood cell"
+          ],
+          "answer": 2,
+          "explanation": "Steroids are made from cholesterol and are hydrophobic, so they cross the plasma membrane and bind receptors in the cytoplasm or nucleus. Surface receptors serve water-soluble signals such as peptide hormones, which cannot cross the bilayer."
+        },
+        {
+          "id": "cell-structure-later-2",
+          "kind": "delayed",
+          "stem": "Which two polysaccharides both have a structural role?",
+          "options": [
+            "Starch and glycogen",
+            "Starch and cellulose",
+            "Glycogen and chitin",
+            "Cellulose and chitin"
+          ],
+          "answer": 3,
+          "explanation": "Cellulose stiffens plant cell walls, and chitin forms fungal walls and arthropod exoskeletons. Starch and glycogen are both built from glucose too, but they are energy stores that cells break down when fuel is needed."
+        },
+        {
+          "id": "cell-structure-later-3",
+          "kind": "delayed",
+          "stem": "A drug prevents tubulin from assembling into microtubules. Which process fails most directly?",
+          "options": [
+            "Diffusion of oxygen into the cell",
+            "Separation of chromosomes in mitosis",
+            "Winding of DNA around histones",
+            "Translation on free ribosomes"
+          ],
+          "answer": 1,
+          "explanation": "The mitotic spindle is built from microtubules, so without tubulin assembly the chromosomes cannot be pulled apart. Diffusion, DNA packing and translation do not depend on the spindle."
+        }
+      ],
+      "cards": [
+        "cell-biomolecules-1",
+        "cell-biomolecules-2",
+        "cell-organelles-1",
+        "cell-organelles-2",
+        "cell-cytoskeleton-1",
+        "cell-transport-1",
+        "cell-transport-2",
+        "cell-signals-1"
+      ],
+      "questionIds": [],
+      "passages": [],
+      "repairs": [],
+      "source": {
+        "title": "OpenStax Biology 2e · Eukaryotic Cells",
+        "url": "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells"
+      },
+      "placementEligible": true,
+      "skills": [
+        "skill-1",
+        "skill-2"
+      ],
+      "topics": [
+        "Cell structure and function",
+        "Cellular processes (including membrane transport, signal transduction)",
+        "Biomolecules"
+      ],
+      "provenance": {
+        "origin": "adapt",
+        "mcatUnit": "membrane-transport",
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "cell-energy",
+      "section": "bio",
+      "chapter": "bio-cell",
+      "categories": [
+        "BIO-1"
+      ],
+      "title": "Enzymes, thermodynamics and respiration",
+      "subtitle": "Separate whether a reaction can happen from how fast it happens, then follow the electrons.",
+      "minutes": 12,
+      "prerequisites": [
+        "cell-structure"
+      ],
+      "blocks": [
+        {
+          "title": "Free energy says whether, enzymes say how fast",
+          "text": "Energy changes form but is never created, and every transfer raises the total disorder of the universe. The change in free energy, ΔG, says which way a reaction can run by itself. If ΔG is negative, the reaction releases energy and is called spontaneous, or exergonic. If ΔG is positive, it is endergonic and needs an input. Spontaneous does not mean fast: sugar on a shelf does not burst into carbon dioxide and water. An enzyme supplies the speed. It binds its substrate at the active site and lowers the activation energy, the hill between reactants and products. It does not change ΔG or the final balance of products. Cells push endergonic reactions forward by coupling them to one that releases more energy, most often the breakdown of ATP."
+        },
+        {
+          "title": "What changes the rate of an enzyme",
+          "text": "Each enzyme works best at a certain temperature and pH. Too much heat unfolds the protein, which is called denaturation. Adding substrate speeds the reaction until every active site is busy, and then the rate levels off. A competitive inhibitor resembles the substrate and blocks the active site, so enough extra substrate can outcompete it. A noncompetitive inhibitor binds somewhere else and changes how well the enzyme works, so extra substrate does not restore the top speed. Cells use the same trick to control themselves. In feedback inhibition the final product of a pathway slows an early enzyme, so the pathway quiets down when there is enough product. Many enzymes also need a helper: a metal ion cofactor, or a coenzyme made from a vitamin."
+        },
+        {
+          "title": "Follow the electrons through respiration",
+          "text": "Glycolysis, in the cytosol, splits glucose into two pyruvates for a net gain of 2 ATP and 2 NADH, and it needs no oxygen. In the mitochondrial matrix, pyruvate is converted to acetyl-CoA and the citric acid cycle finishes releasing its carbon as carbon dioxide. Most of the energy is now carried by electrons on NADH and FADH2. The electron transport chain in the inner membrane passes those electrons along and uses the energy to pump protons into the intermembrane space. Oxygen takes the electrons at the end and becomes water. Protons then flow back through ATP synthase, which makes most of the ATP. Without oxygen the chain backs up and NAD+ runs short. Fermentation restores NAD+, making lactate in muscle or ethanol and carbon dioxide in yeast."
+        }
+      ],
+      "example": {
+        "prompt": "Yeast are sealed in a flask with glucose. After an hour the oxygen is gone, yet carbon dioxide keeps bubbling out. What are the cells doing, and how does their ATP yield change?",
+        "reasoning": "With no oxygen to accept electrons, the transport chain stops, so this carbon dioxide cannot be from full respiration. It comes from alcohol fermentation, which turns pyruvate into ethanol and carbon dioxide and restores NAD+. Each glucose now yields only the 2 ATP from glycolysis, far less than before."
+      },
+      "prediction": "Predict what happens to glycolysis in a cell that has no oxygen and cannot ferment.",
+      "lab": null,
+      "questions": [
+        {
+          "id": "cell-energy-0",
+          "kind": "diagnostic",
+          "stem": "An enzyme speeds up a reaction. Which quantity does it change?",
+          "options": [
+            "Activation energy",
+            "Free energy change",
+            "Equilibrium constant",
+            "Energy of the products"
+          ],
+          "answer": 0,
+          "explanation": "An enzyme lowers the activation energy, so more molecules react each second. The free energy change and the equilibrium depend only on the reactants and products, which the enzyme leaves as they were. A faster reaction is not a more favorable one."
+        },
+        {
+          "id": "cell-energy-1",
+          "kind": "check",
+          "stem": "What does oxygen do in aerobic respiration?",
+          "options": [
+            "It joins with carbon from glucose to form carbon dioxide",
+            "It accepts electrons at the end of the transport chain",
+            "It carries electrons from glycolysis to the mitochondrion",
+            "It adds phosphate to ADP in the mitochondrial matrix"
+          ],
+          "answer": 1,
+          "explanation": "Oxygen is the final electron acceptor and becomes water. The tempting answer is carbon dioxide, but that gas is released from the fuel in the matrix, before the electrons ever reach oxygen."
+        },
+        {
+          "id": "cell-energy-2",
+          "kind": "check",
+          "stem": "How does fermentation let glycolysis continue without oxygen?",
+          "options": [
+            "It regenerates glucose",
+            "It pumps protons for ATP synthase",
+            "It releases oxygen from water",
+            "It regenerates NAD+"
+          ],
+          "answer": 3,
+          "explanation": "Glycolysis needs NAD+ to accept electrons. Fermentation passes electrons from NADH to pyruvate or a product of it, which restores NAD+. It makes no additional ATP of its own; the 2 ATP come from glycolysis."
+        },
+        {
+          "id": "cell-energy-later-1",
+          "kind": "delayed",
+          "stem": "The starting rate of a reaction is measured with a fixed amount of enzyme and more and more substrate. The rate climbs and then levels off. What explains the plateau?",
+          "options": [
+            "The enzyme has been used up",
+            "All the active sites are occupied",
+            "The substrate has denatured the enzyme",
+            "The reaction has run out of substrate"
+          ],
+          "answer": 1,
+          "explanation": "Once every enzyme molecule is working on a substrate, adding more substrate cannot raise the rate. Enzymes are not consumed by the reactions they speed up, and substrate is plentiful at the plateau, not scarce."
+        },
+        {
+          "id": "cell-energy-later-2",
+          "kind": "delayed",
+          "stem": "In a eukaryotic cell, where does the citric acid cycle take place?",
+          "options": [
+            "Cytosol",
+            "Intermembrane space",
+            "Mitochondrial matrix",
+            "Smooth endoplasmic reticulum"
+          ],
+          "answer": 2,
+          "explanation": "The cycle runs in the matrix, the innermost compartment of the mitochondrion. The cytosol is where glycolysis happens, and the intermembrane space is where the transport chain collects protons."
+        },
+        {
+          "id": "cell-energy-later-3",
+          "kind": "delayed",
+          "stem": "The final product of a pathway binds the first enzyme away from its active site and slows it. What is this control called?",
+          "options": [
+            "Feedback inhibition",
+            "Competitive inhibition",
+            "Positive feedback",
+            "Denaturation"
+          ],
+          "answer": 0,
+          "explanation": "A pathway that is slowed by its own end product is under feedback inhibition, which prevents waste. Competitive inhibition would need the molecule to sit in the active site, and positive feedback would speed the pathway up."
+        }
+      ],
+      "cards": [
+        "cell-freeenergy-1",
+        "cell-freeenergy-2",
+        "cell-enzymes-1",
+        "cell-enzymes-2",
+        "cell-respiration-1",
+        "cell-respiration-2",
+        "cell-fermentation-1",
+        "cell-experiments-1"
+      ],
+      "questionIds": [],
+      "passages": [],
+      "repairs": [],
+      "source": {
+        "title": "OpenStax Biology 2e · Enzymes",
+        "url": "https://openstax.org/books/biology-2e/pages/6-5-enzymes"
+      },
+      "placementEligible": false,
+      "skills": [
+        "skill-1",
+        "skill-2",
+        "skill-3"
+      ],
+      "topics": [
+        "Cell metabolism (including photosynthesis, enzymology)",
+        "Thermodynamics",
+        "Experimental cell biology"
+      ],
+      "provenance": {
+        "origin": "adapt",
+        "mcatUnit": "enzyme-rates",
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "photosynthesis",
+      "section": "bio",
+      "chapter": "bio-cell",
+      "categories": [
+        "BIO-1"
+      ],
+      "title": "Photosynthesis",
+      "subtitle": "Light makes the ATP and NADPH; the Calvin cycle spends them.",
+      "minutes": 15,
+      "prerequisites": [
+        "cell-structure"
+      ],
+      "blocks": [
+        {
+          "title": "Two stages in one chloroplast",
+          "text": "Photosynthesis takes in carbon dioxide and water, uses light energy, and gives off oxygen while making sugar. It runs in two linked stages. The light reactions happen in the thylakoid membranes, where pigments catch light and the energy is stored in ATP and NADPH. The Calvin cycle happens in the stroma, the fluid around the thylakoids, where that ATP and NADPH are spent to build sugar from carbon dioxide. Chlorophyll absorbs mostly blue and red light and reflects green, which is why leaves look green. Carotenoids absorb other wavelengths and protect the leaf from excess light. The two stages depend on each other. Without the Calvin cycle, ATP and NADPH pile up and the light reactions run out of ADP and NADP+."
+        },
+        {
+          "title": "The light reactions: split water, store energy",
+          "text": "Light excites an electron in photosystem II, and the electron passes to a transport chain. The photosystem replaces it by splitting water, and that is the source of the oxygen a plant releases. As electrons move along the chain, protons are pumped from the stroma into the thylakoid space. Light then boosts the electrons again at photosystem I, and they end on NADP+, making NADPH. The protons flow back to the stroma through ATP synthase, which makes ATP. This is the same proton-driven method that mitochondria use. Photosystem II acts first even though it is numbered second. In cyclic flow, electrons from photosystem I return to the chain instead of going to NADP+. That adds ATP but makes no NADPH and releases no oxygen."
+        },
+        {
+          "title": "The Calvin cycle, and plants that protect it",
+          "text": "The enzyme rubisco joins carbon dioxide to a five-carbon molecule, RuBP. ATP and NADPH then turn the products into a three-carbon sugar called G3P. Most of the G3P is recycled to rebuild RuBP, and the rest leaves the cycle to become glucose and other molecules. Three turns give one G3P to spare. Rubisco has a weakness: it can also bind oxygen, which wastes energy in photorespiration. That gets worse on hot, dry days, when stomata close to save water and carbon dioxide runs low inside the leaf. C4 plants such as corn separate the steps by place, capturing carbon dioxide in one cell type and passing it to rubisco in another. CAM plants such as cacti separate them by time, opening stomata at night and running the Calvin cycle by day."
+        }
+      ],
+      "example": {
+        "prompt": "Isolated chloroplasts are kept in bright light but given no carbon dioxide. Oxygen release is normal at first and then slows. Why would a lack of carbon dioxide affect oxygen?",
+        "reasoning": "Oxygen comes from splitting water, which replaces electrons lost by photosystem II. Those electrons must end on NADP+. With no carbon dioxide the Calvin cycle stops using NADPH, so NADP+ runs short, electron flow backs up and less water is split."
+      },
+      "prediction": "Predict what happens to the Calvin cycle in the first minutes after the light is switched off.",
+      "lab": null,
+      "questions": [
+        {
+          "id": "photosynthesis-0",
+          "kind": "diagnostic",
+          "stem": "The oxygen released during photosynthesis comes from which molecule?",
+          "options": [
+            "Carbon dioxide",
+            "Glucose",
+            "Water",
+            "RuBP"
+          ],
+          "answer": 2,
+          "explanation": "Photosystem II replaces its lost electrons by splitting water, and oxygen is left over. Carbon dioxide looks like the obvious source because it contains oxygen, but its atoms go into the Calvin cycle in the stroma."
+        },
+        {
+          "id": "photosynthesis-1",
+          "kind": "check",
+          "stem": "In which part of the chloroplast does the Calvin cycle take place?",
+          "options": [
+            "Thylakoid membrane",
+            "Thylakoid space",
+            "Outer membrane",
+            "Stroma"
+          ],
+          "answer": 3,
+          "explanation": "The Calvin cycle runs in the stroma, where ATP and NADPH from the light reactions are released. The thylakoid membrane holds the photosystems and the transport chain, and the thylakoid space collects protons."
+        },
+        {
+          "id": "photosynthesis-2",
+          "kind": "check",
+          "stem": "A compound stops electrons from leaving photosystem II. Which products of the light reactions decrease?",
+          "options": [
+            "Oxygen, ATP and NADPH",
+            "Oxygen but not ATP or NADPH",
+            "NADPH but not oxygen or ATP",
+            "ATP but not oxygen or NADPH"
+          ],
+          "answer": 0,
+          "explanation": "Electrons from photosystem II power proton pumping and end up in NADPH, and their loss is what drives water splitting. Blocking that first step reduces all three. Cyclic flow at photosystem I can still make a little ATP, but not the usual amount."
+        },
+        {
+          "id": "photosynthesis-later-1",
+          "kind": "delayed",
+          "stem": "How does a CAM plant save water and still take in carbon dioxide?",
+          "options": [
+            "It opens its stomata at midday",
+            "It opens its stomata at night",
+            "It takes in carbon dioxide through its roots",
+            "It runs the Calvin cycle without rubisco"
+          ],
+          "answer": 1,
+          "explanation": "CAM plants open their stomata in the cool of the night, store the carbon dioxide as an organic acid and release it to rubisco by day behind closed stomata. They still rely on rubisco. Splitting the steps between two cell types is the C4 solution."
+        },
+        {
+          "id": "photosynthesis-later-2",
+          "kind": "delayed",
+          "stem": "What does cyclic electron flow around photosystem I produce?",
+          "options": [
+            "ATP only",
+            "NADPH only",
+            "ATP and oxygen",
+            "NADPH and oxygen"
+          ],
+          "answer": 0,
+          "explanation": "The electrons go back to the transport chain, so protons are pumped and ATP is made. They never reach NADP+, so there is no NADPH, and photosystem II is not involved, so no water is split and no oxygen is released."
+        },
+        {
+          "id": "photosynthesis-later-3",
+          "kind": "delayed",
+          "stem": "Which step does the enzyme rubisco carry out?",
+          "options": [
+            "Splitting water into oxygen and protons",
+            "Passing electrons to NADP+",
+            "Joining carbon dioxide to RuBP",
+            "Pumping protons into the thylakoid space"
+          ],
+          "answer": 2,
+          "explanation": "Rubisco performs carbon fixation, attaching carbon dioxide to the five-carbon RuBP. The other steps listed all belong to the light reactions in the thylakoid, not to the Calvin cycle."
+        }
+      ],
+      "cards": [
+        "cell-photosynthesis-1",
+        "cell-photosynthesis-2",
+        "cell-photosynthesis-3",
+        "cell-photosynthesis-4",
+        "cell-photosynthesis-5",
+        "cell-photosynthesis-6",
+        "cell-photosynthesis-7"
+      ],
+      "questionIds": [],
+      "passages": [],
+      "repairs": [],
+      "source": {
+        "title": "OpenStax Biology 2e · The Light-Dependent Reactions of Photosynthesis",
+        "url": "https://openstax.org/books/biology-2e/pages/8-2-the-light-dependent-reactions-of-photosynthesis"
+      },
+      "placementEligible": false,
+      "skills": [
+        "skill-1",
+        "skill-2"
+      ],
+      "topics": [
+        "Cell metabolism (including photosynthesis, enzymology)"
+      ],
+      "provenance": {
+        "origin": "new",
+        "mcatUnit": null,
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "cell-division",
+      "section": "bio",
+      "chapter": "bio-cell",
+      "categories": [
+        "BIO-1"
+      ],
+      "title": "Mitosis and meiosis",
+      "subtitle": "Ask what is being separated, and the counting takes care of itself.",
+      "minutes": 12,
+      "prerequisites": [
+        "cell-structure"
+      ],
+      "blocks": [
+        {
+          "title": "The cell cycle and its checkpoints",
+          "text": "A cell spends most of its life in interphase. It grows in G1, copies its DNA in S and prepares to divide in G2. Then comes M phase, when the nucleus and usually the whole cell divide. Copying the DNA does not change the number of chromosomes. It gives each one two identical sister chromatids joined at a centromere. Checkpoints stop the cycle when something is wrong. The G1 checkpoint looks for size, resources and DNA damage, the G2 checkpoint makes sure copying is finished, and the spindle checkpoint waits until every chromosome is attached. Proteins called cyclins rise and fall to switch each stage on. Cancer often involves losing the brakes, such as the p53 gene, or jamming the accelerator, when a normal growth gene becomes an oncogene."
+        },
+        {
+          "title": "Mitosis: one division, two matching cells",
+          "text": "Mitosis keeps the chromosome number the same. In prophase the chromosomes condense and the spindle forms. The nuclear envelope breaks down, and spindle fibers attach at the kinetochores. In metaphase the chromosomes line up in the middle of the cell. In anaphase the sister chromatids separate, and each one now counts as a chromosome. In telophase two nuclei form. Cytokinesis then divides the cytoplasm, by a pinching cleavage furrow in animal cells and by a new cell plate in plant cells. To count chromosomes at any stage, count centromeres. A human cell in G2 has 46 chromosomes but 92 DNA molecules, because each chromosome has two chromatids. After division, each daughter cell has 46 chromosomes and 46 DNA molecules."
+        },
+        {
+          "title": "Meiosis: two divisions, four different cells",
+          "text": "Meiosis turns one diploid cell into four haploid cells. DNA is copied once, and then there are two divisions. In prophase I, homologous chromosomes pair and trade segments, which is called crossing over. In meiosis I the homologous pairs separate, and this is the step that halves the chromosome number. In meiosis II the sister chromatids separate, much as they do in mitosis. Variation comes from crossing over, from the random way each pair lines up in metaphase I, and from which sperm meets which egg. If a pair or a set of chromatids fails to separate, the error is called nondisjunction, and some gametes end up with one chromosome too many or too few. In humans, meiosis yields four sperm in males but only one large egg in females."
+        }
+      ],
+      "example": {
+        "prompt": "An organism has 2n = 6. How many chromosomes and DNA molecules are in one of its cells in G2, and in one of its gametes?",
+        "reasoning": "In G2 the DNA has been copied, but the chromatids are still joined. That gives 6 chromosomes and 12 DNA molecules. A gamete has been through both meiotic divisions, so it has one chromosome from each pair with a single chromatid: 3 chromosomes and 3 DNA molecules."
+      },
+      "prediction": "Predict how many of the four gametes are abnormal if one homologous pair fails to separate in meiosis I.",
+      "lab": null,
+      "questions": [
+        {
+          "id": "cell-division-0",
+          "kind": "diagnostic",
+          "stem": "Which event happens in meiosis I but not in mitosis?",
+          "options": [
+            "Sister chromatids separate",
+            "Spindle fibers attach to chromosomes",
+            "The nuclear envelope breaks down",
+            "Homologous chromosomes separate"
+          ],
+          "answer": 3,
+          "explanation": "Only meiosis I pairs homologous chromosomes and pulls them apart, which halves the chromosome number. Sister chromatids separate in mitosis and in meiosis II, and both kinds of division use a spindle and break down the nuclear envelope."
+        },
+        {
+          "id": "cell-division-1",
+          "kind": "check",
+          "stem": "A cell with 2n = 10 completes mitosis and cytokinesis. How many chromosomes does each daughter cell have?",
+          "options": [
+            "5",
+            "10",
+            "20",
+            "40"
+          ],
+          "answer": 1,
+          "explanation": "Mitosis keeps the number the same, so each daughter cell has 10. Halving to 5 is the result of meiosis. The number 20 is the count of chromatids before the split, not the chromosomes each daughter receives."
+        },
+        {
+          "id": "cell-division-2",
+          "kind": "check",
+          "stem": "What does the spindle checkpoint confirm before anaphase begins?",
+          "options": [
+            "All of the DNA has been copied exactly once",
+            "The cell has grown to a sufficient size",
+            "Every chromosome is attached to the spindle",
+            "The nuclear envelope has formed again"
+          ],
+          "answer": 2,
+          "explanation": "The spindle checkpoint holds the cell in metaphase until all chromosomes are attached, so that chromatids separate evenly. DNA copying is checked at G2, cell size is checked at G1, and the nuclear envelope reforms later, in telophase."
+        },
+        {
+          "id": "cell-division-later-1",
+          "kind": "delayed",
+          "stem": "Crossing over exchanges DNA between which structures?",
+          "options": [
+            "Chromatids of two homologous chromosomes",
+            "Sister chromatids of a single chromosome",
+            "Chromosomes from two different pairs",
+            "Chromosomes of two daughter cells"
+          ],
+          "answer": 0,
+          "explanation": "Crossing over takes place between nonsister chromatids of a homologous pair in prophase I. An exchange between sister chromatids would change nothing, because they are identical copies."
+        },
+        {
+          "id": "cell-division-later-2",
+          "kind": "delayed",
+          "stem": "Both copies of the p53 tumor suppressor gene stop working in a cell. Which outcome becomes more likely?",
+          "options": [
+            "The cell stops for good in G1",
+            "The cell divides with damaged DNA",
+            "The cell divides without copying its DNA",
+            "The cell switches from mitosis to meiosis"
+          ],
+          "answer": 1,
+          "explanation": "The p53 protein halts the cycle when DNA is damaged. Without it the brake is gone, and damaged DNA is copied and passed on. Permanent arrest in G1 would be the effect of a stronger brake, not a missing one."
+        },
+        {
+          "id": "cell-division-later-3",
+          "kind": "delayed",
+          "stem": "One homologous pair fails to separate in meiosis I, and meiosis II is normal. What do the four gametes contain?",
+          "options": [
+            "One has an extra chromosome, one lacks one and two are normal",
+            "All four have an extra chromosome",
+            "All four have the normal number",
+            "Two have an extra chromosome and two lack one"
+          ],
+          "answer": 3,
+          "explanation": "After the first division, one cell has both homologs and the other has neither. Each then divides into two gametes with the same error, so all four are abnormal. Two normal gametes would result if the error happened in one cell during meiosis II."
+        }
+      ],
+      "cards": [
+        "cell-cycle-1",
+        "cell-cycle-2",
+        "cell-cycle-3",
+        "cell-mitosis-1",
+        "cell-meiosis-1",
+        "cell-meiosis-2",
+        "cell-meiosis-3"
+      ],
+      "questionIds": [],
+      "passages": [],
+      "repairs": [],
+      "source": {
+        "title": "OpenStax Biology 2e · The Cell Cycle",
+        "url": "https://openstax.org/books/biology-2e/pages/10-2-the-cell-cycle"
+      },
+      "placementEligible": false,
+      "skills": [
+        "skill-1",
+        "skill-2"
+      ],
+      "topics": [
+        "Mitosis/meiosis",
+        "Integrated relationships"
+      ],
+      "provenance": {
+        "origin": "adapt",
+        "mcatUnit": "cell-cycle-checkpoints",
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2026-12-23"
+      }
+    }
+  ]
 }

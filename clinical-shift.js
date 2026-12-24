@@ -567,7 +567,7 @@
     const main = el(`<main class="panel cshift-hub" id="main">
       <header class="cshift-hub-hero cshift-ward-hero">
         <div class="cshift-hero-copy">
-          <span class="label">Clinical Scenarios · Beta</span>
+          <span class="label">Clinical Scenarios</span>
           <h1>Start <em>your shift.</em></h1>
           <p>${esc(lede)}</p>
           <div class="cshift-hero-actions"><button class="btn btn-solid" id="cshift-hero-start">Choose a rotation ↓</button><button class="btn" id="cshift-hero-how">How a shift works</button></div>
@@ -592,7 +592,7 @@
           <span class="cshift-ward-neck"></span><span class="cshift-ward-foot"></span>
           <div class="cshift-ward-desk"><span></span><span></span></div>
         </div>
-        <p class="cshift-content-status">Beta. ${encounterCount} fictional encounters, about 5–10 minutes each. ${sourceChecks}; independent clinician review remains pending. Practice decisions do not establish clinical competence, and nothing here is medical advice.</p>
+        <p class="cshift-content-status">${encounterCount} fictional encounters, about 5–10 minutes each. ${sourceChecks}; independent clinician review remains pending. Practice decisions do not establish clinical competence, and nothing here is medical advice.</p>
       </header>
       ${
         active

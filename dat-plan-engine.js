@@ -382,6 +382,9 @@
     const passages = (ev.passages || []).filter(id => typeof id === 'string' && id);
     const units = (ev.units || []).filter(u => u && u.id);
     const qrPace = Number(ev.pace?.qr) > 0 ? ev.pace.qr : QR_PACE;
+    // Round once at the task allocator's minute precision, including partial weeks.
+    const target = Math.max(1, Math.round((span * spec.hoursPerWeek * 60) / 7));
+    const budgetOf = i => Math.round((target * (i + 1)) / study.length) - Math.round((target * i) / study.length);
     const days = {};
     const sectionFor = {};
     const repairWeeks = new Set();
@@ -417,9 +420,15 @@
         rows.push(task({ id: passage ? `rc-${passage}` : 'rc-block', type: 'rc', passage, minutes: 20 }));
       }
       const ordered = orderFocus(rows, focus);
-      if (features.has('course') && unitCursor < units.length) {
-        const unit = units[unitCursor++];
-        ordered.push(task({ id: `course-${unit.id}`, type: 'course', unit: unit.id, title: unit.title, minutes: 25 }));
+      const unit = units[unitCursor];
+      if (features.has('course') && ev.ticked?.[date]) ordered.push(ev.ticked[date]);
+      else if (features.has('course') && unit && (!ev.today || date >= ev.today)) {
+        const minutes = unit.minutes || 25;
+        // A lesson that does not fit today waits for the next day with room, so none is skipped.
+        if (!ordered.length || minutesOf(ordered) + minutes <= budgetOf(index) * 1.05) {
+          ordered.push(task({ id: `course-${unit.id}`, type: 'course', unit: unit.id, title: unit.title, minutes }));
+          unitCursor++;
+        }
       }
       const week = weekMonday(date);
       if (features.has('repair') && !repairWeeks.has(week)) {
@@ -432,16 +441,19 @@
       }
       days[date] = ordered;
     });
-    // Round once at the task allocator's minute precision, including partial weeks.
-    const target = Math.max(1, Math.round((span * spec.hoursPerWeek * 60) / 7));
     const totalHours = target / 60;
     const extraCounter = { n: 0 };
     study.forEach((date, i) => {
-      const budget = Math.round((target * (i + 1)) / study.length) - Math.round((target * i) / study.length);
-      balance(days, [date], budget, d => sectionFor[d], features.has('drill'), focus, extraCounter);
+      balance(days, [date], budgetOf(i), d => sectionFor[d], features.has('drill'), focus, extraCounter);
     });
     const warnings = [];
     const plannedMinutes = sumDays(days, study);
+    // A short day can lose its ticked lesson above. It returns once the hours are counted.
+    if (features.has('course'))
+      for (const date of study) {
+        const row = ev.ticked?.[date];
+        if (row && !days[date].includes(row)) days[date].push(row);
+      }
     if (plannedMinutes > target * 1.05)
       warnings.push(
         `The shortest available blocks total about ${Math.round(plannedMinutes / 6) / 10} hours, above your ${Math.round(totalHours * 10) / 10}-hour budget. Increase your hours or choose fewer study days.`
@@ -449,6 +461,11 @@
     if (totalHours < 150 || totalHours > 400)
       warnings.push(
         `This plan is about ${Math.round(totalHours * 10) / 10} hours. Reported preparation time runs from 150 to 400 hours.`
+      );
+    const left = features.has('course') ? units.length - unitCursor : 0;
+    if (left)
+      warnings.push(
+        `${left} ${left === 1 ? 'lesson does' : 'lessons do'} not fit into this schedule. You can open ${left === 1 ? 'it' : 'them'} from the lessons page.`
       );
     const plan = {
       version: 1,
@@ -481,11 +498,11 @@
     return plan;
   }
 
-  // The Today card shows the day's template (PAT, science drill, QR or reading), not the
-  // extra drills that exist only to fill the weekly hours.
+  // The Today card shows the day's template (PAT, science drill, QR or reading, lesson), not
+  // the extra drills that exist only to fill the weekly hours.
   function cardTasks(plan, iso) {
     const tasks = (plan?.days && plan.days[iso]) || [];
-    return tasks.filter(t => !/-x\d+$/.test(t.id)).slice(0, 3);
+    return tasks.filter(t => !/-x\d+$/.test(t.id));
   }
   function todayTasks(plan, iso, limit) {
     if (!plan || !plan.days) return [];
@@ -519,6 +536,11 @@
     if (!plan) return null;
     const ev = Object.assign({}, evidence || {});
     if (!ev.exams && plan.exams) ev.exams = plan.exams;
+    // Lessons already ticked off stay on their day and are not handed out again.
+    ev.ticked = {};
+    for (const [date, rows] of Object.entries(plan.days))
+      for (const row of rows) if (row.type === 'course' && plan.done[`${date}:${row.id}`]) ev.ticked[date] = row;
+    ev.units = (ev.units || []).filter(u => !Object.keys(plan.done).some(key => key.endsWith(`:course-${u.id}`)));
     const next = build(Object.assign(inputsFrom(plan), inputs || {}), ev);
     if (!next) return null;
     next.done = Object.assign({}, plan.done);

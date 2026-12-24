@@ -37,7 +37,7 @@
   "latin": "Musculus deltoideus",
   "paired": true,
   "blurb": "From lateral clavicle, acromion, and scapular spine to deltoid tuberosity of humerus; chief abductor (15-90 deg); anterior fibers flex/medially rotate, posterior extend/laterally rotate.",
-  "pearl": "Axillary nerve (C5-C6). Vulnerable to surgical neck fracture or anterior dislocation; lesion causes deltoid atrophy, loss of abduction, and regimental-badge sensory loss."
+  "pearl": "Axillary nerve (C5-C6). Vulnerable to surgical neck fracture or anterior dislocation; lesion causes deltoid atrophy, weak abduction, and regimental-badge sensory loss."
  },
  {
   "id": "pectoralis-major",
@@ -61,7 +61,7 @@
   "latin": "Musculus latissimus dorsi",
   "paired": true,
   "blurb": "From T7-L5 spinous processes, thoracolumbar fascia, iliac crest, and lower ribs to floor of bicipital groove; extends, adducts, and medially rotates the humerus.",
-  "pearl": "Thoracodorsal nerve (C6-C8). The 'handcuff/climbing muscle'; forms posterior axillary fold and crosses the inferior angle of the scapula."
+  "pearl": "Thoracodorsal nerve (C6-C8). Called the 'climbing muscle'; forms posterior axillary fold and crosses the inferior angle of the scapula."
  },
  {
   "id": "infraspinatus",
@@ -77,7 +77,7 @@
   "latin": "Musculus teres major",
   "paired": true,
   "blurb": "From inferior angle/lower lateral border of scapula to crest of lesser tubercle (medial lip of bicipital groove); adducts and medially rotates the humerus.",
-  "pearl": "Lower subscapular nerve (C5-C6). Forms the inferior border of the quadrangular space and helps bound the triangular space (the 'lat's little helper')."
+  "pearl": "Lower subscapular nerve (C5-C6). The 'lat's little helper'; forms the inferior border of the quadrangular space and helps bound the triangular space."
  },
  {
   "id": "biceps-brachii",
@@ -93,7 +93,7 @@
   "latin": "Musculus brachioradialis",
   "paired": true,
   "blurb": "Lateral supracondylar ridge of humerus -> styloid process of radius; flexes elbow, strongest in mid-pronation ('hammer' grip).",
-  "pearl": "Radial nerve (C5-C6) — the only flexor it supplies. Forms lateral border of cubital fossa; brachioradialis reflex tests C5-C6; inverted reflex suggests C5/C6 cord lesion."
+  "pearl": "Radial nerve (C5-C6) — one of the few flexors it supplies. Forms lateral border of cubital fossa; brachioradialis reflex tests C5-C6; inverted reflex suggests C5/C6 cord lesion."
  },
  {
   "id": "triceps-brachii",
@@ -197,7 +197,7 @@
   "latin": "Musculus adductor longus",
   "paired": true,
   "blurb": "From body of pubis to middle third of linea aspera; adducts and assists flexion of the thigh.",
-  "pearl": "Obturator nerve (L2-L4). Forms the medial border of the femoral triangle; common site of groin strain ('rider's strain')."
+  "pearl": "Obturator nerve (L2-L4). Forms the medial border of the femoral triangle; common site of groin strain ('rider's strain' in horse riders)."
  },
  {
   "id": "adductor-magnus",
@@ -221,7 +221,7 @@
   "latin": "Musculus gluteus maximus",
   "paired": true,
   "blurb": "From ilium, sacrum, sacrotuberous ligament to gluteal tuberosity + IT tract; chief hip extensor and lateral rotator.",
-  "pearl": "Inferior gluteal nerve (L5-S2). Powers rising/stair-climbing; safe IM injection in the upper outer quadrant avoids the sciatic nerve."
+  "pearl": "Inferior gluteal nerve (L5-S2). Powers rising/stair-climbing; IM injections here risk the sciatic nerve; the ventrogluteal site (gluteus medius) is safer."
  },
  {
   "id": "gluteus-medius",
@@ -245,7 +245,7 @@
   "latin": "Musculus biceps femoris",
   "paired": true,
   "blurb": "Long head from ischial tuberosity, short head from linea aspera, to head of fibula; flexes knee, laterally rotates leg, extends hip.",
-  "pearl": "Long head: tibial division of sciatic (L5-S2); short head: common fibular division (L5-S2). Forms the lateral border of the popliteal fossa."
+  "pearl": "Long head: tibial division of sciatic (L5-S2); short head: common fibular division (L5-S2). Forms the upper lateral border of the popliteal fossa."
  },
  {
   "id": "semitendinosus",
@@ -293,7 +293,7 @@
   "latin": "Musculus fibularis longus",
   "paired": true,
   "blurb": "From head/upper lateral fibula, crosses sole to medial cuneiform & 1st metatarsal base; everts and plantarflexes foot.",
-  "pearl": "Superficial fibular (peroneal) nerve, L5-S1. Supports transverse & lateral longitudinal arches; nerve vulnerable at fibular neck."
+  "pearl": "Superficial fibular (peroneal) nerve, L5-S1. Supports transverse & lateral longitudinal arches; the parent nerve (common fibular) is vulnerable at the fibular neck."
  },
  {
   "id": "calcaneal-tendon",

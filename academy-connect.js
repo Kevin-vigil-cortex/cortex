@@ -66,7 +66,7 @@
   async function load() {
     if (catalog) return catalog;
     if (!loading)
-      loading = fetch('data/academy-curriculum.json?v=11')
+      loading = fetch('data/academy-curriculum.json?v=12')
         .then(response => {
           if (!response.ok) throw Error('Curriculum could not load.');
           return response.json();
@@ -92,7 +92,7 @@
   function entryCard(entry, explanation = '') {
     const prereqs = entry.prerequisites.map(key => catalog.entries.find(e => e.id === key));
     const track = CortexAcademy.tracks.find(t => t.id === entry.track);
-    return `<article class="academy-course"><p class="connect-meta">${esc(trackName(entry.track))} · ${esc(entry.kind)} · ${levelName(entry.level)} · ${entry.status === 'draft' ? 'Draft' : 'Author revised'}${CortexAcademy.status ? ' · ' + esc(CortexAcademy.status(track)) : ''}</p><h3>${courseLink(entry)}</h3><p>${esc(entry.summary)}</p>${explanation}
+    return `<article class="academy-course"><p class="connect-meta">${esc(trackName(entry.track))} · ${esc(entry.kind)} · ${levelName(entry.level)} · ${entry.status === 'draft' ? 'Draft' : 'Author revised'}${CortexAcademy.status?.(track) ? ' · ' + esc(CortexAcademy.status(track)) : ''}</p><h3>${courseLink(entry)}</h3><p>${esc(entry.summary)}</p>${explanation}
       ${entry.track === 'practice' ? '<p class="connect-caution">Opens the case teaching focus, which may reveal the target of a blind encounter.</p>' : ''}
       ${prereqs.length ? `<details><summary>Suggested preparation (${prereqs.length})</summary><p>These are the course’s recommended earlier steps. This catalog does not check or award readiness.</p><ul>${prereqs.map(p => `<li>${courseLink(p)}${p.status === 'draft' ? ' · Draft' : ''}</li>`).join('')}</ul></details>` : ''}
       <p class="connect-meta">${esc(entry.reviewStatus)}</p></article>`;

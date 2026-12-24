@@ -10,17 +10,661 @@
       "bio-cell"
     ]
   },
-  "authoredOn": "2026-09-16",
+  "authoredOn": "2026-12-23",
   "author": "coding agent (Claude), original text",
-  "status": "Empty fragment: chapter metadata only; units arrive with content session C2.",
+  "status": "Complete: four lessons.",
   "reviewStatus": "Local authored-content check only; independent subject review pending.",
-  "sourceCheckedOn": "2026-09-16",
+  "sourceCheckedOn": "2026-12-23",
   "contentNote": "Original Cortex lesson text and questions. The ADA DAT outline is the alignment target only; no ADA, prep-company or forum material is reproduced.",
   "sources": [
     {
       "title": "OpenStax Biology 2e",
       "url": "https://openstax.org/books/biology-2e"
+    },
+    {
+      "title": "OpenStax Biology 2e · Laws of Inheritance",
+      "url": "https://openstax.org/books/biology-2e/pages/12-3-laws-of-inheritance"
+    },
+    {
+      "title": "OpenStax Biology 2e · Chromosomal Theory and Genetic Linkage",
+      "url": "https://openstax.org/books/biology-2e/pages/13-1-chromosomal-theory-and-genetic-linkage"
+    },
+    {
+      "title": "OpenStax Biology 2e · Ribosomes and Protein Synthesis",
+      "url": "https://openstax.org/books/biology-2e/pages/15-5-ribosomes-and-protein-synthesis"
+    },
+    {
+      "title": "OpenStax Biology 2e · Eukaryotic Epigenetic Gene Regulation",
+      "url": "https://openstax.org/books/biology-2e/pages/16-3-eukaryotic-epigenetic-gene-regulation"
+    },
+    {
+      "title": "OpenStax Biology 2e · Mapping Genomes",
+      "url": "https://openstax.org/books/biology-2e/pages/17-2-mapping-genomes"
+    },
+    {
+      "title": "OpenStax Biology 2e · Fertilization and Early Embryonic Development",
+      "url": "https://openstax.org/books/biology-2e/pages/43-6-fertilization-and-early-embryonic-development"
+    },
+    {
+      "title": "OpenStax Biology 2e · Understanding Evolution",
+      "url": "https://openstax.org/books/biology-2e/pages/18-1-understanding-evolution"
+    },
+    {
+      "title": "OpenStax Biology 2e · Formation of New Species",
+      "url": "https://openstax.org/books/biology-2e/pages/18-2-formation-of-new-species"
+    },
+    {
+      "title": "OpenStax Biology 2e · Population Genetics",
+      "url": "https://openstax.org/books/biology-2e/pages/19-2-population-genetics"
+    },
+    {
+      "title": "OpenStax Biology 2e · Environmental Limits to Population Growth",
+      "url": "https://openstax.org/books/biology-2e/pages/45-3-environmental-limits-to-population-growth"
+    },
+    {
+      "title": "OpenStax Biology 2e · Community Ecology",
+      "url": "https://openstax.org/books/biology-2e/pages/45-6-community-ecology"
+    },
+    {
+      "title": "OpenStax Biology 2e · Energy Flow through Ecosystems",
+      "url": "https://openstax.org/books/biology-2e/pages/46-2-energy-flow-through-ecosystems"
+    },
+    {
+      "title": "OpenStax Biology 2e · Biogeochemical Cycles",
+      "url": "https://openstax.org/books/biology-2e/pages/46-3-biogeochemical-cycles"
+    },
+    {
+      "title": "OpenStax Biology 2e · Behavioral Biology: Proximate and Ultimate Causes of Behavior",
+      "url": "https://openstax.org/books/biology-2e/pages/45-7-behavioral-biology-proximate-and-ultimate-causes-of-behavior"
     }
   ],
-  "units": []
+  "units": [
+    {
+      "id": "genetics-core",
+      "section": "bio",
+      "chapter": "bio-genetics",
+      "categories": [
+        "BIO-4"
+      ],
+      "title": "Classical and molecular genetics",
+      "subtitle": "Treat crosses as probability, then follow a gene from DNA to protein.",
+      "minutes": 12,
+      "prerequisites": [],
+      "blocks": [
+        {
+          "title": "A cross is a probability problem",
+          "text": "Each parent passes on one of its two alleles for a gene, chosen at random. Work out the chance for each gene and multiply. For AaBb × AaBb with genes on different chromosomes, the chance of aabb is 1/4 × 1/4 = 1/16. A testcross with a homozygous recessive partner reveals a hidden allele, because the partner adds nothing that could mask it. Not every trait shows simple dominance. In incomplete dominance the heterozygote is in between, and in codominance both forms appear, as in type AB blood. An X-linked recessive trait shows up mostly in males, who have a single X. A father gives his X to every daughter and to no son. In a pedigree, a trait that skips a generation is probably recessive."
+        },
+        {
+          "title": "Chromosomes carry the genes",
+          "text": "Genes on different chromosomes assort independently. Genes close together on one chromosome are linked and tend to be inherited together, unless crossing over separates them. The farther apart they are, the more often that happens. A recombination frequency of 1 percent is about one map unit. The frequency levels off at 50 percent, the value expected for genes that assort independently, so distant genes on one chromosome can look unlinked. Large errors matter too. Nondisjunction gives a gamete with an extra or a missing chromosome; three copies of chromosome 21 cause Down syndrome. Pieces of chromosomes can also be deleted, duplicated, flipped or moved to another chromosome."
+        },
+        {
+          "title": "From DNA to protein, and into the lab",
+          "text": "The two DNA strands run in opposite directions, with A paired to T and G paired to C. Each strand is a template for a new one, and DNA polymerase builds only in the 5′ to 3′ direction. In transcription, RNA polymerase copies a gene into RNA. In eukaryotes the RNA gets a cap and a tail and loses its introns. In translation, the ribosome reads the mRNA three bases at a time, and transfer RNAs bring the matching amino acids. Changing one base may alter one amino acid, alter none or create an early stop. Adding or losing one base shifts every codon after it. In the lab, restriction enzymes cut DNA at set sequences, PCR copies a chosen segment, and gel electrophoresis sorts fragments by size, with small ones traveling farthest."
+        }
+      ],
+      "example": {
+        "prompt": "AaBb is crossed with Aabb, and the genes are on different chromosomes. What fraction of offspring should be aaBb?",
+        "reasoning": "Treat each gene separately. Aa × Aa gives aa in 1/4 of offspring. Bb × bb gives Bb in 1/2. Independent events multiply, so the answer is 1/4 × 1/2 = 1/8. There is no need to draw the full square."
+      },
+      "prediction": "Predict the flower colors, and their ratio, when two pink plants are crossed and red and white show incomplete dominance.",
+      "lab": null,
+      "questions": [
+        {
+          "id": "genetics-core-0",
+          "kind": "diagnostic",
+          "stem": "An Aa plant is crossed with an aa plant, and A is completely dominant. What fraction of offspring should show the dominant trait?",
+          "options": [
+            "1/4",
+            "1/2",
+            "3/4",
+            "1"
+          ],
+          "answer": 1,
+          "explanation": "The Aa parent passes on A half of the time, and the aa parent can only pass on a, so half the offspring are Aa. The familiar 3/4 belongs to a cross between two heterozygotes."
+        },
+        {
+          "id": "genetics-core-1",
+          "kind": "check",
+          "stem": "A man with an X-linked recessive condition has children with a woman who has two normal alleles. Which children inherit his allele?",
+          "options": [
+            "All of the sons and none of the daughters",
+            "Half of the daughters and half of the sons",
+            "None of the daughters and half of the sons",
+            "All of the daughters and none of the sons"
+          ],
+          "answer": 3,
+          "explanation": "He gives his only X chromosome to every daughter and his Y chromosome to every son. The daughters are carriers. Sons get their X from their mother, which is why such traits do not pass from father to son."
+        },
+        {
+          "id": "genetics-core-2",
+          "kind": "check",
+          "stem": "One nucleotide is lost near the start of a coding sequence. What is the most likely effect on the protein?",
+          "options": [
+            "Exactly one amino acid changes",
+            "Exactly one amino acid is missing",
+            "Most of the later amino acids change",
+            "The amino acids stay the same"
+          ],
+          "answer": 2,
+          "explanation": "Losing one base shifts the reading frame, so nearly every codon after that point is read differently, often until an early stop. Changing one amino acid is typical of a substitution, and losing exactly one requires the loss of three bases."
+        },
+        {
+          "id": "genetics-core-later-1",
+          "kind": "delayed",
+          "stem": "DNA fragments are separated by gel electrophoresis. Which fragments travel farthest from the wells?",
+          "options": [
+            "The shortest",
+            "The longest",
+            "Those richest in guanine",
+            "Those with no charge"
+          ],
+          "answer": 0,
+          "explanation": "All DNA is negatively charged and moves toward the positive end, and small fragments slip through the gel most easily. Base content has little effect here, and DNA fragments always carry charge."
+        },
+        {
+          "id": "genetics-core-later-2",
+          "kind": "delayed",
+          "stem": "One parent has type AB blood and the other has type O. Which blood types are expected in their children?",
+          "options": [
+            "AB or O",
+            "A or B",
+            "A, B or AB",
+            "A, B, AB or O"
+          ],
+          "answer": 1,
+          "explanation": "The AB parent gives either the A or the B allele, and the type O parent can give only the recessive allele. Every child is therefore type A or type B. It seems odd that no child matches a parent, but neither AB nor O is possible."
+        },
+        {
+          "id": "genetics-core-later-3",
+          "kind": "delayed",
+          "stem": "Two genes have a recombination frequency of 50 percent. What does this suggest?",
+          "options": [
+            "They are tightly linked",
+            "They are alleles of one gene",
+            "They assort independently",
+            "They are half a map unit apart"
+          ],
+          "answer": 2,
+          "explanation": "At 50 percent, new combinations are as common as parental ones, which is independent assortment. The genes may be on different chromosomes or far apart on the same one. Tightly linked genes would give a value close to zero."
+        }
+      ],
+      "cards": [
+        "gen-crosses-1",
+        "gen-crosses-2",
+        "gen-pedigrees-1",
+        "gen-chromosomes-1",
+        "gen-chromosomes-2",
+        "gen-molecular-1",
+        "gen-molecular-2",
+        "gen-expression-1",
+        "gen-technology-1"
+      ],
+      "questionIds": [],
+      "passages": [],
+      "repairs": [],
+      "source": {
+        "title": "OpenStax Biology 2e · Laws of Inheritance",
+        "url": "https://openstax.org/books/biology-2e/pages/12-3-laws-of-inheritance"
+      },
+      "placementEligible": true,
+      "skills": [
+        "skill-1",
+        "skill-2"
+      ],
+      "topics": [
+        "Classical genetics",
+        "Human genetics",
+        "Chromosomal genetics",
+        "Molecular genetics",
+        "Gene expression",
+        "Genetic technology"
+      ],
+      "provenance": {
+        "origin": "adapt",
+        "mcatUnit": "inheritance-linkage",
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "genomics-epigenetics",
+      "section": "bio",
+      "chapter": "bio-genetics",
+      "categories": [
+        "BIO-4"
+      ],
+      "title": "Genomics, epigenetics and development",
+      "subtitle": "Every cell holds nearly the same DNA. What differs is which parts it reads.",
+      "minutes": 15,
+      "prerequisites": [
+        "genetics-core"
+      ],
+      "blocks": [
+        {
+          "title": "Genomics: study all the genes at once",
+          "text": "A genome is all of an organism’s DNA. The human genome has about 3 billion base pairs and roughly 20,000 genes that code for proteins, and those coding parts make up less than 2 percent of the total. A bigger genome does not mean a more complex organism; some plants have far more DNA than humans do. Comparing genomes is a powerful tool. If a sequence is almost unchanged between a fish and a human, it probably does something important, because harmful changes have been removed by selection. Genome-wide association studies look for variants that are more common in people with a trait. They point to a region worth studying but do not prove the cause. Measuring all the RNA in a cell shows which genes are in use at that moment."
+        },
+        {
+          "title": "Epigenetics: same sequence, different use",
+          "text": "DNA is wound around histone proteins, and how tightly it is packed affects whether a gene can be read. Adding acetyl groups to histones loosens the packing, and transcription usually increases. Adding methyl groups to DNA usually turns a gene off. These changes do not alter the base sequence, so they are not mutations. They can be reversed, yet they can also be copied when a cell divides, which is how a liver cell gives rise to more liver cells. X inactivation is the classic case. Early in the development of a female mammal, each cell shuts down one of its two X chromosomes at random, and all of its descendants keep the same choice. In genomic imprinting, a gene is active or silent depending on which parent it came from."
+        },
+        {
+          "title": "Development: one genome, many cell types",
+          "text": "A fertilized egg divides quickly without growing, which is called cleavage, and forms a hollow ball, the blastula. In gastrulation, cells move inward and make three layers. Ectoderm becomes the epidermis and the nervous system. Mesoderm becomes muscle, bone, blood and kidneys. Endoderm becomes the lining of the gut and lungs, plus the liver and pancreas. Cells become different by turning on different genes, not by losing genes. The cue may be a molecule spread unevenly in the egg or a signal from neighboring cells, which is called induction. Hox genes tell each region where it is along the body from head to tail. Programmed cell death, or apoptosis, removes cells that are no longer needed, such as those between forming fingers."
+        }
+      ],
+      "example": {
+        "prompt": "Liver cells make the protein albumin, and nerve cells from the same person do not. If the albumin gene is examined in both, what should be the same and what may differ?",
+        "reasoning": "The base sequence should be the same, because both cells came from one fertilized egg. The packing may differ: in the nerve cell the gene is likely to be more methylated and wound more tightly. The nerve cell also lacks the liver’s mix of transcription factors, so the gene stays silent."
+      },
+      "prediction": "Predict the coat of a calico cat if X inactivation happened much later in development, when each cell has fewer divisions left.",
+      "lab": null,
+      "questions": [
+        {
+          "id": "genomics-epigenetics-0",
+          "kind": "diagnostic",
+          "stem": "What is the main reason that a muscle cell differs from a nerve cell in the same body?",
+          "options": [
+            "They contain different genes",
+            "They have different numbers of chromosomes",
+            "They express different genes",
+            "They use different genetic codes"
+          ],
+          "answer": 2,
+          "explanation": "Both cells descend from one fertilized egg and hold nearly the same DNA, and each turns on its own set of genes. The idea that cells lose the genes they do not need is a common mistake."
+        },
+        {
+          "id": "genomics-epigenetics-1",
+          "kind": "check",
+          "stem": "Acetyl groups are added to the histones around a gene. What is the usual effect?",
+          "options": [
+            "The chromatin tightens and transcription falls",
+            "The base sequence changes and a new protein forms",
+            "The gene is cut out and transcription stops",
+            "The chromatin loosens and transcription rises"
+          ],
+          "answer": 3,
+          "explanation": "Acetylation weakens the grip of histones on DNA, so the transcription machinery can reach the gene. Tight packing with less transcription is what usually goes with DNA methylation. Neither mark changes the sequence."
+        },
+        {
+          "id": "genomics-epigenetics-2",
+          "kind": "check",
+          "stem": "Which tissue develops from mesoderm?",
+          "options": [
+            "Skeletal muscle",
+            "Spinal cord",
+            "Lining of the intestine",
+            "Epidermis"
+          ],
+          "answer": 0,
+          "explanation": "Mesoderm, the middle layer, forms muscle, bone, blood and kidneys. The spinal cord and the epidermis both come from ectoderm, even though one ends up deep in the body, and the gut lining comes from endoderm."
+        },
+        {
+          "id": "genomics-epigenetics-later-1",
+          "kind": "delayed",
+          "stem": "A coat-color gene in cats is on the X chromosome. Why do heterozygous females have patches of two colors?",
+          "options": [
+            "Both X chromosomes are active in every cell",
+            "Different cells silence different X chromosomes",
+            "The gene mutates as the fur grows",
+            "The two alleles blend in each hair"
+          ],
+          "answer": 1,
+          "explanation": "Early in development each cell inactivates one X at random, and its descendants keep that choice, so each patch shows one allele. If both X chromosomes were active in every cell, there would be no patches."
+        },
+        {
+          "id": "genomics-epigenetics-later-2",
+          "kind": "delayed",
+          "stem": "One stretch of DNA is nearly identical in a mouse, a chicken and a fish. What is the best inference?",
+          "options": [
+            "The stretch mutates unusually often",
+            "The stretch has an important function",
+            "The stretch arrived in a recent infection",
+            "The three animals have equal numbers of genes"
+          ],
+          "answer": 1,
+          "explanation": "These lineages separated hundreds of millions of years ago, so a sequence stays the same only if changes to it are harmful and selection removes them. A stretch that mutated often would differ between the species."
+        },
+        {
+          "id": "genomics-epigenetics-later-3",
+          "kind": "delayed",
+          "stem": "A mutant fly grows legs where its antennae should be. Which type of gene is most likely changed?",
+          "options": [
+            "A ribosomal RNA gene",
+            "A tumor suppressor gene",
+            "A Hox gene",
+            "A DNA repair gene"
+          ],
+          "answer": 2,
+          "explanation": "Hox genes give each body region its identity, so a fault can put a normal structure in the wrong place. The other genes affect every cell, and damage to them would not swap one body part for another."
+        }
+      ],
+      "cards": [
+        "gen-genomics-1",
+        "gen-genomics-2",
+        "gen-genomics-3",
+        "gen-epigenetics-1",
+        "gen-epigenetics-2",
+        "gen-development-1",
+        "gen-development-2"
+      ],
+      "questionIds": [],
+      "passages": [],
+      "repairs": [],
+      "source": {
+        "title": "OpenStax Biology 2e · Eukaryotic Epigenetic Gene Regulation",
+        "url": "https://openstax.org/books/biology-2e/pages/16-3-eukaryotic-epigenetic-gene-regulation"
+      },
+      "placementEligible": false,
+      "skills": [
+        "skill-1",
+        "skill-2"
+      ],
+      "topics": [
+        "Genomics",
+        "Epigenetics",
+        "Developmental mechanisms",
+        "Integrated relationships"
+      ],
+      "provenance": {
+        "origin": "new",
+        "mcatUnit": null,
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "evolution-population-genetics",
+      "section": "bio",
+      "chapter": "bio-genetics",
+      "categories": [
+        "BIO-5"
+      ],
+      "title": "Natural selection and population genetics",
+      "subtitle": "Evolution is a change in allele frequencies, so learn to track the frequencies.",
+      "minutes": 12,
+      "prerequisites": [
+        "genetics-core"
+      ],
+      "blocks": [
+        {
+          "title": "Natural selection sorts what is already there",
+          "text": "Natural selection needs variation, inheritance and unequal reproduction. Mutations arise at random, not because they are needed. Selection is not random: individuals whose inherited traits help them leave more offspring pass those traits on more often. Individuals do not evolve; populations do. Fitness means reproductive success, not strength. Selection can favor one extreme (directional), the middle (stabilizing) or both extremes (disruptive). Evidence comes from fossils, from the geography of species, and from comparing bodies and DNA. Homologous structures, such as a human arm and a bat wing, share an origin even when their uses differ. Analogous structures, such as the wings of birds and insects, share a use but evolved separately."
+        },
+        {
+          "title": "Hardy-Weinberg: what no evolution looks like",
+          "text": "If p and q are the frequencies of the two alleles of a gene, then p + q = 1. In a population that is not evolving, the genotypes appear as p² + 2pq + q² = 1. This holds only with no mutation, no migration, no selection, random mating and a very large population. Real populations never meet every condition, so the equation is a baseline to compare against. In a problem, start with the recessive phenotype, because its frequency is q². Genetic drift is change by chance, and it is strongest in small populations. A bottleneck leaves a few random survivors, and a founder effect begins a population with a few individuals. Gene flow moves alleles between populations and makes them more alike."
+        },
+        {
+          "title": "How one species becomes two",
+          "text": "By the biological definition, a species is a group whose members can interbreed and produce fertile offspring. New species form when gene flow stops for long enough. In allopatric speciation a barrier such as a river or mountain range divides the population. In sympatric speciation it happens in the same area, often in plants when a change in chromosome number separates the new form at once. Barriers to breeding come in two groups. Prezygotic barriers stop mating or fertilization, through differences in habitat, season, courtship, anatomy or gametes. Postzygotic barriers act later: hybrids die young or, like mules, cannot reproduce. On an evolutionary tree, two species are closely related if they share a recent common ancestor, even if they do not look alike."
+        }
+      ],
+      "example": {
+        "prompt": "In a population at Hardy-Weinberg equilibrium, 9 percent of individuals show a recessive trait. What percent are carriers?",
+        "reasoning": "The recessive phenotype is q², so q² = 0.09 and q = 0.3. Then p = 0.7, and carriers are 2pq = 2 × 0.7 × 0.3 = 0.42, or 42 percent. Carriers are far more common than affected individuals, which is typical of a recessive trait."
+      },
+      "prediction": "Predict which loses rare alleles faster by chance: a population of 50 or one of 50,000.",
+      "lab": null,
+      "questions": [
+        {
+          "id": "evolution-population-genetics-0",
+          "kind": "diagnostic",
+          "stem": "Which statement describes evolution by natural selection?",
+          "options": [
+            "Individuals change their genes to suit the environment",
+            "Traits that are used often are passed on in a stronger form",
+            "Mutations appear when a population needs them",
+            "Inherited traits that aid reproduction become more common"
+          ],
+          "answer": 3,
+          "explanation": "Selection acts on inherited variation that already exists, and the population changes over generations. Individuals do not alter their genes to fit, use does not strengthen what is inherited, and mutations arise without regard to need."
+        },
+        {
+          "id": "evolution-population-genetics-1",
+          "kind": "check",
+          "stem": "In a population at Hardy-Weinberg equilibrium, the recessive allele has a frequency of 0.2. What is the frequency of heterozygotes?",
+          "options": [
+            "0.04",
+            "0.16",
+            "0.32",
+            "0.64"
+          ],
+          "answer": 2,
+          "explanation": "If q = 0.2, then p = 0.8, and heterozygotes are 2pq = 2 × 0.8 × 0.2 = 0.32. Forgetting the 2 gives 0.16. The value 0.04 is q², the homozygous recessives, and 0.64 is p²."
+        },
+        {
+          "id": "evolution-population-genetics-2",
+          "kind": "check",
+          "stem": "A storm kills most birds on an island at random. Allele frequencies in the survivors differ from those in the original population. What caused the change?",
+          "options": [
+            "Natural selection",
+            "Genetic drift",
+            "Gene flow",
+            "Mutation"
+          ],
+          "answer": 1,
+          "explanation": "The deaths were random, so chance alone shifted the frequencies. This is a bottleneck, a form of genetic drift. Natural selection would require that some inherited trait helped the survivors live through the storm."
+        },
+        {
+          "id": "evolution-population-genetics-later-1",
+          "kind": "delayed",
+          "stem": "A mule, the offspring of a horse and a donkey, is healthy but cannot reproduce. Which kind of barrier keeps the two species separate?",
+          "options": [
+            "Hybrid sterility",
+            "Temporal isolation",
+            "Behavioral isolation",
+            "Gametic isolation"
+          ],
+          "answer": 0,
+          "explanation": "Mating, fertilization and development all succeed, and the barrier appears only because the hybrid is sterile. That makes it postzygotic. The other three are prezygotic barriers that would prevent a mule from forming at all."
+        },
+        {
+          "id": "evolution-population-genetics-later-2",
+          "kind": "delayed",
+          "stem": "In a bird population, those with medium beaks leave fewer offspring than those with small or large beaks. Which type of selection is this?",
+          "options": [
+            "Stabilizing",
+            "Directional",
+            "Artificial",
+            "Disruptive"
+          ],
+          "answer": 3,
+          "explanation": "Both extremes do better than the middle, so the population may split toward two types. Stabilizing selection is the reverse and favors the middle, and directional selection favors only one end."
+        },
+        {
+          "id": "evolution-population-genetics-later-3",
+          "kind": "delayed",
+          "stem": "A human arm and a bat wing have the same pattern of bones but different uses. What are such structures called?",
+          "options": [
+            "Analogous",
+            "Homologous",
+            "Vestigial",
+            "Convergent"
+          ],
+          "answer": 1,
+          "explanation": "A shared pattern of bones points to a shared ancestor, even though the uses now differ. Analogous structures are the reverse: similar in use, as with bird and insect wings, but separate in origin."
+        }
+      ],
+      "cards": [
+        "gen-selection-1",
+        "gen-selection-2",
+        "gen-selection-3",
+        "gen-populations-1",
+        "gen-populations-2",
+        "gen-populations-3",
+        "gen-speciation-1"
+      ],
+      "questionIds": [],
+      "passages": [],
+      "repairs": [],
+      "source": {
+        "title": "OpenStax Biology 2e · Population Genetics",
+        "url": "https://openstax.org/books/biology-2e/pages/19-2-population-genetics"
+      },
+      "placementEligible": false,
+      "skills": [
+        "skill-1",
+        "skill-2"
+      ],
+      "topics": [
+        "Natural selection",
+        "Population genetics/speciation"
+      ],
+      "provenance": {
+        "origin": "adapt",
+        "mcatUnit": "inheritance-linkage",
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "ecology-behavior",
+      "section": "bio",
+      "chapter": "bio-genetics",
+      "categories": [
+        "BIO-5"
+      ],
+      "title": "Ecology and animal behavior",
+      "subtitle": "Scale up from one animal’s choices to the flow of energy through an ecosystem.",
+      "minutes": 15,
+      "prerequisites": [
+        "genetics-core"
+      ],
+      "blocks": [
+        {
+          "title": "Populations and communities",
+          "text": "With plenty of resources a population grows exponentially, in a J-shaped curve. As resources run short, growth slows and levels off near the carrying capacity, which gives an S-shaped logistic curve. Density-dependent factors such as disease and competition hit harder as crowding rises. Density-independent ones, such as a frost or a fire, do not depend on crowding. Species also affect each other. In mutualism both benefit, in commensalism one benefits and the other is unaffected, and in parasitism and predation one gains at the other’s cost. Two species that need exactly the same limited resource cannot share it for long. A keystone species has an effect far larger than its numbers suggest. Primary succession begins on bare rock, and secondary succession begins where soil remains."
+        },
+        {
+          "title": "Energy flows through, matter goes around",
+          "text": "Producers capture energy from sunlight and make food. Primary consumers eat producers, secondary consumers eat primary consumers, and decomposers break down the remains of all of them. Only about 10 percent of the energy at one level reaches the next. The rest is never eaten, leaves as waste or is used and lost as heat, which is why food chains are short. Matter is recycled. Photosynthesis takes carbon dioxide out of the air, and respiration and burning put it back. Nitrogen gas is useless to plants until bacteria fix it into ammonia. Other bacteria turn ammonia into nitrate, and still others turn nitrate back into nitrogen gas, which returns to the air. When fertilizer washes into a lake, algae bloom and die, and the decomposers that feed on them use up the oxygen that fish need."
+        },
+        {
+          "title": "Behavior: inherited, learned and paid for",
+          "text": "Some behavior is innate. A fixed action pattern is a set sequence that runs to the end once a trigger starts it. Other behavior is learned. In habituation an animal stops reacting to a harmless repeated stimulus. In imprinting it forms a lasting bond during a short early period. In classical conditioning a neutral signal comes to stand for something that already causes a response, as when a dog drools at a bell that has been paired with food. In operant conditioning an animal repeats what is rewarded and drops what is punished. Behavior evolves like any other trait, when its benefits to reproduction outweigh its costs. An animal that risks itself for close relatives can still spread its genes, because relatives carry many of the same alleles. This is kin selection."
+        }
+      ],
+      "example": {
+        "prompt": "Producers in a lake store 20,000 kilojoules of energy. Small animals eat the producers, small fish eat those animals, and large fish eat the small fish. About how much energy reaches the large fish?",
+        "reasoning": "About 10 percent passes at each step. The small animals get 2,000, the small fish get 200 and the large fish get about 20 kilojoules. Three transfers leave one thousandth of the starting energy, so a lake supports few large fish."
+      },
+      "prediction": "Predict what happens to the number of species on a rocky shore when a keystone predator is removed.",
+      "lab": null,
+      "questions": [
+        {
+          "id": "ecology-behavior-0",
+          "kind": "diagnostic",
+          "stem": "Which factor limits a population more strongly as the population becomes more crowded?",
+          "options": [
+            "An infectious disease",
+            "A hard frost",
+            "A flood",
+            "A volcanic eruption"
+          ],
+          "answer": 0,
+          "explanation": "Disease spreads more easily when individuals live close together, so its effect depends on density. Frost, floods and eruptions kill a similar share whether the population is crowded or sparse."
+        },
+        {
+          "id": "ecology-behavior-1",
+          "kind": "check",
+          "stem": "Which process turns nitrogen gas from the air into ammonia?",
+          "options": [
+            "Nitrification",
+            "Denitrification",
+            "Nitrogen fixation",
+            "Photosynthesis"
+          ],
+          "answer": 2,
+          "explanation": "Nitrogen-fixing bacteria, some of them in root nodules, convert the gas into ammonia. Nitrification comes next and changes ammonia to nitrate, and denitrification returns nitrogen to the air."
+        },
+        {
+          "id": "ecology-behavior-2",
+          "kind": "check",
+          "stem": "Barnacles living on a whale gain transport and food, and the whale is not measurably affected. What is this relationship?",
+          "options": [
+            "Mutualism",
+            "Commensalism",
+            "Parasitism",
+            "Competition"
+          ],
+          "answer": 1,
+          "explanation": "One species benefits and the other is neither helped nor harmed, which is commensalism. It would be parasitism if the whale were harmed and mutualism if the whale gained something too."
+        },
+        {
+          "id": "ecology-behavior-later-1",
+          "kind": "delayed",
+          "stem": "Birds stop flying away from a scarecrow after many harmless encounters. What kind of learning is this?",
+          "options": [
+            "Imprinting",
+            "Classical conditioning",
+            "Operant conditioning",
+            "Habituation"
+          ],
+          "answer": 3,
+          "explanation": "The birds stop reacting to a repeated stimulus that has no consequence, which is habituation. Conditioning would need a link to food, danger or a reward, and imprinting forms a bond early in life."
+        },
+        {
+          "id": "ecology-behavior-later-2",
+          "kind": "delayed",
+          "stem": "Fertilizer washes into a lake, and many fish die weeks later. What most directly kills the fish?",
+          "options": [
+            "Low oxygen as decomposers break down dead algae",
+            "High oxygen as algae carry out photosynthesis",
+            "Low nitrogen as algae absorb the fertilizer",
+            "High carbon dioxide as fish eat the algae"
+          ],
+          "answer": 0,
+          "explanation": "The nutrients cause an algal bloom. When the algae die, decomposers use up oxygen as they feed, and the fish suffocate. The algae do release oxygen while they grow, which is why the fish die later and not at once."
+        },
+        {
+          "id": "ecology-behavior-later-3",
+          "kind": "delayed",
+          "stem": "Lichens grow on bare rock left by a melting glacier, and soil slowly forms. What is this process?",
+          "options": [
+            "Secondary succession",
+            "Competitive exclusion",
+            "Primary succession",
+            "Adaptive radiation"
+          ],
+          "answer": 2,
+          "explanation": "Succession that begins with no soil is primary. Secondary succession starts where soil is already present, such as after a forest fire, so it moves faster."
+        }
+      ],
+      "cards": [
+        "gen-ecology-1",
+        "gen-ecology-2",
+        "gen-ecology-3",
+        "gen-ecology-4",
+        "gen-ecology-5",
+        "gen-behavior-1",
+        "gen-behavior-2"
+      ],
+      "questionIds": [],
+      "passages": [],
+      "repairs": [],
+      "source": {
+        "title": "OpenStax Biology 2e · Energy Flow through Ecosystems",
+        "url": "https://openstax.org/books/biology-2e/pages/46-2-energy-flow-through-ecosystems"
+      },
+      "placementEligible": false,
+      "skills": [
+        "skill-1",
+        "skill-2"
+      ],
+      "topics": [
+        "Animal behavior",
+        "Ecology (population, community, and ecosystem ecology)",
+        "Integrated relationships"
+      ],
+      "provenance": {
+        "origin": "new",
+        "mcatUnit": null,
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2026-12-23"
+      }
+    }
+  ]
 }

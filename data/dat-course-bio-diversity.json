@@ -12,7 +12,7 @@
   },
   "authoredOn": "2026-09-16",
   "author": "coding agent (Claude), original text",
-  "status": "Seed fragment: chapter metadata plus one complete seed unit (protists-fungi); the remaining units arrive with content session C1.",
+  "status": "Complete: four lessons. protists-fungi is the 2026-09-16 seed; the other three were written on 2026-12-23.",
   "reviewStatus": "Local authored-content check only; independent subject review pending.",
   "sourceCheckedOn": "2026-09-16",
   "contentNote": "Original Cortex lesson text and questions. The ADA DAT outline is the alignment target only; no ADA, prep-company or forum material is reproduced.",
@@ -24,9 +24,183 @@
     {
       "title": "OpenStax Biology 2e · Characteristics of Fungi",
       "url": "https://openstax.org/books/biology-2e/pages/24-1-characteristics-of-fungi"
+    },
+    {
+      "title": "OpenStax Biology 2e · Virus Infections and Hosts",
+      "url": "https://openstax.org/books/biology-2e/pages/21-2-virus-infections-and-hosts"
+    },
+    {
+      "title": "OpenStax Biology 2e · Structure of Prokaryotes: Bacteria and Archaea",
+      "url": "https://openstax.org/books/biology-2e/pages/22-2-structure-of-prokaryotes-bacteria-and-archaea"
+    },
+    {
+      "title": "OpenStax Biology 2e · Early Plant Life",
+      "url": "https://openstax.org/books/biology-2e/pages/25-1-early-plant-life"
+    },
+    {
+      "title": "OpenStax Biology 2e · Angiosperms",
+      "url": "https://openstax.org/books/biology-2e/pages/26-3-angiosperms"
+    },
+    {
+      "title": "OpenStax Biology 2e · Transport of Water and Solutes in Plants",
+      "url": "https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants"
+    },
+    {
+      "title": "OpenStax Biology 2e · Features Used to Classify Animals",
+      "url": "https://openstax.org/books/biology-2e/pages/27-2-features-used-to-classify-animals"
+    },
+    {
+      "title": "OpenStax Biology 2e · Chordates",
+      "url": "https://openstax.org/books/biology-2e/pages/29-1-chordates"
     }
   ],
   "units": [
+    {
+      "id": "viruses-and-prokaryotes",
+      "section": "bio",
+      "chapter": "bio-diversity",
+      "categories": [
+        "BIO-2"
+      ],
+      "title": "Viruses, bacteria and archaea",
+      "subtitle": "Three small things that differ in what they are made of and what they can do alone.",
+      "minutes": 12,
+      "prerequisites": [],
+      "blocks": [
+        {
+          "title": "Viruses: passengers, not cells",
+          "text": "A virus particle is a genome wrapped in a protein coat called a capsid. The genome may be DNA or RNA, and some viruses also carry a lipid envelope taken from a host cell. A virus has no ribosomes and no metabolism, so it can copy itself only inside a living cell, using that cell’s machinery. In the lytic cycle of a bacteriophage, the virus takes over, builds new particles and bursts the cell. In the lysogenic cycle its DNA joins the host chromosome and is copied quietly at each division, until a stress such as ultraviolet light triggers the lytic cycle. Retroviruses copy their RNA into DNA with reverse transcriptase. Antibiotics do not work on viruses, because they target parts that only bacteria have."
+        },
+        {
+          "title": "Bacteria: small cells, large variety",
+          "text": "Bacteria are complete cells without a nucleus. They usually have one circular chromosome, ribosomes smaller than those in eukaryotic cytoplasm, and a wall of peptidoglycan. The Gram stain sorts them by that wall. A thick layer holds the purple dye and is Gram-positive. A thin layer under an outer membrane loses it, takes up the pink counterstain and is Gram-negative. Bacteria reproduce asexually by binary fission, which makes copies. New combinations of genes come from three other routes: transformation takes up loose DNA, transduction brings DNA in with a virus, and conjugation passes DNA, often a plasmid, directly between cells. Some bacteria form endospores that survive boiling and drying. Others fix nitrogen, and cyanobacteria carry out photosynthesis and release oxygen."
+        },
+        {
+          "title": "Archaea: prokaryotes that are not bacteria",
+          "text": "Archaea also lack a nucleus, and under a microscope they look like bacteria. Their chemistry sets them apart. Their membrane lipids are joined by ether linkages instead of ester linkages, their walls contain no peptidoglycan, and their machinery for reading genes looks more like that of eukaryotes. For these reasons life is divided into three domains: Bacteria, Archaea and Eukarya, with the last two more closely related to each other. Archaea are known for extreme places. Halophiles live in very salty water, thermophiles in hot springs, and methanogens make methane where there is no oxygen, including in swamps and in the guts of cattle. Many others live in ordinary soil and seawater. Living somewhere extreme is a clue but not proof, because some bacteria do so too."
+        }
+      ],
+      "example": {
+        "prompt": "A single-celled organism with no nucleus grows in a hot spring and is unharmed by penicillin, which blocks peptidoglycan synthesis. Which domain is likely, and what would confirm it?",
+        "reasoning": "No nucleus means it is a prokaryote. Heat and resistance to penicillin both suggest Archaea, whose walls have no peptidoglycan. Neither clue is proof, because some bacteria tolerate heat and some resist penicillin. Finding membrane lipids with branched chains joined by ether linkages would confirm it."
+      },
+      "prediction": "Predict whether a drug that blocks bacterial ribosomes would stop a virus from multiplying in human cells.",
+      "lab": null,
+      "questions": [
+        {
+          "id": "viruses-and-prokaryotes-0",
+          "kind": "diagnostic",
+          "stem": "Which structure does every virus particle contain?",
+          "options": [
+            "A lipid envelope",
+            "A protein capsid",
+            "A ribosome",
+            "A DNA genome"
+          ],
+          "answer": 1,
+          "explanation": "All virus particles package their genome in a protein capsid. Only some have an envelope, and many carry RNA instead of DNA. No virus has working ribosomes of its own, which is why it needs a host cell."
+        },
+        {
+          "id": "viruses-and-prokaryotes-1",
+          "kind": "check",
+          "stem": "A bacterium looks pink after Gram staining. Which description fits its cell envelope?",
+          "options": [
+            "Thin peptidoglycan and an outer membrane",
+            "Thick peptidoglycan and no outer membrane",
+            "Chitin and no outer membrane",
+            "Cellulose and an outer membrane"
+          ],
+          "answer": 0,
+          "explanation": "Pink means Gram-negative: the thin peptidoglycan layer loses the purple dye, and an outer membrane lies outside it. A thick layer would keep the purple. Chitin and cellulose belong to fungi and plants."
+        },
+        {
+          "id": "viruses-and-prokaryotes-2",
+          "kind": "check",
+          "stem": "A virus that infects bacteria carries a piece of DNA from one bacterium into another. What is this transfer called?",
+          "options": [
+            "Transformation",
+            "Conjugation",
+            "Transduction",
+            "Translation"
+          ],
+          "answer": 2,
+          "explanation": "When a bacteriophage is the carrier, the transfer is transduction. Transformation is uptake of loose DNA from the surroundings, conjugation needs direct contact between cells, and translation is protein synthesis."
+        },
+        {
+          "id": "viruses-and-prokaryotes-later-1",
+          "kind": "delayed",
+          "stem": "Penicillin blocks the synthesis of peptidoglycan. Why does it not harm archaea?",
+          "options": [
+            "Their ribosomes break penicillin down",
+            "Their DNA is protected by a nucleus",
+            "Their cell walls contain no peptidoglycan",
+            "Their membranes contain no lipids"
+          ],
+          "answer": 2,
+          "explanation": "A drug can only block something the cell makes, and archaeal walls are built from other materials. Archaea have no nucleus, and their membranes do contain lipids, although those lipids have ether linkages."
+        },
+        {
+          "id": "viruses-and-prokaryotes-later-2",
+          "kind": "delayed",
+          "stem": "Ultraviolet light causes a prophage to leave the bacterial chromosome. What usually happens next?",
+          "options": [
+            "The virus is copied quietly for many generations",
+            "The bacterium turns the virus into an endospore",
+            "The virus leaves the cell by binary fission",
+            "The virus makes new particles and the cell bursts"
+          ],
+          "answer": 3,
+          "explanation": "Stress can switch a phage from the lysogenic cycle to the lytic cycle, in which new particles are made and the cell is lysed. Quiet copying along with the host is the lysogenic state that has just ended."
+        },
+        {
+          "id": "viruses-and-prokaryotes-later-3",
+          "kind": "delayed",
+          "stem": "Which process can add new genes to a bacterium without making a new cell?",
+          "options": [
+            "Conjugation",
+            "Binary fission",
+            "Endospore formation",
+            "Mitosis"
+          ],
+          "answer": 0,
+          "explanation": "Conjugation passes DNA from one existing cell to another. Binary fission makes new cells but copies the same genes, an endospore is only a resting form, and bacteria do not carry out mitosis."
+        }
+      ],
+      "cards": [
+        "div-viruses-1",
+        "div-viruses-2",
+        "div-viruses-3",
+        "div-bacteria-1",
+        "div-bacteria-2",
+        "div-bacteria-3",
+        "div-bacteria-4",
+        "div-archaea-1",
+        "div-archaea-2"
+      ],
+      "questionIds": [],
+      "passages": [],
+      "repairs": [],
+      "source": {
+        "title": "OpenStax Biology 2e · Structure of Prokaryotes: Bacteria and Archaea",
+        "url": "https://openstax.org/books/biology-2e/pages/22-2-structure-of-prokaryotes-bacteria-and-archaea"
+      },
+      "placementEligible": true,
+      "skills": [
+        "skill-1",
+        "skill-2"
+      ],
+      "topics": [
+        "Viruses",
+        "Archaebacteria",
+        "Eubacteria"
+      ],
+      "provenance": {
+        "origin": "adapt",
+        "mcatUnit": "microbial-strategies",
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2026-12-23"
+      }
+    },
     {
       "id": "protists-fungi",
       "section": "bio",
@@ -37,7 +211,9 @@
       "title": "Protists and fungi",
       "subtitle": "Two groups defined by what they are not, and by how they feed.",
       "minutes": 15,
-      "prerequisites": [],
+      "prerequisites": [
+        "viruses-and-prokaryotes"
+      ],
       "blocks": [
         {
           "title": "Protists: eukaryotes by exclusion",
@@ -149,7 +325,7 @@
         "title": "OpenStax Biology 2e · Characteristics of Fungi",
         "url": "https://openstax.org/books/biology-2e/pages/24-1-characteristics-of-fungi"
       },
-      "placementEligible": true,
+      "placementEligible": false,
       "skills": [
         "skill-1",
         "skill-2"
@@ -163,6 +339,300 @@
         "mcatUnit": null,
         "reviewStatus": "author-checked",
         "sourceCheckedOn": "2026-09-16"
+      }
+    },
+    {
+      "id": "plant-diversity",
+      "section": "bio",
+      "chapter": "bio-diversity",
+      "categories": [
+        "BIO-2"
+      ],
+      "title": "Plant diversity, structure and transport",
+      "subtitle": "Follow plants onto land, then follow water up and sugar around.",
+      "minutes": 15,
+      "prerequisites": [
+        "viruses-and-prokaryotes"
+      ],
+      "blocks": [
+        {
+          "title": "Four groups, each with something new",
+          "text": "Plants came onto land from green algae, and each major group is defined by what it added. Bryophytes, such as mosses, have no vascular tissue. They stay small, and their sperm must swim through a film of water. Ferns and their relatives added xylem and phloem, so they can grow tall, but their sperm still swim. Gymnosperms, such as pines, added seeds and pollen. Pollen carries sperm through the air, which ends the need for water, and a seed protects and feeds the embryo. Their seeds sit exposed, often on cones. Angiosperms added flowers, which can attract pollinators, and fruits, which enclose the seeds and help spread them. To place an unknown plant, ask in order: vascular tissue, seeds, flowers."
+        },
+        {
+          "title": "Two generations in one life cycle",
+          "text": "Plants switch between two multicellular forms. The gametophyte is haploid and makes eggs and sperm by mitosis. When they fuse, the zygote grows into the sporophyte, which is diploid and makes haploid spores by meiosis. Each spore grows into a new gametophyte. This differs from animals, where meiosis makes gametes directly. The trend across plant groups is a shrinking gametophyte. In mosses it is the leafy green plant you see. In ferns it is a small separate plant, and in seed plants it is much reduced and develops inside the sporophyte’s tissues. In flowering plants it is only a few cells. A pollen grain is a male gametophyte. In flowering plants one sperm fertilizes the egg, and a second joins two other nuclei to form the triploid endosperm, the embryo’s food supply."
+        },
+        {
+          "title": "Water up, sugar around, and growth toward light",
+          "text": "Xylem carries water and minerals upward through cells that are dead and hollow. No pump is needed. Water evaporates from the leaves, and because water molecules cling to each other, the whole column is pulled up behind it. Stomata control that loss. Guard cells swell to open the pore and go limp to close it, so saving water also cuts off carbon dioxide. Phloem is living tissue that carries sugar from a source, such as a leaf, to a sink, such as a root or fruit. Sugar loaded at the source draws in water by osmosis, and the pressure pushes the sap along. Hormones direct growth. Auxin collects on the shaded side of a shoot and makes those cells lengthen, so the shoot bends toward the light."
+        }
+      ],
+      "example": {
+        "prompt": "A ring of bark, including the phloem, is cut from all the way around a tree trunk, and the xylem is left intact. The leaves stay green for weeks, but the roots die first. Why?",
+        "reasoning": "Xylem lies deeper in the trunk, so water still reaches the leaves and photosynthesis goes on. Phloem is the inner layer of the bark, so sugar can no longer travel down past the cut. The roots cannot make their own sugar, and they starve once their stores run out."
+      },
+      "prediction": "Predict how fast water moves up the xylem on a very humid day compared with a dry one.",
+      "lab": null,
+      "questions": [
+        {
+          "id": "plant-diversity-0",
+          "kind": "diagnostic",
+          "stem": "Which feature is shared by gymnosperms and angiosperms but missing in ferns?",
+          "options": [
+            "Xylem",
+            "Flowers",
+            "Seeds",
+            "Spores"
+          ],
+          "answer": 2,
+          "explanation": "Seeds define the two seed-plant groups; ferns spread by spores and have none. Ferns do have xylem, so vascular tissue does not separate them, and flowers are found only in angiosperms."
+        },
+        {
+          "id": "plant-diversity-1",
+          "kind": "check",
+          "stem": "In a plant life cycle, which process makes spores?",
+          "options": [
+            "Meiosis in the sporophyte",
+            "Mitosis in the gametophyte",
+            "Meiosis in the gametophyte",
+            "Fusion of two gametes"
+          ],
+          "answer": 0,
+          "explanation": "The diploid sporophyte makes haploid spores by meiosis. The gametophyte is already haploid, so it makes gametes by mitosis, and fusion of gametes produces a zygote rather than a spore."
+        },
+        {
+          "id": "plant-diversity-2",
+          "kind": "check",
+          "stem": "What provides the main pull that lifts water to the top of a tall tree?",
+          "options": [
+            "Pumping by the cells of the xylem",
+            "Pressure of sugar in the phloem",
+            "Active transport by the guard cells",
+            "Evaporation of water from the leaves"
+          ],
+          "answer": 3,
+          "explanation": "As water evaporates from the leaves, cohesion between water molecules draws the column up the xylem. Mature xylem cells are dead and cannot pump. Guard cells control how fast water is lost, but they do not lift it."
+        },
+        {
+          "id": "plant-diversity-later-1",
+          "kind": "delayed",
+          "stem": "A shoot bends toward light. Where does auxin collect, and what does it do there?",
+          "options": [
+            "On the lit side, where cells lengthen",
+            "On the shaded side, where cells lengthen",
+            "On the shaded side, where cells stop growing",
+            "On the lit side, where cells stop growing"
+          ],
+          "answer": 1,
+          "explanation": "Auxin gathers on the shaded side of the shoot and makes those cells elongate, which pushes the tip toward the light. Faster growth on the lit side would bend the shoot away from it."
+        },
+        {
+          "id": "plant-diversity-later-2",
+          "kind": "delayed",
+          "stem": "Guard cells lose water during a drought. What happens to the leaf?",
+          "options": [
+            "It loses less water and takes in more carbon dioxide",
+            "It loses more water and takes in less carbon dioxide",
+            "It loses less water and takes in less carbon dioxide",
+            "It loses more water and takes in more carbon dioxide"
+          ],
+          "answer": 2,
+          "explanation": "Limp guard cells close the stomata. Water vapor and carbon dioxide use the same pores, so both slow down together. That trade-off is why photosynthesis drops in dry weather."
+        },
+        {
+          "id": "plant-diversity-later-3",
+          "kind": "delayed",
+          "stem": "A plant has two cotyledons, net-like leaf veins and flower parts in fives. Which group does it belong to?",
+          "options": [
+            "Monocots",
+            "Eudicots",
+            "Gymnosperms",
+            "Bryophytes"
+          ],
+          "answer": 1,
+          "explanation": "Two cotyledons, netted veins and flower parts in fours or fives are eudicot traits. Monocots have one cotyledon, parallel veins and parts in threes. Gymnosperms and bryophytes have no flowers."
+        }
+      ],
+      "cards": [
+        "div-plants-1",
+        "div-plants-2",
+        "div-plants-3",
+        "div-plants-4",
+        "div-plants-5",
+        "div-plants-6",
+        "div-plants-7",
+        "div-plants-8",
+        "div-plants-9",
+        "div-plants-10"
+      ],
+      "questionIds": [],
+      "passages": [],
+      "repairs": [],
+      "source": {
+        "title": "OpenStax Biology 2e · Transport of Water and Solutes in Plants",
+        "url": "https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants"
+      },
+      "placementEligible": false,
+      "skills": [
+        "skill-1",
+        "skill-2"
+      ],
+      "topics": [
+        "Plantae"
+      ],
+      "provenance": {
+        "origin": "new",
+        "mcatUnit": null,
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "animal-diversity",
+      "section": "bio",
+      "chapter": "bio-diversity",
+      "categories": [
+        "BIO-2"
+      ],
+      "title": "Animal phyla and body plans",
+      "subtitle": "Sort by tissues, symmetry, layers and cavities before you memorize names.",
+      "minutes": 15,
+      "prerequisites": [
+        "viruses-and-prokaryotes"
+      ],
+      "blocks": [
+        {
+          "title": "Four questions that sort most phyla",
+          "text": "Start with tissues: sponges have no true tissues, and all other major groups do. Next, symmetry. Jellyfish are radial, like a wheel, while most animals are bilateral, with left and right sides and usually a head. Then count the germ layers in the embryo. Jellyfish have two, ectoderm and endoderm. Bilateral animals have three, with mesoderm between them. Last, look for a body cavity. Flatworms have none, roundworms have one that is only partly lined by mesoderm, and animals with a true coelom have one that is fully lined. Coelomates then split by early development. In protostomes the first opening of the embryo becomes the mouth. In deuterostomes, which include echinoderms and chordates, it becomes the anus."
+        },
+        {
+          "title": "The invertebrate phyla worth naming",
+          "text": "Sponges filter food from water. Cnidarians, the jellyfish and corals, catch prey with stinging cells and have a single opening to the gut. Flatworms have no circulatory or respiratory system, and their thin bodies let gases diffuse to every cell. Roundworms have a gut with two openings and molt a tough cuticle. Annelids, such as earthworms, have segmented bodies and closed circulation. Mollusks have a muscular foot and a mantle that often makes a shell; most have open circulation, but squid and octopuses have closed. Arthropods have jointed appendages and a chitin exoskeleton that they shed to grow, and they include most known animal species. Echinoderms, such as sea stars, have bilateral larvae, radial adults and a water vascular system that moves their tube feet."
+        },
+        {
+          "title": "Chordates and the move onto land",
+          "text": "At some stage every chordate has a notochord, a hollow nerve cord along its back, slits in the throat region and a tail that extends past the anus. In vertebrates a backbone largely replaces the notochord. Fishes use gills and a two-chambered heart. Amphibians have three chambers, breathe partly through moist skin and usually lay eggs in water. Reptiles have dry, scaly skin and an amniotic egg, whose fluid-filled membranes let the embryo develop on land. Birds have feathers and mammals have hair and milk. Both keep a steady body temperature and have a four-chambered heart. Those two traits fit together: keeping oxygen-rich and oxygen-poor blood apart delivers the oxygen that a warm, active body needs."
+        }
+      ],
+      "example": {
+        "prompt": "An animal has a segmented body, a closed circulatory system and no limbs, and it burrows by squeezing fluid in its coelom. Which phylum is it, and why is it not a roundworm or an arthropod?",
+        "reasoning": "It is an annelid, like an earthworm. Roundworms have no segments and only a pseudocoelom. Arthropods are segmented too, but they have jointed appendages, a hard exoskeleton and open circulation."
+      },
+      "prediction": "Predict how the shape of a flatworm would limit it if its body became thick and round.",
+      "lab": null,
+      "questions": [
+        {
+          "id": "animal-diversity-0",
+          "kind": "diagnostic",
+          "stem": "Which animal has radial symmetry and only two embryonic germ layers?",
+          "options": [
+            "Flatworm",
+            "Earthworm",
+            "Sea star",
+            "Jellyfish"
+          ],
+          "answer": 3,
+          "explanation": "Cnidarians such as jellyfish are radial and develop from ectoderm and endoderm alone. The sea star is the trap: the adult looks radial, but it has three germ layers and its larva is bilateral."
+        },
+        {
+          "id": "animal-diversity-1",
+          "kind": "check",
+          "stem": "In a deuterostome embryo, what does the first opening, the blastopore, become?",
+          "options": [
+            "Mouth",
+            "Anus",
+            "Notochord",
+            "Coelom"
+          ],
+          "answer": 1,
+          "explanation": "Deuterostome means second mouth: the blastopore becomes the anus and the mouth forms later. In protostomes, such as arthropods and mollusks, it typically becomes the mouth."
+        },
+        {
+          "id": "animal-diversity-2",
+          "kind": "check",
+          "stem": "An animal has jointed appendages, a chitin exoskeleton and open circulation. Which phylum does it belong to?",
+          "options": [
+            "Annelida",
+            "Mollusca",
+            "Arthropoda",
+            "Echinodermata"
+          ],
+          "answer": 2,
+          "explanation": "Jointed appendages with a chitin exoskeleton identify arthropods. Annelids are segmented but soft, with closed circulation. Most mollusks have open circulation too, but they have a muscular foot and no jointed limbs."
+        },
+        {
+          "id": "animal-diversity-later-1",
+          "kind": "delayed",
+          "stem": "Which adaptation let reptiles reproduce away from water?",
+          "options": [
+            "The amniotic egg",
+            "The notochord",
+            "Moist, thin skin",
+            "Swimming larvae"
+          ],
+          "answer": 0,
+          "explanation": "The membranes of the amniotic egg hold fluid around the embryo and allow gas exchange, so eggs can be laid on land. Moist skin and swimming larvae are amphibian traits that tie reproduction to water."
+        },
+        {
+          "id": "animal-diversity-later-2",
+          "kind": "delayed",
+          "stem": "How does a true coelom differ from a pseudocoelom?",
+          "options": [
+            "It is filled with partly digested food",
+            "It is open to the outside at both ends",
+            "It is fully lined by tissue from mesoderm",
+            "It is found only in radial animals"
+          ],
+          "answer": 2,
+          "explanation": "Both are body cavities, but only a true coelom is lined on all sides by mesoderm. The space that holds food and may open at both ends is the gut, which is a separate structure."
+        },
+        {
+          "id": "animal-diversity-later-3",
+          "kind": "delayed",
+          "stem": "How do the cells of a flatworm get oxygen without a circulatory system?",
+          "options": [
+            "It is carried by blood in open spaces",
+            "It diffuses across the thin body",
+            "It is delivered by a pair of simple lungs",
+            "It is replaced by nitrogen in respiration"
+          ],
+          "answer": 1,
+          "explanation": "A flatworm is so thin that every cell lies close to the surface, and diffusion is fast enough over that distance. Blood in open spaces describes arthropods and most mollusks, which do have a circulatory system."
+        }
+      ],
+      "cards": [
+        "div-animals-1",
+        "div-animals-2",
+        "div-animals-3",
+        "div-animals-4",
+        "div-animals-5",
+        "div-animals-6",
+        "div-animals-7",
+        "div-animals-8",
+        "div-animals-9"
+      ],
+      "questionIds": [],
+      "passages": [],
+      "repairs": [],
+      "source": {
+        "title": "OpenStax Biology 2e · Features Used to Classify Animals",
+        "url": "https://openstax.org/books/biology-2e/pages/27-2-features-used-to-classify-animals"
+      },
+      "placementEligible": false,
+      "skills": [
+        "skill-1",
+        "skill-2"
+      ],
+      "topics": [
+        "Animalia",
+        "Integrated relationships"
+      ],
+      "provenance": {
+        "origin": "new",
+        "mcatUnit": null,
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2026-12-23"
       }
     }
   ]

@@ -11,6 +11,34 @@
     {
       "title": "OpenStax Biology 2e",
       "url": "https://openstax.org/books/biology-2e"
+    },
+    {
+      "title": "OpenStax Biology 2e · Virus Infections and Hosts",
+      "url": "https://openstax.org/books/biology-2e/pages/21-2-virus-infections-and-hosts"
+    },
+    {
+      "title": "OpenStax Biology 2e · Structure of Prokaryotes: Bacteria and Archaea",
+      "url": "https://openstax.org/books/biology-2e/pages/22-2-structure-of-prokaryotes-bacteria-and-archaea"
+    },
+    {
+      "title": "OpenStax Biology 2e · Early Plant Life",
+      "url": "https://openstax.org/books/biology-2e/pages/25-1-early-plant-life"
+    },
+    {
+      "title": "OpenStax Biology 2e · Angiosperms",
+      "url": "https://openstax.org/books/biology-2e/pages/26-3-angiosperms"
+    },
+    {
+      "title": "OpenStax Biology 2e · Transport of Water and Solutes in Plants",
+      "url": "https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants"
+    },
+    {
+      "title": "OpenStax Biology 2e · Features Used to Classify Animals",
+      "url": "https://openstax.org/books/biology-2e/pages/27-2-features-used-to-classify-animals"
+    },
+    {
+      "title": "OpenStax Biology 2e · Chordates",
+      "url": "https://openstax.org/books/biology-2e/pages/29-1-chordates"
     }
   ],
   "cards": [
@@ -30,6 +58,231 @@
       "section": "bio",
       "category": "BIO-2",
       "topic": "Fungi"
+    },
+    {
+      "id": "div-viruses-1",
+      "front": "What is every virus particle made of?",
+      "back": "A genome of DNA or RNA inside a protein capsid. Some also have a lipid envelope taken from a host membrane. There are no ribosomes and no metabolism, so a virus multiplies only inside a host cell.",
+      "section": "bio",
+      "category": "BIO-2",
+      "topic": "Viruses"
+    },
+    {
+      "id": "div-viruses-2",
+      "front": "Lytic versus lysogenic cycle",
+      "back": "Lytic: the virus makes new particles and bursts the cell. Lysogenic: the viral DNA joins the host chromosome as a prophage and is copied with it, until stress sends it into the lytic cycle.",
+      "section": "bio",
+      "category": "BIO-2",
+      "topic": "Viruses"
+    },
+    {
+      "id": "div-viruses-3",
+      "front": "Virus, viroid and prion",
+      "back": "Virus: nucleic acid in a protein coat. Viroid: a small bare RNA that infects plants. Prion: a misfolded protein with no nucleic acid.",
+      "section": "bio",
+      "category": "BIO-2",
+      "topic": "Viruses"
+    },
+    {
+      "id": "div-bacteria-1",
+      "front": "Gram-positive versus Gram-negative",
+      "back": "Positive: thick peptidoglycan, no outer membrane, stains purple. Negative: thin peptidoglycan plus an outer membrane with lipopolysaccharide, stains pink.",
+      "section": "bio",
+      "category": "BIO-2",
+      "topic": "Eubacteria",
+      "tag": "cheat-sheet"
+    },
+    {
+      "id": "div-bacteria-2",
+      "front": "Three ways bacteria gain new DNA",
+      "back": "Transformation: takes up loose DNA. Transduction: a bacteriophage carries it in. Conjugation: passed directly from another cell, often as a plasmid.",
+      "section": "bio",
+      "category": "BIO-2",
+      "topic": "Eubacteria"
+    },
+    {
+      "id": "div-bacteria-3",
+      "front": "Binary fission versus endospore",
+      "back": "Fission is asexual reproduction: one cell copies its chromosome and splits into two. An endospore is a tough resting form that survives heat and drying; it adds no new cells.",
+      "section": "bio",
+      "category": "BIO-2",
+      "topic": "Eubacteria"
+    },
+    {
+      "id": "div-bacteria-4",
+      "front": "Obligate aerobe, obligate anaerobe, facultative anaerobe",
+      "back": "Obligate aerobe: must have oxygen. Obligate anaerobe: harmed by oxygen. Facultative anaerobe: uses oxygen when present and lives without it when it is absent.",
+      "section": "bio",
+      "category": "BIO-2",
+      "topic": "Eubacteria"
+    },
+    {
+      "id": "div-archaea-1",
+      "front": "How do archaea differ from bacteria?",
+      "back": "Membrane lipids have ether linkages, walls have no peptidoglycan, and their RNA polymerase and ribosomal proteins resemble those of eukaryotes.",
+      "section": "bio",
+      "category": "BIO-2",
+      "topic": "Archaebacteria"
+    },
+    {
+      "id": "div-archaea-2",
+      "front": "Three archaeal lifestyles to recognize",
+      "back": "Methanogens make methane without oxygen, halophiles live in very salty water, and thermophiles live in extreme heat. Many others live in ordinary soil and ocean water.",
+      "section": "bio",
+      "category": "BIO-2",
+      "topic": "Archaebacteria"
+    },
+    {
+      "id": "div-plants-1",
+      "front": "The four plant groups and what each one added",
+      "back": "Bryophytes (mosses): life on land, no vascular tissue. Ferns: xylem and phloem. Gymnosperms: seeds and pollen. Angiosperms: flowers and fruit.",
+      "section": "bio",
+      "category": "BIO-2",
+      "topic": "Plantae"
+    },
+    {
+      "id": "div-plants-2",
+      "front": "Alternation of generations",
+      "back": "A haploid gametophyte makes gametes by mitosis. Fertilization gives a diploid sporophyte, which makes haploid spores by meiosis. The spores grow into new gametophytes.",
+      "section": "bio",
+      "category": "BIO-2",
+      "topic": "Plantae"
+    },
+    {
+      "id": "div-plants-3",
+      "front": "Which generation is dominant in mosses, and which in ferns and seed plants?",
+      "back": "Mosses: the haploid gametophyte. Ferns, gymnosperms and angiosperms: the diploid sporophyte.",
+      "section": "bio",
+      "category": "BIO-2",
+      "topic": "Plantae"
+    },
+    {
+      "id": "div-plants-4",
+      "front": "Double fertilization in flowering plants",
+      "back": "One sperm joins the egg to make the diploid zygote. A second joins two polar nuclei to make the triploid endosperm, which feeds the embryo.",
+      "section": "bio",
+      "category": "BIO-2",
+      "topic": "Plantae"
+    },
+    {
+      "id": "div-plants-5",
+      "front": "Xylem versus phloem",
+      "back": "Xylem: water and minerals, upward, through cells that are dead at maturity. Phloem: sugar from source to sink, in either direction, through living sieve-tube elements with companion cells.",
+      "section": "bio",
+      "category": "BIO-2",
+      "topic": "Plantae"
+    },
+    {
+      "id": "div-plants-6",
+      "front": "What pulls water up a tree?",
+      "back": "Transpiration. Water evaporating from the leaves pulls a continuous column up the xylem, held together by cohesion between water molecules.",
+      "section": "bio",
+      "category": "BIO-2",
+      "topic": "Plantae"
+    },
+    {
+      "id": "div-plants-7",
+      "front": "What opens and closes a stoma?",
+      "back": "Guard cells take in potassium ions, water follows, and the swollen cells open the pore. When they lose water the pore closes. Abscisic acid signals closure in drought.",
+      "section": "bio",
+      "category": "BIO-2",
+      "topic": "Plantae"
+    },
+    {
+      "id": "div-plants-8",
+      "front": "Five plant hormones in one line each",
+      "back": "Auxin: cell elongation and bending toward light. Gibberellins: stem growth and germination. Cytokinins: cell division. Ethylene: fruit ripening. Abscisic acid: dormancy and closing stomata.",
+      "section": "bio",
+      "category": "BIO-2",
+      "topic": "Plantae"
+    },
+    {
+      "id": "div-plants-9",
+      "front": "Monocot versus eudicot",
+      "back": "Monocot: one cotyledon, parallel veins, scattered vascular bundles, flower parts in threes. Eudicot: two cotyledons, netted veins, bundles in a ring, flower parts in fours or fives.",
+      "section": "bio",
+      "category": "BIO-2",
+      "topic": "Plantae"
+    },
+    {
+      "id": "div-plants-10",
+      "front": "Apical versus lateral meristem",
+      "back": "Apical meristems at root and shoot tips add length (primary growth). Lateral meristems add width (secondary growth), including wood.",
+      "section": "bio",
+      "category": "BIO-2",
+      "topic": "Plantae"
+    },
+    {
+      "id": "div-animals-1",
+      "front": "Four questions that sort the animal phyla",
+      "back": "True tissues? Which symmetry? Two germ layers or three? What kind of body cavity?",
+      "section": "bio",
+      "category": "BIO-2",
+      "topic": "Animalia"
+    },
+    {
+      "id": "div-animals-2",
+      "front": "Acoelomate, pseudocoelomate, coelomate",
+      "back": "Acoelomate: no body cavity (flatworms). Pseudocoelomate: a cavity only partly lined by mesoderm (roundworms). Coelomate: a cavity fully lined by mesoderm (annelids, mollusks, arthropods, echinoderms, chordates).",
+      "section": "bio",
+      "category": "BIO-2",
+      "topic": "Animalia"
+    },
+    {
+      "id": "div-animals-3",
+      "front": "Protostome versus deuterostome",
+      "back": "Protostome: the blastopore becomes the mouth; typically spiral, determinate cleavage. Deuterostome (echinoderms and chordates): it becomes the anus; radial, indeterminate cleavage.",
+      "section": "bio",
+      "category": "BIO-2",
+      "topic": "Animalia"
+    },
+    {
+      "id": "div-animals-4",
+      "front": "Sponges and cnidarians: one line each",
+      "back": "Sponges: no true tissues, filter food from water. Cnidarians (jellyfish, corals): two germ layers, radial symmetry, stinging cells, one opening for food and waste.",
+      "section": "bio",
+      "category": "BIO-2",
+      "topic": "Animalia"
+    },
+    {
+      "id": "div-animals-5",
+      "front": "Flatworm, roundworm, segmented worm",
+      "back": "Flatworm: no body cavity, one gut opening. Roundworm: pseudocoelom, complete gut, no segments. Annelid: true coelom, segments, closed circulation.",
+      "section": "bio",
+      "category": "BIO-2",
+      "topic": "Animalia"
+    },
+    {
+      "id": "div-animals-6",
+      "front": "Arthropods and mollusks: what identifies them?",
+      "back": "Arthropods: jointed appendages and a chitin exoskeleton that is molted. Mollusks: muscular foot, visceral mass and mantle, which often makes a shell.",
+      "section": "bio",
+      "category": "BIO-2",
+      "topic": "Animalia"
+    },
+    {
+      "id": "div-animals-7",
+      "front": "Features every chordate has at some stage",
+      "back": "Notochord, dorsal hollow nerve cord, pharyngeal slits and a tail that extends past the anus.",
+      "section": "bio",
+      "category": "BIO-2",
+      "topic": "Animalia"
+    },
+    {
+      "id": "div-animals-8",
+      "front": "Why was the amniotic egg important?",
+      "back": "Its membranes surround the embryo with fluid and allow gas exchange, so reptiles, birds and mammals do not need open water to reproduce.",
+      "section": "bio",
+      "category": "BIO-2",
+      "topic": "Animalia"
+    },
+    {
+      "id": "div-animals-9",
+      "front": "Heart chambers across the vertebrates",
+      "back": "Fishes: two. Amphibians: three. Most reptiles: three. Crocodilians, birds and mammals: four. In birds and mammals this keeps oxygen-rich and oxygen-poor blood fully apart.",
+      "section": "bio",
+      "category": "BIO-2",
+      "topic": "Integrated relationships"
     }
   ]
 }

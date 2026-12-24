@@ -79,7 +79,7 @@ while (run('anat.idx < anat.queue.length')) {
 }
 const time = run('anat.completedAt');
 assert.ok(time);
-assert.equal(run('ANAT_STORE.thorax.find'), 6);
+assert.equal(run('ANAT_STORE.thorax.find'), 5);
 run('finishAnat()');
 assert.equal(run('anat.completedAt'), time);
 run('startAnat("thorax","find",true)');

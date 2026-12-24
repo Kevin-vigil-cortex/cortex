@@ -36,10 +36,10 @@ const DAT = window.DAT;
 // listed by datDataNotice, and retried on the next loadDAT() call.
 const DAT_DATA_VERSIONS = [
   'dat-outline.json?v=1',
-  'dat-course-bio-cell.json?v=1',
-  'dat-course-bio-diversity.json?v=1',
-  'dat-course-bio-systems.json?v=1',
-  'dat-course-bio-genetics.json?v=1',
+  'dat-course-bio-cell.json?v=2',
+  'dat-course-bio-diversity.json?v=2',
+  'dat-course-bio-systems.json?v=2',
+  'dat-course-bio-genetics.json?v=2',
   'dat-course-gc-matter.json?v=1',
   'dat-course-gc-reactions.json?v=1',
   'dat-course-gc-structure.json?v=1',
@@ -47,15 +47,15 @@ const DAT_DATA_VERSIONS = [
   'dat-course-oc-acidbase.json?v=1',
   'dat-course-oc-mechanisms.json?v=2',
   'dat-course-oc-synthesis.json?v=1',
-  'dat-course-qr-math.json?v=1',
+  'dat-course-qr-math.json?v=2',
   'dat-course-qr-applied.json?v=1',
   'dat-course-rc.json?v=2',
   'dat-course-pat-2d.json?v=2',
   'dat-course-pat-3d.json?v=1',
-  'dat-cards-bio-cell.json?v=1',
-  'dat-cards-bio-diversity.json?v=1',
-  'dat-cards-bio-systems.json?v=1',
-  'dat-cards-bio-genetics.json?v=1',
+  'dat-cards-bio-cell.json?v=2',
+  'dat-cards-bio-diversity.json?v=2',
+  'dat-cards-bio-systems.json?v=2',
+  'dat-cards-bio-genetics.json?v=2',
   'dat-cards-gc-matter.json?v=1',
   'dat-cards-gc-reactions.json?v=1',
   'dat-cards-gc-structure.json?v=1',
@@ -276,14 +276,21 @@ window.addEventListener('study-storage-recovered', () => {
   DAT.saveFailed = false;
   const status = document.querySelector('#dat-save-status');
   if (status) status.textContent = 'Your work is saved in this browser. Signed-in sync follows your account settings.';
+  const lesson = document.querySelector('#dat-course-status');
+  if (lesson) lesson.textContent = 'Saved on this device.';
   for (const timer of datPausedTimers) if (!timer.selector || document.querySelector(timer.selector)) timer.resume();
   datPausedTimers = [];
 });
 
 /* ---------- views ---------- */
+// The catalog status after a separator, or nothing while the course is open.
+function datStatus(separator) {
+  const status = CortexAcademy.status(datTrack());
+  return status ? separator + esc(status) : '';
+}
 function datNotBuilt(view) {
   const main = el(`<main class="panel dat-notice">
-    <span class="label">DAT &middot; ${esc(CortexAcademy.status(datTrack()))}</span>
+    <span class="label">DAT${datStatus(' &middot; ')}</span>
     <h1>This part of the DAT track is not built yet.</h1>
     <p class="sub">${view ? `The view <code>${esc(view)}</code> is registered but its module has not shipped.` : 'The requested page is not part of the DAT track.'} Nothing you saved has changed.</p>
     <div class="endbtns"><a class="btn btn-solid" id="dat-back" data-dat-go href="${esc(datUrl())}">Back to DAT preparation</a></div>
@@ -299,15 +306,13 @@ const DAT_SECTION_TARGETS = {
   qr: { view: 'qr' },
 };
 const DAT_TOOL_LINKS = [
+  ['course', 'Lessons'],
+  ['coverage', 'Coverage map'],
   ['mistakes', 'Mistake log'],
   ['plan', 'Schedule'],
   ['progress', 'Progress'],
 ];
-const DAT_TOOL_SOON = [
-  ['course', 'Lessons'],
-  ['coverage', 'Coverage map'],
-  ['rehearsal', 'Full-length rehearsal'],
-];
+const DAT_TOOL_SOON = [['rehearsal', 'Full-length rehearsal']];
 function datRenderLanding() {
   const track = datTrack(),
     outline = DAT.outline;
@@ -323,11 +328,11 @@ function datRenderLanding() {
   const main = el(`<main class="course-page dat-landing">
     <header class="course-hero"><div>
       <span class="course-eyebrow">CORTEX / DAT</span>
-      <h1>${esc(track.name)} <span class="academy-status">${esc(CortexAcademy.status(track))}</span></h1>
+      <h1>${esc(track.name)}${CortexAcademy.status(track) ? ` <span class="academy-status">${esc(CortexAcademy.status(track))}</span>` : ''}</h1>
       <p>${esc(track.description)}</p>
       <div class="course-actions"><a class="btn btn-solid" id="dat-start" data-dat-go href="${esc(datUrl({ view: 'drill', section: 'mixed', n: 15 }))}">Start a 15-minute drill →</a></div>
     </div>
-      <div class="course-hero-index"><span>THE DAT TRACK</span><strong>${items}<span>practice items</span></strong><div>${lessons ? `${lessons} lesson units drafted · ` : ''}${outline ? Object.keys(outline.sections).length : 0} sections<br>${rcQuestions ? `${rcQuestions} reading-comprehension questions<br>` : ''}${window.DatPatCore ? window.DatPatCore.BUILT.length : 0} perceptual-ability generators<br>${outline ? outline.concepts.reduce((n, c) => n + c.categories.length, 0) : 0} outline categories</div></div></header>
+      <div class="course-hero-index"><span>THE DAT TRACK</span><strong>${items}<span>practice items</span></strong><div>${lessons ? `${lessons} lessons · ` : ''}${outline ? Object.keys(outline.sections).length : 0} sections<br>${rcQuestions ? `${rcQuestions} reading-comprehension questions<br>` : ''}${window.DatPatCore ? window.DatPatCore.BUILT.length : 0} perceptual-ability generators<br>${outline ? outline.concepts.reduce((n, c) => n + c.categories.length, 0) : 0} outline categories</div></div></header>
     ${
       outline
         ? `<section class="dat-format" aria-labelledby="dat-format-title"><h2 id="dat-format-title">Test-day format</h2>

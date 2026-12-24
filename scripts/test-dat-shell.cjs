@@ -138,13 +138,13 @@ test('the landing renders from the outline with the availability tag, format tab
     'every registered non-pending data file exists on disk'
   );
   assert.equal(h.run('DAT.loaded'), true);
-  assert.equal(h.run('DAT.course.units.length'), 6, 'six seed units merged');
+  assert.equal(h.run('DAT.course.units.length'), require('./dat-data.cjs').course.units.length, 'every lesson merged');
   assert.ok(h.run('DAT.questions.length') >= 20, 'at least the twenty seed items merged');
   assert.equal(h.run('DAT.course.chapters.length'), 16);
   assert.ok(h.run('DAT.cards.length') >= 12, 'at least the seed cards merged');
   assert.equal(h.find('header').dataset.active, 'dat');
   assert.match(h.text('main.dat-landing h1'), /^DAT preparation/);
-  assert.equal(h.text('main h1 .academy-status'), 'Beta');
+  assert.equal(h.find('main h1 .academy-status'), null, 'an open course carries no label');
   assert.equal(h.w.document.querySelectorAll('.dat-format-table tbody tr').length, 5);
   assert.match(h.text('.dat-format-table'), /Survey of the Natural Sciences.*100.*90/s);
   const cards = [...h.w.document.querySelectorAll('.dat-section-card')].map(c => c.dataset.datSection);
@@ -154,12 +154,14 @@ test('the landing renders from the outline with the availability tag, format tab
     new RegExp(h.run('DAT.questions.length') + '\\s*practice items'),
     'the landing counts the merged bank, not a fixed seed total'
   );
-  assert.match(h.text('.course-hero-index'), /6 lesson units drafted/);
+  assert.match(h.text('.course-hero-index'), new RegExp(h.run('DAT.course.units.length') + ' lessons'));
   assert.match(h.text('.dat-tools'), /Mistake log/);
-  assert.match(h.text('.dat-tools'), /Lessons\s+Soon.*Coverage map\s+Soon.*Full-length rehearsal\s+Soon/s);
+  assert.match(h.text('.dat-tools'), /Full-length rehearsal\s+Soon/);
   assert.ok(h.find('.dat-tools a[href*="view=plan"]'), 'the schedule is a link once the planner exists');
   assert.ok(h.find('.dat-tools a[href*="view=progress"]'), 'progress is a link once the score layer exists');
-  assert.equal(h.find('.dat-tools a[href*="view=course"]'), null, 'unbuilt tools are not links');
+  assert.ok(h.find('.dat-tools a[href*="view=course"]'), 'lessons are a link once the lesson module exists');
+  assert.ok(h.find('.dat-tools a[href*="view=coverage"]'), 'so is the coverage map');
+  assert.equal(h.find('.dat-tools a[href*="view=rehearsal"]'), null, 'unbuilt tools are not links');
   assert.equal(h.find('#dat-data-retry'), null);
   // A second render uses the cached data.
   const fetched = h.fetches.length;
@@ -178,7 +180,7 @@ test('the CTA and section cards navigate inside the track and unbuilt views show
   assert.equal(h.w.location.pathname + h.w.location.search, '/dat?view=drill&section=mixed&n=15');
   assert.match(h.text('main.dat-notice h1'), /not built yet/);
   assert.match(h.text('main.dat-notice'), /drill/);
-  assert.equal(h.text('main.dat-notice .label'), 'DAT · Beta');
+  assert.equal(h.text('main.dat-notice .label'), 'DAT');
   h.find('#dat-back').click();
   await new Promise(r => setTimeout(r, 0));
   assert.equal(h.w.location.pathname + h.w.location.search, '/dat');
