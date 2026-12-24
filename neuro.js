@@ -3859,10 +3859,21 @@ function neuroUnitFinish() {
   const nextModule = next ? neuroModuleOf(next) : null;
   const newModule = !!nextModule && nextModule.id !== neuroModuleOf(step)?.id;
   const opened = index >= 0 ? neuroOpened(steps[index]) : [];
+  // The last unit ends the course, but only for somebody who has done all the others.
+  const path = index >= 0 && !next ? pathProgress() : null,
+    left = path?.next ? path.total - path.done : 0,
+    ending = path && !path.next ? NEURO.data?.opening?.ending : null,
+    after = ending && !opened.length ? neuroAfterPath() : null;
   const node =
     el(`<section class="neuro-stage nx-stage nx-s-done"><span class="nx-done-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22.5"/><path d="M14.5 24.5l6.5 6.5 12.5-13.5"/></svg></span>
-    <h2>Unit ${index + 1 || step.order} complete</h2>
+    ${
+      ending
+        ? `<h2>${esc(ending.title)}</h2>
+    ${neuroParas(ending.text, 'nx-done-end')}`
+        : `<h2>Unit ${index + 1 || step.order} complete</h2>`
+    }
     <p class="nx-done-take">${esc(step.oneLineMaster)}</p>
+    ${left ? `<p class="nx-done-score">This is the last unit. ${neuroCount(left)} ${left === 1 ? 'unit before it is' : 'units before it are'} still open.</p>` : ''}
     <p class="nx-done-score">${correct}/${checks.length} quick checks correct on the first attempt. Your original responses remain saved.</p>
     <details class="nx-review"><summary>Review saved writing and checks</summary>
     ${(unit?.activeRecallPrompts || []).map((prompt, i) => `<div class="neuro-block"><p><b>${esc(prompt.prompt)}</b></p><p>Your answer: ${esc(record.recall[i]?.draft || '(No written answer)')}</p><p>Model: ${esc(prompt.answer)}</p>${record.recall[i]?.hintAt ? '<p>Hint used</p>' : ''}</div>`).join('')}
@@ -3870,7 +3881,7 @@ function neuroUnitFinish() {
     ${sim ? `<div class="neuro-block"><h3>${esc(sim.title)}</h3><p>${esc(sim.scenario)}</p><p>${esc(sim.signalDescription)}</p>${neuroSeriesMarkup(sim.series)}<p><b>${esc(sim.decisionQuestion)}</b></p><p>First answer: ${esc(sim.choices[record.answers.simulation?.chosen]?.label || '(No answer)')}</p><p>Model answer: ${esc(sim.choices[sim.bestAnswerIndex]?.label || '')}</p><p>${esc(sim.choices[sim.bestAnswerIndex]?.rationale || '')}</p></div>` : ''}
     <div class="neuro-block"><p><b>Debrief:</b> ${esc(record.debrief || '(No written debrief)')}</p><p>Coding evidence: ${esc(record.codeWork ? neuroCodeEvidenceLabel(record.codeWork) : 'No code exercise in this unit')}${record.codeWork?.support?.solutionAt ? ' · solution consulted' : ''}</p></div></details>
     ${neuroUnitRewritten(record) ? '<p class="nx-done-score">This unit has been rewritten since you finished it. You can read the new lesson, or work through the new version from the start. Your earlier answers stay saved either way.</p>' : ''}
-    <div class="endbtns">${next ? `<button class="btn btn-solid" id="neuro-next-unit">${newModule ? `Next: Module ${nextModule.index} &middot; ${esc(nextModule.title)}` : 'Next unit'}</button>` : ''}<button class="btn" id="neuro-unit-reread">Reread the lesson</button>${neuroUnitRewritten(record) ? '<button class="btn" id="neuro-unit-again">Work through the new version</button>' : ''}<button class="btn" id="neuro-unit-hub">Course hub</button></div>
+    <div class="endbtns">${next ? `<button class="btn btn-solid" id="neuro-next-unit">${newModule ? `Next: Module ${nextModule.index} &middot; ${esc(nextModule.title)}` : 'Next unit'}</button>` : ''}${left ? `<button class="btn btn-solid" id="neuro-open-unit">Continue &middot; Unit ${neuroUnitNumber(path.next)}</button>` : ''}${after ? `<button class="btn btn-solid" id="neuro-after-path">${esc(after.label)}</button>` : ''}${ending ? '<button class="btn" id="neuro-opening">Read the opening again</button>' : ''}<button class="btn" id="neuro-unit-reread">Reread the lesson</button>${neuroUnitRewritten(record) ? '<button class="btn" id="neuro-unit-again">Work through the new version</button>' : ''}<button class="btn" id="neuro-unit-hub">Course hub</button></div>
     ${opened.length ? `<div class="nx-next">${opened.map((card, i) => `<button type="button" class="nx-next-card" data-opened="${i}"><span class="nx-next-tag">${esc(card.tag)}</span><b>${esc(card.title)}</b><span>${esc(card.text)}</span></button>`).join('')}</div>` : ''}</section>`);
   node.querySelectorAll('[data-opened]').forEach(button => (button.onclick = opened[button.dataset.opened].go));
   node.querySelector('#neuro-unit-reread').onclick = () => {
@@ -3885,6 +3896,9 @@ function neuroUnitFinish() {
     };
   const nextButton = node.querySelector('#neuro-next-unit');
   if (nextButton) nextButton.onclick = () => (newModule ? renderNeuroModule(nextModule.id) : renderNeuroUnit(next.id));
+  node.querySelector('#neuro-open-unit')?.addEventListener('click', () => renderNeuroUnit(path.next.id));
+  node.querySelector('#neuro-after-path')?.addEventListener('click', () => after.go());
+  node.querySelector('#neuro-opening')?.addEventListener('click', renderNeuroPrimer);
   node.querySelector('#neuro-unit-hub').onclick = () => renderNeuroEngineering();
   document.getElementById('neunitstages').appendChild(node);
   neuroUnitArrive(node, 'complete');

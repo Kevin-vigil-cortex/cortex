@@ -1006,7 +1006,7 @@ function neuroBenchNeuron(spec) {
         ['Spikes in this window', String(fired), fired ? 'good' : ''],
         ['Settles at', fired ? 'does not settle' : `${num(result.settle)} mV`],
         ['First spike after', fired ? `${num(result.spikes[0] * spec.dt)} ms` : 'no spike'],
-        ['Steady rate', result.gap ? `${num(Math.round(1000 / result.gap))} Hz` : 'none'],
+        ['Steady rate', result.gap ? `${num(Math.round(1000 / result.gap))} spikes/s` : 'none'],
       ];
     },
     table: (state, result) => ({

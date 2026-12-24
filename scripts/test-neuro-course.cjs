@@ -563,6 +563,42 @@ test('the last stage of a module opens the next thing worth doing', async () => 
   assert.equal(unlocked(requires.slice(1)), false);
 });
 
+test('the last unit closes the course, or names the units that are still open', async () => {
+  const data = course(d => {
+      d.opening.ending = { title: 'The circle is closed', text: 'You began with a question.\n\nAnswer it now.' };
+    }),
+    ids = data.learningPaths[0].steps.map(step => step.id);
+  const ended = async (done, change = '') => {
+    const page = await opened('/neuro', { data });
+    page.run(`(() => { const step = neuroPath().steps.at(-1), record = neuroUnitRecord(step);
+      record.stageIdx = neuroStageKeys(record.content).length; record.completedAt = 1;
+      NEURO_PROG.pathDone = ${JSON.stringify(done)}; ${change}; saveNeuroProg(); renderNeuroUnit(step.id); })()`);
+    return page;
+  };
+  const buttons = page => page.all('.nx-s-done .endbtns button').map(squash);
+  const page = await ended(ids);
+  assert.equal(squash(page.find('.nx-s-done > h2')), 'The circle is closed');
+  assert.deepEqual(page.all('.nx-done-end').map(squash), ['You began with a question.', 'Answer it now.']);
+  assert.ok(page.all('.nx-next-card').length, 'The project and the checkpoint of the last module wait below');
+  assert.ok(!page.find('#neuro-after-path'), 'so no button repeats them');
+  page.find('#neuro-opening').click();
+  assert.equal(squash(page.find('h1')), 'Why listen to a brain?');
+  // Without cards of its own the page still leads on.
+  const free = await ended(
+    ids,
+    `NEURO.milestones.milestones.forEach(ms => { ms.requires = ms.requires.slice(0, 1); }); neuroOpened = () => []`
+  );
+  assert.match(squash(free.find('#neuro-after-path')), /^Next project: /);
+  // Somebody who took the units out of order is led back, and the course does not say it is over.
+  const early = await ended(ids.filter((_, i) => i !== 3 && i !== 5));
+  assert.equal(squash(early.find('.nx-s-done > h2')), `Unit ${ids.length} complete`);
+  assert.match(squash(early.find('.nx-s-done')), /This is the last unit\. Two units before it are still open\./);
+  assert.ok(buttons(early).includes('Continue · Unit 4') && !early.find('#neuro-opening'));
+  early.find('#neuro-open-unit').click();
+  assert.equal(new URLSearchParams(early.w.location.search).get('unit'), ids[3]);
+  assert.match(squash((await ended(ids.slice(1))).find('.nx-s-done')), /One unit before it is still open\./);
+});
+
 test('a checkpoint result from the time of six questions keeps its own total', async () => {
   const id = LIVE.learningPaths[0].modules[0].id;
   const saved = await opened('/neuro').then(page => {
@@ -671,6 +707,9 @@ test('Python errors arrive as the student’s own line, the message and one plai
     advice({ expected: '[[4, 5, 1], [5, 5, 0]]', actual: '[[4.0, 5.0, 1.0], [5.0, 5.0, 2.0]]' }),
     /position 1, counted from 0: your list has \[5\.0, 5\.0, 2\.0\] there, and it should be \[5, 5, 0\]/
   );
+  // An empty result says nothing about what its entries should look like.
+  assert.match(advice({ expected: '[]', actual: '[[1, 2]]' }), /^Your list has 1 entry, and it should have 0/);
+  assert.match(advice({ expected: '[1, 2]', actual: '[[1, 2]]' }), /a list inside your list/);
   assert.match(advice({ expected: '-1.6', actual: '1.6' }), /subtraction, or at the line that should turn the sign/);
   assert.match(
     advice({ expected: "{'counts': [2]}", actual: "{'counts': [2], 'sound': 0}" }),

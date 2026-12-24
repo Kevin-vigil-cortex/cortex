@@ -627,7 +627,7 @@ function neuroCaseAdvice(item, draft = '', lesson = null, index = 0) {
   const slip = neuroSilentSlip(code, model);
   if (slip) return slip;
   if (kind(want) === 'list') {
-    if (got.startsWith('[[') && !want.startsWith('[['))
+    if (got.startsWith('[[') && want !== '[]' && !want.startsWith('[['))
       return 'There is a list inside your list. + joins two lists, and append adds a single value.';
     const have = neuroPyParts(got),
       need = neuroPyParts(want);

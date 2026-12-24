@@ -555,6 +555,7 @@ def build():
         'Then add the third answer you know from the capstone unit. Work out the score of every test trial. If it lies inside the margin or '
         'exactly on its edge, the evidence is too weak, and the prediction becomes 0. A prediction of -1 or +1 is the new target of the '
         'cursor for hold_steps steps. After a 0 the old target stays for hold_steps steps. The cursor may finish its old move, but it does not start a new one. '
+        '(In the capstone unit it stood still at once. For a cursor both are safe. A wheelchair would have to stop.) '
         'Let the cursor follow, and return every result on the way.',
         ['Refuse a hold_steps below 1, and trials that do not have two channels.',
          'Turn every trial into two event counts: remove the drift, then detect the dips.',

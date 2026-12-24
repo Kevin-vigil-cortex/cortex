@@ -6331,7 +6331,7 @@ main.nx-bench > :is(.connect-context, .connect-return) { max-width: 1180px; marg
   list-style: none;
 }
 .nx-bench details:not(.neuro-sandbox-more) > summary::-webkit-details-marker { display: none; }
-.nx-bench details:not(.neuro-sandbox-more) > summary::before { content: "+"; flex: 0 0 12px; color: var(--nx-mint); font-family: var(--nx-mono); font-weight: 500; }
+.nx-bench details:not(.neuro-sandbox-more) > summary::before { content: "+"; flex: none; width: 12px; color: var(--nx-mint); font-family: var(--nx-mono); font-weight: 500; }
 .nx-bench details:not(.neuro-sandbox-more)[open] > summary::before { content: "\2212"; }
 .nx-bench details:not(.neuro-sandbox-more) > summary:hover { color: var(--nx-mint); }
 .nx-bench details > :is(p, ul) { max-width: 66ch; margin: 10px 0 0; color: var(--nx-sub); font-size: 14.5px; line-height: 1.6; }
@@ -6730,6 +6730,7 @@ main.nx-bench > :is(.connect-context, .connect-return) { max-width: 1180px; marg
 .nx-done-mark path { stroke-dasharray: 30; stroke-dashoffset: 0; }
 #app .nx-bench .nx-s-done > h2 { margin: 20px 0 0; color: var(--nx-text); font-family: var(--serif); font-size: clamp(40px, 5vw, 66px); font-weight: 500; line-height: 1; letter-spacing: -.012em; }
 .nx-s-done > .nx-done-take { margin-top: 18px; }
+.nx-done-end { max-width: 60ch; margin: 18px 0 0; color: var(--nx-text); font-size: 18px; line-height: 1.65; }
 .nx-done-score { max-width: 62ch; margin: 16px 0 0; color: var(--nx-sub); font-size: 16px; line-height: 1.6; }
 .nx-review { max-width: 860px; margin-top: 26px; }
 .nx-bench .nx-review > .neuro-block { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--nx-line); }
