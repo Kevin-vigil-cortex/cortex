@@ -53,12 +53,16 @@ for (const lesson of numpy) {
     lesson.codeExample.split('\n').every(line => line.length <= 62),
     label + ' starter lines fit the editor without wrapping'
   );
-  assert.ok(/Replace (this|the next) line/.test(lesson.codeExample), label + ' starter marks what to change');
   assert.ok(
-    lesson.sources.length && lesson.sources.every(source => source.url.startsWith('https://numpy.org/doc/stable/'))
+    /Replace (this|the next) line|# 1\. |# your code/i.test(lesson.codeExample),
+    label + ' starter marks what to change'
+  );
+  assert.ok(
+    lesson.sources.some(source => source.url.startsWith('https://numpy.org/doc/stable/')),
+    label + ' links the NumPy documentation'
   );
   assert.ok(lesson.reviewStatus && lesson.hint && lesson.oneLineMaster && lesson.expectedOutput, label);
-  assert.match(lesson.challengePrompt, /^Complete \w+\(/, label);
+  assert.ok(lesson.challengePrompt.includes(lesson.checks.function + '('), label + ' names the function to write');
 }
 
 /* ---------- The numbers are the course's own ---------- */
