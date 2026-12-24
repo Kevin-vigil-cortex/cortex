@@ -25,6 +25,11 @@ self.onmessage = async event => {
     sinceOutput += text.length;
     if (sinceOutput >= 4096 || stdout.length + stderr.length === text.length) output();
   };
+  // A download that breaks off inside the loader never reaches the catch below. Without this the page
+  // would wait for the whole load limit.
+  self.onunhandledrejection = event => {
+    if (!started) send({ type: 'result', ok: false, reason: 'runtime', stdout, stderr: String(event.reason) });
+  };
   try {
     importScripts(PYODIDE_CDN + 'pyodide.js');
     send({ type: 'status', text: 'Initializing Python…' });
@@ -32,6 +37,9 @@ self.onmessage = async event => {
     if (packages.length) {
       send({ type: 'status', text: 'Loading exercise packages…' });
       await pyodide.loadPackage(packages);
+      // loadPackage only logs a failed download, and the student's import line would get the blame.
+      const missing = packages.filter(name => !pyodide.loadedPackages[name]);
+      if (missing.length) throw new Error(`The download of ${missing.join(' and ')} did not finish.`);
     }
     pyodide.setStdout({ batched: write('stdout') });
     pyodide.setStderr({ batched: write('stderr') });

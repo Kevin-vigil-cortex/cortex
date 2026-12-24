@@ -2498,16 +2498,21 @@ function neuroStatsSnapshot() {
   }).length;
   const msLegacy = knownProjects.filter(id => prog.milestones?.[id]?.passed).length;
   // Exercises and labs count whether they were done inside a unit or from the practice lists.
-  const units = Object.values(prog.units || {}).filter(unit => unit?.content);
+  // A rewritten unit that was started again keeps the first pass in `before`, and that work still counts.
+  const units = [];
+  for (let unit of Object.values(prog.units || {})) for (; unit?.content; unit = unit.before) units.push(unit);
   const codeDone = new Set([
     ...Object.keys(prog.code || {}).filter(id => prog.code[id] === true || prog.code[id]?.latest?.passed),
     ...units.filter(unit => unit.codeWork?.attempts?.some(item => item?.passed)).map(unit => unit.content.code?.id),
   ]).size;
-  const simDone = new Set([
-    ...Object.keys(prog.sims || {}).filter(id => prog.sims[id]?.ok),
-    ...Object.keys(prog.simWork || {}).filter(id => prog.simWork[id]?.completedAt),
-    ...units.filter(unit => unit.completedAt && unit.content.sim).map(unit => unit.content.sim.id),
-  ]).size;
+  // Labs named unit-… existed only inside a unit and are not in the list that the total counts.
+  const simDone = new Set(
+    [
+      ...Object.keys(prog.sims || {}).filter(id => prog.sims[id]?.ok),
+      ...Object.keys(prog.simWork || {}).filter(id => prog.simWork[id]?.completedAt),
+      ...units.filter(unit => unit.completedAt && unit.content.sim).map(unit => unit.content.sim.id),
+    ].filter(id => !id.startsWith('unit-'))
+  ).size;
   const quizDone = Object.keys(prog.topicQuiz || {}).length;
   const has = pathDone > 0 || quizDone > 0 || codeDone > 0 || simDone > 0 || msPassed > 0 || msLegacy > 0;
   return {

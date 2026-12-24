@@ -330,6 +330,42 @@ test('finished stages open again, the address names them, and nothing is lost', 
   assert.ok(ahead.find('.nx-s-recall'), 'A stage that is not done yet cannot be jumped to');
 });
 
+test('an address nobody knows opens the course page and leaves no trap for the Back button', async () => {
+  for (const query of [
+    'unit=gone',
+    'code=constructor',
+    'sim=__proto__',
+    'topic=toString',
+    'subject=gone',
+    'module=gone',
+    'checkpoint=gone',
+    'view=gone',
+    `unit=${FIRST}&view=gone`,
+  ]) {
+    const page = await opened(`/neuro?${query}`);
+    assert.ok(page.find('#ne-path'), query);
+    assert.equal(page.w.location.search, '', query);
+    assert.equal(page.w.history.length, 1, `${query} adds no step to go back through`);
+    assert.deepEqual(page.errors, []);
+  }
+  const known = LIVE.neuroCodeLessons[0].id;
+  assert.ok(
+    (await opened(`/neuro?code=${known}&utm_source=mail`)).find('#neuro-code-editor'),
+    'Other parameters are fine'
+  );
+  // Work on an exercise that has left the course still opens.
+  const page = await opened(`/neuro?code=${known}`);
+  page.run('saveNeuroProg()');
+  const kept = page.saved();
+  assert.ok(kept.code[known]);
+  const smaller = course(data => {
+    data.neuroCodeLessons = data.neuroCodeLessons.filter(lesson => lesson.id !== known);
+  });
+  const later = await opened(`/neuro?code=${known}`, { data: smaller, saved: kept });
+  assert.equal(new URLSearchParams(later.w.location.search).get('code'), known);
+  assert.deepEqual(later.errors, []);
+});
+
 test('Continue leads to the unit that is under way, even when units were added in front of it', async () => {
   const third = LIVE.learningPaths[0].steps[2].id;
   const page = await opened(`/neuro?unit=${third}`);
@@ -373,6 +409,78 @@ test('a unit that was rewritten can be taken again and the earlier record stays'
   assert.equal(under.saved().units[FIRST].before.stageIdx, 1);
   const same = await opened(`/neuro?unit=${FIRST}`, { saved: before });
   assert.ok(!/rewritten since/.test(squash(same.find('.nx-s-done'))), 'An unchanged unit says nothing');
+});
+
+test('the first pass through a unit survives every later rewrite and a browser without room', async () => {
+  const order = String(LIVE.learningPaths[0].steps[0].order),
+    version = n =>
+      course(data => {
+        data.unitLessons[order].revision = (data.unitLessons[order].revision || 1) + n;
+        data.unitLessons[order].sections[0].title = `Version ${n}`;
+      });
+  const first = finish(await opened(`/neuro?unit=${FIRST}`)),
+    second = await opened(`/neuro?unit=${FIRST}`, { data: version(1), saved: first });
+  let saves = 0;
+  second.w.countSave = () => saves++;
+  second.run(
+    '{ const write = StudyStorage.write; StudyStorage.write = function (...all) { countSave(); return write.apply(this, all); }; }'
+  );
+  assert.equal(second.run(`neuroUnitRestart(neuroPath().steps[0])`), true);
+  assert.equal(saves, 1, 'Old and new record are written together, so a full browser cannot lose one of them');
+  assert.equal(second.saved().units[FIRST].before.completedAt, 1);
+  // Only opened, never worked on: the next rewrite replaces it, and the first pass moves along.
+  const third = await opened(`/neuro?unit=${FIRST}`, { data: version(2), saved: second.saved() }),
+    record = third.saved().units[FIRST];
+  assert.equal(record.content.unit.sections[0].title, 'Version 2');
+  assert.equal(record.before.completedAt, 1);
+  assert.notEqual(record.before.content.unit.sections[0].title, 'Version 1');
+});
+
+test('work done inside a unit is marked in the lists, and the statistics never pass their totals', async () => {
+  const page = await opened(`/neuro?unit=${FIRST}`),
+    step = LIVE.learningPaths[0].steps[0];
+  page.run(`(() => { const step = neuroPath().steps[0], record = neuroUnitRecord(step);
+    record.stageIdx = neuroStageKeys(record.content).length; record.completedAt = 1;
+    record.codeWork = { draft: 'x', attempts: [{ passed: true }] };
+    NEURO_PROG.pathDone = [step.id]; neuroUnitRestart(step); })()`);
+  page.run('renderNeuroSimLibrary()');
+  await tick();
+  if (step.simulationId && !LIVE.unitLessons[String(step.order)].simulation)
+    assert.match(squash(page.find(`[data-sim="${step.simulationId}"]`)), /done$/);
+  const app = fs.readFileSync('app.js', 'utf8'),
+    totals = /const NEURO_TOTALS = \{[^}]*\};/.exec(app)[0],
+    snapshot = /function neuroStatsSnapshot\(\) \{[^]*?\n\}/.exec(app)[0],
+    stats = saved =>
+      vm.runInNewContext(`${totals}\n${snapshot}\nneuroStatsSnapshot()`, { loadJSON: () => copy(saved) });
+  const units = page.saved().units;
+  assert.ok(units[FIRST].before, 'The unit was started again');
+  assert.deepEqual([stats({ units }).codeDone, stats({ units }).simDone <= 1], [1, true]);
+  // Everything there is to do, done in the units and again from the lists.
+  const all = {
+    pathDone: LIVE.learningPaths[0].steps.map(item => item.id),
+    code: Object.fromEntries(LIVE.neuroCodeLessons.map(lesson => [lesson.id, { latest: { passed: true } }])),
+    simWork: Object.fromEntries(LIVE.simulations.map(sim => [sim.id, { completedAt: 1 }])),
+    units: Object.fromEntries(
+      LIVE.learningPaths[0].steps.map(item => [
+        item.id,
+        {
+          completedAt: 1,
+          codeWork: { attempts: [{ passed: true }] },
+          content: {
+            code: { id: item.neuroCodeLessonId },
+            sim:
+              LIVE.unitLessons[String(item.order)].simulation || (item.simulationId ? { id: item.simulationId } : null),
+          },
+        },
+      ])
+    ),
+  };
+  const full = stats(all);
+  assert.deepEqual(
+    [full.pathDone, full.codeDone, full.simDone],
+    [full.pathTotal, full.codeTotal, full.simTotal],
+    'Everything done is exactly the total'
+  );
 });
 
 test('a rewritten exercise is offered next to the saved code, and an untouched copy refreshes silently', async () => {
@@ -478,6 +586,61 @@ test('a checkpoint result from the time of six questions keeps its own total', a
   assert.deepEqual([record.best, record.total, record.passedAt, record.attempts], [10, 10, 5, 2]);
 });
 
+test('a six-question exam that was under way is drawn again, and page and record agree on a pass', async () => {
+  const id = LIVE.learningPaths[0].modules[0].id,
+    page = await opened('/neuro');
+  page.run(`(() => { const module = neuroModules()[0], record = neuroCheckpointRecord(module), run = record.current;
+    run.ids = run.ids.slice(0, 6); run.order = Object.fromEntries(run.ids.map(id => [id, run.order[id]]));
+    run.answers = { [run.ids[0]]: 0 }; saveNeuroProg(); })()`);
+  const old = page.saved();
+  assert.equal(old.checkpoints[id].current.ids.length, 6);
+  const again = await opened(`/neuro?checkpoint=${id}`, { saved: old });
+  assert.equal(again.all('#necpquestions [data-q]').length, 10);
+  assert.deepEqual(again.saved().checkpoints[id].current.answers, {});
+  // Seven right is not a pass, eight right is, on the page and in the record.
+  for (const [right, passes] of [
+    [7, false],
+    [8, true],
+  ]) {
+    const round = await opened(`/neuro?checkpoint=${id}`, { saved: old }),
+      answers = JSON.parse(round.run(`JSON.stringify(neuroCheckpointPool(neuroModules()[0]))`));
+    for (let n = 0; n < 10; n++) {
+      const block = round.find(`#necpquestions [data-q="${n}"]`),
+        question = answers.find(item => item.prompt === block.querySelector('p.q').textContent),
+        choice = n < right ? question.correctIndex : (question.correctIndex + 1) % question.choices.length;
+      block.querySelector(`[data-cp-choice="${choice}"]`).click();
+    }
+    assert.equal(!!round.saved().checkpoints[id].passedAt, passes, `${right} right`);
+    assert.equal(/Checkpoint passed/.test(squash(round.find('#app'))), passes, `${right} right`);
+  }
+});
+
+test('Python that never started is no attempt, and the page says what to do', async () => {
+  const id = LIVE.neuroCodeLessons.find(lesson => lesson.checks && !lesson.zero).id,
+    page = await opened(`/neuro?code=${id}`, {
+      python: () => ({
+        ok: false,
+        reason: 'runtime',
+        stdout: '',
+        stderr: 'Error: The download of numpy did not finish.',
+      }),
+    }),
+    editor = page.find('#neuro-code-editor');
+  editor.value = 'x = 1';
+  editor.dispatchEvent(new page.w.Event('input', { bubbles: true }));
+  for (const button of page.all('button').filter(item => /^(Run|Check)/.test(squash(item)))) {
+    button.click();
+    for (let i = 0; i < 5; i++) await tick();
+    assert.match(
+      squash(page.find('#app')),
+      /Python could not load\. Check your connection and try again\. Your code is saved\./
+    );
+    const { current } = page.saved().code[id];
+    assert.equal(current.draft, 'x = 1');
+    assert.ok(!current.lastRun && !current.attempts?.length, squash(button));
+  }
+});
+
 test('Python errors arrive as the student’s own line, the message and one plain sentence', async () => {
   const page = await opened('/neuro');
   const trace = [
@@ -492,12 +655,12 @@ test('Python errors arrive as the student’s own line, the message and one plai
   );
   assert.equal(
     report,
-    "Line 2:  return cout\nNameError: name 'cout' is not defined\n\nPython does not know the name cout at this point. Check the spelling, and give it a value on an earlier line."
+    "Line 2:  return cout\nNameError: name 'cout' is not defined\n\nPython does not know the name cout at this point. Check the spelling, capital letters included, and give it a value on an earlier line."
   );
   const advice = item => page.run(`neuroCaseAdvice(${JSON.stringify(item)})`);
   assert.match(advice({ expected: '3', actual: 'None' }), /print only shows it/);
   assert.match(advice({ expected: 'True', actual: "'True'" }), /quotation marks/);
-  assert.match(advice({ expected: '[1, 2]', actual: '[1, 2]', argsPreserved: false }), /Build a new list/);
+  assert.match(advice({ expected: '[1, 2]', actual: '[1, 2]', argsPreserved: false }), /build a new list/);
   assert.match(advice({ expected: 'ValueError', actual: '3' }), /raise ValueError/);
   assert.match(advice({ expected: '[1]', actual: '1' }), /A list was expected/);
   assert.equal(advice({ expected: '3', actual: '4' }), '', 'No guess where none is safe');

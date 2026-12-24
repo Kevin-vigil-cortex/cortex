@@ -586,6 +586,26 @@ function neuroBindTrack(root) {
   );
 }
 
+// Whether an address names one thing, and one that exists here.
+function neuroKnownAddress(params) {
+  const own =
+      (...maps) =>
+      id =>
+        maps.some(map => Object.hasOwn(map, id)),
+    listed = list => id => !!list?.some(item => item.id === id),
+    known = {
+      unit: listed(neuroPath()?.steps),
+      code: own(NEURO.codeMap, NEURO_PROG.code),
+      sim: own(NEURO.simMap, NEURO_PROG.simWork),
+      checkpoint: listed(neuroModules()),
+      module: listed(neuroModules()),
+      topic: own(NEURO.topicMap),
+      subject: listed(NEURO.data?.subjects),
+      view: () => true,
+    },
+    given = Object.keys(known).filter(key => params.has(key));
+  return given.length < 2 && given.every(key => known[key](params.get(key)));
+}
 async function renderNeuroEngineering(options = {}) {
   if (typeof stopTimer === 'function') stopTimer();
   if (typeof session !== 'undefined') session = null;
@@ -604,8 +624,8 @@ async function renderNeuroEngineering(options = {}) {
     setView(root);
     return;
   }
-  if (options.fromUrl) {
-    const params = new URLSearchParams(location.search);
+  const params = new URLSearchParams(options.fromUrl ? location.search : '');
+  if (neuroKnownAddress(params)) {
     if (params.has('unit')) return renderNeuroUnit(params.get('unit'), { stage: params.get('stage') });
     if (params.has('code')) return renderNeuroCode(params.get('code'));
     if (params.has('sim')) return renderNeuroSim(params.get('sim'));
@@ -620,6 +640,9 @@ async function renderNeuroEngineering(options = {}) {
     if (params.get('view') === 'python') return renderNeuroPython();
     if (params.get('view') === 'glossary') return renderNeuroGlossary();
   }
+  // Still here with an address means an old link or a typing slip. It becomes the hub's own address:
+  // left in the history, it would catch everybody who presses Back.
+  if (options.fromUrl && location.search) history.replaceState({}, '', sectionUrl('neuro'));
   neuroRoute();
 
   const root = el('<div></div>');
@@ -818,7 +841,7 @@ function renderNeuroModule(moduleId) {
       extras.length
         ? `<h2 class="neuro-tier">Intermediate <span>NumPy</span></h2>
     <p class="neuro-tier-note">Optional, for after the checkpoint: this module&rsquo;s computations on arrays.</p>
-    <div class="neuro-rows">${extras.map(lesson => `<button class="neuro-row" data-code="${esc(lesson.id)}"><span class="neuro-row-main"><span class="neuro-row-title">${esc(lesson.title)}</span><span class="neuro-row-sub">${esc(lesson.codingConcept)}</span></span><span class="neuro-row-right">${neuroCodeHasActivity(lesson.id) ? '<span class="pill">started</span>' : ''}</span></button>`).join('')}</div>`
+    <div class="neuro-rows">${extras.map(lesson => `<button class="neuro-row" data-code="${esc(lesson.id)}"><span class="neuro-row-main"><span class="neuro-row-title">${esc(lesson.title)}</span><span class="neuro-row-sub">${esc(lesson.codingConcept)}</span></span><span class="neuro-row-right">${neuroCodePill(lesson.id)}</span></button>`).join('')}</div>`
         : ''
     }
     <div class="neuro-module-nav">${prev ? `<button class="btn neuro-btn" data-module="${esc(prev.id)}">&larr; Module ${prev.index} &middot; ${esc(prev.title)}</button>` : '<span></span>'}${next ? `<button class="btn neuro-btn" data-module="${esc(next.id)}">Module ${next.index} &middot; ${esc(next.title)} &rarr;</button>` : ''}</div>
@@ -919,7 +942,11 @@ function neuroCheckpointRecord(module) {
       const question = pool.find(item => item.id === id);
       return !!question && record.current.order[id].length === question.choices.length;
     };
-  if (!record.current || !record.current.ids.length || !record.current.ids.every(known)) {
+  // A mix drawn before the questions or their number changed is replaced. An earlier pass stands.
+  if (
+    record.current?.ids.length !== Math.min(NEURO_CHECKPOINT.questions, pool.length) ||
+    !record.current.ids.every(known)
+  ) {
     record.current = neuroCheckpointDraw(module, record.last);
     saveNeuroProg();
   }
@@ -934,6 +961,9 @@ function neuroCheckpointScore(module, run) {
     right: questions.filter(question => run.answers[question.id] === question.correctIndex).length,
   };
 }
+function neuroCheckpointPasses(score) {
+  return score.right >= Math.min(NEURO_CHECKPOINT.pass, score.questions.length);
+}
 function neuroCheckpointChoose(module, questionId, choice) {
   const record = neuroCheckpointRecord(module),
     run = record.current;
@@ -944,10 +974,10 @@ function neuroCheckpointChoose(module, questionId, choice) {
   if (score.answered === score.questions.length) {
     run.finishedAt = Date.now();
     record.attempts += 1;
-    record.best = record.total === score.questions.length ? Math.max(record.best, score.right) : score.right;
+    record.best = (record.total || 6) === score.questions.length ? Math.max(record.best, score.right) : score.right;
     record.total = score.questions.length;
     record.last = [...run.ids];
-    if (score.right >= NEURO_CHECKPOINT.pass) record.passedAt ||= run.finishedAt;
+    if (neuroCheckpointPasses(score)) record.passedAt ||= run.finishedAt;
   }
   return saveNeuroProg();
 }
@@ -1001,7 +1031,7 @@ function renderNeuroCheckpoint(moduleId) {
       run = record.current,
       score = neuroCheckpointScore(module, run),
       total = score.questions.length,
-      passed = !!run.finishedAt && score.right >= Math.min(NEURO_CHECKPOINT.pass, total),
+      passed = !!run.finishedAt && neuroCheckpointPasses(score),
       missed = score.questions.filter(question => run.answers[question.id] !== question.correctIndex),
       units = [...new Set(missed.map(question => question.unit))].sort((a, b) => a - b),
       where = units.length < 2 ? `Unit ${units[0]}` : `Units ${units.slice(0, -1).join(', ')} and ${units.at(-1)}`,
@@ -1140,9 +1170,20 @@ async function renderNeuroAbout() {
 function neuroZeroLessons() {
   return (NEURO.data?.neuroCodeLessons || []).filter(lesson => lesson.zero).sort((a, b) => a.zero - b.zero);
 }
+// Every pass through a unit, the first one through a rewritten unit included.
+function neuroUnitPasses() {
+  const passes = [];
+  for (let unit of Object.values(NEURO_PROG.units)) for (; unit?.content; unit = unit.before) passes.push(unit);
+  return passes;
+}
 function neuroCodePassed(id) {
   const entry = NEURO_PROG.code[id];
-  return entry === true || !!entry?.latest?.passed || neuroWorkComplete(entry?.current);
+  return (
+    entry === true ||
+    !!entry?.latest?.passed ||
+    neuroWorkComplete(entry?.current) ||
+    neuroUnitPasses().some(unit => unit.content.code?.id === id && neuroWorkComplete(unit.codeWork))
+  );
 }
 // Every term the units and the library explain, once, with the place that explains it first.
 function neuroGlossary() {
@@ -1260,7 +1301,7 @@ print(count_at_or_above(samples, threshold), "samples at or above", threshold)
     <div class="neuro-rows" id="neuro-zero">${lessons
       .map(
         (lesson, i) =>
-          `<button class="neuro-row" data-code="${esc(lesson.id)}"><span class="neuro-row-main"><span class="neuro-row-title">${i + 1}. ${esc(lesson.title)}</span><span class="neuro-row-sub">${esc(lesson.codingConcept)}</span></span><span class="neuro-row-right">${neuroCodePassed(lesson.id) ? '<span class="pill">done</span>' : neuroCodeHasActivity(lesson.id) ? '<span class="pill">started</span>' : ''}</span></button>`
+          `<button class="neuro-row" data-code="${esc(lesson.id)}"><span class="neuro-row-main"><span class="neuro-row-title">${i + 1}. ${esc(lesson.title)}</span><span class="neuro-row-sub">${esc(lesson.codingConcept)}</span></span><span class="neuro-row-right">${neuroCodePill(lesson.id)}</span></button>`
       )
       .join('')}</div>
     <h2 class="neuro-tier">On one page <span>to look things up</span></h2>`
@@ -1306,9 +1347,11 @@ print(count_at_or_above(samples, threshold), "samples at or above", threshold)
         ? 'Run complete.'
         : result.reason === 'stopped'
           ? 'Python stopped.'
-          : 'Python stopped at a problem. Read the message below, fix the line and run again.';
+          : ['runtime', 'load-timeout'].includes(result.reason)
+            ? NEURO_PY_NOT_LOADED
+            : 'Python stopped at a problem. Read the message below, fix the line and run again.';
     } catch (error) {
-      status.textContent = 'Python could not start. Retry when the connection is available.';
+      status.textContent = NEURO_PY_NOT_LOADED;
       out.textContent = error.message || String(error);
     } finally {
       controller = null;
@@ -2416,6 +2459,10 @@ function renderNeuroSim(simId, opts = {}) {
 
 /* ---------- NeuroCode Lab (guided sandbox) ---------- */
 
+function neuroCodePill(codeId) {
+  const state = neuroCodePassed(codeId) ? 'done' : neuroCodeHasActivity(codeId) ? 'started' : '';
+  return state && `<span class="pill">${state}</span>`;
+}
 function neuroCodeHasActivity(codeId) {
   const saved = NEURO_PROG.code[codeId];
   return (
@@ -2665,11 +2712,11 @@ function mountNeuroCodeSandbox(lesson, codeId, opts, shell) {
     log.textContent = [feedback.stdout, feedback.stderr].filter(Boolean).join('\n');
     const cases = feedback.cases || [],
       failed = cases.findIndex(item => !item.passed),
-      advice = neuroCaseAdvice(cases[failed]);
+      advice = neuroCaseAdvice(cases[failed], neuroDraftForPython(feedback.draft ?? work.draft), lesson, failed);
     sandbox.querySelector('[data-check-results]').innerHTML =
       `${failed >= 0 ? `<div class="nx-case-help"><b>Start with case ${failed + 1}</b><p>${esc(advice || 'Work this one case through by hand, line by line, and find the first step where your code does something else.')}</p></div>` : feedback.explanation ? `<p>${esc(feedback.explanation)}</p>` : ''}${
         cases.length
-          ? `<ol class="nx-cases">${cases.map((item, i) => `<li class="${item.passed ? 'ok' : 'no'}"><b>Case ${i + 1}: ${item.passed ? 'passed' : 'needs work'}</b> <code class="nx-case-call">${esc(neuroCaseCall(lesson, i))}</code><span>expected <code>${esc(item.expected)}</code>, received <code>${esc(item.actual)}</code>${item.line ? ` in line ${item.line}` : ''}${item.argsPreserved === false ? ' · the input list was changed' : ''}</span></li>`).join('')}</ol>`
+          ? `<ol class="nx-cases">${cases.map((item, i) => `<li class="${item.passed ? 'ok' : 'no'}"><b>Case ${i + 1}: ${item.passed ? 'passed' : 'needs work'}</b> <code class="nx-case-call">${esc(neuroCaseCall(lesson, i))}</code><span>expected <code>${esc(item.expected)}</code>, received <code>${esc(item.actual)}</code>${item.line ? ` in line ${item.line}` : ''}${item.argsPreserved === false ? ' · the input was changed' : ''}</span></li>`).join('')}</ol>`
           : ''
       }`;
   }
@@ -2781,8 +2828,7 @@ function mountNeuroCodeSandbox(lesson, codeId, opts, shell) {
           runtimeOptions
         );
         if (StudyStorage.paused) return;
-        // Python that never started says nothing about the code, so it is not an attempt.
-        if (['runtime', 'load-timeout', 'unsupported', 'busy'].includes(feedback.reason)) {
+        if (NEURO_PY_NOT_STARTED.includes(feedback.reason)) {
           status.textContent = feedback.message;
           log.textContent = feedback.stderr || '';
           return;
@@ -2806,16 +2852,22 @@ function mountNeuroCodeSandbox(lesson, codeId, opts, shell) {
           onStatus: text => (status.textContent = text),
         });
         if (StudyStorage.paused) return;
-        work.lastRun = { ...result, draft: submitted, at: Date.now() };
-        saveNeuroProg();
+        if (!NEURO_PY_NOT_STARTED.includes(result.reason)) {
+          work.lastRun = { ...result, draft: submitted, at: Date.now() };
+          saveNeuroProg();
+        }
         status.textContent = result.ok
           ? 'Run complete. Use Check to test the exercise.'
           : result.reason === 'stopped'
             ? 'Python stopped. Your draft is retained.'
             : result.reason === 'execution'
               ? 'Python stopped at a problem. The output shows the line.'
-              : 'Python could not complete this run.';
-        log.textContent = [result.stdout, neuroPythonReport(result.stderr, submitted)].filter(Boolean).join('\n');
+              : ['runtime', 'load-timeout'].includes(result.reason)
+                ? NEURO_PY_NOT_LOADED
+                : 'Python could not complete this run.';
+        log.textContent = [result.stdout, neuroPythonReport(result.stderr, submitted, 'exec', lesson.solution)]
+          .filter(Boolean)
+          .join('\n');
       }
     } catch (error) {
       status.textContent = 'Python could not finish. Your draft is retained; retry when available.';
@@ -3052,7 +3104,7 @@ function renderNeuroCodeLab() {
   const row = (lesson, sub) => `<button class="neuro-row" data-code="${esc(lesson.id)}">
       <span class="neuro-row-main"><span class="neuro-row-title">${esc(lesson.title)}</span>
       <span class="neuro-row-sub">${esc(lesson.codingConcept)} &middot; ${esc(sub)}</span></span>
-      <span class="neuro-row-right">${neuroCodeHasActivity(lesson.id) ? '<span class="pill">started</span>' : ''}</span>
+      <span class="neuro-row-right">${neuroCodePill(lesson.id)}</span>
     </button>`;
   const place = lesson => {
     const module = modules[moduleAt(lesson)];
@@ -3094,11 +3146,12 @@ function renderNeuroSimLibrary() {
   const sims = NEURO.data?.simulations || [],
     live = sims.filter(neuroLabInstrument).length;
   const row = sim => {
-    const prev = NEURO_PROG.simWork[sim.id];
+    const prev = NEURO_PROG.simWork[sim.id],
+      done = !!prev?.completedAt || neuroUnitPasses().some(unit => unit.completedAt && unit.content.sim?.id === sim.id);
     return `<button class="neuro-row" data-sim="${esc(sim.id)}">
       <span class="neuro-row-main"><span class="neuro-row-title">${esc(sim.title)}</span>
       <span class="neuro-row-sub neuro-row-sub--sentence">${esc(sim.oneLineMaster)}</span></span>
-      <span class="neuro-row-right">${neuroLabInstrument(sim) ? '<span class="pill nx-live-pill">adjustable</span>' : ''}${prev ? `<span class="pill">${prev.completedAt ? 'done' : 'resume'}</span>` : NEURO_PROG.sims[sim.id] ? '<span class="pill">started</span>' : ''}</span>
+      <span class="neuro-row-right">${neuroLabInstrument(sim) ? '<span class="pill nx-live-pill">adjustable</span>' : ''}${done ? '<span class="pill">done</span>' : prev ? '<span class="pill">resume</span>' : NEURO_PROG.sims[sim.id] ? '<span class="pill">started</span>' : ''}</span>
     </button>`;
   };
   const root = el('<div></div>');
@@ -3213,9 +3266,7 @@ function neuroValidAnswers(answers, choices) {
     );
   });
 }
-function neuroUnitRecord(step) {
-  const saved = NEURO_PROG.units[step.id];
-  if (saved && !(neuroUnitRewritten(saved) && neuroUnitUntouched(saved))) return saved;
+function neuroNewUnitRecord(step) {
   const topic = neuroTopic(step.topicId),
     unit = neuroUnitLesson(step.order);
   const content = neuroClone({
@@ -3225,7 +3276,7 @@ function neuroUnitRecord(step) {
     code: neuroCode(step.neuroCodeLessonId) || null,
     sim: unit?.simulation || neuroSim(step.simulationId) || null,
   });
-  const record = {
+  return {
     layout: 2,
     content,
     stageIdx: 0,
@@ -3235,6 +3286,12 @@ function neuroUnitRecord(step) {
     debrief: '',
     startedAt: Date.now(),
   };
+}
+function neuroUnitRecord(step) {
+  const saved = NEURO_PROG.units[step.id];
+  if (saved && !(neuroUnitRewritten(saved) && neuroUnitUntouched(saved))) return saved;
+  const record = neuroNewUnitRecord(step);
+  if (saved?.before) record.before = saved.before;
   NEURO_PROG.units[step.id] = record;
   NEURO_PROG.pathStarted = true;
   saveNeuroProg();
@@ -3257,10 +3314,8 @@ function neuroUnitUntouched(record) {
 // A second pass through a rewritten unit. The first one, with everything written in it, is kept.
 function neuroUnitRestart(step) {
   if (StudyStorage.paused) return false;
-  const before = NEURO_PROG.units[step.id];
-  delete NEURO_PROG.units[step.id];
-  const record = neuroUnitRecord(step);
-  record.before = before;
+  // One save with both in it. Should the browser have no room left, the old state stays on disk.
+  NEURO_PROG.units[step.id] = { ...neuroNewUnitRecord(step), before: NEURO_PROG.units[step.id] };
   return saveNeuroProg();
 }
 function neuroAnswerRecord(record, question) {

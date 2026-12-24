@@ -48,11 +48,7 @@ function runPythonCode(code, opts = {}) {
       opts.onStatus?.('Loading Python in a separate worker…');
       if (finished) return;
       worker = new Worker('python-runtime-worker.js?v=3');
-      startTimer(
-        PYTHON_LOAD_TIMEOUT_MS,
-        'load-timeout',
-        'Python or its packages did not load within 45 seconds. Your draft is retained; retry when the connection is available.'
-      );
+      startTimer(PYTHON_LOAD_TIMEOUT_MS, 'load-timeout', 'Python did not finish loading within 45 seconds.');
       worker.onerror = event => {
         event.preventDefault?.();
         job.finish({ ok: false, reason: 'runtime', stderr: event.message || 'The Python worker could not load.' });
@@ -69,7 +65,7 @@ function runPythonCode(code, opts = {}) {
           startTimer(
             PYTHON_TIMEOUT_MS,
             'timeout',
-            'Python stopped after 10 seconds of execution. Check loops or reduce the workload, then retry.'
+            'Python ran for 10 seconds without finishing, so it was stopped. Most often a while loop never ends: the value in its condition has to change in every round.'
           );
         } else if (message.type === 'status') opts.onStatus?.(String(message.text));
         else if (message.type === 'output') {
