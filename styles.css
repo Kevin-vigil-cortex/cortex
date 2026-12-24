@@ -6833,7 +6833,7 @@ main.nx-bench > :is(.connect-context, .connect-return) { max-width: 1180px; marg
 .nx-project .nx-further { padding: 16px 20px 18px; border: 1px solid var(--nx-line); background: var(--nx-panel); }
 .nx-project .nx-finding .neuro-series { margin-top: 16px; }
 .nx-project .nx-finding .nx-table { margin-top: 14px; }
-.nx-project .nx-finding tbody th { min-width: 92px; }
+.nx-project .nx-finding tbody th { min-width: 110px; }
 .nx-project .nx-think { margin: 0; }
 .nx-project .nx-case-help { margin: 0; }
 .nx-project .nx-case-help.is-right { border-left-color: var(--green); background: rgba(111, 227, 160, .05); }

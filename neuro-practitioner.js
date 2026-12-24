@@ -828,9 +828,38 @@ function projectStatements(code) {
       text: lines.slice(from, to + 1).join('\n'),
       kind: name ? 'def' : /^(?:import|from)\b/.test(head) ? 'import' : value ? 'value' : 'other',
       name: name || value || '',
-      prints: /^print\s*\(/.test(head),
+      prints: /^(?:print|for|while|if|with)\b/.test(head) && /\bprint\s*\(/.test(bare.slice(from, to + 1).join('\n')),
     };
   });
+}
+// The names a statement takes from outside. The parameters and variables of a function are its own.
+function projectOutside(text) {
+  const names = part => part.match(/[A-Za-z_]\w*/g) || [],
+    needs = new Set(names(text)),
+    head = /^(?:async +)?def +\w+\(([^)]*)\)/m.exec(text);
+  if (!head) return needs;
+  const lists = [...text.matchAll(/\bfor +([\w ,]{1,80}?) in\b/g)];
+  // With a function inside the function, a variable may belong to only one of them. Then it counts as needed.
+  if (!/^[ \t]+(?:async +)?def\b/m.test(text)) lists.push(...text.matchAll(/^[ \t]([\w \t,]+)=(?!=)/gm));
+  const own = head[1]
+    .split(',')
+    .map(names)
+    .filter(([name, ...rest]) => !rest.includes(name))
+    .map(([name]) => name)
+    .concat(lists.flatMap(([, list]) => names(list)));
+  const shared = [...text.matchAll(/^[ \t]+global\b(.*)$/gm)].flatMap(([, list]) => names(list));
+  for (const name of own) if (!shared.includes(name)) needs.delete(name);
+  return needs;
+}
+// The statements that make up a program, and the values they use. What is left over are trial lines.
+function projectKept(parts, wanted) {
+  const keep = new Set(parts.filter(wanted));
+  // The set grows while it is walked, so a value that another value needs comes along too.
+  for (const part of keep) {
+    const needs = projectOutside(part.text);
+    for (const value of parts) if (value.kind === 'value' && needs.has(value.name)) keep.add(value);
+  }
+  return keep;
 }
 // The newest code of the student that passed a given exercise or project.
 function projectOwnCode(id) {
@@ -860,14 +889,7 @@ function projectOwnCode(id) {
 function projectInsert(draft, code, target) {
   const parts = projectStatements(code),
     have = projectStatements(draft),
-    keep = new Set(parts.filter(part => part.kind === 'def' || part.kind === 'import'));
-  for (let more = true; more;) {
-    more = false;
-    const used = [...keep].map(part => part.text).join('\n');
-    for (const part of parts)
-      if (part.kind === 'value' && !keep.has(part) && new RegExp(`\\b${part.name}\\b`).test(used))
-        more = !!keep.add(part);
-  }
+    keep = projectKept(parts, part => part.kind === 'def' || part.kind === 'import');
   const same = part => have.some(other => other.text.trim() === part.text.trim()),
     taken = part => part.name && have.find(other => other.name === part.name),
     fresh = parts.filter(part => keep.has(part) && !same(part)),
@@ -1079,9 +1101,11 @@ function projectExportPython(work) {
     names = projectParameters(p),
     numpy = projectNumpy(work.draft),
     helped = work.modelViewedAt ? ' The course solution was opened while I worked on it.' : '';
-  // Trial lines at the outer level would print into the report, so only they stay behind.
-  const lines = work.draft.split('\n');
-  for (const part of projectStatements(work.draft)) if (part.prints) lines.fill(null, part.from, part.to + 1);
+  // Trial lines would print into the report. They stay behind, with the inputs that were pasted for them.
+  const lines = work.draft.split('\n'),
+    parts = projectStatements(work.draft),
+    keep = projectKept(parts, part => part.kind !== 'value' && !part.prints);
+  for (const part of parts) if (!keep.has(part)) lines.fill(null, part.from, part.to + 1);
   const code = lines
     .filter(line => line !== null)
     .join('\n')
@@ -1476,8 +1500,12 @@ function renderNeuroProjectWork(work, isCurrent) {
     help = find('#project-help'),
     result = find('#project-result'),
     more = find('.neuro-sandbox-more');
-  const say = text => (find('#project-status').textContent = text),
-    free = () => editable && !StudyStorage.paused && !neuroProjectJob;
+  // The status line is read aloud. "Saved." once is enough, not after every key.
+  const say = text => {
+    const line = find('#project-status');
+    if (line.textContent !== text) line.textContent = text;
+  };
+  const free = () => editable && !StudyStorage.paused && !neuroProjectJob;
   area.value = work.draft;
   prediction.value = work.firstPrediction?.text || work.prediction;
   root.querySelectorAll('[data-project-memo]').forEach(input => (input.value = work.memo[input.dataset.projectMemo]));
@@ -1516,10 +1544,12 @@ function renderNeuroProjectWork(work, isCurrent) {
   };
   const write = (key, value, note) => !StudyStorage.paused && Core.edit(work, key, value) && save(note);
   const setDraft = (text, note) => {
-    work.previousDraft = work.draft;
+    const before = work.draft;
+    if (!Core.edit(work, 'draft', text)) return say('That is more than the editor can hold. Nothing was changed.');
+    work.previousDraft = before;
     area.value = text;
     paint();
-    if (Core.edit(work, 'draft', text)) save(note);
+    save(note);
   };
   area.addEventListener('input', () => {
     paint();
@@ -1760,8 +1790,14 @@ function renderNeuroProjectWork(work, isCurrent) {
     more.open = false;
     more.querySelector('summary').focus();
   });
+  // Safari gives a clicked button no focus. So the menu closes when another control gets the focus, or
+  // when something outside is pressed, and never because the focus just went away.
   more?.addEventListener('focusout', event => {
-    if (!more.contains(event.relatedTarget)) more.open = false;
+    const to = event.relatedTarget;
+    if (to && !more.contains(to) && !to.contains(more)) more.open = false;
+  });
+  root.addEventListener('pointerdown', event => {
+    if (more?.open && !more.contains(event.target)) more.open = false;
   });
   const last = work.attempts.filter(attempt => attempt.status === 'done').at(-1);
   if (last) result.innerHTML = projectCheckMarkup(work, last);

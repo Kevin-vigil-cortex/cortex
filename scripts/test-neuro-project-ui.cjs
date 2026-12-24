@@ -743,6 +743,13 @@ test('3: the starter returns the right structure, and the student can bring thei
   h.click('[data-project-insert="code-loops-spike-counting"]');
   assert.equal(h.work('spike-detector').draft, draft, 'A second press changes nothing');
   assert.match(h.text('#project-status'), /already in the editor/);
+  // More than the editor can hold is refused with a message, and nothing is lost.
+  const full = byId('spike-detector').starter + '#'.repeat(39900 - byId('spike-detector').starter.length);
+  h.input('#project-code', full);
+  h.click('[data-project-insert="code-loops-spike-counting"]');
+  assert.match(h.text('#project-status'), /^That is more than the editor can hold/);
+  assert.equal(h.find('#project-code').value, full);
+  assert.equal(h.work('spike-detector').draft, full);
   // Another function of the same name is never overwritten.
   h.input('#project-code', draft.replace('n = 0', 'n = 1'));
   h.click('[data-project-insert="code-loops-spike-counting"]');
@@ -824,6 +831,45 @@ test('4: the editor works as in the units, and Run tries a small example without
   await tick();
   assert.equal(h.text('#project-result h2'), 'The small example is not right yet');
   assert.match(h.text('.nx-case-help > p'), /above_indices has 1 entry, and 2 are expected/);
+  // The status line is read aloud, so "Saved." is written once and not after every key.
+  let told = 0;
+  new h.w.MutationObserver(() => told++).observe(h.find('#project-status'), { childList: true });
+  for (const text of ['a', 'ab', 'abc']) {
+    h.input('#project-code', text);
+    await tick();
+  }
+  assert.equal(h.text('#project-status'), 'Saved.');
+  assert.equal(told, 1);
+  h.close();
+});
+test('4: the More menu closes for the keyboard and for a press outside, but not under a click in Safari', async () => {
+  const h = harness();
+  await h.start(projects[0].id);
+  const more = h.find('.neuro-sandbox-more'),
+    summary = more.querySelector('summary'),
+    leave = relatedTarget =>
+      summary.dispatchEvent(new h.w.FocusEvent('focusout', { bubbles: true, relatedTarget: relatedTarget || null })),
+    press = selector => h.find(selector).dispatchEvent(new h.w.Event('pointerdown', { bubbles: true }));
+  more.open = true;
+  // What Safari sends when a button in the menu is pressed: no new place for the focus, or only the window around it.
+  leave(null);
+  leave(h.find('.nx-editor-win'));
+  press('#project-hint');
+  assert.equal(more.open, true);
+  h.click('#project-hint');
+  await tick();
+  assert.equal(more.open, false);
+  assert.equal(h.w.document.querySelectorAll('#project-help .sochint').length, 1);
+  more.open = true;
+  leave(h.find('#project-code'));
+  assert.equal(more.open, false);
+  more.open = true;
+  press('.nx-win-bar');
+  assert.equal(more.open, false);
+  more.open = true;
+  summary.dispatchEvent(new h.w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+  assert.equal(more.open, false);
+  assert.equal(h.w.document.activeElement, summary);
   h.close();
 });
 test('5: NumPy is loaded when the code imports it, and its numbers and arrays count as plain ones', async () => {
@@ -955,9 +1001,26 @@ test('7: the export is one Python file that runs anywhere and one report, withou
   const h = harness(),
     p = projects[0];
   await h.start(p.id);
-  // Trial lines leave the file, comments and helpers stay in it.
-  const own = `${p.solution}\n# my first try\nprint(analyze_signal([1, 2], 1, 10))\nprint(\n    "a longer line",\n)\n`;
+  // Trial lines leave the file: what was printed, and the inputs that were copied and pasted for it.
+  // Comments, helpers and the values that a function uses stay in it.
+  h.click('[data-project-copy="0"]');
+  await tick();
+  const own = `FACTOR = 1\n${p.solution
+    .replace('sum(samples) / len(samples)', 'FACTOR * sum(samples) / len(samples)')
+    .replace(/return (dict\([\s\S]*\))\n$/, 'result = $1\n    return result\n')}
+# my first try
+print(analyze_signal([1, 2], 1, 10))
+print(
+    "a longer line",
+)
+${h.copied.at(-1)}
+result = analyze_signal(samples, threshold, sample_rate_hz)
+for index in result["above_indices"]:
+    print("one of them", index)
+`;
+  assert.ok(own.includes('FACTOR * sum') && own.includes('return result') && own.includes('\nsamples = [-72'));
   await checked(h, own);
+  assert.equal(h.text('#project-result h2'), 'All 6 cases passed');
   h.memo();
   h.click('#project-finish');
   const work = h.work(p.id),
@@ -967,7 +1030,9 @@ test('7: the export is one Python file that runs anywhere and one report, withou
   assert.equal(report.name, 'neural_signal_viewer_report.md');
   assert.ok(file.text.startsWith('"""Neural Signal Viewer\n'));
   assert.ok(file.text.includes('def _values(samples, allow_empty=False):'));
-  assert.ok(!file.text.includes('a longer line') && !file.text.includes('my first try'));
+  assert.ok(file.text.includes('\nFACTOR = 1\n'));
+  for (const trial of ['a longer line', 'my first try', 'one of them', '\nsamples = ', '\nthreshold = ', '\nresult = '])
+    assert.ok(!file.text.includes(trial), trial);
   assert.ok(file.text.trimEnd().endsWith('if __name__ == "__main__":\n    raise SystemExit(0 if check_all() else 1)'));
   assert.ok(file.text.split('\n').every(line => line.length <= 120));
   const good = python(file.text);
