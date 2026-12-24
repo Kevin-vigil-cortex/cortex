@@ -351,7 +351,7 @@ function projectLines({ title, description, source, lines, xLabel, yLabel, step,
       ${spans.map(span => `<rect class="neuro-fig-band" x="${x(span.start)}" y="30" width="${x(span.end) - x(span.start)}" height="160"><title>${esc(span.label)}</title></rect>`).join('')}
       <path class="neuro-fig-grid" d="${ticks.map(value => `M${L} ${y(value)}H${R}`).join('')}" fill="none"/>
       <path class="neuro-fig-axis" d="M${L} 30V190H${R}" fill="none"/>
-      <g class="neuro-fig-text" font-size="13">${ticks.map(value => `<text x="${tick}" y="${y(value) + 4}" text-anchor="end">${neuroNumber(value)}</text>`).join('')}
+      <g class="neuro-fig-text" font-size="13">${ticks.map(value => `<text x="${tick}" y="${y(value) + 4}" text-anchor="end">${Number(value.toPrecision(3))}</text>`).join('')}
         <text x="${L - 3}" y="210">0</text><text x="${R - 10}" y="210" text-anchor="end">${neuroNumber((count - 1) * step)}</text>
         <text x="${(L + R - 10) / 2}" y="237" text-anchor="middle">${esc(xLabel)}</text>${neuroYLabel({ name }, 115, yLabel)}</g>
       ${lines.map(line => `<polyline class="nx-run is-${line.kind}" points="${line.values.map((value, i) => `${x(i).toFixed(1)},${y(value).toFixed(1)}`).join(' ')}"/>`).join('')}</svg>`;
@@ -398,7 +398,7 @@ function projectPoints({ title, description, source, points, weights, bias, xLab
         shape = point.held
           ? `<rect x="${cx - 5.5}" y="${cy - 5.5}" width="11" height="11"`
           : `<circle cx="${cx}" cy="${cy}" r="6"`;
-      return `<g class="nx-dot is-${point.label > 0 ? 'plus' : 'minus'}${point.wrong ? ' is-wrong' : ''}">${point.wrong ? `<circle class="nx-dot-ring" cx="${cx}" cy="${cy}" r="12"/>` : ''}${shape}/><title>${esc(`${point.held ? 'Held-out' : 'Training'} point ${point.name || ''} (${neuroNumber(point.x)}, ${neuroNumber(point.y)}), label ${point.label > 0 ? '+1' : '-1'}${point.wrong ? ', predicted wrongly' : ''}`)}</title>${point.name ? `<text class="neuro-fig-text" font-size="13" x="${cx}" y="${cy - (point.wrong ? 17 : 12)}" text-anchor="middle">${esc(point.name)}</text>` : ''}</g>`;
+      return `<g class="nx-point is-${point.label > 0 ? 'plus' : 'minus'}${point.wrong ? ' is-wrong' : ''}">${point.wrong ? `<circle class="nx-point-ring" cx="${cx}" cy="${cy}" r="12"/>` : ''}${shape}/><title>${esc(`${point.held ? 'Held-out' : 'Training'} point ${point.name || ''} (${neuroNumber(point.x)}, ${neuroNumber(point.y)}), label ${point.label > 0 ? '+1' : '-1'}${point.wrong ? ', predicted wrongly' : ''}`)}</title>${point.name ? `<text class="neuro-fig-text" font-size="13" x="${cx}" y="${cy - (point.wrong ? 17 : 12)}" text-anchor="middle">${esc(point.name)}</text>` : ''}</g>`;
     });
     return `<svg viewBox="0 0 ${W} 245" role="img" aria-label="${esc(title)}: ${esc(xLabel)} against ${esc(yLabel)}">
       <title>${esc(title)}</title><desc>${esc(description)}</desc>
@@ -489,7 +489,7 @@ const PROJECT_FINDINGS = {
             projectCell(event?.index),
             `${projectCell((1000 * event?.index) / rate)} ms`,
             `${projectCell(event?.amplitude)} ${units}`,
-            `${projectCell(event?.width_ms)} ms (samples: ${projectCell(event?.width_samples)})`,
+            `${projectCell(event?.width_samples)} ${event?.width_samples === 1 ? 'sample' : 'samples'}, ${projectCell(event?.width_ms)} ms`,
           ]),
         },
       ];
@@ -1389,7 +1389,7 @@ function projectTakePart(work, isCurrent) {
     <div class="nx-take"><button class="btn${complete ? ' btn-solid' : ''}" id="project-python">Download ${esc(projectFile(p))}.py</button><button class="btn${complete ? ' btn-solid' : ''}" id="project-report">Download the report</button></div>
     ${complete ? `<p class="nx-fine">Finished on ${projectDay(work.completedAt)}. ${work.completion.assisted ? 'You had opened the solution, and the report says so.' : 'You did not open the solution.'} All listed cases pass. That is not an independent review of your work.</p>` : ''}
     <p class="nx-fine">For your own archive: <button type="button" class="nx-rail-lesson" id="project-record">the saved run as JSON</button></p>
-    ${complete && isCurrent ? `<div class="nx-stage-foot">${after ? `<button class="btn btn-solid" id="project-after" ${neuroMilestoneUnlocked(after) ? '' : 'disabled'}>Next project: ${esc(after.title)}</button>` : ''}<button class="btn" id="project-new">Start another run</button>${after && !neuroMilestoneUnlocked(after) ? `<p class="nx-stage-next">${esc(neuroMilestoneRequirement(after))}</p>` : ''}</div>` : ''}</section>`;
+    ${complete && isCurrent ? `<div class="nx-stage-foot">${after ? `<button class="btn" id="project-after" ${neuroMilestoneUnlocked(after) ? '' : 'disabled'}>Next project: ${esc(after.title)}</button>` : ''}<button class="btn" id="project-new">Start another run</button>${after && !neuroMilestoneUnlocked(after) ? `<p class="nx-stage-next">${esc(neuroMilestoneRequirement(after))}</p>` : ''}</div>` : ''}</section>`;
 }
 function projectRunsPart(work) {
   const group = NEURO_PROG.projects[work.content.id],
@@ -1486,7 +1486,7 @@ function renderNeuroProjectWork(work, isCurrent) {
     }
     return ok;
   };
-  const write = (key, value) => !StudyStorage.paused && Core.edit(work, key, value) && save('Saved.');
+  const write = (key, value, note) => !StudyStorage.paused && Core.edit(work, key, value) && save(note);
   const setDraft = (text, note) => {
     work.previousDraft = work.draft;
     area.value = text;
@@ -1495,11 +1495,11 @@ function renderNeuroProjectWork(work, isCurrent) {
   };
   area.addEventListener('input', () => {
     paint();
-    write('draft', area.value);
+    write('draft', area.value, 'Saved.');
   });
   prediction.addEventListener('input', () => {
     prediction.removeAttribute('aria-invalid');
-    write('prediction', prediction.value);
+    write('prediction', prediction.value, 'Saved.');
   });
   root
     .querySelectorAll('[data-project-memo]')
@@ -1523,7 +1523,7 @@ function renderNeuroProjectWork(work, isCurrent) {
     }`;
     find('#project-model').innerHTML =
       work.modelViewedAt || work.completedAt !== null
-        ? `<details class="nx-folds"><summary>How the author answered</summary>${Core.MEMO.map(key => `<p><b>${esc(projectLabels[key])}</b> ${esc(p.modelMemo[key])}</p>`).join('')}</details>`
+        ? `<div class="nx-folds"><details><summary>How the author answered</summary>${Core.MEMO.map(key => `<p><b>${esc(projectLabels[key])}</b> ${esc(p.modelMemo[key])}</p>`).join('')}</details></div>`
         : '';
   };
   // A run saved before hints existed borrows them from today's version of the project.
@@ -1627,7 +1627,7 @@ function renderNeuroProjectWork(work, isCurrent) {
     result.innerHTML =
       attempt && !projectNoPython(outcome) ? projectCheckMarkup(work, attempt) : projectRunMarkup(p, outcome, code);
     const [headline] = result.querySelectorAll('h2');
-    say(outcome.cases ? `${headline.textContent}.` : outcome.message);
+    say(`${headline.textContent}.`);
     if (attempt) {
       find('.nx-predict label').textContent = 'What you expected before the first check';
       find('#project-ask')?.remove();
@@ -1739,7 +1739,7 @@ function renderNeuroProjectWork(work, isCurrent) {
   if (last) result.innerHTML = projectCheckMarkup(work, last);
   say(
     last
-      ? `${last.result.message}${editable && last.draft !== work.draft ? ' The code has changed since then.' : ''}`
+      ? `${result.querySelector('h2').textContent}.${editable && last.draft !== work.draft ? ' The code has changed since then.' : ''}`
       : editable
         ? 'Your code is saved as you type.'
         : ''

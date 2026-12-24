@@ -389,6 +389,7 @@ test('Stop and navigation cancel an active check; reloading a pending check neve
   h.click('#project-stop');
   await tick();
   assert.equal(h.work(projects[0].id).attempts.at(-1).result.passed, false);
+  assert.equal(h.text('#project-status'), 'Stopped.');
   assert.equal(h.find('#project-code').readOnly, false);
   h.click('#project-check');
   const snapshot = h.snapshot(),
@@ -829,10 +830,10 @@ test('6: results are pictures and tables, and the raw data is folded away', asyn
       ['Their positions', '3, 5, 6, 9, 10, 13, 16, 19'],
     ],
     'spike-detector': [
-      ['1', '28', '14 ms', '-82.6 µV', '0.5 ms (samples: 1)'],
-      ['2', '71', '35.5 ms', '-93 µV', '1 ms (samples: 2)'],
-      ['3', '163', '81.5 ms', '-87.4 µV', '1 ms (samples: 2)'],
-      ['4', '209', '104.5 ms', '-71.8 µV', '0.5 ms (samples: 1)'],
+      ['1', '28', '14 ms', '-82.6 µV', '1 sample, 0.5 ms'],
+      ['2', '71', '35.5 ms', '-93 µV', '2 samples, 1 ms'],
+      ['3', '163', '81.5 ms', '-87.4 µV', '2 samples, 1 ms'],
+      ['4', '209', '104.5 ms', '-71.8 µV', '1 sample, 0.5 ms'],
     ],
     'noise-smoother': [
       ['1', '0 µV', '0 µV', '0 µV'],
@@ -874,11 +875,23 @@ test('6: results are pictures and tables, and the raw data is folded away', asyn
   await h.open('leftright-decoder');
   assert.ok(figures()[0].querySelector('line.neuro-series-threshold'), 'The line of the decoder');
   assert.equal(
-    figures()[0].querySelector('svg').querySelectorAll('.nx-dot-ring').length,
+    figures()[0].querySelector('svg').querySelectorAll('.nx-point-ring').length,
     1,
     'One ring for the wrong point'
   );
   assert.equal(h.w.document.querySelectorAll('.nx-finding tr.is-off').length, 1);
+  // A class of these pictures that another part of the site styles can hide them. That happened once.
+  const css = fs.readFileSync('styles.css', 'utf8'),
+    from = css.indexOf('MIDNIGHT — Neuroengineering, the project pages'),
+    to = css.indexOf('/* ====', from),
+    elsewhere = css.slice(0, from) + css.slice(to) + fs.readFileSync('academy.css', 'utf8'),
+    marks = new Set(
+      [...h.w.document.querySelectorAll('.nx-finding svg [class]')].flatMap(node =>
+        [...node.classList].filter(name => name.startsWith('nx-'))
+      )
+    );
+  assert.ok(from > 0 && to > from && marks.has('nx-point'));
+  for (const name of marks) assert.doesNotMatch(elsewhere, new RegExp(`\\.${name}(?![\\w-])`), name);
   h.close();
 });
 test('7: the export is one Python file that runs anywhere and one report, without private data', async () => {
