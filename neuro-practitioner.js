@@ -1661,6 +1661,9 @@ function renderNeuroProjectWork(work, isCurrent) {
     neuroProjectJob = controller;
     leaving.observe(document.body, { childList: true, subtree: true });
     lock(true);
+    // An open solution would push the result far away from the button.
+    const solution = help.querySelector('.nx-solution');
+    if (solution) solution.open = false;
     say(check ? 'Checking…' : 'Running the small example…');
     let outcome;
     try {

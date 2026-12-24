@@ -1130,6 +1130,11 @@ test('9: the solution opens after a question, and every project has hints', asyn
   await h.solution();
   assert.ok(h.work(id).modelViewedAt);
   assert.ok(h.find('.nx-solution').textContent.includes('def _number'));
+  // It folds when Python runs, so the result stands close to the button again.
+  assert.equal(h.find('.nx-solution').open, true);
+  h.click('#project-run');
+  await tick();
+  assert.equal(h.find('.nx-solution').open, false);
   for (const p of projects) assert.ok(p.hints.length, p.id);
   h.close();
 });
