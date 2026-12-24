@@ -146,7 +146,8 @@ function screen(route, { data = course(), saved, python } = {}) {
     run: code => vm.runInContext(code, ctx),
   };
 }
-const FIRST = LIVE.learningPaths[0].steps[0].id;
+const FIRST = LIVE.learningPaths[0].steps[0].id,
+  tick = () => new Promise(resolve => setTimeout(resolve, 0));
 async function opened(route, options) {
   const page = screen(route, options);
   await page.open();
@@ -241,6 +242,21 @@ test('finished stages open again, the address names them, and nothing is lost', 
   assert.ok(ahead.find('.nx-s-recall'), 'A stage that is not done yet cannot be jumped to');
 });
 
+test('Continue leads to the unit that is under way, even when units were added in front of it', async () => {
+  const third = LIVE.learningPaths[0].steps[2].id;
+  const page = await opened(`/neuro?unit=${third}`);
+  const hub = () => {
+    page.run('renderNeuroEngineering()');
+    return tick().then(() => squash(page.find('#ne-path')));
+  };
+  assert.equal(await hub(), 'Continue · Unit 1', 'A unit that was only looked at does not count');
+  page.run(`neuroUnitAdvance(NEURO_PROG.units['${third}'], 'lesson')`);
+  assert.equal(await hub(), 'Continue · Unit 3');
+  assert.equal(page.find('.neuro-trackrow.current').dataset.unit, third);
+  page.run(`NEURO_PROG.pathDone.push('${third}')`);
+  assert.equal(await hub(), 'Continue · Unit 1');
+});
+
 test('a unit that was rewritten can be taken again and the earlier record stays', async () => {
   const before = finish(await opened(`/neuro?unit=${FIRST}`)),
     order = String(LIVE.learningPaths[0].steps[0].order);
@@ -256,6 +272,17 @@ test('a unit that was rewritten can be taken again and the earlier record stays'
   assert.equal(record.stageIdx, 0);
   assert.equal(record.before.completedAt, 1, 'The finished record is kept inside the new one');
   assert.equal(record.content.unit.sections[0].title, 'The new first idea');
+  // Someone in the middle of the old version is told as well, and can start over or go on.
+  const middle = await opened(`/neuro?unit=${FIRST}`);
+  assert.equal(middle.find('#neunitnewer'), null);
+  middle.find('#neuro-unit-next').click();
+  const under = await opened(`/neuro?unit=${FIRST}`, { data: newer, saved: middle.saved() });
+  assert.ok(under.find('.nx-s-recall'), 'The old version goes on where it was');
+  assert.match(squash(under.find('#neunitnewer')), /rewritten since you started it/);
+  under.find('#neunitnewer button').click();
+  assert.match(squash(under.find('.nx-s-lesson')), /The new first idea/);
+  assert.equal(under.find('#neunitnewer'), null);
+  assert.equal(under.saved().units[FIRST].before.stageIdx, 1);
   const same = await opened(`/neuro?unit=${FIRST}`, { saved: before });
   assert.ok(!/rewritten since/.test(squash(same.find('.nx-s-done'))), 'An unchanged unit says nothing');
 });

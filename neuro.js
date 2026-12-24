@@ -126,10 +126,15 @@ function neuroModules() {
 function neuroModuleOf(step) {
   return neuroModules().find(module => module.steps.some(item => item.id === step?.id)) || null;
 }
+// The unit to open next. One that is under way comes first, because new units may have been added in front of it.
+function neuroNextStep(steps) {
+  const left = steps.filter(step => !NEURO_PROG.pathDone.includes(step.id)),
+    started = step => (NEURO_PROG.units[step.id]?.stageIdx > 0 ? NEURO_PROG.units[step.id].startedAt : 0);
+  return left.reduce((best, step) => (started(step) > started(best) ? step : best), left[0]) || null;
+}
 function neuroModuleProgress(module) {
   const done = module.steps.filter(step => NEURO_PROG.pathDone.includes(step.id)).length;
-  const next = module.steps.find(step => !NEURO_PROG.pathDone.includes(step.id)) || null;
-  return { done, total: module.steps.length, next };
+  return { done, total: module.steps.length, next: neuroNextStep(module.steps) };
 }
 const neuroCount = n =>
   ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'][n] || String(n);
@@ -198,8 +203,7 @@ function pathProgress() {
   if (!path) return { done: 0, total: 0, pct: 0, next: null };
   const done = path.steps.filter(step => NEURO_PROG.pathDone.includes(step.id)).length;
   const total = path.steps.length;
-  const next = path.steps.find(s => !NEURO_PROG.pathDone.includes(s.id)) || null;
-  return { done, total, pct: total ? Math.round((100 * done) / total) : 0, next };
+  return { done, total, pct: total ? Math.round((100 * done) / total) : 0, next: neuroNextStep(path.steps) };
 }
 
 function neuroPathStarted() {
@@ -3128,7 +3132,6 @@ function neuroUnitRecord(step) {
   const content = neuroClone({
     step,
     unit: unit || null,
-    topic: topic || null,
     checks: unit?.checks || topic?.quizQuestions?.slice(0, 2) || [],
     code: neuroCode(step.neuroCodeLessonId) || null,
     sim: unit?.simulation || neuroSim(step.simulationId) || null,
@@ -3287,6 +3290,7 @@ function renderNeuroUnit(stepId, opts = {}) {
       <h1 class="neuro-h1">${esc(record.content.step.title)}</h1>
       <p class="neuro-unit-sub">${esc(step.explanation || '')}</p>
       <p class="neuro-unit-meta mono">${esc(step.estimatedFocus || '')}${subject ? ` &middot; ${esc(subject.name)}` : ''}</p>
+      ${!record.completedAt && neuroUnitRewritten(record) ? '<p class="nx-stage-note" id="neunitnewer">This unit has been rewritten since you started it. <button type="button" class="nx-rail-lesson">Start the new version</button> Your earlier answers stay saved.</p>' : ''}
       ${module ? `<div class="nx-unit-art">${neuroModuleArt(module.id)}</div>` : ''}
     </header>
     ${neuroRailMarkup(neuroStageKeys(record.content), 4100 + number)}
@@ -3299,6 +3303,8 @@ function renderNeuroUnit(stepId, opts = {}) {
         neuroUnitAppend();
       })
   );
+  const newer = main.querySelector('#neunitnewer button');
+  if (newer) newer.onclick = () => neuroUnitRestart(step) && renderNeuroUnit(step.id);
   neuroBindLinks(main);
   root.appendChild(main);
   setView(root);
@@ -3332,6 +3338,7 @@ function neuroUnitProgress() {
     item.querySelector('.nx-sr').textContent =
       state === 'done' ? ' (done, open again)' : state === 'now' ? ' (in progress)' : '';
   });
+  if (done) document.getElementById('neunitnewer')?.remove();
   const reread = rail.querySelector('.nx-rail-lesson');
   reread.hidden = neUnit.peek === 'lesson' || (!done && !record.stageIdx);
   rail.querySelector('.nx-rail-title').hidden = !reread.hidden;
