@@ -691,3 +691,9 @@ test('Python errors arrive as the student’s own line, the message and one plai
   assert.equal(neat('5.9303'), '5.9303');
   assert.equal(neat("{'rate': 12, 'v1.00000000001': 'x'}"), "{'rate': 12, 'v1.00000000001': 'x'}");
 });
+
+test('no script of the site uses a lookbehind, because Safari before 16.4 would lose the whole file', () => {
+  const scripts = fs.readdirSync('.').filter(name => name.endsWith('.js'));
+  assert.ok(scripts.includes('neuro.js') && scripts.includes('code-evaluator.js'));
+  for (const name of scripts) assert.doesNotMatch(fs.readFileSync(name, 'utf8'), /\(\?<[!=]/, name);
+});

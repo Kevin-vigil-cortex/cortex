@@ -879,11 +879,11 @@ test('controls, readouts, key and table say something useful', () => {
       full = { ...start(made), ...state };
     return plain(made.read(full, made.compute(full), true).flat().join(' | '));
   };
-  assert.match(words('chance', 'lab', { share: 65 }), /26 of 40 = 65 %.*4 times in 100, p = 0\.040/);
+  assert.match(words('chance', 'lab', { share: 65 }), /26 of 40 = 65%.*4 times in 100, p = 0\.040/);
   assert.match(words('chance', 'lab', { trials: 200, share: 62.5 }), /2\.5 times in 10,000, p = 0\.00025/);
-  assert.match(words('kalman', 'lesson', {}), /0\.25: go 25 % of the way.*2\.75 cm, variance 0\.75/);
+  assert.match(words('kalman', 'lesson', {}), /0\.25: go 25% of the way.*2\.75 cm, variance 0\.75/);
   assert.match(words('kalman', 'lab', { r: 9, q: 1 }), /4 steps late/);
-  assert.match(words('sentence', 'lab', { weight: 2 }), /Call Ellen \(wrong\).*2 of 9 = 22 %/);
+  assert.match(words('sentence', 'lab', { weight: 2 }), /Call Ellen \(wrong\).*2 of 9 = 22%/);
   assert.match(words('fit', 'lab', {}), /19\.66 \(cm\/s\)².*2\.1 cm\/s too high/);
 });
 

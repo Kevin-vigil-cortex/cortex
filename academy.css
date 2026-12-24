@@ -190,11 +190,6 @@
 .connect-records button { margin:6px; }
 .connect-return { border:1px solid var(--line); border-radius:10px; padding:12px; margin-bottom:24px; font-size:14px; }
 .connect-context { margin-top:32px; padding:16px; border-top:1px solid var(--line); }
-.neuro-project { max-width:1000px; --line:var(--ne-line); --text:var(--ne-text); --bg:var(--ne-surface); }
-.neuro-project section, .neuro-project details { margin:24px 0; }
-.neuro-project h2, .neuro-project h3 { margin:24px 0 12px; }
-.neuro-project p + p { margin-top:12px; }
-.neuro-project ul, .neuro-project ol { padding-left:24px; }
 .neuro-series { margin:24px 0; padding:16px; border:1px solid var(--ne-line); border-radius:10px; }
 .neuro-series-plot { container-type:inline-size; margin:12px 0; }
 .neuro-series-plot svg { display:block; width:100%; height:auto; }
@@ -207,13 +202,6 @@
 .neuro-series-marker { stroke:#eef3f6; }
 .neuro-series table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
 .neuro-series th, .neuro-series td { padding:10px; border-bottom:1px solid var(--ne-line); text-align:left; }
-.neuro-project p, .neuro-project li { line-height:1.7; overflow-wrap:anywhere; }
-.neuro-project h1, .neuro-project h2, .neuro-project h3 { overflow-wrap:anywhere; }
-.neuro-project article { border:1px solid var(--line); padding:16px; margin:16px 0; border-radius:10px; }
-.neuro-project button, .neuro-project summary { min-height:44px; white-space:normal; cursor:pointer; }
-.neuro-project summary { padding:10px 0; box-sizing:border-box; }
-.neuro-project textarea:focus-visible, .neuro-project summary:focus-visible { outline:3px solid var(--text); outline-offset:3px; }
-.neuro-project a { overflow-wrap:anywhere; text-decoration:underline; }
 .clong { max-width:1100px; }
 .clong p, .clong a, .clong h2, .clong h3 { overflow-wrap:anywhere; }
 .clong p { line-height:1.7; }

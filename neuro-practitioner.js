@@ -454,7 +454,7 @@ function projectPoints({ title, description, source, points, weights, bias, marg
     ''
   );
 }
-// How far one jump shoots past its target, and when the cursor stays within 5 % of the jump for good.
+// How far one jump shoots past its target, and when the cursor stays within 5% of the jump for good.
 function projectJump(positions, from, to, start, target, dt) {
   const part = positions.slice(from, to + 1),
     size = Math.abs(target - start),

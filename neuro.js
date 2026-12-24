@@ -1933,7 +1933,7 @@ const neuroYLabel = (size, y, label) =>
     ? `<text x="2" y="16">${esc(label)}</text>`
     : `<text x="18" y="${y}" transform="rotate(-90 18 ${y})" text-anchor="middle">${esc(label)}</text>`;
 function neuroFigureFrame(fig, draw, notes, table) {
-  return `<figure class="neuro-series"><figcaption><b>${esc(fig.title)}</b> <span>· ${esc(fig.source || 'synthetic data')}</span></figcaption>
+  return `<figure class="neuro-series"><figcaption><b>${esc(fig.title)}</b> <span>${esc(fig.source || 'synthetic data')}</span></figcaption>
     <div class="neuro-series-plot">${NEURO_FIG_SIZES.map(size => `<div class="neuro-fig-${size.name}">${draw(size)}</div>`).join('')}</div>
     ${notes}<p>${esc(fig.note || fig.description)}</p>${table}</figure>`;
 }
@@ -2155,7 +2155,7 @@ function neuroBarsMarkup(fig) {
   };
   const notes = [
     Number.isFinite(fig.reference)
-      ? `Dashed amber line: ${esc(fig.referenceLabel || 'reference')} (${neuroNumber(fig.reference)} ${esc(fig.unit)}).`
+      ? `Dashed amber line: ${esc(fig.referenceLabel || 'reference')} (${neuroNumber(fig.reference)}${fig.unit === '%' ? '' : ' '}${esc(fig.unit)}).`
       : '',
     fig.band
       ? `Shaded: ${esc(fig.bandLabel || 'band')} (${neuroNumber(fig.band[0])} to ${neuroNumber(fig.band[1])}).`

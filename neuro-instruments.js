@@ -1665,7 +1665,7 @@ function neuroBenchMarkup(sim, spec, full) {
       : `<div class="nx-live-ctl"><label for="nx-live-${esc(sim.id)}-${item.key}">${esc(item.label)}</label><span class="nx-live-val" data-bench-out="${item.key}">${esc(item.text(state[item.key]))}</span>
         <input type="range" id="nx-live-${esc(sim.id)}-${item.key}" data-bench-control="${item.key}" min="${item.min}" max="${item.max}" step="${item.step}" value="${state[item.key]}" aria-valuetext="${esc(item.text(state[item.key]))}" style="${neuroBenchFill(item, state[item.key])}"></div>`;
   return `<figure class="neuro-series nx-live" data-bench="${esc(sim.id)}" data-bench-mode="${full ? 'full' : 'explore'}">
-    <figcaption><b>${esc(tool.title)}</b> <span>&middot; adjustable${tool.picture ? '' : ' &middot; synthetic data'}</span></figcaption>
+    <figcaption><b>${esc(tool.title)}</b> <span>adjustable${tool.picture ? '' : ' &middot; synthetic data'}</span></figcaption>
     <p class="nx-live-task${view.done ? ' is-done' : ''}" data-bench-task>${view.task}</p>
     <div class="nx-live-stage"><div class="nx-live-plot" data-bench-plot>${view.svg}${view.grip ? `<span class="nx-live-grip" data-bench-grip aria-hidden="true" style="${neuroBenchGripStyle(view.grip, geom)}"><i></i></span>` : ''}</div></div>
     <p class="nx-live-key">${tool.key(full)}</p>
@@ -3280,7 +3280,7 @@ function neuroBenchChance(spec) {
     key: () =>
       `Each bar shows how often somebody who guesses among ${spec.ways} answers gets that score. Amber: as good as your decoder (white line) or better.`,
     read: (state, result) => [
-      ['Score', `${result.hits} of ${num(state.trials)} = ${num((100 * result.hits) / state.trials)}\u00a0%`],
+      ['Score', `${result.hits} of ${num(state.trials)} = ${num((100 * result.hits) / state.trials)}%`],
       ['Average guesser', `${num(state.trials / spec.ways)} of ${num(state.trials)}`],
       ['A guesser does at least this well', often(result.p), result.p < 0.05 ? 'good' : 'warn'],
       ...(spec.decoders
@@ -3465,7 +3465,7 @@ function neuroBenchKalman(spec) {
         ? `Top: two guesses at step ${look} (dotted line below) and what both give together, where a narrow curve means a sure guess. Bottom: the real position (white), the readings (amber dots) and the estimate (mint).`
         : 'Gray is what the model expects, amber the reading, mint what both give together. The narrower a curve, the surer the guess.',
     read(state, result) {
-      const gain = ['Gain', `${num(result.gain, 2)}: go ${num(result.gain * 100, 0)}\u00a0% of the way to the reading`],
+      const gain = ['Gain', `${num(result.gain, 2)}: go ${num(result.gain * 100, 0)}% of the way to the reading`],
         guess = ({ at, variance }) => `${num(at, 2)} ${unit}, variance\u00a0${num(variance, 2)}`;
       if (!path)
         return [
@@ -3614,7 +3614,7 @@ function neuroBenchSentence(spec) {
       ]),
       [
         'Wrong words',
-        `${result.wrong} of ${result.words} = ${num((100 * result.wrong) / result.words, 0)}\u00a0%`,
+        `${result.wrong} of ${result.words} = ${num((100 * result.wrong) / result.words, 0)}%`,
         result.wrong ? '' : 'good',
       ],
     ],
