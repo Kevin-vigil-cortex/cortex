@@ -4426,7 +4426,10 @@ button.neuro-trackms.open:hover { background: var(--ne-surface); }
 .neuro-trackmod-title { flex: 1 1 auto; font-size: 13px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; }
 .neuro-trackmod-stat { font-size: 11px; color: var(--ne-meta); }
 .neuro-trackmod:hover .neuro-trackmod-stat, .neuro-trackmod:focus-visible .neuro-trackmod-stat { color: var(--ne-text); }
-.neuro-trackmod + .neuro-trackrow { margin-top: 0; }
+.neuro-trackmod + .neuro-trackrow, .neuro-page .neuro-trackmod + .neuro-rows { margin-top: 0; }
+/* the same line above a group of exercises or labs is a plain heading, not a link */
+.neuro-page h2.neuro-trackmod, .neuro-page h3.neuro-trackmod { margin-bottom: 0; font: inherit; cursor: default; }
+#nesimlib { margin-top: 28px; }
 .neuro-module-units { margin-top: 22px; }
 .neuro-module-nav { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 28px; }
 .neuro-unit-sub { margin-top: 10px; color: var(--ne-body); max-width: 68ch; }
@@ -5643,13 +5646,18 @@ html:has(main.neuro-page) .connect-context a { color: var(--nx-mint); }
   cursor: pointer;
   transition: background .18s var(--ease-out);
 }
-/* An odd last card would leave an empty cell beside it. */
-@media (min-width: 1040px) { .nx-module:last-child:nth-child(odd) { grid-column: 1 / -1; } .nx-module:last-child:nth-child(odd) .nx-art { max-width: 560px; } }
 .nx-art { display: block; width: 100%; height: auto; margin: 6px 0 12px; }
 .nx-module-kicker { color: var(--nx-mint); font-family: var(--nx-mono); font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
 .nx-module-name { font-family: var(--serif); font-size: clamp(30px, 2.8vw, 38px); font-weight: 500; line-height: 1.05; transition: color .18s var(--ease-out); }
 .nx-module-lede { max-width: 500px; color: var(--nx-sub); font-size: 16px; line-height: 1.65; }
 .nx-module-go { margin-top: auto; padding-top: 6px; font-size: 15px; font-weight: 600; }
+/* An odd last card would leave an empty cell beside it, so its drawing takes the left half and its text the right. */
+@media (min-width: 1040px) {
+  .nx-module:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template: 1fr auto auto 1fr / 1fr 1fr; column-gap: 61px; }
+  .nx-module:last-child:nth-child(odd) .nx-art { grid-row: 1 / -1; margin-block: 0; }
+  .nx-module:last-child:nth-child(odd) .nx-module-kicker { align-self: end; }
+  .nx-module:last-child:nth-child(odd) .nx-module-go { align-self: start; margin-top: 0; }
+}
 .nx-module-go i { display: inline-block; font-style: normal; transition: transform .18s var(--ease-out); }
 .nx-module:hover { background: var(--nx-panel); }
 .nx-module:hover .nx-module-name { color: var(--nx-mint); }

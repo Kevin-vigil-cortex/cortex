@@ -311,8 +311,26 @@ assert.equal(Object.keys(byPrompt).length, modules.flatMap(questionsOf).length, 
   assert.equal(list.all('#necodelab [data-code]').length, plainCount);
   assert.deepEqual(
     list.all('#necodelab-numpy [data-code]').map(row => row.dataset.code),
-    numpy.map(lesson => lesson.id)
+    modules.flatMap(module => numpy.filter(lesson => lesson.moduleId === module.id)).map(lesson => lesson.id),
+    'NumPy exercises follow the modules'
   );
+  const inUnits = steps.map(step => step.neuroCodeLessonId).filter((id, i, all) => id && all.indexOf(id) === i);
+  assert.deepEqual(
+    list
+      .all('#necodelab [data-code]')
+      .map(row => row.dataset.code)
+      .slice(0, inUnits.length),
+    inUnits,
+    'Exercises stand in the order the units use them, extra practice comes last'
+  );
+  const labs = screen('/neuro?view=sims');
+  await labs.open();
+  const shown = labs.all('#nesimlib [data-sim]').map(row => row.dataset.sim);
+  assert.equal(new Set(shown).size, shown.length, 'A lab that two units share is listed once');
+  assert.deepEqual([...shown].sort(), data.simulations.map(item => item.id).sort(), 'Every lab is listed');
+  labs.find(`[data-sim="${shown[0]}"]`).click();
+  assert.equal(new URLSearchParams(labs.w.location.search).get('sim'), shown[0]);
+  assert.deepEqual(labs.errors, []);
   for (const lesson of numpy) {
     const module = modules.find(item => item.id === lesson.moduleId);
     assert.ok(

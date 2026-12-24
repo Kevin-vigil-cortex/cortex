@@ -1099,14 +1099,14 @@ async function renderNeuroAbout() {
     <p>${modules.length} modules, ${steps.length} units. Each unit pairs a short lesson with recall prompts, quick checks, a Python exercise and a decision lab. Each module ends with a checkpoint: questions you have not met in its units, in a new mix on every attempt. Six practitioner projects ask you to build one piece of the pipeline, check it against several inputs and write a short engineering memo.</p>
     <p>Python runs in your browser, in a separate worker, using Pyodide. The first run downloads the runtime. The unit exercises and the projects use only the Python standard library: plain lists and loops. ${numpyCount ? `${numpyCount} optional intermediate exercises redo the same computations with NumPy, which the runtime loads only for them.` : ''}</p>
     <h2>Review status</h2>
-    <p>The course is written and maintained by Cortex Medical Academy. ${revised} of ${steps.length} units have been revised line by line against the sources they cite.${revised < steps.length ? ' The rest are first drafts being rewritten to the same standard.' : ''} No independent subject-matter expert has reviewed the course yet. When one does, this page will say who and when.</p>
+    <p>The course is written and maintained by Cortex Medical Academy. ${revised < steps.length ? `${revised} of ${steps.length}` : `All ${steps.length}`} units have been checked line by line against the sources they cite.${revised < steps.length ? ' The rest are first drafts being rewritten to the same standard.' : ''} No independent subject-matter expert has reviewed the course yet. When one does, this page will say who and when.</p>
     ${modules
       .map(
         module =>
           `<h3>Module ${module.index} &middot; ${esc(module.title)}</h3><ul class="neuro-about-units">${module.steps
             .map(step => {
               const unit = neuroUnitLesson(step.order);
-              return `<li><span>Unit ${neuroUnitNumber(step)} &middot; ${esc(step.title)}</span><span class="mono">${unit?.revision ? `Revised &middot; rev ${unit.revision}` : 'First draft'}</span></li>`;
+              return `<li><span>Unit ${neuroUnitNumber(step)} &middot; ${esc(step.title)}</span><span class="mono">${unit?.revision > 1 ? `Revised &middot; rev ${unit.revision}` : unit?.revision ? 'New' : 'First draft'}</span></li>`;
             })
             .join('')}</ul>`
       )
@@ -2920,11 +2920,38 @@ function renderNeuroCode(codeId, opts = {}) {
   setView(root);
 }
 
+/* Exercises and labs stand in the order the course uses them, one group per module. What no unit uses
+   comes last. */
+function neuroGroupedRows(items, key, row, tag = 'h2') {
+  const steps = neuroPath()?.steps || [],
+    first = item => steps.find(step => step[key] === item.id),
+    group = (label, title, list) =>
+      list.length
+        ? `<${tag} class="neuro-trackmod"><span class="neuro-trackmod-num mono">${label}</span><span class="neuro-trackmod-title">${esc(title)}</span></${tag}><div class="neuro-rows">${list.map(row).join('')}</div>`
+        : '';
+  return (
+    neuroModules()
+      .map(module =>
+        group(
+          `Module ${module.index}`,
+          module.title,
+          module.steps.flatMap(step => items.filter(item => first(item) === step))
+        )
+      )
+      .join('') +
+    group(
+      'Extra',
+      'More practice',
+      items.filter(item => !first(item))
+    )
+  );
+}
 function renderNeuroCodeLab() {
   neuroRoute(null, null, null, 'code');
   const lessons = NEURO.data?.neuroCodeLessons || [],
     modules = neuroModules(),
-    numpy = lessons.filter(neuroCodeUsesNumpy),
+    moduleAt = lesson => modules.findIndex(item => item.id === lesson.moduleId),
+    numpy = lessons.filter(neuroCodeUsesNumpy).sort((a, b) => moduleAt(a) - moduleAt(b)),
     plain = lessons.filter(lesson => !neuroCodeUsesNumpy(lesson) && !lesson.zero),
     zero = neuroZeroLessons();
   const root = el('<div></div>');
@@ -2935,8 +2962,12 @@ function renderNeuroCodeLab() {
       <span class="neuro-row-right">${neuroCodeHasActivity(lesson.id) ? '<span class="pill">started</span>' : ''}</span>
     </button>`;
   const place = lesson => {
-    const module = modules.find(item => item.id === lesson.moduleId);
+    const module = modules[moduleAt(lesson)];
     return module ? `Module ${module.index}: ${module.title}` : lesson.difficulty || 'intermediate';
+  };
+  const unit = lesson => {
+    const step = neuroPath()?.steps.find(item => item.neuroCodeLessonId === lesson.id);
+    return step ? `Unit\u00a0${neuroUnitNumber(step)}` : lesson.difficulty || 'beginner';
   };
   const main = el(`<main class="neuro-page neuro-inner">
     <section class="neuro-body">
@@ -2946,7 +2977,7 @@ function renderNeuroCodeLab() {
       <p class="neuro-lede">${numpy.length ? `${plain.length} exercises in plain Python and ${numpy.length} in NumPy.` : `${lessons.length} short Python exercises.`} Each one runs in your browser and is checked against several inputs, not just the printed example. No Python available? Every exercise also has a trace-by-hand mode.</p>
       ${zero.length ? `<p class="neuro-tier-note">New to code? <a href="/neuro?view=python" data-neuro-python>Python from zero</a> has ${zero.length} short lessons that start with the very first line.</p>` : ''}
       ${numpy.length ? '<h2 class="neuro-tier">Foundations <span>plain Python</span></h2>' : ''}
-      <div class="neuro-rows" id="necodelab">${plain.map(lesson => row(lesson, lesson.difficulty || 'beginner')).join('')}</div>
+      <div id="necodelab">${neuroGroupedRows(plain, 'neuroCodeLessonId', lesson => row(lesson, unit(lesson)), 'h3')}</div>
       ${
         numpy.length
           ? `<h2 class="neuro-tier">Intermediate <span>NumPy</span></h2>
@@ -2969,6 +3000,14 @@ function renderNeuroSimLibrary() {
   neuroRoute(null, null, null, 'sims');
   const sims = NEURO.data?.simulations || [],
     live = sims.filter(neuroLabInstrument).length;
+  const row = sim => {
+    const prev = NEURO_PROG.simWork[sim.id];
+    return `<button class="neuro-row" data-sim="${esc(sim.id)}">
+      <span class="neuro-row-main"><span class="neuro-row-title">${esc(sim.title)}</span>
+      <span class="neuro-row-sub neuro-row-sub--sentence">${esc(sim.oneLineMaster)}</span></span>
+      <span class="neuro-row-right">${neuroLabInstrument(sim) ? '<span class="pill nx-live-pill">adjustable</span>' : ''}${prev ? `<span class="pill">${prev.completedAt ? 'done' : 'resume'}</span>` : NEURO_PROG.sims[sim.id] ? '<span class="pill">started</span>' : ''}</span>
+    </button>`;
+  };
   const root = el('<div></div>');
   root.appendChild(topbar('neuro'));
   const main = el(`<main class="neuro-page neuro-inner">
@@ -2977,21 +3016,13 @@ function renderNeuroSimLibrary() {
       <span class="neuro-eyebrow">NeuroSim Lab</span>
       <h1 class="neuro-h1">Decision labs.</h1>
       <p class="neuro-lede">${sims.length} short decision labs. Read the scenario, pick the best next step, then compare your answer with the model.${live ? ` ${live} have a plot you can adjust.` : ''}</p>
-      <div class="neuro-rows" id="nesimlib"></div>
+      <div id="nesimlib">${neuroGroupedRows(sims, 'simulationId', row)}</div>
     </section>
   </main>`);
   main.querySelector('#neback').addEventListener('click', renderNeuroEngineering);
-  const rows = main.querySelector('#nesimlib');
-  for (const sim of sims) {
-    const prev = NEURO_PROG.simWork[sim.id];
-    const row = el(`<button class="neuro-row">
-      <span class="neuro-row-main"><span class="neuro-row-title">${esc(sim.title)}</span>
-      <span class="neuro-row-sub neuro-row-sub--sentence">${esc(sim.oneLineMaster)}</span></span>
-      <span class="neuro-row-right">${neuroLabInstrument(sim) ? '<span class="pill nx-live-pill">adjustable</span>' : ''}${prev ? `<span class="pill">${prev.completedAt ? 'done' : 'resume'}</span>` : NEURO_PROG.sims[sim.id] ? '<span class="pill">started</span>' : ''}</span>
-    </button>`);
-    row.addEventListener('click', () => renderNeuroSim(sim.id));
-    rows.appendChild(row);
-  }
+  main
+    .querySelectorAll('[data-sim]')
+    .forEach(button => button.addEventListener('click', () => renderNeuroSim(button.dataset.sim)));
   root.appendChild(main);
   setView(root);
 }
