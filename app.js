@@ -230,8 +230,8 @@ const SECTION_SCRIPTS = {
     'mcat-course.js?v=23',
     'mcat-coverage.js?v=3',
     'mcat-v2-engine.js?v=11',
-    'mcat-v2.js?v=19',
-    'mcat.js?v=91',
+    'mcat-v2.js?v=20',
+    'mcat.js?v=92',
   ],
   // dat.js loads second on purpose: it declares window.DAT so later DAT modules can
   // register their pausers at load time. Each milestone appends its own lines here.
