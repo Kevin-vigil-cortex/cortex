@@ -17,6 +17,21 @@
   const vector = value =>
     Array.isArray(value) && value.length > 0 && value.length <= 512 && value.every(Number.isFinite);
   const matrix = value => Array.isArray(value) && value.length > 0 && value.every(vector);
+  const texts = (value, least, most) =>
+    Array.isArray(value) && value.length >= least && value.length <= most && value.every(x => text(x));
+  // The teaching parts of a project. A run saved before they existed does not have them and still opens.
+  const TEACHING = {
+    question: text,
+    steps: value => texts(value, 3, 5),
+    returns: value => Array.isArray(value) && value.length > 0 && value.every(row => texts(row, 2, 2)),
+    example: value => object(value) && Array.isArray(value.args) && Object.hasOwn(value, 'expected'),
+    hints: value => texts(value, 1, 5),
+    newPython: value => Array.isArray(value) && value.every(item => object(item) && text(item.code) && text(item.text)),
+    buildsOn: value => Array.isArray(value) && value.every(id),
+    look: value => object(value) && text(value.question) && text(value.answer),
+    notShown: value => texts(value, 1, 6),
+    extension: text,
+  };
   function validPreview(preview) {
     if (!object(preview) || !text(preview.units)) return false;
     if (preview.kind === 'signal')
@@ -103,7 +118,8 @@
       ) ||
       !object(project.review) ||
       !['pending', 'reviewed'].includes(project.review.status) ||
-      (project.review.status === 'reviewed' && (!text(project.review.reviewer) || !text(project.review.reviewedOn)))
+      (project.review.status === 'reviewed' && (!text(project.review.reviewer) || !text(project.review.reviewedOn))) ||
+      Object.entries(TEACHING).some(([key, valid]) => Object.hasOwn(project, key) && !valid(project[key]))
     )
       throw Error('The project description is incomplete.');
     const checks = project.checks;
@@ -228,10 +244,11 @@
         !id(key) ||
         !object(value) ||
         !Array.isArray(value.history) ||
+        (value.earlier !== undefined && !Array.isArray(value.earlier)) ||
         (value.current !== null && !object(value.current))
       )
         throw Error('A project history is invalid.');
-      const runs = [...value.history, ...(value.current ? [value.current] : [])];
+      const runs = [...value.history, ...(value.earlier || []), ...(value.current ? [value.current] : [])];
       if (new Set(runs.map(run => run.runId)).size !== runs.length)
         throw Error('Project histories contain a duplicate run.');
       for (const run of runs) {
@@ -281,6 +298,10 @@
     attempt.result = clone(result);
     attempt.status = 'done';
     attempt.finishedAt = now;
+    // A check stores its results, so a long evening of checks would fill the browser's storage.
+    // The first one, the first pass and the last ten tell the story of the run.
+    const pass = work.attempts.find(a => a.result?.passed);
+    work.attempts = work.attempts.filter((a, i, all) => i === 0 || a === pass || i >= all.length - 10);
     return true;
   }
   function interrupt(work) {
@@ -292,6 +313,16 @@
       }
     return changed;
   }
+  /* What a memo answer has so far. It needs 12 words, and the one about the result a number.
+     This keeps "ok" from finishing a project. Nobody grades what the words say. */
+  const MEMO_WORDS = 12;
+  function memoState(key, value) {
+    const words = String(value || '')
+      .split(/\s+/)
+      .filter(word => /[\p{L}\p{N}]/u.test(word)).length;
+    const number = key !== 'result' || /\d/.test(value);
+    return { words, number, done: words >= MEMO_WORDS && number };
+  }
   function ready(work) {
     const last = work.attempts.at(-1);
     return (
@@ -299,7 +330,7 @@
       last?.status === 'done' &&
       last.result.passed &&
       last.draft === work.draft &&
-      MEMO.every(key => text(work.memo[key]))
+      MEMO.every(key => memoState(key, work.memo[key]).done)
     );
   }
   function complete(work, now = Date.now()) {
@@ -326,6 +357,9 @@
   }
   return {
     MEMO,
+    MEMO_WORDS,
+    TEACHING: Object.keys(TEACHING),
+    memoState,
     clone,
     canonicalInputs,
     inputDigest,

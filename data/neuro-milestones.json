@@ -1,6 +1,6 @@
 {
   "track": "Practitioner",
-  "tagline": "Six synthetic projects, including a capstone. Reproducible code checks and written engineering comparisons; independent review pending.",
+  "tagline": "Six projects you can show to others, from a first signal viewer to a complete pipeline. You write the code, check it, and explain what it shows. Independent review pending.",
   "milestones": [
     {
       "id": "neural-signal-viewer",
@@ -13,10 +13,10 @@
         "bci-path-05-filtering-smoothing"
       ],
       "phase": "Signal Acquisition",
-      "shortDescription": "Describe a sampled signal with units and separate threshold samples from inferred biological events.",
+      "shortDescription": "Turn a list of voltages into six numbers and positions, and learn why counting samples is not counting spikes.",
       "status": "live",
       "reviewStatus": "Independent engineering review pending",
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "spike-detector",
@@ -31,14 +31,14 @@
         "bci-path-13-population-vectors"
       ],
       "phase": "Detection & Features",
-      "shortDescription": "Group threshold excursions and explain what a global statistical threshold can and cannot establish.",
+      "shortDescription": "Let a recording set its own threshold, group the samples below it into events, and find out why one spike slips through.",
       "status": "live",
       "reviewStatus": "Independent engineering review pending",
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "noise-smoother",
-      "title": "Noise Smoother & Drift Corrector",
+      "title": "Drift Remover",
       "requires": [
         "bci-path-01-time-series",
         "bci-path-02-spike-detection",
@@ -51,10 +51,10 @@
         "bci-path-09-decoder-drift"
       ],
       "phase": "Preprocessing & Stability",
-      "shortDescription": "Implement a causal rolling baseline estimate and quantify its edge and waveform distortion.",
+      "shortDescription": "Take slow drift out of a signal with a moving average, and see what that does to the pulses.",
       "status": "live",
       "reviewStatus": "Independent engineering review pending",
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "leftright-decoder",
@@ -72,10 +72,10 @@
         "bci-path-14-weighted-decoder"
       ],
       "phase": "Decoding & Control",
-      "shortDescription": "Fit an inspectable two-class linear rule using training data only and keep the held-out result separate.",
+      "shortDescription": "Fit a straight line to labeled points, then test it on four points it has not seen.",
       "status": "live",
       "reviewStatus": "Independent engineering review pending",
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "cursor-simulator",
@@ -95,10 +95,10 @@
         "bci-path-16-latency-and-timing"
       ],
       "phase": "Closed-Loop Feedback",
-      "shortDescription": "Reproduce a delayed-feedback trajectory and distinguish model time from execution time.",
+      "shortDescription": "Steer a cursor by an old picture of itself, and measure what 80 and 150 ms of delay do.",
       "status": "live",
       "reviewStatus": "Independent engineering review pending",
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "closed-loop-capstone",
@@ -126,10 +126,10 @@
         "bci-path-20-unit20-capstone"
       ],
       "phase": "Capstone Integration",
-      "shortDescription": "Reproduce a bounded synthetic pipeline and trace how preprocessing, detection and decoding affect its cursor output.",
+      "shortDescription": "Connect your own functions into one pipeline, from raw channels to a moving cursor.",
       "status": "live",
       "reviewStatus": "Independent engineering review pending",
-      "revision": 1
+      "revision": 2
     }
   ]
 }

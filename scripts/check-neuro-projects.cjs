@@ -6,7 +6,9 @@ const Core = require('../neuro-project-engine.js');
 const read = name => JSON.parse(fs.readFileSync('data/' + name));
 const data = read('neuro-projects.json'),
   milestones = read('neuro-milestones.json').milestones;
-const units = read('neuro.json').learningPaths[0].steps.map(step => step.id);
+const course = read('neuro.json'),
+  units = course.learningPaths[0].steps.map(step => step.id),
+  exercises = new Set(course.neuroCodeLessons.map(lesson => lesson.id));
 assert.equal(data.version, 1);
 assert.equal(data.projects.length, milestones.length);
 assert.equal(new Set(data.projects.map(p => p.id)).size, data.projects.length);
@@ -15,7 +17,20 @@ const projects = data.projects.map((project, index) => {
   Core.validateProject(project);
   const milestone = milestones[index];
   assert.equal(project.id, milestone.id);
+  assert.equal(project.title, milestone.title);
   assert.equal(project.revision, milestone.revision);
+  // Old saved runs may lack the teaching parts. A project offered today may not, except for the extension.
+  for (const key of Core.TEACHING)
+    assert.ok(key === 'extension' || Object.hasOwn(project, key), project.id + ' has no ' + key);
+  assert.ok(
+    !project.returns.some(([key]) => !project.starter.includes('"' + key + '"')),
+    project.id + ': starter keys'
+  );
+  assert.equal((project.starter.match(/^ {4}# \d\. /gm) || []).length, project.steps.length, project.id + ': steps');
+  assert.ok(Math.max(...project.starter.split('\n').map(line => line.length)) <= 62, project.id + ': starter width');
+  for (const key of Core.MEMO) assert.ok(Core.memoState(key, project.modelMemo[key]).done, project.id + ' ' + key);
+  for (const source of project.buildsOn)
+    assert.ok(exercises.has(source) || data.projects.slice(0, index).some(p => p.id === source), source);
   assert.deepEqual(project.prerequisites, milestone.requires);
   assert.ok(milestone.requires.every(id => units.includes(id)));
   assert.equal(project.previousProject, index ? data.projects[index - 1].id : null);
