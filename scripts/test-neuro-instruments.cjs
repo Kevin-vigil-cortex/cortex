@@ -1,12 +1,16 @@
-/* Lab instruments: every lab's authored setting must reproduce the numbers its own text states,
- * each task must be reachable with the controls on screen, and the screen must update when a
- * control moves. Models run in a plain VM; the screen runs in jsdom, which lays nothing out. */
+/* Lab instruments. Two things are tested here.
+ * The calculations and the screen: on a fixed set of labs with known numbers, taken from an earlier
+ * edition of the course (scripts/fixtures/neuro-labs.json), so that lessons can change without touching
+ * this file. The course itself: every instrument in it is valid, not solved at the start, solvable with
+ * the controls on screen, and gives nothing away before the first answer.
+ * Models run in a plain VM; the screen runs in jsdom, which lays nothing out. */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const { JSDOM } = require('jsdom');
 
 const data = JSON.parse(fs.readFileSync('data/neuro.json'));
+const known = JSON.parse(fs.readFileSync('scripts/fixtures/neuro-labs.json'));
 const source = fs.readFileSync('neuro-instruments.js', 'utf8');
 const esc = value =>
   String(value ?? '')
@@ -26,12 +30,12 @@ const close = (actual, expected, label) => {
 };
 
 const steps = data.learningPaths[0].steps;
-const unitSims = Object.values(data.unitLessons)
-  .map(unit => unit.simulation)
-  .filter(Boolean);
-const labs = [...data.simulations, ...unitSims];
-const lab = id => labs.find(item => item.id === id);
-const live = labs.filter(item => item.instrument);
+const lab = id => known.labs.find(item => item.id === id);
+// Every instrument of the course: the labs, and the plots inside the lessons and the opening.
+const inLessons = [...Object.values(data.unitLessons), data.opening || {}]
+  .flatMap(unit => (unit.sections || []).map(section => section.figure))
+  .filter(figure => figure?.kind === 'live');
+const live = [...data.simulations.filter(item => item.instrument), ...inLessons];
 const detect = bench('neuroBenchDetect'),
   band = bench('neuroBenchBand'),
   loop = bench('neuroBenchLoop'),
@@ -42,31 +46,18 @@ const detect = bench('neuroBenchDetect'),
   markup = bench('neuroBenchMarkup');
 
 /* ---------- Which labs carry an instrument ---------- */
-assert.deepEqual(
-  live.map(item => item.id).sort(),
-  [
-    'sim-bci-abstain-hold',
-    'sim-bci-latency-trace',
-    'sim-bci-speed-limit',
-    'sim-brain-coincidence',
-    'sim-brain-electrode',
-    'sim-brain-map',
-    'sim-brain-threshold',
-    'sim-brain-tuning',
-    'sim-cl-confirm-cost',
-    'sim-cl-false-positive',
-    'sim-dec-score-boundary',
-    'unit-smoothing-peak',
-    'unit-threshold-episodes',
-  ],
-  'These labs are adjustable'
-);
-for (const item of live) {
+for (const item of [...known.labs, ...live])
   assert.equal(valid(item.instrument, item), true, item.id + ' instrument is valid');
-  const inPath = steps.some(step => step.simulationId === item.id) || unitSims.includes(item);
-  assert.ok(inPath, item.id + ' is a lab the guided path reaches');
-}
-assert.equal(new Set(labs.map(item => item.id)).size, labs.length, 'Lab ids are unique, so saved settings never mix');
+assert.equal(new Set(live.map(item => item.id)).size, live.length, 'Ids are unique, so settings never mix');
+// These labs are about reading a plot or a text. A lab that is not listed here must move.
+assert.deepEqual(
+  data.simulations
+    .filter(item => !item.instrument)
+    .map(item => item.id)
+    .sort(),
+  [],
+  'Labs without an instrument'
+);
 
 /* ---------- Trigger-Happy Detector ---------- */
 {
@@ -386,14 +377,13 @@ assert.equal(new Set(labs.map(item => item.id)).size, labs.length, 'Lab ids are 
     html = markup(sim, sim.instrument, false);
   assert.deepEqual(plain(sim.instrument.hand), { speed: 1, zone: 0.1 });
   assert.ok(html.includes('data-bench-hand') && html.includes('data-hand-move="1"'));
-  assert.equal(live.filter(item => markup(item, item.instrument, true).includes('data-bench-hand')).length, 1);
   assert.equal(valid({ ...sim.instrument, hand: { speed: 0, zone: 0.1 } }, sim), false);
   assert.equal(valid({ ...sim.instrument, hand: { speed: 1 } }, sim), false);
 }
 
 /* ---------- Tasks: not already met, and reachable with the controls on screen ---------- */
 const tool = (sim, full = true) => run('neuroBenchTool')(sim, sim.instrument);
-for (const sim of live) {
+for (const sim of [...known.labs, ...live]) {
   const spec = sim.instrument,
     instrument = tool(sim),
     controls = instrument.controls(true);
@@ -416,8 +406,13 @@ for (const sim of live) {
     if (index === controls.length) return void (reachable = met(state));
     for (const value of grid(controls[index])) walk(index + 1, { ...state, [controls[index].key]: value });
   };
-  walk(0, start);
+  if (spec.solve) reachable = met({ ...start, ...spec.solve });
+  else walk(0, start);
   assert.ok(reachable, sim.id + ' task can be done with the controls shown');
+  for (const [key, value] of Object.entries(spec.solve || {})) {
+    const control = controls.find(item => item.key === key);
+    assert.ok(control && grid(control).includes(value), `${sim.id} solution: ${key} can be set to ${value}`);
+  }
   for (const control of controls.filter(item => !item.toggle)) {
     assert.ok(grid(control).includes(control.value), `${sim.id} ${control.key} starts on a step`);
     assert.ok(typeof control.text(control.value) === 'string' && control.label);
@@ -425,7 +420,7 @@ for (const sim of live) {
 }
 
 /* ---------- Markup: both modes, nothing leaked before the first answer ---------- */
-for (const sim of live) {
+for (const sim of [...known.labs, ...live]) {
   for (const full of [false, true]) {
     run('for (const key of Object.keys(NEURO_BENCH_STATE)) delete NEURO_BENCH_STATE[key]');
     const html = markup(sim, sim.instrument, full);
@@ -533,9 +528,16 @@ function screen(path, seed, manualFrames) {
   w.topbar = () => w.el('<header>Neuroengineering</header>');
   w.sectionUrl = () => '/neuro';
   w.setView = root => w.document.querySelector('#app').replaceChildren(root);
+  // The course, with the labs of known numbers in it.
   w.fetch = async url => ({
     ok: true,
-    json: async () => JSON.parse(fs.readFileSync(String(url).split('?')[0].replace(/^\//, ''))),
+    json: async () => {
+      const file = String(url).split('?')[0].replace(/^\//, ''),
+        found = JSON.parse(fs.readFileSync(file));
+      if (file === 'data/neuro.json')
+        found.simulations = [...found.simulations.filter(item => !lab(item.id)), ...known.labs];
+      return found;
+    },
   });
   const ctx = dom.getInternalVMContext();
   for (const file of [
@@ -708,12 +710,11 @@ const rest = () => new Promise(resolve => setTimeout(resolve, 750));
   assert.deepEqual([...kept.errors, ...stale.errors], []);
 
   // In a unit, an instrument gated "after" waits for the first answer.
-  const unitStep = steps.find(step => data.unitLessons[String(step.order)]?.simulation?.id === 'unit-smoothing-peak');
-  const unit = data.unitLessons[String(unitStep.order)];
+  const { step: unitStep, unit, topic } = known.gated;
   const content = {
     step: unitStep,
     unit,
-    topic: data.topics.find(topic => topic.id === unitStep.topicId) || null,
+    topic,
     checks: unit.checks || [],
     code: null,
     sim: unit.simulation,

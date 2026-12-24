@@ -330,6 +330,8 @@ test('no hint against a model solution, and every model solution passes its own 
   }
   for (const item of JSON.parse(fs.readFileSync('data/neuro.json')).neuroCodeLessons)
     assert.equal(call('neuroSilentSlip', item.solution, item.solution), '', item.id);
+  const flip = 'def flip(speed):\n    return -speed';
+  assert.equal(call('neuroSilentSlip', flip, flip), '', 'A minus after return is a sign, not a lost calculation');
 });
 
 test('blank lines at the top and a shared indentation change neither the result nor the line numbers', async () => {

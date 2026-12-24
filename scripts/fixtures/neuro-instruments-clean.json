@@ -1,0 +1,690 @@
+{
+  "about": "Specs for the five instruments of the module \"Clean signals\". `lab` fits a lab, `lesson` fits a live figure inside a lesson. `fields` explains every field, `facts` every fact that a goal can use. All signals are computed, none was recorded.",
+  "common": {
+    "kind": "always the name of the instrument",
+    "gate": "\"after\": the sliders appear after the first answer in a lab. \"open\": they work from the start (needs `explore`)",
+    "title": "heading of the plot, up to about 45 characters",
+    "explore": "what to do before there is a task, one or two sentences",
+    "task": "what to reach, in words that match `goal` exactly",
+    "goal": "list of rules [fact, comparison, number]; all of them must hold. Comparisons: = > < >= <=",
+    "solve": "slider positions that reach the goal. The student never sees them, check.mjs and walk.mjs use them",
+    "done": "what the result means, shown when the goal is reached"
+  },
+  "adc": {
+    "lab": {
+      "kind": "adc",
+      "gate": "open",
+      "title": "A brain signal that has to fit into numbers",
+      "seconds": 0.5,
+      "rateHz": 30000,
+      "channels": 96,
+      "wave": {
+        "size": 1,
+        "hz": 3,
+        "turn": 0.3
+      },
+      "jump": {
+        "at": 0.3,
+        "size": 3,
+        "fade": 0.12
+      },
+      "spikes": [
+        {
+          "at": 0.08,
+          "size": 60
+        },
+        {
+          "at": 0.2,
+          "size": 70
+        },
+        {
+          "at": 0.35,
+          "size": 80
+        }
+      ],
+      "look": 1,
+      "bits": {
+        "value": 10,
+        "min": 8,
+        "max": 16,
+        "step": 1
+      },
+      "range": {
+        "value": 2,
+        "values": [0.5, 1, 2, 5, 10, 20]
+      },
+      "explore": "Change the input range and watch the thick amber line. Then change the bits of the converter and watch the stairs in the lower plot.",
+      "task": "Clip nothing, give the spike at least 20 steps, and stay below 4.5 MB per second, the most this wireless link can carry.",
+      "goal": [
+        ["clipped", "=", 0],
+        ["stepsPerSpike", ">=", 20],
+        ["rate", "<", 4.5]
+      ],
+      "solve": {
+        "bits": 12,
+        "range": 4
+      },
+      "done": "A range of 10 mV and 12 bits. More bits alone could never bring the jump back: what lies beyond the limits is not stored at all. A wide range makes every step coarser, and 12 bits buy enough fine steps back."
+    },
+    "lesson": {
+      "kind": "adc",
+      "gate": "open",
+      "title": "An input range that is too small",
+      "seconds": 0.4,
+      "rateHz": 20000,
+      "channels": 32,
+      "wave": {
+        "size": 0.8,
+        "hz": 4,
+        "turn": 0.45
+      },
+      "jump": {
+        "at": 0.22,
+        "size": 1.6,
+        "fade": 0.08
+      },
+      "spikes": [
+        {
+          "at": 0.06,
+          "size": 60
+        },
+        {
+          "at": 0.24,
+          "size": 60
+        }
+      ],
+      "look": 0,
+      "bits": {
+        "value": 12,
+        "min": 8,
+        "max": 16,
+        "step": 1
+      },
+      "range": {
+        "value": 1,
+        "values": [0.5, 1, 2, 5, 10, 20]
+      },
+      "explore": "Widen the input range. Watch two things: the thick amber line and the size of one step.",
+      "task": "Find the smallest input range that clips nothing.",
+      "goal": [
+        ["clipped", "=", 0],
+        ["range", "<=", 5]
+      ],
+      "solve": {
+        "range": 3
+      },
+      "done": "At 5 mV everything fits. The price is a coarser step: 1.22 µV instead of 0.24 µV. The spike now has 49 steps instead of 246, which is still plenty."
+    },
+    "fields": {
+      "seconds": {
+        "name": "length of the stretch in the upper plot",
+        "unit": "s",
+        "range": "0.05 to 2; seconds × rateHz at most 30,000"
+      },
+      "rateHz": {
+        "name": "samples per second and channel",
+        "unit": "samples/s",
+        "range": "5,000 to 32,000"
+      },
+      "channels": {
+        "name": "number of channels, only used for the data per second",
+        "unit": "channels",
+        "range": "1 to 100,000"
+      },
+      "wave": {
+        "name": "the slow brain wave: size (from the middle to the top), hz, turn (where it starts, 0 to 1 = one full cycle)",
+        "unit": "mV, Hz, cycles",
+        "range": "size 0 to 10, hz 0.1 to 100"
+      },
+      "jump": {
+        "name": "optional movement artifact: a sudden jump at the time `at` that fades away; fade is the time in which it drops to 37 %",
+        "unit": "s, mV, s",
+        "range": "size -50 to 50, fade 0.001 to 10"
+      },
+      "spikes": {
+        "name": "1 to 4 spikes: at (time of the trough) and size (depth of the trough)",
+        "unit": "s, µV",
+        "range": "size 5 to 1,000, usually 50 to 100"
+      },
+      "look": {
+        "name": "which spike the lower plot shows, counted from 0",
+        "unit": "",
+        "range": "0 to number of spikes - 1"
+      },
+      "bits": {
+        "name": "slider: bits of the converter; there are 2 ** bits steps",
+        "unit": "bits",
+        "range": "min 4, max 18"
+      },
+      "range": {
+        "name": "slider over a list: the full input range. 10 means from -5 to 5 mV",
+        "unit": "mV",
+        "range": "2 to 24 values from 0.1 to 100, rising; value must be in the list"
+      }
+    },
+    "facts": {
+      "bits": "bits of the converter",
+      "range": "input range in mV (the value, not the position of the slider)",
+      "step": "size of one step in µV: range × 1,000 / 2 ** bits",
+      "stepsPerSpike": "depth of the shown spike divided by the step, one decimal",
+      "clipped": "number of samples beyond the limits of the input range",
+      "rate": "data per second in MB (1 MB = 1,000,000 bytes): channels × rateHz × bits / 8 / 1,000,000"
+    },
+    "notes": "`range.value` is a number from the list, but `solve` uses the position in the list, counted from 0: in the lab, position 4 is 10 mV. The colors of the readouts follow the numbers in `goal` (without a rule: 20 steps)."
+  },
+  "alias": {
+    "lab": {
+      "kind": "alias",
+      "gate": "open",
+      "title": "A fan at 90 Hz in a brain recording",
+      "unit": "µV",
+      "size": 50,
+      "turn": 0.05,
+      "seconds": 0.1,
+      "hz": {
+        "value": 90,
+        "min": 10,
+        "max": 100,
+        "step": 5
+      },
+      "rate": {
+        "value": 100,
+        "min": 50,
+        "max": 400,
+        "step": 10
+      },
+      "explore": "Change the samples per second and watch the mint line. The real wave stays where it is.",
+      "task": "With 100 samples per second the 90 Hz fan looks like a 10 Hz brain rhythm. Find the slowest recording speed that shows the fan as it is.",
+      "goal": [
+        ["hz", "=", 90],
+        ["fooled", "=", 0],
+        ["rate", "<=", 190]
+      ],
+      "solve": {
+        "rate": 190
+      },
+      "done": "190 samples per second. At exactly 180 each cycle gets two samples, and they can fall anywhere on the wave: here it seems to shrink from 50 to 15.5 µV. You need more than two samples per cycle."
+    },
+    "lesson": {
+      "kind": "alias",
+      "gate": "open",
+      "title": "Mains hum that turns into a slow rhythm",
+      "unit": "µV",
+      "size": 100,
+      "turn": 0.1,
+      "seconds": 0.1,
+      "hz": {
+        "value": 60,
+        "min": 10,
+        "max": 100,
+        "step": 5
+      },
+      "rate": {
+        "value": 200,
+        "min": 40,
+        "max": 300,
+        "step": 10
+      },
+      "explore": "Lower the samples per second step by step. The real wave stays at 60 Hz. The mint line does not.",
+      "task": "Find a recording speed that makes the 60 Hz hum look like a 10 Hz rhythm.",
+      "goal": [
+        ["hz", "=", 60],
+        ["apparent", "=", 10]
+      ],
+      "solve": {
+        "rate": 50
+      },
+      "done": "50 and 70 samples per second both do it, because 60 is 10 more than 50 and 10 less than 70. Nobody can repair this afterwards: the stored numbers are the same as for a true 10 Hz wave."
+    },
+    "fields": {
+      "unit": {
+        "name": "unit of the voltage",
+        "unit": "text",
+        "range": "µV"
+      },
+      "size": {
+        "name": "size of the wave from the middle to the top",
+        "unit": "`unit`",
+        "range": "above 0"
+      },
+      "turn": {
+        "name": "where the wave starts, as a part of one cycle. Only matters at exactly two samples per cycle, where the size that is seen is size × |sin(2π × turn)|",
+        "unit": "cycles",
+        "range": "0 to 1; 0.05 to 0.2 works well, 0 would make the wave vanish there"
+      },
+      "seconds": {
+        "name": "length of the plot",
+        "unit": "s",
+        "range": "hz.max × seconds at most 10, rate.max × seconds at most 59"
+      },
+      "hz": {
+        "name": "slider: the real wave",
+        "unit": "Hz",
+        "range": "whole numbers from 1"
+      },
+      "rate": {
+        "name": "slider: samples per second",
+        "unit": "samples/s",
+        "range": "whole numbers from 1"
+      }
+    },
+    "facts": {
+      "hz": "frequency of the real wave",
+      "rate": "samples per second",
+      "apparent": "frequency the computer believes in: min(hz % rate, rate - hz % rate)",
+      "fooled": "1 when there are two samples per cycle or fewer (rate ≤ 2 × hz), otherwise 0"
+    },
+    "notes": "At a rate of exactly 2 × hz the frequency is right and the size is wrong, so `fooled` is 1 there. When hz is a multiple of the rate, `apparent` is 0 and the wave turns into a flat line."
+  },
+  "filter": {
+    "lab": {
+      "kind": "filter",
+      "gate": "open",
+      "title": "A spike in the middle of mains hum",
+      "rateHz": 20000,
+      "ms": 80,
+      "event": {
+        "name": "Spike",
+        "size": 90,
+        "width": 0.2,
+        "at": [9, 31, 47, 68]
+      },
+      "hum": {
+        "hz": 60,
+        "size": 50
+      },
+      "drift": {
+        "hz": 4,
+        "size": 40
+      },
+      "noise": 6,
+      "low": {
+        "value": 0,
+        "values": [0, 30, 60, 100, 150, 200, 300, 500, 1000]
+      },
+      "high": {
+        "value": 10000,
+        "values": [500, 1000, 2000, 3000, 5000, 10000]
+      },
+      "future": {
+        "value": false
+      },
+      "explore": "Raise the low edge. Watch the hum in the filtered trace and the shape of the spike in the close up.",
+      "task": "Working live, keep at least 70% of the spike and let at most 10% of the hum through.",
+      "goal": [
+        ["spike", ">=", 70],
+        ["hum", "<=", 10],
+        ["future", "=", 0]
+      ],
+      "solve": {
+        "low": 5
+      },
+      "done": "A low edge of 200 Hz keeps 71% of the spike and 7.6% of the hum. An edge at 60 Hz lets half of the hum through, because this gentle filter only starts to work there. At 300 Hz the spike gets too small. Look at the close up: the filter also made the bump after the spike larger than it really is."
+    },
+    "lesson": {
+      "kind": "filter",
+      "gate": "open",
+      "title": "A slow wave that arrives late",
+      "rateHz": 1000,
+      "ms": 600,
+      "event": {
+        "name": "Slow wave",
+        "size": 80,
+        "width": 60,
+        "at": [250]
+      },
+      "hum": {
+        "hz": 60,
+        "size": 40
+      },
+      "drift": {
+        "hz": 0.4,
+        "size": 25
+      },
+      "noise": 6,
+      "low": {
+        "value": 0,
+        "values": [0, 0.5, 1, 2, 5]
+      },
+      "high": {
+        "value": 500,
+        "values": [2, 5, 10, 15, 20, 30, 60, 100, 500]
+      },
+      "future": {
+        "value": false
+      },
+      "explore": "Lower the high edge. The hum fades, and the mint line in the close up slides to the right.",
+      "task": "Working live, bring the hum down to 10% and keep at least 90% of the wave. Then read the delay.",
+      "goal": [
+        ["hum", "<=", 10],
+        ["spike", ">=", 90],
+        ["future", "=", 0]
+      ],
+      "solve": {
+        "high": 4
+      },
+      "done": "Only 20 Hz does both, and the peak comes 14 ms late. At 10 Hz hardly any hum is left, but the wave loses a fifth of its height and comes 25 ms late. Tick the box and the delay is gone. That works for a finished recording, not for a device that has to act now."
+    },
+    "fields": {
+      "rateHz": {
+        "name": "samples per second",
+        "unit": "samples/s",
+        "range": "200 to 30,000; 10 to 20 samples per event width or more look good"
+      },
+      "ms": {
+        "name": "length of the plot",
+        "unit": "ms",
+        "range": "ms × rateHz / 1,000 between 200 and 3,000 samples"
+      },
+      "event": {
+        "name": "what the filter should keep: name (used in the readouts), size (depth of the trough), width (of the trough at half its depth) and at (1 to 8 times of the trough)",
+        "unit": "µV, ms, ms",
+        "range": "width at least 2 samples and at most a fifth of the plot"
+      },
+      "hum": {
+        "name": "hum of the power line: hz and size (from the middle to the top)",
+        "unit": "Hz, µV",
+        "range": "hz at most a quarter of rateHz"
+      },
+      "drift": {
+        "name": "slow drift: hz and size",
+        "unit": "Hz, µV",
+        "range": "hz 0.01 to 50"
+      },
+      "noise": {
+        "name": "size of the fast noise (RMS)",
+        "unit": "µV",
+        "range": "0.1 to 500"
+      },
+      "low": {
+        "name": "slider over a list: edges in Hz for the part that removes slow things. 0 means off",
+        "unit": "Hz",
+        "range": "2 to 24 rising values; the smallest above 0 must be at least rateHz / 2,500"
+      },
+      "high": {
+        "name": "slider over a list: edges in Hz for the part that removes fast things. Half of rateHz means off",
+        "unit": "Hz",
+        "range": "2 to 24 rising values"
+      },
+      "future": {
+        "name": "tick box: value true or false at the start. Ticked, the filter runs forward and backward",
+        "unit": "",
+        "range": "true or false"
+      }
+    },
+    "facts": {
+      "low": "low edge in Hz (the value, not the position of the slider)",
+      "high": "high edge in Hz (the value)",
+      "future": "1 when the filter may look at later samples",
+      "spike": "depth of the event after the filter, in % of its true depth",
+      "hum": "hum that is left, in % (RMS in the plotted stretch)",
+      "drift": "drift that is left, in %",
+      "noise": "fast noise that is left, in %",
+      "delay": "how late the lowest point of the event comes, in ms. Negative means early. Rounded to 0.1 ms for events narrower than 5 ms, to 1 ms otherwise",
+      "clear": "depth of the event divided by the RMS of hum, drift and noise together"
+    },
+    "notes": "`low.value` and `high.value` are numbers from the lists, but `solve` uses positions in the lists, counted from 0: in the lab low 5 is 200 Hz, in the lesson high 4 is 20 Hz. Shares below 9.95 % keep one decimal, larger ones are whole numbers, so 10.04 % counts as 10."
+  },
+  "robust": {
+    "lab": {
+      "kind": "robust",
+      "gate": "open",
+      "title": "A threshold that the noise sets",
+      "rateHz": 10000,
+      "ms": 80,
+      "noise": 8,
+      "seed": 11,
+      "spikes": {
+        "size": 48,
+        "at": [7, 22, 38, 55, 71]
+      },
+      "loud": {
+        "label": "A loud neighbor fires too",
+        "size": 190,
+        "at": [13.5, 29, 46, 60.5, 66],
+        "value": true
+      },
+      "k": {
+        "value": 5,
+        "min": 2,
+        "max": 8,
+        "step": 0.5
+      },
+      "median": {
+        "value": false
+      },
+      "explore": "Switch the loud neighbor off and on. Watch the noise estimate and the dashed line.",
+      "task": "The loud neighbor is firing. Find all 10 spikes without a false alarm.",
+      "goal": [
+        ["busy", "=", 1],
+        ["missed", "=", 0],
+        ["falseAlarms", "=", 0]
+      ],
+      "solve": {
+        "k": 3.5,
+        "median": 1,
+        "busy": 1
+      },
+      "done": "The standard deviation takes the loud spikes for noise. It says 24 µV instead of 8, and even twice that is too far down. The median hardly notices them, because spikes fill only a small part of the time. With it, 3 to 4 times the noise works with the neighbor and without."
+    },
+    "lesson": {
+      "kind": "robust",
+      "gate": "open",
+      "title": "How strict should a threshold be?",
+      "rateHz": 10000,
+      "ms": 80,
+      "noise": 15,
+      "seed": 11,
+      "spikes": {
+        "size": 90,
+        "at": [6, 17, 24, 39, 52, 61, 74]
+      },
+      "k": {
+        "value": 2,
+        "min": 2,
+        "max": 7,
+        "step": 0.5
+      },
+      "explore": "Move the threshold and count the crosses and the dashed rings.",
+      "task": "Find a threshold that catches all 7 spikes and nothing else.",
+      "goal": [
+        ["missed", "=", 0],
+        ["falseAlarms", "=", 0]
+      ],
+      "solve": {
+        "k": 3
+      },
+      "done": "Here 3 and 3.5 times the noise work. Lower, the noise crosses the line by itself. Higher, the line misses spikes that the noise made smaller. Most recordings have no perfect place: then you choose which mistake costs you less."
+    },
+    "fields": {
+      "rateHz": {
+        "name": "samples per second",
+        "unit": "samples/s",
+        "range": "2,000 to 30,000"
+      },
+      "ms": {
+        "name": "length of the recording",
+        "unit": "ms",
+        "range": "20 to 500; ms × rateHz / 1,000 at most 2,000 samples"
+      },
+      "noise": {
+        "name": "true size of the noise (standard deviation), bell-shaped",
+        "unit": "µV",
+        "range": "0.5 to 100"
+      },
+      "seed": {
+        "name": "picks another stretch of noise",
+        "unit": "",
+        "range": "whole number from 0 to 20"
+      },
+      "spikes": {
+        "name": "the spikes to find: size (depth of the trough) and at (1 to 12 times)",
+        "unit": "µV, ms",
+        "range": "about 5 to 7 times the noise makes a good task"
+      },
+      "loud": {
+        "name": "optional second neuron with its own tick box: label, size, at, and value (true: it fires at the start)",
+        "unit": "µV, ms",
+        "range": "all spikes of both neurons at least 2 ms apart"
+      },
+      "k": {
+        "name": "slider: the threshold as a multiple of the estimated noise",
+        "unit": "times",
+        "range": "min 1, max 12, at most 60 steps"
+      },
+      "median": {
+        "name": "optional tick box: noise from the median instead of the standard deviation; value true or false",
+        "unit": "",
+        "range": "leave it out and the standard deviation is used"
+      }
+    },
+    "facts": {
+      "k": "multiple of the noise",
+      "median": "1 when the noise is measured with the median",
+      "busy": "1 when the loud neuron fires",
+      "sigma": "estimate of the noise in µV",
+      "threshold": "threshold in µV: -k × sigma, a negative number",
+      "found": "true spikes that were found",
+      "missed": "true spikes that were not found",
+      "falseAlarms": "detections more than 0.5 ms away from every true spike"
+    },
+    "notes": "The detector fires when a sample is at or below the threshold and the one before was not. After that it is blind for 1 ms. When you change seed, noise, sizes or times, look for the settings that work in the exact values table: it lists every threshold."
+  },
+  "clouds": {
+    "lab": {
+      "kind": "clouds",
+      "gate": "open",
+      "title": "One neuron or two?",
+      "cells": [
+        {
+          "x": 115,
+          "y": 70,
+          "spikes": 32
+        },
+        {
+          "x": 82,
+          "y": 100,
+          "spikes": 26
+        }
+      ],
+      "seconds": 0.5,
+      "spread": 0.2,
+      "jitter": 12,
+      "seed": 24,
+      "axes": ["Depth on electrode 1 (µV)", "Depth on electrode 2 (µV)"],
+      "split": {
+        "value": 110,
+        "min": 50,
+        "max": 170,
+        "step": 5
+      },
+      "tilt": {
+        "value": 0,
+        "min": -60,
+        "max": 60,
+        "step": 5
+      },
+      "explore": "Move the line and tilt it. Every dashed red line joins two spikes of one group that came too fast for one neuron.",
+      "task": "Divide the spikes so that no interval in either group is shorter than 2 ms.",
+      "goal": [
+        ["shortA", "=", 0],
+        ["shortB", "=", 0]
+      ],
+      "solve": {
+        "split": 90,
+        "tilt": 30
+      },
+      "done": "The line has to lean. Neither electrode can tell the two neurons apart alone, both together can. The 2 ms rule can prove that a group is mixed. It cannot prove that a group is clean: a spike close to the line may still be in the wrong one."
+    },
+    "lesson": {
+      "kind": "clouds",
+      "gate": "open",
+      "title": "Too fast for one neuron",
+      "cells": [
+        {
+          "x": 110,
+          "y": 34,
+          "spikes": 20
+        },
+        {
+          "x": 66,
+          "y": 30,
+          "spikes": 22
+        }
+      ],
+      "seconds": 0.3,
+      "spread": 0.12,
+      "jitter": 9,
+      "seed": 9,
+      "axes": ["Depth of the trough (µV)", "Height of the bump (µV)"],
+      "split": {
+        "value": 120,
+        "min": 40,
+        "max": 140,
+        "step": 5
+      },
+      "explore": "Move the line to the left. Every dashed red line joins two spikes of one group that came less than 2 ms apart.",
+      "task": "Find a place for the line where no dashed red line is left.",
+      "goal": [
+        ["shortA", "=", 0],
+        ["shortB", "=", 0]
+      ],
+      "solve": {
+        "split": 85
+      },
+      "done": "Between 80 and 90 µV both groups pass the test, so two neurons explain this recording and one does not. Close to the line the clouds overlap, and a few spikes are still in the wrong group."
+    },
+    "fields": {
+      "cells": {
+        "name": "the two neurons: x and y (the middle of each cloud) and spikes (how many)",
+        "unit": "µV",
+        "range": "x and y 10 to 1,000, spikes 5 to 40, together at most 60"
+      },
+      "seconds": {
+        "name": "length of the recording. Shorter means more short intervals when both neurons are in one group",
+        "unit": "s",
+        "range": "0.25 to 60; 0.3 to 0.6 gives 5 to 12 short intervals"
+      },
+      "spread": {
+        "name": "how much the spikes of one neuron grow and shrink on both axes together. Stretches the clouds away from zero",
+        "unit": "share",
+        "range": "0 to 0.3"
+      },
+      "jitter": {
+        "name": "noise on every single number",
+        "unit": "µV",
+        "range": "0 to 50"
+      },
+      "seed": {
+        "name": "picks another recording with the same neurons",
+        "unit": "",
+        "range": "whole number from 0 to 200"
+      },
+      "axes": {
+        "name": "names of the two numbers, both in µV",
+        "unit": "text",
+        "range": "at most 27 characters, so that they fit on a phone"
+      },
+      "split": {
+        "name": "slider: where the line crosses the middle of the plot",
+        "unit": "µV",
+        "range": "should cover both clouds"
+      },
+      "tilt": {
+        "name": "optional slider: how far the line leans. Leave it out for a line that stays upright",
+        "unit": "degrees",
+        "range": "-75 to 75; 45 runs from corner to corner"
+      }
+    },
+    "facts": {
+      "split": "place of the line in µV",
+      "tilt": "tilt in degrees, 0 is upright, above 0 leans to the right",
+      "countA": "spikes in group A (left of the line)",
+      "countB": "spikes in group B (right of the line)",
+      "shortA": "intervals shorter than 2 ms in group A",
+      "shortB": "intervals shorter than 2 ms in group B",
+      "mixed": "spikes in the wrong group. Only the model knows this number, nobody knows it for a real recording"
+    },
+    "notes": "In the lab 29 of the 625 settings keep the 2 ms rule. All of them lean to the right and leave at most 4 spikes in the wrong group, so the task does not need a rule for `mixed`. The first neuron in `cells` belongs on the right side (group B), but `mixed` counts correctly either way. New cells, seconds, spread, jitter or seed give a new recording, and `solve` must be searched again."
+  }
+}

@@ -504,7 +504,7 @@ function neuroSilentSlip(code, model) {
     return `Line ${row.line}: =+ puts the new value in place of the old one. To add to it, write +=.`;
   if ((row = first(({ text }) => /^\w+\s*==[^=]/.test(text))))
     return `Line ${row.line}: two == only compare, and nothing is stored. To give a name a value, write one =.`;
-  if ((row = first(({ text }) => /^\w+\s*[-+*/]\s*\w+$/.test(text))))
+  if ((row = first(({ text }) => /^(?!return\b)\w+\s*[-+*/]\s*\w+$/.test(text))))
     return `Line ${row.line} calculates something, and the result is lost. Give it a name with =.`;
   if (!model.includes('^') && (row = first(({ text }) => text.includes('^'))))
     return `Line ${row.line}: ^ is not a power in Python. Write ** 2.`;

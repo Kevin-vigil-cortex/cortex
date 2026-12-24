@@ -1,0 +1,1288 @@
+{
+  "labs": [
+    {
+      "id": "sim-brain-map",
+      "title": "Where Would You Put the Array?",
+      "subjectId": "bci",
+      "relatedTopicId": "bci-loop",
+      "topicToReviewNext": "bci-loop",
+      "scenario": "A man with ALS can no longer speak clearly. He knows what he wants to say and still tries to form every word. His team can place one array.",
+      "signalDescription": "Six possible places are marked on the brain. For each one you see what the cells there carry and what it has been used for.",
+      "decisionQuestion": "Where do you put the array so that he can talk again?",
+      "choices": [
+        {
+          "label": "Visual cortex, so that he can read the words back",
+          "rationale": "Those cells answer to what he sees. They do not carry the words he is trying to say."
+        },
+        {
+          "label": "The hand area of the motor strip",
+          "rationale": "This can work in another way: people have typed by imagining handwriting. But he is trying to speak, so the signal you want sits lower on the strip."
+        },
+        {
+          "label": "The touch strip, hand area",
+          "rationale": "This strip mostly receives. It is a good place to send touch into the brain and a poor place to read speech from."
+        },
+        {
+          "label": "The mouth area at the lower end of the motor strip",
+          "rationale": "He still tries to move lips, tongue and jaw, and the commands for those movements start here. Speech BCIs record at this spot and just in front of it."
+        }
+      ],
+      "bestAnswerIndex": 3,
+      "oneLineMaster": "Start from what the person tries to do, then find the place that carries it.",
+      "scoringCategories": ["engineeringLogic"],
+      "sources": [
+        {
+          "title": "Willett et al. (2023): a high-performance speech neuroprosthesis",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37612500/"
+        },
+        {
+          "title": "Willett et al. (2021): typing by imagined handwriting",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33981047/"
+        }
+      ],
+      "instrument": {
+        "kind": "map",
+        "gate": "open",
+        "title": "Six places to listen",
+        "src": "assets/brain-lateral.svg",
+        "ratio": 1.358,
+        "credit": "Mysid, after Gray’s Anatomy plate 728. Public domain.",
+        "spot": {
+          "value": 1,
+          "min": 1,
+          "max": 6,
+          "step": 1
+        },
+        "spots": [
+          {
+            "name": "Motor strip, hand area",
+            "x": 42.3,
+            "y": 19.5,
+            "carries": "Commands for arm, hand and fingers",
+            "used": "Cursors, typing and robotic arms"
+          },
+          {
+            "name": "Motor strip, mouth area",
+            "x": 38.4,
+            "y": 44.5,
+            "carries": "Commands for lips, tongue and jaw",
+            "used": "Speech BCIs"
+          },
+          {
+            "name": "Touch strip, hand area",
+            "x": 53.2,
+            "y": 18.5,
+            "carries": "Touch and joint position from the hand",
+            "used": "Sending touch back with small currents"
+          },
+          {
+            "name": "Posterior parietal cortex",
+            "x": 68.5,
+            "y": 22,
+            "carries": "Goals, such as where to reach",
+            "used": "Research on robotic arms and cursors"
+          },
+          {
+            "name": "Visual cortex",
+            "x": 95.5,
+            "y": 48,
+            "carries": "What the eyes see",
+            "used": "Visual prostheses, by sending currents"
+          },
+          {
+            "name": "Upper edge of the temporal lobe",
+            "x": 57,
+            "y": 47,
+            "carries": "Sounds and heard speech",
+            "used": "Research on hearing and speech"
+          }
+        ],
+        "explore": "Pick a place and read what its cells carry.",
+        "task": "Find the place where a robotic hand could give its user a sense of touch.",
+        "goal": [["spot", "=", 3]],
+        "done": "The touch strip. Small currents there are felt on the hand, so a sensor in a robotic finger can be passed on to the person.",
+        "areas": [
+          "M55.91 5.36 51.25 5.14 49.41 4.75 47.52 4.64 44.99 4.97 42.29 5.97 41.8 9.92 39.3 14.36 36.4 19.14 35.95 22.42 36.93 25.86 34.72 29.14 33.78 33.03 36.56 42.58 36.44 45.31 34.51 50.75 33.49 52.92 33.49 53.19 33.69 53.25 34.31 52.92 35 52.31 38.2 50.53 41.39 49.31 43.88 46.53 42.78 44.53 42 44.64 41.59 44.25 41.47 43.92 41.47 43.14 41.84 41.47 43.15 39.64 44.01 37.69 44.7 32.08 45.81 28.86 46.67 24.58 47.52 22.25 48.71 20.92 48.51 20.08 47.48 17.53 47.44 16.97 47.73 14.36 48.75 12.36 49.28 11.75 51.9 10.36 54.73 9.64 55.42 7.69 55.95 5.64z",
+          "M60.41 6.42 59.76 6.47 58.49 5.75 57.63 5.64 56.49 9.64 55.79 11.36 55.46 11.58 52.15 12.47 50.02 13.64 49.28 14.86 49.04 17.08 50.39 20.69 50.43 21.47 50.06 22.14 48.79 23.47 48.18 25.19 47.24 29.69 46.22 32.58 45.52 38.19 44.25 41.14 43.11 42.81 42.78 44.47 43.96 46.53 45.72 45.75 48.06 45.47 49.65 43.75 50.55 41.69 50.68 41.14 50.31 38.47 51.21 35.97 51.33 29.03 52.97 25.08 56.04 22.69 58.65 19.47 59.55 16.97 61.19 13.86z"
+        ]
+      },
+      "difficulty": "beginner",
+      "revision": 1,
+      "reviewStatus": "Author-written synthetic exercise. Independent engineering review is pending.",
+      "curriculumStatus": "revised"
+    },
+    {
+      "id": "sim-brain-threshold",
+      "title": "Push It Over the Threshold",
+      "subjectId": "comp-neuro",
+      "relatedTopicId": "ns-action-potential",
+      "topicToReviewNext": "ns-action-potential",
+      "scenario": "A model neuron rests at -70 mV and fires at -55 mV. A steady drive is switched on at time 0. After each spike the voltage restarts at -75 mV and is held there for 2 ms.",
+      "signalDescription": "With a drive of 10 mV the voltage climbs from -70 mV and levels off at -60 mV. The plot covers 100 ms.",
+      "decisionQuestion": "You raise the drive from 20 mV to 40 mV. What changes?",
+      "choices": [
+        {
+          "label": "The spikes get twice as tall",
+          "rationale": "A spike is all or nothing. Its height does not depend on the drive."
+        },
+        {
+          "label": "The threshold moves down",
+          "rationale": "In this model the threshold is fixed at -55 mV. The voltage gets there faster."
+        },
+        {
+          "label": "The neuron fires more often: 12 spikes in 100 ms instead of 5",
+          "rationale": "A stronger drive carries the voltage to the threshold sooner after every reset, so more spikes fit into the same 100 ms."
+        },
+        {
+          "label": "Nothing, because it is already firing",
+          "rationale": "Firing is not a switch that stays on. After every spike the voltage has to climb again, and a stronger drive shortens the climb."
+        }
+      ],
+      "bestAnswerIndex": 2,
+      "oneLineMaster": "A stronger input changes how often a neuron fires, not how big its spikes are.",
+      "scoringCategories": ["engineeringLogic", "numericalReasoning"],
+      "sources": [
+        {
+          "title": "Neuronal Dynamics (free online book): integrate-and-fire models",
+          "url": "https://neuronaldynamics.epfl.ch/online/Ch1.S3.html"
+        }
+      ],
+      "series": {
+        "title": "Voltage with a drive of 10 mV",
+        "description": "The model neuron from the lab at its first setting. It levels off at -60 mV and stays silent.",
+        "values": [
+          -70, -69.0, -68.1, -67.29, -66.56, -65.9, -65.31, -64.78, -64.3, -63.87, -63.49, -63.14, -62.82, -62.54,
+          -62.29, -62.06, -61.85, -61.67, -61.5, -61.35, -61.22, -61.09, -60.98, -60.89, -60.8, -60.72, -60.65, -60.58,
+          -60.52, -60.47, -60.42, -60.38, -60.34, -60.31, -60.28, -60.25, -60.23, -60.2, -60.18, -60.16, -60.15, -60.13,
+          -60.12, -60.11, -60.1, -60.09, -60.08, -60.07, -60.06, -60.06, -60.05, -60.05, -60.04, -60.04, -60.03, -60.03,
+          -60.03, -60.02, -60.02, -60.02, -60.02
+        ],
+        "sampleRateHz": 1,
+        "unit": "mV",
+        "xLabel": "Time (ms)",
+        "yLabel": "Voltage",
+        "threshold": -55,
+        "thresholdLabel": "Threshold"
+      },
+      "instrument": {
+        "kind": "neuron",
+        "mode": "drive",
+        "gate": "open",
+        "title": "A model neuron with a steady input",
+        "cell": {
+          "rest": -70,
+          "threshold": -55,
+          "reset": -75,
+          "tau": 10,
+          "hold": 2
+        },
+        "dt": 1,
+        "steps": 100,
+        "drive": {
+          "value": 10,
+          "min": 0,
+          "max": 40,
+          "step": 1
+        },
+        "explore": "Raise the drive slowly and watch what the voltage does.",
+        "task": "Find the smallest drive that makes this neuron fire.",
+        "goal": [["drive", "=", 16]],
+        "done": "At 15 mV the voltage closes in on the threshold and never quite gets there. One more millivolt and the neuron fires."
+      },
+      "difficulty": "beginner",
+      "revision": 1,
+      "reviewStatus": "Author-written synthetic exercise. Independent engineering review is pending.",
+      "curriculumStatus": "revised"
+    },
+    {
+      "id": "sim-brain-coincidence",
+      "title": "Two Pushes, One Spike?",
+      "subjectId": "comp-neuro",
+      "relatedTopicId": "ns-lfp-vs-spikes",
+      "topicToReviewNext": "ns-lfp-vs-spikes",
+      "scenario": "The model neuron from the last unit gets two input spikes. Each pushes the voltage up by 10 mV. The threshold is 15 mV above rest, so one push is never enough.",
+      "signalDescription": "The first input arrives at 10 ms, the second 20 ms later. The first push has almost faded when the second arrives, and the neuron stays silent.",
+      "decisionQuestion": "What would make this neuron fire without making either input stronger?",
+      "choices": [
+        {
+          "label": "Move the two inputs closer together",
+          "rationale": "Then more of the first push is left when the second one arrives, and together they reach the threshold."
+        },
+        {
+          "label": "Move them further apart, so the cell can recover",
+          "rationale": "The opposite is true. The longer the gap, the less is left of the first push."
+        },
+        {
+          "label": "Swap which input comes first",
+          "rationale": "Both inputs are 10 mV, so the order changes nothing."
+        },
+        {
+          "label": "Nothing. Two pushes of 10 mV cannot reach 15 mV",
+          "rationale": "They can, if they overlap: 10 mV plus what is left of the other 10 mV."
+        }
+      ],
+      "bestAnswerIndex": 0,
+      "oneLineMaster": "Inputs add up only while the earlier ones have not leaked away.",
+      "scoringCategories": ["engineeringLogic"],
+      "sources": [
+        {
+          "title": "Neuronal Dynamics (free online book): elements of neuronal systems",
+          "url": "https://neuronaldynamics.epfl.ch/online/Ch1.S1.html"
+        }
+      ],
+      "series": {
+        "title": "Voltage with two inputs 20 ms apart",
+        "description": "The model neuron from the lab at its first setting. Both pushes fade before they can add up.",
+        "values": [
+          -70.0, -70.0, -70.0, -70.0, -70.0, -70.0, -70.0, -70.0, -70.0, -70.0, -60.0, -61.0, -61.9, -62.71, -63.44,
+          -64.1, -64.69, -65.22, -65.7, -66.13, -66.51, -66.86, -67.18, -67.46, -67.71, -67.94, -68.15, -68.33, -68.5,
+          -68.65, -58.78, -59.91, -60.92, -61.82, -62.64, -63.38, -64.04, -64.64, -65.17, -65.65, -66.09, -66.48,
+          -66.83, -67.15, -67.43, -67.69, -67.92, -68.13, -68.32, -68.48, -68.64, -68.77, -68.9, -69.01, -69.11, -69.19,
+          -69.28, -69.35, -69.41, -69.47, -69.52
+        ],
+        "sampleRateHz": 1,
+        "unit": "mV",
+        "xLabel": "Time (ms)",
+        "yLabel": "Voltage",
+        "threshold": -55,
+        "thresholdLabel": "Threshold"
+      },
+      "instrument": {
+        "kind": "neuron",
+        "mode": "pair",
+        "gate": "open",
+        "title": "Two inputs of 10 mV each",
+        "cell": {
+          "rest": -70,
+          "threshold": -55,
+          "reset": -75,
+          "tau": 10,
+          "hold": 2
+        },
+        "dt": 1,
+        "steps": 60,
+        "first": 10,
+        "kick": 10,
+        "gap": {
+          "value": 20,
+          "min": 0,
+          "max": 30,
+          "step": 1
+        },
+        "explore": "Bring the two inputs closer together and watch the voltage.",
+        "task": "Find the longest gap at which the neuron still fires.",
+        "goal": [["gap", "=", 6]],
+        "done": "At 6 ms enough of the first push is left for the second to reach the threshold. At 7 ms the cell comes within 0.3 mV and stays silent."
+      },
+      "difficulty": "beginner",
+      "revision": 1,
+      "reviewStatus": "Author-written synthetic exercise. Independent engineering review is pending.",
+      "curriculumStatus": "revised"
+    },
+    {
+      "id": "sim-brain-tuning",
+      "title": "Which Way Did It Go?",
+      "subjectId": "comp-neuro",
+      "relatedTopicId": "cn-firing-rate-model",
+      "topicToReviewNext": "cn-firing-rate-model",
+      "scenario": "You record one cell in motor cortex. Cell A has a baseline of 20 spikes per second, a depth of 15 and prefers 90°. During a movement it fires at 30.6 spikes per second.",
+      "signalDescription": "The curve shows the rate of cell A for every direction. The dots mark each direction that gives the rate you see.",
+      "decisionQuestion": "What do you know about the movement?",
+      "choices": [
+        {
+          "label": "It goes to 90°, the favorite of cell A",
+          "rationale": "At 90° this cell fires at 35, not 30.6. The preferred direction describes the cell, not the movement."
+        },
+        {
+          "label": "It goes to 45°",
+          "rationale": "45° fits, but it is not the only direction that does. Look for the second dot."
+        },
+        {
+          "label": "Nothing at all, because one cell is useless",
+          "rationale": "One cell rules out almost the whole circle. It leaves two directions."
+        },
+        {
+          "label": "It goes to 45° or to 135°",
+          "rationale": "Both lie 45° from the top of the hill, so both give 30.6 spikes per second. You need another cell to choose between them."
+        }
+      ],
+      "bestAnswerIndex": 3,
+      "oneLineMaster": "One tuned cell leaves two answers. A second one with another favorite leaves one.",
+      "scoringCategories": ["numericalReasoning", "engineeringLogic"],
+      "sources": [
+        {
+          "title": "Georgopoulos et al. (1982): direction tuning of single cells in motor cortex",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/7143039/"
+        }
+      ],
+      "instrument": {
+        "kind": "tuning",
+        "gate": "open",
+        "title": "Two cells that prefer a direction",
+        "cells": [
+          {
+            "name": "Cell A",
+            "base": 20,
+            "depth": 15,
+            "preferred": 90
+          },
+          {
+            "name": "Cell B",
+            "base": 18,
+            "depth": 12,
+            "preferred": 0
+          }
+        ],
+        "direction": {
+          "value": 45,
+          "min": 0,
+          "max": 345,
+          "step": 15
+        },
+        "explore": "Move the direction and count the amber dots.",
+        "task": "Record a second cell so that only one direction is left.",
+        "goal": [
+          ["both", "=", 1],
+          ["same", "=", 1]
+        ],
+        "done": "Cell A alone leaves two directions almost everywhere. Cell B gives each of them a different rate, so only one still fits."
+      },
+      "difficulty": "beginner",
+      "revision": 1,
+      "reviewStatus": "Author-written synthetic exercise. Independent engineering review is pending.",
+      "curriculumStatus": "revised"
+    },
+    {
+      "id": "sim-brain-electrode",
+      "title": "Push the Electrode Deeper",
+      "subjectId": "implants-materials",
+      "relatedTopicId": "im-electrodes",
+      "topicToReviewNext": "im-electrodes",
+      "scenario": "An electrode tip moves down through tissue with three cells near its path. A spike counts when it is at least 40 microvolts. In this toy model a spike of 200 microvolts at the cell shrinks to half within 25 micrometers. During surgery the tip was left at a depth of 100 micrometers, where it hears cells A and B.",
+      "signalDescription": "The upper drawing shows the tip and the cells. The lower plot shows 50 ms of what the tip records at that depth.",
+      "decisionQuestion": "During the first month the implant shifts by 40 micrometers. What do you find on this channel?",
+      "choices": [
+        {
+          "label": "The same two cells, only a little smaller",
+          "rationale": "40 micrometers is a lot for a spike. In this model one of the two falls below the threshold, whichever way the tip moves."
+        },
+        {
+          "label": "One of the two cells is gone, and the spike count on this channel has dropped",
+          "rationale": "At 60 micrometers only A is left, at 140 only B. Nothing changed in the brain. A decoder that expects the old count is now wrong."
+        },
+        {
+          "label": "Nothing new, because 40 micrometers is less than the width of a hair",
+          "rationale": "The comparison is right and the conclusion is not. A spike in this model loses half its size within 25 micrometers."
+        },
+        {
+          "label": "More cells, because the tip has explored more tissue",
+          "rationale": "The tip hears only what is around it now. Moving on means leaving something behind."
+        }
+      ],
+      "bestAnswerIndex": 1,
+      "oneLineMaster": "A shift smaller than a hair can change which cells a channel hears.",
+      "scoringCategories": ["engineeringLogic", "numericalReasoning"],
+      "sources": [
+        {
+          "title": "Buzsáki (2004): recording from many neurons at once",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15114356/"
+        }
+      ],
+      "instrument": {
+        "kind": "electrode",
+        "gate": "open",
+        "title": "An electrode moving past three cells",
+        "tip": {
+          "value": 100,
+          "min": 0,
+          "max": 300,
+          "step": 10
+        },
+        "full": 200,
+        "reach": 25,
+        "limit": 40,
+        "noise": 10,
+        "window": 50,
+        "cells": [
+          {
+            "name": "A",
+            "depth": 80,
+            "side": 20,
+            "spikes": [6, 19, 34, 46]
+          },
+          {
+            "name": "B",
+            "depth": 130,
+            "side": -30,
+            "spikes": [11, 27, 39]
+          },
+          {
+            "name": "C",
+            "depth": 220,
+            "side": 15,
+            "spikes": [3, 15, 23, 31, 42]
+          }
+        ],
+        "explore": "Move the tip and watch which spikes appear in the trace.",
+        "task": "Find a depth where the tip hears nothing but cell C.",
+        "goal": [
+          ["tip", ">=", 180],
+          ["heard", "=", 1]
+        ],
+        "done": "From 180 to 260 micrometers only C is close enough. Below and above that the channel is silent or belongs to other cells."
+      },
+      "difficulty": "beginner",
+      "revision": 1,
+      "reviewStatus": "Author-written synthetic exercise. Independent engineering review is pending.",
+      "curriculumStatus": "revised"
+    },
+    {
+      "id": "sim-cl-false-positive",
+      "title": "Trigger-Happy Detector",
+      "subjectId": "closed-loop",
+      "relatedTopicId": "cl-seizure-detection",
+      "difficulty": "beginner",
+      "scenario": "A synthetic responsive stimulator scores 1,000 decision windows a day. On review, 2 windows contained the target pattern and the device acted 80 times: both true events plus 78 false actions. The person reports frequent tingling from the extra stimulation. In this toy, the detector's settings are adjusted by the clinical team.",
+      "signalDescription": "Sensitivity 2/2. False actions 78 of 998 non-event windows (about 7.8 %). Of 80 actions, 2 were correct: a positive predictive value of 2.5 %. In the plotted excerpt at threshold 5, four episodes start (circled) and only the one at index 7 overlaps the labeled event.",
+      "decisionQuestion": "What is the best response?",
+      "choices": [
+        {
+          "label": "Lower the threshold to catch even more",
+          "rationale": "Both events are already detected; a lower threshold adds false actions and more unnecessary stimulation."
+        },
+        {
+          "label": "Increase the stimulation amplitude",
+          "rationale": "This changes the action, not the decision. False actions would deliver more charge, not less."
+        },
+        {
+          "label": "Turn detection off",
+          "rationale": "This removes the protection for real events. The problem is the operating point, not the existence of the detector."
+        },
+        {
+          "label": "Raise the threshold, review the change with the clinical team, and track whether any true event is missed",
+          "rationale": "In the excerpt a threshold of 6 would keep the event at index 7 and drop the three brief crossings. On the full day that trade must be checked: fewer false actions may cost some sensitivity."
+        }
+      ],
+      "bestAnswerIndex": 3,
+      "oneLineMaster": "Convert error rates into actions per day before choosing a threshold, then watch the error you traded away.",
+      "topicToReviewNext": "cl-seizure-detection",
+      "scoringCategories": ["numericalReasoning", "clinicalSafety"],
+      "curriculumStatus": "revised",
+      "revision": 2,
+      "reviewStatus": "Author-revised synthetic exercise. Independent engineering review is pending.",
+      "sources": [
+        {
+          "title": "Morrell (2011): responsive cortical stimulation for intractable partial epilepsy",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21917777/"
+        },
+        {
+          "title": "scikit-learn: confusion matrix and error types",
+          "url": "https://scikit-learn.org/stable/modules/model_evaluation.html#confusion-matrix"
+        }
+      ],
+      "series": {
+        "title": "Detector score excerpt",
+        "description": "Synthetic detector scores once per second. Circles mark where an episode at or above 5 starts; only the episode at indices 7 and 8 overlaps the labeled event.",
+        "values": [2.1, 5.4, 3.0, 2.2, 5.1, 2.8, 2.5, 9.6, 8.8, 3.1, 5.2, 2.0],
+        "sampleRateHz": 1,
+        "unit": "detector units",
+        "threshold": 5,
+        "markerIndices": [1, 4, 7, 10]
+      },
+      "instrument": {
+        "kind": "detector",
+        "gate": "open",
+        "view": "event",
+        "threshold": {
+          "value": 5,
+          "min": 2,
+          "max": 10,
+          "step": 0.1
+        },
+        "event": {
+          "start": 7,
+          "end": 8,
+          "label": "Labeled event"
+        },
+        "explore": "Drag the threshold or use the slider. Watch which windows trigger and where they fall.",
+        "task": "Find a threshold that triggers inside the labeled event and nowhere else.",
+        "goal": [
+          ["inside", ">=", 1],
+          ["outside", "=", 0]
+        ],
+        "done": "In this excerpt any threshold from 5.5 to 9.6 does it. A full day of recording would have to confirm that no real event is lost."
+      }
+    },
+    {
+      "id": "sim-dec-score-boundary",
+      "title": "Decoder: Where Does the Fixed Rule Fail?",
+      "subjectId": "decoding-ai",
+      "relatedTopicId": "dec-linear-decoder",
+      "topicToReviewNext": "dec-linear-decoder",
+      "difficulty": "beginner",
+      "scenario": "A fixed toy decoder uses weights [-1, 1] and bias 0 on two features [f0, f1] and labels right only when the score is above 0. Six synthetic labeled trials, one per second: [8, 15, right], [14, 6, left], [9, 13, right], [12, 11, right], [16, 7, left], [10, 10, left].",
+      "signalDescription": "Score = f1 - f0. The plot shows the six scores in order: 7, -8, 4, -1, -9, 0.",
+      "decisionQuestion": "Which trial does the fixed rule label incorrectly?",
+      "choices": [
+        {
+          "label": "The trial at 5 s [10, 10]: a zero score is labeled right",
+          "rationale": "A score of 0 is not above 0, so the tie rule gives left, which matches the label."
+        },
+        {
+          "label": "None; all six are labeled correctly",
+          "rationale": "Check each score against its label: one right-labeled trial has a negative score."
+        },
+        {
+          "label": "The trial at 3 s [12, 11]: score -1 gives left, but the label is right",
+          "rationale": "f1 - f0 = 11 - 12 = -1, so the rule says left. This trial sits just on the wrong side of the boundary. Moving the boundary to fix it would change other trials too."
+        },
+        {
+          "label": "The trial at 1 s [14, 6]: score -8 gives right",
+          "rationale": "A score of -8 gives left, which matches the label."
+        }
+      ],
+      "bestAnswerIndex": 2,
+      "oneLineMaster": "Compute every score and apply the tie rule before deciding which trials the boundary gets wrong.",
+      "scoringCategories": ["numericalReasoning"],
+      "revision": 1,
+      "reviewStatus": "Author-revised synthetic exercise. Independent engineering review is pending.",
+      "sources": [
+        {
+          "title": "scikit-learn: confusion matrix and error types",
+          "url": "https://scikit-learn.org/stable/modules/model_evaluation.html#confusion-matrix"
+        }
+      ],
+      "series": {
+        "title": "Decoder score per trial",
+        "description": "One synthetic trial per second; each point is that trial's score f1 - f0. Scores above 0 are labeled right.",
+        "values": [7, -8, 4, -1, -9, 0],
+        "sampleRateHz": 1,
+        "unit": "score units"
+      },
+      "curriculumStatus": "revised",
+      "instrument": {
+        "kind": "decoder",
+        "gate": "open",
+        "title": "Six labeled trials and the decision boundary",
+        "weights": [-1, 1],
+        "bias": {
+          "value": 0,
+          "min": -6,
+          "max": 6,
+          "step": 0.5
+        },
+        "labels": ["left", "right"],
+        "axes": ["f0", "f1"],
+        "trials": [
+          [8, 15, 1],
+          [14, 6, 0],
+          [9, 13, 1],
+          [12, 11, 1],
+          [16, 7, 0],
+          [10, 10, 0]
+        ],
+        "explore": "Each point is one trial at [f0, f1]. Drag the boundary or change the bias and watch the six scores.",
+        "task": "Slide the boundary until the trial at 3 s is labeled correctly. Then check the other five.",
+        "goal": [["bias", ">", 1]],
+        "done": "A bias above 1 fixes the trial at [12, 11] and breaks the one at [10, 10]. No shift of this boundary labels all six correctly."
+      }
+    },
+    {
+      "id": "sim-bci-speed-limit",
+      "title": "Cursor: Why Is the Start So Steady?",
+      "subjectId": "bci",
+      "relatedTopicId": "bci-cursor-control",
+      "topicToReviewNext": "bci-cursor-control",
+      "difficulty": "beginner",
+      "scenario": "A toy cursor starts at 0 with a target at 1. Each 0.1 s update sets velocity = 8 × (target - position), clips it to a 2 units/s speed limit, and moves by velocity × 0.1. There is no delay and no noise.",
+      "signalDescription": "Positions every 0.1 s: 0, 0.2, 0.4, 0.6, 0.8, 0.96, 0.992, 0.9984, 0.99968. The first command is 8 × 1 = 8 units/s.",
+      "decisionQuestion": "Why does the cursor move in equal 0.2-unit steps at first and then slow down?",
+      "choices": [
+        {
+          "label": "The speed limit clips the large early commands to 2 units/s; near the target the command falls below the limit",
+          "rationale": "8 × 1 = 8 is clipped to 2, so each step is 2 × 0.1 = 0.2. At 0.8 the command is 8 × 0.2 = 1.6, under the limit, so steps shrink as the error shrinks."
+        },
+        {
+          "label": "Delay: the cursor sees an old position",
+          "rationale": "This model has no delay; each update uses the current position."
+        },
+        {
+          "label": "The decoder is noisy at the start",
+          "rationale": "The model is deterministic. Equal steps come from a rule, not from noise."
+        },
+        {
+          "label": "The gain of 8 is too low to move faster",
+          "rationale": "An unclipped command of 8 units/s would cover 0.8 units in the first step. The limit, not the gain, sets the early speed."
+        }
+      ],
+      "bestAnswerIndex": 0,
+      "oneLineMaster": "A speed limit makes large commands equal; small commands near the target pass through unchanged.",
+      "scoringCategories": ["numericalReasoning", "engineeringLogic"],
+      "revision": 1,
+      "reviewStatus": "Author-revised synthetic exercise. Independent engineering review is pending.",
+      "sources": [
+        {
+          "title": "Gilja et al. (2012): a high-performance neural prosthesis enabled by control algorithm design",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23160043/"
+        }
+      ],
+      "series": {
+        "title": "Cursor position with a speed limit",
+        "description": "Synthetic positions every 0.1 s from the toy controller. Lines between points are visual guides; the model only updates at those times.",
+        "values": [0, 0.2, 0.4, 0.6, 0.8, 0.96, 0.992, 0.9984, 0.99968],
+        "sampleRateHz": 10,
+        "unit": "cursor units"
+      },
+      "curriculumStatus": "revised",
+      "instrument": {
+        "kind": "cursor",
+        "gate": "open",
+        "title": "Cursor position with a speed limit",
+        "target": 1,
+        "dt": 0.1,
+        "steps": 15,
+        "gain": {
+          "value": 8,
+          "min": 1,
+          "max": 10,
+          "step": 0.5
+        },
+        "limit": {
+          "value": 2,
+          "min": 0.5,
+          "max": 10,
+          "step": 0.5
+        },
+        "delay": {
+          "value": 0
+        },
+        "readouts": ["firstStep", "settle", "clipped"],
+        "mask": ["clipped"],
+        "explore": "Change one setting at a time. Watch the size of the first few steps.",
+        "task": "Leave the gain at 8. Raise the speed limit until no update is clipped.",
+        "goal": [
+          ["gain", "=", 8],
+          ["clipped", "=", 0]
+        ],
+        "done": "At a limit of 8 or more the first command, 8 units/s, passes unclipped and the first step is 0.8. The gain never changed."
+      }
+    },
+    {
+      "id": "sim-bci-latency-trace",
+      "title": "Latency: Why Does the Cursor Overshoot?",
+      "subjectId": "bci",
+      "relatedTopicId": "bci-cursor-control",
+      "topicToReviewNext": "bci-cursor-control",
+      "difficulty": "beginner",
+      "scenario": "A toy loop moves a cursor toward a target at 1.0. Every 0.1 s it sets velocity = 5 × (target - observed position) and moves by velocity × 0.1. The speed limit, 10 units/s, is never reached. In the plotted run the observed position is 0.2 s old.",
+      "signalDescription": "No delay (for comparison): 0, 0.5, 0.75, 0.875, 0.9375. With 0.2 s delay (plotted): 0, 0.5, 1.0, 1.5, 1.75, 1.75, 1.5, 1.125, 0.75, 0.5, 0.4375, 0.5625, 0.8125.",
+      "decisionQuestion": "The two runs share the target, gain and speed limit. What explains the overshoot?",
+      "choices": [
+        {
+          "label": "The speed limit is too low",
+          "rationale": "Velocities never exceed 5 units/s, half the limit, so clipping plays no part."
+        },
+        {
+          "label": "Decoder noise",
+          "rationale": "The model has no noise: the same inputs always give the same trajectory."
+        },
+        {
+          "label": "A higher gain in the delayed run",
+          "rationale": "Both runs use gain 5; only the age of the observed position differs."
+        },
+        {
+          "label": "Corrections use a position 0.2 s old, so they keep pushing after the cursor has passed the target",
+          "rationale": "At 0.2 s the cursor is at 1.0, but the loop still sees 0 and adds another 0.5. By the time it sees the overshoot, it is already at 1.75. Lowering the gain or the delay reduces the swing."
+        }
+      ],
+      "bestAnswerIndex": 3,
+      "oneLineMaster": "In a feedback loop, stale information turns a correction into an overshoot.",
+      "scoringCategories": ["numericalReasoning", "engineeringLogic"],
+      "revision": 1,
+      "reviewStatus": "Author-revised synthetic exercise. Independent engineering review is pending.",
+      "sources": [
+        {
+          "title": "Cunningham et al. (2011): a closed-loop human simulator for studying feedback in BMIs",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20943945/"
+        }
+      ],
+      "series": {
+        "title": "Cursor position with 0.2 s observation delay",
+        "description": "Synthetic positions every 0.1 s from the toy delayed-feedback loop; the target is 1.0. Lines between points are visual guides.",
+        "values": [0, 0.5, 1.0, 1.5, 1.75, 1.75, 1.5, 1.125, 0.75, 0.5, 0.4375, 0.5625, 0.8125],
+        "sampleRateHz": 10,
+        "unit": "cursor units"
+      },
+      "curriculumStatus": "revised",
+      "instrument": {
+        "kind": "cursor",
+        "gate": "open",
+        "title": "Cursor position in the delayed loop",
+        "target": 1,
+        "dt": 0.1,
+        "steps": 30,
+        "gain": {
+          "value": 5,
+          "min": 1,
+          "max": 8,
+          "step": 0.5
+        },
+        "limit": {
+          "value": 10
+        },
+        "delay": {
+          "value": 2,
+          "min": 0,
+          "max": 4,
+          "step": 1
+        },
+        "compare": {
+          "label": "Same gain, no delay",
+          "set": {
+            "delaySteps": 0
+          }
+        },
+        "readouts": ["peak", "overshoot", "settle"],
+        "hand": {
+          "speed": 1,
+          "zone": 0.1
+        },
+        "explore": "Change one setting at a time and watch the swing. The dotted line is the same loop with no delay.",
+        "task": "Keep the delay at 0.2 s. Lower the gain until the cursor passes the target by 0.05 or less.",
+        "goal": [
+          ["delay", "=", 2],
+          ["overshoot", "<=", 0.05]
+        ],
+        "done": "At a gain of 2 or less the cursor passes the target by no more than 0.04. At 2 it settles in 0.6 s. At 5 it was still swinging after 3 s."
+      }
+    },
+    {
+      "id": "sim-bci-abstain-hold",
+      "title": "Uncertainty: The Cursor Has Stopped",
+      "subjectId": "bci",
+      "relatedTopicId": "bci-loop",
+      "topicToReviewNext": "bci-loop",
+      "difficulty": "beginner",
+      "scenario": "A synthetic decoder scores four windows per second, threshold 0, and abstains when a score is within 0.5 of 0. After three confident windows, the next nine scores all fall inside the margin, so the cursor has held still for 2.25 s.",
+      "signalDescription": "Scores: 1.8, 1.5, 1.6, then 0.4, 0.2, -0.3, 0.1, 0.3, -0.2, 0.0, 0.4, 0.1.",
+      "decisionQuestion": "Which behavior best follows a graceful-degradation policy?",
+      "choices": [
+        {
+          "label": "Shrink the margin to 0 so the cursor moves again",
+          "rationale": "That hides the uncertainty and lets the weakest evidence drive actions, which is when errors are most likely."
+        },
+        {
+          "label": "Keep holding, show that the system is unsure, and offer a quick recalibration or another input",
+          "rationale": "The user learns why nothing is happening and gets a way forward. The decoder does not act on evidence it has already judged too weak."
+        },
+        {
+          "label": "Keep moving right, the last confident label",
+          "rationale": "The confident windows are more than two seconds old; acting on them ignores what the user is doing now."
+        },
+        {
+          "label": "Silently reset the decoder weights",
+          "rationale": "An unannounced change can make control feel different without explanation and may not address the cause."
+        }
+      ],
+      "bestAnswerIndex": 1,
+      "oneLineMaster": "When the system stays unsure, say so and offer a way forward instead of lowering the bar.",
+      "scoringCategories": ["engineeringLogic", "clinicalSafety"],
+      "revision": 1,
+      "reviewStatus": "Author-revised synthetic exercise. Independent engineering review is pending.",
+      "sources": [
+        {
+          "title": "scikit-learn: probability calibration",
+          "url": "https://scikit-learn.org/stable/modules/calibration.html"
+        },
+        {
+          "title": "Even-Chen et al. (2017): neurally driven error detectors in a BMI",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29130452/"
+        }
+      ],
+      "series": {
+        "title": "Decoder scores, four per second",
+        "description": "Synthetic scores. The decoder abstains when a score is within 0.5 of the threshold at 0. Lines between points are visual guides.",
+        "values": [1.8, 1.5, 1.6, 0.4, 0.2, -0.3, 0.1, 0.3, -0.2, 0.0, 0.4, 0.1],
+        "sampleRateHz": 4,
+        "unit": "score units"
+      },
+      "curriculumStatus": "revised",
+      "instrument": {
+        "kind": "margin",
+        "gate": "open",
+        "threshold": 0,
+        "margin": {
+          "value": 0.5,
+          "min": 0,
+          "max": 1,
+          "step": 0.1
+        },
+        "labels": ["left", "right"],
+        "explore": "Drag the edge of the shaded margin or use the slider. Watch which windows the decoder acts on.",
+        "task": "Shrink the margin to 0 and count how often the cursor changes direction.",
+        "goal": [["margin", "=", 0]],
+        "done": "Four direction changes in the last 2.25 s, each driven by a score of 0.4 or less. The cursor moves again, but on the weakest evidence."
+      }
+    },
+    {
+      "id": "sim-cl-confirm-cost",
+      "title": "Safety: Price the Errors, Then Choose",
+      "subjectId": "closed-loop",
+      "relatedTopicId": "cl-feedback",
+      "topicToReviewNext": "cl-feedback",
+      "difficulty": "beginner",
+      "scenario": "A synthetic closed-loop detector was run on one recorded day with three settings. A: threshold 5, act on 1 window: 30 false actions, 0 missed events. B: threshold 5, act after 3 consecutive 100 ms windows: 4 false actions, 1 missed event, 200 ms added delay. C: threshold 8, act on 1 window: 2 false actions, 4 missed events. The team agreed a false action costs 1, a missed event costs 8, and events last at least 2 s, so 200 ms of delay is acceptable.",
+      "signalDescription": "The plot shows a short excerpt at 10 Hz with threshold 5: a single-window artifact at index 2 and a sustained event from index 5. Circles mark where setting A would act.",
+      "decisionQuestion": "Which setting has the lowest agreed cost?",
+      "choices": [
+        {
+          "label": "A: it never misses an event",
+          "rationale": "A costs 30 × 1 + 0 × 8 = 30. Never missing is valuable, but 30 false actions cost more here."
+        },
+        {
+          "label": "C: it has the fewest false actions",
+          "rationale": "C costs 2 × 1 + 4 × 8 = 34. Its missed events are the most expensive error."
+        },
+        {
+          "label": "All three cost the same",
+          "rationale": "They cost 30, 12 and 34."
+        },
+        {
+          "label": "B: 4 × 1 + 1 × 8 = 12, with an acceptable delay",
+          "rationale": "Confirmation removed most false actions, including the single-window artifact in the excerpt, at the cost of one missed event and 200 ms of delay that this application can tolerate."
+        }
+      ],
+      "bestAnswerIndex": 3,
+      "oneLineMaster": "Choose the operating point by agreed costs, and check that any added delay fits the application.",
+      "scoringCategories": ["numericalReasoning", "clinicalSafety"],
+      "revision": 1,
+      "reviewStatus": "Author-revised synthetic exercise. Independent engineering review is pending.",
+      "sources": [
+        {
+          "title": "Shannon (1992): a model of safe levels for electrical stimulation",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/1592409/"
+        },
+        {
+          "title": "Merrill, Bikson & Jefferys (2005): efficacious and safe stimulation protocols",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15661300/"
+        }
+      ],
+      "series": {
+        "title": "Detector output excerpt",
+        "description": "Synthetic detector values every 100 ms. Index 2 is a single-window artifact; indices 5 to 9 are a sustained event.",
+        "values": [2, 3, 9, 2, 3, 6, 7, 8, 9, 8, 3, 2],
+        "sampleRateHz": 10,
+        "unit": "detector units",
+        "threshold": 5,
+        "markerIndices": [2, 5]
+      },
+      "curriculumStatus": "revised",
+      "instrument": {
+        "kind": "detector",
+        "gate": "open",
+        "view": "confirm",
+        "threshold": {
+          "value": 5,
+          "min": 4,
+          "max": 10,
+          "step": 1
+        },
+        "confirm": {
+          "value": 1,
+          "max": 5
+        },
+        "event": {
+          "start": 5,
+          "end": 9,
+          "label": "Sustained event"
+        },
+        "artifact": {
+          "index": 2,
+          "label": "Single-window artifact",
+          "tag": "artifact"
+        },
+        "presets": [
+          {
+            "label": "A",
+            "threshold": 5,
+            "confirm": 1
+          },
+          {
+            "label": "B",
+            "threshold": 5,
+            "confirm": 3
+          },
+          {
+            "label": "C",
+            "threshold": 8,
+            "confirm": 1
+          }
+        ],
+        "costs": {
+          "falseAction": 1,
+          "missedEvent": 8,
+          "settings": [
+            {
+              "label": "A",
+              "falseActions": 30,
+              "missed": 0
+            },
+            {
+              "label": "B",
+              "falseActions": 4,
+              "missed": 1
+            },
+            {
+              "label": "C",
+              "falseActions": 2,
+              "missed": 4
+            }
+          ]
+        },
+        "explore": "Try settings A, B and C on this excerpt. Watch what each one does with the artifact and with the event.",
+        "task": "Raise the cost of a missed event until A becomes the cheapest setting.",
+        "goal": [["lowest", "=", "A"]],
+        "done": "A wins once one missed event costs more than 26 false actions. The detector did not change. The agreed costs did."
+      }
+    },
+    {
+      "id": "unit-threshold-episodes",
+      "title": "Count entries, not samples",
+      "revision": 1,
+      "reviewStatus": "Author-revised synthetic exercise. Independent subject review is pending.",
+      "scenario": "A toy positive-threshold detector starts below threshold and groups adjacent qualifying samples into one episode.",
+      "signalDescription": "Synthetic samples [0, 2, 2, 0, 2] at 5 samples/second. A sample qualifies when it is at least 2.",
+      "decisionQuestion": "How many qualifying samples and threshold episodes are present?",
+      "choices": [
+        {
+          "label": "Three qualifying samples and two episodes",
+          "rationale": "Indices 1, 2 and 4 qualify. Indices 1 and 2 share one continuous episode; index 4 starts another after the return below threshold."
+        },
+        {
+          "label": "Three qualifying samples and three episodes",
+          "rationale": "This counts each qualifying sample as a separate episode. Adjacent qualifying samples share one episode."
+        },
+        {
+          "label": "Two qualifying samples and two episodes",
+          "rationale": "There are three qualifying samples: both samples equal to 2 in the first episode and the final sample equal to 2."
+        },
+        {
+          "label": "Zero qualifying samples and zero episodes",
+          "rationale": "The rule includes equality. Samples equal to the threshold qualify."
+        }
+      ],
+      "bestAnswerIndex": 0,
+      "series": {
+        "title": "Synthetic threshold trace",
+        "description": "Invented samples. Connecting lines are visual guides; intermediate values were not measured.",
+        "values": [0, 2, 2, 0, 2],
+        "sampleRateHz": 5,
+        "unit": "arbitrary units"
+      },
+      "instrument": {
+        "kind": "detector",
+        "gate": "after",
+        "view": "count",
+        "threshold": {
+          "value": 2,
+          "min": 0,
+          "max": 3,
+          "step": 0.5
+        },
+        "task": "Raise the threshold one step, to 2.5. What qualifies now?",
+        "goal": [["threshold", ">", 2]],
+        "done": "Nothing qualifies. The samples equal to 2 counted only because the rule says at least 2."
+      }
+    },
+    {
+      "id": "unit-smoothing-peak",
+      "title": "Inspect a smoothed peak",
+      "revision": 1,
+      "reviewStatus": "Author-revised synthetic exercise. Independent subject review is pending.",
+      "scenario": "A centered three-sample moving average uses full windows only. Apply it to the synthetic list [0, 0, 9, 0, 0].",
+      "signalDescription": "The output samples align with original center indices 1, 2 and 3. No endpoints are padded.",
+      "decisionQuestion": "Which output and interpretation are correct?",
+      "choices": [
+        {
+          "label": "[3, 3, 3]; the narrow peak is reduced and spread across three output samples",
+          "rationale": "Each full window sums to 9 and averages to 3. The operation changes a genuine peak as well as unwanted variation; it cannot establish that the removed detail was noise."
+        },
+        {
+          "label": "[0, 0, 9, 0, 0]; averaging preserves every peak exactly",
+          "rationale": "A moving average changes the values. This full-window method produces only three output samples."
+        },
+        {
+          "label": "[0, 3, 3, 3, 0]; zero-padding is required",
+          "rationale": "The stated method uses full windows only. Adding endpoints would change the boundary rule."
+        },
+        {
+          "label": "[3, 3, 3]; the result proves the original peak was noise",
+          "rationale": "The numbers are correct, but an averaging operation cannot identify the source of the original peak."
+        }
+      ],
+      "bestAnswerIndex": 0,
+      "series": {
+        "title": "Synthetic isolated peak before smoothing",
+        "description": "Invented input samples. Compare the full-window output with the original center timestamps.",
+        "values": [0, 0, 9, 0, 0],
+        "sampleRateHz": 5,
+        "unit": "arbitrary units"
+      },
+      "instrument": {
+        "kind": "average",
+        "gate": "after",
+        "title": "Isolated peak and its moving average",
+        "width": {
+          "value": 3,
+          "min": 1,
+          "max": 5,
+          "step": 2
+        },
+        "pad": {
+          "value": false
+        },
+        "task": "Widen the window to 5 samples.",
+        "goal": [
+          ["width", "=", 5],
+          ["pad", "=", 0]
+        ],
+        "done": "Only one full window fits, so there is one output: 9 / 5 = 1.8. A wider window lowers the peak further and leaves fewer output samples."
+      }
+    }
+  ],
+  "gated": {
+    "step": {
+      "id": "bci-path-05-filtering-smoothing",
+      "order": 5,
+      "title": "Filtering and smoothing",
+      "subjectId": "neural-signals",
+      "topicId": "ns-lfp-vs-spikes",
+      "neuroCodeLessonId": "code-noise-smoothing",
+      "simulationId": "sim-ns-noisy-signal",
+      "primaryActionType": "neuroCode",
+      "primaryActionLabel": "Open NeuroCode",
+      "checkpointPrompt": null,
+      "reflectionQuestion": "How could smoothing help an LFP feature but hurt spike timing?",
+      "estimatedFocus": "20–30 min",
+      "stepObjective": "Calculate a moving average and explain its effect on peaks and boundaries.",
+      "explanation": "Filtering and smoothing are preprocessing steps. They reduce unwanted frequencies or local jumps, but every filter is a trade-off: clean enough to decode, not so aggressive that spikes, timing, or frequency-band evidence disappears.",
+      "oneLineMaster": "Describe what a filter changes and what it may discard."
+    },
+    "unit": {
+      "whyItMatters": "Filtering and smoothing prepare the signal so feature extraction sees the relevant pattern instead of avoidable noise.",
+      "shortLesson": "A filter transforms a signal. A centered three-sample moving average replaces a middle value with the average of itself and its two neighbors. It changes genuine events as well as unwanted variation. Here we output only centers with the center and both neighbors available. A list of N samples produces N-2 values when N is at least 3; shorter lists produce no full-window averages. Boundary handling and timing conventions belong in the method description.",
+      "keyTerms": ["filter", "smoothing", "frequency band", "preprocessing"],
+      "mentalModel": "Filtering is a lens. It can make the target clearer, but the wrong lens can blur away the thing you need.",
+      "workedExample": "For synthetic values [10, 12, 50, 13, 11], the full-window centered averages are [24, 25, 24.6667]. The middle output is (12 + 50 + 13) / 3 = 25. A real narrow peak would also be reduced; a smoother plot is not evidence that only noise was removed.",
+      "figure": {
+        "kind": "series",
+        "title": "A three-sample average flattens the peak",
+        "description": "The centered average replaces each interior value with the mean of it and its neighbours. The 50 becomes 25. A real narrow event would be flattened the same way.",
+        "values": [10, 12, 50, 13, 11],
+        "sampleRateHz": 1,
+        "xLabel": "Sample index",
+        "unit": "a.u.",
+        "yLabel": "Value",
+        "primaryLabel": "Raw values",
+        "compare": {
+          "label": "Centered 3-sample average",
+          "values": [null, 24.0, 25.0, 24.6667, null]
+        }
+      },
+      "activeRecallPrompts": [
+        {
+          "prompt": "Why might smoothing help an LFP feature?",
+          "hint": "Think slow trend.",
+          "answer": "It reduces small rapid fluctuations so slower network-level patterns are easier to see."
+        },
+        {
+          "prompt": "How could smoothing hurt spike detection?",
+          "hint": "Think timing and sharp peaks.",
+          "answer": "It can flatten or shift fast spike peaks that the detector needs."
+        }
+      ],
+      "commonMistake": "Smoothing until the feature you need disappears.",
+      "masteryCriteria": "You can explain preprocessing as cleaning signal while preserving the evidence the decoder needs.",
+      "checks": [
+        {
+          "prompt": "What is the centered three-sample average of [12, 50, 13]?",
+          "choices": ["50", "25", "37.5", "12"],
+          "correctIndex": 1,
+          "explanation": "(12 + 50 + 13) / 3 = 25.",
+          "id": "bci-path-05-filtering-smoothing-check-1"
+        },
+        {
+          "prompt": "Why compare filtered and raw traces?",
+          "choices": [
+            "Filtering can change task-relevant events too",
+            "Every filtered peak is an artifact",
+            "A smooth trace proves correct preprocessing",
+            "Raw data are useful only for storage"
+          ],
+          "correctIndex": 0,
+          "explanation": "The operation does not know which features matter to your scientific question.",
+          "id": "bci-path-05-filtering-smoothing-check-2"
+        }
+      ],
+      "revision": 3,
+      "reviewStatus": "Author-revised foundation practice. Independent subject review is pending. All traces and examples are synthetic; completion is not a professional qualification.",
+      "sources": [
+        {
+          "title": "SciPy: Signal processing and filtering",
+          "url": "https://docs.scipy.org/doc/scipy/tutorial/signal.html"
+        }
+      ],
+      "simulation": {
+        "id": "unit-smoothing-peak",
+        "title": "Inspect a smoothed peak",
+        "revision": 1,
+        "reviewStatus": "Author-revised synthetic exercise. Independent subject review is pending.",
+        "scenario": "A centered three-sample moving average uses full windows only. Apply it to the synthetic list [0, 0, 9, 0, 0].",
+        "signalDescription": "The output samples align with original center indices 1, 2 and 3. No endpoints are padded.",
+        "decisionQuestion": "Which output and interpretation are correct?",
+        "choices": [
+          {
+            "label": "[3, 3, 3]; the narrow peak is reduced and spread across three output samples",
+            "rationale": "Each full window sums to 9 and averages to 3. The operation changes a genuine peak as well as unwanted variation; it cannot establish that the removed detail was noise."
+          },
+          {
+            "label": "[0, 0, 9, 0, 0]; averaging preserves every peak exactly",
+            "rationale": "A moving average changes the values. This full-window method produces only three output samples."
+          },
+          {
+            "label": "[0, 3, 3, 3, 0]; zero-padding is required",
+            "rationale": "The stated method uses full windows only. Adding endpoints would change the boundary rule."
+          },
+          {
+            "label": "[3, 3, 3]; the result proves the original peak was noise",
+            "rationale": "The numbers are correct, but an averaging operation cannot identify the source of the original peak."
+          }
+        ],
+        "bestAnswerIndex": 0,
+        "series": {
+          "title": "Synthetic isolated peak before smoothing",
+          "description": "Invented input samples. Compare the full-window output with the original center timestamps.",
+          "values": [0, 0, 9, 0, 0],
+          "sampleRateHz": 5,
+          "unit": "arbitrary units"
+        },
+        "instrument": {
+          "kind": "average",
+          "gate": "after",
+          "title": "Isolated peak and its moving average",
+          "width": {
+            "value": 3,
+            "min": 1,
+            "max": 5,
+            "step": 2
+          },
+          "pad": {
+            "value": false
+          },
+          "task": "Widen the window to 5 samples.",
+          "goal": [
+            ["width", "=", 5],
+            ["pad", "=", 0]
+          ],
+          "done": "Only one full window fits, so there is one output: 9 / 5 = 1.8. A wider window lowers the peak further and leaves fewer output samples."
+        }
+      }
+    },
+    "topic": {
+      "id": "ns-lfp-vs-spikes",
+      "subjectId": "neural-signals",
+      "title": "LFPs vs. Spikes",
+      "explanation": "Recording electrodes pick up two main signal types. Spikes are the fast (~1 ms) action potentials of nearby individual neurons, captured in the high-frequency band (300 Hz – 6 kHz). Local field potentials (LFPs) are slower (1 – 300 Hz) voltage fluctuations that reflect the synchronized synaptic activity of thousands of cells around the electrode. Spikes tell you who's firing; LFPs tell you what the local network is doing.",
+      "clinicalRelevance": "BCIs that decode movement intent often rely on spike rates from motor cortex. DBS devices for Parkinson's are increasingly being designed to sense beta-band LFPs (around 13–30 Hz), which spike when patients are symptomatic and can drive adaptive stimulation.",
+      "vocabulary": [
+        {
+          "term": "LFP",
+          "definition": "Local field potential — low-frequency aggregate voltage signal near the electrode."
+        },
+        {
+          "term": "Spike",
+          "definition": "An extracellularly recorded action potential of a nearby neuron."
+        },
+        {
+          "term": "Spike sorting",
+          "definition": "Algorithms that separate spikes from different neurons by waveform shape."
+        },
+        {
+          "term": "Beta band",
+          "definition": "13–30 Hz oscillation strongly tied to motor control and pathological in Parkinson's."
+        },
+        {
+          "term": "Bandpass filter",
+          "definition": "Filter that keeps a range of frequencies and removes others."
+        }
+      ],
+      "oneLineMaster": "Spikes are who; LFPs are what the local crowd is doing.",
+      "quizQuestions": [
+        {
+          "id": "ns-lfp-q1",
+          "prompt": "Which frequency band is typically used to extract spikes?",
+          "choices": ["300 Hz – 6 kHz", "0.1 – 1 Hz", "1 – 30 Hz", "10 – 100 kHz"],
+          "correctIndex": 0,
+          "explanation": "Spikes are fast events whose energy sits in the high-frequency band.",
+          "wrongAnswerHint": null
+        },
+        {
+          "id": "ns-lfp-q2",
+          "prompt": "What does an LFP primarily reflect?",
+          "choices": [
+            "Synchronized synaptic activity of nearby populations",
+            "A single neuron's spikes",
+            "Skin conductance",
+            "Magnetic fields outside the head"
+          ],
+          "correctIndex": 0,
+          "explanation": "LFPs aggregate post-synaptic currents from many cells around the electrode.",
+          "wrongAnswerHint": null
+        },
+        {
+          "id": "ns-lfp-q3",
+          "prompt": "Why is beta-band LFP interesting in Parkinson's DBS?",
+          "choices": [
+            "It correlates with motor symptoms and can guide adaptive stimulation",
+            "It is the action potential of dopamine neurons",
+            "It is generated only during sleep",
+            "It is independent of medication state"
+          ],
+          "correctIndex": 0,
+          "explanation": "Elevated beta in the subthalamic nucleus tracks bradykinesia and rigidity.",
+          "wrongAnswerHint": null
+        },
+        {
+          "id": "ns-lfp-q4",
+          "prompt": "Spike sorting separates spikes by what feature?",
+          "choices": ["Waveform shape and amplitude", "Time of day", "Patient's age", "Color of the electrode"],
+          "correctIndex": 0,
+          "explanation": "Different neurons produce distinguishable extracellular waveforms.",
+          "wrongAnswerHint": null
+        },
+        {
+          "id": "ns-lfp-q5",
+          "prompt": "If your bandpass filter is 1–300 Hz, what signal do you lose?",
+          "choices": ["Spikes", "LFPs", "DC drift", "Power-line noise"],
+          "correctIndex": 0,
+          "explanation": "Spikes have most of their energy above 300 Hz and would be filtered out.",
+          "wrongAnswerHint": null
+        }
+      ],
+      "socraticPrompts": [
+        {
+          "id": "ns-lfp-s1",
+          "question": "You're recording from motor cortex and only see slow waves. What's likely wrong?",
+          "hint": "Think about filter cutoffs.",
+          "answer": "Your bandpass is probably too low — you're filtering spikes out. Raise the high cutoff above 1 kHz."
+        },
+        {
+          "id": "ns-lfp-s2",
+          "question": "Why might LFP be more reliable than spikes over years of implantation?",
+          "hint": "Consider what happens to electrodes over time.",
+          "answer": "Single-unit spikes degrade as electrodes drift or scar; LFPs aggregate over a wider area and stay measurable for longer."
+        }
+      ]
+    }
+  }
+}
