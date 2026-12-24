@@ -154,6 +154,12 @@ function neuroBindLinks(root) {
       renderNeuroPython();
     })
   );
+  root.querySelectorAll('[data-neuro-glossary]').forEach(link =>
+    link.addEventListener('click', event => {
+      event.preventDefault();
+      renderNeuroGlossary();
+    })
+  );
 }
 /* Code editor: Tab indents, Shift+Tab outdents, Enter keeps indentation. Esc then Tab leaves the editor.
    Where the editor has a Run button, Ctrl+Enter (or Cmd+Enter) presses it. */
@@ -612,6 +618,7 @@ async function renderNeuroEngineering(options = {}) {
     if (params.get('view') === 'primer') return renderNeuroPrimer();
     if (params.get('view') === 'about') return renderNeuroAbout();
     if (params.get('view') === 'python') return renderNeuroPython();
+    if (params.get('view') === 'glossary') return renderNeuroGlossary();
   }
   neuroRoute();
 
@@ -711,6 +718,7 @@ async function renderNeuroEngineering(options = {}) {
           ? `<div class="neuro-section neuro-topiclib" id="ne-topiclib">
         <h2 class="neuro-section-label">Topic library &middot; ${subjects.length} subjects &middot; ${topicN} topics</h2>
         <p class="neuro-pathsum">Short reference lessons with vocabulary, a quiz and Socratic prompts. Use them beside the Track or on their own.</p>
+        <p class="neuro-pathsum"><a href="/neuro?view=glossary" data-neuro-glossary>Glossary</a> &middot; ${neuroGlossary().length} terms, each in one sentence</p>
         <div class="neuro-libgrid">${subjects
           .map(
             s => `<div class="neuro-libcard" style="--ne-accent:#${esc(s.accentHex || '9a9aa2')}">
@@ -1135,6 +1143,87 @@ function neuroZeroLessons() {
 function neuroCodePassed(id) {
   const entry = NEURO_PROG.code[id];
   return entry === true || !!entry?.latest?.passed || neuroWorkComplete(entry?.current);
+}
+// Every term the units and the library explain, once, with the place that explains it first.
+function neuroGlossary() {
+  const terms = new Map(),
+    add = (term, meaning, place) => {
+      const key = String(term || '')
+        .toLowerCase()
+        .replace(/\s*\(.*\)/, '');
+      if (key && meaning && !terms.has(key)) terms.set(key, { term, meaning, ...place });
+    };
+  for (const step of neuroPath()?.steps || [])
+    for (const item of neuroUnitLesson(step.order)?.keyTerms || [])
+      add(item.term, item.meaning, { unit: step.id, place: `Unit ${neuroUnitNumber(step)} · ${step.title}` });
+  for (const topic of NEURO.data?.topics || [])
+    for (const item of topic.vocabulary || [])
+      add(item.term, item.definition, { topic: topic.id, place: `Library · ${topic.title}` });
+  return [...terms.values()].sort((a, b) => a.term.localeCompare(b.term, 'en', { sensitivity: 'base' }));
+}
+function renderNeuroGlossary() {
+  neuroRoute(null, null, null, 'glossary');
+  const terms = neuroGlossary(),
+    letters = new Map();
+  for (const item of terms) {
+    const letter = /^[a-z]/i.test(item.term) ? item.term[0].toUpperCase() : '#';
+    letters.set(letter, [...(letters.get(letter) || []), item]);
+  }
+  const root = el('<div></div>');
+  root.appendChild(topbar('neuro'));
+  const main = el(`<main class="neuro-page neuro-inner"><section class="neuro-body">
+    <button class="backbtn topback" id="neback">&larr; Back to Neuroengineering</button>
+    <span class="neuro-eyebrow">Neuroengineering &middot; Glossary</span>
+    <h1 class="neuro-h1">Every term, one sentence.</h1>
+    <p class="neuro-lede">The words the units and the library explain, with the place where each one comes up first.</p>
+    <label class="nx-gloss-find">Find a term<input type="search" id="nxgloss" autocomplete="off" spellcheck="false" placeholder="spike, threshold, drift&hellip;"></label>
+    <p class="nx-gloss-count mono" id="nxglosscount" role="status"></p>
+    ${[...letters]
+      .map(
+        ([letter, items]) =>
+          `<section class="nx-gloss-letter"><h2>${esc(letter)}</h2><dl>${items
+            .map(
+              item => `<div class="nx-gloss" data-gloss="${esc(`${item.term} ${item.meaning}`.toLowerCase())}">
+        <dt>${esc(item.term.replace(/^[a-z](?=[a-z])/, first => first.toUpperCase()))}</dt><dd>${esc(item.meaning)} <button type="button" ${item.unit ? `data-unit="${esc(item.unit)}"` : `data-topic="${esc(item.topic)}"`}>${esc(item.place)}</button></dd></div>`
+            )
+            .join('')}</dl></section>`
+      )
+      .join('')}
+    ${neuroAboutLine()}
+  </section></main>`);
+  const find = main.querySelector('#nxgloss'),
+    filter = () => {
+      const words = find.value.toLowerCase().split(/\s+/).filter(Boolean);
+      let shown = 0;
+      main.querySelectorAll('.nx-gloss-letter').forEach(section => {
+        let here = 0;
+        section.querySelectorAll('.nx-gloss').forEach(row => {
+          row.hidden = !words.every(word => row.dataset.gloss.includes(word));
+          if (!row.hidden) here++;
+        });
+        section.hidden = !here;
+        shown += here;
+      });
+      main.querySelector('#nxglosscount').textContent = words.length
+        ? `${shown} of ${terms.length} terms`
+        : `${terms.length} terms`;
+    };
+  find.addEventListener('input', filter);
+  filter();
+  main.querySelector('#neback').addEventListener('click', () => renderNeuroEngineering());
+  main
+    .querySelectorAll('.nx-gloss [data-unit]')
+    .forEach(button =>
+      button.addEventListener('click', () => renderNeuroUnit(button.dataset.unit, { stage: 'lesson' }))
+    );
+  main
+    .querySelectorAll('.nx-gloss [data-topic]')
+    .forEach(button =>
+      button.addEventListener('click', () => renderNeuroTopic(button.dataset.topic, { fromUnit: null }))
+    );
+  neuroBindLinks(main);
+  root.appendChild(main);
+  setView(root);
 }
 function renderNeuroPython() {
   if (typeof stopTimer === 'function') stopTimer();
@@ -3598,7 +3687,7 @@ function neuroUnitAppend(focus) {
     const newer = !!peek && neuroUnitRewritten(record),
       unit = newer ? neuroUnitLesson(step.order) : record.content.unit;
     const terms = unit?.keyTerms?.length
-      ? `<div class="nx-aside-block"><span class="nx-aside-label">Key terms</span>${neuroTermsMarkup(unit.keyTerms)}</div>`
+      ? `<div class="nx-aside-block"><span class="nx-aside-label">Key terms</span>${neuroTermsMarkup(unit.keyTerms)}<p class="nx-terms-all"><a href="/neuro?view=glossary" data-neuro-glossary>All terms</a></p></div>`
       : '';
     const deeper = topic
       ? `<div class="neuro-deeper nx-aside-block"><span class="label nx-aside-label">Go deeper</span><button class="neuro-deeper-link" type="button" id="neuro-unit-topic">${esc(topic.title)} <span>Reference lesson &middot; vocabulary &middot; ${topic.quizQuestions?.length || 0}-question quiz &middot; Socratic study</span></button></div>`
@@ -3636,6 +3725,7 @@ function neuroUnitAppend(focus) {
     .querySelector('#neuro-unit-topic')
     ?.addEventListener('click', () => renderNeuroTopic(step.topicId, { fromUnit: step.id }));
   neuroMountLive(node);
+  neuroBindLinks(node);
   show(node);
 }
 // What finishing this unit opened: a project, the module's checkpoint, or both.

@@ -263,6 +263,50 @@ test('new Python is explained above the task, in the unit and in the list', asyn
   assert.deepEqual([page.errors, plain.errors], [[], []]);
 });
 
+test('the glossary lists every term once, finds it, and leads to the unit that explains it', async () => {
+  const second = LIVE.learningPaths[0].steps[1];
+  const data = course(d => {
+    d.unitLessons[String(second.order)].keyTerms = [
+      { term: 'spike', meaning: 'A second explanation that must not show.' },
+      { term: 'drift (slow change)', meaning: 'A slow change over hours.' },
+      { term: 'mV', meaning: 'A thousandth of a volt.' },
+    ];
+    d.topics[0].vocabulary = [
+      { term: 'Drift', definition: 'From the library.' },
+      { term: 'Zeta', definition: 'Only here.' },
+    ];
+  });
+  const page = await opened('/neuro?view=glossary', { data });
+  const rows = () => page.all('.nx-gloss').filter(row => !row.hidden && !row.closest('[hidden]'));
+  const row = name => rows().find(item => squash(item.querySelector('dt')) === name);
+  const names = rows().map(item => squash(item.querySelector('dt')));
+  assert.equal(new Set(names).size, names.length, 'No term twice');
+  assert.match(squash(row('Spike').querySelector('dd')), /^A short pulse from one neuron\. Unit 1 · /);
+  assert.match(squash(row('Drift (slow change)')), /over hours/);
+  assert.equal(row('Drift'), undefined, 'The unit comes before the library');
+  assert.ok(row('mV'), 'A unit of measurement keeps its small letter');
+  assert.equal(squash(page.find('#nxglosscount')), `${names.length} terms`);
+  const find = page.find('#nxgloss');
+  find.value = 'pulse  NEURON';
+  find.dispatchEvent(new page.w.Event('input'));
+  assert.ok(row('Spike') && rows().length < names.length);
+  assert.match(squash(page.find('#nxglosscount')), new RegExp(`^${rows().length} of ${names.length} terms$`));
+  find.value = 'zeta';
+  find.dispatchEvent(new page.w.Event('input'));
+  assert.deepEqual(
+    rows().map(item => squash(item.querySelector('button'))),
+    [`Library · ${data.topics[0].title}`]
+  );
+  find.value = '';
+  find.dispatchEvent(new page.w.Event('input'));
+  row('mV').querySelector('button').click();
+  assert.match(page.w.location.search, new RegExp(`unit=${second.id}&stage=lesson`));
+  assert.ok(page.find('.nx-terms-all [data-neuro-glossary]'), 'The lesson leads back to the glossary');
+  page.find('.nx-terms-all [data-neuro-glossary]').click();
+  assert.ok(page.find('#nxgloss'));
+  assert.deepEqual(page.errors, []);
+});
+
 test('finished stages open again, the address names them, and nothing is lost', async () => {
   const page = await opened(`/neuro?unit=${FIRST}`);
   page.find('#neuro-unit-next').click();
