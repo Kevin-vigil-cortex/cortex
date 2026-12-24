@@ -51,6 +51,7 @@ function harness(seed = defaultSaved(), path = '/neuro?project=neural-signal-vie
     holdExecution = false,
     failResult = false,
     prelude = '',
+    broken = '',
     jumps = 0,
     executions = 0;
   for (const [key, value] of seed) w.localStorage.setItem(key, value);
@@ -117,6 +118,7 @@ function harness(seed = defaultSaved(), path = '/neuro?project=neural-signal-vie
         if (options.signal.aborted) finish();
         else options.signal.addEventListener('abort', finish, { once: true });
       });
+    if (broken) return { ok: false, reason: broken, stdout: '', stderr: 'No Python in this test' };
     const result = python(prelude + code);
     if (failResult) failure = true;
     return result;
@@ -210,6 +212,9 @@ function harness(seed = defaultSaved(), path = '/neuro?project=neural-signal-vie
     },
     set prelude(value) {
       prelude = value;
+    },
+    set broken(value) {
+      broken = value;
     },
     set fail(value) {
       failure = value;
@@ -315,6 +320,16 @@ test('saved work reloads without a course/catalog request and an edited draft re
   assert.equal(next.find('#project-code').value, work.draft);
   assert.equal(next.find('#project-finish').disabled, true);
   assert.deepEqual(next.work(projects[0].id).content, projects[0]);
+  // Finishing a run that came from storage still leads to the next project.
+  next.click('#project-check');
+  await tick();
+  next.click('#project-finish');
+  assert.equal(next.text('#project-after'), 'Next project');
+  next.fetchFail = false;
+  next.click('#project-after');
+  await next.until(() => next.find('#project-start'));
+  assert.equal(next.find('h1').textContent, 'Spike Detector + Feature Vector');
+  assert.equal(next.find('#project-start').disabled, false);
   h.close();
   next.close();
 });
@@ -405,6 +420,23 @@ test('Stop and navigation cancel an active check; reloading a pending check neve
   assert.equal(next.find('#project-finish').disabled, true);
   h.close();
   next.close();
+});
+test('Python that never started says so and does not count as a check', async () => {
+  const h = harness(),
+    id = projects[0].id;
+  await h.start(id);
+  for (const reason of ['runtime', 'load-timeout', 'unsupported', 'busy']) {
+    h.broken = reason;
+    await h.check(projects[0]);
+    assert.equal(h.text('#project-result h2'), 'Python could not start');
+    assert.equal(h.work(id).attempts.at(-1).status, 'interrupted', reason);
+    assert.equal(h.find('#project-check').disabled, false);
+  }
+  h.broken = '';
+  h.click('#project-check');
+  await tick();
+  assert.equal(h.text('#project-result h2'), 'All 6 cases passed');
+  h.close();
 });
 test('new account and newer-tab records cannot be replaced by this project', async () => {
   for (const owner of [false, true]) {

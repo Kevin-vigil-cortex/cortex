@@ -1408,14 +1408,16 @@ function projectMemoPart(work, editable) {
 function projectTakePart(work, isCurrent) {
   const p = work.content,
     complete = work.completedAt !== null,
-    ms = NEURO.milestones?.milestones,
-    after = complete && isCurrent && ms?.find(m => m.id === projectIds[projectIds.indexOf(p.id) + 1]);
+    nextId = complete && isCurrent && projectIds[projectIds.indexOf(p.id) + 1],
+    // A run opened from storage comes without the course data. The next project then names itself and its lock.
+    next = nextId && NEURO.milestones?.milestones.find(m => m.id === nextId),
+    locked = next && !neuroMilestoneUnlocked(next);
   return `<section class="nx-project-part${complete ? ' is-done' : ''}" id="project-take"><h2 tabindex="-1">${complete ? 'Finished. This is yours to show' : 'Take it with you'}</h2>
     <p class="nx-part-lead">The Python file holds your code, all inputs and a small test runner. It works with plain Python 3. The report tells the story: question, method, results, your memo and the limits.${complete ? '' : ' It is worth showing once all cases pass and your memo is written.'}</p>
     <div class="nx-take"><button class="btn${complete ? ' btn-solid' : ''}" id="project-python">Download ${esc(projectFile(p))}.py</button><button class="btn${complete ? ' btn-solid' : ''}" id="project-report">Download the report</button></div>
     ${complete ? `<p class="nx-fine">Finished on ${projectDay(work.completedAt)}. ${work.completion.assisted ? 'You had opened the solution, and the report says so.' : 'You did not open the solution.'} All listed cases pass. That is not an independent review of your work.</p>` : ''}
     <p class="nx-fine">For your own archive: <button type="button" class="nx-rail-lesson" id="project-record">the saved run as JSON</button></p>
-    ${complete && isCurrent ? `<div class="nx-stage-foot">${after ? `<button class="btn" id="project-after" ${neuroMilestoneUnlocked(after) ? '' : 'disabled'}>Next project: ${esc(after.title)}</button>` : ''}<button class="btn" id="project-new">Start another run</button>${after && !neuroMilestoneUnlocked(after) ? `<p class="nx-stage-next">${esc(neuroMilestoneRequirement(after))}</p>` : ''}</div>` : ''}</section>`;
+    ${complete && isCurrent ? `<div class="nx-stage-foot">${nextId ? `<button class="btn" id="project-after" ${locked ? 'disabled' : ''}>Next project${next ? `: ${esc(next.title)}` : ''}</button>` : ''}<button class="btn" id="project-new">Start another run</button>${locked ? `<p class="nx-stage-next">${esc(neuroMilestoneRequirement(next))}</p>` : ''}</div>` : ''}</section>`;
 }
 function projectRunsPart(work) {
   const group = NEURO_PROG.projects[work.content.id],
