@@ -1,34 +1,31 @@
-# Reproducible Neuroengineering projects
+# Neuroengineering projects
 
-The six existing practitioner milestone IDs now use one saved project player. Their scope is a synthetic teaching progression: sampled-signal descriptions, grouped threshold excursions, causal baseline subtraction, nearest-centroid decoding, delayed cursor feedback, and a batch signal-analysis pipeline feeding that toy cursor. All independent engineering reviews remain pending. The catalog's `live` flag means the local player is available; it is not a publication or review record.
+Six projects share one page. The student reads the task, writes down a prediction, completes a Python function, checks it against known cases, looks at the result and writes a short memo. Nothing here uses a recording of a person: every signal is invented for teaching or computed from a formula. No outside engineer has reviewed the projects yet, and the page says so.
 
-`scripts/build-neuro-projects.py` is the repeatable authoring source for `data/neuro-projects.json`; `--check` detects drift. It retains the original M1 and M2 sample arrays exactly and constructs the remaining deterministic synthetic inputs. No external or patient dataset is used. Update source, revision, reference cases and review status together when changing a project. `scripts/check-neuro-projects.cjs --json` derives a review queue covering every project, input case, prerequisite and rubric, with complete project hashes.
+`scripts/build-neuro-projects.py` is the only place where projects are written. It produces `data/neuro-projects.json`, and `--check` reports a difference. When the task, the cases or the method of a project change, raise its `revision` there and in `data/neuro-milestones.json`. `scripts/check-neuro-projects.cjs --json` lists every project, case and rubric for a reviewer.
 
-## Methods and limits
+## What each project does, and where it stops
 
-1. Signal Viewer counts samples at or above a threshold, not spikes or neurons. Duration is N/fs; the final sample time is (N−1)/fs. The retained 24-sample sequence is a toy membrane-like signal, not an LFP recording.
-2. Spike Detector retains its existing ID but groups contiguous samples strictly below one global mean minus a multiple of population standard deviation. The earliest minimum selects a tied trough. Width is the qualifying run length divided by sample rate. These are candidate excursions; the method neither sorts neurons nor adapts its baseline over time.
-3. Baseline subtraction uses a causal rolling mean including the current sample and available prefix. It cannot see future samples. It can attenuate events, lag drift and create post-event responses; lower residual amplitude alone does not establish better signal quality.
-4. The decoder uses equal-prior Euclidean nearest centroids from training rows only. The difference of centroids gives the weights; half their squared-norm difference gives the bias. A tie selects +1. Test truth is displayed only for comparison, not passed into fitting. Tiny synthetic held-out results do not establish generalization, and repeated test-directed tuning compromises that holdout.
-5. The cursor uses x[0]=0, delayed observation x[max(0,t−delay)], command clipped to ±max_speed, and x[t+1]=x[t]+command*dt. Delay is model steps times dt, not measured browser, device or human latency. This is an original explicit recurrence, not a device controller specification.
-6. The capstone subtracts the baseline, extracts candidate counts from each complete trial, fits the classifier and turns its predictions into toy cursor targets. Whole-trial statistics make the decoder a batch process. Only the toy cursor has feedback; no real-time neural decoding, clinical safety, device readiness or BCI effectiveness is claimed.
+1. **Neural Signal Viewer** counts samples at or above a threshold. Samples are not spikes, and spikes are not neurons. The duration is N / rate, the time of the last sample is (N - 1) / rate.
+2. **Spike Detector + Feature Vector** groups neighboring samples below one line: the mean minus a multiple of the standard deviation over the whole trace. It finds candidate events. It does not sort neurons and does not follow a drift.
+3. **Drift Remover** subtracts a running mean of the current and earlier samples. It cannot see the future. It also shrinks pulses and leaves fast noise alone.
+4. **Weighted Linear Decoder** draws the line halfway between the means of two groups of training points. Only a score above 0 gives +1, the same rule for ties as in the units. The labels of the held-out points never reach the function. Four points cannot show how good a decoder is.
+5. **Cursor Simulator + Latency** steers toward the position from `delay_steps` steps ago, with a speed limit. The delay is steps × dt, not a measured delay of a browser, a device or a person.
+6. **Closed-Loop BCI Capstone** connects the four functions. A trial whose score lies inside the margin, or on its edge, gives 0 (unsure), and the old target stays. The margin catches weak evidence. It does not catch a dead channel that makes the chain sure of the wrong answer, and one case shows this. The threshold uses a whole trial at once, so the detection is not live.
 
-Python's [statistics documentation](https://docs.python.org/3/library/statistics.html) supports the mean and population-SD definitions. [NumPy's convolution documentation](https://numpy.org/doc/stable/reference/generated/numpy.convolve.html) discusses finite-signal boundaries; the exercise's available-prefix rule is explicitly specified rather than delegated to a library default. The classifier is grounded in [nearest-centroid documentation](https://scikit-learn.org/stable/modules/generated/sklearn.neighbors.NearestCentroid.html), with the split limits described by [scikit-learn's leakage guidance](https://scikit-learn.org/stable/common_pitfalls.html#data-leakage). Implementations use Python built-ins, not these packages.
+## Saving and finishing
 
-## Saved work and completion
+Runs live in `cs-neuro.projects[id]`, with the current run and the finished ones. A run keeps its own copy of the project, so a later revision never changes or reopens it. It keeps the first check, the first pass and the last ten checks. Old `cs-neuro.milestones` flags stay as they are and still open the next project.
 
-New records live in `cs-neuro.projects[id]`, with a current run and retained completed history. Existing `cs-neuro.milestones` flags remain unchanged and are described as earlier output checks. They retain prior access but are not converted into new project comparisons. Fresh access requires the actual prerequisite unit IDs and the preceding project; unrelated completion counts do not unlock projects.
+A project is finished when the current code passes all cases and the memo has three answers. Each needs 12 words, and the first one a number. Nobody grades what the words say, and the page says that too. Opening the solution is recorded. A missing record proves nothing, because help can come from elsewhere.
 
-A run freezes the full project, original input revision, first prediction, each checked code version and its results. An edited draft needs a fresh passing check. Completion also requires a result, limitation and next-test memo; only the presence of writing is checked. No prose quality, independent skill or professional competence is automatically graded. Opening the in-app reference is recorded. Absence of that event is not evidence of unaided work: learners can receive help elsewhere, and the complete saved JSON includes the authored reference.
+The run is saved before Python starts. If saving fails, the page stops there and keeps the text. Stopping, leaving or reloading ends a running check without a pass.
 
-Start and run state must persist before Python starts. Failed saves pause progression and retain the in-memory draft through shared StudyStorage recovery. Stop, navigation and reload interrupt pending checks without awarding a pass. Completed runs remain fixed when another attempt starts. A saved run opens from its own snapshot without fetching the current catalog.
+The student can take along one Python file (their function, all inputs and a small test runner, works with plain Python) and one report in Markdown. The complete saved run is available as JSON.
 
-The input SHA-256 covers the canonical first example arguments. Canonical numbers are `n` followed by big-endian IEEE-754 float64 hex; object keys are sorted, arrays retain order, and strings, booleans and null use JSON syntax. This avoids Python/JavaScript number-format differences. The separate complete-project hash in the reviewer queue covers the content, cases and reference code. Neither hash certifies authorship or approval.
+## Checks
 
-The Python export contains the exact saved code and documented test inputs; it runs independently with standard Python. Full JSON includes the complete selected run and its legacy milestone context. These exports are user-controlled files, not public portfolio pages. The backup parser treats project code as escaped plain text; older HTML lesson snapshots retain their markup restrictions.
+- `scripts/test-neuro-projects.cjs`: the six solutions pass all 42 cases in CPython, typical wrong versions fail, and an independent calculation agrees with the expected values. NumPy versions are accepted.
+- `scripts/test-neuro-project-ui.cjs`: the page from the first prediction to the finished memo, with failed checks, old runs, failed saves, interrupted checks and both exports.
 
-## Verification boundaries
-
-The six references pass 37 behavior cases under CPython; six plausible wrong algorithms fail. Independent numerical checks cover sample timing, excursion grouping, baseline boundaries, centroid geometry, delayed feedback and the full pipeline. Ten DOM-controller scenarios cover all six projects, exports, saved resume, interruption, failed saves, ownership conflicts and damaged input digests. Existing NeuroCode, simulation and worker-contract regressions also pass.
-
-These are local code and handler checks. They do not establish actual Pyodide execution, browser layout, downloaded-file interaction, learner usability, independent engineering review or production readiness. The requested real browser walkthrough remains a separate release gate.
+Both run without a browser. Pyodide, layout and downloads need a real one. Safari, Firefox and screen readers have not been tested for this page.
