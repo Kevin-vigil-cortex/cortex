@@ -1,4 +1,4 @@
-/* Practitioner projects: saved code, frozen inputs, bounded Python and written engineering review. */
+/* Practitioner projects: a task, an editor with a small example, a check, a memo, and two files to show. */
 let neuroProjectCatalog = null,
   neuroProjectLoading = null,
   neuroProjectGeneration = 0,
@@ -13,9 +13,9 @@ const projectIds = [
   'closed-loop-capstone',
 ];
 const projectLabels = {
-  result: 'What did the analysis show?',
-  limitation: 'What is one important limitation or failure mode?',
-  next: 'What specific test would you run next?',
+  result: 'What did you find?',
+  limitation: 'What can this result not tell you?',
+  next: 'What would you test next?',
 };
 const projectId = prefix => `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 function neuroMilestonePassed(id) {
@@ -54,7 +54,7 @@ function neuroProjectRoute(id, runId) {
 async function loadNeuroProjects() {
   if (neuroProjectCatalog) return neuroProjectCatalog;
   if (!neuroProjectLoading)
-    neuroProjectLoading = fetch('data/neuro-projects.json?v=3')
+    neuroProjectLoading = fetch('data/neuro-projects.json?v=4')
       .then(async response => {
         if (!response.ok) throw Error('The project collection did not download.');
         const data = await response.json();
@@ -76,23 +76,25 @@ async function loadNeuroProjects() {
       });
   return neuroProjectLoading;
 }
-function projectFrame(title, body) {
+const projectRuns = group =>
+  [group?.current, ...(group?.history || []), ...(group?.earlier || [])].filter(work => work?.runId);
+const projectNumber = id => `Project ${projectIds.indexOf(id) + 1} of ${projectIds.length}`;
+function projectFrame(body) {
   const root = el('<div></div>');
   root.appendChild(topbar('neuro'));
   root.appendChild(
     el(
-      `<main class="neuro-page neuro-inner" id="main"><section class="neuro-body neuro-project"><button class="backbtn topback" id="project-back">← Neuroengineering</button><p class="neuro-eyebrow">Practitioner projects</p><h1 class="neuro-h1">${esc(title)}</h1>${body}<p id="project-status" role="status" aria-live="polite"></p></section></main>`
+      `<main class="neuro-page neuro-inner nx-bench nx-codepage" id="main"><section class="neuro-body nx-project"><button class="backbtn topback" id="project-back">&larr; Neuroengineering</button>${body}</section></main>`
     )
   );
-  root.querySelectorAll('.btn').forEach(button => button.classList.add('neuro-btn'));
   root.querySelector('#project-back').onclick = () => renderNeuroEngineering();
   setView(root);
   return root;
 }
-function projectSources(project) {
-  const hash = projectCore().portableInputHash(project);
-  return `<details><summary>Inputs, provenance and review status</summary><p>${esc(project.provenance)}</p><p>Independent engineering review: ${esc(project.review.status)}. These are synthetic learning exercises, not clinical device evidence.</p><p class="project-digest">Example-input SHA-256: ${esc(hash)}</p>${hash !== project.inputSha256 ? `<p>Zero values are normalized for portable storage. The original signed-zero checksum is retained in your saved record: <span class="project-digest">${esc(project.inputSha256)}</span>.</p>` : ''}${project.sources.map(s => `<p><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a></p>`).join('')}</details>`;
-}
+const projectNotice = (title, text) =>
+  projectFrame(
+    `<h1 class="neuro-h1">${esc(title)}</h1><p class="neuro-unit-sub" id="project-status" role="status">${esc(text)}</p>`
+  );
 async function renderNeuroMilestone(id) {
   const token = ++neuroProjectGeneration;
   neuroProjectJob?.abort();
@@ -100,17 +102,15 @@ async function renderNeuroMilestone(id) {
     requested = params.get('project') === id ? params.get('run') : null;
   neuroProjectRoute(id, requested);
   const group = NEURO_PROG.projects?.[id];
-  const saved = requested
-    ? [group?.current, ...(group?.history || [])].find(work => work?.runId === requested)
-    : group?.current;
+  const saved = requested ? projectRuns(group).find(work => work.runId === requested) : group?.current;
   if (saved) {
     try {
       if (!(await projectCore().verifyInputs(saved.content))) throw Error('Input mismatch');
     } catch {
       StudyStorage.sessionFailed();
-      projectFrame(
+      projectNotice(
         'The saved project inputs could not be verified.',
-        '<p>The original saved record has been kept for recovery.</p>'
+        'The original saved record has been kept for recovery.'
       );
       return;
     }
@@ -121,13 +121,13 @@ async function renderNeuroMilestone(id) {
     return;
   }
   if (requested) {
-    projectFrame(
+    projectNotice(
       'This saved project is not in this workspace.',
-      '<p>Your other work has been kept. Return to the project list to choose an available record.</p>'
+      'Your other work has been kept. Go back and open the project from the course page.'
     );
     return;
   }
-  const loading = projectFrame('Opening project…', '<p>Loading the task and its reproducible inputs.</p>');
+  const loading = projectNotice('Opening project…', 'Loading the task and its inputs.');
   let data;
   try {
     [, data] = await Promise.all([loadNeuro(), loadNeuroProjects()]);
@@ -135,9 +135,9 @@ async function renderNeuroMilestone(id) {
     if (token === neuroProjectGeneration && loading.isConnected) {
       loading.querySelector('h1').textContent = 'The project could not open.';
       loading.querySelector('#project-status').textContent = error.message;
-      const button = el('<button class="btn neuro-btn">Retry project</button>');
+      const button = el('<button class="btn btn-solid" id="project-retry">Try again</button>');
       button.onclick = () => renderNeuroMilestone(id);
-      loading.querySelector('.neuro-project').appendChild(button);
+      loading.querySelector('.nx-project').appendChild(button);
     }
     return;
   }
@@ -145,137 +145,1043 @@ async function renderNeuroMilestone(id) {
   const project = data.projects.find(p => p.id === id),
     ms = NEURO.milestones?.milestones?.find(m => m.id === id);
   if (!project || !ms) {
-    projectFrame('This project is unavailable.', '<p>No saved work has been changed.</p>');
+    projectNotice('This project is unavailable.', 'No saved work has been changed.');
     return;
   }
-  const unlocked = neuroMilestoneUnlocked(ms);
+  const unlocked = neuroMilestoneUnlocked(ms),
+    cases = project.checks.cases.length;
   const root = projectFrame(
-    project.title,
-    `<p>${esc(project.objective)}</p><p>${esc(project.prompt)}</p><p>Finish Unit ${neuroProjectUnit(project.prerequisites)} and the units it builds on${project.previousProject ? ', and the preceding project,' : ''} before starting this project. Previously recorded project access is retained.</p><p>About 30–60 minutes; the capstone may take longer. Python runs in a disposable browser worker and needs its external runtime to download. Only the Python standard library is available in that browser runtime; numpy, scipy and other packages cannot be imported. You can export the exact code and inputs for standard Python.</p><p>Record a prediction, implement the function, inspect the checks, then write an engineering memo. Passing checks proves only the listed behavior. The memo requires independent review to assess its quality.</p><button class="btn btn-solid" id="project-start" ${unlocked ? '' : 'disabled'}>Start saved project</button>${projectSources(project)}`
+    `<span class="neuro-eyebrow">${projectNumber(id)}</span><h1 class="neuro-h1">${esc(project.title)}</h1>
+    <p class="neuro-unit-sub">${esc(project.objective)}</p>
+    <div class="nx-ex nx-project-start">
+      <div class="nx-ex-brief">
+        <div class="neuro-block nx-task"><span class="label">The question</span><p class="neuro-prose">${esc(project.question)}</p></div>
+        <div class="neuro-block"><span class="label">How it goes</span><ol class="nx-steps">
+          <li>Write the function. A starter with numbered steps stands ready.</li>
+          <li>Try it on a small example with Run.</li>
+          <li>Write down what you expect, then check your function on ${cases} cases.</li>
+          <li>Answer three short questions about your result.</li>
+          <li>Download your code and a report that you can show to others.</li></ol></div>
+        <p class="nx-fine">Plan ${project.previousProject === projectIds[4] ? 'one to two hours' : '30 to 60 minutes'}. You can stop at any time, because your work is saved as you type. Python runs in your browser, with NumPy if you want it.</p>
+        <div class="nx-stage-foot"><button class="btn btn-solid" id="project-start" ${unlocked ? '' : 'disabled'}>Start the project</button>${unlocked ? '' : `<p class="nx-stage-next">${esc(neuroMilestoneRequirement(ms))}</p>`}</div>
+      </div>
+      <div class="nx-project-look">${projectPreview(project)}${projectSources(project)}</div>
+    </div>`
   );
   root.querySelector('#project-start').onclick = () => {
     if (StudyStorage.paused || !unlocked) return;
     NEURO_PROG.projects ||= {};
     const work = projectCore().create(project, projectId('project'));
-    NEURO_PROG.projects[id] = { current: work, history: group?.history || [] };
+    NEURO_PROG.projects[id] = { ...group, current: work, history: group?.history || [] };
     if (saveNeuroProg()) {
       neuroProjectRoute(id, work.runId);
       renderNeuroProjectWork(work, true);
     }
   };
 }
-function projectJSON(value) {
-  return `<pre class="project-json">${esc(JSON.stringify(value, null, 2))}</pre>`;
-}
-function projectPlot(title, values, rate, unit, description, annotations = {}) {
-  return neuroSeriesMarkup({ ...annotations, title, values, sampleRateHz: rate, unit, description }, 512);
-}
-function projectPreview(project) {
-  const p = project.preview;
-  if (p.kind === 'signal') return projectPlot('Input waveform', p.samples, p.sampleRateHz, p.units, p.note);
-  if (p.kind === 'cursor')
-    return projectPlot(
-      'Fixed target sequence',
-      p.targets,
-      1 / p.dt,
-      p.units,
-      'Targets are sampled model inputs. The controller begins at position zero.'
-    );
-  if (p.kind === 'decoder')
-    return `<details><summary>Training and held-out input rows</summary>${projectJSON({ train_x: p.train, train_y: p.trainLabels, test_x: p.test })}<p>Evaluation labels are kept out of the function inputs. This small synthetic split is a practice example, not a reserved final benchmark.</p></details>`;
-  return `<p>The capstone has ${p.example.train_trials.length} training trials and ${p.example.test_trials.length} held-out trials. Each trial contains two channels with ${p.example.train_trials[0][0].length} synthetic samples per channel. Units: ${esc(p.units)}.</p><details><summary>Inspect the exact pipeline inputs</summary>${projectJSON(p.example)}</details>`;
-}
-function projectAnalysis(project, result) {
-  const value = result?.cases?.[0]?.value;
-  if (!value || typeof value !== 'object') return '';
-  let html = `<section><h2>Your saved example output</h2><p>This is the function result from the recorded code. Passing the whole project requires all listed checks and your written memo.</p>`;
-  if (project.preview.kind === 'signal' && Array.isArray(value.events)) {
-    html += projectPlot(
-      'Detected candidate events',
-      project.preview.samples,
-      project.preview.sampleRateHz,
-      project.preview.units,
-      'Marked troughs come from your saved function result. They are candidate threshold events, not identified neurons or confirmed action potentials.',
-      { markerIndices: value.events.map(event => event?.index), threshold: value.threshold }
-    );
+
+/* ---------- values in words: one line per value, one sentence per mistake ---------- */
+const projectRound = value =>
+  typeof value === 'number'
+    ? Number(neuroNumber(value))
+    : Array.isArray(value)
+      ? value.map(projectRound)
+      : value && typeof value === 'object'
+        ? Object.fromEntries(Object.entries(value).map(([key, item]) => [key, projectRound(item)]))
+        : value;
+// Short values stand in full. Long lists show how they start and how long they are.
+function projectShort(value, room = 64) {
+  const whole = neuroPyRepr(projectRound(value));
+  if (whole.length <= room) return whole;
+  if (Array.isArray(value)) {
+    const shape = [];
+    let inner = value;
+    for (let at = value; Array.isArray(at); at = at[0]) {
+      shape.push(at.length);
+      inner = at;
+    }
+    if (inner[0] && typeof inner[0] === 'object')
+      return `[${projectShort(inner[0], room)}, …] (${value.length} entries)`;
+    return `${'['.repeat(shape.length)}${inner.slice(0, 5).map(projectRound).join(', ')}, …${']'.repeat(shape.length)} (${shape.join(' × ')} values)`;
   }
-  if (project.preview.kind === 'signal' && Array.isArray(value.residual)) {
-    html += projectPlot(
-      'Estimated baseline',
-      value.baseline,
-      project.preview.sampleRateHz,
-      project.preview.units,
-      'Your causal baseline estimate. Each chart has its own labeled vertical range.'
-    );
-    html += projectPlot(
-      'Residual after subtraction',
-      value.residual,
-      project.preview.sampleRateHz,
-      project.preview.units,
-      'Subtraction can attenuate signal components; a smaller residual is not automatically better.'
-    );
+  if (value && typeof value === 'object')
+    return `{${Object.entries(value)
+      .map(([key, item]) => `'${key}': ${projectShort(item, 24)}`)
+      .join(', ')}}`;
+  return `${whole.slice(0, room)}…`;
+}
+// The names of the inputs, as the starter's first line gives them.
+const projectParameters = p =>
+  (/def \w+\(([^)]*)\)/.exec(p.starter)?.[1] || '')
+    .split(',')
+    .map(name => name.trim())
+    .filter(Boolean);
+// The inputs of one case as lines of Python, shortened to read.
+function projectInputLines(p, args) {
+  const names = projectParameters(p);
+  return args.flatMap((value, i) => {
+    const name = names[i] || `input_${i + 1}`;
+    return value && typeof value === 'object' && !Array.isArray(value)
+      ? Object.entries(value).map(([key, item]) => `${name}["${key}"] = ${projectShort(item)}`)
+      : `${name} = ${projectShort(value)}`;
+  });
+}
+// The same inputs in full, with the call below them: ready to paste under a function and press Run.
+function projectInputCode(p, args) {
+  const names = args.map((_, i) => projectParameters(p)[i] || `input_${i + 1}`);
+  return `${names.map((name, i) => `${name} = ${neuroPyRepr(args[i])}`).join('\n')}\nprint(${p.checks.function}(${names.join(', ')}))\n`;
+}
+const projectCall = (p, args) => `${p.checks.function}(${args.map(value => projectShort(value, 48)).join(', ')})`;
+const projectKind = value =>
+  value === null || value === undefined
+    ? 'nothing (None)'
+    : Array.isArray(value)
+      ? 'a list'
+      : typeof value === 'object'
+        ? 'a dictionary'
+        : { string: 'a text', boolean: 'True or False' }[typeof value] || 'a number';
+const projectQuoted = keys =>
+  keys
+    .map(key => `"${key}"`)
+    .join(', ')
+    .replace(/, ([^,]*)$/, ' and $1');
+// Two spellings of one key: other capitals or underscores, a missing ending, one or two wrong letters.
+function projectLooksLike(a, b) {
+  const [x, y] = [a, b].map(key => key.toLowerCase().replace(/[^a-z0-9]/g, ''));
+  if (!x || !y) return false;
+  if (x === y || (Math.min(x.length, y.length) >= 3 && (x.startsWith(y) || y.startsWith(x)))) return true;
+  let row = Array.from({ length: y.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= x.length; i++)
+    row = row.reduce((next, up, j) => {
+      next.push(j ? Math.min(up + 1, next[j - 1] + 1, row[j - 1] + (x[i - 1] !== y[j - 1])) : i);
+      return next;
+    }, []);
+  return row.at(-1) <= 2 && row.at(-1) < x.length / 2;
+}
+function projectKeySay(want, got, place) {
+  const missing = Object.keys(want).filter(key => !Object.hasOwn(got, key)),
+    extra = Object.keys(got).filter(key => !Object.hasOwn(want, key)),
+    dictionary = place ? `The dictionary ${place}` : 'Your dictionary';
+  if (!missing.length)
+    return extra.length ? `${dictionary} has a key that nobody asked for: ${projectQuoted(extra)}.` : '';
+  const twin = missing.length <= 2 && extra.find(key => projectLooksLike(key, missing[0]));
+  return `${dictionary} has no key ${projectQuoted(missing)}.${
+    twin ? ` You wrote "${twin}" instead. The spelling has to match exactly.` : ''
+  }`;
+}
+const projectSame = (a, b) => Math.abs(a - b) <= Math.max(1e-9, 1e-7 * Math.max(Math.abs(a), Math.abs(b)));
+// The first place where a result differs from the expected one, as one plain sentence. Empty: no difference.
+function projectDifference(want, got, place = '') {
+  if (projectKind(want) !== projectKind(got))
+    return place
+      ? `${place} should be ${projectKind(want)}, and your function returned ${projectKind(got)}.`
+      : `Your function returned ${projectKind(got)}, and the task asks for ${projectKind(want)}${
+          projectKind(want) === 'a dictionary' ? ` with the keys ${projectQuoted(Object.keys(want))}` : ''
+        }.`;
+  if (Array.isArray(want)) {
+    if (want.length !== got.length)
+      return `${place || 'The list'} has ${got.length} ${got.length === 1 ? 'entry' : 'entries'}, and ${want.length} ${want.length === 1 ? 'is' : 'are'} expected.`;
+    for (let i = 0; i < want.length; i++) {
+      const text = projectDifference(want[i], got[i], `${place}[${i}]`);
+      if (text) return text;
+    }
+    return '';
   }
-  if (
-    project.preview.kind === 'decoder' &&
-    Array.isArray(value.test_predictions) &&
-    value.test_predictions.length === project.preview.testLabels.length
-  ) {
-    const accuracy = (a, b) =>
-      Array.isArray(a) && a.length === b.length
-        ? `${a.filter((v, i) => v === b[i]).length}/${b.length}`
-        : 'unavailable';
-    html += `<p>Training: ${accuracy(value.train_predictions || [], project.preview.trainLabels)}. Held-out example: ${accuracy(value.test_predictions, project.preview.testLabels)}. These small synthetic counts are separate from function-check results.</p>`;
-    html += projectJSON({
-      weights: value.weights,
-      bias: value.bias,
-      predictions: value.test_predictions,
-      evaluationLabels: project.preview.testLabels,
+  if (want && typeof want === 'object') {
+    const keys = projectKeySay(want, got, place);
+    if (keys) return keys;
+    for (const key of Object.keys(want)) {
+      const text = projectDifference(want[key], got[key], place ? `${place}["${key}"]` : key);
+      if (text) return text;
+    }
+    return '';
+  }
+  if (typeof want === 'number' ? projectSame(want, got) : want === got) return '';
+  const close = typeof want === 'number' && neuroNumber(want) === neuroNumber(got),
+    show = value => (close ? String(value) : projectShort(value));
+  return `${place || 'The result'} is ${show(got)}, and ${show(want)} is expected.`;
+}
+// What went wrong in one case, in one sentence, with the line of the student's code if Python named one.
+function projectCaseSay(item, spec, draft) {
+  const failed = /^[A-Za-z_]\w*(?:Error|Exception)\b/.test(item.actual),
+    source = item.line && draft.split('\n')[item.line - 1]?.trim(),
+    where = source ? ` It happened in line ${item.line}: ${source}` : '';
+  if (/Output limit reached/.test(item.actual))
+    return 'Your code prints more than the output can hold. Print fewer lines, or take the print lines out, and check again.';
+  if (spec.raises) return neuroCaseAdvice(item);
+  if (failed) return (neuroPythonPlain(item.actual) || 'Python stopped inside your function.') + where;
+  if (item.actual === 'None' || item.argsPreserved === false) return neuroCaseAdvice(item);
+  const text = Object.hasOwn(item, 'value') ? projectDifference(spec.expected, item.value) : neuroCaseAdvice(item);
+  if (text) return text;
+  if (/\bnan\b/.test(item.actual))
+    return 'Your result contains nan, which means "not a number". NumPy gives it when there is nothing to average.';
+  return /\(/.test(item.actual)
+    ? 'The numbers are right, but they stand in round brackets. That is a tuple. The task asks for a list, so use square brackets.'
+    : 'Compare the two results below and find the first place where they differ.';
+}
+
+/* ---------- pictures and tables of a result ---------- */
+const projectCell = value => (Number.isFinite(value) ? neuroNumber(value) : '?');
+const projectSeriesOf = (value, length) =>
+  Array.isArray(value) && value.length === length && value.every(Number.isFinite);
+// The course's comparison table, with the rows that are wrong marked. Their text says so too.
+function projectTable(label, head, rows, off = []) {
+  return `<div class="nx-table" role="region" tabindex="0" aria-label="${esc(label)}"><table><thead><tr>${head.map(cell => `<th scope="col">${esc(cell)}</th>`).join('')}</tr></thead><tbody>${rows
+    .map(
+      (row, i) =>
+        `<tr${off.includes(i) ? ' class="is-off"' : ''}><th scope="row">${esc(row[0])}</th>${row
+          .slice(1)
+          .map((cell, j) => `<td data-label="${esc(head[j + 1])}">${esc(cell)}</td>`)
+          .join('')}</tr>`
+    )
+    .join('')}</tbody></table></div>`;
+}
+// Several runs in one picture with one scale. Every line has its own stroke, not only its own color.
+function projectLines({ title, description, source, lines, xLabel, yLabel, step, ticks, spans = [] }) {
+  const all = lines.flatMap(line => line.values),
+    low = Math.min(...all),
+    high = Math.max(...all),
+    pad = (high - low || 2) * 0.08,
+    count = Math.max(...lines.map(line => line.values.length)),
+    y = value => 190 - ((value - low + pad) / (high - low + 2 * pad)) * 158;
+  const draw = ({ W, L, R, tick, name }) => {
+    const x = i => L + (i / (count - 1 || 1)) * (R - 10 - L);
+    return `<svg viewBox="0 0 ${W} 245" role="img" aria-label="${esc(title)}: ${esc(xLabel)} and ${esc(yLabel)}">
+      <title>${esc(title)}</title><desc>${esc(description)} Exact values follow in a table.</desc>
+      ${spans.map(span => `<rect class="neuro-fig-band" x="${x(span.start)}" y="30" width="${x(span.end) - x(span.start)}" height="160"><title>${esc(span.label)}</title></rect>`).join('')}
+      <path class="neuro-fig-grid" d="${ticks.map(value => `M${L} ${y(value)}H${R}`).join('')}" fill="none"/>
+      <path class="neuro-fig-axis" d="M${L} 30V190H${R}" fill="none"/>
+      <g class="neuro-fig-text" font-size="13">${ticks.map(value => `<text x="${tick}" y="${y(value) + 4}" text-anchor="end">${neuroNumber(value)}</text>`).join('')}
+        <text x="${L - 3}" y="210">0</text><text x="${R - 10}" y="210" text-anchor="end">${neuroNumber((count - 1) * step)}</text>
+        <text x="${(L + R - 10) / 2}" y="237" text-anchor="middle">${esc(xLabel)}</text>${neuroYLabel({ name }, 115, yLabel)}</g>
+      ${lines.map(line => `<polyline class="nx-run is-${line.kind}" points="${line.values.map((value, i) => `${x(i).toFixed(1)},${y(value).toFixed(1)}`).join(' ')}"/>`).join('')}</svg>`;
+  };
+  const key = `<ul class="nx-key">${lines.map(line => `<li><svg viewBox="0 0 34 10" aria-hidden="true"><path class="nx-run is-${line.kind}" d="M1 5H33"/></svg>${esc(line.label)}</li>`).join('')}</ul>`;
+  return neuroFigureFrame(
+    { title, description, source },
+    draw,
+    key,
+    neuroFigureTable(
+      [xLabel, ...lines.map(line => line.label)],
+      Array.from({ length: count }, (_, i) => [
+        neuroNumber(i * step),
+        ...lines.map(line => (i < line.values.length ? neuroNumber(line.values[i]) : '')),
+      ])
+    )
+  );
+}
+// Training and held-out points, the student's line between the two sides, and a ring around every wrong one.
+function projectPoints({ title, description, source, points, weights, bias, xLabel, yLabel }) {
+  const range = key => {
+      const values = points.map(point => point[key]);
+      return [Math.floor(Math.min(...values) - 0.5), Math.ceil(Math.max(...values) + 0.5)];
+    },
+    [x0, x1] = range('x'),
+    [y0, y1] = range('y'),
+    y = value => 190 - ((value - y0) / (y1 - y0)) * 160;
+  const [a, b] = weights,
+    size = a * a + b * b;
+  // The point of the line that lies nearest to the middle of the picture, and the direction the line runs in.
+  const mid = [(x0 + x1) / 2, (y0 + y1) / 2],
+    off = size ? (a * mid[0] + b * mid[1] + bias) / size : 0,
+    foot = [mid[0] - a * off, mid[1] - b * off],
+    far = (100 * (x1 - x0 + y1 - y0)) / (Math.sqrt(size) || 1);
+  const draw = ({ W, L, R, tick, name }) => {
+    const x = value => L + ((value - x0) / (x1 - x0)) * (R - 10 - L),
+      clip = `neuro-fig-clip-${++neuroFigureCount}`,
+      seen = {};
+    const marks = points.map(point => {
+      const at = `${point.x},${point.y}`,
+        // Points in the same place are drawn side by side.
+        cx = x(point.x) + 17 * (seen[at] = (seen[at] ?? -1) + 1),
+        cy = y(point.y),
+        shape = point.held
+          ? `<rect x="${cx - 5.5}" y="${cy - 5.5}" width="11" height="11"`
+          : `<circle cx="${cx}" cy="${cy}" r="6"`;
+      return `<g class="nx-dot is-${point.label > 0 ? 'plus' : 'minus'}${point.wrong ? ' is-wrong' : ''}">${point.wrong ? `<circle class="nx-dot-ring" cx="${cx}" cy="${cy}" r="12"/>` : ''}${shape}/><title>${esc(`${point.held ? 'Held-out' : 'Training'} point ${point.name || ''} (${neuroNumber(point.x)}, ${neuroNumber(point.y)}), label ${point.label > 0 ? '+1' : '-1'}${point.wrong ? ', predicted wrongly' : ''}`)}</title>${point.name ? `<text class="neuro-fig-text" font-size="13" x="${cx}" y="${cy - (point.wrong ? 17 : 12)}" text-anchor="middle">${esc(point.name)}</text>` : ''}</g>`;
+    });
+    return `<svg viewBox="0 0 ${W} 245" role="img" aria-label="${esc(title)}: ${esc(xLabel)} against ${esc(yLabel)}">
+      <title>${esc(title)}</title><desc>${esc(description)}</desc>
+      <defs><clipPath id="${clip}"><rect x="${L}" y="30" width="${R - 10 - L}" height="160"/></clipPath></defs>
+      <path class="neuro-fig-axis" d="M${L} 30V190H${R}" fill="none"/>
+      <g class="neuro-fig-text" font-size="13"><text x="${L}" y="210">${x0}</text><text x="${R - 10}" y="210" text-anchor="end">${x1}</text>
+        <text x="${tick}" y="194" text-anchor="end">${y0}</text><text x="${tick}" y="38" text-anchor="end">${y1}</text>
+        <text x="${(L + R - 10) / 2}" y="237" text-anchor="middle">${esc(xLabel)}</text>${neuroYLabel({ name }, 110, yLabel)}</g>
+      ${size ? `<g clip-path="url(#${clip})"><line class="neuro-series-threshold" x1="${x(foot[0] - b * far)}" y1="${y(foot[1] + a * far)}" x2="${x(foot[0] + b * far)}" y2="${y(foot[1] - a * far)}" stroke-width="2" stroke-dasharray="6 4"/></g>` : ''}
+      ${marks.join('')}</svg>`;
+  };
+  const wrong = points.some(point => point.wrong);
+  return neuroFigureFrame(
+    { title, description, source },
+    draw,
+    `<p>Circles: training points. Squares: held-out points. Filled: label +1. Hollow: label -1.${size ? ' Dashed amber line: your decoder, where the score is 0.' : ''}${wrong ? ' Red ring: your prediction is wrong there.' : ''}</p>`,
+    ''
+  );
+}
+// How far one jump shoots past its target, and when the cursor stays within 5 % of the jump for good.
+function projectJump(positions, from, to, start, target, dt) {
+  const part = positions.slice(from, to + 1),
+    size = Math.abs(target - start),
+    past = target > start ? Math.max(...part) - target : target - Math.min(...part);
+  let settled = part.length;
+  while (settled && Math.abs(part[settled - 1] - target) <= 0.05 * size) settled--;
+  return { past: Math.max(0, past) / size, settled: settled < part.length ? settled * dt : null };
+}
+const projectPercent = share => `${Math.round(100 * share)} %`;
+const projectSigned = value => (value > 0 ? '+1' : value < 0 ? '-1' : '?');
+function projectDecoded(points, value) {
+  const score = point => value.weights[0] * point.x + value.weights[1] * point.y + value.bias;
+  return points.map(point => ({ ...point, score: score(point), wrong: point.called !== point.label }));
+}
+const projectVerdict = point =>
+  point.wrong ? (projectSame(point.score, 0) ? 'wrong, exactly on the line' : 'wrong') : 'right';
+/* What a result shows: parts with a title, a picture, a sentence and a table. The page draws them, the
+   report prints their tables. A result of the wrong shape has nothing to show and gives an empty list. */
+const PROJECT_FINDINGS = {
+  signal(p, runs) {
+    const value = runs[0]?.value,
+      { samples, sampleRateHz: rate, units } = p.preview,
+      picture = extra => neuroSeriesMarkup({ values: samples, sampleRateHz: rate, unit: units, ...extra }, 512);
+    if (!value) return [];
+    if (Array.isArray(value.above_indices) && Number.isFinite(value.mean)) {
+      const threshold = runs[0].args[1];
+      return [
+        {
+          title: 'Your numbers for the recording',
+          figure: picture({
+            title: 'The recording and what you counted',
+            source: 'your result',
+            description: 'Every dot is one sample.',
+            threshold,
+            thresholdLabel: 'Threshold',
+            markerIndices: value.above_indices,
+            markerLabel: 'the samples your function found',
+          }),
+          head: ['Result', 'Value'],
+          rows: [
+            ['Mean', `${projectCell(value.mean)} ${units}`],
+            ['Smallest sample', `${projectCell(value.minimum)} ${units}`],
+            ['Largest sample', `${projectCell(value.maximum)} ${units}`],
+            ['Duration', `${projectCell(value.duration_s)} s`],
+            [`Samples at or above ${neuroNumber(threshold)} ${units}`, `${value.sample_count} of ${samples.length}`],
+            ['Their positions', value.above_indices.join(', ') || 'none'],
+          ],
+        },
+      ];
+    }
+    if (Array.isArray(value.events) && Number.isFinite(value.threshold))
+      return [
+        {
+          title: 'The events you found',
+          lead: `Your threshold is ${neuroNumber(value.threshold)} ${units}. Below it lie ${value.events.length} events.`,
+          figure: picture({
+            title: 'The recording and your events',
+            source: 'your result',
+            description: 'Each white circle marks the lowest sample of one event.',
+            threshold: value.threshold,
+            thresholdLabel: 'Threshold',
+            markerIndices: value.events.map(event => event?.index),
+            markerLabel: 'the events your function found',
+          }),
+          head: ['Event', 'Position', 'Time', 'Amplitude', 'Width'],
+          rows: value.events.map((event, i) => [
+            String(i + 1),
+            projectCell(event?.index),
+            `${projectCell((1000 * event?.index) / rate)} ms`,
+            `${projectCell(event?.amplitude)} ${units}`,
+            `${projectCell(event?.width_ms)} ms (samples: ${projectCell(event?.width_samples)})`,
+          ]),
+        },
+      ];
+    // The drift remover: every window that was checked on the signal of the first case.
+    const same = runs
+      .filter(
+        run =>
+          projectSeriesOf(run.value?.residual, samples.length) &&
+          JSON.stringify(run.args[0]) === JSON.stringify(samples)
+      )
+      .sort((a, b) => a.args[1] - b.args[1]);
+    if (!same.length) return [];
+    const mean = values => values.reduce((sum, v) => sum + v, 0) / values.length,
+      dip = samples.indexOf(Math.min(...samples.slice(0, 20))),
+      kinds = same.length === 1 ? ['b'] : ['a', 'b', 'c'];
+    return [
+      {
+        title: same.length > 1 ? 'One signal, three windows' : 'What is left of the signal',
+        lead: p.preview.note,
+        figure: projectLines({
+          title: 'What is left after your baseline is gone',
+          source: 'your result',
+          description: 'The residual for every window, on one scale. A flat line at 0 means that nothing is left.',
+          lines: same.map((run, i) => ({
+            label: `Window ${run.args[1]}`,
+            kind: kinds[i % 3],
+            values: run.value.residual,
+          })),
+          xLabel: 'Time (ms)',
+          yLabel: `Residual (${units})`,
+          step: 1000 / rate,
+          ticks: [
+            Math.min(...same.flatMap(run => run.value.residual)),
+            0,
+            Math.max(...same.flatMap(run => run.value.residual)),
+          ].filter((v, i, all) => all.indexOf(v) === i),
+        }),
+        head: ['Window', 'Depth of the first pulse', 'False bump after it', 'Drift left at the end'],
+        rows: same.map(({ args, value: { residual } }) => [
+          String(args[1]),
+          `${neuroNumber((-Math.min(...residual.slice(0, 20))).toFixed(1))} ${units}`,
+          `${neuroNumber(Math.max(...residual.slice(dip + 1, dip + 17)).toFixed(1))} ${units}`,
+          `${neuroNumber(mean(residual.slice(-10)).toFixed(1))} ${units}`,
+        ]),
+      },
+    ];
+  },
+  decoder(p, runs) {
+    const value = runs[0]?.value,
+      { train, trainLabels, test, testLabels } = p.preview;
+    if (
+      !projectSeriesOf(value?.weights, 2) ||
+      !Number.isFinite(value.bias) ||
+      !projectSeriesOf(value.train_predictions, train.length) ||
+      !projectSeriesOf(value.test_predictions, test.length)
+    )
+      return [];
+    const points = (rows, labels, called, held) =>
+        rows.map(([x, y], i) => ({ x, y, label: labels[i], called: called[i], held, name: held ? 'ABCDEFGH'[i] : '' })),
+      seen = projectDecoded(points(train, trainLabels, value.train_predictions, false), value),
+      held = projectDecoded(points(test, testLabels, value.test_predictions, true), value),
+      right = list => `${list.filter(point => !point.wrong).length} of ${list.length}`;
+    return [
+      {
+        title: 'Your line and the new points',
+        lead: `Training points right: ${right(seen)}. Held-out points right: ${right(held)}. Weights: ${value.weights.map(neuroNumber).join(' and ')}. Bias: ${neuroNumber(value.bias)}.`,
+        figure: projectPoints({
+          title: 'Points, labels and your line',
+          source: 'your result',
+          description: 'The line was fitted to the circles. The squares were never shown to it.',
+          points: [...seen, ...held],
+          weights: value.weights,
+          bias: value.bias,
+          xLabel: 'Feature 1',
+          yLabel: 'Feature 2',
+        }),
+        head: ['Point', 'Features', 'Score', 'Your prediction', 'Label', 'Result'],
+        rows: held.map(point => [
+          point.name,
+          `(${point.x}, ${point.y})`,
+          neuroNumber(point.score.toFixed(2)),
+          projectSigned(point.called),
+          projectSigned(point.label),
+          projectVerdict(point),
+        ]),
+        off: held.flatMap((point, i) => (point.wrong ? [i] : [])),
+      },
+    ];
+  },
+  cursor(p, runs) {
+    const { targets, dt } = p.preview,
+      same = runs
+        .filter(
+          run =>
+            projectSeriesOf(run.value?.positions, targets.length + 1) &&
+            JSON.stringify(run.args[0]) === JSON.stringify(targets)
+        )
+        .sort((a, b) => a.args[2] - b.args[2]);
+    if (!same.length) return [];
+    const jumps = targets.flatMap((target, t) => (t && target !== targets[t - 1] ? [t] : [])),
+      name = run => (run.args[2] ? `${neuroNumber(1000 * run.args[2] * dt)} ms delay` : 'No delay'),
+      order = ['First', 'Second', 'Third'];
+    return [
+      {
+        title: 'One target, three delays',
+        lead: 'Overshoot is how far the cursor goes past the target, in percent of the jump. The settling time runs from the jump until the cursor stays within 5 % of it for good.',
+        figure: projectLines({
+          title: 'Target and cursor for every delay',
+          source: 'your result',
+          description: 'All runs share one scale. Only the delay differs between them.',
+          lines: [
+            { label: 'Target', kind: 'target', values: targets },
+            ...same.map((run, i) => ({ label: name(run), kind: ['a', 'b', 'c'][i % 3], values: run.value.positions })),
+          ],
+          xLabel: 'Time (s)',
+          yLabel: `Position (${p.preview.units})`,
+          step: dt,
+          ticks: [...new Set(targets)],
+        }),
+        head: ['Delay', ...jumps.flatMap((_, i) => [`${order[i]} jump: overshoot`, `${order[i]} jump: settling time`])],
+        rows: same.map(run => [
+          name(run),
+          ...jumps.flatMap((t, i) => {
+            const end = jumps[i + 1] ?? targets.length,
+              move = projectJump(run.value.positions, t, end, targets[t - 1], targets[t], dt);
+            return [
+              projectPercent(move.past),
+              move.settled === null
+                ? `not before the ${jumps[i + 1] ? 'next jump' : 'end'}`
+                : `${neuroNumber(move.settled.toFixed(2))} s`,
+            ];
+          }),
+        ]),
+      },
+    ];
+  },
+  pipeline(p, runs) {
+    const labels = p.preview.testLabels,
+      trials = p.preview.example.test_trials.length,
+      train = p.preview.example.train_labels,
+      whole = ({ value, args }) =>
+        projectSeriesOf(value?.weights, 2) &&
+        Number.isFinite(value.bias) &&
+        projectSeriesOf(value.predictions, trials) &&
+        [value.train_features, value.test_features].every(
+          rows => Array.isArray(rows) && rows.every(row => projectSeriesOf(row, 2))
+        ) &&
+        value.train_features.length === train.length &&
+        value.test_features.length === trials &&
+        projectSeriesOf(value.positions, trials * args[0].hold_steps + 1) &&
+        projectSeriesOf(value.targets, trials * args[0].hold_steps),
+      sessions = runs.filter(whole);
+    if (!sessions.length || sessions[0] !== runs[0]) return [];
+    const { value, args } = sessions[0],
+      { hold_steps: hold, dt } = args[0],
+      points = (rows, truth, called, held) =>
+        rows.map(([x, y], i) => ({ x, y, label: truth[i], called: called[i], held, name: held ? String(i + 1) : '' })),
+      held = projectDecoded(points(value.test_features, labels, value.predictions, true), value),
+      wrong = held.flatMap((point, i) => (point.wrong ? [i] : []));
+    return [
+      {
+        title: 'Session 1: from events to decisions',
+        lead: `Test trials right: ${held.length - wrong.length} of ${held.length}. Weights: ${value.weights.map(neuroNumber).join(' and ')}. Bias: ${neuroNumber(value.bias)}.`,
+        figure: projectPoints({
+          title: 'Event counts and your line',
+          source: 'your result',
+          description: 'Every trial became two event counts. Points in the same place are drawn side by side.',
+          points: [...points(value.train_features, train, train, false), ...held],
+          weights: value.weights,
+          bias: value.bias,
+          xLabel: 'Events on channel 1',
+          yLabel: 'Events on channel 2',
+        }),
+        head: ['Test trial', 'Events on channel 1 and 2', 'Score', 'Your prediction', 'Label', 'Result'],
+        rows: held.map(point => [
+          point.name,
+          `${point.x} and ${point.y}`,
+          neuroNumber(point.score.toFixed(2)),
+          projectSigned(point.called),
+          projectSigned(point.label),
+          projectVerdict(point),
+        ]),
+        off: wrong,
+      },
+      {
+        title: 'All sessions: what the cursor did',
+        lead: 'The cursor follows the predictions, right or wrong.',
+        figure: projectLines({
+          title: 'Session 1: target and cursor',
+          source: 'your result',
+          description: `Each trial holds its target for ${neuroNumber(hold * dt)} s.${wrong.length ? ' Shaded: the cursor follows a wrong prediction.' : ''}`,
+          lines: [
+            { label: 'Target from your decoder', kind: 'target', values: value.targets },
+            { label: 'Cursor', kind: 'b', values: value.positions },
+          ],
+          xLabel: 'Time (s)',
+          yLabel: 'Position (cursor units)',
+          step: dt,
+          ticks: [-1, 0, 1],
+          spans: wrong.map(i => ({
+            start: i * hold,
+            end: (i + 1) * hold,
+            label: `Trial ${i + 1} was decoded wrongly`,
+          })),
+        }),
+        head: ['Session', 'Events on channel 1/2, trial by trial', 'Predictions'],
+        rows: sessions.map(run => [
+          run.label,
+          run.value.test_features.map(row => row.join('/')).join(', '),
+          run.value.predictions.map(projectSigned).join(', '),
+        ]),
+      },
+    ];
+  },
+};
+function projectFindings(p, result) {
+  const runs = p.checks.cases.map((item, i) => ({ ...item, value: result?.cases?.[i]?.value }));
+  return PROJECT_FINDINGS[p.preview.kind](p, runs);
+}
+function projectPreview(p) {
+  const { kind, units } = p.preview;
+  if (kind === 'signal')
+    return neuroSeriesMarkup(
+      {
+        title: 'The recording',
+        values: p.preview.samples,
+        sampleRateHz: p.preview.sampleRateHz,
+        unit: units,
+        description: p.preview.note,
+      },
+      512
+    );
+  if (kind === 'cursor')
+    return neuroSeriesMarkup(
+      {
+        title: 'The target',
+        values: p.preview.targets,
+        sampleRateHz: 1 / p.preview.dt,
+        unit: units,
+        yLabel: 'Position',
+        description: 'The cursor starts at 0 and has to follow this line.',
+      },
+      512
+    );
+  if (kind === 'decoder') {
+    const point = (labels, held) => (row, i) => ({
+      x: row[0],
+      y: row[1],
+      label: labels[i],
+      held,
+      name: held ? 'ABCDEFGH'[i] : '',
+    });
+    return projectPoints({
+      title: 'The points',
+      description: 'Your function gets the labels of the circles only.',
+      points: [
+        ...p.preview.train.map(point(p.preview.trainLabels, false)),
+        ...p.preview.test.map(point(p.preview.testLabels, true)),
+      ],
+      weights: [0, 0],
+      bias: 0,
+      xLabel: 'Feature 1',
+      yLabel: 'Feature 2',
     });
   }
-  if (['cursor', 'pipeline'].includes(project.preview.kind)) {
-    for (let i = 0; i < Math.min(3, result.cases.length); i++) {
-      const output = result.cases[i].value,
-        spec = project.checks.cases[i];
-      if (!output || !Array.isArray(output.positions)) continue;
-      const dt = project.preview.kind === 'cursor' ? spec.args[4] : spec.args[0].dt;
-      html += projectPlot(
-        spec.label,
-        output.positions,
-        1 / dt,
-        'cursor units',
-        'Position at each modeled time step, including the initial zero. The horizontal axis is model time, not Python execution time.'
-      );
-      if (project.preview.kind === 'pipeline')
-        html += projectJSON({
-          train_features: output.train_features,
-          test_features: output.test_features,
-          weights: output.weights,
-          bias: output.bias,
-          predictions: output.predictions,
-        });
-    }
-    if (project.preview.kind === 'pipeline')
-      html += `<p>Designated held-out labels: ${esc(project.preview.testLabels.join(', '))}. Compare these with the predictions; labels were not supplied to the pipeline function. A correct recurrence can still follow an incorrectly decoded target.</p>`;
-  }
-  html += `<details><summary>Exact recorded example result</summary>${projectJSON(value)}</details></section>`;
-  return html;
-}
-function projectAttemptMarkup(work) {
-  return `<details><summary>Saved checks · ${work.attempts.length}</summary>${work.attempts.map(a => `<article><h3>${new Date(a.startedAt).toLocaleString()} · ${esc(a.status)}</h3><p>${esc(a.result?.message || (a.status === 'interrupted' ? 'Interrupted; no result assigned.' : 'Check in progress.'))}${a.assisted ? ' Reference had been opened before this check.' : ''}</p><details><summary>Code used for this check</summary><pre class="project-code">${esc(a.draft)}</pre></details>${a.result?.cases ? `<ol>${a.result.cases.map((c, i) => `<li><strong>${esc(work.content.checks.cases[i]?.label || 'Input case')}: ${c.passed ? 'passed' : 'not passed'}</strong><pre class="project-json">Returned: ${esc(c.actual)}\nExpected: ${esc(c.expected)}</pre></li>`).join('')}</ol>` : ''}</article>`).join('')}</details>`;
-}
-function projectDownload(name, content, type) {
-  const url = URL.createObjectURL(new Blob([content], { type })),
-    link = document.createElement('a');
-  link.href = url;
-  link.download = name;
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-function projectExportPython(work) {
+  const { train_trials: train, test_trials: test, dt } = p.preview.example;
   return (
-    `# Cortex original synthetic project: ${work.content.id}\n# Revision: ${work.content.revision}; input SHA-256: ${projectCore().portableInputHash(work.content)}\n# Numeric zero is normalized for portable JSON storage.\n# Run with Python 3. No third-party packages are needed.\n# The listed checks are exercise evidence, not general engineering proficiency.\n` +
-    neuroCodeCheckScript(work.draft, work.content, 'CORTEX_PROJECT_RESULT:')
+    neuroSeriesMarkup(
+      {
+        title: 'Training trial 1, channel 1',
+        values: train[0][0],
+        sampleRateHz: p.preview.example.sample_rate_hz,
+        unit: 'µV',
+        description: `One of ${2 * (train.length + test.length)} short recordings: ${train.length} training and ${test.length} test trials with two channels each.`,
+      },
+      512
+    ) + `<p class="nx-fine">The cursor moves in steps of ${neuroNumber(1000 * dt)} ms.</p>`
   );
+}
+
+/* ---------- the student's own functions from earlier exercises and projects ---------- */
+// The top-level statements of a program, each with the comment lines directly above it.
+function projectStatements(code) {
+  // Comments and strings are blanked out first, so a bracket or a def inside them does not count.
+  const bare = code
+    .replace(
+      /"""[\s\S]*?(?:"""|$)|'''[\s\S]*?(?:'''|$)|"(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?|#[^\n]*/g,
+      hit => (hit[0] === '#' ? ' ' : 's') + hit.slice(1).replace(/[^\n]/g, ' ')
+    )
+    .split('\n');
+  const lines = code.split('\n'),
+    found = [];
+  let depth = 0,
+    note = -1;
+  bare.forEach((line, i) => {
+    const last = found.at(-1);
+    if (!line.trim()) {
+      // A comment waits for the statement below it. An empty line lets go of it.
+      note = /^#/.test(lines[i]) && depth === 0 ? (note < 0 ? i : note) : -1;
+      return;
+    }
+    if (depth === 0 && /^[^\s)\]}]/.test(line) && !/^(?:else|elif|except|finally)\b/.test(line)) {
+      if (last && /^@/.test(last.head)) last.head = line;
+      else found.push({ from: note < 0 ? i : note, head: line });
+    }
+    if (found.length) found.at(-1).to = i;
+    note = -1;
+    depth = Math.max(0, depth + (line.match(/[([{]/g) || []).length - (line.match(/[)\]}]/g) || []).length);
+  });
+  return found.map(({ from, to, head }) => {
+    const name = /^(?:async\s+def|def|class)\s+(\w+)/.exec(head)?.[1],
+      value = /^([A-Za-z_]\w*)\s*(?::[^=]*)?=(?!=)/.exec(head)?.[1];
+    return {
+      from,
+      to,
+      text: lines.slice(from, to + 1).join('\n'),
+      kind: name ? 'def' : /^(?:import|from)\b/.test(head) ? 'import' : value ? 'value' : 'other',
+      name: name || value || '',
+      prints: /^print\s*\(/.test(head),
+    };
+  });
+}
+// The newest code of the student that passed a given exercise or project.
+function projectOwnCode(id) {
+  const works = projectIds.includes(id)
+    ? projectRuns(NEURO_PROG.projects?.[id])
+    : [
+        NEURO_PROG.code?.[id]?.current,
+        NEURO_PROG.code?.[id]?.before,
+        ...Object.values(NEURO_PROG.units || {}).flatMap(unit => [unit.codeWork, unit.before?.codeWork]),
+      ];
+  return works
+    .filter(work => work?.content?.id === id && work.content.checks?.function)
+    .flatMap(work =>
+      (work.attempts || [])
+        .filter(attempt => attempt.passed || attempt.result?.passed)
+        .map(attempt => ({
+          name: work.content.checks.function,
+          code: attempt.draft,
+          at: attempt.at || attempt.startedAt,
+        }))
+    )
+    .sort((a, b) => b.at - a.at)[0];
+}
+/* Puts the functions of one program above the project's own function. Trial lines such as print(...)
+   stay behind; imports and the values the functions use come along. A name that is already there is
+   left alone, and reported when its code is a different one. */
+function projectInsert(draft, code, target) {
+  const parts = projectStatements(code),
+    have = projectStatements(draft),
+    keep = new Set(parts.filter(part => part.kind === 'def' || part.kind === 'import'));
+  for (let more = true; more;) {
+    more = false;
+    const used = [...keep].map(part => part.text).join('\n');
+    for (const part of parts)
+      if (part.kind === 'value' && !keep.has(part) && new RegExp(`\\b${part.name}\\b`).test(used))
+        more = !!keep.add(part);
+  }
+  const same = part => have.some(other => other.text.trim() === part.text.trim()),
+    taken = part => part.name && have.find(other => other.name === part.name),
+    fresh = parts.filter(part => keep.has(part) && !same(part)),
+    added = fresh.filter(part => !taken(part)),
+    imports = added.filter(part => part.kind === 'import').map(part => part.text),
+    rest = added.filter(part => part.kind !== 'import').map(part => part.text),
+    lines = draft.split('\n'),
+    at = have.find(part => part.name === target)?.from ?? 0;
+  if (rest.length) lines.splice(at, 0, ...rest.join('\n\n\n').split('\n'), '', '');
+  if (imports.length) {
+    const last = have.filter(part => part.kind === 'import' && part.to < at).at(-1);
+    lines.splice(last ? last.to + 1 : 0, 0, ...imports, ...(last ? [] : ['', '']));
+  }
+  return {
+    draft: lines.join('\n'),
+    added: added.filter(part => part.kind === 'def').map(part => part.name),
+    clash: fresh.filter(taken).map(part => part.name),
+  };
+}
+
+/* ---------- running Python ---------- */
+const projectNumpy = code => /^\s*(?:from\s+numpy\b|import\s[^\n#]*\bnumpy\b)/m.test(code);
+/* The student's code is compiled as its own file, so Python names its real line numbers. The project's
+   function is then wrapped: NumPy numbers and arrays in its result become plain ones. */
+function projectScript(code, name) {
+  const wrap = `
+def _cortex_plain(value):
+    if hasattr(value, 'tolist'):
+        return value.tolist()
+    if isinstance(value, dict):
+        return {_cortex_plain(key): _cortex_plain(item) for key, item in value.items()}
+    if type(value) in (list, tuple):
+        return type(value)(_cortex_plain(item) for item in value)
+    return value
+def _cortex_wrap(function):
+    return lambda *args: _cortex_plain(function(*args))
+if callable(globals().get('${name}')):
+    ${name} = _cortex_wrap(${name})
+`;
+  return `exec(compile(${JSON.stringify(code)}, '<string>', 'exec'), globals()); exec(compile(${JSON.stringify(wrap)}, '<check>', 'exec'), globals())`;
+}
+// The small example of a project. Runs saved before it existed use their shortest ordinary case.
+function projectExample(p) {
+  if (p.example) return p.example;
+  const size = item => JSON.stringify(item.args).length;
+  return p.checks.cases.filter(item => !item.raises).sort((a, b) => size(a) - size(b))[0];
+}
+async function projectEvaluate(p, code, check, options) {
+  const cases = check ? p.checks.cases : [{ label: 'Small example', ...projectExample(p) }],
+    lesson = { ...p, checks: { ...p.checks, cases, captureResultIndices: cases.map((_, i) => i) } };
+  const result = await neuroCodeEvaluateOJT(projectScript(code, p.checks.function), lesson, options.onStatus, {
+    signal: options.signal,
+    packages: projectNumpy(code) ? ['numpy'] : [],
+  });
+  if (result.cases) {
+    // A saved check keeps the results its pictures need and the one that failed first.
+    const failed = result.cases.findIndex(item => !item.passed);
+    result.cases.forEach((item, i) => {
+      if (check && i !== failed && !p.checks.captureResultIndices.includes(i)) delete item.value;
+    });
+  } else {
+    const lines = code.split('\n');
+    result.stderr = String(result.stderr || '').replace(/^Line (\d+)(?::.*)?$/m, (_, n) =>
+      lines[n - 1]?.trim() ? `Line ${n}:  ${lines[n - 1].trim()}` : `Line ${n}`
+    );
+  }
+  delete result.explanation;
+  return result;
+}
+// Python that never started says nothing about the code, so it does not count as a check.
+const projectNoPython = result => ['runtime', 'load-timeout', 'unsupported', 'busy'].includes(result.reason);
+// Why there are no case results, as a headline and one sentence.
+function projectStopSay(result, p) {
+  const text = String(result.stderr || '');
+  if (projectNoPython(result))
+    return [
+      'Python could not start',
+      result.reason === 'busy'
+        ? 'Another Python run is still active. Wait a moment and try again.'
+        : 'The browser could not load Python. Check your connection and try again. Your code is saved.',
+    ];
+  if (result.reason === 'stopped') return ['Stopped', 'You stopped this run. Your code is saved.'];
+  if (result.reason === 'timeout')
+    return [
+      'Python ran for 10 seconds without an end',
+      'Look for a loop that never stops. In a while loop, the value in its condition has to change every time.',
+    ];
+  if (/Define the function/.test(text))
+    return [
+      `There is no function called ${p.checks.function}`,
+      `The check looks for this exact name. Keep the first line of the starter: ${/def [^\n]+/.exec(p.starter)?.[0] || ''}`,
+    ];
+  if (/Output limit reached/.test(text))
+    return ['Too much was printed', 'Print fewer lines, or take the print lines out, and try again.'];
+  return ['Python stopped before it reached your function', ''];
+}
+
+/* ---------- what the student takes along ---------- */
+const projectFile = p =>
+  p.title
+    .split(' + ')[0]
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '_')
+    .replace(/^_|_$/g, '');
+function projectWrap(text, width, indent = '') {
+  const lines = [''];
+  for (const word of text.split(/\s+/)) {
+    if (lines.at(-1) && indent.length + lines.at(-1).length + word.length + 1 > width) lines.push('');
+    lines[lines.length - 1] += (lines.at(-1) ? ' ' : '') + word;
+  }
+  return lines.map(line => indent + line).join('\n');
+}
+const projectPyNumber = value => (Math.abs(value) < 1e-12 ? '0' : String(Number(value.toPrecision(10))));
+/* A value as Python source. It stays on one line if it fits. Long lists of numbers are wrapped, and
+   repeats are written the short way: [0] * 5 + [1] * 55. */
+function projectPy(value, indent = 0, used = 0) {
+  if (typeof value === 'number') return projectPyNumber(value);
+  if (typeof value === 'string') return JSON.stringify(value);
+  if (!value || typeof value !== 'object') return neuroPyRepr(value);
+  const list = Array.isArray(value),
+    [open, close] = list ? '[]' : '{}',
+    pad = ' '.repeat(indent + 4),
+    entries = list ? value.map(item => ['', item]) : Object.entries(value).map(([key, item]) => [`"${key}": `, item]);
+  if (list && value.length > 20 && value.every(item => typeof item === 'number')) {
+    const runs = [];
+    for (const item of value)
+      if (runs.length && runs.at(-1)[0] === item) runs.at(-1)[1]++;
+      else runs.push([item, 1]);
+    if (runs.length <= 6) return runs.map(([item, times]) => `[${projectPyNumber(item)}] * ${times}`).join(' + ');
+    const rows = projectWrap(value.map(item => projectPyNumber(item) + ',').join(' '), 100, pad);
+    return `[\n${rows}\n${' '.repeat(indent)}]`;
+  }
+  const parts = entries.map(([key, item]) => key + projectPy(item, indent + 4, key.length)),
+    flat = open + parts.join(', ') + close;
+  return flat.length + indent + used <= 98 && !flat.includes('\n')
+    ? flat
+    : `${open}\n${parts.map(part => `${pad}${part},\n`).join('')}${' '.repeat(indent)}${close}`;
+}
+const PROJECT_RUNNER = `def check_plain(value):
+    """NumPy numbers and arrays become plain ones. Lists and dictionaries become fresh copies."""
+    if hasattr(value, "tolist"):
+        value = value.tolist()
+    if isinstance(value, dict):
+        return {key: check_plain(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [check_plain(item) for item in value]
+    return value
+
+
+def check_same(got, wanted):
+    """Compare two results. Numbers may differ in their last digits."""
+    if isinstance(wanted, dict):
+        same_keys = isinstance(got, dict) and got.keys() == wanted.keys()
+        return same_keys and all(check_same(got[key], wanted[key]) for key in wanted)
+    if isinstance(wanted, list):
+        same_length = isinstance(got, list) and len(got) == len(wanted)
+        return same_length and all(map(check_same, got, wanted))
+    if isinstance(wanted, (int, float)) and isinstance(got, (int, float)):
+        return abs(got - wanted) <= max(1e-9, 1e-7 * max(abs(got), abs(wanted)))
+    return got == wanted
+
+
+def check_text(value):
+    """A result as short text: numbers rounded, long lists cut."""
+    if isinstance(value, float):
+        return f"{value:.5g}"
+    if isinstance(value, dict):
+        return "{" + ", ".join(f"{key} {check_text(item)}" for key, item in value.items()) + "}"
+    if isinstance(value, list):
+        shown = ", ".join(check_text(item) for item in value[:6])
+        return f"[{shown}]" if len(value) <= 6 else f"[{shown}, ...] ({len(value)} values)"
+    return str(value)
+
+
+def check_all():
+    """Call the function with every listed input and print a short report."""
+    print(TITLE)
+    print()
+    passed, first = 0, None
+    for number, case in enumerate(CASES, start=1):
+        inputs = check_plain(case["inputs"])
+        try:
+            got = check_plain(FUNCTION(*inputs.values()))
+            right = "raises" not in case and check_same(got, case["expected"])
+            if inputs != case["inputs"]:
+                right, got = False, "the input list was changed"
+        except Exception as error:
+            got = f"{type(error).__name__}: {error}"
+            right = case.get("raises") == type(error).__name__
+        print("  PASS" if right else "  FAIL", f"{number}. {case['name']}")
+        if not right:
+            print("       returned", check_text(got))
+            print("       expected", case.get("raises") or check_text(case["expected"]))
+        passed += right
+        first = got if number == 1 else first
+    print()
+    print(f"{passed} of {len(CASES)} cases passed.")
+    if isinstance(first, dict):
+        print()
+        print(f"Result of case 1, {CASES[0]['name']}:")
+        for key, value in first.items():
+            print(f"  {key}: {check_text(value)}")
+    return passed == len(CASES)
+`;
+/* The project as one Python file: the student's code, a small test runner, and the inputs as data. */
+function projectExportPython(work) {
+  const p = work.content,
+    name = p.checks.function,
+    names = projectParameters(p),
+    numpy = projectNumpy(work.draft),
+    helped = work.modelViewedAt ? ' The course solution was opened while I worked on it.' : '';
+  // Trial lines at the outer level would print into the report, so only they stay behind.
+  const lines = work.draft.split('\n');
+  for (const part of projectStatements(work.draft)) if (part.prints) lines.fill(null, part.from, part.to + 1);
+  const code = lines
+    .filter(line => line !== null)
+    .join('\n')
+    .replace(/\n{4,}/g, '\n\n\n')
+    .trim();
+  // A long input is written once, under a name, and every case that needs it refers to that name.
+  const known = new Map(),
+    data = [];
+  const refer = (key, value, indent) => {
+    const json = JSON.stringify(value);
+    if (json.length < 160) return projectPy(value, indent, key.length + 4);
+    if (!known.has(json)) {
+      const base = key.toUpperCase(),
+        count = [...known.values()].filter(label => label.replace(/_\d+$/, '') === base).length;
+      known.set(json, count ? `${base}_${count + 1}` : base);
+      data.push(`${known.get(json)} = ${projectPy(value)}`);
+    }
+    return known.get(json);
+  };
+  const cases = p.checks.cases.map(item => {
+    const inputs = item.args.map((value, i) => {
+      const key = names[i] || `input_${i + 1}`;
+      if (!value || typeof value !== 'object' || Array.isArray(value)) return `"${key}": ${refer(key, value, 12)},`;
+      const entries = Object.entries(value).map(
+        ([part, inner]) => `                "${part}": ${refer(part, inner, 16)},\n`
+      );
+      return `"${key}": {\n${entries.join('')}            },`;
+    });
+    const wanted = item.raises ? `"raises": "${item.raises}",` : `"expected": ${projectPy(item.expected, 8, 12)},`;
+    return `    {\n        "name": ${JSON.stringify(item.label)},\n        "inputs": {\n${inputs.map(line => `            ${line}\n`).join('')}        },\n        ${wanted}\n    },\n`;
+  });
+  return `"""${p.title}
+
+${projectWrap(p.objective, 92)}
+
+Run it with Python 3:  python3 ${projectFile(p)}.py
+${projectWrap(
+  `It calls ${name} with the inputs at the end of this file and compares every result with the expected one.${numpy ? ' It needs NumPy (python3 -m pip install numpy).' : ' Nothing else has to be installed.'}`,
+  92
+)}
+
+${projectWrap(`A course project: the task and the inputs were given, the code is mine.${helped} ${p.provenance}`, 92)}
+"""
+
+${code}
+
+
+# ---------------------------------------------------------------------------
+# The test runner
+# ---------------------------------------------------------------------------
+
+${PROJECT_RUNNER.replace(/TITLE|FUNCTION/g, word => (word === 'TITLE' ? JSON.stringify(p.title) : name))}
+
+# ---------------------------------------------------------------------------
+# The inputs and the expected results
+# ---------------------------------------------------------------------------
+
+${data.map(line => `${line}\n\n`).join('')}CASES = [
+${cases.join('')}]
+
+
+if __name__ == "__main__":
+    raise SystemExit(0 if check_all() else 1)
+`;
+}
+const projectDay = time =>
+  new Date(time).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+/* The project as a report in Markdown. It holds the student's words and results and a date, and nothing
+   about the account, the device or the saved run. */
+function projectExportReport(work) {
+  const p = work.content,
+    last = work.attempts.at(-1),
+    done = last?.status === 'done' && last.draft === work.draft ? last.result : null,
+    passed = done?.cases?.filter(item => item.passed).length || 0,
+    cell = text => String(text).replace(/\|/g, '\\|'),
+    row = cells => `| ${cells.map(cell).join(' | ')} |`,
+    said = text => String(text || '').trim() || '(not written yet)';
+  const findings = projectFindings(p, done).map(
+    part =>
+      `### ${part.title}\n\n${part.lead ? `${part.lead}\n\n` : ''}${[row(part.head), row(part.head.map(() => '---')), ...part.rows.map(row)].join('\n')}`
+  );
+  const limits = p.notShown || [p.provenance, 'These are teaching inputs. They say nothing about a real recording.'];
+  return `# ${p.title}
+
+${p.objective}
+
+## Question
+
+${p.question || p.objective}
+
+## Method
+
+I wrote the Python function \`${p.checks.function}(${projectParameters(p).join(', ')})\`.${p.steps ? ' It works in these steps:' : ''}
+
+${(p.steps || p.method).map((text, i) => `${i + 1}. ${text}`).join('\n')}
+
+**What I expected before the first check:** ${said(work.firstPrediction?.text || work.prediction)}
+
+## Results
+
+${findings.length ? `${findings.join('\n\n')}\n\n` : ''}${
+    done?.cases
+      ? `The function gave the expected result in ${passed} of ${done.cases.length} listed cases.`
+      : 'The current code has not been checked yet.'
+  }
+
+## What I make of it
+
+${projectCore()
+  .MEMO.map(key => `**${projectLabels[key]}**\n\n${said(work.memo[key])}`)
+  .join('\n\n')}
+
+## What this does not show
+
+${limits.map(text => `- ${text}`).join('\n')}
+${p.sources.length ? `\n## Sources\n\n${p.sources.map(source => `- [${source.title}](${source.url})`).join('\n')}\n` : ''}
+---
+
+${projectDay(work.completedAt || Date.now())}. A course project: the task and the inputs were given, the code and the text are mine.${work.modelViewedAt ? ' The course solution was opened while I worked on it.' : ''} The code is in \`${projectFile(p)}.py\`.
+`;
 }
 function projectRecordExport(work, legacy) {
   const record = {
@@ -296,147 +1202,540 @@ function projectRecordExport(work, legacy) {
   }
   return record;
 }
+function projectDownload(name, content, type) {
+  const url = URL.createObjectURL(new Blob([content], { type })),
+    link = document.createElement('a');
+  link.href = url;
+  link.download = name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+async function projectCopy(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    // Older browsers and pages without https copy what is selected.
+    const area = el('<textarea class="nx-sr" readonly aria-hidden="true"></textarea>');
+    area.value = text;
+    document.body.appendChild(area);
+    area.select();
+    const copied = !!document.execCommand?.('copy');
+    area.remove();
+    return copied;
+  }
+}
+
+/* ---------- the parts of the page ---------- */
+function projectSources(p) {
+  return `<details class="nx-sources"><summary>Sources and where the inputs come from</summary><p>${esc(p.provenance)}</p>${
+    p.sources.length
+      ? `<ul>${p.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a></li>`).join('')}</ul>`
+      : ''
+  }<p>${p.review.status === 'reviewed' ? `Reviewed by ${esc(p.review.reviewer)}.` : 'No engineer outside this course has reviewed this project yet.'}</p></details>`;
+}
+function projectInputs(p) {
+  return `<details class="nx-inputs"><summary>All ${p.checks.cases.length} input cases</summary>
+    <p>Your function is checked with these. Copy gives you a case in full, ready to paste below your function. Run then prints its result.</p>
+    <ol>${p.checks.cases
+      .map(
+        (item, i) =>
+          `<li><b>${esc(item.label)}</b><pre class="neuro-code">${esc(projectInputLines(p, item.args).join('\n'))}</pre>${item.raises ? `<span class="nx-fine">Has to stop with ${esc(item.raises)}.</span>` : ''}<button type="button" class="btn nx-copy" data-project-copy="${i}" aria-label="Copy the inputs of case ${i + 1}">Copy</button></li>`
+      )
+      .join('')}</ol></details>`;
+}
+function projectBrief(work, isCurrent) {
+  const p = work.content,
+    legacy = NEURO_PROG.milestones?.[p.id]?.passed,
+    live = NEURO.milestones?.milestones?.find(m => m.id === p.id),
+    newer = isCurrent && (!p.steps || live?.revision > p.revision);
+  return `<div class="nx-ex-brief">
+    <span class="neuro-eyebrow">${projectNumber(p.id)}</span>
+    <h1 class="neuro-h1">${esc(p.title)}</h1>
+    ${newer ? `<p class="nx-stage-note">This project has been rewritten since you started it. <button type="button" class="nx-rail-lesson" id="project-renew">Start the new version</button> ${work.completedAt === null ? 'Your code, your prediction and your memo come along.' : ''} This run stays saved.</p>` : ''}
+    ${isCurrent ? '' : `<p class="nx-stage-note">You are looking at a run from ${projectDay(work.startedAt)}. It can no longer be changed.${NEURO_PROG.projects[p.id].current ? ' <button type="button" class="nx-rail-lesson" id="project-current">Back to your current run</button>' : ''}</p>`}
+    ${legacy ? '<p class="nx-fine">You finished an earlier form of this project, which only compared an output. That stays on your record.</p>' : ''}
+    <p class="neuro-prose">${esc(p.objective)}</p>
+    <div class="neuro-block nx-task"><span class="label">Your task</span><p class="neuro-prose">${esc(p.prompt)}</p></div>
+    ${p.steps ? `<div class="neuro-block"><span class="label">Step by step</span><ol class="nx-steps">${p.steps.map(text => `<li>${esc(text)}</li>`).join('')}</ol></div>` : ''}
+    ${p.returns ? `<div class="neuro-block"><span class="label">What it returns</span><dl class="nx-terms nx-returns">${p.returns.map(([key, text]) => `<dt>${esc(key)}</dt><dd>${esc(text)}</dd>`).join('')}</dl></div>` : ''}
+    <div class="neuro-block"><span class="label">Good to know</span><ul class="nx-rules">${p.method.map(text => `<li>${esc(text)}</li>`).join('')}</ul></div>
+    ${neuroNewPython(p.newPython)}
+    ${projectPreview(p)}
+    <div class="nx-folds">${projectInputs(p)}<details><summary>How results are compared</summary><p>${esc(p.inputContract)}</p></details>${projectSources(p)}</div>
+  </div>`;
+}
+function projectWorkspace(work, editable) {
+  const p = work.content,
+    own = editable
+      ? (p.buildsOn || []).map(id => ({ id, own: projectOwnCode(id) })).filter(item => item.own?.name !== undefined)
+      : [],
+    from = own.some(item => projectIds.includes(item.id)) ? 'projects' : 'exercises';
+  return `<div class="neuro-sandbox nx-work">
+    <div class="nx-win nx-editor-win">
+      <div class="nx-win-bar"><i></i><i></i><i></i><span class="nx-win-tab">${esc(projectFile(p))}.py</span>${editable ? '<span class="neuro-editor-hint mono">Tab indents &middot; Esc then Tab leaves</span>' : ''}</div>
+      ${own.length ? `<div class="nx-own" role="group" aria-label="Your own functions"><span>From your ${from}</span>${own.length > 1 ? '<button type="button" class="btn" data-project-insert="">Insert all</button>' : ''}${own.map(item => `<button type="button" class="btn" data-project-insert="${esc(item.id)}">Insert my ${esc(item.own.name)}</button>`).join('')}</div>` : ''}
+      <label class="nx-sr" for="project-code">Your Python code</label>
+      <div class="nx-edit" data-editor><pre class="nx-edit-hl" data-highlight aria-hidden="true"></pre><textarea id="project-code" class="neuro-code-draft" rows="18" maxlength="40000" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" ${editable ? '' : 'readonly'}></textarea></div>
+      <div class="nx-field nx-field-ask nx-predict"><label for="project-prediction">${work.firstPrediction ? 'What you expected before the first check' : 'Before the first check: what do you expect?'}</label>
+        ${work.firstPrediction || !p.question ? '' : `<p class="nx-fine" id="project-ask">${esc(p.question)}</p>`}
+        <textarea id="project-prediction" class="neuro-input" rows="2" maxlength="6000" ${work.firstPrediction || !p.question ? '' : 'aria-describedby="project-ask"'} ${work.firstPrediction || !editable ? 'readonly' : ''}></textarea></div>
+      <div class="neuro-sandbox-actions nx-win-foot">${
+        editable
+          ? `<button class="btn btn-solid" id="project-run" data-run-code title="Run the small example (Ctrl+Enter)" aria-keyshortcuts="Control+Enter Meta+Enter">Run</button><button class="btn" id="project-stop" hidden>Stop Python</button><button class="btn" id="project-check">Check</button>
+        <details class="neuro-sandbox-more"><summary class="btn">More</summary><div class="neuro-sandbox-more-inner">
+          <button class="btn" id="project-hint">Hint</button><button class="btn" id="project-reference">Solution</button><button class="btn" id="project-reset">Restore the starter</button>
+        </div></details>`
+          : ''
+      }<p class="nx-status" id="project-status" role="status"></p></div>
+    </div>
+    <div id="project-help"></div>
+    <section id="project-result" class="nx-result" aria-label="Result"></section>
+  </div>`;
+}
+const projectOutput = result =>
+  result.stdout?.trim()
+    ? `<div class="nx-win nx-out-win"><div class="nx-win-bar"><span class="nx-win-tab">what your code printed</span></div><pre class="neuro-code" id="project-output" tabindex="0">${esc(result.stdout.trimEnd())}</pre></div>`
+    : '';
+// One case, opened: the call, a sentence on what went wrong, and both results next to each other.
+function projectCaseMarkup(p, spec, item, draft, title) {
+  const both =
+      Object.hasOwn(item, 'value') &&
+      projectKind(item.value) === 'a dictionary' &&
+      projectKind(spec.expected) === 'a dictionary',
+    keys = both ? [...new Set([...Object.keys(spec.expected), ...Object.keys(item.value)])] : [],
+    off = keys.flatMap((key, i) =>
+      Object.hasOwn(spec.expected, key) &&
+      Object.hasOwn(item.value, key) &&
+      !projectDifference(spec.expected[key], item.value[key])
+        ? []
+        : [i]
+    ),
+    cell = (from, key, none) => (Object.hasOwn(from, key) ? projectShort(from[key], 40) : none);
+  const table = both
+    ? projectTable(
+        title,
+        ['Key', 'Your function returned', 'Expected', 'Result'],
+        keys.map((key, i) => [
+          key,
+          cell(item.value, key, 'missing'),
+          cell(spec.expected, key, 'nobody asked for it'),
+          off.includes(i) ? 'different' : 'right',
+        ]),
+        off
+      )
+    : `<dl class="nx-terms nx-returns"><dt>Your function returned</dt><dd>${esc(Object.hasOwn(item, 'value') ? projectShort(item.value, 200) : item.actual.slice(0, 300))}</dd><dt>Expected</dt><dd>${esc(spec.raises ? `raise ${spec.raises}("…")` : projectShort(spec.expected, 200))}</dd></dl>`;
+  return `<div class="nx-case-help${item.passed ? ' is-right' : ''}"><b>${esc(title)}</b>${item.passed ? '' : `<p>${esc(projectCaseSay(item, spec, draft))}</p>`}
+    <pre class="nx-call">${esc(projectCall(p, spec.args))}</pre>${table}</div>`;
+}
+function projectStopMarkup(result, p) {
+  const [title, text] = projectStopSay(result, p),
+    report = projectNoPython(result) || result.reason === 'stopped' ? '' : result.stderr;
+  return `<h2 tabindex="-1">${esc(title)}</h2>${text ? `<p>${esc(text)}</p>` : report ? `<pre class="nx-call">${esc(report)}</pre>` : ''}${projectOutput(result)}`;
+}
+function projectRunMarkup(p, result, draft) {
+  if (!result.cases) return projectStopMarkup(result, p);
+  const [item] = result.cases;
+  return `<h2 tabindex="-1">${item.passed ? 'The small example is right' : 'The small example is not right yet'}</h2>
+    ${projectCaseMarkup(p, projectExample(p), item, draft, 'Small example')}${projectOutput(result)}
+    ${item.passed ? `<p>Next: write down what you expect, then press Check. It calls your function with all ${p.checks.cases.length} cases.</p>` : ''}`;
+}
+function projectCheckMarkup(work, attempt) {
+  const p = work.content,
+    { result, draft } = attempt;
+  if (!result.cases) return projectStopMarkup(result, p);
+  const count = result.cases.length,
+    right = result.cases.filter(item => item.passed).length,
+    failed = result.cases.findIndex(item => !item.passed),
+    findings = projectFindings(p, result);
+  const list = `<ol class="nx-cases">${result.cases
+    .map((item, i) => {
+      const spec = p.checks.cases[i];
+      return `<li class="${item.passed ? 'ok' : 'no'}"><b>Case ${i + 1}: ${esc(spec.label)}</b><span>${item.passed ? 'passed' : i === failed ? 'shown above' : `not passed. ${esc(projectCaseSay(item, spec, draft))}`}</span></li>`;
+    })
+    .join('')}</ol>`;
+  return `<h2 tabindex="-1">${result.passed ? `All ${count} cases passed` : `${right} of ${count} cases passed`}</h2>
+    ${failed < 0 ? '' : `${projectCaseMarkup(p, p.checks.cases[failed], result.cases[failed], draft, `Start with case ${failed + 1}: ${p.checks.cases[failed].label}`)}`}
+    ${failed < 0 ? '' : '<div class="nx-result-go"><button type="button" class="btn" data-project-hint>Show a hint</button></div>'}
+    ${findings.map(part => `<section class="nx-finding"><h3>${esc(part.title)}</h3>${part.lead ? `<p>${esc(part.lead)}</p>` : ''}${part.figure}${projectTable(part.title, part.head, part.rows, part.off)}</section>`).join('')}
+    ${result.passed && p.look ? `<details class="nx-think"><summary><b>Look closer</b><span>${esc(p.look.question)}</span></summary><p>${esc(p.look.answer)}</p></details>` : ''}
+    ${result.passed && p.extension ? `<div class="nx-further"><h3>If you want to go further</h3><p>${esc(p.extension)}</p></div>` : ''}
+    ${projectOutput(result)}
+    <div class="nx-folds"><details><summary>All ${count} cases</summary>${list}</details>
+    ${result.cases.some(item => item.value) ? `<details><summary>The full results as raw data</summary>${result.cases.map((item, i) => (item.value ? `<p>Case ${i + 1}: ${esc(p.checks.cases[i].label)}</p><pre class="neuro-code nx-raw" tabindex="0">${esc(neuroPyRepr(item.value))}</pre>` : '')).join('')}</details>` : ''}</div>
+    ${result.passed && work.completedAt === null ? '<div class="nx-result-go"><button type="button" class="btn btn-solid" data-project-write>Write your memo</button></div>' : ''}`;
+}
+function projectMemoPart(work, editable) {
+  const Core = projectCore();
+  return `<section class="nx-project-part" id="project-memo"><h2>Your memo</h2>
+    <p class="nx-part-lead">${editable ? `Three answers in your own words, each with at least ${Core.MEMO_WORDS} words. Nobody grades them. They go into your report, where they show that you understand your own result.` : 'Your answers, as they stand in the report.'}</p>
+    <div class="nx-memo">${Core.MEMO.map(
+      key => `<div class="nx-field nx-field-ask"><label for="project-memo-${key}">${esc(projectLabels[key])}</label>
+      <textarea class="neuro-input" id="project-memo-${key}" data-project-memo="${key}" rows="6" maxlength="6000" ${editable ? `aria-describedby="project-count-${key}"` : 'readonly'}></textarea>${editable ? `<p class="nx-fine" id="project-count-${key}"></p>` : ''}</div>`
+    ).join('')}</div>
+    <div id="project-model"></div>
+    ${editable ? '<div class="nx-stage-foot"><button class="btn btn-solid" id="project-finish" aria-describedby="project-gate" disabled>Finish the project</button><p class="nx-fine" id="project-gate"></p></div>' : ''}</section>`;
+}
+function projectTakePart(work, isCurrent) {
+  const p = work.content,
+    complete = work.completedAt !== null,
+    ms = NEURO.milestones?.milestones,
+    after = complete && isCurrent && ms?.find(m => m.id === projectIds[projectIds.indexOf(p.id) + 1]);
+  return `<section class="nx-project-part${complete ? ' is-done' : ''}" id="project-take"><h2 tabindex="-1">${complete ? 'Finished. This is yours to show' : 'Take it with you'}</h2>
+    <p class="nx-part-lead">The Python file holds your code, all inputs and a small test runner. It works with plain Python 3. The report tells the story: question, method, results, your memo and the limits.${complete ? '' : ' It is worth showing once all cases pass and your memo is written.'}</p>
+    <div class="nx-take"><button class="btn${complete ? ' btn-solid' : ''}" id="project-python">Download ${esc(projectFile(p))}.py</button><button class="btn${complete ? ' btn-solid' : ''}" id="project-report">Download the report</button></div>
+    ${complete ? `<p class="nx-fine">Finished on ${projectDay(work.completedAt)}. ${work.completion.assisted ? 'You had opened the solution, and the report says so.' : 'You did not open the solution.'} All listed cases pass. That is not an independent review of your work.</p>` : ''}
+    <p class="nx-fine">For your own archive: <button type="button" class="nx-rail-lesson" id="project-record">the saved run as JSON</button></p>
+    ${complete && isCurrent ? `<div class="nx-stage-foot">${after ? `<button class="btn btn-solid" id="project-after" ${neuroMilestoneUnlocked(after) ? '' : 'disabled'}>Next project: ${esc(after.title)}</button>` : ''}<button class="btn" id="project-new">Start another run</button>${after && !neuroMilestoneUnlocked(after) ? `<p class="nx-stage-next">${esc(neuroMilestoneRequirement(after))}</p>` : ''}</div>` : ''}</section>`;
+}
+function projectRunsPart(work) {
+  const group = NEURO_PROG.projects[work.content.id],
+    others = projectRuns(group).filter(run => run !== work && run !== group.current),
+    checks = work.attempts.filter(attempt => attempt.status !== 'running');
+  if (!others.length && !checks.length) return '';
+  const say = attempt => (attempt.status === 'done' ? attempt.result.message : 'Interrupted. No result was given.');
+  return `<section class="nx-project-part" id="project-runs"><div class="nx-folds">${
+    checks.length
+      ? `<details><summary>Your checks in this run (${checks.length})</summary><ol class="nx-checks">${checks.map(attempt => `<li><b>${esc(new Date(attempt.startedAt).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }))}</b> ${esc(say(attempt))}${attempt.assisted ? ' The solution was open.' : ''}<details><summary>The code of this check</summary><pre class="neuro-code" tabindex="0">${esc(attempt.draft)}</pre></details></li>`).join('')}</ol></details>`
+      : ''
+  }${
+    others.length
+      ? `<details open><summary>Earlier runs (${others.length})</summary><div class="nx-take">${others.map(run => `<button class="btn" data-project-history="${esc(run.runId)}">${projectDay(run.startedAt)}, ${run.completedAt === null ? 'not finished' : 'finished'}</button>`).join('')}</div></details>`
+      : ''
+  }</div></section>`;
+}
+
+/* ---------- the page itself ---------- */
+// Starts a fresh run of today's version. The run that was open is kept: a finished one as history, an
+// unfinished one beside it, with its code, prediction and memo carried over.
+function neuroProjectRestart(work, project) {
+  const Core = projectCore(),
+    group = NEURO_PROG.projects[work.content.id],
+    fresh = Core.create(project, projectId('project'));
+  if (work.completedAt !== null) group.history.push(Core.clone(work));
+  else {
+    if (work.attempts.length) (group.earlier ||= []).push(Core.clone(work));
+    if (work.draft.trim() && work.draft !== work.content.starter) fresh.draft = work.draft;
+    fresh.prediction = work.firstPrediction?.text || work.prediction;
+    fresh.memo = Core.clone(work.memo);
+  }
+  group.current = fresh;
+  if (!saveNeuroProg()) return;
+  neuroProjectRoute(project.id, fresh.runId);
+  renderNeuroProjectWork(fresh, true);
+}
+// Moves the page only as far as needed to show where a part begins. The distances are in the style sheet.
+function projectShow(node) {
+  node.focus({ preventScroll: true });
+  node.scrollIntoView({ behavior: 'auto', block: 'nearest' });
+}
 function renderNeuroProjectWork(work, isCurrent) {
   const Core = projectCore(),
     p = work.content,
-    last = work.attempts.at(-1),
-    complete = work.completedAt !== null,
-    editable = isCurrent && !complete;
-  const group = NEURO_PROG.projects[p.id],
-    legacy = NEURO_PROG.milestones?.[p.id];
+    name = p.checks.function,
+    group = NEURO_PROG.projects[p.id],
+    legacy = NEURO_PROG.milestones?.[p.id],
+    editable = isCurrent && work.completedAt === null;
   const root = projectFrame(
-    p.title,
-    `<p>${esc(p.objective)}</p><p>Project revision ${p.revision} · Original inputs and instructions saved with this run · Independent engineering review ${esc(p.review.status)}</p>
-    ${legacy?.passed ? '<p class="project-notice">Your earlier output-only milestone completion is kept. It does not certify the revised checks or the memo in this project.</p>' : ''}
-    <section><h2>Build specification</h2><p>${esc(p.prompt)}</p><ul>${p.method.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p>${esc(p.inputContract)}</p><p>Only the Python standard library is available to projects; numpy, scipy and other packages cannot be imported here.</p>${projectPreview(p)}</section>
-    <section><h2>Acceptance rubric</h2><ul>${p.rubric.map(x => `<li>${esc(x)}</li>`).join('')}</ul><details><summary>Listed input cases</summary>${p.checks.cases.map(c => `<article><h3>${esc(c.label)}</h3>${projectJSON(c.args)}${c.raises ? `<p>Expected rejection: ${esc(c.raises)}</p>` : ''}</article>`).join('')}</details></section>
-    <label class="project-field">Before running: what result or failure do you predict?<textarea id="project-prediction" rows="3" maxlength="6000" ${work.firstPrediction || !editable ? 'readonly' : ''}>${esc(work.firstPrediction?.text || work.prediction)}</textarea></label>
-    <label class="project-field">Your Python function<textarea class="neuro-code-draft" id="project-code" rows="20" maxlength="40000" spellcheck="false" ${editable ? '' : 'readonly'}>${esc(work.draft)}</textarea></label>
-    <div class="project-actions">${editable ? '<button class="btn btn-solid" id="project-check">Check all listed inputs</button><button class="btn" id="project-stop" hidden>Stop Python</button><button class="btn" id="project-reset">Restore starter</button>' : ''}<button class="btn" id="project-python">Download reproducible Python</button><button class="btn" id="project-record" title="${work.modelViewedAt ? 'Includes the reference implementation, which was opened in-app.' : 'Excludes the reference implementation until it is opened in-app.'}">Download saved record</button>${editable && !work.modelViewedAt ? '<button class="ghostbtn" id="project-reference">Open reference implementation</button>' : ''}</div>
-    <p id="project-runtime" role="status">${esc(last?.result?.message || 'Python idle. No result assigned to unexecuted code.')}</p><pre id="project-output" class="project-json">${esc([last?.result?.stdout, last?.result?.stderr].filter(Boolean).join('\n'))}</pre>
-    ${projectAnalysis(p, last?.result)}${projectAttemptMarkup(work)}
-    ${work.modelViewedAt ? `<details open><summary>Reference implementation · assistance recorded</summary><pre class="project-code">${esc(p.solution)}</pre></details>` : ''}
-    <section><h2>Your engineering memo</h2><p>Describe evidence and limitations in your own words. Writing is retained without automatic quality grading.</p>${Core.MEMO.map(key => `<label class="project-field">${esc(projectLabels[key])}<textarea data-project-memo="${key}" rows="3" maxlength="6000" ${editable ? '' : 'readonly'}>${esc(work.memo[key])}</textarea></label>`).join('')}
-    ${complete ? `<p>Project comparison completed. ${work.completion.assisted ? 'Reference assistance was recorded.' : 'No in-app reference opening was recorded.'} This is exercise completion, not independent engineering approval.</p>${isCurrent ? '<button class="btn" id="project-new">Start another saved attempt</button>' : ''}` : '<button class="btn btn-solid" id="project-finish">Save memo & finish project</button><p id="project-gate">A passing check must match your current code, and all three memo fields must be filled.</p>'}</section>
-    ${complete || work.modelViewedAt ? `<details><summary>Authored memo comparison</summary>${Core.MEMO.map(key => `<h3>${esc(projectLabels[key])}</h3><p>${esc(p.modelMemo[key])}</p>`).join('')}</details>` : ''}
-    ${projectSources(p)}<section><h2>Earlier saved project runs</h2>${group.history.length ? group.history.map(item => `<button class="btn neuro-project-history-button" data-project-history="${esc(item.runId)}">Revision ${item.content.revision} · ${new Date(item.startedAt).toLocaleString()}</button>`).join('') : '<p>No earlier runs in this workspace.</p>'}${!isCurrent ? '<button class="btn" id="project-current">Return to current project</button>' : ''}</section>`
+    `<div class="nx-ex">${projectBrief(work, isCurrent)}${projectWorkspace(work, editable)}</div>${projectMemoPart(work, editable)}${projectTakePart(work, isCurrent)}<div data-runs>${projectRunsPart(work)}</div>`
   );
-  const message = text => (root.querySelector('#project-status').textContent = text);
-  const refresh = () => {
-    const button = root.querySelector('#project-finish');
-    if (button) button.disabled = !editable || !Core.ready(work) || StudyStorage.paused;
+  const find = selector => root.querySelector(selector),
+    area = find('#project-code'),
+    prediction = find('#project-prediction'),
+    help = find('#project-help'),
+    result = find('#project-result'),
+    more = find('.neuro-sandbox-more');
+  const say = text => (find('#project-status').textContent = text),
+    free = () => editable && !StudyStorage.paused && !neuroProjectJob;
+  area.value = work.draft;
+  prediction.value = work.firstPrediction?.text || work.prediction;
+  root.querySelectorAll('[data-project-memo]').forEach(input => (input.value = work.memo[input.dataset.projectMemo]));
+  const paint = neuroEditorRich(find('[data-editor]'), area);
+
+  // The memo: a word count under every answer, and one line that says what is still missing.
+  const gate = () => {
+    const button = find('#project-finish');
+    if (!button) return;
+    const missing = [];
+    const last = work.attempts.at(-1);
+    if (last?.status !== 'done' || !last.result.passed) missing.push('a check with all cases passed');
+    else if (last.draft !== work.draft) missing.push('a new check, because you changed the code');
+    for (const key of Core.MEMO) {
+      const { words, number, done } = Core.memoState(key, work.memo[key]);
+      find(`#project-count-${key}`).textContent = done
+        ? `${words} words. That is enough.`
+        : `${words} of ${Core.MEMO_WORDS} words${number ? '' : ', and a number from your result is missing'}`;
+      if (!done) missing.push(`your answer to “${projectLabels[key]}”`);
+    }
+    button.disabled = !Core.ready(work) || StudyStorage.paused;
+    find('#project-gate').textContent = missing.length
+      ? `Still missing: ${missing.join(', ')}.`
+      : 'Everything is there.';
   };
-  const save = () => {
+  const save = text => {
     const ok = saveNeuroProg();
     if (ok) {
-      message('Draft saved on this device.');
-      refresh();
+      if (text) say(text);
+      gate();
     }
     return ok;
   };
-  root.querySelector('#project-code').addEventListener('input', e => {
-    if (!StudyStorage.paused && Core.edit(work, 'draft', e.target.value)) save();
-  });
-  root.querySelector('#project-prediction').addEventListener('input', e => {
-    if (!StudyStorage.paused && Core.edit(work, 'prediction', e.target.value)) save();
-  });
-  root.querySelectorAll('[data-project-memo]').forEach(input =>
-    input.addEventListener('input', () => {
-      if (!StudyStorage.paused && Core.edit(work, input.dataset.projectMemo, input.value)) save();
-    })
-  );
-  root.querySelector('#project-check')?.addEventListener('click', () => executeNeuroProject(work, root));
-  root.querySelector('#project-stop')?.addEventListener('click', () => neuroProjectJob?.abort());
-  root.querySelector('#project-reset')?.addEventListener('click', () => {
-    if (
-      StudyStorage.paused ||
-      neuroProjectJob ||
-      !confirm('Restore this starter? Your prior draft will remain in the saved record.')
-    )
-      return;
+  const write = (key, value) => !StudyStorage.paused && Core.edit(work, key, value) && save('Saved.');
+  const setDraft = (text, note) => {
     work.previousDraft = work.draft;
-    Core.edit(work, 'draft', p.starter);
-    if (save()) renderNeuroProjectWork(work, true);
+    area.value = text;
+    paint();
+    if (Core.edit(work, 'draft', text)) save(note);
+  };
+  area.addEventListener('input', () => {
+    paint();
+    write('draft', area.value);
   });
-  root.querySelector('#project-reference')?.addEventListener('click', () => {
-    if (StudyStorage.paused || neuroProjectJob) return;
-    work.modelViewedAt = Date.now();
-    if (save()) renderNeuroProjectWork(work, true);
+  prediction.addEventListener('input', () => {
+    prediction.removeAttribute('aria-invalid');
+    write('prediction', prediction.value);
   });
-  root.querySelector('#project-python').onclick = () =>
-    projectDownload(p.id + '.py', projectExportPython(work), 'text/x-python');
-  root.querySelector('#project-record').onclick = () =>
-    projectDownload(
-      p.id + '-record.json',
-      JSON.stringify(projectRecordExport(work, legacy), null, 2),
-      'application/json'
-    );
-  root.querySelector('#project-finish')?.addEventListener('click', () => {
-    if (!StudyStorage.paused && !neuroProjectJob && editable && Core.complete(work)) {
-      if (saveNeuroProg()) renderNeuroProjectWork(work, true);
+  root
+    .querySelectorAll('[data-project-memo]')
+    .forEach(input => input.addEventListener('input', () => write(input.dataset.projectMemo, input.value)));
+
+  // Hints open one by one. The solution opens after a question, and marks the run as assisted.
+  const showHelp = (hints = p.hints || []) => {
+    const shown = Math.min(work.hintsShown || 0, hints.length);
+    help.innerHTML = `${hints
+      .slice(0, shown)
+      .map(
+        (text, i) =>
+          `<p class="sochint" tabindex="-1">${hints.length > 1 ? `${i + 1} of ${hints.length}. ` : ''}${esc(text)}</p>`
+      )
+      .join(
+        ''
+      )}${editable && shown && shown < hints.length ? '<button type="button" class="btn" data-project-hint>Show the next hint</button>' : ''}${
+      work.modelViewedAt
+        ? `<details class="nx-solution" open><summary>The solution</summary><p>This run is marked as assisted. Read the solution, close it, and write your own version from memory.</p><pre class="neuro-code" tabindex="0">${esc(p.solution)}</pre></details>`
+        : ''
+    }`;
+    find('#project-model').innerHTML =
+      work.modelViewedAt || work.completedAt !== null
+        ? `<details class="nx-folds"><summary>How the author answered</summary>${Core.MEMO.map(key => `<p><b>${esc(projectLabels[key])}</b> ${esc(p.modelMemo[key])}</p>`).join('')}</details>`
+        : '';
+  };
+  // A run saved before hints existed borrows them from today's version of the project.
+  const hintsNow = async () => {
+    if (p.hints) return p.hints;
+    try {
+      return (await loadNeuroProjects()).projects.find(item => item.id === p.id)?.hints || [];
+    } catch {
+      return [];
     }
-  });
-  root.querySelector('#project-new')?.addEventListener('click', () => {
-    if (StudyStorage.paused) return;
-    group.history.push(Core.clone(work));
-    group.current = Core.create(p, projectId('project'));
-    if (saveNeuroProg()) {
-      neuroProjectRoute(p.id, group.current.runId);
-      renderNeuroProjectWork(group.current, true);
-    }
-  });
-  for (const button of root.querySelectorAll('[data-project-history]'))
-    button.onclick = () => {
-      neuroProjectRoute(p.id, button.dataset.projectHistory);
-      renderNeuroMilestone(p.id);
+  };
+  const hint = async () => {
+    if (!free()) return;
+    const hints = await hintsNow();
+    if (!root.isConnected) return;
+    if (!hints.length) return say('No hint could be loaded. Try again when you are online.');
+    work.hintsShown = Math.min((work.hintsShown || 0) + 1, hints.length);
+    if (!save()) return;
+    showHelp(hints);
+    projectShow([...help.querySelectorAll('.sochint')].at(-1));
+  };
+  const askSolution = async () => {
+    if (!free()) return;
+    if (work.modelViewedAt) return projectShow(help.querySelector('.nx-solution summary'));
+    const left = (await hintsNow()).length > (work.hintsShown || 0);
+    if (!root.isConnected) return;
+    help.querySelector('.nx-ask')?.remove();
+    const ask =
+      el(`<div class="nx-ask" role="group" aria-labelledby="project-asked"><p id="project-asked" tabindex="-1"><b>Open the solution?</b> This marks the run as assisted.${left ? ' Try the hint first?' : ''}</p>
+      <div class="nx-take">${left ? '<button type="button" class="btn btn-solid" data-project-hint>Show the hint</button>' : ''}<button type="button" class="btn" id="project-reference-open">Open the solution</button><button type="button" class="btn" id="project-reference-close">Not now</button></div></div>`);
+    help.prepend(ask);
+    ask.querySelector('#project-reference-close').onclick = () => {
+      ask.remove();
+      find('#project-check').focus({ preventScroll: true });
     };
-  root.querySelector('#project-current')?.addEventListener('click', () => {
-    neuroProjectRoute(p.id, group.current.runId);
-    renderNeuroMilestone(p.id);
-  });
-  refresh();
-}
-async function executeNeuroProject(work, root) {
-  if (StudyStorage.paused || neuroProjectJob || work.completedAt !== null) return;
-  let attempt;
-  try {
-    attempt = projectCore().begin(work, projectId('check'));
-  } catch (error) {
-    root.querySelector('#project-status').textContent = error.message;
-    return;
-  }
-  if (!saveNeuroProg()) return;
-  const controller = new AbortController();
-  neuroProjectJob = controller;
-  const observer = new MutationObserver(() => {
-    if (!root.isConnected) controller.abort();
-  });
-  observer.observe(document.body, { childList: true, subtree: true });
-  root.querySelectorAll('textarea').forEach(input => (input.readOnly = true));
-  root.querySelectorAll('.project-actions button, #project-finish').forEach(button => (button.disabled = true));
-  const stop = root.querySelector('#project-stop');
-  stop.hidden = false;
-  stop.disabled = false;
-  try {
-    const result = await neuroCodeEvaluateOJT(
-      attempt.draft,
-      work.content,
-      text => {
-        if (root.isConnected) root.querySelector('#project-runtime').textContent = text;
-      },
-      { signal: controller.signal }
-    );
-    projectCore().finish(work, attempt.id, result);
-    if (saveNeuroProg() && root.isConnected) renderNeuroProjectWork(work, true);
-  } catch (error) {
-    projectCore().finish(work, attempt.id, {
-      passed: false,
-      message: 'The project check could not finish.',
-      stderr: error.message || String(error),
-    });
-    if (saveNeuroProg() && root.isConnected) renderNeuroProjectWork(work, true);
-  } finally {
-    observer.disconnect();
+    ask.querySelector('#project-reference-open').onclick = () => {
+      if (!free()) return;
+      work.modelViewedAt = Date.now();
+      if (!save('The solution is open. This run counts as assisted.')) return;
+      showHelp();
+      projectShow(help.querySelector('.nx-solution summary'));
+    };
+    projectShow(ask.querySelector('p'));
+  };
+
+  const lock = on => {
+    area.readOnly = on || !editable;
+    prediction.readOnly = on || !editable || !!work.firstPrediction;
+    root
+      .querySelectorAll('.nx-win-foot button, .nx-own button, #project-help button, #project-result button')
+      .forEach(button => (button.disabled = on));
+    find('#project-stop').hidden = !on;
+    find('#project-stop').disabled = !on;
+  };
+  const execute = async check => {
+    if (!free()) return;
+    if (!work.draft.trim()) return say('The editor is empty. More, Restore the starter brings the first lines back.');
+    let attempt = null;
+    if (check) {
+      if (!work.firstPrediction && !work.prediction.trim()) {
+        prediction.setAttribute('aria-invalid', 'true');
+        say('First write down what you expect. One sentence is enough.');
+        return projectShow(prediction);
+      }
+      try {
+        attempt = Core.begin(work, projectId('check'));
+      } catch (error) {
+        return say(error.message);
+      }
+      if (!saveNeuroProg()) return;
+    }
+    const code = work.draft,
+      controller = new AbortController(),
+      leaving = new MutationObserver(() => {
+        if (!root.isConnected) controller.abort();
+      });
+    neuroProjectJob = controller;
+    leaving.observe(document.body, { childList: true, subtree: true });
+    lock(true);
+    say(check ? 'Checking…' : 'Running the small example…');
+    let outcome;
+    try {
+      outcome = await projectEvaluate(p, code, check, {
+        signal: controller.signal,
+        onStatus: text => {
+          if (root.isConnected) say(text);
+        },
+      });
+    } catch (error) {
+      outcome = { passed: false, message: 'The check could not finish.', stderr: error.message || String(error) };
+    }
+    leaving.disconnect();
     if (neuroProjectJob === controller) neuroProjectJob = null;
-  }
+    if (attempt) {
+      if (projectNoPython(outcome)) Core.interrupt(work);
+      else Core.finish(work, attempt.id, outcome);
+      if (!saveNeuroProg()) return;
+    }
+    if (!root.isConnected) return;
+    lock(false);
+    result.innerHTML =
+      attempt && !projectNoPython(outcome) ? projectCheckMarkup(work, attempt) : projectRunMarkup(p, outcome, code);
+    const [headline] = result.querySelectorAll('h2');
+    say(outcome.cases ? `${headline.textContent}.` : outcome.message);
+    if (attempt) {
+      find('.nx-predict label').textContent = 'What you expected before the first check';
+      find('#project-ask')?.remove();
+      find('[data-runs]').innerHTML = projectRunsPart(work);
+      gate();
+      projectShow(headline);
+    } else {
+      // Run is pressed again and again, so the keyboard stays where it was.
+      if (!document.activeElement || document.activeElement === document.body)
+        find('#project-run').focus({ preventScroll: true });
+      headline.scrollIntoView({ behavior: 'auto', block: 'nearest' });
+    }
+  };
+
+  const insert = only => {
+    if (!free()) return;
+    let draft = area.value;
+    const added = [],
+      clash = [];
+    for (const id of only ? [only] : p.buildsOn) {
+      const own = projectOwnCode(id);
+      if (!own) continue;
+      const next = projectInsert(draft, own.code, name);
+      draft = next.draft;
+      added.push(...next.added);
+      clash.push(...next.clash);
+    }
+    const twice = clash.length
+      ? ` Your code already has ${clash.join(', ')} with other lines, and that one was kept.`
+      : '';
+    if (draft === area.value) say(twice.trim() || 'Your function is already in the editor.');
+    else setDraft(draft, `Inserted ${added.join(', ')} above ${name}.${twice}`);
+  };
+  const again = async () => {
+    if (StudyStorage.paused || neuroProjectJob) return;
+    // Today's version if it can be had, otherwise the one that is saved with this run.
+    let data = neuroProjectCatalog;
+    if (!data) {
+      try {
+        data = await loadNeuroProjects();
+      } catch {}
+      if (!root.isConnected || StudyStorage.paused) return;
+    }
+    neuroProjectRestart(work, data?.projects.find(item => item.id === p.id) || p);
+  };
+  const finish = () => {
+    if (!free() || !Core.complete(work) || !saveNeuroProg()) return;
+    renderNeuroProjectWork(work, true);
+    projectShow(document.querySelector('#project-take h2'));
+  };
+  const actions = {
+    'project-run': () => execute(false),
+    'project-check': () => execute(true),
+    'project-stop': () => neuroProjectJob?.abort(),
+    'project-hint': hint,
+    'project-reference': askSolution,
+    'project-reset': () => {
+      if (free() && confirm('Put the starter back? Your current code stays in the saved run as the previous draft.'))
+        setDraft(p.starter, 'The starter is back. Your earlier code is kept in the saved run.');
+    },
+    'project-finish': finish,
+    'project-new': again,
+    'project-renew': again,
+    'project-after': () => renderNeuroMilestone(projectIds[projectIds.indexOf(p.id) + 1]),
+    'project-current': () => {
+      neuroProjectRoute(p.id, group.current.runId);
+      renderNeuroMilestone(p.id);
+    },
+    'project-python': () => projectDownload(`${projectFile(p)}.py`, projectExportPython(work), 'text/x-python'),
+    'project-report': () => projectDownload(`${projectFile(p)}_report.md`, projectExportReport(work), 'text/markdown'),
+    'project-record': () =>
+      projectDownload(
+        `${p.id}-record.json`,
+        JSON.stringify(projectRecordExport(work, legacy), null, 2),
+        'application/json'
+      ),
+  };
+  root.addEventListener('click', async event => {
+    const button = event.target.closest?.('button');
+    if (!button || button.disabled) return;
+    if (more?.open && more.contains(button)) more.open = false;
+    if (Object.hasOwn(actions, button.id)) return actions[button.id]();
+    const { projectHint, projectInsert: id, projectCopy: copy, projectHistory: run, projectWrite } = button.dataset;
+    if (projectHint !== undefined) return hint();
+    if (projectWrite !== undefined) return projectShow(find('[data-project-memo]'));
+    if (id !== undefined) return insert(id);
+    if (run) {
+      neuroProjectRoute(p.id, run);
+      return renderNeuroMilestone(p.id);
+    }
+    if (copy) {
+      const copied = await projectCopy(projectInputCode(p, p.checks.cases[copy].args));
+      button.textContent = copied ? 'Copied' : 'Copying is blocked here';
+      setTimeout(() => (button.textContent = 'Copy'), 2000);
+    }
+  });
+  if (editable) neuroEditorKeys(area, () => execute(false));
+  more?.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !more.open) return;
+    more.open = false;
+    more.querySelector('summary').focus();
+  });
+  more?.addEventListener('focusout', event => {
+    if (!more.contains(event.relatedTarget)) more.open = false;
+  });
+  const last = work.attempts.filter(attempt => attempt.status === 'done').at(-1);
+  if (last) result.innerHTML = projectCheckMarkup(work, last);
+  say(
+    last
+      ? `${last.result.message}${editable && last.draft !== work.draft ? ' The code has changed since then.' : ''}`
+      : editable
+        ? 'Your code is saved as you type.'
+        : ''
+  );
+  showHelp();
+  gate();
 }
