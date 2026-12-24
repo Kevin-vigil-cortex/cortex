@@ -902,14 +902,17 @@ test('7: the export is one Python file that runs anywhere and one report, withou
   assert.ok(file.text.split('\n').every(line => line.length <= 120));
   const good = python(file.text);
   assert.equal(good.ok, true, good.stderr);
-  assert.match(good.stdout, /^Neural Signal Viewer\n\n  PASS 1\. The 24-sample recording\n/);
-  assert.match(good.stdout, /6 of 6 cases passed\.\n\nResult of case 1, The 24-sample recording:\n  mean: -60\.208\n/);
+  assert.match(good.stdout, /^Neural Signal Viewer\n\n {2}PASS 1\. The 24-sample recording\n/);
+  assert.match(
+    good.stdout,
+    /6 of 6 cases passed\.\n\nResult of case 1, The 24-sample recording:\n {2}mean: -60\.208\n/
+  );
   // The runner is honest: with a mistake it says so and ends with an error code.
   const bad = python(file.text.replace('x >= threshold', 'x > threshold'));
   assert.equal(bad.ok, false);
   assert.match(
     bad.stdout,
-    /  FAIL 2\. A sample exactly at the threshold counts\n       returned \{.*\}\n       expected \{.*\}\n/
+    / {2}FAIL 2\. A sample exactly at the threshold counts\n {7}returned \{.*\}\n {7}expected \{.*\}\n/
   );
   assert.doesNotMatch(bad.stdout, /6 of 6/);
   for (const heading of [
