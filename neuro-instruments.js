@@ -1318,6 +1318,8 @@ const NEURO_BENCH_KINDS = {
   electrode: neuroBenchElectrode,
   map: neuroBenchMap,
 };
+// Newer instruments bring their own check: kind -> (spec, is) => true when the settings are usable.
+const NEURO_BENCH_CHECKS = {};
 
 /* ---------- Validation ---------- */
 
@@ -1364,6 +1366,8 @@ function neuroBenchValid(spec, sim) {
     )
   )
     return false;
+  if (NEURO_BENCH_CHECKS[spec.kind])
+    return text(spec.title) && NEURO_BENCH_CHECKS[spec.kind](spec, { text, finite, whole, control }) === true;
   if (spec.kind === 'detector') {
     const count = sim?.series?.values?.length || 0;
     const views = {
@@ -1646,8 +1650,8 @@ function neuroBenchMarkup(sim, spec, full) {
   const control = item =>
     item.toggle
       ? `<label class="nx-live-check"><input type="checkbox" data-bench-control="${item.key}" ${state[item.key] ? 'checked' : ''}><span>${esc(item.label)}</span></label>`
-      : `<div class="nx-live-ctl"><label for="nx-live-${item.key}">${esc(item.label)}</label><span class="nx-live-val" data-bench-out="${item.key}">${esc(item.text(state[item.key]))}</span>
-        <input type="range" id="nx-live-${item.key}" data-bench-control="${item.key}" min="${item.min}" max="${item.max}" step="${item.step}" value="${state[item.key]}" aria-valuetext="${esc(item.text(state[item.key]))}" style="${neuroBenchFill(item, state[item.key])}"></div>`;
+      : `<div class="nx-live-ctl"><label for="nx-live-${esc(sim.id)}-${item.key}">${esc(item.label)}</label><span class="nx-live-val" data-bench-out="${item.key}">${esc(item.text(state[item.key]))}</span>
+        <input type="range" id="nx-live-${esc(sim.id)}-${item.key}" data-bench-control="${item.key}" min="${item.min}" max="${item.max}" step="${item.step}" value="${state[item.key]}" aria-valuetext="${esc(item.text(state[item.key]))}" style="${neuroBenchFill(item, state[item.key])}"></div>`;
   return `<figure class="neuro-series nx-live" data-bench="${esc(sim.id)}" data-bench-mode="${full ? 'full' : 'explore'}">
     <figcaption><b>${esc(tool.title)}</b> <span>&middot; adjustable${tool.picture ? '' : ' &middot; synthetic data'}</span></figcaption>
     <p class="nx-live-task${view.done ? ' is-done' : ''}" data-bench-task>${view.task}</p>

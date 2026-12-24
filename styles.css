@@ -6466,6 +6466,27 @@ main.nx-bench > :is(.connect-context, .connect-return) { max-width: 1180px; marg
   .nx-table tbody tr { padding-bottom: 12px; border-bottom: 1px solid var(--nx-line); }
   .nx-table tbody tr:last-child { border-bottom: 0; }
 }
+.nx-terms { margin: 0; font-family: var(--sans); font-size: 14.5px; line-height: 1.5; }
+.nx-terms dt { color: var(--nx-text); font-weight: 600; }
+.nx-terms dd { margin: 2px 0 14px; color: var(--nx-sub); }
+.nx-terms dd:last-child { margin-bottom: 0; }
+.nx-flow-steps { display: flex; margin: 0; padding: 20px 20px 2px; list-style: none; }
+.nx-flow-steps li { position: relative; flex: 1 1 0; min-width: 0; margin-right: 26px; padding: 14px 14px 16px; border: 1px solid var(--nx-line); background: var(--nx-panel); }
+.nx-flow-steps li:last-child { margin-right: 0; }
+.nx-flow-steps li:not(:last-child)::after { content: ''; position: absolute; top: 50%; right: -18px; width: 7px; height: 7px; border: solid var(--nx-mint); border-width: 1.5px 1.5px 0 0; transform: translateY(-50%) rotate(45deg); }
+.nx-flow-steps b { display: block; color: var(--nx-text); font-size: 15px; font-weight: 600; line-height: 1.3; }
+.nx-flow-steps span { display: block; margin-top: 6px; color: var(--nx-sub); font-size: 14px; line-height: 1.45; }
+.nx-flow-steps.is-loop li:first-child { border-color: var(--nx-mint); }
+.neuro-page .nx-flow > p:last-child { padding: 14px 20px 18px; }
+.neuro-page .nx-flow > p.nx-flow-back { padding-top: 14px; color: var(--nx-mint); font-family: var(--nx-mono); font-size: 12px; }
+.neuro-page .nx-flow > .nx-flow-back + p { padding-top: 6px; }
+@media (max-width: 760px) {
+  .nx-flow-steps { flex-direction: column; }
+  .nx-flow-steps li { margin: 0 0 26px; }
+  .nx-flow-steps li:last-child { margin-bottom: 0; }
+  .nx-flow-steps li:not(:last-child)::after { top: auto; right: auto; bottom: -17px; left: 50%; transform: translateX(-50%) rotate(135deg); }
+}
+.nx-live-figure > p { max-width: 68ch; margin-top: 12px; color: var(--nx-sub); }
 .nx-think { margin-top: 20px; border: 1px solid var(--nx-line); border-left: 2px solid var(--nx-mint); background: rgba(111, 240, 194, .04); }
 .nx-bench details.nx-think > summary { display: grid; justify-items: start; gap: 6px; min-height: 0; padding: 16px 20px; color: var(--nx-text); font-size: 17px; font-weight: 500; line-height: 1.55; cursor: pointer; list-style: none; }
 .nx-bench details.nx-think > summary::before,

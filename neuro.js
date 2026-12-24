@@ -468,28 +468,31 @@ function neuroHeroPlay(hero) {
 
 /* ---------- hub ---------- */
 
-/* Foundations primer — the philosophy on-ramp for absolute beginners.
-   Static teach page; the science / coding / track cards on the hub route
-   into existing content (subjects, NeuroCode, The Track). */
+/* The opening page: where BCIs come from, what one can read and what it cannot. Its text is
+   `opening` in data/neuro.json and uses the same sections as a lesson. */
 function renderNeuroPrimer() {
   if (typeof stopTimer === 'function') stopTimer();
   neuroRoute(null, null, null, 'primer');
   const root = el('<div></div>');
   root.appendChild(topbar('neuro'));
-  const main = el(`<main class="neuro-page neuro-inner"><section class="neuro-body">
+  const page = NEURO.data?.opening || { title: 'Why BCIs?', lede: '', sections: [], sources: [] },
+    first = neuroPath().steps[0];
+  const sources = page.sources?.length
+    ? `<aside class="nx-lesson-aside"><details class="nx-aside-block nx-sources"><summary>Sources</summary><ul>${page.sources.map(source => `<li><a href="${esc(source.url)}" target="_blank" rel="noopener">${esc(source.title)}</a></li>`).join('')}</ul></details></aside>`
+    : '';
+  const main = el(`<main class="neuro-page neuro-inner nx-bench nx-opening"><section class="neuro-body">
     <button class="backbtn topback" id="neback">&larr; Back to Neuroengineering</button>
-    <span class="neuro-eyebrow">Foundations · Start here</span><h1>What does a BCI connect?</h1>
-    <p>A brain–computer interface uses measured brain activity as an input to a device. This course begins with synthetic signals, simple calculations and the limits of what those calculations establish.</p>
-    <ol><li>Describe the measurement, units and timing.</li><li>Inspect possible contamination.</li><li>Extract a feature with an explicit rule.</li><li>Test how the rule behaves when inputs change.</li><li>Explain what the result supports and what remains uncertain.</li></ol>
-    <p>A threshold crossing is a numerical event. It does not, by itself, identify a neuron or reveal a thought. More complex applications depend on recording methods, training, evaluation and the people who will use the system.</p>
-    <p>The four modules follow this workflow, from raw samples to a closed-loop toy BCI.</p>
-    <button class="btn btn-solid" id="primer-next">Start the first foundation unit</button>
-    <p><a href="https://pubmed.ncbi.nlm.nih.gov/26133797/" target="_blank" rel="noopener">Source: threshold crossings, single units and field signals</a></p>
+    <span class="neuro-eyebrow">Start here &middot; Nothing to know yet</span>
+    <h1 class="neuro-h1">${esc(page.title)}</h1>
+    <p class="neuro-unit-sub">${esc(page.lede)}</p>
+    <div class="nx-lesson-grid"><div class="nx-lesson-main">${neuroIdeaMarkup(page)}
+      <div class="neuro-cta"><button class="btn btn-solid neuro-btn" id="primer-next">Start Unit 1: ${esc(first.title)}</button></div></div>${sources}</div>
     ${neuroAboutLine()}
   </section></main>`);
+  neuroMountLive(main);
   neuroBindLinks(main);
   main.querySelector('#neback').onclick = () => renderNeuroEngineering();
-  main.querySelector('#primer-next').onclick = () => renderNeuroUnit(neuroPath().steps[0].id);
+  main.querySelector('#primer-next').onclick = () => renderNeuroUnit(first.id);
   root.appendChild(main);
   setView(root);
 }
@@ -656,7 +659,7 @@ async function renderNeuroEngineering(options = {}) {
       <div class="neuro-section neuro-foundations" data-reveal>
         <h2 class="neuro-section-label">Start here &middot; no prerequisites</h2>
         <div class="neuro-lablinks neuro-foundations-row">
-          <button class="neuro-lablink" id="nf-why"><b>01</b><strong>Why BCIs?</strong><span>Scope and evidence</span></button>
+          <button class="neuro-lablink" id="nf-why"><b>01</b><strong>Why BCIs?</strong><span>The idea and its limits</span></button>
           <button class="neuro-lablink" id="nf-sci"><b>02</b><strong>The science</strong><span>Neurons &rarr; signals</span></button>
           <button class="neuro-lablink" id="nf-code"><b>03</b><strong>Never coded?</strong><span>Python from zero</span></button>
           <button class="neuro-lablink" id="nf-track"><b>04</b><strong>The Track</strong><span>Build the BCI</span></button>
@@ -755,9 +758,7 @@ async function renderNeuroEngineering(options = {}) {
       button.disabled = false;
     }
   });
-  main
-    .querySelector('#nf-sci')
-    ?.addEventListener('click', () => renderNeuroTopic('ns-action-potential', { fromUnit: null }));
+  main.querySelector('#nf-sci')?.addEventListener('click', () => renderNeuroModule(neuroModules()[0].id));
   main.querySelector('#nf-code')?.addEventListener('click', renderNeuroPython);
   main.querySelector('#nf-track')?.addEventListener('click', () => {
     const track = main.querySelector('#ne-track');
@@ -1412,6 +1413,7 @@ function renderNeuroTopic(topicId, opts = {}) {
       <div class="neuro-block"><span class="label">Explanation</span><p class="neuro-prose">${esc(t.explanation)}</p></div>
       <div class="neuro-block"><span class="label">Clinical relevance</span><p class="neuro-prose">${esc(t.clinicalRelevance)}</p></div>
       ${t.vocabulary?.length ? `<div class="neuro-block"><span class="label">Vocabulary</span><div class="neuro-vocab">${t.vocabulary.map(v => `<div class="neuro-vterm"><span class="k">${esc(v.term)}</span><span>${esc(v.definition)}</span></div>`).join('')}</div></div>` : ''}
+      ${t.sources?.length ? `<details class="nx-sources"><summary>Sources</summary><ul>${t.sources.map(source => `<li><a href="${esc(source.url)}" target="_blank" rel="noopener">${esc(source.title)}</a></li>`).join('')}</ul></details>` : ''}
       <div class="neuro-actions">
         <button class="btn btn-solid neuro-btn" id="ne-atlas">Socratic study</button>
         <button class="btn neuro-btn" id="ne-quiz">Quiz &middot; ${t.quizQuestions?.length || 0}</button>
@@ -1921,6 +1923,20 @@ function neuroValidFigure(fig) {
         (Array.isArray(fig.areas) &&
           fig.areas.every(area => typeof area === 'string' && /^[MLCHVZ\d .-]+$/i.test(area))))
     );
+  if (fig.kind === 'flow')
+    return (
+      Array.isArray(fig.steps) &&
+      fig.steps.length > 1 &&
+      fig.steps.length <= 7 &&
+      fig.steps.every(step => [step?.name, step?.text].every(value => typeof value === 'string' && !!value.trim()))
+    );
+  if (fig.kind === 'live')
+    return (
+      typeof fig.id === 'string' &&
+      /^[a-z0-9-]+$/.test(fig.id) &&
+      typeof neuroBenchValid === 'function' &&
+      neuroBenchValid(fig.instrument, fig) === true
+    );
   if (fig.kind === 'events')
     return (
       finite(fig.durationS) &&
@@ -2094,8 +2110,29 @@ function neuroPictureMarkup(fig) {
     <ol class="nx-pic-key">${fig.marks.map(mark => `<li>${esc(mark.label)}</li>`).join('')}</ol>
     <p>${esc(fig.description)}</p><p class="nx-pic-credit">${esc(fig.credit)}</p></figure>`;
 }
+// A chain of named steps, left to right on a wide page and top to bottom on a phone.
+function neuroFlowMarkup(fig) {
+  return `<figure class="neuro-series nx-flow"><figcaption><b>${esc(fig.title)}</b></figcaption>
+    <ol class="nx-flow-steps${fig.loop ? ' is-loop' : ''}">${fig.steps.map(step => `<li><b>${esc(step.name)}</b><span>${esc(step.text)}</span></li>`).join('')}</ol>
+    ${fig.loop ? `<p class="nx-flow-back">Then back to the first step: ${esc(fig.steps[0].name)}.</p>` : ''}<p>${esc(fig.description)}</p></figure>`;
+}
+/* An instrument inside a lesson. The markup leaves a place for it; neuroMountLive wires it up once the
+   lesson is on the page. */
+const NEURO_LIVE = new Map();
+function neuroLiveMarkup(fig) {
+  NEURO_LIVE.set(fig.id, fig);
+  return `<div class="nx-live-figure" data-live="${esc(fig.id)}">${neuroBenchMarkup(fig, fig.instrument, !!fig.instrument.goal)}<p>${esc(fig.description)}</p></div>`;
+}
+function neuroMountLive(root) {
+  root.querySelectorAll('[data-live]').forEach(host => {
+    const fig = NEURO_LIVE.get(host.dataset.live);
+    if (fig) neuroBenchMount(host, fig, fig.instrument, !!fig.instrument.goal);
+  });
+}
 function neuroFigureMarkup(fig) {
   if (!neuroValidFigure(fig)) return '';
+  if (fig.kind === 'flow') return neuroFlowMarkup(fig);
+  if (fig.kind === 'live') return neuroLiveMarkup(fig);
   if (fig.kind === 'picture') return neuroPictureMarkup(fig);
   if (fig.kind === 'series') return neuroSeriesMarkup(fig);
   if (fig.kind === 'bars') return neuroBarsMarkup(fig);
@@ -3316,6 +3353,12 @@ function neuroTableMarkup(table) {
     .join('')}</tbody></table></div>`;
 }
 // The teaching part of a lesson: short titled sections where the unit has them, one block where it does not.
+// Newer units explain every key term. Older saved copies only list them.
+function neuroTermsMarkup(terms) {
+  return terms.every(item => typeof item === 'string')
+    ? `<p class="neuro-terms">${terms.map(term => `<span>${esc(term)}</span>`).join('')}</p>`
+    : `<dl class="nx-terms">${terms.map(item => `<dt>${esc(item.term || item)}</dt><dd>${esc(item.meaning || '')}</dd>`).join('')}</dl>`;
+}
 function neuroIdeaMarkup(unit) {
   if (!Array.isArray(unit.sections) || !unit.sections.length)
     return `<section class="nx-sec"><h2>The idea</h2>${neuroParas(unit.shortLesson)}</section>`;
@@ -3513,7 +3556,7 @@ function neuroUnitAppend(focus) {
     const newer = !!peek && neuroUnitRewritten(record),
       unit = newer ? neuroUnitLesson(step.order) : record.content.unit;
     const terms = unit?.keyTerms?.length
-      ? `<div class="nx-aside-block"><span class="nx-aside-label">Key terms</span><p class="neuro-terms">${unit.keyTerms.map(term => `<span>${esc(term)}</span>`).join('')}</p></div>`
+      ? `<div class="nx-aside-block"><span class="nx-aside-label">Key terms</span>${neuroTermsMarkup(unit.keyTerms)}</div>`
       : '';
     const deeper = topic
       ? `<div class="neuro-deeper nx-aside-block"><span class="label nx-aside-label">Go deeper</span><button class="neuro-deeper-link" type="button" id="neuro-unit-topic">${esc(topic.title)} <span>Reference lesson &middot; vocabulary &middot; ${topic.quizQuestions?.length || 0}-question quiz &middot; Socratic study</span></button></div>`
@@ -3550,6 +3593,7 @@ function neuroUnitAppend(focus) {
   node
     .querySelector('#neuro-unit-topic')
     ?.addEventListener('click', () => renderNeuroTopic(step.topicId, { fromUnit: step.id }));
+  neuroMountLive(node);
   show(node);
 }
 // What finishing this unit opened: a project, the module's checkpoint, or both.
