@@ -678,7 +678,9 @@ function neuroBenchDecoder(spec, sim) {
   const edge = (index, pick) => pick(...trials.map(trial => trial[index]));
   const x = [edge(0, Math.min) - 2, edge(0, Math.max) + 2],
     y = [edge(1, Math.min) - 2, edge(1, Math.max) + 2],
-    hold = x[0] + 1;
+    // The handle keeps one place on the first axis: where the line starts out at half the height.
+    middle = w0 ? -((w1 * (y[0] + y[1])) / 2 + spec.bias.value) / w0 : (x[0] + x[1]) / 2,
+    hold = Math.min(x[1] - 1, Math.max(x[0] + 1, middle));
   // The boundary is where the score is 0: f1 = -(w0 × f0 + bias) / w1.
   const cut = (f0, bias) => -(w0 * f0 + bias) / w1;
   const name = i => `${i} s [${trials[i][0]}, ${trials[i][1]}]`;
@@ -1603,14 +1605,15 @@ function neuroBenchMet(facts, goal) {
   });
 }
 // Everything on the instrument that depends on the current settings.
-function neuroBenchView(tool, state, geom, full) {
+function neuroBenchView(tool, state, geom, full, moving = false) {
   const spec = tool.spec,
     result = tool.compute(state),
     controls = tool.controls(full),
     drawn = tool.draw(state, result, geom, full),
     read = tool.read(state, result, full),
     table = tool.table(state, result, full);
-  if (full && spec.goal && neuroBenchMet(tool.facts(state, result), spec.goal)) state.done = true;
+  // A slider that sweeps across the answer has not found it, so a task counts once the control rests.
+  if (full && !moving && spec.goal && neuroBenchMet(tool.facts(state, result), spec.goal)) state.done = true;
   const done = full && !!spec.goal && !!state.done;
   return {
     grip: drawn.grip,
@@ -1695,8 +1698,8 @@ function neuroBenchMount(root, sim, spec, full) {
     grip = null,
     timer = 0,
     news = '';
-  const paint = announce => {
-    const view = neuroBenchView(tool, state, geom, full);
+  const paint = (announce, moving = false) => {
+    const view = neuroBenchView(tool, state, geom, full, moving);
     grip = view.grip;
     plot.querySelector('svg')?.remove();
     plot.insertAdjacentHTML('afterbegin', view.svg);
@@ -1729,20 +1732,22 @@ function neuroBenchMount(root, sim, spec, full) {
     won.innerHTML = view.won;
     reset.disabled = view.atStart;
     hand?.sync();
-    if (!announce) return;
+    if (!announce) return view;
     clearTimeout(timer);
     // One sentence for screen readers once the reader pauses, with the task result when it is new.
     timer = setTimeout(() => {
-      find('[data-bench-say]').textContent = view.say + news;
+      const { say } = moving ? paint(false) : view;
+      find('[data-bench-say]').textContent = say + news;
       news = '';
     }, 600);
+    return view;
   };
   const set = (key, value) => {
     const control = controls.find(item => item.key === key);
     const next = control.toggle ? (value ? 1 : 0) : neuroBenchSnap(Number(value), control);
     if (!Number.isFinite(next) || next === state[key]) return;
     state[key] = next;
-    paint(true);
+    paint(true, !control.toggle);
   };
   for (const control of controls)
     find(`[data-bench-control="${control.key}"]`).addEventListener('input', event =>

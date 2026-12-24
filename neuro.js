@@ -2100,6 +2100,7 @@ function neuroValidFigure(fig) {
     return (
       finite(fig.durationS) &&
       fig.durationS > 0 &&
+      (fig.markS == null || (finite(fig.markS) && fig.markS > 0 && fig.markS < fig.durationS)) &&
       Array.isArray(fig.rows) &&
       fig.rows.length > 0 &&
       fig.rows.length <= 6 &&
@@ -2243,6 +2244,7 @@ function neuroEventsMarkup(fig) {
       .join('');
     return `<svg viewBox="0 0 ${W} ${height}" role="img" aria-label="${esc(fig.title)}: event times over ${neuroNumber(fig.durationS)} seconds">
       <title>${esc(fig.title)}</title><desc>${esc(fig.description)} Exact values follow in a table.</desc>
+      ${fig.markS ? `<path class="neuro-fig-grid" d="M${x(fig.markS)} ${top - 6}V${bottom}" fill="none"/><text class="neuro-fig-text" x="${x(fig.markS)}" y="${bottom + 16}" text-anchor="middle" fill="currentColor" font-size="13">${neuroNumber(fig.markS)}</text>` : ''}
       ${rows}<path class="neuro-fig-axis" d="M${from} ${bottom}H${from + wide}" stroke="currentColor" fill="none"/>
       <g class="neuro-fig-text" fill="currentColor" font-size="13"><text x="${from}" y="${bottom + 16}">0</text><text x="${from + wide}" y="${bottom + 16}" text-anchor="end">${neuroNumber(fig.durationS)}</text><text x="${from + wide / 2}" y="${bottom + 34}" text-anchor="middle">Time (s)</text></g></svg>`;
   };
@@ -2679,7 +2681,7 @@ function mountNeuroCodeSandbox(lesson, codeId, opts, shell) {
         <p class="nx-status" data-py-status role="status">${esc(last?.message || 'Draft saved in this browser.')}</p></div>
     </div>
     <div class="nx-win nx-out-win"${reflection ? ' hidden' : ''}><div class="nx-win-bar"><span class="nx-win-tab">output</span></div><pre class="neuro-code" data-term-log>${esc(last?.stdout || '')}${last?.stderr ? '\n' + esc(last.stderr) : ''}</pre></div>
-    <p class="nx-fine nx-how">${lesson.checks ? 'Check runs your function on several input cases. The example printout alone cannot pass.' : reflection ? 'Compare your response with the model; written explanations are not automatically graded.' : 'This draft exercise compares only the example output. It has no tests of other inputs yet.'}</p>
+    <p class="nx-fine nx-how">${lesson.checks ? `Check runs your function on several input cases. The example printout alone cannot pass.${lesson.checks.preserveArgs ? ' Leave the input as it is.' : ''}` : reflection ? 'Compare your response with the model; written explanations are not automatically graded.' : 'This draft exercise compares only the example output. It has no tests of other inputs yet.'}</p>
     <div data-check-results></div><div data-extra></div>
     ${lesson.checks ? '<div class="neuro-sandbox-actions nx-work-links"><button class="btn" data-trace-code>Trace without Python</button><button class="btn" data-export-code>Download current code</button></div><div data-manual-trace></div>' : ''}
     <p class="nx-fine" data-gate>${opts.requirePass ? 'Finish this exercise to continue. Results and help used remain in your saved work.' : 'Checks describe only this exercise.'}</p>

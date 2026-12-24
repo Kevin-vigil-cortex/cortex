@@ -577,6 +577,8 @@ function screen(path, seed, manualFrames) {
   };
 }
 const answer = (page, index) => page.find(`[data-sim-choice="${index}"]`).click();
+// A task counts once the slider has rested for a moment.
+const rest = () => new Promise(resolve => setTimeout(resolve, 750));
 
 (async () => {
   // Standalone lab: explore, answer, then the task.
@@ -652,6 +654,11 @@ const answer = (page, index) => page.find(`[data-sim-choice="${index}"]`).click(
   assert.ok(!cost.find('[data-bench-task]').classList.contains('is-done'));
   cost.slide('missCost', 27);
   assert.equal(cost.find('.nx-live-costs li.is-low b').textContent, 'A');
+  cost.slide('missCost', 5);
+  await rest();
+  assert.ok(!cost.find('[data-bench-task]').classList.contains('is-done'), 'Sweeping across the answer is not enough');
+  cost.slide('missCost', 27);
+  await rest();
   assert.ok(cost.find('[data-bench-task]').classList.contains('is-done'));
   assert.match(
     cost.find('[data-bench-won]').textContent,
@@ -742,6 +749,7 @@ const answer = (page, index) => page.find(`[data-sim-choice="${index}"]`).click(
   assert.equal(gated.reading('Output'), '[3, 3, 3]');
   gated.slide('width', 5);
   assert.equal(gated.reading('Output'), '[1.8]');
+  await rest();
   assert.ok(gated.find('[data-bench-task]').classList.contains('is-done'));
   const pad = gated.find('[data-bench-control="pad"]');
   pad.checked = true;
@@ -805,14 +813,14 @@ const answer = (page, index) => page.find(`[data-sim-choice="${index}"]`).click(
   spoken.slide('margin', 0.2);
   spoken.slide('margin', 0);
   assert.equal(spoken.find('[data-bench-say]').textContent, '', 'Nothing is announced mid-drag');
-  await new Promise(resolve => setTimeout(resolve, 750));
+  await rest();
   assert.equal(
     spoken.find('[data-bench-say]').textContent,
     'Abstain margin within 0 of the threshold. Windows acted on: 11 of 12. Windows held: 1. Longest hold: 0.25 s. Direction changes: 4. Task done. ' +
       lab('sim-bci-abstain-hold').instrument.done
   );
   spoken.slide('margin', 0.1);
-  await new Promise(resolve => setTimeout(resolve, 750));
+  await rest();
   assert.ok(!spoken.find('[data-bench-say]').textContent.includes('Task done'), 'The result is announced once');
   assert.deepEqual(spoken.errors, []);
 
