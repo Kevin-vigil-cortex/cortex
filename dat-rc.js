@@ -481,7 +481,7 @@
     // The track's standard notice shape (dat.js datNotBuilt) with copy that is true of this
     // module: the runner shipped, the passages have not been written yet.
     const main = el(`<main class="panel dat-notice dat-rc-empty">
-      <span class="label">DAT &middot; ${esc(CortexAcademy.status(datTrack()))}</span>
+      <span class="label">DAT${datStatus(' &middot; ')}</span>
       <h1>The reading passages are not written yet.</h1>
       <p class="sub">Reading Comprehension sets open here as soon as the passages land. Nothing you saved has changed.</p>
       <div class="endbtns">${backLink()}</div>

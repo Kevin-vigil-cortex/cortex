@@ -66,19 +66,19 @@
    "sha256": "3a9487241d65e0bab222a0bbbe5e7d0686b08bc32d37939ce2dc862829579477"
   },
   "mcat": {
-   "file": "og/mcat-1.jpg",
+   "file": "og/mcat-2.jpg",
    "alt": "Cortex Medical Academy, MCAT preparation: 45 lessons, 263 practice questions, 504 flashcards and 69 CARS and science passages.",
-   "sha256": "9f2936bee40effcaaa438207067dab1c8aa3feb0e7e28c0f4df746b3ef33d463"
+   "sha256": "95141dca250f461076e634c7301b59fbe3f335985fcd6844fc715b0e2ee33f65"
   },
   "dat": {
-   "file": "og/dat-1.jpg",
+   "file": "og/dat-2.jpg",
    "alt": "Cortex Medical Academy, DAT preparation: 216 practice items across 6 test sections.",
-   "sha256": "a59ec5a42fc52b154c6e095c065108ec56b4c207e3f3dd4aae1e99bf22377178"
+   "sha256": "7a29db0d4ce5be674fd628ae7c6f2a76be1dd21e178fb037b539fcb3eb8667d1"
   },
   "clinical": {
-   "file": "og/clinical-2.jpg",
+   "file": "og/clinical-3.jpg",
    "alt": "Cortex Medical Academy, Clinical Scenarios. Start your shift: meet a patient, make the calls and see what happens to them. Shift rotations and a case bank of 2,600+ across 26 specialties.",
-   "sha256": "ff183f911adfb352228a7f511ecf5c86eb3a9e5ca7766c0edaeb97e8973d4a0e"
+   "sha256": "cc6c16092c9605a6fb8b39b8a048933877ba338403985e667af1e0674a7c2437"
   },
   "neuro": {
    "file": "og/neuro-1.jpg",

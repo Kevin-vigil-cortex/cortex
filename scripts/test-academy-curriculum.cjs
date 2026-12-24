@@ -102,6 +102,8 @@ test('return destinations reject redirects and preserve valid original progress 
   assert.equal(Core.contextKey('/practice?view=shift&run=private-run'), '');
   assert.equal(Core.contextKey('/mcat?view=coach&unit=protein-structure'), '');
   assert.equal(Core.contextKey('/medicine?tool=ecg&mode=drill&record=run'), '');
+  // The starting check is not a lesson, so it has no related lessons.
+  for (const page of ['/mcat', '/dat']) assert.equal(Core.contextKey(page + '?view=course&unit=starting-check'), '');
 });
 test('retrieval requires opt-in, preserves first writing and freezes content through a new revision', () => {
   const state = Core.emptyState(),

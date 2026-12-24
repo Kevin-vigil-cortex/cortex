@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101418">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect fill='%23101418' width='48' height='48' rx='9'/%3E%3Cpath d='M39 11a20 20 0 1 0 0 26' fill='none' stroke='%23f7f5ed' stroke-width='5.5'/%3E%3Cpath d='M25 15v18m-9-9h18' stroke='%2378e3cd' stroke-width='5'/%3E%3C/svg%3E">
+  <meta name="description" content="Find help with Quick review, course progress and offline study. You can also report a problem or suggest a correction.">
+  <title>iPhone support · Cortex Medical Academy for iPhone</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f7f5ed;
+      --text: #bcc7ca;
+      --mint: #78e3cd;
+      --border: #30393c;
+      --paper: #101418;
+    }
+    * { box-sizing: border-box }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--text);
+      font: 1.0625rem/1.58 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-text-size-adjust: 100%;
+      overflow-wrap: anywhere;
+    }
+    main, header, footer { width: min(100% - 3rem, 47rem); margin-inline: auto }
+    a { color: var(--mint); text-underline-offset: .2em; text-decoration-thickness: .07em }
+    a:focus-visible, summary:focus-visible { outline: 3px solid var(--mint); outline-offset: 4px; border-radius: .25rem }
+    header, nav, .brand, footer { display: flex; align-items: center; flex-wrap: wrap }
+    header, footer { justify-content: space-between; gap: .4rem 1rem; font-size: .9375rem }
+    header { border-bottom: 1px solid var(--border); padding: 1.15rem 0 }
+    .brand { color: var(--ink); gap: .7rem; line-height: 1.15; font-size: .875rem; font-weight: 550 }
+    .brand svg { display: block; width: 2.1rem; height: 2.1rem; flex-shrink: 0 }
+    .brand strong { display: block; letter-spacing: .16em; font-size: .98rem; font-weight: 700 }
+    .brand span { display: block; margin-top: .16rem; color: var(--text) }
+    nav { column-gap: 1.3rem }
+    nav a, footer a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none }
+    nav a { color: var(--text); font-weight: 550 }
+    nav a[aria-current] { color: var(--mint); text-decoration: underline; text-underline-offset: .48em }
+    a:hover { color: var(--ink) }
+    .eyebrow { margin: clamp(2.4rem, 6vw, 4rem) 0 .8rem; color: var(--mint); font-size: .77rem; font-weight: 650; letter-spacing: .14em; text-transform: uppercase }
+    h1, h2, summary, strong { color: var(--ink) }
+    h1 { font: 400 clamp(2.7rem, 7vw, 4.2rem)/1.04 Georgia, serif; letter-spacing: -.03em; margin: 0 0 1.05rem; text-wrap: balance }
+    .intro { margin: 0; font-size: clamp(1.13rem, 2.5vw, 1.3rem); max-width: 35em; line-height: 1.45 }
+    h2 { margin: 0 0 .6rem; line-height: 1.25; font-size: 1.35rem; letter-spacing: -.02em }
+    p { margin: .65rem 0 0 }
+    section { margin-top: 1.7rem }
+    .contact { padding: clamp(1.15rem,4vw,1.65rem); margin-top: 2rem; border-radius: 1.2rem; background: linear-gradient(125deg, #19332f, #192326); border: 1px solid #2d4c48 }
+    .contact a { font-weight: 600; display: inline-block; margin-top: .8rem; padding-bottom: .25rem; max-width: 100% }
+    .faq { margin-top: 2.3rem }
+    .faq h2 { margin-bottom: 1rem }
+    details { border-top: 1px solid var(--border) }
+    details:last-child { border-bottom: 1px solid var(--border) }
+    summary { display: flex; gap: 1.5rem; align-items: center; justify-content: space-between; list-style: none; cursor: pointer; font-weight: 600; line-height: 1.38; padding-block: 1.1rem }
+    summary::-webkit-details-marker { display: none }
+    summary::after { content: ""; width: .55rem; height: .55rem; border-right: 2px solid var(--mint); border-bottom: 2px solid var(--mint); transform: rotate(45deg); margin: -.26rem .38rem 0 0; flex-shrink: 0 }
+    details[open] summary::after { transform: rotate(225deg); margin-top: .26rem }
+    details p { margin-top: -.22rem; padding: 0 1rem 1.3rem 0 }
+    .notice { margin-top: 2rem; font-size: 1rem }
+    footer { border-top: 1px solid var(--border); margin-top: 2.4rem; padding: 1rem 0 2.5rem }
+    @media (max-width: 32rem) {
+      main, header, footer { width: calc(100% - 2.5rem) }
+      header { padding: 1.2rem 0 .25rem }
+      nav { width: 100%; column-gap: 1.55rem }
+      .eyebrow { margin-top: 1.9rem }
+      .contact { margin-top: 1.55rem }
+      footer { flex-direction: column; align-items: flex-start; gap: .2rem }
+    }
+    @media (max-width: 22rem) {
+      .contact { padding: 1rem }
+      .contact a { font-size: .96rem }
+    }
+    @media print {
+      :root { --paper: white; --border: #888; --ink: black; --text: #222; --mint: #155148; color-scheme: light }
+      .contact { background: none }
+      nav { display: none }
+      section, details { break-inside: avoid }
+      details > p { display: block }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+        <path d="M39 11a20 20 0 1 0 0 26" fill="none" stroke="currentColor" stroke-width="5.5"/>
+        <path d="M25 15v18m-9-9h18" stroke="var(--mint)" stroke-width="5"/>
+      </svg>
+      <div><strong>CORTEX</strong><span>Medical Academy</span></div>
+    </div>
+    <nav aria-label="iPhone help">
+      <a href="iphone-support.html" aria-current="page">Support</a>
+      <a href="iphone-privacy.html">Privacy</a>
+    </nav>
+  </header>
+  <main>
+    <p class="eyebrow">iPhone edition · Version 1.0</p>
+    <h1>iPhone support</h1>
+    <p class="intro">Find help with Quick review, course progress and offline study. You can also report a problem or suggest a correction.</p>
+    <section class="contact" aria-labelledby="contact">
+      <h2 id="contact">Email support</h2>
+      <p>Include your iPhone model, iOS version, the course or card you were using and what happened. Please leave out patient information and private details.</p>
+      <p>Google hosts our inbox. An OpenAI assistant helps us read messages and draft replies. You choose what to send in your email app.</p>
+      <a href="mailto:kevin@cortexmedical.academy">kevin@<wbr>cortexmedical.academy</a>
+    </section>
+    <section class="faq" aria-labelledby="faq">
+      <h2 id="faq">Common questions</h2>
+      <details>
+        <summary>What can I study for free?</summary>
+        <p>MCAT and DAT prep, Quick review and Random questions are free and unlimited. Choose <strong>Questions</strong> for a mixed set or filter by exam. You can check each answer and read its explanation.</p>
+        <p>Saving your progress on this iPhone is free. Cortex remembers your course work, your flashcard progress and the Random question you left unfinished. Open <strong>Progress</strong> to resume an unfinished review or question.</p>
+      </details>
+      <details>
+        <summary>How do Plus and Full Access differ?</summary>
+        <p><strong>Plus</strong> costs $4.99 a month in the U.S. It adds performance metrics and analytics, flashcard bookmarks, study tools, course backups, Clinical Scenarios and Histology Lab.</p>
+        <p><strong>Full Access</strong> costs $7.99 a month in the U.S. It includes everything in Plus and the Neuroengineering course.</p>
+        <p>Choose one plan. The App Store shows your local price before you confirm. Your subscription renews monthly until you cancel. To move from Plus to Full Access, open the information button on Study and choose <strong>Upgrade to Full Access</strong>.</p>
+      </details>
+      <details>
+        <summary>How do I restore or cancel a subscription?</summary>
+        <p>Sign in with the Apple Account you used to subscribe. Open the information button on Study and tap <strong>Restore Purchases</strong>. To change or cancel your plan, use <strong>Manage subscription</strong> or visit <a href="https://apps.apple.com/account/subscriptions">Apple subscriptions</a>. Cancel at least 24 hours before your plan renews to avoid the next charge. Deleting the app does not cancel a subscription.</p>
+        <p>Restoring a purchase checks your plan. It cannot retrieve study records from another phone. If your plan ends, you can keep using the free courses, answering questions and saving progress. Your earlier work stays on this iPhone. Paid features require the corresponding plan.</p>
+      </details>
+      <details>
+        <summary>How do I review flashcards?</summary>
+        <p>Choose <strong>MCAT</strong> or <strong>DAT</strong> on Study and start Quick review. Try answering before you tap <strong>Show answer</strong>. Choose <strong>Got it</strong> to mark the card as known or <strong>Again</strong> to retry it. Both choices save for free. To bookmark a card for your own collection, choose Plus or Full Access.</p>
+      </details>
+      <details>
+        <summary>Why are my progress counts different?</summary>
+        <p>With Plus or Full Access, <strong>Progress</strong> shows flashcard and question statistics by exam. Random question accuracy counts answers given while a paid plan is active. Each course keeps separate records. The iPhone app does not sync with the Cortex website or other devices.</p>
+      </details>
+      <details>
+        <summary>What works offline?</summary>
+        <p>The app includes flashcards and course materials for offline study. Connect to check the subscription price, subscribe, restore purchases, open external resources or send email.</p>
+      </details>
+      <details>
+        <summary>Can I run Python exercises?</summary>
+        <p>Use the <a href="https://cortexmedical.academy/neuro">Neuroengineering course on the Cortex website</a> to run Python. The iPhone app does not execute Python code. Your work in the app does not transfer to the website automatically.</p>
+      </details>
+      <details>
+        <summary>How do I save a file from a course?</summary>
+        <p>With Plus or Full Access, leave the course, open the <strong>Progress</strong> tab and choose <strong>Course backups</strong> under Study tools to export course records. When an activity offers an export, choose <strong>Save to Files</strong> or a destination app in the iPhone share sheet. Review the contents before sharing. Exported files are separate copies of your work.</p>
+        <p>Course backups exclude Quick review, Random questions and your MCAT study reflections. To save your reflections, open <strong>Progress</strong> inside the MCAT course, scroll down to <strong>My study reflections</strong> and choose it. Then tap <strong>Download my reflections</strong>.</p>
+      </details>
+      <details>
+        <summary>What if a course won’t open?</summary>
+        <p>Go back to Study and reopen the course. If it still won’t load, close and reopen Cortex. Email support if the problem continues. <strong>Deleting the app erases your local progress.</strong></p>
+      </details>
+      <details>
+        <summary>How do I start my flashcards over?</summary>
+        <p>On Study, tap the information button to open <strong>About Cortex</strong>. Choose <strong>Reset flashcards</strong>. This clears Quick review progress and saved cards for both exams. Course work stays intact.</p>
+      </details>
+      <details>
+        <summary>How do I report a possible error?</summary>
+        <p>Email the course and lesson name, a short excerpt and the correction you suggest. For a flashcard, include the exam and the first few words of the question. A reference is helpful if you have one.</p>
+      </details>
+    </section>
+    <p class="notice"><strong>For study only.</strong> All clinical cases are simulated. Independent subject review is pending. Never use Cortex to guide patient care.</p>
+  </main>
+  <footer>
+    <span>Cortex Medical Academy</span>
+    <a href="iphone-privacy.html">Privacy policy <span aria-hidden="true">&nbsp;→</span></a>
+  </footer>
+</body>
+</html>

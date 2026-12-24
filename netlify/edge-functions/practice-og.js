@@ -7,7 +7,7 @@ const OG = {
   title: 'Clinical Scenarios — Cortex Medical Academy',
   description:
     'Start your shift: meet a patient, make the calls, and see what happens to them. Shift rotations and a case bank across 26 specialties. Free.',
-  image: 'https://cortexmedical.academy/og/clinical-2.jpg',
+  image: 'https://cortexmedical.academy/og/clinical-3.jpg',
   imageAlt:
     'Cortex Medical Academy, Clinical Scenarios. Start your shift: meet a patient, make the calls and see what happens to them. Shift rotations and a case bank of 2,600+ across 26 specialties.',
   url: 'https://cortexmedical.academy/practice',

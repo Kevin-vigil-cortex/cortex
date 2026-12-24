@@ -117,6 +117,22 @@ test('"Stay with this lesson" does not send the learner back with a return link 
   assert.equal(h.w.location.pathname, '/academy');
   h.close();
 });
+test('lesson cards name the status of a closed course and leave no loose separator for an open one', async () => {
+  const h = dom('http://localhost/academy?view=curriculum');
+  h.w.CortexAcademy.status = track => (track.id === 'practice' ? 'Under construction' : '');
+  h.run('academy-connect.js');
+  await h.w.AcademyConnect.render();
+  await new Promise(r => setImmediate(r));
+  const lines = h.all('article.academy-course > .connect-meta:first-child').map(p => p.textContent.trim());
+  assert.ok(
+    lines.some(line => line.endsWith('· Under construction')) && lines.some(line => line.endsWith('Author revised'))
+  );
+  assert.deepEqual(
+    lines.filter(line => line.endsWith('·')),
+    []
+  );
+  h.close();
+});
 test('catalog view links stay inside the app instead of reloading the document', () => {
   const h = dom('http://localhost/academy');
   h.run('academy.js');

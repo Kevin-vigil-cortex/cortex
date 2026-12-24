@@ -171,7 +171,8 @@ test('a shuffle draws from every rotation, new patients first, and never repeats
   const h = harness();
   await h.entry();
   const drawn = new Set();
-  for (let i = 0; i < 600; i++) drawn.add(h.w.testShift.shufflePick().caseId);
+  // 600 random draws missed one of the 87 patients in 8% of runs; 2,000 practically never do.
+  for (let i = 0; i < 2000; i++) drawn.add(h.w.testShift.shufflePick().caseId);
   assert.equal(drawn.size, everyPatient.length, 'Every patient in every rotation can be drawn');
   const last = everyPatient.at(-1);
   h.w.testShift.setSession(null, seen(everyPatient.slice(0, -1).map(entry => entry.caseId)));

@@ -10,17 +10,646 @@
       "bio-cell"
     ]
   },
-  "authoredOn": "2026-09-16",
+  "authoredOn": "2026-12-23",
   "author": "coding agent (Claude), original text",
-  "status": "Empty fragment: chapter metadata only; units arrive with content session C2.",
+  "status": "Complete: four lessons.",
   "reviewStatus": "Local authored-content check only; independent subject review pending.",
-  "sourceCheckedOn": "2026-09-16",
+  "sourceCheckedOn": "2026-12-23",
   "contentNote": "Original Cortex lesson text and questions. The ADA DAT outline is the alignment target only; no ADA, prep-company or forum material is reproduced.",
   "sources": [
     {
       "title": "OpenStax Biology 2e",
       "url": "https://openstax.org/books/biology-2e"
+    },
+    {
+      "title": "OpenStax Biology 2e · How Neurons Communicate",
+      "url": "https://openstax.org/books/biology-2e/pages/35-2-how-neurons-communicate"
+    },
+    {
+      "title": "OpenStax Biology 2e · How Hormones Work",
+      "url": "https://openstax.org/books/biology-2e/pages/37-2-how-hormones-work"
+    },
+    {
+      "title": "OpenStax Biology 2e · Mammalian Heart and Blood Vessels",
+      "url": "https://openstax.org/books/biology-2e/pages/40-3-mammalian-heart-and-blood-vessels"
+    },
+    {
+      "title": "OpenStax Biology 2e · Transport of Gases in Human Bodily Fluids",
+      "url": "https://openstax.org/books/biology-2e/pages/39-4-transport-of-gases-in-human-bodily-fluids"
+    },
+    {
+      "title": "OpenStax Biology 2e · Adaptive Immune Response",
+      "url": "https://openstax.org/books/biology-2e/pages/42-2-adaptive-immune-response"
+    },
+    {
+      "title": "OpenStax Biology 2e · Digestive System Processes",
+      "url": "https://openstax.org/books/biology-2e/pages/34-3-digestive-system-processes"
+    },
+    {
+      "title": "OpenStax Biology 2e · The Kidneys and Osmoregulatory Organs",
+      "url": "https://openstax.org/books/biology-2e/pages/41-2-the-kidneys-and-osmoregulatory-organs"
+    },
+    {
+      "title": "OpenStax Biology 2e · Hormonal Control of Human Reproduction",
+      "url": "https://openstax.org/books/biology-2e/pages/43-4-hormonal-control-of-human-reproduction"
+    },
+    {
+      "title": "OpenStax Biology 2e · Bone",
+      "url": "https://openstax.org/books/biology-2e/pages/38-2-bone"
+    },
+    {
+      "title": "OpenStax Biology 2e · Muscle Contraction and Locomotion",
+      "url": "https://openstax.org/books/biology-2e/pages/38-4-muscle-contraction-and-locomotion"
+    },
+    {
+      "title": "OpenStax Anatomy and Physiology 2e · Layers of the Skin",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin"
     }
   ],
-  "units": []
+  "units": [
+    {
+      "id": "nervous-endocrine",
+      "section": "bio",
+      "chapter": "bio-systems",
+      "categories": [
+        "BIO-3"
+      ],
+      "title": "Nervous, sensory and endocrine systems",
+      "subtitle": "Two ways to send a message: fast and local, or slow and everywhere.",
+      "minutes": 12,
+      "prerequisites": [],
+      "blocks": [
+        {
+          "title": "One action potential, step by step",
+          "text": "A resting neuron is about 70 millivolts more negative inside than outside. The Na+/K+ pump and potassium leaking out keep it that way. If a stimulus brings the membrane to threshold, voltage-gated sodium channels open, sodium rushes in and the inside becomes positive. The sodium channels then close and potassium channels open, so potassium leaves and the membrane returns to rest after a brief dip below it. The signal is all-or-none, so a stronger stimulus causes more action potentials, not bigger ones. Myelin speeds the signal by letting it jump between gaps called nodes of Ranvier. At the axon terminal, calcium enters and causes vesicles to release neurotransmitter, which crosses the synapse and excites or inhibits the next cell."
+        },
+        {
+          "title": "Who does what: divisions, brain and senses",
+          "text": "The central nervous system is the brain and spinal cord. The peripheral nervous system is everything else. Its somatic part controls skeletal muscle, and its autonomic part controls organs. The sympathetic branch prepares the body for action: the heart speeds up, the airways and pupils widen, and digestion slows. The parasympathetic branch does the reverse. In the brain, the cerebrum handles thought and voluntary movement, the cerebellum smooths movement, the medulla runs breathing and heart rate, and the hypothalamus guards temperature, thirst and hunger. In a simple reflex the spinal cord answers before the brain is aware. Senses turn a stimulus into a nerve signal. In the retina, rods detect dim light and cones detect color. In the inner ear, hair cells detect sound in the cochlea and rotation in the semicircular canals."
+        },
+        {
+          "title": "Hormones and feedback",
+          "text": "Hormones travel in the blood, so they reach the whole body, but only cells with the matching receptor respond. They act more slowly than nerves and last longer. Most systems hold steady through negative feedback. The hypothalamus and pituitary signal the thyroid, for example, and the thyroid hormone it makes then turns both of them down. Other pairs push in opposite directions: insulin lowers blood glucose and glucagon raises it; parathyroid hormone raises blood calcium and calcitonin lowers it. The adrenal glands add epinephrine for sudden stress, cortisol for longer stress and aldosterone to keep sodium. Positive feedback is rare and ends with an event. During labor, oxytocin strengthens contractions, and the contractions trigger more oxytocin until birth."
+        }
+      ],
+      "example": {
+        "prompt": "A blood sample shows low thyroid hormone and high TSH. Is the fault in the thyroid or in the pituitary?",
+        "reasoning": "The fault is in the thyroid. Low thyroid hormone removes the brake on the pituitary, so a healthy pituitary releases more TSH, which is what the sample shows. If the pituitary were failing, TSH would be low as well."
+      },
+      "prediction": "Predict what happens to TSH in a person who takes more thyroid hormone than the body needs.",
+      "lab": null,
+      "questions": [
+        {
+          "id": "nervous-endocrine-0",
+          "kind": "diagnostic",
+          "stem": "The thyroid releases too much hormone without being told to. What should happen to TSH from the pituitary?",
+          "options": [
+            "It falls because of negative feedback",
+            "It rises because of positive feedback",
+            "It rises to match the thyroid hormone",
+            "It stays the same because the glands are separate"
+          ],
+          "answer": 0,
+          "explanation": "Thyroid hormone inhibits TSH release, so a high level turns TSH down. TSH drives the thyroid, not the other way around, so it does not rise to match the hormone it controls."
+        },
+        {
+          "id": "nervous-endocrine-1",
+          "kind": "check",
+          "stem": "An axon loses part of its myelin. What happens to the action potentials it carries?",
+          "options": [
+            "They travel faster",
+            "They become larger",
+            "They travel more slowly",
+            "They begin at the axon terminal"
+          ],
+          "answer": 2,
+          "explanation": "Myelin lets the signal jump from node to node, so losing it slows conduction and can block it. The size of an action potential is set by the ion gradients and is all-or-none, so it does not grow to compensate."
+        },
+        {
+          "id": "nervous-endocrine-2",
+          "kind": "check",
+          "stem": "Which event directly triggers the release of neurotransmitter from an axon terminal?",
+          "options": [
+            "Sodium ions leave the terminal",
+            "Calcium ions enter the terminal",
+            "Potassium ions enter the terminal",
+            "Chloride ions leave the terminal"
+          ],
+          "answer": 1,
+          "explanation": "The arriving action potential opens voltage-gated calcium channels, and the calcium that enters makes vesicles fuse with the membrane. Sodium matters earlier: its entry, not its exit, carries the action potential down the axon."
+        },
+        {
+          "id": "nervous-endocrine-later-1",
+          "kind": "delayed",
+          "stem": "Which change is caused by the sympathetic nervous system?",
+          "options": [
+            "Narrower pupils",
+            "Narrower airways",
+            "Faster digestion",
+            "A faster heart rate"
+          ],
+          "answer": 3,
+          "explanation": "Sympathetic activity prepares the body for action by speeding the heart, widening the pupils and airways, and slowing digestion. The other three changes are parasympathetic effects seen at rest."
+        },
+        {
+          "id": "nervous-endocrine-later-2",
+          "kind": "delayed",
+          "stem": "A touch on the skin becomes firmer. How does a sensory neuron signal the greater strength?",
+          "options": [
+            "It fires larger action potentials",
+            "It fires faster-moving action potentials",
+            "It fires action potentials more often",
+            "It fires longer-lasting action potentials"
+          ],
+          "answer": 2,
+          "explanation": "Action potentials are all-or-none, so strength is coded by how often they occur. The size, speed and length of each one are set by the neuron itself and barely change with the stimulus."
+        },
+        {
+          "id": "nervous-endocrine-later-3",
+          "kind": "delayed",
+          "stem": "Blood calcium drops below normal. Which hormone rises to correct it?",
+          "options": [
+            "Parathyroid hormone",
+            "Calcitonin",
+            "Aldosterone",
+            "Glucagon"
+          ],
+          "answer": 0,
+          "explanation": "Parathyroid hormone raises blood calcium by releasing it from bone, saving it in the kidney and increasing absorption in the gut. Calcitonin also acts on calcium, but it lowers the level."
+        }
+      ],
+      "cards": [
+        "sys-nerve-1",
+        "sys-nerve-2",
+        "sys-nerve-3",
+        "sys-nerve-4",
+        "sys-nerve-5",
+        "sys-hormones-1",
+        "sys-hormones-2",
+        "sys-hormones-3"
+      ],
+      "questionIds": [],
+      "passages": [],
+      "repairs": [],
+      "source": {
+        "title": "OpenStax Biology 2e · How Neurons Communicate",
+        "url": "https://openstax.org/books/biology-2e/pages/35-2-how-neurons-communicate"
+      },
+      "placementEligible": true,
+      "skills": [
+        "skill-1",
+        "skill-2"
+      ],
+      "topics": [
+        "Nervous/sensory",
+        "Endocrine"
+      ],
+      "provenance": {
+        "origin": "adapt",
+        "mcatUnit": "endocrine-feedback",
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "circulation-respiration-immunity",
+      "section": "bio",
+      "chapter": "bio-systems",
+      "categories": [
+        "BIO-3"
+      ],
+      "title": "Circulation, gas exchange and immunity",
+      "subtitle": "Trace the blood, trace the gases, then see who defends the route.",
+      "minutes": 12,
+      "prerequisites": [
+        "nervous-endocrine"
+      ],
+      "blocks": [
+        {
+          "title": "Trace the blood",
+          "text": "Blood from the body enters the right atrium, passes to the right ventricle and is pumped through the pulmonary arteries to the lungs. It returns in the pulmonary veins to the left atrium, enters the left ventricle and leaves through the aorta. Arteries are named for direction, away from the heart, and not for oxygen, so the pulmonary artery carries oxygen-poor blood. The sinoatrial node sets the beat. The signal pauses at the atrioventricular node so the ventricles can finish filling. Capillaries are one cell thick, which suits exchange. Blood pressure pushes fluid out of them, and plasma proteins such as albumin draw most of it back by osmosis. Lymphatic vessels collect what is left and return it to the veins, after lymph nodes have filtered it."
+        },
+        {
+          "title": "Trace the gases",
+          "text": "To breathe in, the diaphragm contracts and flattens and the rib cage lifts. The chest gets larger, the pressure in the lungs drops and air flows in. Air passes the trachea, bronchi and bronchioles to the alveoli, where thin walls and a huge surface let gases diffuse. Oxygen moves into the blood and carbon dioxide moves out, each down its own gradient. Hemoglobin picks up oxygen where it is plentiful and releases it where it is scarce. Working tissue is warmer, more acidic and richer in carbon dioxide, and all three make hemoglobin release more oxygen. Most carbon dioxide travels as bicarbonate. Because carbon dioxide forms an acid in water, holding the breath lowers blood pH. The medulla responds mainly to that change, more than to low oxygen."
+        },
+        {
+          "title": "Innate first, adaptive after",
+          "text": "Innate defenses respond quickly and in the same way every time. They include skin, mucus, stomach acid, fever, inflammation and cells such as neutrophils and macrophages that engulf invaders. Adaptive defenses take days the first time, but they are specific and they remember. B cells that recognize an antigen divide into plasma cells, which release antibodies that tag or block invaders outside cells. Helper T cells activate B cells and other defenders. Cytotoxic T cells kill body cells that are already infected. Some B and T cells remain as memory cells, so a second meeting brings a faster and larger response. A vaccine gives that memory without the disease. Antibodies passed from mother to baby protect at once, but they break down over months, and the baby has no memory cells of its own to replace them."
+        }
+      ],
+      "example": {
+        "prompt": "During hard exercise, a leg muscle grows warmer and produces more carbon dioxide. How does this change the oxygen it receives, even if blood flow stays the same?",
+        "reasoning": "Heat, carbon dioxide and the acid it forms all make hemoglobin hold oxygen less tightly, so the oxygen curve shifts to the right. The same blood gives up more of its oxygen as it passes through the muscle, right where it is needed."
+      },
+      "prediction": "Predict what happens to the fluid around tissues when the liver makes too little albumin.",
+      "lab": null,
+      "questions": [
+        {
+          "id": "circulation-respiration-immunity-0",
+          "kind": "diagnostic",
+          "stem": "Which vessel carries oxygen-rich blood toward the heart?",
+          "options": [
+            "Pulmonary artery",
+            "Aorta",
+            "Superior vena cava",
+            "Pulmonary vein"
+          ],
+          "answer": 3,
+          "explanation": "Veins carry blood toward the heart, and the pulmonary veins come from the lungs, so their blood is rich in oxygen. The aorta also carries oxygen-rich blood, but it carries it away from the heart."
+        },
+        {
+          "id": "circulation-respiration-immunity-1",
+          "kind": "check",
+          "stem": "What makes air enter the lungs during a normal breath?",
+          "options": [
+            "The diaphragm relaxes and lung pressure falls",
+            "The diaphragm contracts and lung pressure falls",
+            "The diaphragm contracts and lung pressure rises",
+            "The diaphragm relaxes and lung pressure rises"
+          ],
+          "answer": 1,
+          "explanation": "Contraction flattens the diaphragm and enlarges the chest, which lowers the pressure in the lungs below that of the outside air. When the diaphragm relaxes, the chest gets smaller, the pressure rises and air leaves."
+        },
+        {
+          "id": "circulation-respiration-immunity-2",
+          "kind": "check",
+          "stem": "Which cells kill body cells that are already infected with a virus, after recognizing the viral antigen?",
+          "options": [
+            "Plasma cells",
+            "Helper T cells",
+            "Cytotoxic T cells",
+            "Platelets"
+          ],
+          "answer": 2,
+          "explanation": "Cytotoxic T cells recognize viral antigen displayed on an infected cell and destroy that cell. Plasma cells release antibodies, which act mainly outside cells, and helper T cells direct the response without doing the killing."
+        },
+        {
+          "id": "circulation-respiration-immunity-later-1",
+          "kind": "delayed",
+          "stem": "In what form is most carbon dioxide carried in the blood?",
+          "options": [
+            "Bicarbonate ions",
+            "Dissolved gas",
+            "Bound to hemoglobin",
+            "Bound to albumin"
+          ],
+          "answer": 0,
+          "explanation": "Red blood cells turn carbon dioxide and water into carbonic acid, which splits into hydrogen ions and bicarbonate. Smaller shares are carried on hemoglobin or simply dissolved. Oxygen is the gas carried mostly on hemoglobin."
+        },
+        {
+          "id": "circulation-respiration-immunity-later-2",
+          "kind": "delayed",
+          "stem": "The heartbeat signal pauses briefly at the atrioventricular node. What does this pause allow?",
+          "options": [
+            "The atria fill while they contract",
+            "The lungs load oxygen between beats",
+            "The ventricles fill before they contract",
+            "The aorta empties into the left ventricle"
+          ],
+          "answer": 2,
+          "explanation": "The pause lets the atria finish emptying into the ventricles, so each ventricle is full when it contracts. Loading oxygen in the lungs is continuous and does not depend on the pause."
+        },
+        {
+          "id": "circulation-respiration-immunity-later-3",
+          "kind": "delayed",
+          "stem": "Antibodies that crossed the placenta protect a newborn for several months. What kind of immunity is this?",
+          "options": [
+            "Active immunity",
+            "Passive immunity",
+            "Innate immunity",
+            "Autoimmunity"
+          ],
+          "answer": 1,
+          "explanation": "The baby received finished antibodies and did not make its own, so the immunity is passive and fades. Active immunity follows an infection or a vaccine and leaves memory cells behind."
+        }
+      ],
+      "cards": [
+        "sys-heart-1",
+        "sys-heart-2",
+        "sys-vessels-1",
+        "sys-gases-1",
+        "sys-gases-2",
+        "sys-gases-3",
+        "sys-immune-1",
+        "sys-immune-2"
+      ],
+      "questionIds": [],
+      "passages": [],
+      "repairs": [],
+      "source": {
+        "title": "OpenStax Biology 2e · Mammalian Heart and Blood Vessels",
+        "url": "https://openstax.org/books/biology-2e/pages/40-3-mammalian-heart-and-blood-vessels"
+      },
+      "placementEligible": false,
+      "skills": [
+        "skill-1",
+        "skill-2"
+      ],
+      "topics": [
+        "Circulatory",
+        "Respiratory",
+        "Lymphatic/immune",
+        "Integrated relationships"
+      ],
+      "provenance": {
+        "origin": "adapt",
+        "mcatUnit": "circulatory-flow",
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "digestion-excretion-reproduction",
+      "section": "bio",
+      "chapter": "bio-systems",
+      "categories": [
+        "BIO-3"
+      ],
+      "title": "Digestion, excretion and reproduction",
+      "subtitle": "Three systems, each a sequence of places where one specific thing happens.",
+      "minutes": 12,
+      "prerequisites": [
+        "nervous-endocrine"
+      ],
+      "blocks": [
+        {
+          "title": "Where each nutrient is broken down",
+          "text": "Salivary amylase starts on starch in the mouth. In the stomach, acid unfolds proteins and pepsin begins to cut them. Most digestion happens in the small intestine. The pancreas sends amylase, lipase, protein-cutting enzymes and bicarbonate, which neutralizes the acid. The liver makes bile, and the gallbladder stores it. Bile is not an enzyme. It breaks fat into small droplets so lipase has more surface to work on. Folds, villi and microvilli give the small intestine a very large area for absorption. Sugars and amino acids enter capillaries and go to the liver through the hepatic portal vein. Most fats enter lymph vessels called lacteals instead. The large intestine recovers water and salts, and its bacteria make some vitamins, including vitamin K."
+        },
+        {
+          "title": "The nephron: filter, reclaim, adjust",
+          "text": "Blood pressure forces water and small solutes out of the glomerulus into Bowman’s capsule. Cells and large proteins stay in the blood. The proximal tubule then reclaims most of the water and salt and, normally, all of the glucose. In the loop of Henle, the descending limb lets water out, and the thick ascending limb pumps salt out but holds water in. This makes the surrounding medulla salty. The distal tubule and collecting duct make the final adjustments. ADH opens water channels in the collecting duct, so water moves out into the salty medulla and the urine becomes concentrated. Aldosterone makes the kidney keep sodium, and water follows, which raises blood volume and pressure. It also makes the kidney lose potassium."
+        },
+        {
+          "title": "Gametes and the monthly cycle",
+          "text": "In the testes, meiosis yields four sperm from each starting cell, supported by FSH and by testosterone, which LH stimulates. In the ovaries, each meiosis yields one large egg and small polar bodies, and the egg completes meiosis II only if a sperm enters. Each cycle begins as FSH helps a follicle grow. The follicle makes estrogen, which rebuilds the uterine lining. When estrogen stays high, it switches from holding LH back to triggering a surge, and the surge causes ovulation. The empty follicle becomes the corpus luteum, whose progesterone maintains the lining. Without pregnancy it breaks down, progesterone falls and the lining is shed. If an embryo implants, it releases hCG, which keeps the corpus luteum working. Fertilization usually happens in the oviduct, not the uterus."
+        }
+      ],
+      "example": {
+        "prompt": "The gallbladder is removed. Which nutrient becomes harder to digest in a large meal, and can it still be digested at all?",
+        "reasoning": "Fat becomes harder to digest. The gallbladder stores and concentrates bile and releases it when fat arrives. Without it the liver still makes bile, which drips steadily into the intestine, and the pancreas still supplies lipase. Small amounts of fat are handled well, but a large fatty meal can outrun the supply."
+      },
+      "prediction": "Predict how urine volume and concentration change when alcohol lowers the release of ADH.",
+      "lab": null,
+      "questions": [
+        {
+          "id": "digestion-excretion-reproduction-0",
+          "kind": "diagnostic",
+          "stem": "In which organ does the digestion of protein begin?",
+          "options": [
+            "Mouth",
+            "Stomach",
+            "Small intestine",
+            "Pancreas"
+          ],
+          "answer": 1,
+          "explanation": "Pepsin in the acidic stomach makes the first cuts in proteins. The mouth starts on starch, not protein. The pancreas makes enzymes that finish the work in the small intestine, but digestion does not happen inside the pancreas itself."
+        },
+        {
+          "id": "digestion-excretion-reproduction-1",
+          "kind": "check",
+          "stem": "Blood glucose is very high and glucose appears in the urine. What explains this?",
+          "options": [
+            "The glomerulus has started to secrete glucose",
+            "The collecting duct has turned urea into glucose",
+            "ADH has blocked the uptake of glucose",
+            "More glucose is filtered than the tubule can reclaim"
+          ],
+          "answer": 3,
+          "explanation": "Glucose is normally filtered and then fully reclaimed by transporters in the proximal tubule. When the filtered amount is too large, every transporter is busy and the extra stays in the urine. ADH acts on water, not glucose."
+        },
+        {
+          "id": "digestion-excretion-reproduction-2",
+          "kind": "check",
+          "stem": "Why is the corpus luteum needed early in pregnancy?",
+          "options": [
+            "It makes progesterone that maintains the uterine lining",
+            "It makes hCG that triggers ovulation",
+            "It makes FSH that starts a new follicle",
+            "It carries oxygen from the placenta to the embryo"
+          ],
+          "answer": 0,
+          "explanation": "Progesterone from the corpus luteum keeps the lining in place until the placenta takes over. The hormone hCG comes from the embryo, not the corpus luteum, and its job is to keep the corpus luteum alive."
+        },
+        {
+          "id": "digestion-excretion-reproduction-later-1",
+          "kind": "delayed",
+          "stem": "After absorption in the small intestine, most dietary fat first enters which vessel?",
+          "options": [
+            "A renal artery",
+            "The hepatic portal vein",
+            "A lacteal",
+            "The bile duct"
+          ],
+          "answer": 2,
+          "explanation": "Most fats are repackaged and enter lacteals, the lymph vessels of the villi, and reach the blood later. The hepatic portal vein is the route for sugars and amino acids, which go straight to the liver."
+        },
+        {
+          "id": "digestion-excretion-reproduction-later-2",
+          "kind": "delayed",
+          "stem": "Which part of the nephron actively moves salt out but lets almost no water follow?",
+          "options": [
+            "Descending limb",
+            "Thick ascending limb",
+            "Proximal tubule",
+            "Bowman’s capsule"
+          ],
+          "answer": 1,
+          "explanation": "The thick ascending limb of the loop of Henle pumps salt into the medulla and is nearly waterproof, which builds the salty surroundings. The descending limb is the reverse: water leaves and little salt moves."
+        },
+        {
+          "id": "digestion-excretion-reproduction-later-3",
+          "kind": "delayed",
+          "stem": "Aldosterone levels rise. Which change follows?",
+          "options": [
+            "The body loses more sodium and water",
+            "The body keeps more potassium",
+            "The body releases more calcium from bone",
+            "The body keeps more sodium and water"
+          ],
+          "answer": 3,
+          "explanation": "Aldosterone increases sodium reabsorption, and water follows, so blood volume and pressure rise. Potassium moves the opposite way and is lost in the urine. Releasing calcium from bone is the work of parathyroid hormone."
+        }
+      ],
+      "cards": [
+        "sys-digestion-1",
+        "sys-digestion-2",
+        "sys-digestion-3",
+        "sys-kidney-1",
+        "sys-kidney-2",
+        "sys-reproduction-1",
+        "sys-reproduction-2"
+      ],
+      "questionIds": [],
+      "passages": [],
+      "repairs": [],
+      "source": {
+        "title": "OpenStax Biology 2e · The Kidneys and Osmoregulatory Organs",
+        "url": "https://openstax.org/books/biology-2e/pages/41-2-the-kidneys-and-osmoregulatory-organs"
+      },
+      "placementEligible": false,
+      "skills": [
+        "skill-1",
+        "skill-2"
+      ],
+      "topics": [
+        "Digestive",
+        "Urinary",
+        "Reproductive"
+      ],
+      "provenance": {
+        "origin": "adapt",
+        "mcatUnit": "renal-water",
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "skeleton-muscle-skin",
+      "section": "bio",
+      "chapter": "bio-systems",
+      "categories": [
+        "BIO-3"
+      ],
+      "title": "Skeleton, muscle and skin",
+      "subtitle": "Support, movement and a barrier, each built from living tissue.",
+      "minutes": 15,
+      "prerequisites": [
+        "nervous-endocrine"
+      ],
+      "blocks": [
+        {
+          "title": "Bone is living tissue",
+          "text": "Bone is collagen fibers hardened with calcium phosphate mineral, so it is both tough and stiff. Osteoblasts build it, osteoclasts break it down, and osteocytes maintain it. The balance shifts all through life, which lets bone respond to load and act as a calcium store. When blood calcium falls, parathyroid hormone leads to more breakdown by osteoclasts. Compact bone is dense and forms the outer shell. Spongy bone inside is lighter, and its red marrow makes blood cells. Long bones lengthen at growth plates, where cartilage forms and is replaced by bone until the plates close. Ligaments join bone to bone, and tendons join muscle to bone. Cartilage cushions joints, and because it has no blood vessels, it heals slowly."
+        },
+        {
+          "title": "How a muscle shortens when its filaments do not",
+          "text": "Skeletal muscle is striated and voluntary, cardiac muscle is striated and involuntary, and smooth muscle has no stripes and is involuntary. In skeletal muscle, a nerve releases acetylcholine and an electrical signal spreads into the fiber. The sarcoplasmic reticulum releases calcium, which binds troponin. That shifts tropomyosin and uncovers the binding sites on actin. Myosin heads attach, pull and let go again and again. ATP is needed for the letting go, and it also resets the head. Actin slides past myosin, so the sarcomere gets shorter while both filaments keep their length. The A band, which spans the myosin, stays the same width. The I band and the H zone shrink. The muscle relaxes when calcium is pumped back into the sarcoplasmic reticulum."
+        },
+        {
+          "title": "Skin: barrier, sensor and radiator",
+          "text": "The epidermis is a stack of cells with no blood vessels of its own. New cells form at the base, fill with the tough protein keratin, die and flake off at the surface. Melanocytes make melanin, which absorbs ultraviolet light. The dermis below is connective tissue rich in collagen, and it holds blood vessels, sweat and oil glands, hair follicles and sense receptors. Under the skin lies the hypodermis, a layer that stores fat and insulates. Skin helps control temperature. In heat, vessels in the dermis widen and sweat evaporates, which carries heat away. In cold, the vessels narrow to keep warm blood deeper in the body, and muscles shiver to make heat. Skin also begins making vitamin D when sunlight reaches it, and vitamin D helps the gut absorb calcium for bone."
+        }
+      ],
+      "example": {
+        "prompt": "A sarcomere shortens from 2.6 micrometers to 2.0 micrometers. Its myosin filaments are 1.6 micrometers long. How wide are the A band and the I band before and after?",
+        "reasoning": "The A band is as long as the myosin filaments, so it is 1.6 micrometers both times. The I band is what remains of the sarcomere: 1.0 micrometer before and 0.4 after. All of the shortening comes from the I band, because the filaments slide and do not shrink."
+      },
+      "prediction": "Predict what happens to a muscle fiber that cannot pump calcium back into its sarcoplasmic reticulum.",
+      "lab": null,
+      "questions": [
+        {
+          "id": "skeleton-muscle-skin-0",
+          "kind": "diagnostic",
+          "stem": "A skeletal muscle contracts. What happens to the filaments in its sarcomeres?",
+          "options": [
+            "Actin coils up and becomes shorter",
+            "Myosin breaks apart and forms again",
+            "Actin and myosin slide past each other",
+            "Actin and myosin both stretch"
+          ],
+          "answer": 2,
+          "explanation": "Contraction is sliding: the overlap of actin and myosin increases, and the sarcomere shortens while each filament keeps its length. A shorter muscle suggests shorter filaments, but that is the trap."
+        },
+        {
+          "id": "skeleton-muscle-skin-1",
+          "kind": "check",
+          "stem": "Which tissue connects a muscle to a bone?",
+          "options": [
+            "Tendon",
+            "Ligament",
+            "Cartilage",
+            "Bone marrow"
+          ],
+          "answer": 0,
+          "explanation": "A tendon carries the pull of a muscle to a bone. A ligament is similar tissue, but it joins one bone to another across a joint. Cartilage cushions, and marrow makes blood cells or stores fat."
+        },
+        {
+          "id": "skeleton-muscle-skin-2",
+          "kind": "check",
+          "stem": "For several years osteoclasts are more active than osteoblasts. What is the expected result?",
+          "options": [
+            "Bone density rises",
+            "Bone density falls",
+            "Long bones grow longer",
+            "Cartilage turns into bone"
+          ],
+          "answer": 1,
+          "explanation": "Osteoclasts break bone down and osteoblasts build it, so bone is lost faster than it is replaced and becomes less dense. Growth in length happens at the growth plates and depends on new tissue being made."
+        },
+        {
+          "id": "skeleton-muscle-skin-later-1",
+          "kind": "delayed",
+          "stem": "Which description fits cardiac muscle?",
+          "options": [
+            "Striated and involuntary",
+            "Striated and voluntary",
+            "Unstriated and involuntary",
+            "Unstriated and voluntary"
+          ],
+          "answer": 0,
+          "explanation": "Cardiac muscle has sarcomeres, so it is striated, but it beats without conscious control. Skeletal muscle is striated and voluntary, and smooth muscle is unstriated and involuntary."
+        },
+        {
+          "id": "skeleton-muscle-skin-later-2",
+          "kind": "delayed",
+          "stem": "The body becomes too warm. Which response in the skin helps it lose heat?",
+          "options": [
+            "Blood vessels in the dermis narrow",
+            "Muscles at the hair follicles contract",
+            "Fat in the hypodermis thickens",
+            "Blood vessels in the dermis widen"
+          ],
+          "answer": 3,
+          "explanation": "Wider vessels bring more warm blood near the surface, where heat can leave, and sweating adds to the effect. Narrow vessels, raised hairs and a thick fat layer all help to keep heat in."
+        },
+        {
+          "id": "skeleton-muscle-skin-later-3",
+          "kind": "delayed",
+          "stem": "Which part of the sarcomere keeps the same width during a contraction?",
+          "options": [
+            "I band",
+            "H zone",
+            "A band",
+            "Space between Z lines"
+          ],
+          "answer": 2,
+          "explanation": "The A band is as long as the myosin filaments, which do not change length. The I band and the H zone are regions without overlap, so they shrink as the filaments slide, and the Z lines move closer together."
+        }
+      ],
+      "cards": [
+        "sys-bone-1",
+        "sys-bone-2",
+        "sys-muscle-1",
+        "sys-muscle-2",
+        "sys-muscle-3",
+        "sys-skin-1",
+        "sys-skin-2"
+      ],
+      "questionIds": [],
+      "passages": [],
+      "repairs": [],
+      "source": {
+        "title": "OpenStax Biology 2e · Muscle Contraction and Locomotion",
+        "url": "https://openstax.org/books/biology-2e/pages/38-4-muscle-contraction-and-locomotion"
+      },
+      "placementEligible": false,
+      "skills": [
+        "skill-1",
+        "skill-2"
+      ],
+      "topics": [
+        "Skeletal",
+        "Muscular",
+        "Integumentary"
+      ],
+      "provenance": {
+        "origin": "new",
+        "mcatUnit": null,
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2026-12-23"
+      }
+    }
+  ]
 }

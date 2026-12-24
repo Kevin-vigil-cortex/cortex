@@ -210,7 +210,7 @@ function mcat(facts) {
     EXAM_CSS,
     `${top('MCAT')}
     <main class="copy">
-      <p class="eyebrow">Exam preparation · Beta</p>
+      <p class="eyebrow">Exam preparation</p>
       <h1>MCAT<br><em>preparation.</em></h1>
       <span class="rule"></span>
       <p class="sub">${esc(m.description)}</p>
@@ -235,7 +235,7 @@ function dat(facts) {
     EXAM_CSS,
     `${top('DAT')}
     <main class="copy">
-      <p class="eyebrow">Exam preparation · Beta</p>
+      <p class="eyebrow">Exam preparation</p>
       <h1>DAT<br><em>preparation.</em></h1>
       <span class="rule"></span>
       <p class="sub">${esc(d.description)}</p>
@@ -288,7 +288,7 @@ function clinical(facts) {
     css,
     `${top('Clinical Scenarios')}
     <main class="copy">
-      <p class="eyebrow">Clinical reasoning · Beta</p>
+      <p class="eyebrow">Clinical reasoning</p>
       <h1>Start<br><em>your shift.</em></h1>
       <span class="rule"></span>
       <p class="sub">A patient is waiting. What you decide changes what happens to them.</p>
@@ -483,21 +483,21 @@ export const CARDS = [
   },
   {
     id: 'mcat',
-    rev: 1,
+    rev: 2,
     build: mcat,
     alt: f =>
       `Cortex Medical Academy, MCAT preparation: ${count(f.mcat.lessons)} lessons, ${count(f.mcat.questions)} practice questions, ${count(f.mcat.flashcards)} flashcards and ${count(f.mcat.carsPassages + f.mcat.sciencePassages)} CARS and science passages.`,
   },
   {
     id: 'dat',
-    rev: 1,
+    rev: 2,
     build: dat,
     alt: f =>
       `Cortex Medical Academy, DAT preparation: ${count(f.dat.items)} practice items across ${f.dat.sections} test sections.`,
   },
   {
     id: 'clinical',
-    rev: 2,
+    rev: 3,
     build: clinical,
     alt: f =>
       `Cortex Medical Academy, Clinical Scenarios. Start your shift: meet a patient, make the calls and see what happens to them. Shift rotations and a case bank of ${count(f.clinical.bankFloor)}+ across ${f.clinical.specialties} specialties.`,

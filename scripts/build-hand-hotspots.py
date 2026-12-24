@@ -6,6 +6,7 @@ import json
 import re
 import xml.etree.ElementTree as ET
 from shapely.geometry import Polygon
+from shapely.ops import unary_union
 
 ROOT = Path(__file__).resolve().parent.parent
 GROUPS = {
@@ -15,7 +16,6 @@ GROUPS = {
     'hand-distal-phalanges': ['path45', 'path99', 'path239', 'path245', 'path273'],
     'trapezium': ['path255'], 'trapezoid': ['path301'], 'capitate': ['path121'],
     'hamate': ['path147'], 'scaphoid': ['path111'], 'lunate': ['path131'],
-    # The palmar pisiform must receive clicks ahead of the triquetrum behind it.
     'triquetrum': ['path159'], 'pisiform': ['path167'],
 }
 NUMBER = r'[-+]?(?:\d*\.\d+|\d+)(?:[eE][-+]?\d+)?'
@@ -83,19 +83,21 @@ def main():
     parents = {child: parent for parent in root.iter() for child in parent}
     nodes = {node.get('id'): node for node in root.iter()}
     viewbox = list(map(float, root.attrib['viewBox'].split()))
+    # Tiny self-intersections in the source outlines are normalized before clipping.
+    drawn = {path: Polygon(outline(node, parents, viewbox)).buffer(0) for path, node in nodes.items()
+             if any(path in paths for paths in GROUPS.values())}
+    order = list(drawn)
     lines = ['const HAND_HOTSPOTS = [',
              '  // Generated from assets/hand.svg by scripts/build-hand-hotspots.py.']
     for bone, paths in GROUPS.items():
         for path in paths:
             node = nodes[path]
             assert 'stroke:#000000' in node.get('style', '')
-            points = outline(node, parents, viewbox)
-            if bone == 'triquetrum':
-                # Omit the part hidden by the palmar pisiform in the source image.
-                # Normalize the source outline's tiny self-intersection before clipping.
-                visible = Polygon(points).buffer(0).difference(Polygon(outline(nodes['path167'], parents, viewbox)))
-                assert visible.geom_type == 'Polygon' and not visible.interiors
-                points = [[round(x, 3), round(y, 3)] for x, y in visible.exterior.coords[:-1]]
+            # Omit what the picture draws over this bone, so a click always goes to the bone in front.
+            visible = drawn[path].difference(unary_union([drawn[p] for p in order[order.index(path) + 1:]]))
+            pieces = sorted(getattr(visible, 'geoms', [visible]), key=lambda piece: piece.area)
+            assert sum(piece.area for piece in pieces[:-1]) < 0.02 and not pieces[-1].interiors, (bone, path)
+            points = [[round(x, 3), round(y, 3)] for x, y in pieces[-1].exterior.coords[:-1]]
             points = json.dumps(points, separators=(',', ':'))
             lines.append(f"  {{ id: '{bone}', points: {points} }},")
     lines.append('];')
@@ -104,7 +106,9 @@ def main():
     new, count = re.subn(r'const HAND_HOTSPOTS = \[.*?\n\];', '\n'.join(lines), old, flags=re.S)
     assert count == 1
     if args.check:
-        if old != new:
+        # Prettier lays the numbers out differently, so compare without spacing and trailing commas.
+        bare = lambda text: re.sub(r',(?=[\]}])', '', re.sub(r'\s+', '', text))
+        if bare(old) != bare(new):
             raise SystemExit('Hand hotspots are stale. Run python3 scripts/build-hand-hotspots.py.')
         print('Hand hotspots match all 27 source outlines.')
     else:

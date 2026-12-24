@@ -5,6 +5,21 @@
 
 const CHANGELOG = [
   {
+    version: '2.47.0',
+    tag: 'NEW',
+    date: 'December 24, 2026',
+    title: 'DAT lessons and a coverage map',
+    items: [
+      'DAT preparation now has lessons. Each one is a short read, a worked example and two questions, with a fresh question a day later. The first 21 are open: all 16 for Biology and one for each of the other five sections. More are being written.',
+      'Each Biology lesson ends with quick cards, 120 in all.',
+      'A starting check asks one question from each open chapter and suggests where to begin.',
+      'The coverage map lists all 37 areas of the DAT outline with the lessons and practice available for each, and shows which areas still have no lesson.',
+      'Lesson progress appears on the DAT progress page, separate from your score estimates.',
+      'New DAT schedules include the lessons. If you already have a schedule, rebuild it to add them.',
+      'Courses no longer carry a Beta label. Independent review of the material is still pending.',
+    ],
+  },
+  {
     version: '2.46.1',
     tag: 'UPDATE',
     date: 'December 23, 2026',
@@ -183,7 +198,7 @@ const CHANGELOG = [
   },
   {
     version: '2.36.1-beta.1',
-    tag: 'BETA',
+    tag: 'UPDATE',
     date: 'October 13, 2026',
     title: 'The Histology Lab gets its own look',
     items: [
@@ -192,7 +207,7 @@ const CHANGELOG = [
   },
   {
     version: '2.36.0-beta.1',
-    tag: 'BETA',
+    tag: 'UPDATE',
     date: 'October 13, 2026',
     title: "Alzheimer's Histology Lab opens",
     items: [
@@ -202,7 +217,7 @@ const CHANGELOG = [
   },
   {
     version: '2.35.1-beta.1',
-    tag: 'BETA',
+    tag: 'UPDATE',
     date: 'September 27, 2026',
     title: 'The top bar fits the smallest phones',
     items: [
@@ -211,7 +226,7 @@ const CHANGELOG = [
   },
   {
     version: '2.35.0-beta.1',
-    tag: 'BETA',
+    tag: 'UPDATE',
     date: 'September 27, 2026',
     title: 'Reviewer access to courses under construction',
     items: [
@@ -221,7 +236,7 @@ const CHANGELOG = [
   },
   {
     version: '2.34.0-beta.1',
-    tag: 'BETA',
+    tag: 'UPDATE',
     date: 'September 27, 2026',
     title: 'DAT score estimates and a progress page',
     items: [
@@ -232,7 +247,7 @@ const CHANGELOG = [
   },
   {
     version: '2.33.0-beta.1',
-    tag: 'BETA',
+    tag: 'UPDATE',
     date: 'September 23, 2026',
     title: 'DAT schedules, spaced review and safer saved work',
     items: [
@@ -246,7 +261,7 @@ const CHANGELOG = [
   },
   {
     version: '2.31.0-beta.1',
-    tag: 'BETA',
+    tag: 'UPDATE',
     date: 'September 17, 2026',
     title: 'DAT preparation opens in beta; four courses close for review',
     items: [
@@ -269,7 +284,7 @@ const CHANGELOG = [
   },
   {
     version: '2.30.0-beta.1',
-    tag: 'BETA',
+    tag: 'UPDATE',
     date: 'September 8, 2026',
     title: 'A connected Academy, with your work preserved',
     items: [
@@ -330,7 +345,7 @@ const CHANGELOG = [
   {
     date: 'September 7, 2026',
     version: '2.0.0-beta.2',
-    tag: 'BETA',
+    tag: 'UPDATE',
     title: 'MCAT 2.0: a smoother study day',
     items: [
       'A clearer homepage leads into a flexible 15-, 30-, or 60-minute session, with completed work carried into your weekly plan.',
@@ -346,7 +361,7 @@ const CHANGELOG = [
   {
     date: 'September 6, 2026',
     version: '2.0.0-beta.1',
-    tag: 'BETA',
+    tag: 'UPDATE',
     title: 'MCAT 2.0: learn, reason, and plan your week',
     items: [
       'Today, Course, Practice, and Progress connect 36 lessons across 12 chapters, including metabolism, genetics, organ systems, organic chemistry, fluids, perception, and sociology.',

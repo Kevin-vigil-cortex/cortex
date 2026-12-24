@@ -58,7 +58,7 @@
         "prompt": "x > 0. Quantity A: x². Quantity B: x. Which is greater?",
         "reasoning": "Divide both quantities by x, which is positive, so the direction is preserved: compare x with 1. If x = 2, Quantity A is greater; if x = 1/2, Quantity B is greater. The result depends on the value, so the relationship cannot be determined."
       },
-      "prediction": "Predict how the same comparison changes if the condition becomes x > 1, and which single sentence of algebra justifies the new answer.",
+      "prediction": "Quantity A is x² and Quantity B is x. Predict how they compare if x > 1, and which single sentence of algebra justifies the answer.",
       "lab": null,
       "questions": [
         {

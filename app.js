@@ -30,8 +30,8 @@ const SPECIALTIES = [
 ];
 const NAME_BY_KEY = Object.fromEntries(SPECIALTIES.map(s => [s.key, s.name]));
 
-// Availability follows the Academy catalog. Public courses retain beta and
-// draft review labels; localhost can also preview future unavailable tracks.
+// Availability follows the Academy catalog. Public courses retain draft
+// review labels; localhost can also preview future unavailable tracks.
 const IS_LOCAL_PREVIEW =
   typeof location !== 'undefined' &&
   /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) &&
@@ -104,8 +104,8 @@ const SECTION_INFO = {
     desc: 'This course is being built for one class and reviewed. It opens on localhost and for invited reviewers.',
   },
 };
-// Public beta version; independent subject acceptance remains separate.
-const APP_VERSION = '2.46.1';
+// Public version; independent subject acceptance remains separate.
+const APP_VERSION = '2.47.0';
 function cortexFreeNote(sectionPill, sectionName) {
   return `<p class="free-note"><span class="free-pill">MCAT always free</span><span class="free-pill free-pill--soft">${sectionPill} &middot; free</span><span class="free-note-txt">${sectionName} is free to use — no account, no paywall, no catch.</span></p>`;
 }
@@ -204,21 +204,21 @@ function saveStreak() {
 
 const SECTION_SCRIPTS = {
   academy: [
-    'study-storage.js?v=6',
-    'academy-today.js?v=12',
+    'study-storage.js?v=7',
+    'academy-today.js?v=13',
     'study-backup.js?v=18',
     'academy-storage.js?v=5',
     'academy-portfolio-core.js?v=5',
     'academy-portfolio.js?v=4',
   ],
   practice: [
-    'study-storage.js?v=6',
+    'study-storage.js?v=7',
     'clinical-longitudinal-engine.js?v=3',
     'clinical-longitudinal.js?v=4',
-    'clinical-shift.js?v=58',
+    'clinical-shift.js?v=59',
   ],
   mcat: [
-    'study-storage.js?v=6',
+    'study-storage.js?v=7',
     'mcat-item-quality-core.js?v=2',
     'mcat-item-quality.js?v=2',
     'mcat-rehearsal-engine.js?v=3',
@@ -236,32 +236,36 @@ const SECTION_SCRIPTS = {
   // dat.js loads second on purpose: it declares window.DAT so later DAT modules can
   // register their pausers at load time. Each milestone appends its own lines here.
   dat: [
-    'study-storage.js?v=6',
-    'dat.js?v=13',
+    'study-storage.js?v=7',
+    'dat.js?v=14',
     'dat-drill-engine.js?v=2',
     'dat-practice.js?v=7',
     'dat-pat-engine.js?v=6',
     'dat-pat.js?v=9',
-    'dat-rc.js?v=5',
+    'dat-rc.js?v=6',
     'dat-calc-engine.js?v=2',
     'dat-qr.js?v=5',
-    'dat-plan-engine.js?v=3',
+    'dat-plan-engine.js?v=4',
     'dat-score-core.js?v=1',
-    'dat-plan.js?v=4',
-    'dat-progress.js?v=1',
+    'dat-plan.js?v=5',
+    'mcat-course-engine.js?v=8',
+    'dat-course.js?v=1',
+    'mcat-coverage.js?v=3',
+    'dat-coverage.js?v=1',
+    'dat-progress.js?v=2',
   ],
-  anatomy: ['study-storage.js?v=6', 'academy-lessons.js?v=7', 'anatomy.js?v=46'],
+  anatomy: ['study-storage.js?v=7', 'academy-lessons.js?v=7', 'anatomy.js?v=47'],
   reference: [
-    'study-storage.js?v=6',
+    'study-storage.js?v=7',
     'ecg-engine.js?v=3',
     'academy-lessons.js?v=7',
     'reference.js?v=61',
     'performance-drugs.js?v=28',
     'ekg.js?v=42',
   ],
-  socrates: ['study-storage.js?v=6', 'socrates.js?v=51'],
+  socrates: ['study-storage.js?v=7', 'socrates.js?v=51'],
   neuro: [
-    'study-storage.js?v=6',
+    'study-storage.js?v=7',
     'python-runtime.js?v=6',
     'code-evaluator.js?v=10',
     'neuro-project-engine.js?v=3',
@@ -270,7 +274,7 @@ const SECTION_SCRIPTS = {
     'neuro.js?v=50',
   ],
   lab: [
-    'study-storage.js?v=6',
+    'study-storage.js?v=7',
     'lab-cps-steps.js?v=1',
     'lab-cps-atlas.js?v=2',
     'lab-cps-hunt.js?v=2',

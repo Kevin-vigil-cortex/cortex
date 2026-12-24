@@ -38,9 +38,9 @@
  {
   "id": "aorta",
   "name": "Aorta (aortic arch)",
-  "latin": "Arcus aortae",
+  "latin": "Aorta (arcus aortae)",
   "blurb": "Largest artery; arches over the heart carrying oxygenated blood from the left ventricle to the entire systemic circulation.",
-  "pearl": "Arch branches L→R: brachiocephalic, left common carotid, left subclavian. Common dissection site (tearing chest-to-back pain).",
+  "pearl": "Arch branches, person's right to left: brachiocephalic, left common carotid, left subclavian. Aortic dissection (tearing chest-to-back pain) usually starts in the ascending aorta or just past the left subclavian.",
   "organ": "heart",
   "view": "heart"
  },
@@ -85,7 +85,7 @@
   "name": "Pulmonary veins",
   "latin": "Venae pulmonales",
   "blurb": "Four veins (two per lung) returning oxygenated blood from the lungs to the left atrium.",
-  "pearl": "Only veins carrying oxygenated blood; ectopic foci near their ostia trigger AFib (targeted in PV isolation ablation).",
+  "pearl": "Only veins carrying oxygenated blood after birth; ectopic foci near their ostia trigger AFib (targeted in PV isolation ablation).",
   "organ": "heart",
   "view": "heart"
  },
@@ -111,8 +111,8 @@
   "id": "apex",
   "name": "Apex of the heart",
   "latin": "Apex cordis",
-  "blurb": "Inferolateral tip formed by the left ventricle, pointing down-left toward the 5th intercostal space at the midclavicular line.",
-  "pearl": "Site of the point of maximal impulse (PMI); displaced laterally in LV hypertrophy/dilated cardiomyopathy (cardiomegaly).",
+  "blurb": "Inferolateral tip formed by the left ventricle, pointing down and to the person's left, toward the 5th intercostal space at the midclavicular line.",
+  "pearl": "Site of the point of maximal impulse (PMI); displaced laterally when the left ventricle dilates (dilated cardiomyopathy). LV hypertrophy alone makes it forceful and sustained but usually leaves it in place.",
   "organ": "heart",
   "view": "heart"
  },
@@ -166,7 +166,7 @@
   "name": "Pons",
   "latin": "Pons",
   "blurb": "Middle brainstem segment bridging cerebrum and cerebellum; relays signals and houses pontine respiratory centers and REM-sleep nuclei.",
-  "pearl": "Origin of CN V-VIII; basilar pons infarct (or central pontine myelinolysis from rapid Na+ correction) can cause locked-in syndrome.",
+  "pearl": "Origin of CN V-VIII; basilar pons infarct (or central pontine myelinolysis from correcting low Na+ too fast) can cause locked-in syndrome.",
   "organ": "brain-lateral",
   "view": "brain-lateral"
  },
@@ -175,7 +175,7 @@
   "name": "Medulla oblongata",
   "latin": "Medulla oblongata",
   "blurb": "Lowest brainstem segment continuous with spinal cord, controlling cardiac, respiratory, and vasomotor reflexes.",
-  "pearl": "Site of pyramidal (motor) decussation; houses vital cardiorespiratory centers, so injury is often fatal. Origin of CN IX-XII.",
+  "pearl": "Site of pyramidal (motor) decussation; houses vital cardiorespiratory centers, so injury is often fatal. Origin of CN IX, X, and XII; CN XI comes mostly from the cervical spinal cord.",
   "organ": "brain-lateral",
   "view": "brain-lateral"
  },
@@ -229,7 +229,7 @@
   "name": "Thalamus",
   "latin": "Thalamus",
   "blurb": "Paired egg-shaped gray-matter mass forming most of the diencephalon; relays sensory and motor signals to the cortex.",
-  "pearl": "Relays ALL ascending sensory input except smell; lesions can cause Dejerine-Roussy (thalamic pain) syndrome.",
+  "pearl": "Relays ALL sensory input bound for the cortex, except smell; lesions can cause Dejerine-Roussy (thalamic pain) syndrome.",
   "organ": "brain-sagittal",
   "view": "brain-sagittal"
  },
@@ -291,7 +291,7 @@
   "id": "fornix",
   "name": "Fornix",
   "latin": "Fornix",
-  "blurb": "Arching C-shaped white-matter tract carrying signals from the hippocampus to the mammillary bodies and hypothalamus.",
+  "blurb": "Arching C-shaped white-matter tract carrying signals from the hippocampus to the mammillary bodies of the hypothalamus.",
   "pearl": "Major efferent of the hippocampus and part of the limbic (Papez) circuit; damage impairs forming new memories.",
   "organ": "brain-sagittal",
   "view": "brain-sagittal"
@@ -300,7 +300,7 @@
   "id": "pineal-gland",
   "name": "Pineal gland",
   "latin": "Glandula pinealis (Corpus pineale)",
-  "blurb": "Small endocrine gland on the epithalamus that secretes melatonin to regulate circadian rhythm.",
+  "blurb": "Small endocrine gland in the epithalamus that secretes melatonin to regulate circadian rhythm.",
   "pearl": "Often calcifies (radiographic midline marker); a pineal tumor can cause Parinaud syndrome (upward gaze palsy) and hydrocephalus.",
   "organ": "brain-sagittal",
   "view": "brain-sagittal"
@@ -328,7 +328,7 @@
   "name": "Larynx",
   "latin": "Larynx",
   "blurb": "Cartilaginous 'voice box' between pharynx and trachea (C3-C6) that produces sound and guards the airway during swallowing.",
-  "pearl": "Intrinsic muscles are all CN X (recurrent laryngeal) except cricothyroid (external br. of superior laryngeal); RLN injury = hoarseness.",
+  "pearl": "Intrinsic muscles are all CN X: cricothyroid via superior laryngeal (external br.), the rest via recurrent laryngeal (RLN); RLN injury = hoarseness.",
   "organ": "respiratory",
   "view": "respiratory"
  },
@@ -346,7 +346,7 @@
   "name": "Right main bronchus",
   "latin": "Bronchus principalis dexter",
   "blurb": "First airway branch to the right lung; wider, shorter, and more vertical than the left, arising at the carina.",
-  "pearl": "More vertical/wider = aspirated objects and mis-placed ET tubes preferentially lodge here. Gives 3 lobar bronchi (vs 2 on left).",
+  "pearl": "More vertical/wider = aspirated objects and misplaced ET tubes preferentially lodge here. Gives 3 lobar bronchi (vs 2 on left).",
   "organ": "respiratory",
   "view": "respiratory"
  },
@@ -373,7 +373,7 @@
   "name": "Right middle lobe",
   "latin": "Lobus medius pulmonis dextri",
   "blurb": "Small wedge-shaped lobe unique to the right lung, lying between the horizontal and oblique fissures.",
-  "pearl": "The only middle lobe (no left counterpart). 'Right middle lobe syndrome' = recurrent atelectasis/infection from its long, narrow, poorly-draining bronchus.",
+  "pearl": "The only middle lobe; its counterpart on the left is the lingula (part of the superior lobe). 'Right middle lobe syndrome' = recurrent atelectasis/infection from its long, narrow, poorly draining bronchus.",
   "organ": "respiratory",
   "view": "respiratory"
  },
@@ -381,8 +381,8 @@
   "id": "right-lower-lobe",
   "name": "Right inferior lobe",
   "latin": "Lobus inferior pulmonis dextri",
-  "blurb": "Largest, most posteroinferior lobe of the right lung, below the oblique fissure, sitting on the diaphragm.",
-  "pearl": "Aspiration while supine favors the superior segment of the lower lobes; gravity makes the bases the zone of greatest ventilation and perfusion.",
+  "blurb": "Largest lobe of the right lung, behind and below the oblique fissure, on the diaphragm; from the front, the other lobes hide all but its edges.",
+  "pearl": "Aspiration while supine favors the superior segment of the lower lobes; when upright, gravity makes the bases the zone of greatest ventilation and perfusion.",
   "organ": "respiratory",
   "view": "respiratory"
  },
@@ -400,7 +400,7 @@
   "name": "Left inferior lobe",
   "latin": "Lobus inferior pulmonis sinistri",
   "blurb": "Lower lobe of the left lung, separated from the superior lobe by the single oblique fissure, resting on the diaphragm.",
-  "pearl": "Left lung has only one (oblique) fissure and 2 lobes because cardiac space displaces the middle lobe; lower-lobe bases collapse first when bedridden.",
+  "pearl": "Left lung has only one (oblique) fissure and 2 lobes; it has no middle lobe, and the heart takes up room on this side; lower-lobe bases collapse first when bedridden.",
   "organ": "respiratory",
   "view": "respiratory"
  },
@@ -426,8 +426,8 @@
   "id": "renal-cortex",
   "name": "Renal cortex",
   "latin": "Cortex renalis",
-  "blurb": "Outer reddish-brown layer of the kidney beneath the capsule; contains glomeruli and convoluted tubules for blood filtration.",
-  "pearl": "Houses all glomeruli (renal corpuscles) and PCT/DCT; high cortical perfusion per gram makes it the prime site of ATN from ischemia/toxins.",
+  "blurb": "Outer reddish-brown layer of the kidney beneath the capsule; contains glomeruli, which filter blood, and convoluted tubules.",
+  "pearl": "Houses all renal corpuscles (glomerulus plus Bowman's capsule) and PCT/DCT; high blood flow brings toxins to the PCT (toxic ATN), but ischemic ATN hits the low-oxygen outer medulla hardest.",
   "organ": "kidney",
   "view": "kidney"
  },
@@ -443,7 +443,7 @@
  {
   "id": "renal-pyramid",
   "name": "Renal pyramid",
-  "latin": "Pyramides renales",
+  "latin": "Pyramis renalis",
   "blurb": "Cone-shaped striated subunits of the medulla whose apex (papilla) drains urine into a minor calyx.",
   "pearl": "Each kidney has ~8-18 pyramids; one pyramid plus overlying cortex = a renal lobe; papillae fail in papillary necrosis (diabetes, NSAIDs, sickle cell).",
   "organ": "kidney",
@@ -452,7 +452,7 @@
  {
   "id": "renal-column",
   "name": "Renal column",
-  "latin": "Columnae renales",
+  "latin": "Columna renalis",
   "blurb": "Cortical tissue (columns of Bertin) extending inward between adjacent renal pyramids, carrying interlobar vessels.",
   "pearl": "Interlobar arteries/veins run within renal columns; a hypertrophied column of Bertin can mimic a renal mass on imaging.",
   "organ": "kidney",
@@ -462,7 +462,7 @@
   "id": "renal-pelvis",
   "name": "Renal pelvis",
   "latin": "Pelvis renalis",
-  "blurb": "Funnel-shaped collecting space formed by the major calyces that funnels urine into the ureter at the hilum.",
+  "blurb": "Funnel-shaped collecting space formed by the major calyces; it narrows into the ureter at the hilum or, as drawn here, just outside it.",
   "pearl": "Distention from outflow obstruction = hydronephrosis; urothelial (transitional cell) carcinoma can arise here, classically with painless hematuria.",
   "organ": "kidney",
   "view": "kidney"
@@ -470,7 +470,7 @@
  {
   "id": "major-calyx",
   "name": "Major calyx",
-  "latin": "Calices renales majores",
+  "latin": "Calix renalis major",
   "blurb": "Two to three large urine-collecting chambers formed by merging minor calyces, draining into the renal pelvis.",
   "pearl": "Blunting/clubbing of calyces on imaging suggests chronic pyelonephritis or reflux nephropathy; usually 2-3 major calyces per kidney.",
   "organ": "kidney",
@@ -479,9 +479,9 @@
  {
   "id": "minor-calyx",
   "name": "Minor calyx",
-  "latin": "Calices renales minores",
+  "latin": "Calix renalis minor",
   "blurb": "Small cup-shaped chambers that surround each renal papilla and collect urine, then merge into major calyces.",
-  "pearl": "First to receive urine from the papilla; ~7-9 per kidney, and calyceal blunting indicates papillary/parenchymal damage.",
+  "pearl": "First to receive urine from the papilla; ~7-9 per kidney. Blunted calyces point to blocked outflow (hydronephrosis), reflux, or papillary/parenchymal damage.",
   "organ": "kidney",
   "view": "kidney"
  },
@@ -499,7 +499,7 @@
   "name": "Renal artery",
   "latin": "Arteria renalis",
   "blurb": "Paired artery branching from the abdominal aorta (~L1-L2) supplying oxygenated blood to the kidney.",
-  "pearl": "Renal artery stenosis causes secondary HTN via renin release; fibromuscular dysplasia (young women, 'string of beads') vs atherosclerosis (older).",
+  "pearl": "Renal artery stenosis causes secondary HTN via renin release; fibromuscular dysplasia (mostly young to middle-aged women, 'string of beads') vs atherosclerosis (older).",
   "organ": "kidney",
   "view": "kidney"
  },
@@ -515,9 +515,9 @@
  {
   "id": "renal-capsule",
   "name": "Renal capsule",
-  "latin": "Capsula fibrosa renalis",
+  "latin": "Capsula fibrosa renis",
   "blurb": "Tough fibrous outer covering enclosing the kidney parenchyma and protecting it from infection and trauma.",
-  "pearl": "Non-distensible capsule means swelling (pyelonephritis, obstruction) stretches it, causing flank pain; subcapsular hematoma can cause Page kidney HTN.",
+  "pearl": "Tough capsule has little give, so swelling (pyelonephritis, obstruction) stretches it, causing flank pain; subcapsular hematoma can cause Page kidney HTN.",
   "organ": "kidney",
   "view": "kidney"
  },
@@ -525,17 +525,17 @@
   "id": "renal-hilum",
   "name": "Renal hilum",
   "latin": "Hilum renale",
-  "blurb": "Medial concave indentation where vessels, nerves, lymphatics, and the ureter enter and exit the kidney.",
-  "pearl": "Anterior-to-posterior order = renal Vein, Artery, then ureter/Pelvis; the vein is most anterior and the ureter most posterior.",
+  "blurb": "Medial concave indentation where vessels, nerves and lymphatics enter and exit the kidney and the renal pelvis leaves it to become the ureter.",
+  "pearl": "Anterior-to-posterior order = renal Vein, Artery, Pelvis (VAP); some branches of the artery and vein can run behind the pelvis.",
   "organ": "kidney",
   "view": "kidney"
  },
  {
   "id": "dendrites",
   "name": "Dendrites",
-  "latin": "Dendritum",
+  "latin": "Dendrita",
   "blurb": "Branched tapering processes extending from the soma that receive incoming signals and conduct graded potentials toward the cell body.",
-  "pearl": "Receptive zone of the neuron; dendritic spines are sites of synaptic plasticity (LTP) and are reduced/abnormal in fragile X and intellectual disability.",
+  "pearl": "Receptive zone of the neuron; dendritic spines are sites of synaptic plasticity (LTP) and are abnormal in fragile X and many other causes of intellectual disability.",
   "organ": "neuron",
   "view": "neuron"
  },
@@ -562,7 +562,7 @@
   "name": "Axon hillock",
   "latin": "Colliculus axonis",
   "blurb": "Cone-shaped region of the soma where the axon originates; summed graded potentials converge here before the initial segment.",
-  "pearl": "The adjacent initial segment is the trigger zone: highest Na+ channel density and lowest threshold, so the action potential is initiated there.",
+  "pearl": "The adjacent initial segment is the trigger zone: high Na+ channel density and lowest threshold, so the action potential is initiated there.",
   "organ": "neuron",
   "view": "neuron"
  },
@@ -578,7 +578,7 @@
  {
   "id": "myelin-sheath",
   "name": "Myelin sheath",
-  "latin": "Vagina myelini",
+  "latin": "Stratum myelini",
   "blurb": "Lipid-rich insulating wrapping around the axon, made by Schwann cells (PNS) or oligodendrocytes (CNS), that speeds conduction.",
   "pearl": "Enables saltatory conduction; CNS loss in MS, PNS loss in Guillain-Barre; one oligodendrocyte myelinates many axons, one Schwann cell one segment.",
   "organ": "neuron",
@@ -605,7 +605,7 @@
  {
   "id": "schwann-cell",
   "name": "Schwann cell",
-  "latin": "Gliocytus periphericus (neurolemmocytus)",
+  "latin": "Schwannocytus (neurolemmocytus)",
   "blurb": "Peripheral glial cell that myelinates or ensheaths PNS axons and forms the neurilemma needed for nerve regeneration.",
   "pearl": "Myelinates ONE PNS segment (vs many for oligodendrocytes); its neurilemma guides PNS axon regrowth; transformed in schwannomas (e.g. vestibular schwannoma).",
   "organ": "neuron",
@@ -724,7 +724,7 @@
   "name": "Auricle (pinna)",
   "latin": "Auricula",
   "blurb": "Visible elastic-cartilage flap of the outer ear that collects and funnels sound waves into the external acoustic meatus.",
-  "pearl": "Made of elastic cartilage (not bone); the lobule is the only fleshy, cartilage-free part, used for piercings and blood draws.",
+  "pearl": "Made of elastic cartilage (not bone); the lobule is the only fleshy, cartilage-free part, used for piercings and skin-prick blood samples.",
   "organ": "ear",
   "view": "ear"
  },
@@ -733,14 +733,14 @@
   "name": "External acoustic meatus",
   "latin": "Meatus acusticus externus",
   "blurb": "~2.5 cm canal from the auricle to the tympanic membrane that conducts sound and houses cerumen-producing glands.",
-  "pearl": "Lateral third cartilaginous, medial two-thirds bony; pull pinna up/back in adults (down/back in kids) to straighten it for otoscopy.",
+  "pearl": "Lateral third cartilaginous, medial two-thirds bony; pull pinna up/back in adults and older children (down/back under age 3) to straighten it for otoscopy.",
   "organ": "ear",
   "view": "ear"
  },
  {
   "id": "tympanic-membrane",
   "name": "Tympanic membrane",
-  "latin": "Membrana tympani",
+  "latin": "Membrana tympanica",
   "blurb": "Thin cone-shaped membrane separating outer from middle ear that vibrates in response to sound and drives the ossicles.",
   "pearl": "Cone of light points anteroinferior; sensory innervation by CN V3, IX, X; bulging/erythema seen in acute otitis media.",
   "organ": "ear",
@@ -760,7 +760,7 @@
   "name": "Incus",
   "latin": "Incus",
   "blurb": "Middle anvil-shaped ossicle that bridges the malleus and stapes, transmitting vibrations across the middle ear.",
-  "pearl": "Long process is the most common ossicle to undergo avascular necrosis/erosion in chronic otitis media or cholesteatoma.",
+  "pearl": "Its long process is the ossicle part most likely to undergo avascular necrosis/erosion in chronic otitis media or cholesteatoma.",
   "organ": "ear",
   "view": "ear"
  },

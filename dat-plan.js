@@ -55,6 +55,7 @@
   function evidence() {
     const stored = StudyStorage.read('cs-dat-log', []);
     const log = window.DAT?.attemptStores?.log || stored;
+    const lessons = StudyStorage.read('cs-dat-course-v1', null)?.units || {};
     const patSeconds = {};
     for (const sub of window.DAT?.outline?.patSubtests || []) patSeconds[sub.id] = sub.seconds;
     return {
@@ -62,7 +63,11 @@
       passages: (window.DAT?.rc?.passages || []).map(p => p.id).filter(Boolean),
       patSubtests: window.DatPatCore?.BUILT,
       patSeconds,
-      units: (window.DAT?.course?.units || []).map(u => ({ id: u.id, title: u.title })).filter(u => u.id),
+      // Lessons still to do, for today and later.
+      units: (window.DAT?.course?.units || [])
+        .filter(u => u.id && !lessons[u.id]?.completedAt)
+        .map(u => ({ id: u.id, title: u.title, minutes: u.minutes })),
+      today: todayISO(),
       pace: window.DAT?.outline?.pacingSeconds || null,
     };
   }
@@ -217,6 +222,10 @@
   }
   function statusHtml(plan) {
     const bits = [];
+    if (!plan.features.includes('course') && liveFeatures().includes('course'))
+      bits.push(
+        '<p id="dat-plan-lessons" class="dat-plan-reminder">DAT lessons are now available. Rebuild this schedule to add them.</p>'
+      );
     if (plan.warnings) bits.push(`<p class="dat-plan-warn" role="status">${esc(plan.warnings.join(' '))}</p>`);
     if (plan.reminder) bits.push(`<p class="dat-plan-reminder" role="status">${esc(plan.reminder)}</p>`);
     if (plan.focus)
@@ -324,6 +333,7 @@
     const main = el(
       `<main class="panel dat-plan"><span class="label">DAT · Schedule</span><h1>A schedule built around your test date.</h1>${summary}${notice}${formHtml(plan)}${plan ? statusHtml(plan) + phaseSummary(plan) + weekHtml(plan) + scoreForm(plan) : ''}<p class="dat-plan-back"><a data-dat-go href="${esc(datUrl())}">Back to today</a> · <a data-dat-go href="${esc(datUrl({ view: 'home' }))}">DAT overview</a></p></main>`
     );
+    datDataNotice(main);
     wire(main, 'plan');
   }
   function today() {

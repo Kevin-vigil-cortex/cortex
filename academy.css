@@ -69,11 +69,13 @@
 .academy-lesson > .label { display: block; margin-top: 20px; }
 .academy-objective { color: var(--muted); }
 .academy-step { margin: 30px 0; }
-.academy-check-options { display: grid; gap: 10px; }
-.academy-check-options .btn { text-align: left; justify-content: flex-start; line-height: 1.6; }
+.academy-step > p + p { margin-top: 14px; }
+.academy-check-options { display: grid; gap: 10px; margin-top: 16px; }
+.academy-check-options .btn { text-align: left; justify-content: flex-start; gap: 6px; line-height: 1.6; }
 .academy-lesson .btn, .academy-lesson .ghostbtn, .anat-text-list .btn { min-height: 44px; white-space: normal; }
 .academy-check-options .btn:disabled { opacity: 1; color: var(--muted); }
 .academy-answer { margin-top: 24px; padding: 20px; border: 1px solid var(--line); border-radius: 6px; }
+.academy-answer p + p { margin-top: 10px; }
 .academy-lesson textarea { display: block; width: 100%; box-sizing: border-box; margin: 10px 0 16px; padding: 12px; font: inherit; line-height: 1.6; resize: vertical; border: 1px solid var(--line); border-radius: 6px; }
 .academy-lesson-nav { display: flex; flex-wrap: wrap; gap: 12px; margin: 30px 0; }
 .academy-text-map { padding-left: 24px; line-height: 1.75; }
@@ -136,7 +138,7 @@
 .gen-lesson h1.gen-lesson-title { margin: 0; font-size: 16px; line-height: 1.5; letter-spacing: 0; white-space: normal; overflow: visible; text-overflow: clip; }
 /* Relationship diagrams use complete statements and native buttons at every width. */
 .academy-views { margin: 24px 0; padding: 20px; border: 1px solid var(--line, #dce1e7); border-radius: 14px; }
-.academy-view-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.academy-view-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
 .academy-view-controls button { min-height: 44px; white-space: normal; }
 .academy-view-controls button[aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: 2px; }
 .academy-relation-map { list-style: none; margin: 20px 0; padding: 0; display: grid; gap: 12px; }
@@ -369,7 +371,7 @@
   letter-spacing: .2em;
   text-transform: uppercase;
 }
-.academy-catalog-page .academy-course-top > span:first-child::after { content: "\00b7"; margin-left: 8px; }
+.academy-catalog-page .academy-course-top > span:not(:last-child)::after { content: "\00b7"; margin-left: 8px; }
 .academy-catalog-page .academy-status { border: 0; border-radius: 0; padding: 0; }
 .academy-course-copy { flex: 1.5 1 320px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .academy-catalog-page .academy-course-copy > p { margin: 0; color: var(--body); font-size: 16px; line-height: 1.6; }

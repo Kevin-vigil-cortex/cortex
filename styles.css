@@ -463,6 +463,7 @@ button:focus-visible, .opt:focus-visible { outline: 1px solid var(--text); outli
 .anat-home .ctl { margin-top: 8px; }
 .anat-modehint { margin: 12px 0 0; color: var(--dim); font-size: 13px; }
 .anat-credit { margin-top: 28px; color: var(--faint); font-size: 11px; line-height: 1.5; }
+.anat-credit a { color: inherit; text-decoration: underline; }
 .bone-chip {
   position: fixed; z-index: 50; transform: translate(-50%, -100%);
   background: var(--text); color: var(--bg); padding: 4px 9px; pointer-events: none;
@@ -478,12 +479,12 @@ button:focus-visible, .opt:focus-visible { outline: 1px solid var(--text); outli
 
 /* image + hotspot figure */
 .anat-figure.is-image { padding: 8px 0; }
-.anat-img { position: relative; height: min(600px, 68vh); width: auto; max-width: 100%; margin: 0 auto; }
+.anat-img { position: relative; aspect-ratio: var(--r); width: min(100%, calc(min(600px, 68vh) * var(--r))); margin: 0 auto; }
 .anat-img > img { display: block; width: 100%; height: 100%; -webkit-user-drag: none; user-select: none; }
 .hot-layer { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .hot { fill: transparent; stroke: transparent; stroke-width: 1.5px; stroke-linejoin: round; pointer-events: all; cursor: pointer; transition: fill .12s, stroke .12s; }
 .hot:hover { fill: rgba(17,17,19,.13); stroke: var(--dim); }
-.hot.found { fill: rgba(17,17,19,.13); stroke: var(--text); }
+.hot.found { fill: rgba(17,17,19,.13); stroke: var(--text); stroke-width: 2px; }
 .hot.correct { fill: rgba(26,127,55,.28); stroke: var(--green); stroke-width: 2px; }
 .hot.wrong { fill: rgba(207,34,46,.26); stroke: var(--red); stroke-width: 2px; }
 .hot.target { fill: rgba(154,103,0,.30); stroke: var(--amber); stroke-width: 2px; }
@@ -514,6 +515,11 @@ button:focus-visible, .opt:focus-visible { outline: 1px solid var(--text); outli
 .ear-inset > .anat-mini, text.anat-mini { stroke: none; }
 
 .anat-stage { max-width: 860px; margin: 0 auto; padding: 28px 28px 110px; }
+.anat-stage > .anat-modehint, .anat-stage > .anat-credit { max-width: 620px; margin-inline: auto; text-align: center; }
+.anat-stage > .anat-modehint { margin: 0 auto 18px; }
+.anat-foot:not(:empty) + .anat-modehint { margin-top: 16px; }
+.anat-pinch { display: none; }
+@media (pointer: coarse) { .anat-pinch { display: inline; } }
 .anat-prompt { min-height: 44px; text-align: center; }
 .anat-q { display: block; font-size: 18px; color: var(--text); }
 .anat-q b { font-weight: 600; }
@@ -2233,6 +2239,9 @@ button.neuro-ms.done .neuro-ms-sub { color: var(--green); }
 .skip-link { clip-path: inset(50%); position: absolute; left: 8px; top: -48px; z-index: 2000; background: var(--text); color: var(--bg); padding: 8px 14px; border-radius: 4px; transition: top .15s ease; }
 .skip-link:focus { top: 8px; clip-path: none; }
 .bone:focus-visible { outline: 2px solid var(--text); outline-offset: 1px; }
+/* An outline is a box, scaled up with the tap layer: it hides the structure. Mark the structure's own edge instead. */
+.bone.hot:focus { outline: none; }
+.bone.hot:focus-visible { stroke: var(--text); stroke-width: 3px; }
 
 /* ============================================================================
    CORTEX VISUAL SYSTEM 2026 — full-site premium polish

@@ -50,7 +50,7 @@ test('only MCAT, DAT, Clinical Scenarios, Neuroengineering and the lab are open 
     tracks.filter(t => !t.available).map(t => t.id),
     CLOSED
   );
-  for (const id of OPEN) assert.equal(w.CortexAcademy.status(tracks.find(t => t.id === id)), 'Beta');
+  for (const id of OPEN) assert.equal(w.CortexAcademy.status(tracks.find(t => t.id === id)), '');
   for (const id of CLOSED) assert.equal(w.CortexAcademy.status(tracks.find(t => t.id === id)), 'Under construction');
   dom.window.close();
 });
@@ -59,17 +59,8 @@ test('the public catalog labels closed courses and points them at the course sta
   const { w, dom } = harness(false);
   w.CortexAcademy.renderCatalog();
   const statuses = [...w.document.querySelectorAll('.academy-status')].map(node => node.textContent);
-  // The catalog lists the open courses first, then the ones in review.
-  assert.deepEqual(statuses, [
-    'Beta',
-    'Beta',
-    'Beta',
-    'Beta',
-    'Beta',
-    'Under construction',
-    'Under construction',
-    'Under construction',
-  ]);
+  // Open courses come first and carry no label; only the ones in review do.
+  assert.deepEqual(statuses, ['Under construction', 'Under construction', 'Under construction']);
   const actions = [...w.document.querySelectorAll('.academy-course-bottom a')].map(a =>
     a.textContent.replace(/\s*→\s*$/, '').trim()
   );
@@ -101,16 +92,7 @@ test('a reviewer grant opens only its course in the catalog, labelled Preview', 
   const { w, dom } = harness(false, ['socrates']);
   w.CortexAcademy.renderCatalog();
   const statuses = [...w.document.querySelectorAll('.academy-status')].map(node => node.textContent);
-  assert.deepEqual(statuses, [
-    'Beta',
-    'Beta',
-    'Beta',
-    'Beta',
-    'Beta',
-    'Preview',
-    'Under construction',
-    'Under construction',
-  ]);
+  assert.deepEqual(statuses, ['Preview', 'Under construction', 'Under construction']);
   const learn = w.document.querySelector('.academy-course-bottom a[data-course="socrates"]').textContent;
   assert.doesNotMatch(learn, /View course status/);
   assert.equal(

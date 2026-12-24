@@ -15,7 +15,7 @@
   "latin": "Os parietale",
   "paired": true,
   "blurb": "Paired bones forming the bulk of the cranial vault roof and sides; meet at the sagittal suture and join the frontal at the coronal suture.",
-  "pearl": "The pterion (frontal-parietal-temporal-sphenoid junction) is the thinnest skull point; fracture can rupture the middle meningeal artery -> epidural hematoma.",
+  "pearl": "The pterion (frontal-parietal-temporal-sphenoid junction) is the weakest skull point; fracture can rupture the middle meningeal artery -> epidural hematoma.",
   "region": "cranial",
   "view": "skull"
  },
@@ -25,7 +25,7 @@
   "latin": "Os temporale",
   "paired": true,
   "blurb": "Paired bones at the lower lateral skull housing the middle/inner ear; squamous, petrous, tympanic, and mastoid parts plus the zygomatic process.",
-  "pearl": "Petrous part holds the cochlea/vestibule; basilar fracture causes Battle sign (mastoid bruising) and CSF otorrhea. Facial nerve exits the stylomastoid foramen.",
+  "pearl": "Petrous part holds the cochlea/vestibule; a basilar fracture here can cause Battle sign (mastoid bruising) and CSF otorrhea. Facial nerve exits the stylomastoid foramen.",
   "region": "cranial",
   "view": "skull"
  },
@@ -64,8 +64,8 @@
   "name": "Maxilla",
   "latin": "Maxilla",
   "paired": true,
-  "blurb": "Paired upper-jaw bones fused at the midline that form the upper teeth sockets, hard palate, orbital floor, and nasal aperture margins.",
-  "pearl": "Infraorbital foramen transmits the infraorbital nerve (CN V2); the maxillary sinus is the largest paranasal sinus and roots of upper molars project into it.",
+  "blurb": "Paired upper-jaw bones fused at the midline that form the upper teeth sockets and most of the hard palate, orbital floor, and nasal aperture margins.",
+  "pearl": "Infraorbital foramen transmits the infraorbital nerve (CN V2); the maxillary sinus is the largest paranasal sinus and roots of upper molars can project into it.",
   "region": "facial",
   "view": "skull"
  },
@@ -84,7 +84,7 @@
   "name": "Nasal bone",
   "latin": "Os nasale",
   "paired": true,
-  "blurb": "Two small rectangular bones forming the bony bridge of the nose, articulating superiorly with the frontal bone and the maxillary frontal processes.",
+  "blurb": "Two small rectangular bones forming the bony bridge of the nose, articulating superiorly with the frontal bone and laterally with the maxillary frontal processes.",
   "pearl": "Most commonly fractured facial bone; distal nose is cartilage, so a 'broken nose' usually involves the nasal bones plus septal cartilage.",
   "region": "facial",
   "view": "skull"
@@ -95,7 +95,7 @@
   "latin": "Os lacrimale",
   "paired": true,
   "blurb": "The smallest, most fragile facial bone in the medial orbital wall; its groove helps form the fossa for the lacrimal sac.",
-  "pearl": "Lacrimal groove + maxillary frontal process form the nasolacrimal canal draining tears to the inferior meatus; key landmark in dacryocystorhinostomy.",
+  "pearl": "Lacrimal groove + maxillary frontal process form the fossa for the lacrimal sac, which drains tears through the nasolacrimal canal to the inferior meatus; key landmark in dacryocystorhinostomy.",
   "region": "facial",
   "view": "skull"
  },
@@ -124,8 +124,8 @@
   "name": "Vomer",
   "latin": "Vomer",
   "paired": false,
-  "blurb": "A thin plough-shaped midline bone forming the posteroinferior part of the bony nasal septum, sitting on the maxilla and palatine bones.",
-  "pearl": "With the ethmoid perpendicular plate it makes the bony septum; deviation here causes a deviated septum. Vomer = Latin for 'ploughshare.'",
+  "blurb": "A thin plow-shaped midline bone forming the posteroinferior part of the bony nasal septum, sitting on the maxilla and palatine bones.",
+  "pearl": "With the ethmoid perpendicular plate it makes the bony septum; deviation here causes a deviated septum. Vomer = Latin for 'plowshare.'",
   "region": "facial",
   "view": "skull"
  },
@@ -135,7 +135,7 @@
   "latin": "Mandibula",
   "paired": false,
   "blurb": "The lower jaw and only movable skull bone; its condyle forms the temporomandibular joint with the temporal bone.",
-  "pearl": "Inferior alveolar nerve (CN V3) enters the mandibular foramen and exits the mental foramen — target of the inferior alveolar nerve block in dentistry.",
+  "pearl": "Inferior alveolar nerve (CN V3) enters the mandibular foramen, where dentists aim the inferior alveolar nerve block; its mental branch exits the mental foramen.",
   "region": "facial",
   "view": "skull"
  },
@@ -204,7 +204,7 @@
   "name": "Cervical vertebrae (C3–C7)",
   "latin": "Vertebrae cervicales (III–VII)",
   "paired": false,
-  "blurb": "Small typical neck vertebrae with bifid spinous processes and transverse foramina transmitting the vertebral arteries.",
+  "blurb": "Small neck vertebrae; the typical ones (C3–C6) have bifid spinous processes and transverse foramina transmitting the vertebral arteries.",
   "pearl": "Vertebral artery runs through foramina transversaria of C6–C1 (skips C7); C7 is the vertebra prominens with a long non-bifid spine.",
   "region": "vertebral",
   "view": "spine"
@@ -214,7 +214,7 @@
   "name": "Thoracic vertebrae (T1–T12)",
   "latin": "Vertebrae thoracicae (I–XII)",
   "paired": false,
-  "blurb": "Twelve mid-spine vertebrae with costal facets on bodies and transverse processes that articulate with the ribs.",
+  "blurb": "Twelve mid-spine vertebrae with costal facets on their bodies, and on the transverse processes of T1–T10, that articulate with the ribs.",
   "pearl": "Heart-shaped body, long downward-sloping spines, and demifacets for rib heads; the only region articulating directly with ribs.",
   "region": "vertebral",
   "view": "spine"
@@ -291,11 +291,11 @@
  },
  {
   "id": "false-ribs",
-  "name": "False ribs (8–10)",
-  "latin": "Costae spuriae (VIII–X)",
+  "name": "False ribs (8–10 shown)",
+  "latin": "Costae spuriae",
   "paired": true,
-  "blurb": "Ribs 8–10 whose costal cartilages join the cartilage of the rib above rather than the sternum directly (vertebrochondral).",
-  "pearl": "Their joined cartilages form the costal margin (subcostal angle); rib 10 is typically the lowest rib reaching the costal arch anteriorly.",
+  "blurb": "Ribs 8–10 whose costal cartilages join the cartilage of the rib above rather than the sternum directly (vertebrochondral). The floating ribs (11–12) are usually counted as false ribs too.",
+  "pearl": "Their cartilages join with rib 7's to form the costal margin. The right and left margins meet at the subcostal angle; rib 10 is classically the lowest rib in the margin, but its tip floats free in many people.",
   "region": "thorax",
   "view": "thorax"
  },
@@ -305,7 +305,7 @@
   "latin": "Costae fluctuantes (XI–XII)",
   "paired": true,
   "blurb": "Lowest two ribs with no anterior cartilage attachment; their tips end freely in the posterior abdominal wall musculature.",
-  "pearl": "Lack a tubercle and articulate with only one vertebral body (single facet, no costotransverse joint); the rib 12 tip overlies the kidney.",
+  "pearl": "Lack a tubercle and articulate with only one vertebral body (single facet, no costotransverse joint); rib 12 crosses behind the upper part of the kidney.",
   "region": "thorax",
   "view": "thorax"
  },
@@ -315,7 +315,7 @@
   "latin": "Clavicula",
   "paired": true,
   "blurb": "S-shaped strut bone bridging the sternal manubrium to the scapular acromion, forming the only bony link of the arm to the axial skeleton.",
-  "pearl": "Most commonly fractured bone in childhood; classic break at the junction of middle and lateral thirds, its weakest point.",
+  "pearl": "One of the most commonly fractured bones in childhood; classic break at the junction of middle and lateral thirds, its weakest point.",
   "region": "upper-limb",
   "view": "mixed"
  },
@@ -355,7 +355,7 @@
   "latin": "Ulna",
   "paired": true,
   "blurb": "Medial (pinky-side) forearm bone; its trochlear notch grips the humeral trochlea, making it the main bone of the elbow hinge.",
-  "pearl": "The olecranon is the bony point of the elbow; the ulnar nerve runs in the groove behind the medial epicondyle ('funny bone').",
+  "pearl": "The olecranon is the bony point of the elbow; the ulnar nerve runs in the groove behind the medial epicondyle of the humerus ('funny bone').",
   "region": "upper-limb",
   "view": "mixed"
  },
@@ -374,7 +374,7 @@
   "name": "Lunate",
   "latin": "Os lunatum",
   "paired": true,
-  "blurb": "Crescent-moon-shaped carpal in the center of the proximal row, articulating with the radius above and the capitate below.",
+  "blurb": "Crescent-moon-shaped carpal in the center of the proximal row, articulating with the radius proximally and the capitate distally.",
   "pearl": "Most commonly dislocated carpal; lunate dislocation can compress the median nerve and cause acute carpal tunnel syndrome.",
   "region": "upper-limb",
   "view": "mixed"
@@ -405,7 +405,7 @@
   "latin": "Os trapezium",
   "paired": true,
   "blurb": "Lateral carpal of the distal row articulating with the first metacarpal to form the highly mobile saddle joint of the thumb.",
-  "pearl": "Its saddle (carpometacarpal) joint of the thumb is a frequent site of osteoarthritis; the FCR tendon grooves its palmar tubercle.",
+  "pearl": "Its saddle (carpometacarpal) joint of the thumb is a frequent site of osteoarthritis; the FCR tendon runs in a groove beside its palmar tubercle.",
   "region": "upper-limb",
   "view": "mixed"
  },
@@ -415,7 +415,7 @@
   "latin": "Os trapezoideum",
   "paired": true,
   "blurb": "Small wedge-shaped carpal of the distal row, articulating mainly with the base of the second metacarpal.",
-  "pearl": "Smallest bone of the distal carpal row and the least commonly fractured/dislocated carpal due to its protected, wedged position.",
+  "pearl": "Smallest bone of the distal carpal row and the least commonly fractured carpal due to its protected, wedged position.",
   "region": "upper-limb",
   "view": "mixed"
  },
@@ -464,7 +464,7 @@
   "name": "Middle phalanges (hand)",
   "latin": "Phalanges mediae manus",
   "paired": true,
-  "blurb": "The intermediate finger bones present in digits 2-5, lying between the proximal and distal phalanges at the PIP joints.",
+  "blurb": "The intermediate finger bones present in digits 2-5, lying between the proximal phalanges (at the PIP joints) and the distal phalanges (at the DIP joints).",
   "pearl": "Absent in the thumb; the central slip of the extensor expansion inserts on its base, and its rupture causes boutonniere deformity.",
   "region": "upper-limb",
   "view": "mixed"
@@ -475,7 +475,7 @@
   "latin": "Phalanges distales manus",
   "paired": true,
   "blurb": "The fingertip bones of all five digits, bearing the flattened ungual tuberosity that supports the nail bed and pulp.",
-  "pearl": "Avulsion of the terminal extensor tendon at its base causes mallet finger (drooping fingertip); FDP inserts on its palmar base.",
+  "pearl": "Avulsion of the terminal extensor tendon at its base causes mallet finger (drooping fingertip); in digits 2-5, FDP inserts on its palmar base.",
   "region": "upper-limb",
   "view": "mixed"
  },
@@ -535,7 +535,7 @@
   "latin": "Tibia",
   "paired": true,
   "blurb": "Medial, weight-bearing leg bone; plateau articulates with the femur, distal end forms the medial malleolus of the ankle.",
-  "pearl": "Most commonly fractured long bone and most common open fracture due to its subcutaneous anteromedial (shin) surface.",
+  "pearl": "A commonly fractured long bone, and prone to open fractures due to its subcutaneous anteromedial (shin) surface.",
   "region": "lower-limb",
   "view": "mixed"
  },
@@ -545,7 +545,7 @@
   "latin": "Fibula",
   "paired": true,
   "blurb": "Slender lateral leg bone; bears little weight, distal end forms the lateral malleolus and stabilizes the ankle mortise.",
-  "pearl": "Common fibular nerve wraps the fibular neck - fracture there causes foot drop with loss of dorsiflexion and eversion.",
+  "pearl": "Common fibular nerve wraps the fibular neck - fracture there can cause foot drop with loss of dorsiflexion and eversion.",
   "region": "lower-limb",
   "view": "mixed"
  },
@@ -555,7 +555,7 @@
   "latin": "Calcaneus (Os calcis)",
   "paired": true,
   "blurb": "Largest tarsal bone forming the heel; articulates superiorly with the talus and anteriorly with the cuboid, anchors the Achilles tendon.",
-  "pearl": "Most fractured tarsal, classically from a fall onto the heels; look for an associated lumbar compression fracture (Lover's leap).",
+  "pearl": "Most fractured tarsal, classically from a fall onto the heels (lover's fracture); look for an associated lumbar compression fracture.",
   "region": "lower-limb",
   "view": "mixed"
  },
@@ -564,7 +564,7 @@
   "name": "Talus",
   "latin": "Talus",
   "paired": true,
-  "blurb": "Transmits body weight to the foot; sits in the ankle mortise between tibia, fibula, and calcaneus, with no muscle attachments.",
+  "blurb": "Transmits body weight to the foot; sits in the ankle mortise formed by the tibia and fibula, on top of the calcaneus, and has no muscle attachments.",
   "pearl": "Largely retrograde blood supply means neck fractures (aviator's astragalus) risk avascular necrosis of the body.",
   "region": "lower-limb",
   "view": "mixed"
@@ -575,7 +575,7 @@
   "latin": "Os naviculare",
   "paired": true,
   "blurb": "Boat-shaped medial midfoot tarsal lying between the talus head and the three cuneiforms, in the medial longitudinal arch.",
-  "pearl": "Its tuberosity is the insertion of tibialis posterior; an accessory navicular is a common cause of medial midfoot pain.",
+  "pearl": "Its tuberosity is the insertion of tibialis posterior; an accessory navicular is usually painless but can cause medial midfoot pain.",
   "region": "lower-limb",
   "view": "mixed"
  },
@@ -644,7 +644,7 @@
   "name": "Middle phalanges (foot)",
   "latin": "Phalanges mediae (pedis)",
   "paired": true,
-  "blurb": "Short intermediate toe bones present in toes 2-5; sit between the proximal and distal phalanges at the PIP joints.",
+  "blurb": "Short intermediate toe bones present in toes 2-5; sit between the proximal phalanges (at the PIP joints) and the distal phalanges (at the DIP joints).",
   "pearl": "Absent in the hallux; flexor digitorum brevis inserts here, splitting to let flexor digitorum longus pass to the distal phalanx.",
   "region": "lower-limb",
   "view": "mixed"
@@ -655,7 +655,7 @@
   "latin": "Phalanges distales (pedis)",
   "paired": true,
   "blurb": "Terminal toe bones bearing the nails; each has a flattened distal tuberosity and forms the tip of each toe.",
-  "pearl": "Distal phalanx of the hallux receives flexor hallucis longus and extensor hallucis longus, key for push-off in gait.",
+  "pearl": "Distal phalanx of the hallux receives extensor hallucis longus and flexor hallucis longus; the flexor is key for push-off in gait.",
   "region": "lower-limb",
   "view": "mixed"
  }

@@ -354,7 +354,7 @@ function harness(saved = new Map(), data = original) {
   partial.nodes.get('#academy-next').onclick();
   partial.nodes.get('answer-' + ((first.steps[1].answer + 1) % first.steps[1].options.length)).onclick();
   const before = structuredClone(partial.internal.courses.get(section).progress.lessons[first.id]);
-  const revised = bump(original, 2, lesson => {
+  const revised = bump(original, first.revision + 1, lesson => {
     lesson.title = 'Revised title';
     lesson.steps[0].paragraphs[0] = 'Revised paragraph';
     lesson.steps[1].options.reverse();
@@ -373,8 +373,11 @@ function harness(saved = new Map(), data = original) {
   assert.match(refreshed.html, /Revised title/);
   assert.match(refreshed.html, /Revised explanation/);
   assert.match(refreshed.html, /Read the revised lesson \(includes answers\)/);
-  assert.equal(JSON.parse(refreshed.saved.get(`cs-academy-${section}-v1`)).lessons[first.id].content.revision, 1);
-  const reshaped = bump(revised, 3, lesson => {
+  assert.equal(
+    JSON.parse(refreshed.saved.get(`cs-academy-${section}-v1`)).lessons[first.id].content.revision,
+    first.revision
+  );
+  const reshaped = bump(revised, first.revision + 2, lesson => {
     lesson.steps.splice(1, 1);
     lesson.steps.push({ id: 'inserted-step', kind: 'read', paragraphs: ['Inserted step'] });
   });
@@ -394,7 +397,7 @@ function harness(saved = new Map(), data = original) {
   await snapshot.api.load(section, 'test');
   snapshot.api.open(section, first.id, 1);
   const snapshotRecord = snapshot.internal.courses.get(section).progress.lessons[first.id];
-  assert.equal(snapshotRecord.content.revision, 1, 'A completed lesson keeps its snapshot');
+  assert.equal(snapshotRecord.content.revision, first.revision, 'A completed lesson keeps its snapshot');
   assert.equal(snapshotRecord.content.steps[1].answer, first.steps[1].answer);
   assert.ok(snapshot.html.includes(first.steps[1].explanation));
   assert.match(snapshot.html, /revised since you started/);
@@ -443,7 +446,11 @@ function harness(saved = new Map(), data = original) {
     tableReload.nodes.get('#academy-next').onclick();
     tableReload.nodes.get('#academy-next-lesson').onclick();
     assert.match(tableReload.html, new RegExp(later.title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
-    for (const lesson of original.lessons.filter(lesson => lesson.group !== 'physiology')) {
+  }
+  if (section === 'reference') {
+    const reviewed = original.lessons.filter(lesson => lesson.group !== 'physiology');
+    assert.ok(reviewed.length > 0);
+    for (const lesson of reviewed) {
       assert.equal(lesson.review.status, 'pending');
       assert.equal(lesson.review.reviewer, null);
       assert.equal(lesson.review.reviewedAt, null);
