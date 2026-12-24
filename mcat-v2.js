@@ -705,7 +705,7 @@ function renderV2MathHome() {
         ${allowed ? '' : '<p>Opens after two different foundation variants are completed.</p>'}</article>`;
       })
       .join('')}</div>
-    ${v2MathTransfer ? `<details class="course-map"><summary>Application scope and sources</summary><p>${esc(v2MathTransfer.reviewStatus)}</p><p>${esc(v2MathTransfer.exposurePolicy)}</p><ul>${v2MathTransfer.sources.map(source => `<li><a href="${esc(source.url)}" target="_blank" rel="noopener">${esc(source.title)}</a></li>`).join('')}</ul></details>` : '<p>New-context applications did not download. Foundation work and saved sessions remain available.</p><button class="btn" id="math-transfer-retry">Retry applications</button>'}
+    ${v2MathTransfer ? `<details class="course-map"><summary>Application scope and sources</summary><div><p>${esc(v2MathTransfer.reviewStatus)}</p><p>${esc(v2MathTransfer.exposurePolicy)}</p><ul>${v2MathTransfer.sources.map(source => `<li><a href="${esc(source.url)}" target="_blank" rel="noopener">${esc(source.title)}</a></li>`).join('')}</ul></div></details>` : '<p>New-context applications did not download. Foundation work and saved sessions remain available.</p><button class="btn" id="math-transfer-retry">Retry applications</button>'}
     ${v2EvidenceMarkup(v2State.math.history.map(run => McatV2Core.mathEvidence(v2State, run)))}${v2MathHistory()}
     <p class="course-caption">Unseen means no earlier display found in this browser’s saved history. Foundation variants reuse a model; applications change the context or required operation. Neither is a calibrated assessment of transfer. Help and repeat exposure remain labeled.</p></main>`);
   main.querySelector('#math-resume')?.addEventListener('click', renderV2Math);
@@ -1539,7 +1539,7 @@ function renderV2Today() {
     ${v2PlanEditor(today)}${v2PastChoicesMarkup()}
     <div class="course-actions today-management"><button class="btn" data-v2-view="weekly">View or adjust my week →</button><button class="btn" data-v2-view="diagnose">Investigate a mistake</button></div>
     <div class="course-actions v2-today-links"><button class="btn" id="v2-browse-course">Explore ${courseData.units.length} lessons</button><button class="btn" id="v2-browse-practice">Browse practice</button><button class="btn" id="v2-browse-progress">See my progress</button></div>
-    ${guidePlan() ? `<details class="course-map"><summary>${guidePlan().flexible ? 'Your earlier daily sessions' : 'Your original reference plan'}</summary><p>The earlier daily plan and its completed work are preserved. Your weekly availability now sets the primary Today view.</p><button class="ghostbtn" id="v2-original-plan">Open original daily plan</button></details>` : ''}
+    ${guidePlan() ? `<details class="course-map"><summary>${guidePlan().flexible ? 'Your earlier daily sessions' : 'Your original reference plan'}</summary><div><p>The earlier daily plan and its completed work are preserved. Your weekly availability now sets the primary Today view.</p><button class="ghostbtn" id="v2-original-plan">Open original daily plan</button></div></details>` : ''}
   </main>`);
   main
     .querySelectorAll('[data-today-task]')

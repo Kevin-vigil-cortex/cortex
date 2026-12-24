@@ -1337,7 +1337,7 @@ function passageBody(title, text, table, contentNote, sources = []) {
     .map(p => `<p>${esc(p)}</p>`)
     .join(
       ''
-    )}${dataTableHTML(table)}${sources.length ? `<details class="course-map"><summary>Sources and context</summary><p>These sources support the identified background concepts or research claims. The practice questions are authored by Cortex.</p>${sources.map(source => `<p><a href="${esc(source.url)}" target="_blank" rel="noopener">${esc(source.title)}</a>${source.note ? `<br>${esc(source.note)}` : ''}</p>`).join('')}</details>` : ''}</div>`;
+    )}${dataTableHTML(table)}${sources.length ? `<details class="course-map"><summary>Sources and context</summary><div><p>These sources support the identified background concepts or research claims. The practice questions are authored by Cortex.</p>${sources.map(source => `<p><a href="${esc(source.url)}" target="_blank" rel="noopener">${esc(source.title)}</a>${source.note ? `<br>${esc(source.note)}` : ''}</p>`).join('')}</div></details>` : ''}</div>`;
 }
 
 /* ---------- Passage Lab (AAMC-style science passages) ---------- */
