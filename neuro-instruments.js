@@ -318,7 +318,7 @@ function neuroBenchDetector(spec, sim) {
         : []),
     ],
     presets: (spec.presets || []).map(preset => ({
-      label: `Setting ${preset.label}`,
+      label: preset.label.length > 2 ? preset.label : `Setting ${preset.label}`,
       set: { threshold: preset.threshold, confirm: preset.confirm },
     })),
     compute: run,
@@ -439,7 +439,8 @@ function neuroBenchDetector(spec, sim) {
       if (!costs || !full) return '';
       const { costs: totals, lowest } = priced(state),
         top = Math.max(...totals, 1);
-      return `<div class="nx-live-costs"><ul>${costs.settings
+      const named = costs.settings.some(setting => setting.label.length > 2);
+      return `<div class="nx-live-costs${named ? ' has-names' : ''}"><ul>${costs.settings
         .map(
           (setting, i) =>
             `<li${lowest.includes(i) ? ' class="is-low"' : ''}><b>${esc(setting.label)}</b><span>${setting.falseActions} false, ${setting.missed} missed</span><i><i style="width:${neuroBenchPx((totals[i] / top) * 100)}%"></i></i><strong>${neuroBenchNum(totals[i])}</strong><em>${lowest.includes(i) ? 'lowest' : ''}</em></li>`
@@ -528,7 +529,10 @@ function neuroBenchMargin(spec, sim) {
     read: (state, result) => [
       ['Windows acted on', `${result.acted} of ${count}`],
       ['Windows held', String(result.held)],
-      ['Longest hold', `${neuroBenchNum(result.longestHold)} s`],
+      // Some axes count tries or windows instead of seconds.
+      /\(m?s\)/.test(series.xLabel || 'Time (s)')
+        ? ['Longest hold', `${neuroBenchNum(result.longestHold)} s`]
+        : ['Longest hold', `${neuroBenchNum(result.longestHold * series.sampleRateHz)} in a row`],
       ['Direction changes', String(result.flips), result.flips ? 'warn' : ''],
     ],
     table: (state, result) => ({
@@ -665,7 +669,8 @@ function neuroBenchCursor(spec) {
 }
 
 // Fixed decoder weights with a boundary the reader slides by changing the bias.
-function neuroBenchDecoder(spec) {
+function neuroBenchDecoder(spec, sim) {
+  const box = `nx-live-box-${esc(sim.id)}`; // two decoders on one page must not share a clip shape
   const trials = spec.trials,
     [w0, w1] = spec.weights,
     names = spec.labels,
@@ -704,9 +709,9 @@ function neuroBenchDecoder(spec) {
         return `${trial[2] ? `<circle class="neuro-fig-pt-b" cx="${cx}" cy="${cy}" r="5.5"/>` : `<rect class="neuro-fig-pt-a" x="${cx - 5}" y="${cy - 5}" width="10" height="10" fill="none" stroke-width="2"/>`}
           ${bad ? `<circle class="nx-live-miss" cx="${cx}" cy="${cy}" r="11" fill="none"/>` : ''}<text class="nx-live-tag is-quiet" x="${cx + 9}" y="${cy + 15}">${i} s</text>`;
       };
-      const svg = `<defs><clipPath id="nx-live-box"><rect x="${frame.L}" y="${frame.T}" width="${frame.R - frame.L}" height="${frame.B - frame.T}"/></clipPath></defs>
-        <g clip-path="url(#nx-live-box)"><path class="nx-live-side" d="M${px(from[0])} ${px(from[1])}L${px(to[0])} ${px(to[1])}V${upper}H${frame.L}Z"/></g>${frame.svg}
-        <g clip-path="url(#nx-live-box)"><path class="nx-live-cut" d="M${px(from[0])} ${px(from[1])}L${px(to[0])} ${px(to[1])}" fill="none"/></g>
+      const svg = `<defs><clipPath id="${box}"><rect x="${frame.L}" y="${frame.T}" width="${frame.R - frame.L}" height="${frame.B - frame.T}"/></clipPath></defs>
+        <g clip-path="url(#${box})"><path class="nx-live-side" d="M${px(from[0])} ${px(from[1])}L${px(to[0])} ${px(to[1])}V${upper}H${frame.L}Z"/></g>${frame.svg}
+        <g clip-path="url(#${box})"><path class="nx-live-cut" d="M${px(from[0])} ${px(from[1])}L${px(to[0])} ${px(to[1])}" fill="none"/></g>
         ${trials.map(point).join('')}`;
       return {
         svg,
@@ -723,7 +728,7 @@ function neuroBenchDecoder(spec) {
     read(state, result, full) {
       return [
         ['Scores, trials 0 s to ' + (trials.length - 1) + ' s', result.scores.map(neuroBenchNum).join(', ')],
-        [`Decoded ${names[1]}`, `${result.decoded.filter(Boolean).length} of ${trials.length}`],
+        [`The rule says “${names[1]}”`, `${result.decoded.filter(Boolean).length} of ${trials.length}`],
         ...(full
           ? [
               ['Labeled correctly', `${result.correct} of ${trials.length}`, result.wrong.length ? 'warn' : 'good'],
@@ -769,7 +774,10 @@ function neuroBenchAverage(spec, sim) {
         y: [Math.min(0, ...values), top * 1.12 || 1],
         xLabel: 'Sample index',
         yLabel: `${series.yLabel || 'Amplitude'} (${series.unit})`,
-        xTicks: values.map((_, i) => [i, String(i)]),
+        xTicks: (count * 22 > geom.W - 60 ? neuroBenchTicks(0, count - 1, 5) : values.map((_, i) => i)).map(i => [
+          i,
+          String(i),
+        ]),
       });
       const px = neuroBenchPx;
       const svg = `${frame.svg}${neuroBenchLine(
@@ -791,7 +799,8 @@ function neuroBenchAverage(spec, sim) {
     read(state, result) {
       const peak = result.length ? Math.max(...result.map(item => item.value)) : 0;
       return [
-        ['Output', result.length ? list(result) : 'no full window fits'],
+        // A long list says nothing at a glance. Its values stand in the table.
+        ...(count > 16 ? [] : [['Output', result.length ? list(result) : 'no full window fits']]),
         ['Output samples', `${result.length} of ${count}`],
         ['Highest value', `${neuroBenchNum(top)} in, ${neuroBenchNum(peak)} out`],
       ];
@@ -1094,7 +1103,7 @@ function neuroBenchSweep(spec) {
     compute(state) {
       const seen = grid.filter(hz => hz <= state.hz + 1e-9).length,
         best = sizes.slice(0, seen).reduce((top, size, i, list) => (size > list[top] ? i : top), 0);
-      return { size: sizes[seen - 1], seen, best: grid[best] };
+      return { size: sizes[seen - 1], seen, best: grid[best], top: sizes[best] };
     },
     facts: (state, result) => ({ hz: state.hz, best: result.best }),
     draw(state, result, geom) {
@@ -1148,7 +1157,7 @@ function neuroBenchSweep(spec) {
       'Top: the trace (mint) and the test wave (amber). Bottom: one bar for every frequency tested so far. A tall bar means the trace keeps step with that wave.',
     read: (state, result) => [
       ['Size at this frequency', `${short(result.size)} ${spec.unit}`, result.size > tallest * 0.5 ? 'good' : ''],
-      ['Largest so far', `${num(result.best)} Hz`],
+      ['Largest so far', result.top < 0.05 ? 'nothing yet' : `${num(result.best)} Hz`],
     ],
     table: (state, result) => ({
       head: ['Frequency (Hz)', `Size (${spec.unit})`],
@@ -1661,7 +1670,7 @@ function neuroBenchMarkup(sim, spec, full) {
       .filter(item => !item.zone)
       .map(control)
       .join('')}
-      <div class="nx-live-tools">${tool.presets.map((preset, i) => `<button type="button" class="nx-live-chip" data-bench-preset="${i}">${esc(preset.label)}</button>`).join('')}<button type="button" class="nx-live-chip is-reset" data-bench-reset ${view.atStart ? 'disabled' : ''}>Back to the scenario&rsquo;s setting</button></div></div>
+      <div class="nx-live-tools">${tool.presets.map((preset, i) => `<button type="button" class="nx-live-chip" data-bench-preset="${i}">${esc(preset.label)}</button>`).join('')}<button type="button" class="nx-live-chip is-reset" data-bench-reset ${view.atStart ? 'disabled' : ''}>Back to the start</button></div></div>
     <dl class="nx-live-read" data-bench-read>${view.read}</dl>
     ${later.length ? `<div class="nx-live-controls is-later"><p class="nx-live-sub">${esc(later[0].zone)}</p>${later.map(control).join('')}</div>` : ''}
     <div data-bench-extra>${view.extra}</div>${tool.hand ? neuroBenchHandMarkup(spec) : ''}

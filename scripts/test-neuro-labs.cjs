@@ -263,11 +263,13 @@ function harness(saved = new Map(), content = data) {
     // Two drawings of the same figure: one for wide screens, one for phones. Only one is shown at a time.
     const drawings = markup.match(/<div class="neuro-fig-(?:wide|slim)">[\s\S]*?<\/svg>/g);
     assert.equal(drawings?.length, 2, series.title);
-    for (const drawing of drawings)
-      assert.equal(
-        (drawing.match(/<circle /g) || []).length,
-        series.values.length + (series.markerIndices || []).length
-      );
+    for (const drawing of drawings) {
+      // A dense trace is drawn as a line alone, a sparse one shows every sample.
+      const dots = (drawing.match(/class="neuro-fig-dot"/g) || []).length;
+      assert.ok(dots === series.values.length || (dots === 0 && series.values.length > 40), series.title);
+      const rings = (drawing.match(/class="neuro-series-marker"/g) || []).length;
+      assert.equal(rings, (series.markerIndices || []).length, series.title);
+    }
   }
   // A unit's figure sits under the lesson or inside one of its sections.
   const figures = data.learningPaths[0].steps.flatMap(step => {

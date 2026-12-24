@@ -308,11 +308,11 @@ function neuroModuleArt(id) {
     }
     s += `<line x1="60" y1="176" x2="510" y2="${n(176 - 450 * 0.31)}" stroke="${W}" stroke-width="1.8"/>`;
   } else if (id === 'signals') {
-    const trace = neuroTracePath(560, 130, 62, 7, neuroRng(3));
-    s += `<line x1="0" y1="92" x2="560" y2="92" stroke="${W}" stroke-opacity=".6" stroke-dasharray="5 6"/>`;
+    const trace = neuroTracePath(560, 92, -62, 7, neuroRng(3));
+    s += `<line x1="0" y1="130" x2="560" y2="130" stroke="${W}" stroke-opacity=".6" stroke-dasharray="5 6"/>`;
     s += `<path d="${trace.d}" stroke="${M}" stroke-width="1.6"/>`;
     for (const x of trace.xs)
-      s += `<circle cx="${n(x)}" cy="68" r="5" stroke="${W}" stroke-width="1.4"/><line x1="${n(x)}" y1="196" x2="${n(x)}" y2="210" stroke="${W}" stroke-width="1.6"/>`;
+      s += `<circle cx="${n(x)}" cy="154" r="5" stroke="${W}" stroke-width="1.4"/><line x1="${n(x)}" y1="196" x2="${n(x)}" y2="210" stroke="${W}" stroke-width="1.6"/>`;
   } else if (id === 'decoding') {
     const rand = neuroRng(9);
     [60, 118, 84, 150, 40, 102].forEach((height, i) => {
@@ -693,7 +693,7 @@ async function renderNeuroEngineering(options = {}) {
       <div class="neuro-section neuro-foundations" data-reveal>
         <h2 class="neuro-section-label">Start here &middot; no prerequisites</h2>
         <div class="neuro-lablinks neuro-foundations-row">
-          <button class="neuro-lablink" id="nf-why"><b>01</b><strong>Why BCIs?</strong><span>The idea and its limits</span></button>
+          <button class="neuro-lablink" id="nf-why"><b>01</b><strong>${esc(NEURO.data?.opening?.title || 'Why BCIs?')}</strong><span>What a brain-computer interface is for</span></button>
           <button class="neuro-lablink" id="nf-sci"><b>02</b><strong>The science</strong><span>Neurons &rarr; signals</span></button>
           <button class="neuro-lablink" id="nf-code"><b>03</b><strong>Never coded?</strong><span>Python from zero</span></button>
           <button class="neuro-lablink" id="nf-track"><b>04</b><strong>The Track</strong><span>Build the BCI</span></button>
@@ -1139,7 +1139,7 @@ async function renderNeuroAbout() {
     <p class="neuro-lede">A free introduction to how brain&ndash;computer interfaces work, built around one question: how does measured neural activity become an action?</p>
     <h2>How it works</h2>
     <p>${modules.length} modules, ${steps.length} units. Each unit pairs a short lesson with recall prompts, quick checks, a Python exercise and a decision lab. Each module ends with a checkpoint: questions you have not met in its units, in a new mix on every attempt. Six practitioner projects ask you to build one piece of the pipeline, check it against several inputs and write a short engineering memo.</p>
-    <p>Python runs in your browser, in a separate worker, using Pyodide. The first run downloads the runtime. The unit exercises and the projects use only the Python standard library: plain lists and loops. ${numpyCount ? `${numpyCount} optional intermediate exercises redo the same computations with NumPy, which the runtime loads only for them.` : ''}</p>
+    <p>Python runs in your browser, in a separate worker, using Pyodide. The first run downloads the runtime. The unit exercises need only what comes with Python: plain lists and loops. ${numpyCount ? `${numpyCount} optional intermediate exercises redo the same computations with NumPy. The runtime loads it only for them, and for a project that imports it.` : ''}</p>
     <h2>Review status</h2>
     <p>The course is written and maintained by Cortex Medical Academy. ${revised < steps.length ? `${revised} of ${steps.length}` : `All ${steps.length}`} units have been checked line by line against the sources they cite.${revised < steps.length ? ' The rest are first drafts being rewritten to the same standard.' : ''} No independent subject-matter expert has reviewed the course yet. When one does, this page will say who and when.</p>
     ${modules
@@ -1550,8 +1550,8 @@ function renderNeuroTopic(topicId, opts = {}) {
       <span class="neuro-eyebrow">${esc(sub?.name || '').toUpperCase()}</span>
       <h1 class="neuro-h1">${esc(t.title)}</h1>
       <p class="neuro-lede">${esc(t.oneLineMaster)}</p>
-      <div class="neuro-block"><span class="label">Explanation</span><p class="neuro-prose">${esc(t.explanation)}</p></div>
-      <div class="neuro-block"><span class="label">Clinical relevance</span><p class="neuro-prose">${esc(t.clinicalRelevance)}</p></div>
+      <div class="neuro-block"><span class="label">Explanation</span>${neuroParas(t.explanation, 'neuro-prose')}</div>
+      <div class="neuro-block"><span class="label">Clinical relevance</span>${neuroParas(t.clinicalRelevance, 'neuro-prose')}</div>
       ${t.vocabulary?.length ? `<div class="neuro-block"><span class="label">Vocabulary</span><div class="neuro-vocab">${t.vocabulary.map(v => `<div class="neuro-vterm"><span class="k">${esc(v.term)}</span><span>${esc(v.definition)}</span></div>`).join('')}</div></div>` : ''}
       ${t.sources?.length ? `<details class="nx-sources"><summary>Sources</summary><ul>${t.sources.map(source => `<li><a href="${esc(source.url)}" target="_blank" rel="noopener">${esc(source.title)}</a></li>`).join('')}</ul></details>` : ''}
       <div class="neuro-actions">
@@ -1627,7 +1627,21 @@ function neuroAtlasAppend() {
       hintBtn.disabled = true;
       after.appendChild(el(`<div class="sochint"><span class="label">Hint</span><p>${esc(s.hint)}</p></div>`));
     });
-  node.querySelector('[data-submit-answer]').addEventListener('click', () => {
+  let asked = false;
+  node.querySelector('[data-submit-answer]').addEventListener('click', event => {
+    const box = node.querySelector('textarea');
+    if (!box.value.trim() && !asked) {
+      asked = true;
+      event.currentTarget.textContent = 'Show the answer anyway';
+      after.appendChild(
+        el(
+          '<p class="neuro-hint" role="status">Write one sentence first, even a guess. Then you have something to compare.</p>'
+        )
+      );
+      box.focus();
+      return;
+    }
+    box.readOnly = true;
     node.querySelector('.socactions')?.remove();
     after.appendChild(
       el(
@@ -1768,7 +1782,7 @@ function neuroQuizAppend() {
       const after = node.querySelector('.after');
       after.appendChild(
         el(
-          `<div class="explain ${correct ? 'good' : 'bad'}"><span class="verdict">${correct ? 'CORRECT' : 'INCORRECT'}</span><p>${esc(q.explanation)}</p>${q.wrongAnswerHint && !correct ? `<p class="neuro-hint">${esc(q.wrongAnswerHint)}</p>` : ''}</div>`
+          `<div class="explain ${correct ? 'good' : 'bad'}"><span class="verdict">${correct ? 'CORRECT' : 'INCORRECT'}</span><p>${esc(q.explanation)}</p>${q.wrongAnswerHint && !correct ? `<p class="neuro-hint"><b>How to find it:</b> ${esc(q.wrongAnswerHint)}</p>` : ''}</div>`
         )
       );
       const row = el(
@@ -1956,6 +1970,7 @@ function neuroSeriesMarkup(series, maxSamples = 128) {
       half = step / 2 || 8,
       x = i => L + i * step,
       left = span => Math.max(L, x(span.start) - half),
+      dot = values.length < 2 ? 3 : Math.min(3, step * 0.36), // dense traces are drawn as a line alone
       segments = [];
     compare.forEach((value, i) => {
       if (value === null) return;
@@ -1972,14 +1987,14 @@ function neuroSeriesMarkup(series, maxSamples = 128) {
         <text x="${(L + R - 10) / 2}" y="237" text-anchor="middle">${esc(xLabel)}</text>${neuroYLabel(size, 115, yLabel)}</g>
       ${thresholdVisible ? `<path class="neuro-series-threshold" d="M${L} ${y(series.threshold)}H${R}" fill="none" stroke-width="2" stroke-dasharray="6 4"/>` : ''}
       ${segments.map(points => `<polyline class="neuro-fig-compare" points="${points.join(' ')}" fill="none" stroke-width="2" stroke-dasharray="3 4"/>`).join('')}
-      ${compare.map((value, i) => (value === null ? '' : `<rect class="neuro-fig-compare-dot" x="${x(i) - 3.5}" y="${y(value) - 3.5}" width="7" height="7"/>`)).join('')}
       <polyline class="neuro-fig-line" points="${values.map((value, i) => `${x(i)},${y(value)}`).join(' ')}" fill="none" stroke="currentColor" stroke-width="2"/>
-      ${values.map((value, i) => `<circle class="neuro-fig-dot" cx="${x(i)}" cy="${y(value)}" r="3" fill="currentColor"/>`).join('')}
+      ${dot < 1.5 ? '' : values.map((value, i) => `<circle class="neuro-fig-dot" cx="${x(i)}" cy="${y(value)}" r="${dot.toFixed(1)}" fill="currentColor"/>`).join('')}
+      ${compare.map((value, i) => (value === null ? '' : `<rect class="neuro-fig-compare-dot" x="${x(i) - dot - 0.5}" y="${y(value) - dot - 0.5}" width="${2 * dot + 1}" height="${2 * dot + 1}"/>`)).join('')}
       ${markers.map(index => `<circle class="neuro-series-marker" cx="${x(index)}" cy="${y(values[index])}" r="7" fill="none" stroke-width="3"><title>Marked sample ${index}</title></circle>`).join('')}</svg>`;
   };
   const notes = [
     series.compare
-      ? `Solid line with dots: ${esc(series.primaryLabel || series.title)}. Dotted line with squares: ${esc(series.compare.label)}.`
+      ? `Solid line: ${esc(series.primaryLabel || series.title)}. Dotted line with squares: ${esc(series.compare.label)}.`
       : '',
     Number.isFinite(series.threshold)
       ? `${esc(series.thresholdLabel || 'Threshold')}: ${neuroNumber(series.threshold)} ${esc(series.unit)}${thresholdVisible ? ' · dashed amber line' : ' · outside the displayed range'}.${series.thresholdLabel ? '' : ` ${markers.length} candidate events marked with white circles.`}`
@@ -1989,7 +2004,11 @@ function neuroSeriesMarkup(series, maxSamples = 128) {
       : '',
     (series.spans || []).length ? `Shaded: ${series.spans.map(span => esc(span.label)).join('; ')}.` : '',
   ].filter(Boolean);
-  const head = ['Index', xLabel, yLabel, ...(series.compare ? [series.compare.label] : [])];
+  const head = [
+    'Index',
+    xLabel,
+    ...(series.compare ? [series.primaryLabel || yLabel, series.compare.label] : [yLabel]),
+  ];
   const rows = values.map((value, i) => [
     i,
     neuroNumber(start + i / rate),
@@ -2159,9 +2178,12 @@ function neuroScatterMarkup(fig) {
   const span = (values, extra) => {
     const lo = Math.min(...values),
       hi = Math.max(...values),
-      pad = (hi - lo || 2) * extra;
-    // Whole-number axis ends once the range is wide enough to read them.
-    return hi - lo >= 4 ? [Math.floor(lo - pad), Math.ceil(hi + pad)] : [lo - pad, hi + pad];
+      range = hi - lo || 2,
+      pad = range * extra,
+      // Whole numbers once the range is wide enough to read them, otherwise a round decimal place.
+      step = range >= 4 ? 1 : 10 ** Math.floor(Math.log10(range / 4)),
+      low = Math.floor((lo - pad) / step) * step;
+    return [lo >= 0 ? Math.max(0, low) : low, Math.ceil((hi + pad) / step) * step];
   };
   const [x0, x1] = span(xs, 0.2),
     [y0, y1] = span(ys, 0.2);
@@ -2253,7 +2275,7 @@ function neuroPictureMarkup(fig) {
 // A chain of named steps, left to right on a wide page and top to bottom on a phone.
 function neuroFlowMarkup(fig) {
   return `<figure class="neuro-series nx-flow"><figcaption><b>${esc(fig.title)}</b></figcaption>
-    <ol class="nx-flow-steps${fig.loop ? ' is-loop' : ''}">${fig.steps.map(step => `<li><b>${esc(step.name)}</b><span>${esc(step.text)}</span></li>`).join('')}</ol>
+    <ol class="nx-flow-steps${fig.loop ? ' is-loop' : ''}${fig.steps.length > 5 ? ' is-long' : ''}">${fig.steps.map(step => `<li><b>${esc(step.name)}</b><span>${esc(step.text)}</span></li>`).join('')}</ol>
     ${fig.loop ? `<p class="nx-flow-back">Then back to the first step: ${esc(fig.steps[0].name)}.</p>` : ''}<p>${esc(fig.description)}</p></figure>`;
 }
 /* An instrument inside a lesson. The markup leaves a place for it; neuroMountLive wires it up once the
@@ -2352,7 +2374,7 @@ function neuroLabBrief(sim, answered) {
   plot ||= neuroSeriesMarkup(sim.series);
   const soon =
     spec && !live && plot
-      ? '<p class="nx-live-soon">Answer first. This plot then becomes adjustable so you can test the rule yourself.</p>'
+      ? '<p class="nx-live-soon">Answer first. Then you get controls to test the rule yourself.</p>'
       : '';
   return `<div class="nx-lab-brief${plot ? ' has-plot' : ''}"><div class="nx-lab-text">
       <div class="neuro-block"><span class="label">Scenario</span><p>${esc(sim.scenario)}</p></div>
@@ -2680,8 +2702,14 @@ function mountNeuroCodeSandbox(lesson, codeId, opts, shell) {
       more.open = false;
       more.querySelector('summary').focus();
     });
+    // Safari gives a clicked button no focus. So the menu closes when another control gets the focus, or
+    // when something outside is pressed, and never because the focus just went away.
     more.addEventListener('focusout', event => {
-      if (!more.contains(event.relatedTarget)) more.open = false;
+      const to = event.relatedTarget;
+      if (to && !more.contains(to) && !to.contains(more)) more.open = false;
+    });
+    sandbox.addEventListener('pointerdown', event => {
+      if (more.open && !more.contains(event.target)) more.open = false;
     });
   }
   let busy = false,
@@ -3517,12 +3545,14 @@ function neuroUnitArrive(node, key, focus) {
     target.focus({ preventScroll: true });
   }
 }
+// A number and its unit stay on one line.
+const NEURO_UNIT_GAP = /(\d) (?=(?:[µmnk]?[VAsm]|[km]?Hz|cm|[kM]?Ω|[kMG]B|µC)(?![\p{L}\d]))/gu;
 // Prose from the course file: a blank line starts a new paragraph.
 function neuroParas(text, cls = '') {
   return String(text || '')
     .split(/\n\s*\n/)
     .filter(part => part.trim())
-    .map(part => `<p${cls ? ` class="${cls}"` : ''}>${esc(part.trim())}</p>`)
+    .map(part => `<p${cls ? ` class="${cls}"` : ''}>${esc(part.trim()).replace(NEURO_UNIT_GAP, '$1\u00a0')}</p>`)
     .join('');
 }
 // A small comparison table in a lesson. The first cell of each row names the row.
