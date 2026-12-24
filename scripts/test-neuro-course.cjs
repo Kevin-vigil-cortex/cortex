@@ -219,6 +219,50 @@ test('the site refuses figures it cannot draw', async () => {
     assert.equal(valid(broken), false, JSON.stringify(broken).slice(0, 90));
 });
 
+test('every figure of the course is drawn for a wide box and for a phone, with numbers only', async () => {
+  const page = await opened('/neuro', { data: LIVE });
+  const figures = [];
+  for (const unit of Object.values(LIVE.unitLessons))
+    for (const part of [unit, ...(unit.sections || [])]) if (part.figure) figures.push(part.figure);
+  for (const item of [...LIVE.simulations, ...LIVE.neuroCodeLessons])
+    if (item.series) figures.push({ kind: 'series', ...item.series });
+  const still = figures.filter(figure => !['live', 'picture', 'flow'].includes(figure.kind));
+  assert.ok(still.length > 20);
+  for (const figure of still) {
+    const box = page.w.document.createElement('div');
+    box.innerHTML = page.run(`neuroFigureMarkup(${JSON.stringify(figure)})`);
+    const width = name => Number(box.querySelector(`.neuro-fig-${name} svg`)?.getAttribute('viewBox').split(' ')[2]);
+    assert.ok(width('wide') >= 560 && width('slim') <= 340, `${figure.title}: two drawings`);
+    assert.doesNotMatch(box.innerHTML, /NaN|undefined|Infinity/, figure.title);
+    const words = name => [...box.querySelectorAll(`.neuro-fig-${name} text`)].map(node => node.textContent);
+    assert.ok(words('slim').length >= 2, `${figure.title}: the phone drawing names its axes`);
+    for (const word of words('slim')) assert.ok(words('wide').join('|').includes(word.replace(/…$/, '')), word);
+  }
+});
+
+test('new Python is explained above the task, in the unit and in the list', async () => {
+  const data = course(d => {
+      const step = d.learningPaths[0].steps[0];
+      d.neuroCodeLessons.find(lesson => lesson.id === step.neuroCodeLessonId).newPython = [
+        { code: 'total = 0\nprint(total)  # 0', text: 'A name for a number.' },
+        { code: 'if 3 < 4:\n    print("yes")', text: 'Runs only when it is true.' },
+      ];
+    }),
+    lesson = data.learningPaths[0].steps[0].neuroCodeLessonId;
+  const page = await opened(`/neuro?code=${lesson}`, { data });
+  assert.equal(squash(page.find('.nx-newpy .label')), 'New Python here');
+  assert.deepEqual(
+    page.all('.nx-newpy pre').map(node => node.textContent),
+    ['total = 0\nprint(total)  # 0', 'if 3 < 4:\n    print("yes")'],
+    'Line breaks and signs arrive as they were written'
+  );
+  assert.deepEqual(page.all('.nx-newpy p').map(squash), ['A name for a number.', 'Runs only when it is true.']);
+  delete data.neuroCodeLessons.find(item => item.id === lesson).newPython;
+  const plain = await opened(`/neuro?code=${lesson}`, { data });
+  assert.equal(plain.find('.nx-newpy'), null);
+  assert.deepEqual([page.errors, plain.errors], [[], []]);
+});
+
 test('finished stages open again, the address names them, and nothing is lost', async () => {
   const page = await opened(`/neuro?unit=${FIRST}`);
   page.find('#neuro-unit-next').click();
