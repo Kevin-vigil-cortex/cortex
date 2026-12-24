@@ -251,7 +251,24 @@ function harness(saved = new Map(), content = data) {
     'code-collapse':
       'def collapse(s):\n    out = ""\n    for c in s:\n        if c != "_" and not out.endswith(c):\n            out += c\n    return out',
   };
-  for (const [id, code] of Object.entries(wrong)) {
+  // Slips in one line of the model solution that an earlier set of cases let through.
+  const slips = [
+    ['code-abstain-rule', 'elif score > threshold', 'elif score > margin'],
+    ['code-closed-loop-rule', 'hits += 1', 'hits = 1'],
+    ['code-cursor-step', 'return position + clipped * dt', 'return max(0, position + clipped * dt)'],
+    ['code-channel-rescale', '(f - m) / s', '(f - m) // s'],
+    ['code-channel-rescale', 'any(s == 0 for s in scales)', 'scales[-1] == 0'],
+    ['code-latency-budget', 'any(d < 0 for d in delays_ms)', 'any(d <= 0 for d in delays_ms)'],
+    ['code-confidence-gate', 'if distance < 0', 'if score < 0'],
+    ['code-on-device-summary', 'min(samples) == max(samples)', 'samples[0] == samples[-1]'],
+    ['code-data-minimization', 'if name in record:\n    ', 'if name not in record:\n            break\n'],
+    ['code-capstone-pipeline', 'count_events(clean, threshold)', 'len([v for v in clean if v <= threshold])'],
+  ].map(([id, line, slip]) => {
+    const model = data.neuroCodeLessons.find(x => x.id === id).solution;
+    assert.ok(model.includes(line), id + ': ' + line);
+    return [id, model.replace(line, slip)];
+  });
+  for (const [id, code] of [...Object.entries(wrong), ...slips]) {
     assert.equal(python(code).ok, true, id + ' slip is Python that runs');
     assert.equal(
       (
@@ -493,7 +510,7 @@ function harness(saved = new Map(), content = data) {
   malformed.code[code.id].current.manualTrace.predictions = [];
   assert.equal(harness(new Map([['cs-neuro', JSON.stringify(malformed)]])).invalid, 1);
   console.log(
-    `Neuro labs: ${data.neuroCodeLessons.length} reference functions / ${cases} CPython cases, ${Object.keys(wrong).length} wrong algorithms, ${data.simulations.length} saved simulation journeys, immutable first choices/content, plot math/labels, recovery/routes, manual trace without false pass and Stop/retry handlers passed. Browser/Pyodide checks remain separate.`
+    `Neuro labs: ${data.neuroCodeLessons.length} reference functions / ${cases} CPython cases, ${Object.keys(wrong).length + slips.length} wrong algorithms, ${data.simulations.length} saved simulation journeys, immutable first choices/content, plot math/labels, recovery/routes, manual trace without false pass and Stop/retry handlers passed. Browser/Pyodide checks remain separate.`
   );
 })().catch(error => {
   console.error(error);

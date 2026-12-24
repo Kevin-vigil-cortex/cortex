@@ -172,6 +172,15 @@ for (const lesson of numpy) {
     assert.ok(!result.every(item => item.passed), `${id}: ${changes[0][1]} is caught`);
     return result;
   };
+  failsAt('code-np-confirm-triggers', ['np.ones(n), mode="valid") == n', 'np.ones(n) / n, mode="valid") == 1']);
+  failsAt('code-np-decode-trials', ['scores > 0', 'scores > scores.mean()']);
+  failsAt('code-np-normalize-session', ['return centered / spreads', 'return (centered / spreads).round(1)']);
+  // Without its guard the simulation runs to the end and reads the wrong positions: Python stops nobody here.
+  const unguarded = failsAt('code-np-delayed-cursor', [
+    '        seen = 0\n        if n >= delay_steps:\n            seen = positions[n - delay_steps]',
+    '        seen = positions[n - delay_steps]',
+  ]);
+  assert.ok(unguarded.every(item => !/IndexError/.test(item.actual)));
   failsAt('code-np-confirm-triggers', ['+ n - 1', '+ n']);
   failsAt('code-np-confirm-triggers', ['values >= threshold', 'values > threshold']);
   failsAt('code-np-decode-trials', ['np.where(scores > 0', 'np.where(scores >= 0']);

@@ -693,7 +693,7 @@ async function renderNeuroEngineering(options = {}) {
       <div class="neuro-section neuro-foundations" data-reveal>
         <h2 class="neuro-section-label">Start here &middot; no prerequisites</h2>
         <div class="neuro-lablinks neuro-foundations-row">
-          <button class="neuro-lablink" id="nf-why"><b>01</b><strong>${esc(NEURO.data?.opening?.title || 'Why BCIs?')}</strong><span>What a brain-computer interface is for</span></button>
+          <button class="neuro-lablink" id="nf-why"><b>01</b><strong>Why BCIs?</strong><span>${esc(NEURO.data?.opening?.title || 'What a brain-computer interface is for')}</span></button>
           <button class="neuro-lablink" id="nf-sci"><b>02</b><strong>The science</strong><span>Neurons &rarr; signals</span></button>
           <button class="neuro-lablink" id="nf-code"><b>03</b><strong>Never coded?</strong><span>Python from zero</span></button>
           <button class="neuro-lablink" id="nf-track"><b>04</b><strong>The Track</strong><span>Build the BCI</span></button>

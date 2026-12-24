@@ -66,7 +66,10 @@ const snapshot = page =>
       smallestText: Math.min(...text),
       overflow: Math.max(0, document.documentElement.scrollWidth - innerWidth),
       values: [...document.querySelectorAll('[data-bench-out]')].map(node => node.textContent),
-      read: [...document.querySelectorAll('[data-bench-read] dd')].map(node => node.textContent),
+      // "Lowest so far" is a memory: it stays when the controls go back.
+      read: [...document.querySelectorAll('[data-bench-read] dd')]
+        .filter(node => !/so far/.test(node.previousElementSibling?.textContent))
+        .map(node => node.textContent),
       grip: grip ? [grip.x + grip.width / 2, grip.y + grip.height / 2] : null,
       lineY: line ? line.y : null,
       scrollY: Math.round(scrollY),
@@ -130,6 +133,7 @@ for (const sim of open) {
 /* ----- desktop: steer the cursor by hand ----- */
 {
   const page = await lab(desktop, 'sim=sim-bci-latency-trace', '[data-bench-hand]');
+  await page.locator('[data-bench-control="delay"]').fill('2');
   const say = () => page.locator('[data-hand-say]').textContent();
   const dot = () => page.locator('[data-hand-dot]').evaluate(node => Number.parseFloat(node.style.left));
   const start = await dot();
@@ -153,20 +157,12 @@ for (const sim of open) {
   await page.close();
 }
 
-/* ----- desktop: an instrument that waits for the first answer, inside its unit ----- */
+/* ----- desktop: a unit someone began in an earlier edition, with a lab that waits for the first answer ----- */
 {
-  const step = data.learningPaths[0].steps.find(
-    item => data.unitLessons[String(item.order)]?.simulation?.instrument?.gate === 'after'
-  );
-  const unit = data.unitLessons[String(step.order)];
-  const content = {
-    step,
-    unit,
-    topic: data.topics.find(topic => topic.id === step.topicId) || null,
-    checks: unit.checks || [],
-    code: null,
-    sim: unit.simulation,
-  };
+  const { step, unit, topic } = JSON.parse(
+    readFileSync(new URL('./fixtures/neuro-labs.json', import.meta.url), 'utf8')
+  ).gated;
+  const content = { step, unit, topic, checks: unit.checks || [], code: null, sim: unit.simulation };
   const stages = ['lesson', 'recall', ...(content.checks.length ? ['quiz'] : []), 'sim', 'debrief'];
   const seeded = await context(
     { viewport: { width: 1280, height: 900 } },

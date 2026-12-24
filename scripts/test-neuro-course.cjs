@@ -666,5 +666,22 @@ test('Python errors arrive as the student’s own line, the message and one plai
   assert.match(advice({ expected: 'ValueError', actual: '3' }), /raise ValueError/);
   assert.match(advice({ expected: '[1]', actual: '1' }), /A list was expected/);
   assert.equal(advice({ expected: '3', actual: '4' }), '', 'No guess where none is safe');
+  // A row is compared entry by entry: 4.0 is 4, so the row that is really wrong gets named.
+  assert.match(
+    advice({ expected: '[[4, 5, 1], [5, 5, 0]]', actual: '[[4.0, 5.0, 1.0], [5.0, 5.0, 2.0]]' }),
+    /position 1, counted from 0: your list has \[5\.0, 5\.0, 2\.0\] there, and it should be \[5, 5, 0\]/
+  );
+  assert.match(advice({ expected: '-1.6', actual: '1.6' }), /subtraction, or at the line that should turn the sign/);
+  assert.match(
+    advice({ expected: "{'counts': [2]}", actual: "{'counts': [2], 'sound': 0}" }),
+    /For this input the result should not have the entry "sound"/
+  );
+  // The input is named as what it is, and so is the new thing to build.
+  const changed = (args, expected, arrays) =>
+    page.run(
+      `neuroCaseAdvice(${JSON.stringify({ expected, actual: expected, argsPreserved: false })}, '', ${JSON.stringify({ checks: { arrays, cases: [{ args }] } })}, 0)`
+    );
+  assert.match(changed([{ a: 1 }, ['a']], '{}'), /changed the input it was given\. .*build a new dictionary/);
+  assert.match(changed([[[1, 2]], [1, 1]], '[[0, 1]]', true), /changed the array it was given\. .*build a new array/);
   assert.equal(advice({ passed: true, expected: '3', actual: '3' }), '');
 });

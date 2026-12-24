@@ -530,7 +530,7 @@
    "subjectId": "clinical-neurotech",
    "title": "Troubleshooting Implanted Devices",
    "explanation": "“My tremor is back.” One sentence, many possible causes. The stimulator is off, the battery is empty, a wire is broken, the lead has moved, there is an infection, or a tablet was missed. Doctors call such a list a differential. You work through it from cheap and harmless checks to costly and risky ones.\n\nIs the device on, and do its settings match the last good visit? Then measure the impedance, the resistance that the current meets at each contact. A very high value points to an open circuit: the path is broken, and hardly any current flows. A very low value points to a short circuit: the current takes a shortcut from wire to wire and bypasses the brain.\n\nNext, try to see the symptom yourself. If a mechanical fault is likely, take an image and compare it with an old one. Change the settings last, because a change can hide the fault.",
-   "clinicalRelevance": "Normal values differ between devices, so the patient’s own earlier values are the best guide. A review from 2017 calls less than 250 Ω a short circuit. For an open circuit it names limits from 3,000 Ω to 10,000 Ω, depending on the model. Often nothing is broken. A report from 2005 covers 41 people who were disappointed with their stimulation. The lead was poorly placed in 19 of them and poorly programmed in 15. One lead was broken. After treatment 21 did well, and 14 did not improve.",
+   "clinicalRelevance": "Normal values differ between devices, so the patient’s own earlier values are the best guide. A review from 2017 calls less than 250 Ω a short circuit. For an open circuit it names limits from 2,000 Ω to 10,000 Ω, depending on the model. Often nothing is broken. A report from 2005 covers 41 people who were disappointed with their stimulation. The lead was poorly placed in 19 of them and poorly programmed in 15. One lead was broken. After treatment 21 did well, and 14 did not improve.",
    "vocabulary": [
     {
      "term": "Baseline",
@@ -667,7 +667,7 @@
    "subjectId": "closed-loop",
    "title": "Closed-Loop vs. Open-Loop",
    "explanation": "Two people live with a brain stimulator. The first device sends the same pulses at noon and at three in the morning, like a heater on a timer. That is an open loop. The second one measures the brain first and decides from moment to moment, like a thermostat. That is a closed loop.\n\nTo close the loop, the device needs a biomarker: a signal that rises and falls with the state you want to treat. Two designs are in use. A responsive stimulator for epilepsy waits for a pattern it was set to recognize and answers with a short burst of pulses. An adaptive stimulator for Parkinson’s disease keeps running and moves its strength up and down between two limits.\n\nA loop can save current when little is needed. It can also go wrong in ways a timer cannot. If the biomarker follows sleep or movement and not the symptom, the device faithfully treats the wrong thing.",
-   "clinicalRelevance": "The FDA approved the responsive stimulator for epilepsy in November 2013 and adaptive stimulation for Parkinson’s disease in February 2025. The adaptive trial had 68 participants who did well with constant stimulation. In the simpler of two modes the device used 15% less stimulation energy, and for most people the good hours of the day stayed about the same. Everybody knew when the loop was on. So the trial shows that a loop can run safely at home for months. Whether it feels better than constant stimulation is still open.",
+   "clinicalRelevance": "The FDA approved the responsive stimulator for epilepsy in November 2013 and adaptive stimulation for Parkinson’s disease in February 2025. The adaptive trial tested 45 people who were stable on constant stimulation. In the simpler of two modes the device delivered 15% less stimulation energy, and for most people the good hours of the day stayed about the same. Everybody knew when the loop was on. So the trial shows that a loop can run safely at home for months. Whether it feels better than constant stimulation is still open.",
    "vocabulary": [
     {
      "term": "Open loop",
@@ -782,7 +782,7 @@
    ],
    "sources": [
     {
-     "title": "Bronte-Stewart et al. (2025): adaptive stimulation at home, 68 people with Parkinson’s disease",
+     "title": "Bronte-Stewart et al. (2025): adaptive stimulation at home, 45 people with Parkinson’s disease",
      "url": "https://pubmed.ncbi.nlm.nih.gov/40982287/"
     },
     {
@@ -914,7 +914,7 @@
      "id": "cl-sz-s2",
      "question": "An epilepsy stimulator reacts hundreds of times a day without a seizure. When is that acceptable, and when not?",
      "hint": "What does one needless reaction do to the person?",
-     "answer": "It depends on the reaction. In the nine-year study all stimulation of a day added up to 3.4 minutes on average, and the pulses caused no serious side effects. A missed seizure can end in a fall. So a low threshold makes sense there. If the same detector called an ambulance or moved a robot arm, hundreds of false alarms a day would make it useless."
+     "answer": "It depends on the reaction. In the nine-year study all stimulation of a day added up to 3.4 minutes on average, and people tolerated the pulses well. A missed seizure can end in a fall. So a low threshold makes sense there. If the same detector called an ambulance or moved a robot arm, hundreds of false alarms a day would make it useless."
     }
    ],
    "sources": [
@@ -941,7 +941,7 @@
    "subjectId": "comp-neuro",
    "title": "Firing Rate Models",
    "explanation": "You could simulate ten thousand neurons, spike by spike. Or you ask only how many spikes per second they send on average. A firing rate model keeps that one number, r.\n\nIts rule is τ dr/dt = -r + f(input), where dr/dt is how fast r changes. The input sets a target, f(input), and r moves toward it. How fast depends on the time constant τ: after one τ, r has covered about 63% of the way.\n\nThe function f is called the nonlinearity. For weak input it is 0, because no cell fires fewer than zero spikes. For strong input it flattens out, because no cell fires without limit. That is saturation. The slope in between is the gain.\n\nIt gets interesting in a recurrent network, where groups talk to themselves and to each other. A group that excites itself can stay active after its input has ended. Two groups that suppress each other can settle a choice. The price: single spikes and their timing are gone.",
-   "clinicalRelevance": "No doctor diagnoses anybody with a rate model. Its use is in understanding and building. BCI decoders think in rates as well: the home system described in 2026 worked with spike counts in bins of 10 to 20 ms. Models of cells that excite each other suggest how a memory could stay alive after the stimulus is gone (reviewed in 2001) and how two competing groups could settle a decision (2006). Such models reproduce what was recorded in monkeys. That makes them good explanations, not proof.",
+   "clinicalRelevance": "No doctor diagnoses anybody with a rate model. Its use is in understanding and building. BCI decoders think in rates as well: the home system described in 2026 worked with spike counts and the strength of the fast signal in bins of 10 to 20 ms. Models of cells that excite each other suggest how a memory could stay alive after the stimulus is gone (reviewed in 2001) and how two competing groups could settle a decision (2006). Such models reproduce what was recorded in monkeys. That makes them good explanations, not proof.",
    "vocabulary": [
     {
      "term": "Firing rate",
@@ -974,7 +974,7 @@
      "id": "cn-fr-q1",
      "prompt": "Which question can a firing rate model answer?",
      "choices": [
-      "How fast does a group of cells react to new input?",
+      "How strongly does a group of cells react to input?",
       "Which cell of the group was the first to fire?",
       "By how many milliseconds does one spike lead another?",
       "Which ion channels were open during a spike?"
@@ -993,7 +993,7 @@
       "20 spikes/s"
      ],
      "correctIndex": 3,
-     "explanation": "The way to the target is 50 - 10 = 40. A step of 5 ms is a quarter of τ, so r moves by 10 and lands at 20. If you get 22.5, you forgot to subtract r. If you get 12.5, you forgot to start from the old r. 50 is where r is heading, and it takes many steps to come close.",
+     "explanation": "The way to the target is 50 - 10 = 40. A step of 5 ms is a quarter of τ, so r moves by 10 and lands at 20. If you get 22.5, you forgot to subtract r. If you get 12.5, you left out the old r in both places. 50 is where r is heading, and it takes many steps to come close.",
      "wrongAnswerHint": "Work out the distance to the target first, then take 5 / 20 of it."
     },
     {
@@ -1073,7 +1073,7 @@
    "id": "cn-hodgkin-huxley",
    "subjectId": "comp-neuro",
    "title": "Hodgkin-Huxley in 5 Minutes",
-   "explanation": "In 1952 Alan Hodgkin and Andrew Huxley wrote down why a squid’s giant nerve fiber fires. Their differential equation adds up the currents through the membrane: C dV/dt = I - gNa m³h (V - ENa) - gK n⁴ (V - EK) - gL (V - EL).\n\nIt is friendlier than it looks. C dV/dt is the current that changes the voltage V, and I is what you send in. The other three are sodium, potassium and a leak. Each g is a conductance: how easily current flows. Each E is a reversal potential, the voltage toward which that current pulls: around +50 mV for sodium, -77 mV for potassium.\n\nThe clever part is m, h and n, the gating variables. Each is the share of one kind of gate that is open, from 0 to 1. First m opens, and the voltage shoots up. Then h shuts sodium channels, n opens potassium channels, and the voltage falls.\n\nThe limit: this is one fiber of one animal. Other neurons have more kinds of channels.",
+   "explanation": "In 1952 Alan Hodgkin and Andrew Huxley wrote down why a squid’s giant nerve fiber fires. Their differential equation adds up the currents through the membrane: C dV/dt = I - gNa m³h (V - ENa) - gK n⁴ (V - EK) - gL (V - EL).\n\nIt is friendlier than it looks. C dV/dt is the current that changes the voltage V, and I is what you send in. The other three are sodium, potassium and a leak. Each g is the largest possible conductance: how easily current flows when all channels of that kind are open. Each E is a reversal potential, the voltage toward which that current pulls: around +50 mV for sodium, -77 mV for potassium.\n\nThe clever part is m, h and n, the gating variables. Each is the share of one kind of gate that is open, from 0 to 1. First m opens, and the voltage shoots up. Then h shuts sodium channels, n opens potassium channels, and the voltage falls.\n\nThe limit: this is one fiber of one animal. Other neurons have more kinds of channels.",
    "clinicalRelevance": "A disease of ion channels is called a channelopathy. In one of them, an inherited muscle disease, some sodium channels fail to inactivate: the h gate does not do its job. In 1993 a computer model showed what follows. Once more than about 0.75% of the channels stayed open, a steady push made the model muscle fire whole trains of spikes. With a slightly larger share it could not fire at all. Both fit the patients, whose muscles are sometimes stiff and sometimes paralyzed. One faulty gate, two opposite symptoms.",
    "vocabulary": [
     {
@@ -1139,7 +1139,7 @@
       "No change, because potassium ends the spike anyway"
      ],
      "correctIndex": 2,
-     "explanation": "A little sodium keeps flowing in. It works against the potassium current, so the spike lasts longer, and it holds the cell close to its threshold. In the squid model a weak steady current gets one spike out of a healthy fiber. With 10% faulty channels it fires about 55 times a second. With 20% the same current leaves the voltage stuck near -15 mV, and the fiber falls silent.",
+     "explanation": "A little sodium keeps flowing in. It works against the potassium current, so the spike lasts longer, and it holds the cell close to its threshold. In the squid model a weak steady current gets one spike out of a healthy fiber. With 10% faulty channels it fires about 50 times a second. With 20% the same current leaves the voltage stuck near -15 mV, and the fiber falls silent.",
      "wrongAnswerHint": "Sodium pulls the voltage up, so ask what a little sodium that never stops would do."
     },
     {
@@ -1272,7 +1272,7 @@
       "Raw voltages, 30,000 samples per second, as input"
      ],
      "correctIndex": 2,
-     "explanation": "A network has far more numbers to learn and needs examples for them. With little data and good features there is not much left for it to discover. Long recordings, a long history and raw voltages all favor a model that can find features of its own.",
+     "explanation": "A network has far more numbers to learn and needs examples for them. With little data and good features its lead shrinks. It need not vanish, though: in the 2020 comparison, networks still won with two minutes of motor cortex data. Long recordings, a long history and raw voltages all favor a model that can find features of its own.",
      "wrongAnswerHint": "Ask how many examples there are, and how much of the work the features have already done."
     },
     {
@@ -1868,6 +1868,14 @@
     {
      "title": "Mitchell et al. (2023): a BCI in a brain vein, four people, twelve months",
      "url": "https://pubmed.ncbi.nlm.nih.gov/36622685/"
+    },
+    {
+     "title": "Metzger et al. (2023): speech from a sheet on the surface of the brain, one person",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/37612505/"
+    },
+    {
+     "title": "Willett et al. (2023): speech from needle arrays in the cortex, one person",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/37612500/"
     }
    ]
   },
@@ -1875,8 +1883,8 @@
    "id": "im-foreign-body",
    "subjectId": "implants-materials",
    "title": "Foreign-Body Response and Chronic Stability",
-   "explanation": "Push a needle into the cortex and pull it out again. The wound closes, and little harm remains. Leave the needle in, and the tissue never quite settles. That difference is the foreign-body response.\n\nThe first to come are microglia, the immune cells of the brain. Then astrocytes, its support cells, build a layer around the implant, the glial scar. In rats, lasting inflammation and a loss of nerve cells were found around implants that stayed in place, and not after a stab alone.\n\nFor a recording, distance is what counts. If a cell ends up twice as far from the tip, more than half of its spike can be gone. The stiffness mismatch keeps the irritation going: the brain pulses with every heartbeat, and a stiff needle does not pulse along.\n\nThinner, softer and coated probes calm the reaction in animals. None of them switches it off. The tissue is only one suspect. Plugs break, insulation cracks, tips wear out. When a signal fades, check those as well.",
-   "clinicalRelevance": "How long an implant works varies a lot. In a 2013 study 56% of 78 arrays in monkeys stopped within the first year. Most stopped suddenly, and most often the hardware was damaged. In people the record is better. A 2025 preprint on 14 people with 20 arrays found spikes on about 36% of the electrodes, with a decline of 7% over the study. That was 2.8 years on average and 7.6 at most. So the tissue reaction is real, and it does not have to end a BCI.",
+   "explanation": "Push a needle into the cortex and pull it out again. The wound closes, and little harm remains. Leave the needle in, and the tissue never quite settles. That difference is the foreign-body response.\n\nThe first to come are microglia, the immune cells of the brain. Then astrocytes, its support cells, build a layer around the implant, the glial scar. In rats, lasting inflammation and a loss of nerve cells were found around implants that stayed in place, and not after a stab alone.\n\nFor a recording, distance is what counts. If a cell ends up twice as far from the tip, more than half of its spike can be gone. The stiffness mismatch keeps the irritation going: the brain pulses with every heartbeat, and a stiff needle does not pulse along.\n\nThinner, softer and coated probes calm the reaction in animals. Around threads only about 1 µm thick, mouse brains showed no scar after five months. How such threads do over years, and in people, is still open. The tissue is only one suspect. Plugs break, insulation cracks, tips wear out. When a signal fades, check those as well.",
+   "clinicalRelevance": "How long an implant works varies a lot. In a 2013 study 56% of 78 arrays in monkeys stopped within the first year. Most stopped suddenly, and most often the hardware was damaged. In people the record is better. A 2026 study of 14 people with 20 arrays found spikes on 41% of the electrodes in the first three months and on 34% in the last three. The recordings ran for up to 7.3 years. So the tissue reaction is real, and it does not have to end a BCI.",
    "vocabulary": [
     {
      "term": "Foreign-body response",
@@ -1986,7 +1994,7 @@
      "id": "im-fb-s2",
      "question": "Could a drug calm the reaction? Think it through: where should it come from, when should it act, and what could go wrong?",
      "hint": "The reaction is strongest in the first weeks, and a pill reaches the whole body.",
-     "answer": "Release it from the probe itself, so that a tiny amount works where it is needed. In a 2025 study, arrays in rats carried a coating with a steroid. Half of the contacts were made to release it during the first 11 days. In recordings over about 18 months, these contacts picked up single cells more often and with larger spikes than the others. The limits: the supply runs out, a steroid can also slow healing, and rats are not people."
+     "answer": "Release it from the probe itself, so that a tiny amount works where it is needed. In a 2025 study, arrays in three rats carried a coating with a steroid. Half of the contacts were made to release it during the first 11 days. From the second month on, these contacts picked up single cells more often than the others. One rat was followed for about 18 months. The limits: the supply runs out, a steroid can also slow healing, and rats are not people."
     }
    ],
    "sources": [
@@ -1999,12 +2007,20 @@
      "url": "https://pubmed.ncbi.nlm.nih.gov/24216311/"
     },
     {
-     "title": "Hahn et al. (2025, preprint): 20 arrays in 14 people over up to 7.6 years",
-     "url": "https://pubmed.ncbi.nlm.nih.gov/40630584/"
+     "title": "Hahn et al. (2026): 20 arrays in 14 people over up to 7.3 years",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/43099185/"
     },
     {
      "title": "Golabchi et al. (2025): a steroid coating on arrays in rats, about 18 months",
      "url": "https://pubmed.ncbi.nlm.nih.gov/40857524/"
+    },
+    {
+     "title": "Luan et al. (2017): ultrathin threads without a scar, five months in mice",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/28246640/"
+    },
+    {
+     "title": "Golabchi et al. (2019): a coating to which proteins hardly stick, tested in mice",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/31600673/"
     }
    ]
   },
@@ -2400,6 +2416,10 @@
     {
      "title": "Sorger et al. (2012): spelling letter by letter in the scanner",
      "url": "https://pubmed.ncbi.nlm.nih.gov/22748322/"
+    },
+    {
+     "title": "Azevedo et al. (2009): how many neurons the human brain has, and where",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/19226510/"
     }
    ]
   },
@@ -2533,6 +2553,14 @@
     {
      "title": "Wawrzyniak et al. (2026): lesion network mapping holds up in controlled designs",
      "url": "https://pubmed.ncbi.nlm.nih.gov/43121137/"
+    },
+    {
+     "title": "Mah et al. (2014): how the paths of blood vessels shift lesion maps, 581 patients",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/24974384/"
+    },
+    {
+     "title": "Carrera and Tononi (2014): diaschisis, effects far away from a lesion",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/24871646/"
     }
    ]
   },
@@ -2956,7 +2984,7 @@
     },
     {
      "term": "H-coil",
-     "definition": "A coil that reaches deeper, almost 3 cm, and hits a larger area."
+     "definition": "A coil that reaches deeper, about 2 to 3 cm, and hits a larger area."
     },
     {
      "term": "Motor threshold",
@@ -3030,7 +3058,7 @@
       "The H-coil, and you give up focus"
      ],
      "correctIndex": 1,
-     "explanation": "The figure-8 coil hits a small spot and reaches about 1 cm below the surface of the cortex. The H-coil reaches almost 3 cm, but over a larger area. A coil cannot be both deep and precise. The hand area lies near the surface, so here you can do without depth.",
+     "explanation": "The figure-8 coil hits a small spot and reaches about 1 cm below the surface of the cortex. The H-coil reaches about 2 to 3 cm, but over a larger area. A coil cannot be both deep and precise. The hand area lies near the surface, so here you can do without depth.",
      "wrongAnswerHint": "Depth and focus work against each other, so decide first which one you need here."
     },
     {
@@ -3137,7 +3165,7 @@
       "Whether it matters that attempt and pulse come together"
      ],
      "correctIndex": 3,
-     "explanation": "Both groups had the cap and the pulses. Only the link between them differed, so a real difference has to come from it. The arm score rose by 6.6 points in the first group (14 people) and by 2.1 in the second (13 people). These are small groups, so a larger trial has to repeat it.",
+     "explanation": "Both groups had the cap and the pulses. Only the link between them differed, so a real difference has to come from it. The arm score rose by 6.6 points in the first group (14 people) and by 2.1 in the second (13 people). These groups are small. A review from 2026 combined nine trials of this kind with 279 people and found no clear advantage.",
      "wrongAnswerHint": "List what both groups had in common, and see what is left."
     },
     {
@@ -3210,6 +3238,10 @@
     {
      "title": "FDA record DEN200046 (April 2021): a hand brace controlled by an EEG cap",
      "url": "https://www.accessdata.fda.gov/cdrh_docs/reviews/DEN200046.pdf"
+    },
+    {
+     "title": "Qin et al. (2026): BCI training after a stroke, a review of 43 trials",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42626977/"
     }
    ]
   },
@@ -3343,6 +3375,14 @@
     {
      "title": "Sayenko et al. (2013): electrodes that take turns slow down fatigue",
      "url": "https://pubmed.ncbi.nlm.nih.gov/24110512/"
+    },
+    {
+     "title": "Biasiucci et al. (2018): pulses that follow the attempt to move, 27 people after a stroke",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/29925890/"
+    },
+    {
+     "title": "Wilson et al. (2016): stimulation by muscle trigger, by timer or without movement, 122 people",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/27225977/"
     }
    ]
   }
@@ -5356,7 +5396,7 @@
     },
     {
      "label": "Test 6 on recordings with many more real events, then decide with her team",
-     "rationale": "6 is a good candidate and no more than that. Two real windows cannot tell you how often a weaker event would slip through. Older recordings can, and nobody gets a wrong pulse while you check."
+     "rationale": "6 is a good candidate and no more than that. Two real windows cannot tell you how often a weaker event would slip through. Older recordings can, and a test on them sends her no extra pulse."
     },
     {
      "label": "Keep 5, because it caught every real event of the day",
@@ -5704,11 +5744,11 @@
    "choices": [
     {
      "label": "Its input was switched off halfway",
-     "rationale": "A good first check, because it takes a second. But the input to R stays on, just as strong, to the very end. Left alone with it, R would climb to 20 and stay there."
+     "rationale": "A good first check, because it takes a second. But the input to R stays on, just as strong, to the very end. Without L, R would climb to about 40 and stay there, because each group also excites itself."
     },
     {
      "label": "L holds it down, harder the more L fires",
-     "rationale": "The two groups inhibit each other. At first both are quiet, and the input lets both climb. L is slightly ahead, so it holds R back more than R holds L back. The lead grows until L outweighs the input of R, and the target of R drops to 0. L also excites itself, so it ends far above 22. It is no bug, and you can show it: cut the connection from L to R, and R stays up."
+     "rationale": "The two groups inhibit each other. At first both are quiet, and the input lets both climb. L is slightly ahead, so it holds R back more than R holds L back. The lead grows until L outweighs the input of R, and the target of R drops to 0. Each group also excites itself, so L ends far above 22. It is no bug, and you can show it: cut the connection from L to R, and R stays up."
     },
     {
      "label": "Its cells got tired from firing",
@@ -5890,7 +5930,7 @@
     },
     {
      "label": "Cells near the tip that were lost or pushed away",
-     "rationale": "Spikes come from the few cells next to the tip, so every extra micrometer shows. Field potentials come from a far larger area and hardly notice. Worn tips and insulation can add to it, so impedance and wiring stay on the list."
+     "rationale": "Spikes come from the few cells next to the tip, so every extra micrometer shows. Field potentials come from a far larger area and hardly notice. Cracked insulation can look much the same, and the 2013 monkey study suspected it most when signals faded slowly. So impedance and wiring stay on the list."
     },
     {
      "label": "A scar that insulates the tip like a layer of plastic",
@@ -6288,7 +6328,7 @@
      "max": 90,
      "step": 5
     },
-    "explore": "Move the line and watch how often the headband would beep. It beeps once for each stretch above the line.",
+    "explore": "Move the line and watch how often the headband would beep. It beeps once for each stretch at or above the line.",
     "task": "Find a line at which the headband beeps exactly twice in this night.",
     "goal": [
      [
@@ -7402,7 +7442,7 @@
      "delay": 2,
      "gain": 2
     },
-    "done": "The new link adds 0.2 s. With a gain of 2 the product is 0.4, and the cursor settles after 0.6 s. The word “about” cost the user a third of the gain."
+    "done": "The picture now comes 0.2 s late. With a gain of 2 the product is 0.4, and the cursor settles after 0.6 s. The word “about” cost the user a third of the gain."
    },
    "difficulty": "beginner",
    "reviewStatus": "Author-written synthetic exercise. Independent engineering review is pending.",
@@ -7425,7 +7465,7 @@
     },
     {
      "label": "Halve the scale of channel 4 and test again",
-     "rationale": "Both the movement and the spread at rest have shrunk to half. With half the scale the decoder gets (29 - 20) / 1 = 9, exactly as yesterday: (38 - 20) / 2 = 9. The noise at rest had halved too, so it only returns to its old size. The test shows whether anything else has changed."
+     "rationale": "Both the movement and the spread at rest have shrunk to half. With half the scale the decoder gets (29 - 20) / 1 = 9, exactly as yesterday: (38 - 20) / 2 = 9. The noise at rest had halved too, so it only returns to its old size. Had it stayed the same, the new scale would have doubled it. The test shows whether anything else has changed."
     },
     {
      "label": "Refit all weights in a 20-minute session",
@@ -7718,7 +7758,7 @@
     },
     {
      "label": "Picky, but with three windows in a row",
-     "rationale": "That would get rid of the bump. But most real events do not climb high enough for Picky, and waiting longer cannot bring them back. The 4 missed events alone cost 32 points."
+     "rationale": "That would get rid of the bump. But Picky misses 4 events because they do not climb high enough. Waiting longer cannot bring them back, and they alone cost 32 points."
     },
     {
      "label": "Steady, because its mistakes cost the least",
@@ -8552,7 +8592,7 @@
     },
     {
      "label": "Take 12 bits and widen the range to 10 mV",
-     "rationale": "The ruler is long enough for the jump. One step is 2.44 µV, so the spike gets 28.7 steps. And 4.32 MB per second fit through the link."
+     "rationale": "The ruler is long enough for the jump. One step is 2.44 µV, so the spike gets 28.7 steps. And 4.32 MB per second fits through the link."
     },
     {
      "label": "Change nothing and rebuild the flat parts on the computer",
@@ -8666,7 +8706,7 @@
    "choices": [
     {
      "label": "Record ten times as long, so that the peak gets sharper",
-     "rationale": "A longer recording separates frequencies that lie close together. The fan does not lie close to 10 Hz in this file, it lies exactly on it. Its false peak gets just as sharp as a true one."
+     "rationale": "A longer recording separates frequencies that lie close together. In this file, the fan lies exactly at 10 Hz, and its false peak gets just as sharp as a true one."
     },
     {
      "label": "Look it up: 10 Hz lies in the alpha band, so it is the brain",
@@ -9098,13 +9138,13 @@
    "subjectId": "decoding-ai",
    "relatedTopicId": "dec-linear-decoder",
    "topicToReviewNext": "dec-linear-decoder",
-   "scenario": "You calibrate a cursor for a man who cannot move his hands. Sixteen of 17 trials follow a line. In trial 17 the cell fired at 58 spikes per second, and the computer wrote down a speed of 1 cm/s. The computer also keeps a log of everything that happens during a trial. Nobody has opened it yet. The session goes on in ten minutes.",
+   "scenario": "You calibrate a cursor for a man who cannot move his hands. Sixteen of 17 trials follow a line. In trial 17 the cell fired at 58 spikes per second, and the computer wrote down a speed of 1 cm/s. The computer also keeps a log of everything that happens during a trial. Nobody has opened it yet. The session goes on in ten minutes.",
    "signalDescription": "The plot shows the 16 ordinary trials. The check box adds trial 17. The plot calls it the broken trial. Whether it really is broken is for you to find out.",
    "decisionQuestion": "What do you do with trial 17?",
    "choices": [
     {
      "label": "Keep it in the fit, because leaving out a trial is cheating",
-     "rationale": "Leaving it out in secret would be cheating. But if the recording failed, this pair says nothing about the cell, and it still cuts the slope from 0.30 to 0.12. At 40 spikes per second the cursor would then move at 9 cm/s instead of 13."
+     "rationale": "Leaving it out in secret would be cheating. But if the recording failed, this pair says nothing about the cell, and it still cuts the slope from 0.30 to 0.12. At 40 spikes per second the cursor would then move at 9 cm/s instead of 13."
     },
     {
      "label": "Leave it out, because its leftover is by far the largest",
@@ -9112,7 +9152,7 @@
     },
     {
      "label": "Read the log, and leave it out only if the recording failed",
-     "rationale": "The reason has to come from the log and not from the plot. Here the log says that the cursor froze on the screen while the man kept trying. So 1 cm/s was not the speed he imagined. You leave the trial out, write down which one and why, and report the result of both fits."
+     "rationale": "The reason has to come from the log and not from the plot. Here the log says that the cursor froze on the screen while the man kept trying. So 1 cm/s was not the speed he imagined. You leave the trial out, write down which one and why, and report the result of both fits."
     },
     {
      "label": "Keep it, and raise the slope by hand until the line looks right",
@@ -9262,25 +9302,25 @@
    "subjectId": "decoding-ai",
    "relatedTopicId": "dec-overfitting",
    "topicToReviewNext": "dec-overfitting",
-   "scenario": "A woman with ALS tires quickly, so her session was short. You have 30 moments to train on and 30 later ones that you held back. The decoder listens to 8 cells over 3 time bins. That makes 24 weights for 30 training moments. Tomorrow she wants to know how far off the decoded speed will typically be.",
+   "scenario": "A woman with ALS tires quickly, so her session was short. You have 30 moments to train on and 30 later ones that you held back. The decoder listens to 8 cells over 3 time bins. That makes 24 weights for 30 training moments. Tomorrow she will ask you how far off the decoded speed typically is.",
    "signalDescription": "Move the penalty and watch both errors. They are mean squared errors, so the typical miss is their square root. The shaded cells are the ones that really follow the speed in this toy recording.",
    "decisionQuestion": "Which penalty do you take, and which typical miss do you tell her?",
    "choices": [
     {
-     "label": "A penalty of 10, and about 1.1 cm/s from the training moments",
-     "rationale": "The penalty is right. But 1.1 cm/s is the root of the training error of 1.26, and the weights were made for exactly these moments. On the held-out moments the miss is almost twice as large."
+     "label": "A penalty of 10, and about 1.1 cm/s from the training moments",
+     "rationale": "The penalty is right. But 1.1 cm/s is the root of the training error of 1.26, and the weights were made for exactly these moments. On the held-out moments the miss is almost twice as large."
     },
     {
-     "label": "A penalty of 10, and about 2 cm/s from the held-out moments",
-     "rationale": "The held-out error is lowest here. It is 4.14, and its root is about 2 cm/s. Tell her as well that the real miss may be a bit larger. You chose the penalty on these 30 moments, so they flatter it a little. A fresh part of the next session will show how much."
+     "label": "A penalty of 10, and about 2 cm/s from the held-out moments",
+     "rationale": "The held-out error is lowest here. It is 4.14, and its root is about 2 cm/s. Tell her as well that the real miss may be a bit larger. You chose the penalty on these 30 moments, so they flatter it a little. A fresh part of the next session will show how much."
     },
     {
-     "label": "A penalty of 0.1, and about 0.8 cm/s from the training moments",
-     "rationale": "The smallest training error belongs to the decoder that has learned the most noise. Its held-out error is 11.4, and that is a typical miss of 3.4 cm/s."
+     "label": "A penalty of 0.1, and about 0.8 cm/s from the training moments",
+     "rationale": "The smallest training error belongs to the decoder that has learned the most noise. Its held-out error is 11.4, and that is a typical miss of 3.4 cm/s."
     },
     {
      "label": "A penalty of 10,000, so that no weight can follow the noise",
-     "rationale": "No weight follows the noise any more, and none follows the signal either. The largest weight is 0.01, so the decoder always says nearly the mean speed. The held-out error is 14.2, a typical miss of 3.8 cm/s."
+     "rationale": "No weight follows the noise any more, and none follows the signal either. The largest weight is 0.01, so the decoder always says nearly the mean speed. The held-out error is 14.2, a typical miss of 3.8 cm/s."
     }
    ],
    "bestAnswerIndex": 1,
@@ -9350,7 +9390,7 @@
    "relatedTopicId": "dec-overfitting",
    "topicToReviewNext": "dec-overfitting",
    "scenario": "Tomorrow at noon you present your BCI. An intern comes in, glowing. He has tried 20 settings of the decoder, all on the same 40 test trials with two directions. The best one got 26 of 40 right. “65%, and p is 0.04,” he says. The person with the implant comes back tomorrow morning, before your talk.",
-   "signalDescription": "The hill shows how often guessers reach each number of right answers. With the last slider you let several guessers try and keep only the best one.",
+   "signalDescription": "Here the decoder competes with people who toss a coin for every trial. You set its right answers yourself. With the last slider several people toss coins, and only the best result counts.",
    "decisionQuestion": "Which number goes into your talk?",
    "choices": [
     {
@@ -9367,7 +9407,7 @@
     },
     {
      "label": "65%, with a footnote: 20 settings were tried",
-     "rationale": "The footnote belongs into every report. But the number itself stays too good, and a number is what people remember. Tomorrow morning you can measure a fair one."
+     "rationale": "The footnote belongs in every report. But the number itself stays too good, and a number is what people remember. Tomorrow morning you can measure a fair one."
     }
    ],
    "bestAnswerIndex": 0,
@@ -9445,7 +9485,7 @@
    "subjectId": "decoding-ai",
    "relatedTopicId": "bci-cursor-control",
    "topicToReviewNext": "bci-cursor-control",
-   "scenario": "For weeks her cursor ran calmly. Then her signal grew weaker, and now the cursor trembles so much that she misses small buttons. You measure again. A reading used to be off by about 0.5 cm. Now it is off by about 2 cm. The movements she wants are the same as before, at most about 1 cm per step.",
+   "scenario": "You look after a woman who steers a cursor with her motor cortex. For weeks the cursor ran calmly. Then her signal grew weaker, and now the cursor trembles so much that she misses small buttons. You measure again. A reading used to be off by about 0.5 cm. Now it is often off by 2 cm. The movements she wants are the same as before, at most about 1 cm per step.",
    "signalDescription": "The filter still runs with the old numbers. White is the movement she wants, the amber dots are the readings, and the mint line is the cursor. All numbers are toy values.",
    "decisionQuestion": "What do you change?",
    "choices": [
@@ -9462,8 +9502,8 @@
      "rationale": "The gain depends on the ratio of the two numbers. If both grow by the same factor, the cursor moves exactly as before."
     },
     {
-     "label": "Raise the noise of a reading to ±2 cm and leave the rest",
-     "rationale": "This is what has changed, so this is what you tell the filter. The average miss falls from 1.39 to 0.96 cm. The bare readings miss by 1.65 cm. The price is a cursor that runs about one step late."
+     "label": "Raise the noise of a reading to ±2 cm and leave the rest",
+     "rationale": "This is what has changed, so this is what you tell the filter. The average miss falls from 1.38 to 0.96 cm. The bare readings miss by 1.65 cm. The price is a cursor that runs about one step late."
     }
    ],
    "bestAnswerIndex": 3,
@@ -9540,7 +9580,7 @@
     "seed": 70,
     "look": 14,
     "explore": "Change one number at a time. Does the mint line chase the dots, or does it fall behind?",
-    "task": "Bring the average miss of the cursor below 0.97 cm.",
+    "task": "Bring the average miss of the cursor below 0.97 cm.",
     "goal": [
      [
       "error",
@@ -9548,7 +9588,7 @@
       0.97
      ]
     ],
-    "done": "With ±2 cm for a reading and ±1 cm for a step the cursor misses by only 0.96 cm. Now move both sliders one place the same way. The track stays, because only the ratio of the two numbers counts.",
+    "done": "With ±2 cm for a reading and ±1 cm for a step the cursor misses by only 0.96 cm. Now move both sliders one place the same way. The track stays, because only the ratio of the two numbers counts.",
     "solve": {
      "r": 5,
      "q": 3
@@ -9565,13 +9605,13 @@
    "subjectId": "decoding-ai",
    "relatedTopicId": "dec-linear-decoder",
    "topicToReviewNext": "dec-linear-decoder",
-   "scenario": "After a stroke a woman can no longer speak. Tomorrow she takes her speech BCI home, and her sister Elin will be there. Tonight you have three test sentences and one setting left, the loudness of the language model. At 0.6 all three sentences come out as she meant them.",
-   "signalDescription": "Three sentences she meant, with the candidates of the decoder. The bars show points against a candidate, and the one with the fewest points appears on the screen. The numbers are toy values.",
+   "scenario": "After a stroke a woman can no longer speak. Tomorrow she takes her speech BCI home, and her sister Elin will be there. Tonight you have three test sentences and one setting left, the loudness of the language model. After some trying you find a loudness at which all three come out as she meant them.",
+   "signalDescription": "Three sentences she meant, each with the candidates of the decoder. The numbers are toy values.",
    "decisionQuestion": "What do you do before she goes home?",
    "choices": [
     {
-     "label": "Fix the loudness at 0.6, because every sentence is right",
-     "rationale": "Three sentences are a tiny test, and you tuned the setting on exactly these three. The next rare name may already get lost at 0.6."
+     "label": "Keep that loudness, because every sentence is right",
+     "rationale": "Three sentences are a tiny test, and you tuned the setting on exactly these three. The next rare name may get lost at the same loudness."
     },
     {
      "label": "Turn it up to 1, so that her sentences are always smooth",
@@ -11787,6 +11827,30 @@
        5
       ],
       "raises": "ValueError"
+     },
+     {
+      "args": [
+       [
+        9,
+        1,
+        8,
+        2,
+        3
+       ],
+       [
+        true,
+        true,
+        true,
+        true,
+        false
+       ],
+       5
+      ],
+      "expected": [
+       2,
+       0,
+       2
+      ]
      }
     ]
    },
@@ -12188,6 +12252,28 @@
         2
        ]
       }
+     },
+     {
+      "args": [
+       {
+        "counts": [
+         3
+        ],
+        "hour": 9,
+        "name": "Bo"
+       },
+       [
+        "counts",
+        "sound",
+        "hour"
+       ]
+      ],
+      "expected": {
+       "counts": [
+        3
+       ],
+       "hour": 9
+      }
      }
     ]
    },
@@ -12371,7 +12457,7 @@
    "title": "Move the Cursor One Step",
    "codingConcept": "max and min working together",
    "neuroengineeringConcept": "From velocity to position",
-   "explanation": "This step runs behind every velocity cursor: take the velocity, hold it inside the speed limit, and add one small step to the position. The step is already there. You add the safety net.",
+   "explanation": "This step runs behind every velocity cursor: take the velocity and add one small step to the position. The step is already there. You add the safety net.",
    "newPython": [
     {
      "code": "print(min(6, 20))    # 6\nprint(max(-6, -20))  # -6",
@@ -12474,6 +12560,15 @@
        0
       ],
       "raises": "ValueError"
+     },
+     {
+      "args": [
+       -8,
+       -10,
+       4,
+       0.25
+      ],
+      "expected": -9
      }
     ]
    },
@@ -12612,6 +12707,21 @@
        50
       ],
       "raises": "ValueError"
+     },
+     {
+      "args": [
+       [
+        0,
+        30,
+        20
+       ],
+       40
+      ],
+      "expected": [
+       20,
+       30,
+       0
+      ]
      }
     ]
    },
@@ -12778,6 +12888,49 @@
        []
       ],
       "expected": []
+     },
+     {
+      "args": [
+       [
+        19,
+        1
+       ],
+       [
+        [
+         10,
+         18,
+         18,
+         10
+        ],
+        [
+         1,
+         2
+        ]
+       ]
+      ],
+      "expected": [
+       1.25,
+       -1
+      ]
+     },
+     {
+      "args": [
+       [
+        1,
+        2
+       ],
+       [
+        [
+         5,
+         5
+        ],
+        [
+         0,
+         2
+        ]
+       ]
+      ],
+      "raises": "ValueError"
      }
     ]
    },
@@ -12915,6 +13068,20 @@
        -0.1
       ],
       "raises": "ValueError"
+     },
+     {
+      "args": [
+       [
+        3,
+        1.2
+       ],
+       2,
+       0.5
+      ],
+      "expected": [
+       "right",
+       "left"
+      ]
      }
     ]
    },
@@ -13087,7 +13254,7 @@
    ],
    "codeExample": "def graded_speed(score, threshold, margin, full_speed):\n    if margin <= 0:\n        raise ValueError(\"margin must be above 0\")\n    distance = score - threshold\n    share = abs(distance) / margin\n    return full_speed * share\n\nprint(graded_speed(-0.2, 0, 0.5, 4))\n",
    "expectedOutput": "-1.6",
-   "challengePrompt": "graded_speed(score, threshold, margin, full_speed) gets a decoder score, the threshold, the width of the margin and the full speed in cm/s. Return the speed: positive to the right, negative to the left. It grows evenly from 0 at the threshold to full speed at the edge of the margin and never gets faster than that. The starter has two faults: it always goes right, and far from the threshold it goes much too fast.",
+   "challengePrompt": "graded_speed(score, threshold, margin, full_speed) gets a decoder score, the threshold, the margin on each side of it and the full speed in cm/s. Return the speed: positive to the right, negative to the left. It grows evenly from 0 at the threshold to full speed at the edge of the margin and never gets faster than that. The starter has two faults: it always goes right, and far from the threshold it goes much too fast.",
    "hint": "First cap the share. Then ask whether distance is below 0, and return the speed with the other sign if it is.",
    "solution": "def graded_speed(score, threshold, margin, full_speed):\n    if margin <= 0:\n        raise ValueError(\"margin must be above 0\")\n    distance = score - threshold\n    share = min(1, abs(distance) / margin)\n    speed = full_speed * share\n    if distance < 0:\n        return -speed\n    return speed\n\nprint(graded_speed(-0.2, 0, 0.5, 4))\n",
    "oneLineMaster": "Let the certainty set the speed, and cap it at full speed.",
@@ -13181,6 +13348,15 @@
        4
       ],
       "raises": "ValueError"
+     },
+     {
+      "args": [
+       1.75,
+       2,
+       1,
+       5
+      ],
+      "expected": -1.25
      }
     ]
    },
@@ -13329,6 +13505,22 @@
        -50
       ],
       "raises": "ValueError"
+     },
+     {
+      "args": [
+       [
+        3,
+        3,
+        -13,
+        3
+       ],
+       -50
+      ],
+      "expected": {
+       "events": 0,
+       "rms": 7,
+       "flat": false
+      }
      }
     ]
    },
@@ -13706,6 +13898,42 @@
        1
       ],
       "expected": []
+     },
+     {
+      "args": [
+       [
+        [
+         [
+          0,
+          -60,
+          -70,
+          0
+         ],
+         [
+          0,
+          0,
+          0,
+          0
+         ]
+        ]
+       ],
+       [
+        0,
+        0
+       ],
+       -50,
+       1
+      ],
+      "expected": [
+       {
+        "counts": [
+         1,
+         0
+        ],
+        "answer": "unsure",
+        "position": 0
+       }
+      ]
      }
     ]
    },
@@ -14551,6 +14779,36 @@
        0
       ],
       "raises": "ValueError"
+     },
+     {
+      "args": [
+       [
+        [
+         1,
+         3
+        ],
+        [
+         1,
+         2
+        ]
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        -1,
+        1
+       ],
+       0
+      ],
+      "expected": [
+       [
+        2,
+        1
+       ],
+       1.0
+      ]
      }
     ]
    },
@@ -14810,6 +15068,30 @@
        ]
       ],
       "raises": "ValueError"
+     },
+     {
+      "args": [
+       [
+        [
+         7,
+         1
+        ]
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        8,
+        4
+       ]
+      ],
+      "expected": [
+       [
+        0.375,
+        -0.25
+       ]
+      ]
      }
     ]
    },
@@ -14965,7 +15247,7 @@
      },
      {
       "args": [
-       1,
+       2,
        5,
        3,
        10,
@@ -14973,7 +15255,8 @@
       ],
       "expected": [
        0.0,
-       0.5
+       0.5,
+       1.0
       ]
      },
      {
@@ -15000,7 +15283,7 @@
    "newPython": [
     {
      "code": "import numpy as np\n\nhigh = np.array([False, True, True, True, True])\nsums = np.convolve(high, np.ones(3), mode=\"valid\")\nprint(sums)        # [2. 3. 3.]\nprint(sums == 3)   # [False  True  True]",
-     "text": "np.ones(3) is a row of three ones. np.convolve lays it on the first three values, adds up and moves on by one place, until the last value is reached. True counts as 1. So a sum of 3 means three high windows in a row."
+     "text": "np.ones(3) is a row of three ones. np.convolve lays it on the first three values, adds up and moves on by one place, until the last value is reached. True counts as 1. So a sum of 3 means three high windows in a row. Do not divide the ones by their number here. The sums would be rounded decimals, and == could miss a full run."
     },
     {
      "code": "import numpy as np\n\nfull = np.array([False, True, True])\nbefore = np.concatenate(([False], full[:-1]))\nprint(before)          # [False False  True]\nprint(full & ~before)  # [False  True False]",
@@ -15194,6 +15477,24 @@
        0
       ],
       "raises": "ValueError"
+     },
+     {
+      "args": [
+       [
+        1,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+       ],
+       5,
+       6
+      ],
+      "expected": [
+       6
+      ]
      }
     ]
    },
@@ -16162,7 +16463,7 @@
    "title": "Which Wave Does the Computer See?",
    "codingConcept": "Remainder and min",
    "neuroengineeringConcept": "Aliasing",
-   "explanation": "Here you turn the recipe for a wave in disguise into a small warning device. Put in the frequency of a machine and the sampling rate, and you learn where the machine will turn up in the file. If it does not turn up where it belongs, you need a faster recorder or a filter in front.",
+   "explanation": "Here you turn the recipe for a wave in disguise into a small warning device. Put in the frequency of a machine and the sampling rate, and you learn where the machine will turn up in the file. If it does not turn up where it belongs, you need a faster recorder or a filter in front. A machine that hums exactly as often as you sample, or twice as often, even ends up at 0 Hz. Then every sample hits the same point of the wave, and the file shows a flat line.",
    "newPython": [
     {
      "code": "print(17 % 5)     # 2\nprint(60 % 50)    # 10\nprint(90 % 100)   # 90",
@@ -16274,10 +16575,10 @@
    ],
    "codeExample": "def leaky_average(samples, a):\n    if len(samples) < 1:\n        return []\n    # start at the first one\n    y = samples[0]\n    result = []\n    for x in samples:\n        # forgets the old y\n        y = a * x\n        result.append(y)\n    return result\n\nprint(leaky_average([0, 8, 8, 8], 0.5))\n",
    "expectedOutput": "[0.0, 4.0, 6.0, 7.0]",
-   "challengePrompt": "leaky_average(samples, a) gets a list of voltages in microvolts and a share a between 0 and 1. Return a new list with the value of y after each sample. y starts at the first sample. Then every sample, the first one included, moves y by a times the surprise, x - y. The starter overwrites y each time, so it remembers nothing.",
-   "hint": "Only one line has to change. y should keep its old value and add a share of the surprise. The short way to add something to a name is +=.",
+   "challengePrompt": "leaky_average(samples, a) gets a list of voltages in microvolts and the number a, between 0 and 1. Return a new list with the value of y after each sample. y starts at the first sample. Then every sample, the first one included, moves y by a times the surprise, x - y. The starter overwrites y each time, so it remembers nothing.",
+   "hint": "Only one line has to change. y should keep its old value and add part of the surprise. The short way to add something to a name is +=.",
    "solution": "def leaky_average(samples, a):\n    if len(samples) < 1:\n        return []\n    # start at the first one\n    y = samples[0]\n    result = []\n    for x in samples:\n        y += a * (x - y)\n        result.append(y)\n    return result\n\nprint(leaky_average([0, 8, 8, 8], 0.5))\n",
-   "oneLineMaster": "Keep the old belief, and move it by a share of the surprise.",
+   "oneLineMaster": "Keep the old belief, and move it by part of the surprise.",
    "relatedSubjectId": "neural-signals",
    "sources": [
     {
@@ -16435,7 +16736,7 @@
    "expectedOutput": "10.0",
    "challengePrompt": "noise_size(samples) gets a list of at least one filtered voltage in microvolts. Return the noise: the median of the sizes, divided by 0.6745. A size has no minus sign. If the number of samples is even, two values share the middle, and the median is their average. The starter keeps the minus signs, does not sort, and always takes a single value.",
    "hint": "Go step by step: abs for every value, then sorted, then the middle. With 4 values, the two in the middle have the indexes 1 and 2. How do you get both of them from n?",
-   "solution": "def noise_size(samples):\n    sizes = []\n    for v in samples:\n        sizes.append(abs(v))\n    sizes = sorted(sizes)\n    n = len(sizes)\n    middle = sizes[n // 2]\n    if n % 2 == 0:\n        middle = (sizes[n // 2 - 1] + sizes[n // 2]) / 2\n    return middle / 0.6745\n\nprint(noise_size([2, -6.745, 4, -80, 9]))\n",
+   "solution": "def noise_size(samples):\n    sizes = []\n    for v in samples:\n        sizes.append(abs(v))\n    sizes = sorted(sizes)\n    n = len(sizes)\n    middle = sizes[n // 2]\n    if n % 2 == 0:\n        before = sizes[n // 2 - 1]\n        middle = (before + middle) / 2\n    return middle / 0.6745\n\nprint(noise_size([2, -6.745, 4, -80, 9]))\n",
    "oneLineMaster": "Sizes, sorted, middle, divided by 0.6745.",
    "relatedSubjectId": "neural-signals",
    "sources": [
@@ -16566,7 +16867,7 @@
    "expectedOutput": "2",
    "challengePrompt": "count_short(times) gets the spike times of one group in milliseconds, in rising order. Return how many intervals between neighboring spikes are shorter than 2 ms. An interval of exactly 2 ms is allowed. A group with one spike or none has no interval. The starter compares the times themselves with 2, but you need the distance from each spike to the next.",
    "hint": "Walk over positions instead of values, as in the box. In each round you have two times. What do you do with them to get the interval?",
-   "solution": "def count_short(times):\n    count = 0\n    for i in range(len(times) - 1):\n        if times[i + 1] - times[i] < 2:\n            count += 1\n    return count\n\nprint(count_short([10, 11.5, 30, 31, 50]))\n",
+   "solution": "def count_short(times):\n    count = 0\n    for i in range(len(times) - 1):\n        interval = times[i + 1] - times[i]\n        if interval < 2:\n            count += 1\n    return count\n\nprint(count_short([10, 11.5, 30, 31, 50]))\n",
    "oneLineMaster": "n spikes have n - 1 intervals. Count the ones that are too short.",
    "relatedSubjectId": "neural-signals",
    "sources": [
@@ -16671,7 +16972,7 @@
    "title": "Subtract What All Channels Share",
    "codingConcept": "A median along one direction",
    "neuroengineeringConcept": "Common median reference",
-   "explanation": "By hand you sorted five channels and took the one in the middle, for a single moment. NumPy does that for a whole recording in one line. Put the traces under each other, one row per channel. Then every column is one moment, and you need one median per column.",
+   "explanation": "By hand you sorted five channels and took the one in the middle, for a single moment. Now take a whole recording. Put the traces under each other, one row per channel. Then every column is one moment, and you need one median per column. You have written a median yourself, with sorted and an index. In NumPy it is a single word.",
    "newPython": [
     {
      "code": "import numpy as np\n\ntable = np.array([[1, 5, 9],\n                  [2, 6, 7]])\nprint(table.shape)   # (2, 3)",
@@ -16958,12 +17259,12 @@
   {
    "id": "code-np-band-power",
    "title": "How Strong Is One Band?",
-   "codingConcept": "np.fft.rfft and a mask",
+   "codingConcept": "A whole spectrum in one line",
    "neuroengineeringConcept": "Band power",
    "explanation": "In the plot you moved one test wave after the other along the trace. NumPy tries them all at once. That gives you the size of every wave, and from the sizes you get the power of a band. Power is the mean of the squares, as in the RMS, but only for the waves you pick. A wave of size 10 µV has a power of 10 × 10 / 2 = 50 µV².",
    "newPython": [
     {
-     "code": "import numpy as np\n\nx = np.array([0, 10, 0, -10, 0, 10, 0, -10])\nsizes = 2 * np.abs(np.fft.rfft(x)) / x.size\nprint(sizes.round(1))   # [ 0.  0. 10.  0.  0.]",
+     "code": "import numpy as np\n\nx = np.array([0, 10, 0, -10,\n              0, 10, 0, -10])\nsizes = 2 * np.abs(np.fft.rfft(x)) / x.size\nprint(sizes.round(1))\n# [ 0.  0. 10.  0.  0.]",
      "text": "np.fft.rfft tests waves that fit 0, 1, 2, 3 and 4 times into the samples. np.abs, the 2 and the number of samples turn the answers into sizes. Here a wave of size 10 fits in exactly twice."
     },
     {
@@ -16984,7 +17285,6 @@
    "difficulty": "intermediate",
    "relatedSubjectId": "neural-signals",
    "moduleId": "clean",
-   "buildsOn": "code-signal-to-noise",
    "packages": [
     "numpy"
    ],
@@ -17171,7 +17471,7 @@
    "newPython": [
     {
      "code": "hours = [1, 2, 3]\npay = [10, 20, 40]\ntotal = sum(h * p\n            for h, p in zip(hours, pay))\nprint(total)   # 170",
-     "text": "zip walks through two lists side by side. sum adds up whatever stands in front of “for”: 1 × 10 + 2 × 20 + 3 × 40 = 170. Inside parentheses you may start a new line, so long sums stay readable."
+     "text": "zip walks through two lists side by side. sum adds up whatever stands in front of “for”: 1 × 10 + 2 × 20 + 3 × 40 = 170. Inside parentheses you may start a new line, so long sums stay readable."
     },
     {
      "code": "print((7 - 4) ** 2)   # 9\nprint(7 - 4 ** 2)     # -9",
@@ -17180,7 +17480,7 @@
    ],
    "codeExample": "def fit_line(rates, speeds):\n    if len(rates) != len(speeds):\n        raise ValueError(\"Every rate needs its speed\")\n    mean_rate = sum(rates) / len(rates)\n    mean_speed = sum(speeds) / len(speeds)\n    slope = 0  # two sums, then one division\n    intercept = mean_speed\n    return [slope, intercept]\n\nline = fit_line([10, 20, 30, 40], [1, 4, 5, 10])\nprint(round(line[0], 2), round(line[1], 2))\n",
    "expectedOutput": "0.28 -2.0",
-   "challengePrompt": "fit_line(rates, speeds) gets one firing rate in spikes per second and one speed in cm/s per trial. Return a list with the slope and the intercept of the best line. The starter draws a flat line at the mean speed. If all rates are the same there is no slope to compute, so raise a ValueError. The guard for lists of different length is ready.",
+   "challengePrompt": "fit_line(rates, speeds) gets one firing rate in spikes per second and one speed in cm/s per trial. Return a list with the slope and the intercept of the best line. The starter draws a flat line at the mean speed. If all rates are the same, there is no slope to compute, so raise a ValueError. The guard for lists of different length is ready.",
    "hint": "Write the two sums of the lesson under each other and give each one a name. The upper sum needs pairs, so use zip. The lower sum needs only the rates. Look at the lower sum before you divide by it. When is it 0?",
    "solution": "def fit_line(rates, speeds):\n    if len(rates) != len(speeds):\n        raise ValueError(\"Every rate needs its speed\")\n    mean_rate = sum(rates) / len(rates)\n    mean_speed = sum(speeds) / len(speeds)\n    top = sum((r - mean_rate) * (s - mean_speed)\n              for r, s in zip(rates, speeds))\n    bottom = sum((r - mean_rate) ** 2 for r in rates)\n    if bottom == 0:\n        raise ValueError(\"All rates are the same\")\n    slope = top / bottom\n    intercept = mean_speed - slope * mean_rate\n    return [slope, intercept]\n\nline = fit_line([10, 20, 30, 40], [1, 4, 5, 10])\nprint(round(line[0], 2), round(line[1], 2))\n",
    "oneLineMaster": "Two sums and one division turn recorded trials into a weight.",
@@ -17366,7 +17666,7 @@
    "newPython": [
     {
      "code": "days = [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\"]\nprint(days[1:4])   # ['Tue', 'Wed', 'Thu']",
-     "text": "This is a slice. It starts at the first index and stops before the second one. So 1:4 gives you the places 1, 2 and 3. The length is 4 - 1 = 3."
+     "text": "This is a slice. It starts at the first index and stops before the second one. So 1:4 gives you the places 1, 2 and 3. The length is 4 -⁠ 1 = 3."
     },
     {
      "code": "row = []\nfor part in [[3, 0], [5, 1]]:\n    row = row + part\nprint(row)   # [3, 0, 5, 1]",
@@ -17863,11 +18163,11 @@
      "text": "The empty text \"\" differs from every character. So it is a good first value when nothing has come before."
     }
    ],
-   "codeExample": "def collapse(symbols):\n    letters = []\n    for symbol in symbols:\n        letters.append(symbol)  # keeps every symbol\n    return \"\".join(letters)\n\nprint(collapse(\"hh_e_ll_lloo\"))\n",
+   "codeExample": "def collapse(symbols):\n    word = []\n    for symbol in symbols:\n        word.append(symbol)  # keeps every symbol\n    return \"\".join(word)\n\nrow = \"hh_e_ll_lloo\"\nprint(collapse(row))\n",
    "expectedOutput": "hello",
    "challengePrompt": "collapse(symbols) gets a text with one symbol per moment. The sign _ is the blank. Return the word: every run of equal symbols becomes one symbol, and the blanks are gone. Two equal letters with a blank between them stay two letters. The starter keeps every symbol.",
    "hint": "Carry the previous symbol through the loop. A symbol goes into the word only if it differs from the previous one and is no blank. Does a blank also have to be remembered as the previous symbol? Try it with l_l.",
-   "solution": "def collapse(symbols):\n    letters = []\n    previous = \"\"\n    for symbol in symbols:\n        if symbol != previous and symbol != \"_\":\n            letters.append(symbol)\n        previous = symbol\n    return \"\".join(letters)\n\nprint(collapse(\"hh_e_ll_lloo\"))\n",
+   "solution": "def collapse(symbols):\n    word = []\n    previous = \"\"\n    for symbol in symbols:\n        if symbol != previous and symbol != \"_\":\n            word.append(symbol)\n        previous = symbol\n    return \"\".join(word)\n\nrow = \"hh_e_ll_lloo\"\nprint(collapse(row))\n",
    "oneLineMaster": "Melt the runs first, drop the blanks second.",
    "relatedSubjectId": "decoding-ai",
    "sources": [
@@ -17959,26 +18259,26 @@
    "title": "Solve for All Weights at Once",
    "codingConcept": "Equations with np.linalg.solve",
    "neuroengineeringConcept": "Ridge regression",
-   "explanation": "By hand you fitted one weight. A decoder with many cells needs all its weights at once. NumPy finds them by solving a set of equations, one for each weight. The penalty enters in one place only: on the diagonal of the table, below the bias.",
+   "explanation": "By hand you fitted one weight. A decoder with many cells needs all its weights at once. NumPy finds them by solving a set of equations, one for the bias and one for each weight. The penalty is added on the diagonal of the left side, everywhere except at the bias.",
    "newPython": [
     {
-     "code": "import numpy as np\n\ntable = np.array([[1, 10], [1, 20], [1, 30]])\nprint(table.T)\n# [[ 1  1  1]\n#  [10 20 30]]\nprint(table.T @ table)\n# [[   3   60]\n#  [  60 1400]]",
-     "text": ".T turns a table on its side, so rows become columns. table.T @ table multiplies every column with every column and adds up. Here 3 is the number of trials, 60 the sum of the rates and 1,400 the sum of their squares."
+     "code": "import numpy as np\n\ntable = np.array([[1, 1], [1, 2], [1, 3]])\nprint(table.T)\n# [[1 1 1]\n#  [1 2 3]]\nprint(table.T @ table)\n# [[ 3  6]\n#  [ 6 14]]",
+     "text": "Every row is a trial: a one for the bias, then the rate. The .T turns the table on its side, so rows become columns. table.T @ table multiplies every column with every column and adds up. Here 3 is the number of trials, 6 the sum of the rates and 14 the sum of their squares."
     },
     {
-     "code": "import numpy as np\n\nleft = np.array([[2, 1], [1, 3]])\nright = np.array([5, 10])\nprint(np.linalg.solve(left, right))   # [1. 3.]",
-     "text": "np.linalg.solve finds the numbers that fulfill all equations at once. 1 and 3 fit both rows: 2 × 1 + 1 × 3 = 5 and 1 × 1 + 3 × 3 = 10."
+     "code": "import numpy as np\n\nleft = np.array([[2, 1], [1, 3]])\nright = np.array([5, 10])\nprint(np.linalg.solve(left, right))\n# [1. 3.]",
+     "text": "np.linalg.solve finds the numbers that fulfill all equations at once. 1 and 3 fit both rows: 2 × 1 + 1 × 3 = 5 and 1 × 1 + 3 × 3 = 10."
     },
     {
      "code": "import numpy as np\n\nextra = 5 * np.eye(3)\nextra[0, 0] = 0\nprint(extra)\n# [[0. 0. 0.]\n#  [0. 5. 0.]\n#  [0. 0. 5.]]",
      "text": "np.eye(3) is a table with ones on the diagonal and zeros elsewhere. [row, column] picks one place. The first place on the diagonal belongs to the bias, and the bias is free."
     }
    ],
-   "codeExample": "import numpy as np\n\ndef fit_ridge(rates, speeds, penalty):\n    if penalty < 0:\n        raise ValueError(\"a penalty is never negative\")\n    ones = np.ones(len(rates))  # carries the bias\n    table = np.column_stack([ones, rates])\n    left = table.T @ table\n    right = table.T @ speeds\n    return np.linalg.solve(left, right)  # no penalty yet\n\nrates = np.array([[10], [20], [30], [40]])\nspeeds = np.array([1, 4, 5, 10])\nprint(np.round(fit_ridge(rates, speeds, 0), 2))\nprint(np.round(fit_ridge(rates, speeds, 500), 2))\n",
+   "codeExample": "import numpy as np\n\ndef fit_ridge(rates, speeds, penalty):\n    if penalty < 0:\n        raise ValueError(\"a penalty is never negative\")\n    ones = np.ones(len(rates))  # carries the bias\n    table = np.column_stack([ones, rates])\n    left = table.T @ table\n    right = table.T @ speeds\n    return np.linalg.solve(left, right)  # no penalty yet\n\nrates = np.array([[10], [20], [30], [40]])\nspeeds = np.array([1, 4, 5, 10])\nfree = fit_ridge(rates, speeds, 0)\nheld = fit_ridge(rates, speeds, 500)\nprint(np.round(free, 2))\nprint(np.round(held, 2))\n",
    "expectedOutput": "[-2.    0.28]\n[1.5  0.14]",
    "challengePrompt": "Complete fit_ridge(rates, speeds, penalty). rates is a table with one row per trial and one column per cell. speeds holds one speed per trial. Return the bias and after it one weight per cell. The starter solves the equations without a penalty. Add the penalty to every place on the diagonal of left except the first one.",
    "hint": "Build a table of the same size as left, with the penalty on its diagonal and zeros elsewhere. Set its first place to 0. Then add it to left before you solve.",
-   "solution": "import numpy as np\n\ndef fit_ridge(rates, speeds, penalty):\n    if penalty < 0:\n        raise ValueError(\"a penalty is never negative\")\n    ones = np.ones(len(rates))  # carries the bias\n    table = np.column_stack([ones, rates])\n    left = table.T @ table\n    right = table.T @ speeds\n    extra = penalty * np.eye(len(left))\n    extra[0, 0] = 0\n    return np.linalg.solve(left + extra, right)\n\nrates = np.array([[10], [20], [30], [40]])\nspeeds = np.array([1, 4, 5, 10])\nprint(np.round(fit_ridge(rates, speeds, 0), 2))\nprint(np.round(fit_ridge(rates, speeds, 500), 2))\n",
+   "solution": "import numpy as np\n\ndef fit_ridge(rates, speeds, penalty):\n    if penalty < 0:\n        raise ValueError(\"a penalty is never negative\")\n    ones = np.ones(len(rates))  # carries the bias\n    table = np.column_stack([ones, rates])\n    left = table.T @ table\n    right = table.T @ speeds\n    extra = penalty * np.eye(len(left))\n    extra[0, 0] = 0\n    return np.linalg.solve(left + extra, right)\n\nrates = np.array([[10], [20], [30], [40]])\nspeeds = np.array([1, 4, 5, 10])\nfree = fit_ridge(rates, speeds, 0)\nheld = fit_ridge(rates, speeds, 500)\nprint(np.round(free, 2))\nprint(np.round(held, 2))\n",
    "oneLineMaster": "Ridge regression is least squares with a little extra on the diagonal.",
    "relatedSubjectId": "decoding-ai",
    "difficulty": "intermediate",
@@ -17991,10 +18291,6 @@
     {
      "title": "NumPy: numpy.linalg.solve",
      "url": "https://numpy.org/doc/stable/reference/generated/numpy.linalg.solve.html"
-    },
-    {
-     "title": "scikit-learn: least squares and ridge regression",
-     "url": "https://scikit-learn.org/stable/modules/linear_model.html"
     },
     {
      "title": "NumPy: the absolute basics for beginners",
@@ -18220,24 +18516,24 @@
      "text": "Slices work on arrays, too. [:3] takes everything before place 3, and [3:] takes everything from there on. In a table they cut between rows."
     },
     {
-     "code": "import numpy as np\n\ntable = np.array([[1, 10], [1, 20], [1, 30]])\nspeeds = np.array([1, 3, 5])\nw = np.linalg.lstsq(table, speeds, rcond=None)[0]\nprint(np.round(w, 2))   # [-1.   0.2]",
+     "code": "import numpy as np\n\ntable = np.array([[1, 1], [1, 2], [1, 3]])\nspeeds = np.array([1, 3, 5])\nw = np.linalg.lstsq(table, speeds, rcond=None)[0]\nprint(np.round(w, 2))   # [-1.  2.]",
      "text": "np.linalg.lstsq finds the least squares weights for a table. The column of ones carries the bias. The function hands back several things, and [0] picks the weights. rcond=None keeps the usual rule for rounding."
     },
     {
-     "code": "import numpy as np\n\nspeeds = np.array([2, 4, 6])\nlazy = ((speeds - speeds.mean()) ** 2).sum()\nprint(lazy)   # 8.0",
+     "code": "import numpy as np\n\nspeeds = np.array([2, 4, 6])\nmiss = speeds - speeds.mean()\nprint((miss ** 2).sum())   # 8.0",
      "text": "The lazy rule says 4 every time. It misses by -2, 0 and 2, and the squares add up to 8."
     }
    ],
-   "codeExample": "import numpy as np\n\ndef held_out_r2(rates, speeds, split):\n    if split >= len(speeds):\n        raise ValueError(\"nothing left to test on\")\n    ones = np.ones(len(rates))  # carries the bias\n    table = np.column_stack([ones, rates])\n    w = np.linalg.lstsq(table, speeds, rcond=None)[0]\n    misses = ((speeds - table @ w) ** 2).sum()\n    return misses  # not cut in two, and no R² yet\n\nrates = np.array([[0], [1], [2], [3]])\nspeeds = np.array([1, 3, 4, 8])\nprint(round(held_out_r2(rates, speeds, 2), 2))\n",
+   "codeExample": "import numpy as np\n\ndef held_out_r2(rates, speeds, split):\n    if split >= len(speeds):\n        raise ValueError(\"nothing left to test on\")\n    ones = np.ones(len(rates))  # carries the bias\n    table = np.column_stack([ones, rates])\n    w = np.linalg.lstsq(table, speeds, rcond=None)[0]\n    misses = ((speeds - table @ w) ** 2).sum()\n    return misses  # not cut in two, and no R² yet\n\nrates = np.array([[0], [1], [2], [3]])\nspeeds = np.array([1, 3, 4, 8])\nscore = held_out_r2(rates, speeds, 2)\nprint(round(score, 2))\n",
    "expectedOutput": "0.75",
    "challengePrompt": "Complete held_out_r2(rates, speeds, split). rates is a table with one row per moment, speeds holds one speed per moment. Rows before split are the training part, the others are the test part. Fit the weights on the training part and return R² for the test part. If all test speeds are the same, the lazy rule makes no errors and R² has no meaning, so raise a ValueError. The starter fits and tests on everything.",
    "hint": "Cut both arrays at split. The fit sees only table[:split] and speeds[:split]. Everything after that uses the rest: your misses, the mean of the lazy rule and its squared errors.",
-   "solution": "import numpy as np\n\ndef held_out_r2(rates, speeds, split):\n    if split >= len(speeds):\n        raise ValueError(\"nothing left to test on\")\n    ones = np.ones(len(rates))  # carries the bias\n    table = np.column_stack([ones, rates])\n    train = table[:split]\n    w = np.linalg.lstsq(train, speeds[:split], rcond=None)[0]\n    test = speeds[split:]\n    misses = ((test - table[split:] @ w) ** 2).sum()\n    lazy = ((test - test.mean()) ** 2).sum()\n    if lazy == 0:\n        raise ValueError(\"the test speeds never change\")\n    return 1 - misses / lazy\n\nrates = np.array([[0], [1], [2], [3]])\nspeeds = np.array([1, 3, 4, 8])\nprint(round(held_out_r2(rates, speeds, 2), 2))\n",
+   "solution": "import numpy as np\n\ndef held_out_r2(rates, speeds, split):\n    if split >= len(speeds):\n        raise ValueError(\"nothing left to test on\")\n    ones = np.ones(len(rates))  # carries the bias\n    table = np.column_stack([ones, rates])\n    train = table[:split]\n    w = np.linalg.lstsq(train, speeds[:split], rcond=None)[0]\n    test = speeds[split:]\n    misses = ((test - table[split:] @ w) ** 2).sum()\n    lazy = ((test - test.mean()) ** 2).sum()\n    if lazy == 0:\n        raise ValueError(\"the test speeds never change\")\n    return 1 - misses / lazy\n\nrates = np.array([[0], [1], [2], [3]])\nspeeds = np.array([1, 3, 4, 8])\nscore = held_out_r2(rates, speeds, 2)\nprint(round(score, 2))\n",
    "oneLineMaster": "The first part teaches, the rest judges, and the mean is the rival to beat.",
    "relatedSubjectId": "decoding-ai",
    "difficulty": "intermediate",
    "moduleId": "training",
-   "buildsOn": "code-add-history",
+   "buildsOn": "code-fit-line",
    "packages": [
     "numpy"
    ],
@@ -18245,10 +18541,6 @@
     {
      "title": "NumPy: numpy.linalg.lstsq",
      "url": "https://numpy.org/doc/stable/reference/generated/numpy.linalg.lstsq.html"
-    },
-    {
-     "title": "Glaser et al. (2020): machine learning for neural decoding, compared on three recordings",
-     "url": "https://pubmed.ncbi.nlm.nih.gov/32737181/"
     },
     {
      "title": "NumPy: the absolute basics for beginners",
@@ -22139,7 +22431,7 @@
     },
     {
      "title": "Why cursor decoders usually predict velocity",
-     "text": "You could let the decoder predict the position itself. Then every error throws the cursor to a wrong place, and the next error throws it somewhere else. With velocity, an error only makes one step a little too long or too short. The person sees where the cursor is and steers the rest.\n\nTwo people with paralysis tried both kinds. With a position decoder the cursor wobbled from side to side about ten times on the way to a target. With a velocity decoder it was less than once. The two decoders also differed in other ways, so velocity does not deserve all the credit.\n\nThe price is drift. A small steady error in the velocity is added up twenty times a second, and a sum forgets nothing.",
+     "text": "You could let the decoder predict the position itself. Then every error throws the cursor to a wrong place, and the next error throws it somewhere else. With velocity, an error only makes one step a little too long or too short. The person sees where the cursor is and steers the rest.\n\nTwo people with paralysis tried both kinds. With a position decoder the cursor wobbled from side to side about ten times on the way to a target. With a velocity decoder it was about twice. The two decoders also differed in other ways, so velocity does not deserve all the credit.\n\nThe price is drift. A small steady error in the velocity is added up twenty times a second, and a sum forgets nothing.",
      "figure": {
       "kind": "series",
       "title": "What two velocity errors add up to",
@@ -22361,14 +22653,14 @@
        "solve": {
         "gain": 4
        },
-       "done": "With a gain of 4 the cursor is at rest on the target after 0.3 s. With 1 it needed 2.65 s, because it crawled. With 8 it needs 1.2 s, because it swings past the target and back.",
+       "done": "With a gain of 4 the cursor stays within 0.05 of the target from 0.3 s on. With 1 it needed 2.65 s, because it crawled. With 8 it needs 1.2 s, because it swings past the target and back.",
        "gate": "open"
       }
      }
     },
     {
      "title": "Smoothing: calm has a price",
-     "text": "Decoded velocities jitter, because every short window catches a slightly different number of spikes. A moving average would calm them. The usual cure is simpler, because it has to remember only one number. Let the old velocity keep most of its say:\n\nnew velocity = a × old velocity + (1 - a) × command\n\nWith a = 0.8 the cursor keeps 80% of its old velocity and takes 20% from the new command. This is exponential smoothing. It cuts random jitter to about a third. The Kalman filter from the last module does the same once it has settled.\n\nThe price is delay. A user asks for 10 cm/s, and the smoothed velocity goes 2, 3.6, 4.9, 5.9, 6.7. It takes five updates, a quarter of a second, to get two thirds of what was asked for. Stopping takes just as long. And the errors that remain are slower now. In a test with seven people, slow errors were harder to steer against than quick jitter of the same size.",
+     "text": "Decoded velocities jitter, because every short window catches a slightly different number of spikes. A moving average would calm them. The usual cure is simpler, because it has to remember only one number. Let the old velocity keep most of its say:\n\nnew velocity = a × old velocity + (1 - a) × command\n\nWith a = 0.8 the cursor keeps 80% of its old velocity and takes 20% from the new command. This is exponential smoothing. It cuts random jitter to about a third. The Kalman filter from the last module does the same once it has settled.\n\nThe price is delay. A user asks for 10 cm/s, and the smoothed velocity goes 2, 3.6, 4.9, 5.9, 6.7. It takes five updates, a quarter of a second, to get two thirds of what was asked for. Stopping takes just as long. And the errors that remain are slower now. Seven healthy people steered with the wrist while a computer added errors. Slow errors were harder to steer against than quick jitter of the same size.",
      "figure": {
       "kind": "series",
       "title": "The same velocity before and after smoothing",
@@ -22879,7 +23171,7 @@
     },
     {
      "title": "Two ways to be wrong",
-     "text": "A detector looks at one window after another and decides: act, or stay quiet. That makes four outcomes. You met two of them when you detected spikes: the miss, and the false alarm, which was called a false positive there.\n\nLower the threshold, and you miss fewer events but get more false alarms. Raise it, and both change the other way. When the scores of real events and quiet moments overlap, no threshold gets rid of both. Then you have to ask what each error does to the person.",
+     "text": "A detector looks at one window after another and decides: act, or stay quiet. That makes four outcomes. You know them from detecting spikes, where the false alarm was called a false positive.\n\nLower the threshold, and you miss fewer events but get more false alarms. Raise it, and both change the other way. When the scores of real events and quiet moments overlap, no threshold gets rid of both. Then you have to ask what each error does to the person.",
      "table": {
       "head": [
        "The device",
@@ -22934,7 +23226,7 @@
     },
     {
      "title": "What does one error cost?",
-     "text": "“How accurate is it?” is not enough. Ask three things. How many alarms a day? How many of them are real? What does one wrong action do to the person?\n\nA short burst that nobody feels may be wrong a thousand times a day. An alarm that wakes a family may not. In one study, people with frequent seizures wanted no more than one or two false alarms a week. People with rare seizures wanted no more than one or two a month. The unit on safety puts numbers on these prices."
+     "text": "“How accurate is it?” is not enough. Ask three things. How many alarms a day? How many of them are real? What does one wrong action do to the person?\n\nA short burst that nobody feels may be wrong a thousand times a day. An alarm that wakes a family may not. In one study, patients and caregivers accepted on average one false alarm per seizure. Doctors allowed between two a week and one a month, depending on how often the seizures came. The unit on safety puts numbers on these prices."
     }
    ],
    "keyTerms": [
@@ -22968,7 +23260,7 @@
     }
    ],
    "mentalModel": "A smoke detector above the stove. It is very good at detecting smoke, and most of its alarms are toast. Fires are rare and toast is not. If you want to know what an alarm means, ask how often there really is a fire.",
-   "workedExample": "A wearable device watches for big convulsive seizures. A review of 23 studies put such devices at about 91% of these seizures caught, with 2.1 false alarms in 24 hours. What is one alarm worth to a person with one such seizure a week?\n\nFalse alarms per week: 2.1 × 7 = 14.7. People want one or two at most.\n\nReal alarms per week: 1 × 0.91 = 0.91.\n\nAll alarms: 14.7 + 0.91 = 15.61. The real share is 0.91 / 15.61 = 0.058, about 1 alarm in 17.\n\nNow take a person with two such seizures every day. Real alarms: 14 × 0.91 = 12.74 a week. The share is 12.74 / (12.74 + 14.7) = 0.46, almost every second alarm.\n\nSame device, same software. The numbers come from short stays in hospitals, so the rates at home may differ.",
+   "workedExample": "A wearable device watches for big convulsive seizures. A review of 23 studies put such devices at about 91% of these seizures caught, with 2.1 false alarms in 24 hours. What is one alarm worth to a person with one such seizure a week?\n\nFalse alarms per week: 2.1 × 7 = 14.7. Patients and caregivers in the study accepted about one per seizure, so one a week here.\n\nReal alarms per week: 1 × 0.91 = 0.91.\n\nAll alarms: 14.7 + 0.91 = 15.61. The real share is 0.91 / 15.61 = 0.058, about 1 alarm in 17.\n\nNow take a person with two such seizures every day. Real alarms: 14 × 0.91 = 12.74 a week. The share is 12.74 / (12.74 + 14.7) = 0.46, almost every second alarm.\n\nSame device, same software. The numbers come from short stays in hospitals, so the rates at home may differ.",
    "commonMistake": "Trusting the accuracy. With 20 events among 8,640 windows, a device that never acts is right in 8,620 of them. That is 99.8%, and it finds nothing. It is tempting, because one high number looks like proof. When events are rare, ask for hits, misses and false alarms per day.",
    "masteryCriteria": "You can tell an open loop from a closed one, name the four outcomes of a detector, and work out how many of its alarms are real. You can explain why a rule that is often wrong can still be acceptable.",
    "activeRecallPrompts": [
@@ -23031,8 +23323,8 @@
      "url": "https://pubmed.ncbi.nlm.nih.gov/40982287/"
     },
     {
-     "title": "scikit-learn: counting hits, misses and false alarms",
-     "url": "https://scikit-learn.org/stable/modules/model_evaluation.html#confusion-matrix"
+     "title": "Van de Vel et al. (2016): what families and doctors expect from a seizure detector",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/27454332/"
     }
    ],
    "revision": 2,
@@ -23043,7 +23335,7 @@
    "sections": [
     {
      "title": "What do you want it for?",
-     "text": "In a study from 2014, 19 people with severe paralysis tried four BCIs that listen through the scalp. The spelling programs worked: more than 80% of the picks were right. Yet only one of twelve people could imagine using them to communicate at home. The cap needs gel, the setup takes long, and the aids they already had were faster.\n\nThe other two programs were for painting and for a board game. The game got only 60% of the picks right. Still, five of eight people could see themselves using one of the two for fun.\n\nSo ask before you build: what would you like to do that you cannot do now? And how good does it have to be? In a survey of 61 people with ALS, a disease that slowly takes the muscles away, it took 15 to 19 letters per minute to satisfy most of them."
+     "text": "In a study from 2014, 19 people who could hardly move tried out four BCIs that listen through the scalp, most of them only one each. The spelling programs worked: more than 80% of the picks were right. Yet only one of twelve people could imagine using them to communicate at home. The cap needs gel, the setup takes long, and the aids they already had were faster.\n\nThe other two programs were for painting and for a board game. The game got only 60% of the picks right. Still, five of eight people could see themselves using one of the two for fun.\n\nSo ask before you build: what would you like to do that you cannot do now? And how good does it have to be? In a survey of 61 people with ALS, a disease that slowly takes the muscles away, it took 15 to 19 letters per minute to satisfy most of them."
     },
     {
      "title": "Speed that counts",
@@ -23115,7 +23407,7 @@
     },
     {
      "title": "A way out that always works",
-     "text": "Most machines have a red button. Somebody who cannot move their hands cannot press it. So how do they stop a BCI? The table shows three ways. Each one has a hole, so a good device has all three.\n\nTake the first one, a trained brain command. A man ended his spelling program by trying to squeeze his right hand (2022). Being able to call somebody matters just as much. A woman with late-stage ALS used a brain click at home to sound a signal for her caregiver (2016).",
+     "text": "Most machines have a red button. Somebody who cannot move their hands cannot press it. So how do they stop a BCI? The table shows three ways. Each one has a hole, so a good device has all three.\n\nTake the first one, a trained brain command. A man ended his spelling program by trying to squeeze his right hand (2022). Being able to call somebody matters just as much. A woman with late-stage ALS used a brain click outdoors to sound a signal for her caregiver (2016).",
      "table": {
       "head": [
        "Stop",
@@ -23280,7 +23572,7 @@
    ],
    "sources": [
     {
-     "title": "Kübler et al. (2014): 19 people with severe paralysis judge four BCIs",
+     "title": "Kübler et al. (2014): 19 people with severe movement impairment judge four BCIs",
      "url": "https://pubmed.ncbi.nlm.nih.gov/25469774/"
     },
     {
@@ -23361,7 +23653,7 @@
     },
     {
      "title": "What the law says, December 2026",
-     "text": "Most privacy laws are older than brain headsets. That is changing, one place at a time. Most of the US laws in the table put brain data on their list of sensitive data, which comes with stricter rules.\n\nThe wording decides who is protected. Some laws count only signals from the brain and the spinal cord. Others include the nerves in arms and legs. Laws change fast, so check the date before you rely on this table.",
+     "text": "Most privacy laws never mention the brain. That is changing, one place at a time. Most of the US laws in the table put brain data on their list of sensitive data, which comes with stricter rules.\n\nThe wording decides who is protected. Some laws count only signals from the brain and the spinal cord. Others include the nerves in arms and legs. Laws change fast, so check the date before you rely on this table.",
      "table": {
       "head": [
        "Place",
@@ -24614,7 +24906,7 @@
     },
     {
      "title": "A budget of milliseconds",
-     "text": "Follow one spike to the screen and write down what every stage adds. This list is the latency budget. The table shows one for a toy system.\n\nWhy does a window of 50 ms count as only 25? A spike at the end of the window does not wait at all, and one at the start waits all 50 ms. On average it is half. The screen works the same way. At 60 pictures a second, a new one comes every 17 ms.\n\nReal systems differ a lot. In 2024 a research system needed less than 8 ms from brain data to cursor command. That leaves out the recording hardware and the screen. In an older test, one program needed 46 ms on average just to get its picture onto the screen, and up to 141 ms. So measure your own system, and write down two numbers: the typical delay and the worst case.",
+     "text": "Follow one spike to the screen and write down what every stage adds. This list is the latency budget. The table shows one for a toy system.\n\nWhy does a window of 50 ms count as only 25? A spike at the end of the window does not wait at all, and one at the start waits all 50 ms. On average it is half. The screen works the same way. At 60 pictures a second, a new one comes every 17 ms.\n\nReal systems differ a lot. In 2024 a research system needed less than 8 ms from brain data to cursor command. That leaves out the window, the recording hardware and the screen. In an older test, one program needed 46 ms on average just to get its picture onto the screen, and up to 141 ms. So measure your own system, and write down two numbers: the typical delay and the worst case.",
      "table": {
       "head": [
        "Stage",
@@ -24722,11 +25014,11 @@
     },
     {
      "title": "The brain looks ahead",
-     "text": "People do more than react. With practice the brain builds a prediction of what the cursor is doing right now, an internal model.\n\nTwo monkeys steered a cursor with their brain signals. News from the eyes took a tenth of a second or more to show up in the recorded cells. Yet their commands fitted the place where the cursor was at that moment, not the place they had last seen. The prediction was not perfect. About two thirds of the cursor’s errors came from the difference between this internal model and what the decoder really did.\n\nTwo things follow. When you change the decoder, the internal model is out of date, so tell the person first. And looking ahead has limits. In a test with seven people, 0.3 s of added delay cost more than five extra seconds per movement when the signal was poor."
+     "text": "People do more than react. With practice the brain builds a prediction of what the cursor is doing right now, an internal model.\n\nTwo monkeys steered a cursor with their brain signals. News from the eyes took a tenth of a second or more to show up in the recorded cells. Yet their commands fitted the place where the cursor was at that moment, not the place they had last seen. The prediction was not perfect. About two thirds of the cursor’s errors came from the difference between this internal model and what the decoder really did.\n\nTwo things follow. When you change the decoder, the internal model is out of date, so tell the person first. And looking ahead has limits. Seven healthy people steered with the wrist while a computer added errors. With some of these errors, 0.3 s of added delay cost more than five extra seconds per movement."
     },
     {
      "title": "Short windows win in the loop",
-     "text": "A longer window catches more spikes, so the firing rate is calmer. On recorded data, windows of 100 to 300 ms look best. But a recording cannot react to the screen. When a person saw the cursor and corrected it while the decoder ran, windows of 25 to 50 ms worked better. A little jitter can be corrected by eye. Delay makes every correction late.\n\nThat was one healthy person who drove simulated brain signals, and a test with a monkey confirmed it. The lesson behind it reaches further: test a decoder the way it will be used."
+     "text": "A longer window catches more spikes, so the firing rate is calmer. On recorded data, windows of 100 to 300 ms look best. But a recording cannot react to the screen. When a person saw the cursor and corrected it while the decoder ran, windows of 25 to 50 ms worked better. A little jitter can be corrected by eye. Delay makes every correction late.\n\nThose were nine healthy people who drove simulated brain signals, and a test with a monkey confirmed it. The lesson behind it reaches further: test a decoder the way it will be used."
     }
    ],
    "keyTerms": [
@@ -24740,7 +25032,7 @@
     },
     {
      "term": "typical delay",
-     "meaning": "The delay of an ordinary update, somewhere in the middle of the log."
+     "meaning": "The delay of an ordinary update: the value in the middle once the log is sorted."
     },
     {
      "term": "worst case",
@@ -24823,7 +25115,7 @@
    "sections": [
     {
      "title": "A score is not a probability",
-     "text": "Your decoder adds up its evidence and gets a score of 2.4. Above 0 means right, so it says “right”. How sure is that? The score alone cannot tell you. Multiply all weights by ten, and every answer stays the same, but the score is now 24.\n\nMany programs turn the score into a percentage and print “90% sure”. That looks like a fact. It is a claim the program makes about itself, and you can check it."
+     "text": "Your decoder adds up its evidence and gets a score of 2.4. Above 0 means right, so it says “right”. How sure is that? The score alone cannot tell you. Multiply all weights and the bias by ten, and every answer stays the same, but the score is now 24.\n\nMany programs turn the score into a percentage and print “90% sure”. That looks like a fact. It is a claim the program makes about itself, and you can check it."
     },
     {
      "title": "Count how often 90% is right",
@@ -25060,7 +25352,7 @@
     },
     {
      "title": "Which mistake may happen often?",
-     "text": "How many mistakes of one kind will you accept in a day? That number is an error budget. Most devices have a generous budget for one mistake and a tiny one for the other. Which is which depends on the device.\n\nTake the implant against seizures. In a study with 256 people (2020) it reacted about 1,000 times a day on average, far more often than seizures come. So nearly all of these reactions had no seizure behind them. People can live with that. One reaction was typically two bursts of a tenth of a second, which adds up to a few minutes a day. The study reports no serious side effect of the pulses themselves. A false action costs little here. A missed seizure can cost a lot.\n\nNow take a robot arm that brings hot tea to someone’s mouth. If it does not move, the person tries again. If it moves when nobody asked, the tea lands on their skin. The same two mistakes, and the budgets swap places.",
+     "text": "How many mistakes of one kind will you accept in a day? That number is an error budget. Most devices have a generous budget for one mistake and a tiny one for the other. Which is which depends on the device.\n\nTake the implant against seizures. In a study with 256 people (2020) it reacted about 1,000 times a day on average, far more often than seizures come. Doctors set it to react to suspicious patterns early, so nearly all of these reactions had no seizure behind them. People can live with that. One reaction was typically two bursts of a tenth of a second, which adds up to a few minutes a day. The study reports no serious side effect of the pulses themselves. A false action costs little here. A missed seizure can cost a lot.\n\nNow take a robot arm that brings hot tea to someone’s mouth. If it does not move, the person tries again. If it moves when nobody asked, the tea lands on their skin. The same two mistakes, and the budgets swap places.",
      "think": {
       "question": "A button next to a hospital bed calls the nurse. Which budget is tiny, the one for missed calls or the one for false calls?",
       "answer": "The one for missed calls, because the person may be in danger. A false call costs the nurse a walk. But that budget has an end too. After 30 false calls in one night people stop running, and then a real call gets missed."
@@ -25504,7 +25796,7 @@
     },
     {
      "title": "How a device reaches people in the US",
-     "text": "The agency in charge is the FDA. It sorts devices by risk into classes I, II and III. Implants that act on the brain usually belong in class III, the highest.\n\nThe way has two parts. First the maker asks for permission to test the device in people. That permission is called an investigational device exemption, or IDE. It allows a study. It does not allow selling. After the study the maker shows the results and asks to sell. Which door it takes depends on the risk, and on whether something like it is already on the market.\n\nIn the EU, implants with a power source of their own belong in the highest class too.",
+     "text": "The agency in charge is the FDA. It sorts devices by risk into classes I, II and III. Implants that act on the brain usually belong in class III, the highest.\n\nThe way has two parts. First the maker asks for permission to test the device in people. That permission is called an investigational device exemption, or IDE. It allows a study. It does not allow selling. After the study the maker shows the results and asks to sell. Which door it takes depends on the risk, and on whether something like it is already on the market.\n\nIn the EU, implants that touch the brain or run on electricity belong in the highest class too.",
      "table": {
       "head": [
        "Route",
@@ -25554,7 +25846,7 @@
     },
     {
      "title": "Where implanted BCIs stand, December 2026",
-     "text": "In the US nobody can buy an implanted BCI for paralysis yet. People who have one got it in a study. By early December 2026 nearly 60 people had received the Utah array, the square of needles you know. More than 30 had an implant from the company Neuralink, and 10 had one from Synchron. Synchron had just paused its studies to redesign its newest device.\n\nIn November the FDA cleared the first pivotal study of such an implant. That is the kind of study that has to convince the agency. It is Neuralink’s, with up to 20 people who have ALS. Its entry in the public registry expects the main data by the end of 2028.\n\nChina was faster. In March 2026 it became the first country to approve such an implant. It is meant to help paralyzed people use a hand.\n\nThese numbers will be old soon. Look up the date of whatever you read."
+     "text": "In the US nobody can buy an implanted BCI for paralysis yet. People who have one got it in a study. By early December 2026 nearly 60 people had received the Utah array, the square of needles you know. More than 30 had an implant from the company Neuralink, and at least 10 had one from Synchron. Synchron had just stopped taking new people into its studies, to improve its newest device.\n\nIn November the FDA cleared the first pivotal study of such an implant in the US. That is the kind of study that has to convince the agency. It is Neuralink’s, with up to 20 people who have ALS. Its entry in the public registry expects the main data by the end of 2028.\n\nChina was faster. In March 2026 it became the first country to approve such an implant. It is meant to help paralyzed people use a hand.\n\nThese numbers will be old soon. Look up the date of whatever you read."
     }
    ],
    "keyTerms": [
@@ -27097,9 +27389,9 @@
     }
    ],
    "mentalModel": "A kitchen scale. You put the empty bowl on it and press zero: that is the reference. The scale has a finest step, so a pinch of salt may not show. And it has a heaviest load. Put a suitcase on it, and it does not show the suitcase. It shows the heaviest load it knows.",
-   "workedExample": "A recording chip described in 2019 has 10 bits and an input range of 7.2 mV.\n\nSteps: 2 ** 10 = 1,024.\n\nOne step: 7.2 mV are 7,200 µV, and 7,200 / 1,024 = 7.03 µV.\n\nA spike of 50 µV: 50 / 7.03 = 7.1, so it is about 7 steps deep.\n\nThe file says -12. That is twelve steps below zero: -12 × 7.03 = -84 µV.\n\nThe ruler reaches from -3.6 to 3.6 mV. A jump of 4 mV would be clipped.\n\nWith 12 bits: 7,200 / 4,096 = 1.76 µV per step, and the same spike gets 28 steps. The file grows by a fifth, because every sample takes 12 bits instead of 10.",
+   "workedExample": "A recording chip described in 2019 has 10 bits and an input range of 7.2 mV.\n\nSteps: 2 ** 10 = 1,024.\n\nOne step: 7.2 mV is 7,200 µV, and 7,200 / 1,024 = 7.03 µV.\n\nA spike of 50 µV: 50 / 7.03 = 7.1, so it is about 7 steps deep.\n\nThe file says -12. That is twelve steps below zero: -12 × 7.03 = -84 µV.\n\nThe ruler reaches from -3.6 to 3.6 mV. A jump of 4 mV would be clipped.\n\nWith 12 bits: 7,200 / 4,096 = 1.76 µV per step, and the same spike gets 28 steps. The file grows by a fifth, because every sample takes 12 bits instead of 10.",
    "commonMistake": "Reading the stored numbers as if they were microvolts. The file says -12, and that looks like a tiny voltage. On the chip from the example it is -84 µV. On a device with 16 bits over 10 mV it is -1.8 µV. Look up the input range and the bits, convert first, and then ask whether the result makes sense. Noise of a few microvolts is plausible, noise of 400 is not.",
-   "masteryCriteria": "You can say what signal, reference and ground do. You can compute one step from range and bits, turn a stored number into microvolts, recognize clipping in a plot, and subtract a common median by hand.",
+   "masteryCriteria": "You can say what the needle, the reference and the ground are for. You can compute one step from range and bits, turn a stored number into microvolts, recognize clipping in a plot, and subtract a common median by hand.",
    "activeRecallPrompts": [
     {
      "prompt": "For 20 ms a trace runs along a flat line at the end of its range. A colleague wants to repair it on the computer. What do you tell her?",
@@ -27168,7 +27460,7 @@
    "reviewStatus": "Author-written practice. Independent subject review is pending. All traces and examples are synthetic; completion is not a professional qualification."
   },
   "27": {
-   "whyItMatters": "Some rhythms of the brain are strong enough to be seen through the skull. Many BCIs and many apps live from them. But the same calculation that finds such a rhythm can also be fooled by a fan on the ceiling.",
+   "whyItMatters": "Some rhythms of the brain are strong enough to be seen through the skull. Many BCIs and many apps are built on them. But the same calculation that finds such a rhythm can also be fooled by a fan on the ceiling.",
    "sections": [
     {
      "title": "Three numbers for a wave",
@@ -27501,7 +27793,7 @@
    ],
    "mentalModel": "A prism. White light goes in, and out come the colors, each with its own brightness. You see which colors are in the light and how strong they are. You do not see who switched on the lamp.",
    "workedExample": "A pump next to the recorder hums at 130 Hz. The recorder takes 100 samples per second and has no filter in front of its converter.\n\n130 / 100 leaves a remainder of 30. That is less than half of 100, so the pump turns up at 30 Hz, at the edge of the beta band.\n\nYou double the speed to 200 samples per second. Now the remainder is 130, more than half of 200. What is missing up to 200 is 70, so the pump turns up at 70 Hz.\n\nAt 300 samples per second the remainder is still 130, but that is less than half of 300. The pump turns up at 130 Hz, where it belongs.\n\nThe border lies at 2 × 130 = 260 samples per second. Only above it does the pump show its true face.",
-   "commonMistake": "Choosing the sampling rate by the wave you want. You care about 10 Hz, so 25 samples per second look generous. But the trace also contains hum at 60 Hz, and 60 / 25 leaves 10. Without a filter in front, the hum lands exactly on your 10 Hz. The rate has to fit the fastest wave in the trace, or a filter has to remove that wave first.",
+   "commonMistake": "Choosing the sampling rate by the wave you want. You care about 10 Hz, so 25 samples per second seems generous. But the trace also contains hum at 60 Hz, and 60 / 25 leaves 10. Without a filter in front, the hum lands exactly on your 10 Hz. The rate has to fit the fastest wave in the trace, or a filter has to remove that wave first.",
    "masteryCriteria": "You can describe a wave by frequency, size and phase, read a spectrum, and compute where a wave turns up when it is sampled too rarely. You can say how long a window must be to separate two frequencies, and what the name of a band does not prove.",
    "activeRecallPrompts": [
     {
@@ -27510,9 +27802,9 @@
      "answer": "After sampling, a fast wave in disguise has left the same numbers as a true slow wave. A program sees only these numbers, so it cannot know which of the two it has. The fast wave has to be gone before the first sample is taken."
     },
     {
-     "prompt": "A BCI answers every 100 ms. Why can it not tell 10 Hz from 13 Hz in a single window?",
+     "prompt": "A BCI looks at one window of 100 ms at a time. Why can it not tell 10 Hz from 13 Hz in a single window?",
      "hint": "How far apart are the two waves after 100 ms?",
-     "answer": "To separate two frequencies you listen for 1 divided by their distance. 1 / 3 is about 330 ms. After 100 ms the two waves are only 0.3 of a cycle apart, and many frequencies fit such a short window equally well."
+     "answer": "To separate two frequencies you listen for 1 divided by their distance. Here that is 1 / 3 of a second, about 330 ms. After 100 ms the two waves are only 0.3 of a cycle apart, and many frequencies fit such a short window equally well."
     }
    ],
    "checks": [
@@ -27525,7 +27817,7 @@
       "125 samples per second"
      ],
      "correctIndex": 3,
-     "explanation": "At 125 the remainder is 60, less than half of 125, so the hum stays at 60 Hz. At 70, 80 and 90 it turns up at 10, 20 and 30 Hz. The 80 look right because they are twice your 40 Hz, but they are not twice the hum.",
+     "explanation": "At 125 the remainder is 60, less than half of 125, so the hum stays at 60 Hz. At 70, 80 and 90 it turns up at 10, 20 and 30 Hz. 80 looks right because it is twice your 40 Hz, but it is not twice the hum.",
      "id": "bci-path-27-frequencies-check-1"
     },
     {
@@ -27608,7 +27900,7 @@
     },
     {
      "title": "One line of arithmetic",
-     "text": "The simplest low-pass fits into one line:\n\ny += a * (x - y)\n\nx is the new sample. y is what the filter believes so far. The difference x - y is the surprise, and the filter corrects itself by a share a of that surprise.\n\nTake a = 0.5 and the samples 0, 8, 8, 8. The filter says 0, 4, 6, 7. It follows, but it lags. A slow wave leaves it enough time to keep up, so a slow wave gets through. A fast wave has turned around before y has gone far, so it is held back. You know this behavior: the leaky neuron followed its input in the same way.\n\nThe high-pass comes for free. x - y is all that the filter did not follow, and that is the fast part.",
+     "text": "The simplest low-pass fits into one line:\n\ny += a * (x - y)\n\nx is the new sample. y is what the filter believes so far. The difference x - y is the surprise. The filter takes over only a part of it, and the number a says how much.\n\nTake a = 0.5 and the samples 0, 8, 8, 8. The filter says 0, 4, 6, 7. It follows, but it lags. A slow wave leaves it enough time to keep up, so a slow wave gets through. A fast wave has turned around before y has gone far, so it is held back. You know this behavior: the leaky neuron followed its input in the same way.\n\nThe high-pass comes for free. x - y is all that the filter did not follow, and that is the fast part.",
      "think": {
       "question": "What does this filter do with a = 1? And with a = 0?",
       "answer": "With a = 1 it takes over the whole surprise. y is always the newest sample, and nothing is filtered. With a = 0 it never corrects itself and keeps its first value forever. Useful values lie in between. The smaller a is, the lower the edge."
@@ -27616,7 +27908,7 @@
     },
     {
      "title": "An edge is a slope",
-     "text": "This filter is gentle. Send in a wave exactly at its edge, and 71% of it still comes out. Send the result through the same filter once more, and 50% is left. The filter you can set in the plots makes two such rounds. Only far beyond the edge does almost everything vanish.\n\nPrograms offer much steeper filters, and the usual band for spikes, about 300 to 6,000 Hz, goes with those. Put the same numbers into a gentle filter, and you lose a good part of the spike. So always name both, the edge and the kind of filter.\n\nSteep has its price. A filter that separates frequencies sharply is blurred in time. When the trace jumps, it answers with ripples. This is called ringing, and ripples can look like a rhythm of the brain."
+     "text": "This filter is gentle. Send in a wave exactly at its edge, and 71% of it still comes out. Send the result through the same filter once more, and 50% is left. The filter in the adjustable plots makes two such rounds. Only far beyond the edge does almost everything vanish.\n\nPrograms offer much steeper filters, and the usual band for spikes, about 300 to 6,000 Hz, goes with those. Put the same numbers into a gentle filter, and you lose a good part of the spike. So always name both, the edge and the kind of filter.\n\nSteep has its price. A filter that separates frequencies sharply is blurred in time. When the trace jumps, it answers with ripples. This is called ringing, and ripples can look like a rhythm of the brain."
     },
     {
      "title": "Live or later",
@@ -27924,7 +28216,7 @@
     {
      "prompt": "The filter is y += a * (x - y). Why does a slow wave get through and a fast one not?",
      "hint": "How much time does y have before x turns around?",
-     "answer": "With each sample, y moves only a share of the way toward x. On a slow wave x stays on one side for many samples, and y catches up. On a fast wave x has turned around before y has gone far, so y hardly moves."
+     "answer": "With each sample, y moves only part of the way toward x. On a slow wave x stays on one side for many samples, and y catches up. On a fast wave x has turned around before y has gone far, so y hardly moves."
     },
     {
      "prompt": "A filter that also runs backwards has no delay. Why can an implant that acts at once not use it?",
@@ -28000,7 +28292,7 @@
     },
     {
      "title": "Ask the one in the middle",
-     "text": "Drop the minus signs, so that only sizes are left. Sort them and take the median, the one in the middle. Half of the sizes are smaller, half are larger. Now let a spike come. It goes to the far end of the row, and the middle hardly moves.\n\nOne correction is missing. The noise of many small sources follows the bell curve: small swings are common, large ones are rare. For such noise, half of all samples lie closer to zero than 0.6745 standard deviations. The median of the sizes is therefore too small, and you divide it by that number:\n\nnoise = median of the sizes / 0.6745\n\nA paper from 2004 proposed this recipe for finding spikes. It works as long as spikes fill only a small part of the time. If they filled more than half of it, the one in the middle would be a spike.",
+     "text": "Drop the minus signs, so that only sizes are left. Sort them and take the median, the one in the middle. Half of the sizes are smaller, half are larger. Now let a spike come. It goes to the far end of the row, and the middle hardly moves.\n\nOne correction is missing. The noise of many small sources roughly follows the bell curve: small swings are common, large ones are rare. For such noise, half of all samples lie closer to zero than 0.6745 standard deviations. The median of the sizes is therefore too small, and you divide it by that number:\n\nnoise = median of the sizes / 0.6745\n\nA paper from 2004 proposed this recipe for finding spikes. It works as long as spikes fill only a small part of the time. If they filled more than half of it, the one in the middle would belong to a spike.",
      "think": {
       "question": "Five sizes in µV: 3, 5, 6, 8, 90. What is the median, and what is the average? Then the 90 turns into 900. What happens to both?",
       "answer": "The median is 6 both times. The average jumps from 22.4 to 184.4. To the median it only matters that one value lies far out, not how far."
@@ -28209,7 +28501,7 @@
    "sections": [
     {
      "title": "Cut out a snippet",
-     "text": "Your detector reports 42 spikes in 0.3 seconds. That is a rate of 140 per second. Is this one very busy neuron, or are there two? The moments alone do not tell you.\n\nSo look at the shape. Around every crossing, cut out a short piece of the trace, a snippet. If it is 2 ms long, it has 60 samples at 30,000 samples per second. Now lay all snippets on top of each other. One cell looks nearly the same from spike to spike. A second cell sits at another distance and in another direction, so its spikes look different.\n\nDividing spikes by their shape is called spike sorting.",
+     "text": "Your detector reports 42 spikes in 0.3 seconds. That is a rate of 140 per second. Is this one very busy neuron, or are there two? The rate alone does not tell you.\n\nSo look at the shape. Around every crossing, cut out a short piece of the trace, a snippet. If it is 2 ms long, it has 60 samples at 30,000 samples per second. Now lay all snippets on top of each other. One cell looks nearly the same from spike to spike. A second cell sits at another distance and in another direction, so its spikes look different.\n\nDividing spikes by their shape is called spike sorting.",
      "figure": {
       "kind": "series",
       "title": "Two cells, two shapes",
@@ -28350,7 +28642,7 @@
     },
     {
      "title": "Two numbers instead of sixty",
-     "text": "Sixty numbers per spike are hard to look at. Two are enough for a start: the depth of the trough, and the height of the bump behind it. Now every spike is a single dot in a plot. The spikes of one cell land close together and form a cloud. Two cells make two clouds, if you are lucky.\n\nWhy a cloud and not a point? Because the noise shifts both numbers a little, for every spike in another way. So clouds have soft edges, and they overlap. For a spike in the overlap nobody can say for sure where it belongs.\n\nReal programs use better numbers than these two, and more of them. The idea stays the same."
+     "text": "Sixty numbers per spike are hard to look at. Two are enough for a start: the depth of the trough, and the height of the bump behind it. Now every spike is a single dot in a plot. The spikes of one cell land close together and form a cloud. Two cells make two clouds, if you are lucky.\n\nWhy a cloud and not a point? Because the noise shifts both numbers a little, differently for every spike. So clouds have soft edges, and they overlap. For a spike in the overlap nobody can say for sure where it belongs.\n\nReal programs use better numbers than these two, and more of them. The idea stays the same."
     },
     {
      "title": "The 2 ms rule",
@@ -28475,7 +28767,7 @@
     }
    ],
    "mentalModel": "You listen to the apartment above you. Heavy steps and light steps: probably two people. If two steps come closer together than anyone can walk, you are sure. If that never happens, there may still be two, who are seldom at home at the same time.",
-   "workedExample": "Eight spikes in one group, with time in ms and depth in µV: 12.0 (82), 31.5 (79), 32.8 (41), 60.1 (85), 61.9 (44), 90.0 (80), 92.0 (83), 130.4 (40).\n\nIntervals: 19.5, 1.3, 27.3, 1.8, 28.1, 2.0 and 38.4 ms.\n\nShorter than 2 ms: 1.3 and 1.8. The 2.0 does not count, it is not shorter. So the group is mixed.\n\nDraw a line at 60 µV. The deep group fired at 12.0, 31.5, 60.1, 90.0 and 92.0. Its intervals are 19.5, 28.6, 29.9 and 2.0.\n\nThe shallow group fired at 32.8, 61.9 and 130.4. Its intervals are 29.1 and 68.5.\n\nNo short interval is left. Two cells explain this recording, one does not. Whether each group is clean, eight spikes cannot tell you.",
+   "workedExample": "Eight spikes in one group, with time in ms and depth in µV: 12.0 (82), 31.5 (79), 32.8 (41), 60.1 (85), 61.9 (44), 90.0 (80), 92.0 (83), 130.4 (40).\n\nIntervals: 19.5, 1.3, 27.3, 1.8, 28.1, 2.0 and 38.4 ms.\n\nShorter than 2 ms: 1.3 and 1.8. The 2.0 does not count, because it is not shorter. So the group is mixed.\n\nDraw a line at 60 µV. The deep group fired at 12.0, 31.5, 60.1, 90.0 and 92.0. Its intervals are 19.5, 28.6, 29.9 and 2.0.\n\nThe shallow group fired at 32.8, 61.9 and 130.4. Its intervals are 29.1 and 68.5.\n\nNo short interval is left. Two cells explain this recording, one does not. Whether each group is clean, eight spikes cannot tell you.",
    "commonMistake": "Taking a group without short intervals for a single neuron. It feels like passing an exam. But a small group passes almost any exam, and so do two cells that seldom fire. Write down how many spikes the group has and how long you recorded, not only how many short intervals you found.",
    "masteryCriteria": "You can say how many samples a snippet has, find short intervals in a list of times, and explain what they show and what their absence does not. You can defend a decision for or against spike sorting with evidence.",
    "activeRecallPrompts": [
@@ -28550,16 +28842,16 @@
     },
     {
      "title": "The line is a small decoder",
-     "text": "A line needs two numbers. The slope says how much speed one extra spike per second is worth. The intercept says how high the line is at a rate of 0.\n\nspeed = slope × rate + intercept\n\nYou know both of them under other names. The slope is a weight, and the intercept is a bias. What is new is the answer. The decoders of the last module had to choose, click or rest. This one gives you a number.\n\nTake a slope of 0.4 and an intercept of -3. At 30 spikes per second the line says 0.4 × 30 - 3 = 9 cm/s."
+     "text": "A line needs two numbers. The slope says how much speed one extra spike per second is worth. The intercept says how high the line is at a rate of 0.\n\nspeed = slope × rate + intercept\n\nYou know both of them under other names. The slope is a weight, and the intercept is a bias. What is new is the answer. The weighted decoders of the last module had to choose: click or rest, left or right. This one gives you a number.\n\nTake a slope of 0.4 and an intercept of -3. At 30 spikes per second the line says:\n\n0.4 × 30 -⁠ 3 = 9 cm/s"
     },
     {
      "title": "What is left over",
-     "text": "Real points never lie exactly on a line. In every trial something is left over: the real speed minus the speed on the line. Books call it the residual. We call it the leftover.\n\nTo compare two lines you need one number for all leftovers. Adding them up does not work. +3 and -3 cancel, and a bad line looks perfect. So you square every leftover first, as you did for the RMS. The mean of these squares is the mean squared error.\n\nSquares also have a character. One trial missed by 4 counts 16. Four trials missed by 1 count 4 together. The best line would rather be a little wrong everywhere than very wrong once.",
+     "text": "Real points never lie exactly on a line. In every trial something is left over: the real speed minus the speed on the line. Books call it the residual. We call it the leftover.\n\nTo compare two lines you need one number for all leftovers. Adding them up does not work. +3 and -3 cancel, and a bad line looks perfect. So you square every leftover first, as you did for the RMS. The mean of these squares is the mean squared error.\n\nSquares do one more thing. One trial missed by 4 counts 16. Four trials missed by 1 count 4 together. The best line would rather be a little wrong everywhere than very wrong once.",
      "figure": {
       "kind": "live",
       "id": "live-training-fit",
       "title": "Which line fits these trials?",
-      "description": "Thirteen toy trials of one cell. Tilt the line, move it up and down, and try to beat the error.",
+      "description": "Thirteen toy trials of one cell. The error is the mean of the squared sticks.",
       "instrument": {
        "kind": "fit",
        "gate": "open",
@@ -28657,16 +28949,16 @@
      },
      "think": {
       "question": "Four trials. Line A misses them by 2, -2, 2 and -2. Line B hits three of them exactly and misses the last one by 5. Which line do the squares prefer?",
-      "answer": "Line A. Its squares add up to 4 + 4 + 4 + 4 = 16, those of line B to 25. Line B is perfect three times out of four, but its one big miss costs more than the four small ones."
+      "answer": "Line A. Its squares add up to 4 + 4 + 4 + 4 = 16, those of line B to 25. Line B is perfect three times out of four, but its one big miss costs more than the four small ones."
      }
     },
     {
      "title": "Two formulas instead of trying",
-     "text": "The best line can be computed in one go. Take the mean rate and the mean speed first, because the best line always passes through the point of both means. Then write down for each trial how far its rate and its speed lie from these means.\n\nslope = sum of (rate distance × speed distance) / sum of (rate distance × rate distance)\n\nintercept = mean speed - slope × mean rate\n\nThe upper sum is a vote. A trial with more rate and more speed than usual pushes the slope up. A trial with more rate and less speed pushes it down. The farther a rate lies from the mean, the louder its trial votes.\n\nThis method is called least squares. It was published more than 200 years ago, in a book about the orbits of comets. The study from 2008 used it to set the weights for the cursor."
+     "text": "The best line can be computed in one go. Take the mean rate and the mean speed first, because the best line always passes through the point of both means. Then write down for each trial how far its rate and its speed lie from these means.\n\nslope = sum of (rate distance × speed distance) / sum of (rate distance × rate distance)\n\nintercept = mean speed - slope × mean rate\n\nThe upper sum works like a vote. A trial with more rate and more speed than usual pushes the slope up. A trial with more rate and less speed pushes it down. The farther a rate lies from the mean, the louder its trial votes.\n\nThis method is called least squares. It was published more than 200 years ago, in a book about the orbits of comets. The study from 2008 used it to set the weights for the cursor."
     },
     {
      "title": "One trial can bend the line",
-     "text": "Squares listen most to the trials that lie far away. Such a trial is called an outlier. The example below has four trials and a slope of 0.28. If the computer loses the last speed and writes down 0, the best slope becomes -0.02. The line now says that this cell has nothing to do with speed.\n\nSo look at the points before you believe the formula. It gives you a line in any case, even for a cell that knows nothing.\n\nAnd stay inside the range you recorded. The best line in the figure above has an intercept of about -3. At 5 spikes per second it says -1 cm/s, slower than standing still. Nobody recorded a trial down there, so the line is only guessing."
+     "text": "Squares listen most to the trials that lie far away. Such a trial is called an outlier. The example below has four trials and a slope of 0.28. If the computer loses the last speed and writes down 0, the best slope becomes -0.02. The line now says that this cell has nothing to do with speed.\n\nSo look at the points before you believe the formula. It gives you a line in any case, even for a cell that knows nothing.\n\nAnd stay inside the range you recorded. The best line for the thirteen toy trials above has an intercept of about -3. At 5 spikes per second it says -1 cm/s, slower than standing still. Nobody recorded a trial down there, so the line is only guessing."
     }
    ],
    "keyTerms": [
@@ -28696,11 +28988,11 @@
     }
    ],
    "mentalModel": "Think of a stiff rod and one spring per trial. Each spring hangs between its point and the rod and pulls straight up or down, harder the farther away the point is. The rod comes to rest where all pulls balance. Hook one spring to a point far away, and the whole rod tilts.",
-   "workedExample": "Four trials of one cell. The rates are 10, 20, 30 and 40 spikes per second, the speeds 1, 4, 5 and 10 cm/s.\n\nMeans. The mean rate is 100 / 4 = 25. The mean speed is 20 / 4 = 5.\n\nDistances from the mean. Rates: -15, -5, 5 and 15. Speeds: -4, -1, 0 and 5.\n\nMultiply the two distances of each trial: 60, 5, 0 and 75. They add up to 140.\n\nSquare the rate distances: 225, 25, 25 and 225. They add up to 500.\n\nSlope = 140 / 500 = 0.28 cm/s per spike per second. Intercept = 5 - 0.28 × 25 = -2 cm/s.\n\nCheck it. The line says 0.8, 3.6, 6.4 and 9.2 cm/s. The leftovers are 0.2, 0.4, -1.4 and 0.8. They add up to 0, as they always do for the best line. Their squares add up to 2.8, and no other line gets below that.",
+   "workedExample": "Four trials of one cell. The rates are 10, 20, 30 and 40 spikes per second, the speeds 1, 4, 5 and 10 cm/s.\n\nMeans. The mean rate is 100 / 4 = 25. The mean speed is 20 / 4 = 5.\n\nDistances from the mean. Rates: -15, -5, 5 and 15. Speeds: -4, -1, 0 and 5.\n\nMultiply the two distances of each trial: 60, 5, 0 and 75. They add up to 140.\n\nSquare the rate distances: 225, 25, 25 and 225. They add up to 500.\n\nSlope = 140 / 500 = 0.28 cm/s per spike per second. Intercept = 5 -⁠ 0.28 × 25 = -2 cm/s.\n\nCheck it. The line says 0.8, 3.6, 6.4 and 9.2 cm/s. The leftovers are 0.2, 0.4, -1.4 and 0.8. They add up to 0, as they always do for the best line. Their squares add up to 2.8, and no other line gets below that.",
    "figure": {
     "kind": "scatter",
     "title": "One lost speed, and the line lies down",
-    "description": "Hollow: the four trials of the example. The dashed line is their best line. Then the computer loses the last speed and writes down 0. That is the filled point. The dotted line is the best one for the four trials with the loss.",
+    "description": "The computer loses the last speed and writes down 0 instead of 10. That single point pulls the best line down until it lies almost flat.",
     "xLabel": "Firing rate (spikes/s)",
     "yLabel": "Speed (cm/s)",
     "groups": [
@@ -28754,7 +29046,7 @@
     ]
    },
    "commonMistake": "Fitting first and looking later. The formulas never complain, so it is tempting to trust whatever comes out. Draw the points, fit the line, then look up the trial with the largest leftover. What happened there may teach you more than the slope.",
-   "masteryCriteria": "You can compute slope and intercept for four or five trials by hand, explain why the leftovers are squared, and say what one far-off trial does to the line.",
+   "masteryCriteria": "You can compute slope and intercept for four or five trials by hand. You can explain why the leftovers are squared and what one far-off trial does to the line.",
    "activeRecallPrompts": [
     {
      "prompt": "Why do you square the leftovers instead of adding them up as they are?",
@@ -28762,14 +29054,14 @@
      "answer": "Leftovers above and below the line cancel, so a bad line can have a sum of 0. Squares are never negative, so nothing cancels. They also make one big miss count more than several small ones."
     },
     {
-     "prompt": "The slope is 0.2, the mean rate is 30 spikes per second and the mean speed is 8 cm/s. What is the intercept?",
+     "prompt": "The slope is 0.2, the mean rate is 30 spikes per second and the mean speed is 8 cm/s. What is the intercept?",
      "hint": "The best line passes through the point of both means.",
-     "answer": "8 - 0.2 × 30 = 2 cm/s. At the mean rate the best line has to say the mean speed."
+     "answer": "8 -⁠ 0.2 × 30 = 2 cm/s. At the mean rate the best line has to say the mean speed."
     }
    ],
    "checks": [
     {
-     "prompt": "Four trials have rates of 10, 20, 40 and 50 spikes per second and speeds of 2, 3, 9 and 6 cm/s. What are the slope and the intercept of the best line?",
+     "prompt": "Four trials have rates of 10, 20, 40 and 50 spikes per second and speeds of 2, 3, 9 and 6 cm/s. What are the slope and the intercept of the best line?",
      "choices": [
       "0.1 and 1",
       "0.14 and 0.8",
@@ -28777,11 +29069,11 @@
       "0.17 and 0"
      ],
      "correctIndex": 1,
-     "explanation": "The means are 30 and 5. The products of the distances are 60, 20, 40 and 20, together 140. The squared rate distances add up to 1,000. So the slope is 0.14, and the intercept is 5 - 0.14 × 30 = 0.8. A slope of 0.1 comes from the line through the first and the last trial. It ignores the two in between.",
+     "explanation": "The means are 30 and 5. The products of the distances are 60, 20, 40 and 20, together 140. The squared rate distances add up to 1,000. So the slope is 0.14, and the intercept is 5 -⁠ 0.14 × 30 = 0.8. A slope of 0.1 comes from the line through the first and the last trial. It ignores the two in between.",
      "id": "bci-path-31-fit-a-line-check-1"
     },
     {
-     "prompt": "You fitted speed = 0.4 × rate - 3 to trials between 10 and 45 spikes per second. Now the cell fires at 120, and the line says 45 cm/s. What do you make of that?",
+     "prompt": "You fitted speed = 0.4 × rate -⁠ 3 to trials between 10 and 45 spikes per second. Now the cell fires at 120, and the line says 45 cm/s. What do you make of that?",
      "choices": [
       "It is right, because the line fits the trials well",
       "It is too low, because outliers pull a line down",
@@ -28815,11 +29107,11 @@
    "sections": [
     {
      "title": "The repair you were promised",
-     "text": "Remember the two voters on one side. Cell D prefers 45°, cell R prefers 0°, and the plain sum of their votes misread a movement straight up. Better numbers exist. Least squares finds them:\n\nx = 0.1 × vote of R\n\ny = 0.141 × vote of D - 0.1 × vote of R\n\nTry a movement straight up. D votes 7.1 and R votes 0, so x is 0 and y is 1. Now a movement to the right. D votes 7.1 again, and R votes 10. That gives x = 1 and y = 1 - 1 = 0. Both are right.\n\nLook at the minus sign. D also speaks up for “right”, and R takes that part away again. Nobody thought of this trick. The fit found it in the examples.\n\nWith more inputs the recipe stays the same: make the sum of the squared leftovers as small as possible. The computer finds all weights at once."
+     "text": "Remember the two voters on one side. Cell D prefers 45°, cell R prefers 0°, and the plain sum of their votes misread a movement straight up. Better numbers exist. Least squares finds them:\n\nx = 0.1 × vote of R\n\ny = 0.141 × vote of D - 0.1 × vote of R\n\nTry a movement straight up. D votes 7.1 and R votes 0, so x is 0 and y is 1. Now a movement to the right. D votes 7.1 again, and R votes 10. That gives x = 1 and y = 1 -⁠ 1 = 0. Both are right.\n\nLook at the minus sign. D also speaks up for “right”, and R takes that part away again. Nobody thought of this trick. The fit found it in the examples.\n\nWith more inputs the recipe stays the same: make the sum of the squared leftovers as small as possible. The computer finds all weights at once."
     },
     {
      "title": "A little history",
-     "text": "Cut the recording into steps of 50 ms. Each step is a time bin. A cell at 20 spikes per second gives you one spike per bin on average, sometimes none, sometimes three. That is mostly noise.\n\nSo let the decoder look back. It gets the counts of the last few bins as extra inputs, and every cell needs one weight per bin. With 40 cells and 6 bins that makes 40 × 6 = 240 weights. Two monkeys controlled a cursor in 2003 with ten bins of 100 ms. A comparison from 2020 used 164 cells and 14 bins, so 2,296 weights for each output.\n\nTo compare such decoders you need a score. Take a lazy rule that always says the mean speed, and add up its squared errors.\n\nR² = 1 - your squared errors / squared errors of the lazy rule\n\nPerfect is 1. No better than the lazy rule is 0. Worse than the lazy rule is below 0.",
+     "text": "Cut the recording into steps of 50 ms. Each step is a time bin. A cell at 20 spikes per second gives you one spike per bin on average, sometimes none, sometimes three. That is mostly noise.\n\nSo let the decoder look back. It gets the counts of the last few bins as extra inputs, and every cell needs one weight per bin. With 40 cells and 6 bins that makes 40 × 6 = 240 weights. In 2003 two monkeys steered a cursor with a decoder that looked back over ten bins of 100 ms. A comparison from 2020 used 164 cells and 14 bins, so 2,296 weights for each output.\n\nTo compare such decoders you need a score. Take a lazy rule that always says the mean speed, and add up its squared errors.\n\nR² = 1 - your squared errors / squared errors of the lazy rule\n\nAn R² of 1 is perfect. At 0 your decoder is no better than the lazy rule. Below 0 it is worse.",
      "think": {
       "question": "You record two trials and fit a line with a slope and an intercept. Both leftovers are 0. Is this a great decoder?",
       "answer": "You cannot tell. A line can pass through any two points with different rates, even if the cell knows nothing about speed. With as many free numbers as trials the fit always looks perfect. You need trials that the line has not seen."
@@ -28849,12 +29141,12 @@
     },
     {
      "title": "A price on large weights",
-     "text": "Overfitting leaves a mark. To follow noise, a decoder needs large weights that pull against each other, a big plus here and a big minus there. So put a price on them.\n\nAdd up the squared leftovers as before. Then add the penalty times the sum of the squared weights, and make this total as small as possible. Now a weight may grow only if it saves more error than it costs. The bias is free, because it only sets the mean. This is called ridge regression.\n\nHow high should the price be? The training moments cannot tell you. For them, no penalty always looks best. So you hold back a second part of the recording, try several penalties and take the one that does best there.",
+     "text": "Overfitting leaves a mark. To follow noise, a decoder needs large weights that pull against each other, a big plus here and a big minus there. So put a price on them.\n\nAdd up the squared leftovers as before. Then add the penalty times the sum of the squared weights, and make this total as small as possible. Now a weight may grow only if it saves more error than it costs. The bias is free, because it only sets the mean. This is called ridge regression.\n\nHow high should the price be? The training moments cannot tell you. For them, no penalty always looks best. So you hold back a second part of the recording. Try several penalties, and take the one with the lowest error on these held-out moments.",
      "figure": {
       "kind": "live",
       "id": "live-training-ridge",
       "title": "Five cells, four time bins",
-      "description": "A toy decoder with 20 weights and only 30 training moments. One error can only grow when you raise the penalty. The other one falls first.",
+      "description": "A toy decoder with 20 weights, 30 training moments and 30 held-out moments from later in the recording.",
       "instrument": {
        "kind": "ridge",
        "gate": "open",
@@ -28897,12 +29189,12 @@
     },
     {
      "title": "What the penalty buys",
-     "text": "Back to the toy recording. The table shows R² on new moments.\n\nWith little data the penalty saves the large decoder. With four times the data it hardly matters any more. So more weights are fine, as long as you have the data to set them or something that holds them back. In the comparison from 2020 neural networks beat the linear decoder after two minutes of training data. They were held back as well, by other means.\n\nTwo limits. You used the second part of the recording to choose the penalty, so its error looks a little too good. It is no honest final score. And a penalty that is far too high shrinks every weight to almost nothing. The decoder then says nearly the mean speed, whatever the brain does.",
+     "text": "Back to the toy recording with 40 cells. The table below shows R² on new moments.\n\nWith 20 seconds of data the penalty rescues the large decoder. With 80 seconds it hardly matters any more. So more weights are fine, as long as you have the data to set them or something that holds them back. In the comparison from 2020 neural networks beat the linear decoder after two minutes of training data. They were held back as well, by other means.\n\nTwo limits. You used the held-out moments to choose the penalty, so their error looks a little too good. It is no honest final score. And a penalty that is far too high shrinks every weight to almost nothing. The decoder then says nearly the mean speed, whatever the brain does.",
      "table": {
       "head": [
        "Decoder",
-       "Trained on 20 s",
-       "Trained on 80 s"
+       "Trained on 20 s",
+       "Trained on 80 s"
       ],
       "rows": [
        [
@@ -28927,7 +29219,7 @@
    "keyTerms": [
     {
      "term": "time bin",
-     "meaning": "A short, fixed slice of time in which you count spikes, here 50 ms."
+     "meaning": "A short, fixed slice of time in which you count spikes, here 50 ms."
     },
     {
      "term": "history",
@@ -28950,8 +29242,8 @@
      "meaning": "Least squares with a price on the squared weights."
     }
    ],
-   "mentalModel": "Somebody prepares for an exam by learning five old exam papers by heart, misprints included. Ask an old question, and the answer is perfect. Ask a new one, and nothing fits. The penalty allows them only one small sheet of notes. Now they have to write down what keeps coming back.",
-   "workedExample": "One cell, one weight, numbers small enough to check. We write every rate and every speed as its distance from the training mean, so the bias drops out. One step of rate is 10 spikes per second, and speeds are in cm/s.\n\nThree training moments. Rates: -1, 0, 1. Speeds: -3, 2, 1. The products add up to 3 + 0 + 1 = 4, the squared rates to 1 + 0 + 1 = 2. Without a penalty the weight is 4 / 2 = 2.\n\nThe penalty joins the lower sum: weight = products / (squares + penalty). A penalty of 2 gives 4 / 4 = 1. A penalty of 6 gives 4 / 8 = 0.5.\n\nSquared errors on the training moments: 6 for the weight 2, 8 for the weight 1, and 10.5 for the weight 0.5. No penalty looks best.\n\nThree new moments. Rates: -2, 1, 2. Speeds: -2, 2, 1. The weight 2 says -4, 2 and 4. Its leftovers are 2, 0 and -3, so its squared errors add up to 13.\n\nThe weight 1 says -2, 1 and 2. Its leftovers are 0, 1 and -1, and that makes 2. The weight 0.5 gets 3.25.\n\nThe new moments choose the penalty of 2. The training moments would have chosen no penalty at all.",
+   "mentalModel": "Somebody prepares for an exam by learning five old papers by heart, misprints included. Old questions get perfect answers, and new ones get none. The penalty allows only one small sheet of notes. Now they have to write down what keeps coming back.",
+   "workedExample": "One cell, one weight, numbers small enough to check. We write every rate and every speed as its distance from the training mean, so the bias drops out. One step of rate is 10 spikes per second, and speeds are in cm/s.\n\nThree training moments. Rates: -1, 0, 1. Speeds: -3, 2, 1. The products add up to 3 + 0 + 1 = 4, the squared rates to 1 + 0 + 1 = 2. Without a penalty the weight is 4 / 2 = 2.\n\nThe penalty joins the lower sum: weight = products / (squares + penalty). A penalty of 2 gives 4 / 4 = 1. A penalty of 6 gives 4 / 8 = 0.5.\n\nSquared errors on the training moments: 6 for the weight 2, 8 for the weight 1, and 10.5 for the weight 0.5. No penalty looks best.\n\nThree new moments. Rates: -2, 1, 2. Speeds: -2, 2, 1. The weight 2 says -4, 2 and 4. Its leftovers are 2, 0 and -3, so its squared errors add up to 13.\n\nThe weight 1 says -2, 1 and 2. Its leftovers are 0, 1 and -1, and that makes 2. The weight 0.5 gets 3.25.\n\nThe new moments choose the penalty of 2. The training moments would have chosen no penalty at all.",
    "commonMistake": "Reading the training error as a grade. It is the first number the computer prints, and it never gets worse when you add a weight. So it cannot tell you when to stop. Always look at moments the fit has not seen.",
    "masteryCriteria": "You can count the weights of a decoder with cells, time bins and outputs, and recognize overfitting from two numbers. You can explain what a penalty costs and saves, and say which part of the recording chooses it.",
    "activeRecallPrompts": [
@@ -28976,7 +29268,7 @@
       "9,600"
      ],
      "correctIndex": 2,
-     "explanation": "96 channels × 10 bins are 960 inputs. Every output needs its own weight for each input, and 2 × 960 = 1,920. If you stop at 960, you have paid for one direction only.",
+     "explanation": "96 channels × 10 bins are 960 inputs. Every output needs its own weight for each input, and 2 × 960 = 1,920. If you stop at 960, you have paid for one direction only.",
      "id": "bci-path-32-many-neurons-check-1"
     },
     {
@@ -29014,11 +29306,11 @@
    "sections": [
     {
      "title": "91% from nothing",
-     "text": "Here is a toy recording of 320 trials in 16 blocks. In a block the person tries the same direction 20 times, left in eight blocks and right in the other eight. The signal knows nothing about left and right. Its level only wanders from block to block, as real signals do.\n\nYou draw 240 trials at random for the training and test on the other 80. The decoder is as simple as can be. It looks for the most similar training trial and copies its label. It gets 91% right.\n\nHow? Every test trial has about 15 trials from its own block in the training part. They share the level of that block, and they share the label. The decoder recognizes the block, and the block gives the answer away.\n\nNow keep four whole blocks for the test. The score falls to 49%, and a coin gets 50%. Whenever news about the test slips into the training, we call it data leakage.",
+     "text": "Here is a toy recording of 320 trials in 16 blocks. In a block the person tries the same direction 20 times, left in eight blocks and right in the other eight. The signal knows nothing about left and right. Its level only wanders from block to block, as real signals do.\n\nYou draw 240 trials at random for the training and test on the other 80. The decoder is as simple as can be. It looks for the most similar training trial and copies its label, left or right. It gets 91% right.\n\nHow? Every test trial has about 14 trials from its own block in the training part. They share the level of that block, and they share the label. The decoder recognizes the block, and the block gives the answer away.\n\nNow keep four whole blocks for the test. The score falls to 49%, and a coin gets 50%. Whenever news about the test slips into the training, we call it data leakage.",
      "figure": {
       "kind": "bars",
       "title": "One recording, one decoder, two tests",
-      "description": "Toy data without any information about left or right, averaged over 60 runs. The line marks what a coin gets.",
+      "description": "The share of right answers. The toy data hold no information about left or right, and each bar is an average over 60 runs.",
       "labels": [
        "Trials at random",
        "Whole blocks"
@@ -29034,7 +29326,7 @@
     },
     {
      "title": "It happens to experts",
-     "text": "In 2020 a group of researchers went back to EEG recordings from which decoders had named the kind of picture a person saw. In the original experiment all pictures of one kind had come in one long block. The group recorded again and mixed the pictures. The high scores were gone.\n\nTime alone can flatter a score, too. A speech BCI from 2023 got 17.4% of the words wrong. For test sentences recorded closer in time to the training sentences it was 11.8%. The authors showed this openly, because it tells you how much signals change within a day.",
+     "text": "In 2020 a group of researchers went back to EEG recordings from which decoders had named the kind of picture a person saw. In the original experiment all pictures of one kind had come in one long block. The group recorded again and mixed the pictures. The high scores were gone.\n\nTime alone can flatter a score, too. The authors of a speech BCI from 2023 scored saved recordings again on the computer. Their decoder got 17.4% of the words wrong. With test sentences recorded closer in time to the training sentences, it got only 11.8% wrong. The signals had changed within a single day.",
      "think": {
       "question": "In your toy recording, left and right now come in random order within every block. The level still wanders from block to block. You draw the test trials at random again. Can the blocks still give the answers away?",
       "answer": "No. The decoder can still tell which block a trial came from. But now every block holds both answers, so that helps nobody, and the score is back at 50%. A random order is the best protection you have. You need to plan it before the recording starts."
@@ -29051,7 +29343,7 @@
       "kind": "live",
       "id": "live-training-chance",
       "title": "The same score, more trials",
-      "description": "The hill shows how often guessers reach each number of right answers. Amber marks the guessers that do at least as well as your decoder.",
+      "description": "You start with the 25 of 40 from the text. When you add trials, the right answers grow along with them.",
       "instrument": {
        "kind": "chance",
        "gate": "open",
@@ -29069,7 +29361,7 @@
         "max": 100,
         "step": 2.5
        },
-       "explore": "Leave the score at 62.5 % and add trials. Watch the hill of the guessers get narrow.",
+       "explore": "Leave the score at 62.5% and add trials. Watch the hill of the guessers get narrow.",
        "task": "Keep 62.5% right answers. Add trials until a guesser does as well less than 5 times in 100.",
        "goal": [
         [
@@ -29096,7 +29388,7 @@
     },
     {
      "title": "A report you can trust",
-     "text": "Look for five things in every report. If one is missing, ask. The example on the right is invented.",
+     "text": "Look for five things in every report. If one is missing, ask. The examples are invented.",
      "table": {
       "head": [
        "What it says",
@@ -29160,14 +29452,14 @@
     }
    ],
    "mentalModel": "A driving test on the one street where you learned to park tells the examiner little. You may simply know that curb by heart. A street you have never seen shows whether you can park. And because one good try can be luck, the examiner asks for more than one.",
-   "workedExample": "A decoder chooses between left and right and gets 7 of 8 test trials right. How often would a coin do that?\n\nCount all possible rows. Every trial is right or wrong, so 8 trials can fall in 2 ** 8 = 256 ways. For a coin all of them are equally likely.\n\nAll 8 right: that is 1 row. Exactly 7 right: one trial is wrong, and it can be any of the eight. That makes 8 rows.\n\nAt least 7 right: 1 + 8 = 9 rows. The p-value is 9 / 256 = 0.035. A coin does it in about 1 of 28 tries.\n\nNow 6 of 8. Two trials are wrong. The first can be any of 8, the second any of the other 7, and the order does not matter: 8 × 7 / 2 = 28 rows.\n\nAt least 6 right: 1 + 8 + 28 = 37 rows, and 37 / 256 = 0.14. One right answer less, and a coin does as well in 1 of 7 tries.",
+   "workedExample": "A decoder chooses between left and right and gets 7 of 8 test trials right. How often would a coin do that?\n\nCount all possible rows. Every trial is right or wrong, so 8 trials can fall in 2 ** 8 = 256 ways. For a coin all of them are equally likely.\n\nAll 8 right: that is 1 row. Exactly 7 right: one trial is wrong, and it can be any of the eight. That makes 8 rows.\n\nAt least 7 right: 1 + 8 = 9 rows. The p-value is 9 / 256 = 0.035. A coin does it in about 1 of 28 tries.\n\nNow 6 of 8. Two trials are wrong. The first can be any of 8, the second any of the other 7. This counts every pair twice, so there are 8 × 7 / 2 = 28 rows.\n\nAt least 6 right: 1 + 8 + 28 = 37 rows, and 37 / 256 = 0.14. One right answer less, and a coin does as well in 1 of 7 tries.",
    "commonMistake": "Drawing the test trials at random from one long recording. It takes one line of code and gives the best numbers, so it is tempting. But then nearly every test moment has a twin in the training part. Cut out whole blocks or, better, whole days.",
-   "masteryCriteria": "You can split a recording so that nothing leaks, compute a p-value for a handful of trials by hand, and name five things that an honest report contains.",
+   "masteryCriteria": "You can split a recording so that nothing leaks and compute a p-value for a handful of trials by hand. You can name five things that an honest report contains.",
    "activeRecallPrompts": [
     {
      "prompt": "How can a decoder get 91% right on a recording that holds no information about the task?",
      "hint": "What do two trials from the same block have in common?",
-     "answer": "Trials from one block look alike, because the signal level wanders from block to block, and they carry the same label. If some of them are in the training part and others in the test part, the decoder only has to recognize the block and copy the label."
+     "answer": "Trials from one block look alike, because the signal level wanders from block to block, and they carry the same label. With some of them in the training part and others in the test part, the decoder only has to recognize the block. Then it copies the label."
     },
     {
      "prompt": "A decoder with two possible answers gets 60% right. Why do you ask for the number of trials first?",
@@ -29197,7 +29489,7 @@
       "In about 80 of 100 tries"
      ],
      "correctIndex": 1,
-     "explanation": "Five trials can fall in 2 ** 5 = 32 ways. One way has five hits and five ways have exactly four, so the p-value is 6 / 32 = 0.19. If you count only the rows with exactly four hits, you get 0.16 and forget the result that is even better.",
+     "explanation": "Five trials can fall in 2 ** 5 = 32 ways. One way has five hits and five ways have exactly four, so the p-value is 6 / 32 = 0.19. If you count only the rows with exactly four hits, you get 0.16 and forget the result that is even better.",
      "id": "bci-path-33-honest-test-check-2"
     }
    ],
@@ -29227,16 +29519,16 @@
    "sections": [
     {
      "title": "Two guesses about the same place",
-     "text": "A moment ago the cursor was at 2 cm. The hand moves slowly, so your model expects it near 2 cm now. Then the reading arrives, the position decoded from the spikes of this moment. It says 5 cm.\n\nYou could take the middle, 3.5 cm. But the two are not equally good. From earlier sessions you know that the model is typically off by 1 cm and a reading by about 1.7 cm.\n\nEngineers write this down as the variance. It is the typical miss, squared, like the mean squared error you know. The model gets a variance of 1 cm², the reading one of 3 cm². A large variance means little trust."
+     "text": "A moment ago the cursor was at 2 cm. A hand moves slowly, so your model expects the cursor near 2 cm now. Then the reading arrives, the position decoded from the spikes of this moment. It says 5 cm.\n\nYou could take the middle, 3.5 cm. But the two are not equally good. From earlier sessions you know that the model is typically off by 1 cm and a reading by about 1.7 cm.\n\nEngineers write this down as the variance. It is the typical miss, squared, like the mean squared error you know. The model gets a variance of 1 cm², the reading one of 3 cm². A large variance means little trust."
     },
     {
      "title": "The gain says how far to walk",
-     "text": "Start at the prediction and walk toward the reading. How far? You walk a share of the gap, and this share is the gain:\n\ngain = variance of the model / (variance of the model + variance of the reading)\n\nHere that is 1 / (1 + 3) = 0.25. The gap is 3 cm, so you walk a quarter of it: 2 + 0.25 × 3 = 2.75 cm. This is your new estimate.\n\nThe estimate is surer than either guess. Its variance is (1 - gain) × variance of the model, and 0.75 × 1 = 0.75 cm². Two witnesses are better than one, provided that they did not copy from each other.\n\nIn the unit on drift, the gain was the volume of a channel. This gain is a different thing. At 0 you ignore the reading. At 1 you believe it completely.",
+     "text": "Start at the prediction and walk toward the reading. How far? You walk a share of the gap, and this share is the gain:\n\ngain = variance of the model / (variance of the model + variance of the reading)\n\nHere that is 1 / (1 + 3) = 0.25. The gap is 3 cm, so you walk a quarter of it: 2 + 0.25 × 3 = 2.75 cm. This is your new estimate.\n\nThe estimate is surer than either guess. Its variance is (1 - gain) × variance of the model, and 0.75 × 1 = 0.75 cm². Two witnesses are better than one, provided that they did not copy from each other.\n\nIn the unit on drift, the gain was the volume of a channel. This gain is a different thing. At 0 you ignore the reading. At 1 you believe it completely.",
      "figure": {
       "kind": "live",
       "id": "live-training-kalman",
       "title": "One prediction, one reading",
-      "description": "The gray curve is the model, the amber one the reading. The mint curve is the mix of both. A narrow curve is a sure one.",
+      "description": "You start with the example from the text. The lower slider, the change per step, is explained in the next section.",
       "instrument": {
        "kind": "kalman",
        "gate": "open",
@@ -29279,7 +29571,7 @@
        ],
        "reading": 5,
        "explore": "Make the reading noisier or surer. Watch where the mint curve lands, and how wide it is.",
-       "task": "The model expects 2 cm, the reading says 5 cm. Bring the estimate to the middle, 3.5 cm.",
+       "task": "The model expects 2 cm, the reading says 5 cm. Bring the estimate to the middle, 3.5 cm.",
        "goal": [
         [
          "gain",
@@ -29292,7 +29584,7 @@
          0.52
         ]
        ],
-       "done": "Equal trust means the middle. The gain is one half when both variances are equal. The variance of the model is the old 0.5 plus the change you allow.",
+       "done": "Equal trust means the middle. The gain is one half when both variances are equal.",
        "solve": {
         "r": 6,
         "q": 4
@@ -29301,7 +29593,7 @@
      },
      "think": {
       "question": "What is the gain for a reading with a variance of 0? And where does the estimate land?",
-      "answer": "The variance of the model stands above and below the line, so the gain is 1. The estimate jumps all the way to the reading. That makes sense, because a reading without any error needs no help from a model."
+      "answer": "Then the formula divides the variance of the model by itself, so the gain is 1. The estimate jumps all the way to the reading. That makes sense, because a reading without any error needs no help from a model."
      }
     },
     {
@@ -29310,7 +29602,7 @@
      "figure": {
       "kind": "flow",
       "title": "One round of the filter",
-      "description": "Each round takes one time step. The variance grows in the first step and shrinks in the last one.",
+      "description": "Each round takes one time step. The variance grows at “Predict” and shrinks at “Correct”.",
       "steps": [
        {
         "name": "Predict",
@@ -29338,11 +29630,11 @@
     },
     {
      "title": "When the model is wrong",
-     "text": "The filter believes that big jumps are unlikely. If the hand does jump, the cursor lags behind. And the filter does not notice. Its variance comes only from the numbers you put in, so it looks as sure as before.\n\nIn 2012 two people with paralysis moved robot arms with a Kalman filter. One of them, a woman of 58, picked up a bottle and drank her coffee through a straw. She had not been able to serve herself a drink for more than 14 years. Her team had set two numbers of the movement model by hand. When they were fitted to perfectly smooth training movements, earlier decoders had felt sluggish.\n\nA model believes in the movements you show it. If all of them were slow and even, it will doubt a quick one."
+     "text": "The filter believes that big jumps are unlikely. If the hand does jump, the cursor lags behind. And the filter does not notice. Its variance comes only from the numbers you put in, so it looks as sure as before.\n\nIn 2012 two people with paralysis moved robot arms with a Kalman filter. One of them, a woman of 58, picked up a bottle and drank her coffee through a straw. She had not been able to serve herself a drink for more than 14 years. Her team had set two numbers of the movement model by hand. Earlier they had fitted both to perfectly smooth training movements, and the arm had been too sluggish to steer well.\n\nA model believes in the movements you show it. If all of them were slow and even, it will doubt a quick one."
     },
     {
      "title": "What it brings",
-     "text": "In the study from 2008 one woman used two decoders on the same days. The team counted the targets she reached and took off the hits that happen by accident. With the Kalman filter 71% were left, with the linear decoder 51%. That is one person in three sessions.\n\nIn our toy recording from the last units it is a draw on new moments. The Kalman filter reaches an R² of 0.66, the decoder with six bins and a penalty 0.65. The filter gets there without extra bins. Its last estimate carries the history."
+     "text": "In the study from 2008 one woman used two decoders on the same days. The team counted the targets she reached and took off the hits that happen by accident. With the Kalman filter 71% were left, with the linear decoder 51%. That is one person in three sessions.\n\nIn the toy recording with 40 cells it is a draw on new moments. The Kalman filter reaches an R² of 0.66, the decoder with six bins and a penalty 0.65. The filter gets there without extra bins. Its last estimate carries the history."
     }
    ],
    "keyTerms": [
@@ -29372,9 +29664,9 @@
     }
    ],
    "mentalModel": "You cross your living room in the dark. After two steps you still trust your memory of where the sofa is. After ten steps you are less sure, so you reach out and feel for it. What you touch corrects the picture in your head, and you walk on.",
-   "workedExample": "The cursor starts at 0 cm, and you know that exactly, so the variance is 0. You allow a change of 1 cm² per step. A reading has a variance of 1 cm².\n\nRound 1, predict. The estimate stays at 0 cm. The variance grows to 0 + 1 = 1.\n\nRound 1, the reading says 4 cm. The gain is 1 / (1 + 1) = 0.5, so the estimate moves to 0 + 0.5 × 4 = 2 cm. Its variance shrinks to (1 - 0.5) × 1 = 0.5.\n\nRound 2, predict. The estimate stays at 2 cm. The variance grows to 0.5 + 1 = 1.5.\n\nRound 2, the reading says 7 cm. The gain is 1.5 / (1.5 + 1) = 0.6. The gap is 5 cm, so the estimate moves to 2 + 0.6 × 5 = 5 cm. Its variance shrinks to 0.4 × 1.5 = 0.6.\n\nIf you go on like this, the gain settles at 0.62. Every new reading then pulls the estimate 62% of the way.",
-   "commonMistake": "Trusting the model more and more because the cursor looks so calm. You see the calm at once. The delay you only notice when somebody wants to stop and slides past the target. Measure both, how far the cursor misses and how late it answers.",
-   "masteryCriteria": "You can combine a prediction and a reading by hand, follow the variance through one full round, and say how a cursor behaves when the gain is too small or too large.",
+   "workedExample": "The cursor starts at 0 cm, and you know that exactly, so the variance is 0. You allow a change of 1 cm² per step. A reading has a variance of 1 cm².\n\nRound 1, predict. The estimate stays at 0 cm. The variance grows to 0 + 1 = 1.\n\nRound 1, the reading says 4 cm. The gain is 1 / (1 + 1) = 0.5, so the estimate moves to 0 + 0.5 × 4 = 2 cm. Its variance shrinks to (1 -⁠ 0.5) × 1 = 0.5.\n\nRound 2, predict. The estimate stays at 2 cm. The variance grows to 0.5 + 1 = 1.5.\n\nRound 2, the reading says 7 cm. The gain is 1.5 / (1.5 + 1) = 0.6. The gap is 5 cm, so the estimate moves to 2 + 0.6 × 5 = 5 cm. Its variance shrinks to 0.4 × 1.5 = 0.6.\n\nIf you go on like this, the gain settles at 0.62. Every new reading then pulls the estimate 62% of the way.",
+   "commonMistake": "Trusting the model more and more because the cursor looks so calm. You see the calm at once. You notice the delay only when somebody wants to stop and slides past the target. So measure both: how far the cursor misses, and how late it answers.",
+   "masteryCriteria": "You can combine a prediction and a reading by hand and follow the variance through one full round. You can say how a cursor behaves when the gain is too small or too large.",
    "activeRecallPrompts": [
     {
      "prompt": "Why does the variance grow in the predict step, although nothing was measured?",
@@ -29389,15 +29681,15 @@
    ],
    "checks": [
     {
-     "prompt": "The model expects 10 cm with a variance of 4. A reading says 16 cm with a variance of 2. What is the new estimate?",
+     "prompt": "The model expects 10 cm with a variance of 4. A reading says 16 cm with a variance of 2. What is the new estimate?",
      "choices": [
-      "14 cm",
-      "13 cm",
-      "12 cm",
-      "15 cm"
+      "14 cm",
+      "13 cm",
+      "12 cm",
+      "15 cm"
      ],
      "correctIndex": 0,
-     "explanation": "The gain is 4 / (4 + 2) = 2/3, and two thirds of the gap of 6 cm are 4 cm. So the estimate is 14 cm. 13 cm is the middle and ignores the variances. 12 cm trusts the wrong side, because it puts the variance of the reading on top.",
+     "explanation": "The gain is 4 / (4 + 2) = 2/3, and two thirds of the gap of 6 cm are 4 cm. So the estimate is 14 cm. 13 cm is the middle and ignores the variances. 12 cm comes from a gain of 2 / (4 + 2) = 1/3, so it trusts the wrong side.",
      "id": "bci-path-34-kalman-check-1"
     },
     {
@@ -29409,7 +29701,7 @@
       "3.25, and the reading counts less than before"
      ],
      "correctIndex": 2,
-     "explanation": "The variance grows by 5 × 0.5 = 2.5, so 0.75 + 2.5 = 3.25. The filter has become unsure of its own estimate. That makes the gain larger, and the next reading pulls harder.",
+     "explanation": "The variance grows by 5 × 0.5 = 2.5, so 0.75 + 2.5 = 3.25. The filter has become unsure of its own estimate. That makes the gain larger, and the next reading pulls harder.",
      "id": "bci-path-34-kalman-check-2"
     }
    ],
@@ -29435,24 +29727,24 @@
    "sections": [
     {
      "title": "A probability for every sound",
-     "text": "A woman with ALS tries to say “hello”. Nobody can understand her any more, but the mouth area of her motor cortex still sends the commands.\n\nIn a study from 2023 a neural network listened to such a woman. Every 80 ms it gave a probability to each of 39 sounds. Such a sound is called a phoneme. The h in “hello” is one. Two more answers were allowed. One was silence, and the other was the blank. The blank means “nothing new right now”.\n\nTake the most probable answer at every moment and write them in a row. To keep it readable, we use letters instead of phonemes and _ for the blank. You get something like this:\n\nhh_e_ll_lloo"
+     "text": "A woman with ALS tries to say “hello”. Nobody can understand her any more, but the mouth area of her motor cortex still sends the commands.\n\nIn a study from 2023 a neural network listened to such a woman. Every 80 ms it gave a probability to each of 39 sounds. Such a sound is called a phoneme. The h in “hello” is one. Two more answers were allowed. One was silence, and the other was the blank. The blank means “nothing new right now”.\n\nTake the most probable answer at every moment and write them in a row. To keep it readable, we use letters instead of phonemes and _ for the blank. You get something like this:\n\nhh_e_ll_lloo"
     },
     {
      "title": "Collapse, then drop the blanks",
-     "text": "One sound often fills several moments, so it appears several times in a row. Two rules lead back to a word, and their order matters.\n\nFirst, melt every run of equal symbols into one. hh_e_ll_lloo becomes h_e_l_lo. This is the collapse.\n\nThen throw out the blanks. What remains is hello.\n\nLook at the double l. Without the blank in between, the four l would have melted into a single one. That is what the blank is for. It lets the decoder say the same letter twice.",
+     "text": "One sound often fills several moments, so it appears several times in a row. Two rules lead back to a word, and their order matters.\n\nFirst, melt every run of equal symbols into one. hh_e_ll_lloo becomes h_e_l_lo. This is the collapse.\n\nThen throw out the blanks. What remains is hello.\n\nLook at the two “l” in hello. Without the blank between them, all four “l” would have melted into one. That is what the blank is for. It lets the decoder say the same letter twice.",
      "think": {
       "question": "What do you get from hh_e_ll_lloo if you throw out the blanks first and collapse afterwards?",
-      "answer": "First hhelllloo, then helo. The four l now stand side by side and melt into one. So the wrong order loses every double letter."
+      "answer": "First hhelllloo, then helo. The four “l” now stand side by side and melt into one. So the wrong order loses every double letter."
      }
     },
     {
      "title": "What people usually say",
-     "text": "The brain signal is noisy, so the most probable row is often wrong. A second program helps: the language model. It has seen huge amounts of text and knows which words tend to follow each other.\n\nSay the signal gives “I want the waiter” a probability of 0.62 and “I want the water” 0.28. The language model finds water far more likely, 0.75 against 0.15. Multiply. Water gets 0.28 × 0.75 = 0.21 and waiter 0.62 × 0.15 = 0.09. Water wins. These numbers are invented.\n\nHow much the language model counts is a setting, too. In the figure it is called the loudness. At 0 only the brain signal counts. At 1 both count as in our calculation.",
+     "text": "The brain signal is noisy, so the most probable row is often wrong. A second program helps: the language model. It has seen huge amounts of text and knows which words tend to follow each other.\n\nSay the signal gives “I want the waiter” a probability of 0.62 and “I want the water” 0.28. The language model finds water far more likely, 0.75 against 0.15. Multiply. Water gets 0.28 × 0.75 = 0.21 and waiter 0.62 × 0.15 = 0.09. Water wins. These numbers are invented.\n\nHow much the language model counts is a setting, too. In the figure it is called the loudness. At 0 only the brain signal counts. At 1 both count as in our calculation.",
      "figure": {
       "kind": "live",
       "id": "live-training-sentence",
       "title": "Water or waiter?",
-      "description": "Two sentences that somebody meant, with their candidates. The bars show points against a candidate, and the one with the fewest points appears on the screen.",
+      "description": "The first sentence has the numbers from the text. The figure adds points instead of multiplying probabilities, and both ways pick the same winner.",
       "instrument": {
        "kind": "sentence",
        "gate": "open",
@@ -29527,7 +29819,7 @@
     },
     {
      "title": "Person by person",
-     "text": "Every row is one person. The numbers are no race, because the tasks, the vocabularies and the people differ. A normal conversation runs at about 160 words per minute.\n\nOne more row would not fit. A man whose hand is paralyzed imagined writing by hand. In 2021 he reached 90 letters per minute, with 94% of the letters right.",
+     "text": "Every row is one person. The numbers are no race, because the tasks, the vocabularies and the people differ. A normal conversation runs at about 160 words per minute.\n\nOne more person does not fit into this table. In 2021 a man with a paralyzed hand tried to write by hand, and a decoder turned that into 90 letters per minute. It got 94% of them right.",
      "table": {
       "head": [
        "Who, and when",
@@ -29565,7 +29857,7 @@
     },
     {
      "title": "The person has the last word",
-     "text": "A good language model hides its mistakes. The sentence is smooth, so nobody sees that something went wrong. And the model pulls toward what most people say. Rare names, dialects and unusual wishes suffer first.\n\nSo the person needs a way to say no. The man in the last row used his speech BCI at home for 19 months. He rated the sentences himself. Of 183,060 sentences 53% were completely right at once, and he corrected another 13%. Words that the system does not know he can spell letter by letter. In a private mode nothing is recorded.\n\nThe decoder makes a proposal. The person decides whether it was meant."
+     "text": "A good language model hides its mistakes. The sentence is smooth, so nobody sees that something went wrong. And the model pulls toward what most people say. Rare names, dialects and unusual wishes get lost first.\n\nSo the person needs a way to say no. The man in the last row used his speech BCI at home for 19 months. He rated the sentences himself. Of 183,060 sentences 53% were completely right at once, and he corrected another 13%. He can spell words that the system does not know, letter by letter. In a private mode nothing is recorded.\n\nThe decoder makes a proposal. The person decides whether it was meant."
     }
    ],
    "keyTerms": [
@@ -29594,15 +29886,15 @@
      "meaning": "All the words the decoder may choose from."
     }
    ],
-   "mentalModel": "Two friends share a bad phone line. One has sharp ears and writes down every sound, even if it makes no sense. The other knows how people talk and fills the gaps. You want both of them. But if you say something unusual, the second one will “correct” it. So have them read it back to you.",
-   "workedExample": "Twelve moments, and each letter is the most probable symbol: nn_oo_tt_eee. Collapse: n_o_t_e. Throw out the blanks: note.\n\nThe network was not sure, though. For this word it gives note 0.5, not 0.4 and node 0.1. The sentence so far is “I am … tired”.\n\nThe language model knows what fits between “I am” and “tired”: note 0.01, not 0.30, node 0.01. All of these numbers are invented.\n\nMultiply. note: 0.5 × 0.01 = 0.005. not: 0.4 × 0.30 = 0.12. node: 0.1 × 0.01 = 0.001. So the screen says “I am not tired”.\n\nThe whole sentence was meant to be “I am not tired at all”. The screen says “I am not tired all”. One of 6 words is missing, and 1 / 6 = 17%.",
-   "commonMistake": "Reading error rates from different studies like the results of one race. 5% looks better than 24%. But with 50 words to choose from the task is far easier than with 125,000, and most of what you want to say is not on the short list. Compare only tests with the same vocabulary and the same kind of sentences.",
+   "mentalModel": "Two friends listen to you over a bad phone line. One has sharp ears and writes down every sound, even if it makes no sense. The other knows how people talk and fills the gaps, but he will also “correct” whatever is unusual. So you want both of them, and you want them to read the sentence back to you.",
+   "workedExample": "Twelve moments, and each letter is the most probable symbol: nn_oo_tt_eee. Collapse: n_o_t_e. Throw out the blanks, and you have “note”.\n\nThe network was not sure, though. For this word it gives “note” 0.5, “not” 0.4 and “node” 0.1. The rest of the sentence is clear: “I am … tired”.\n\nThe language model knows what fits into the gap. It gives “not” 0.30, and “note” and “node” 0.01 each. All of these numbers are invented.\n\nMultiply. “note” gets 0.5 × 0.01 = 0.005, “not” gets 0.4 × 0.30 = 0.12, and “node” gets 0.1 × 0.01 = 0.001. So the screen says “I am not tired”.\n\nThe whole sentence was meant to be “I am not tired at all”. The screen says “I am not tired all”. One of 6 words is missing, and 1 / 6 = 17%.",
+   "commonMistake": "Reading error rates from different studies like the results of one race. 5% looks better than 24%. But 50 words make the task far easier than 125,000 do. And most of what you want to say is not on the short list. Compare only tests with the same vocabulary and the same kind of sentences.",
    "masteryCriteria": "You can collapse a row of symbols into a word, combine a brain signal and a language model by hand, and compute a word error rate. You can name the questions that a bare error rate leaves open.",
    "activeRecallPrompts": [
     {
      "prompt": "Why does the decoder need a blank at all?",
      "hint": "Think of the word “hello”.",
-     "answer": "A sound can fill several moments, so equal symbols in a row are melted into one. Without a blank in between, the two l in “hello” would melt as well. The blank separates them, so the second l counts as a new letter."
+     "answer": "A sound can fill several moments, so equal symbols in a row are melted into one. Without a blank in between, the two “l” in “hello” would melt as well. The blank separates them, so the second “l” counts as a new letter."
     },
     {
      "prompt": "A perfect English sentence appears on the screen. Why is that no proof that the BCI has understood the person?",
@@ -29620,7 +29912,7 @@
       "b_o_o_k"
      ],
      "correctIndex": 1,
-     "explanation": "Collapse first: b_o_o_k. Then throw out the blanks: book. The blank in the middle keeps the two o apart. Without it you would get bok.",
+     "explanation": "Collapse first: b_o_o_k. Then throw out the blanks: book. The blank in the middle keeps the two “o” apart. Without it you would get bok.",
      "id": "bci-path-35-brain-to-sentence-check-1"
     },
     {
@@ -29632,7 +29924,7 @@
       "Probably B, because it knows nearly every word"
      ],
      "correctIndex": 3,
-     "explanation": "With 100 words, most of what you want to say is not on the list, and a word that is not on the list cannot come out right. The 12% only counts sentences made from those 100 words. B has the much harder task and is nearly as good.",
+     "explanation": "With 100 words, most of what you want to say is not on the list. And a word that is not on the list cannot come out right. The 12% only counts sentences made from those 100 words. B has the much harder task and is nearly as good.",
      "id": "bci-path-35-brain-to-sentence-check-2"
     }
    ],
@@ -30341,7 +30633,7 @@
      "The electrode is broken and makes its own waves"
     ],
     "correctIndex": 1,
-    "explanation": "Every electrode has noise, and noise contains a bit of every frequency. Take away all but 8 to 12 Hz, and a wave of about 10 Hz is all that can remain. A machine would show as a sharp peak in the spectrum of the raw trace.",
+    "explanation": "Every electrode has noise, and noise contains a bit of every frequency. Take away all but 8 to 12 Hz, and a wave of about 10 Hz is all that can remain. A machine would show up as a sharp peak in the spectrum of the raw trace.",
     "id": "bci-path-28-filters-cp-3"
    },
    {
@@ -30391,7 +30683,7 @@
      "50%"
     ],
     "correctIndex": 0,
-    "explanation": "100 × 2 ms = 200 ms of every second, and that is a fifth. The answer 2% takes the 2 ms for the whole second and forgets that they come 100 times.",
+    "explanation": "100 × 2 ms = 200 ms of every second, and that is a fifth. The answer 0.2% counts a single pause of 2 ms and forgets that there are 100 of them.",
     "id": "bci-path-29-robust-threshold-cp-3"
    },
    {
@@ -30403,7 +30695,7 @@
      "The number 0.6745 does not fit your electrodes"
     ],
     "correctIndex": 2,
-    "explanation": "240 µV is far too much for the noise of a filtered channel, but it fits the swings of slow waves. The program measured the raw trace. Take the slow part out first. Rare spikes are no problem for the median, they are its best case.",
+    "explanation": "240 µV is far too much for the noise of a filtered channel, but it fits the swings of slow waves. The program measured the raw trace. Take the slow part out first. Rare spikes are no problem for the median. They are its best case.",
     "id": "bci-path-29-robust-threshold-cp-4"
    }
   ],
@@ -30709,19 +31001,19 @@
   ],
   "bci-path-31-fit-a-line": [
    {
-    "prompt": "A line says speed = 0.3 × rate + 1. In one trial the cell fires at 20 spikes per second, and the real speed is 4 cm/s. What is the leftover?",
+    "prompt": "A line says speed = 0.3 × rate + 1. In one trial the cell fires at 20 spikes per second, and the real speed is 4 cm/s. What is the leftover?",
     "choices": [
-     "-3 cm/s",
-     "3 cm/s",
-     "7 cm/s",
-     "9 cm/s"
+     "-3 cm/s",
+     "3 cm/s",
+     "7 cm/s",
+     "9 cm/s"
     ],
     "correctIndex": 0,
-    "explanation": "The line says 0.3 × 20 + 1 = 7 cm/s. The leftover is the real speed minus the line: 4 - 7 = -3. The minus sign tells you that the trial lies below the line. With +3 the two numbers are in the wrong order, and 9 is the square of the leftover.",
+    "explanation": "The line says 0.3 × 20 + 1 = 7 cm/s. The leftover is the real speed minus the line: 4 -⁠ 7 = -3. The minus sign tells you that the trial lies below the line. With +3 the two numbers are in the wrong order, and 9 is the square of the leftover.",
     "id": "bci-path-31-fit-a-line-cp-1"
    },
    {
-    "prompt": "You fit a line to firing rates in spikes per second. Then a colleague stores spike counts per 100 ms instead, so every input is ten times smaller. You fit again. What happens?",
+    "prompt": "You fit a line to firing rates in spikes per second. Then a colleague stores spike counts per 100 ms instead, so every input is ten times smaller. You fit again. What happens?",
     "choices": [
      "The slope gets ten times smaller, the intercept stays",
      "The slope and the intercept both get ten times larger",
@@ -30729,28 +31021,28 @@
      "The fit gets worse, because the inputs are smaller"
     ],
     "correctIndex": 2,
-    "explanation": "The speeds have not changed and every input is ten times smaller, so the weight has to be ten times larger: 0.3 × 40 and 3 × 4 give the same speed. The intercept is the speed at zero spikes, and zero is zero in any unit. The leftovers stay the same, too.",
+    "explanation": "The speeds have not changed, but every input is ten times smaller. So the weight has to be ten times larger: 0.3 × 40 and 3 × 4 give the same speed. The intercept is the speed at zero spikes, and zero is zero in any unit. The leftovers stay the same, too.",
     "id": "bci-path-31-fit-a-line-cp-2"
    },
    {
-    "prompt": "Five trials have rates of 10, 20, 30, 40 and 50 spikes per second. The speed of the third trial was 6 cm/s, but the computer lost it and wrote down 0. What does this do to the best line?",
+    "prompt": "Five trials have rates of 10, 20, 30, 40 and 50 spikes per second. The speed of the third trial was 6 cm/s, but the computer lost it and wrote down 0. What does this do to the best line?",
     "choices": [
      "The line tilts and gets flatter",
      "Nothing, because four good trials outvote one",
      "The line tilts and gets steeper",
-     "The line sinks by 1.2 cm/s and keeps its slope"
+     "The line sinks by 1.2 cm/s and keeps its slope"
     ],
     "correctIndex": 3,
-    "explanation": "The third rate is exactly the mean rate. Its distance is 0, so this trial has no vote on the slope. But the mean speed falls by 6 / 5 = 1.2 cm/s, and the whole line sinks with it. The same mistake in the last trial would have tilted the line.",
+    "explanation": "The third rate is exactly the mean rate. Its distance is 0, so this trial has no vote on the slope. But the mean speed falls by 6 / 5 = 1.2 cm/s, and the whole line sinks with it. The same mistake in the last trial would have tilted the line.",
     "id": "bci-path-31-fit-a-line-cp-3"
    },
    {
-    "prompt": "The best line for a cell is speed = 0 × rate + 6. What do you know about this cell?",
+    "prompt": "The best line for a cell is speed = 0 × rate + 6. What do you know about this cell?",
     "choices": [
      "It never fires while the hand is moving",
      "A straight line finds no speed in its rate",
      "It is broken and has to be taken out",
-     "It fires most when the speed is 6 cm/s"
+     "It fires most when the speed is 6 cm/s"
     ],
     "correctIndex": 1,
     "explanation": "A slope of 0 means that more spikes go neither with more speed nor with less, as far as a straight line can see. The 6 is simply the mean speed of the trials. The cell may still follow something else, such as the direction. Or it fires most at middle speeds, and a straight line cannot show that.",
@@ -30767,7 +31059,7 @@
      "0.75"
     ],
     "correctIndex": 3,
-    "explanation": "R² is 1 minus the share of the squared errors that is left: 1 - 30 / 120 = 0.75. The 0.25 is that remaining share. 30 / 50 = 0.6 is the mean squared error of your decoder. And 4 cannot be right, because R² never gets above 1.",
+    "explanation": "R² is 1 minus the share of the squared errors that is left: 1 -⁠ 30 / 120 = 0.75. The 0.25 is that remaining share. 30 / 50 = 0.6 is the mean squared error of your decoder. And 4 cannot be right, because R² never gets above 1.",
     "id": "bci-path-32-many-neurons-cp-1"
    },
    {
@@ -30779,19 +31071,19 @@
      "It stays at 3, only the error changes"
     ],
     "correctIndex": 1,
-    "explanation": "Without a penalty the weight is 60 / 20 = 3. The penalty joins the squared rates in the division: 60 / (20 + 10) = 2. So the weight shrinks toward 0 and never crosses it. The penalty is neither subtracted from the weight nor divided into it.",
+    "explanation": "Without a penalty the weight is 60 / 20 = 3. The penalty joins the squared rates in the division: 60 / (20 + 10) = 2. So the weight shrinks toward 0 and never crosses it. The penalty is neither subtracted from the weight nor divided into it.",
     "id": "bci-path-32-many-neurons-cp-2"
    },
    {
-    "prompt": "A calibration gave you 3 minutes in bins of 50 ms, with 120 cells and 20 bins of history. The decoder is excellent on the training moments and poor on new ones. The person is exhausted, so there will be no more data today. What helps?",
+    "prompt": "A calibration gave you 3 minutes in bins of 50 ms, with 120 cells and 20 bins of history. The decoder is excellent on the training moments and poor on new ones. The person is exhausted, so there will be no more data today. What helps?",
     "choices": [
      "Cut the history to 5 bins, so 600 weights remain",
      "Add 10 more bins, so the decoder sees more past",
-     "Use bins of 25 ms, so you get twice as many moments",
+     "Use bins of 25 ms, so you get twice as many moments",
      "Fit again until the training error falls further"
     ],
     "correctIndex": 0,
-    "explanation": "There are 3,600 moments for 120 × 20 = 2,400 weights, and neighboring moments are nearly alike. With 5 bins only 600 weights are left, so there is less room for noise. Shorter bins cut the same three minutes into finer slices. They add no new movements.",
+    "explanation": "There are 3,600 moments for 120 × 20 = 2,400 weights, and neighboring moments are nearly alike. With 5 bins only 600 weights are left, so there is less room for noise. Shorter bins cut the same three minutes into finer slices. They add no new movements.",
     "id": "bci-path-32-many-neurons-cp-3"
    },
    {
@@ -30817,7 +31109,7 @@
      "In 1 of 12 tries"
     ],
     "correctIndex": 2,
-    "explanation": "A guesser is right in 1 of 4 cases each time: 1/4 × 1/4 × 1/4 = 1/64, about 1.6%. 1 in 8 would be a coin, which has only two answers. 1 in 12 adds up the fours instead of multiplying them.",
+    "explanation": "A guesser is right in 1 of 4 cases each time: 1/4 × 1/4 × 1/4 = 1/64, about 1.6%. 1 in 8 would be a coin, which has only two answers. 1 in 12 adds up the fours instead of multiplying them.",
     "id": "bci-path-33-honest-test-cp-1"
    },
    {
@@ -30845,29 +31137,29 @@
     "id": "bci-path-33-honest-test-cp-3"
    },
    {
-    "prompt": "A colleague cuts one long recording of hand movements into moments of 50 ms. Every tenth moment becomes the test, all others train the decoder. Why is the score too good?",
+    "prompt": "A colleague cuts one long recording of hand movements into moments of 50 ms. Every tenth moment becomes the test, all others train the decoder. Why is the score too good?",
     "choices": [
      "Because a tenth of the data is too little for a test",
-     "Because 50 ms is too short to hold a spike",
+     "Because 50 ms is too short to hold a spike",
      "Because so many training moments cause overfitting",
      "Because every test moment has near twins in training"
     ],
     "correctIndex": 3,
-    "explanation": "The hand hardly moves in 50 ms, and the firing hardly changes. The moments just before and just after a test moment both belong to the training part. Take whole blocks for the test and leave a gap in between. More training moments reduce overfitting.",
+    "explanation": "The hand hardly moves in 50 ms, and the firing hardly changes. The moments just before and just after a test moment both belong to the training part. Take whole blocks for the test and leave a gap in between. More training moments reduce overfitting.",
     "id": "bci-path-33-honest-test-cp-4"
    }
   ],
   "bci-path-34-kalman": [
    {
-    "prompt": "Two sensors measure the position of the same finger. One says 8 cm, the other 12 cm. Each has a variance of 1 cm², and their errors are independent. What is the best mix, and how sure is it?",
+    "prompt": "Two sensors measure the position of the same finger. One says 8 cm, the other 12 cm. Each has a variance of 1 cm², and their errors are independent. What is the best mix, and how sure is it?",
     "choices": [
-     "10 cm, with a variance of 1 cm²",
-     "10 cm, with a variance of 0.5 cm²",
-     "12 cm, with a variance of 1 cm²",
-     "10 cm, with a variance of 2 cm²"
+     "10 cm, with a variance of 1 cm²",
+     "10 cm, with a variance of 0.5 cm²",
+     "12 cm, with a variance of 1 cm²",
+     "10 cm, with a variance of 2 cm²"
     ],
     "correctIndex": 1,
-    "explanation": "The gain is 1 / (1 + 1) = 0.5, so 8 + 0.5 × 4 = 10 cm. The variance is (1 - 0.5) × 1 = 0.5 cm². Two independent measurements together are surer than one of them alone, so the variance cannot stay at 1 or grow to 2.",
+    "explanation": "The gain is 1 / (1 + 1) = 0.5, so 8 + 0.5 × 4 = 10 cm. The variance is (1 -⁠ 0.5) × 1 = 0.5 cm². Two independent measurements together are surer than one of them alone, so the variance cannot stay at 1 or grow to 2.",
     "id": "bci-path-34-kalman-cp-1"
    },
    {
@@ -30883,27 +31175,27 @@
     "id": "bci-path-34-kalman-cp-2"
    },
    {
-    "prompt": "The gain has settled at 0.2. The hand jumps from 0 to 10 cm and stays there, and the readings show it at once and without noise. Where is the estimate after two readings?",
+    "prompt": "The gain has settled at 0.2. The hand jumps from 0 to 10 cm and stays there, and the readings show it at once and without noise. Where is the estimate after two readings?",
     "choices": [
-     "2 cm",
-     "10 cm",
-     "3.6 cm",
-     "4 cm"
+     "2 cm",
+     "10 cm",
+     "3.6 cm",
+     "4 cm"
     ],
     "correctIndex": 2,
-    "explanation": "First step: 0.2 × 10 = 2 cm. Second step: a gap of 8 cm is left, and 0.2 × 8 = 1.6. So 3.6 cm. If you say 4 cm, you forget that the gap has shrunk. It takes 11 readings until the estimate is within 1 cm of the hand.",
+    "explanation": "First step: 0.2 × 10 = 2 cm. Second step: a gap of 8 cm is left, and 0.2 × 8 = 1.6. So 3.6 cm. If you say 4 cm, you forget that the gap has shrunk. It takes 11 readings until the estimate is within 1 cm of the hand.",
     "id": "bci-path-34-kalman-cp-3"
    },
    {
-    "prompt": "The filter reports a variance of 0.1 cm². Yet the cursor is 3 cm away from where the person wants it. How can that be?",
+    "prompt": "The filter reports a variance of 0.1 cm². Yet the cursor is 3 cm away from where the person wants it. How can that be?",
     "choices": [
      "The variance only follows from the numbers you put in",
      "There must be a mistake in the calculation",
-     "A variance of 0.1 cm² allows a typical miss of 3 cm",
+     "A variance of 0.1 cm² allows a typical miss of 3 cm",
      "The person has changed her mind about the target"
     ],
     "correctIndex": 0,
-    "explanation": "The filter computes its variance from the change per step and the noise of a reading. It never compares itself with the truth. If the person moves in a way the model does not expect, the filter is wrong and still looks sure. A variance of 0.1 cm² stands for a typical miss of about 0.3 cm.",
+    "explanation": "The filter computes its variance from the change per step and the noise of a reading. It never compares itself with the truth. If the person moves in a way the model does not expect, the filter is wrong and still looks sure. A variance of 0.1 cm² stands for a typical miss of about 0.3 cm.",
     "id": "bci-path-34-kalman-cp-4"
    }
   ],
@@ -30917,7 +31209,7 @@
      "71%"
     ],
     "correctIndex": 0,
-    "explanation": "Seven words were meant. “the” is missing and “off” became “of”, so 2 / 7 = 29%. You get 33% if you divide by the six words on the screen. The words that were meant are the measure.",
+    "explanation": "Seven words were meant. “the” is missing and “off” became “of”, so 2 / 7 = 29%. You get 33% if you divide by the six words on the screen. The words that were meant are the measure.",
     "id": "bci-path-35-brain-to-sentence-cp-1"
    },
    {
@@ -30929,7 +31221,7 @@
      "Lamp, because 0.5 is more than 0.4"
     ],
     "correctIndex": 1,
-    "explanation": "Multiply signal and language: lamp gets 0.5 × 0.1 = 0.05, lamb gets 0.3 × 0.4 = 0.12. The signal still counts. If it had given lamp 0.9 and lamb 0.05, lamp would have won with 0.09 against 0.02.",
+    "explanation": "Multiply signal and language: lamp gets 0.5 × 0.1 = 0.05, lamb gets 0.3 × 0.4 = 0.12. The signal still counts. If it had given lamp 0.9 and lamb 0.05, lamp would have won with 0.09 against 0.02.",
     "id": "bci-path-35-brain-to-sentence-cp-2"
    },
    {

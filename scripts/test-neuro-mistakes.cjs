@@ -212,6 +212,8 @@ const STOPS = [
   [ARRAY, 'import numpy as np\nif np.array([1, 2]) > 1:\n    pass', /Use & for and/],
   [ARRAY, 'import numpy as np\nprint(np.array([1, 2]) + np.array([1, 2, 3]))', /matching lengths/],
   [ARRAY, 'import numpy as np\nnp.array([1]).append(2)', /np\.concatenate/],
+  [ARRAY, 'import numpy as np\nprint(np.array([3, 1]).argmin()[0])', /one single number, and square brackets need/],
+  [ARRAY, 'import numpy as np\nprint(np.array([3, 1])[-3])', /The position is below 0/],
 ];
 const FAILS = [
   // [exercise, program, what the help beside the first failed case has to say]

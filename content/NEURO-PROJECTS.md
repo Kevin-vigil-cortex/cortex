@@ -25,7 +25,7 @@ The student can take along one Python file (their function, all inputs and a sma
 
 ## Checks
 
-- `scripts/test-neuro-projects.cjs`: the six solutions pass all 42 cases in CPython, typical wrong versions fail, and an independent calculation agrees with the expected values. NumPy versions are accepted.
+- `scripts/test-neuro-projects.cjs`: the six solutions pass all 57 cases in CPython, typical wrong versions fail, and an independent calculation agrees with the expected values. NumPy versions are accepted.
 - `scripts/test-neuro-project-ui.cjs`: the page from the first prediction to the finished memo, with failed checks, old runs, failed saves, interrupted checks and both exports.
 
 Both run without a browser. Pyodide, layout and downloads need a real one. Safari, Firefox and screen readers have not been tested for this page.

@@ -177,12 +177,14 @@ def pipeline_input(drift=0.08, delay=4, weak_test=False):
                 multiplier=1.5, sample_rate_hz=1000, margin=1, hold_steps=30, gain=8, delay_steps=delay, max_speed=4, dt=0.02)
 
 
-def small_session(counts, margin=0.5, **changes):
-    """A pipeline small enough to follow by hand: twelve samples per channel, with no, one or two dips."""
+def small_trial(counts):
+    """One trial that can be followed by hand: twelve samples per channel, with no, one or two dips."""
     dips = [[], [4], [2, 7]]
-    def trial(pair):
-        return [[-9 if i in dips[n] else 0 for i in range(12)] for n in pair]
-    data = dict(train_trials=[trial((2, 1)), trial((1, 2))], train_labels=[-1, 1], test_trials=[trial(pair) for pair in counts],
+    return [[-9 if i in dips[n] else 0 for i in range(12)] for n in counts]
+
+
+def small_session(counts, margin=0.5, **changes):
+    data = dict(train_trials=[small_trial((2, 1)), small_trial((1, 2))], train_labels=[-1, 1], test_trials=[small_trial(pair) for pair in counts],
                 window=4, multiplier=1, sample_rate_hz=1000, margin=margin, hold_steps=2, gain=5, delay_steps=1, max_speed=4, dt=0.1)
     return {**data, **changes}
 
@@ -207,8 +209,10 @@ def build():
     median_sources = [dict(title='Quiroga et al. (2004): spike detection with a threshold from the median', url=pubmed + '15228749/'),
                       dict(title='Quiroga (2007): spike sorting, an overview in Scholarpedia', url='https://doi.org/10.4249/scholarpedia.3583')]
     delay_sources = [dict(title='Marathe and Taylor (2015): processing delays and speed scaling in cursor control', url=pubmed + '26170261/'),
+                     dict(title='Miall and Jackson (2006): five days of practice with a picture that comes 300 ms late', url=pubmed + '16424978/'),
                      dict(title='Cunningham et al. (2011): a closed-loop simulator with people in the loop', url=pubmed + '20943945/'),
                      dict(title='Willett et al. (2017): how people with a BCI steer and avoid overshooting', url=pubmed + '27900953/')]
+    drift_source = dict(title='Kappenman and Luck (2010): slow voltage drifts in EEG, and what filtering them out costs', url=pubmed + '20374541/')
     projects = []
 
     def add(key, title, function, objective, question, prompt, steps, returns, starter, example, tests, method, hints, new_python,
@@ -219,7 +223,7 @@ def build():
             starter=f'def {function.__name__}{inspect.signature(function)}:\n' + starter, solution=reference(function),
             example=dict(args=example, expected=function(*copy.deepcopy(example))),
             checks=dict(function=function.__name__, preserveArgs=True, captureExampleResult=True,
-                        captureResultIndices=[0, 1, 2, 3, 4] if function is run_pipeline else [0, 1, 2] if function in (remove_baseline, control_cursor) else [0], cases=tests),
+                        captureResultIndices=[0, 1, 2, 3, 4, 5] if function is run_pipeline else [0, 1, 2] if function in (remove_baseline, control_cursor) else [0], cases=tests),
             look=look, notShown=not_shown, modelMemo=memo, sources=sources, provenance=provenance, preview=preview,
             review=dict(status='pending', reviewer=None, reviewedOn=None, authorCheckedOn='2026-12-24'))
         if extension:
@@ -262,9 +266,10 @@ def build():
         [check(analyze_signal, 'The 24-sample recording', [m1['samples'], -50, 1000]),
          check(analyze_signal, 'A sample exactly at the threshold counts', [[-51, -50, -49, -50], -50, 1000]),
          check(analyze_signal, 'No sample reaches the threshold', [[-4, -3, -2], 0, 10]),
-         check(analyze_signal, 'Another sample rate, positive samples', [[1, 3, 5], 3, 20]),
+         check(analyze_signal, 'Another sample rate, positive samples', [[5, 3, 1], 3, 20]),
          check(analyze_signal, 'An empty list is not a recording', [[], 0, 10], True),
-         check(analyze_signal, 'A sample rate of 0', [[1], 0, 0], True)],
+         check(analyze_signal, 'A sample rate of 0', [[1], 0, 0], True),
+         check(analyze_signal, 'A negative sample rate', [[1, 2], 0, -10], True)],
         ['A sample exactly at the threshold counts as reached.',
          'Count positions from 0 and keep the order of the recording.',
          'Two neighbors above the threshold are two samples. Do not merge them.',
@@ -272,7 +277,7 @@ def build():
          'An empty list, or a sample rate of 0 or less, must raise ValueError.'],
         ['Do the small example by hand first: four samples, threshold -50. The positions 1 and 2 reach it, so sample_count is 2.',
          'The mean is sum(samples) / len(samples). min(samples) and max(samples) give the smallest and the largest value.',
-         'Write above_indices = [] before a loop over range(len(samples)). Inside the loop append i whenever samples[i] >= threshold. After the loop, sample_count is len(above_indices).'],
+         'Write above_indices = [] before a loop over range(0, len(samples)). Inside the loop append i whenever samples[i] >= threshold. After the loop, sample_count is len(above_indices).'],
         [dict(code='result = {"mean": 2.5, "count": 3}\nprint(result["mean"])',
               text='A dictionary keeps values under names, called keys. Curly brackets build it. Square brackets with a key read one value.'),
          dict(code='print(min([4, -2, 7]), max([4, -2, 7]))',
@@ -292,8 +297,8 @@ def build():
     add('spike-detector', 'Spike Detector + Feature Vector', detect_runs,
         'Group the samples below a threshold into events, and describe each event with four numbers.',
         'How many spikes does a threshold of mean minus 3.5 standard deviations find in this recording, and does it miss any?',
-        'Recorded from outside a cell, a spike is a short dip. Write detect_runs(samples, multiplier, sample_rate_hz). First let the recording '
-        'set its own threshold: the mean of all samples minus multiplier times their standard deviation. Then walk through the samples. '
+        'Recorded from outside a cell, a spike is usually a short dip. Write detect_runs(samples, multiplier, sample_rate_hz). First let the recording '
+        'set its own threshold: the mean of all samples minus multiplier times their standard deviation. The standard deviation is their spread: the RMS of their distances from the mean. Then walk through the samples. '
         'Neighbors below the threshold belong to one event. Return the threshold and a list of events. Every event is a dictionary with '
         'four entries that describe it, and together they are its feature vector.',
         ['Refuse an empty list, and a multiplier or sample rate of 0 or less.',
@@ -325,9 +330,12 @@ def build():
          check(detect_runs, 'A flat signal has no events', [[2, 2, 2], 1, 500]),
          check(detect_runs, 'The same dips on a signal shifted up by 10', [[10, 10, 2, 2, 10, 10, 1], 0.5, 1000]),
          check(detect_runs, 'An empty list is not a recording', [[], 1, 1000], True),
-         check(detect_runs, 'A multiplier of 0', [[0, -1], 0, 1000], True)],
+         check(detect_runs, 'Equal dips, also at the first and the last sample', [[-9, 0, 0, -9, 0, -9], 0.5, 1000]),
+         check(detect_runs, 'A multiplier of 0', [[0, -1], 0, 1000], True),
+         check(detect_runs, 'A negative multiplier', [[0, -8, 0], -1, 1000], True),
+         check(detect_runs, 'A sample rate of 0', [[0, -8, 0], 0.5, 0], True)],
         ['For the standard deviation divide by the number of samples, not by one less.',
-         'Below means strictly below. A sample exactly at the threshold does not count.',
+         'Below means strictly below. The units also count a sample exactly at the line. Here a flat signal would then be one long event, because its threshold is its own value.',
          'If two samples of an event are equally low, index is the earlier one.',
          'An event that is still running at the last sample counts too.',
          'An empty list, or a multiplier or sample rate of 0 or less, must raise ValueError.'],
@@ -337,10 +345,10 @@ def build():
         [dict(code='events = []\nevents.append({"index": 4, "amplitude": -9.5})\nprint(events[0]["amplitude"])',
               text='A list can hold dictionaries. events[0] is the first one, and the key in square brackets reads one of its entries.'),
          dict(code='dip = [-7, -12, -12, -5]\nprint(min(dip), dip.index(min(dip)))',
-              text='.index gives the first position of a value in a list. The lowest value here is -12, and it first stands at position 1.')],
+              text='.index gives the first position of a value in a list. The lowest value here is -12, and it first stands at position 1 of dip. Add the position where the dip starts, and you have its place in the recording.')],
         ['code-loops-spike-counting', 'code-feature-extraction'],
         dict(question='Your detector found four events, but the trace shows five dips. Why does the one at 58.5 ms slip through?',
-             answer='It reaches -62.0 µV, and the threshold lies at -63.8 µV. The spikes themselves push it down there. They are so large that they raise the standard deviation to 17.0 µV. Without the samples of the five dips it would be 6.9 µV. So the larger the spikes, the lower the threshold sinks, and a smaller spike stays above it.'),
+             answer='It reaches -62.0 µV, and the threshold lies at -63.8 µV. The spikes themselves push it down there. They are so large that they raise the standard deviation to 17.0 µV. Without the samples of the five dips it would be about 6 µV. So the larger the spikes, the lower the threshold sinks, and a smaller spike stays above it.'),
         ['The recording is made up. No electrode was in a brain.',
          'An event is a group of samples below a line. That does not prove a spike, and it does not say which neuron it came from.',
          'At 2,000 samples per second the events are only 1 or 2 samples wide. Spike recordings often use about 30,000 samples per second, so these widths say little about the shape of a spike.'],
@@ -351,7 +359,7 @@ def build():
         'A teaching sequence of 240 samples written for this course. No person, animal or device was recorded.',
         dict(kind='signal', samples=m2['samples'], sampleRateHz=2000, units='µV', note='240 made-up samples at 2,000 samples per second. Your detector will mark the events.'),
         'neural-signal-viewer',
-        'Estimate the noise with a median. Take the absolute value of every sample, take the median of these values and divide it by 0.6745. A few large spikes hardly move a median, so the noise comes out at 6.2 µV. With the same multiplier of 3.5 the threshold is -21.8 µV, and all five spikes are found. Quiroga and colleagues proposed this kind of threshold in 2004. To try it, copy the inputs of case 1 into the editor, write a second function below the first one, and print its result with Run.')
+        'Estimate the noise with a median. Drop the minus signs first: take abs(x) of every sample. Then find the median of these values, the one in the middle when they are sorted. After import statistics, statistics.median(values) gives it. Divide it by 0.6745, which turns it into a standard deviation if the noise is bell-shaped. A few large spikes hardly move a median, so the noise comes out at 6.2 µV. Set the threshold at -3.5 times this noise, counted from 0 and not from the mean. That is -21.8 µV, and all five spikes are found. Quiroga and colleagues proposed this kind of threshold in 2004. To try it, copy the inputs of case 1 into the editor, write a second function below the first one, and print its result with Run.')
 
     ramp = signal(2, offset=4, drift=0.16)
     add('noise-smoother', 'Drift Remover', remove_baseline,
@@ -384,10 +392,13 @@ def build():
          check(remove_baseline, 'A window longer than the recording', [[2, 4, 6], 10]),
          check(remove_baseline, 'A later sample must not change earlier results', [[2, 4, 600], 2]),
          check(remove_baseline, 'A window of 0', [[2, 4], 0], True),
-         check(remove_baseline, 'True is not a window', [[2, 4], True], True)],
+         check(remove_baseline, 'True is not a window', [[2, 4], True], True),
+         check(remove_baseline, 'A negative window', [[2, 4], -1], True),
+         check(remove_baseline, 'A window of two and a half samples', [[2, 4, 6], 2.5], True),
+         check(remove_baseline, 'An empty list is not a recording', [[], 3], True)],
         ['At the start fewer samples are available. Average only those, and do not fill up with zeros.',
          'The current sample is part of its own average. So a pulse pulls the baseline along and comes out smaller.',
-         'Fast noise stays. This function removes slow changes only.',
+         'Fast noise stays. The function is made for slow changes.',
          'An empty list must raise ValueError. So must a window that is not a whole number of 1 or more. In Python True counts as 1, and type(window) is int tells the two apart.'],
         ['Do the small example by hand: [1, 2, 3, 10, 5] with window 3. At position 3 the average of 2, 3 and 10 is 5, so 5 remains of the 10.',
          'The samples for position i are samples[max(0, i - window + 1):i + 1]. max(0, ...) keeps the start from slipping below the first sample.',
@@ -403,7 +414,7 @@ def build():
         dict(result='With window 5 only 0.3 µV of drift remain at the end. But the pulses shrink from 18 to about 11 µV, and a false bump of 7.4 µV follows each of them.',
              limitation='The moving average cannot tell drift from signal, so it takes away a part of every pulse. With window 1 nothing is left at all. A small residual is therefore not a sign of a good result.',
              next='Compare the windows 5, 15 and 30 on the same signal. For each, note the depth of the pulses and the drift that is left. Choose one, then test it on a signal with a steeper slope.'),
-        [filter_source],
+        [filter_source, drift_source],
         'Computed for this course from a formula: a straight slope, a small sine wave and two pulses. No person, animal or device was recorded.',
         dict(kind='signal', samples=ramp, sampleRateHz=1000, units='µV', note='64 made-up samples. The signal climbs by 0.16 µV per sample, and two pulses of 18 µV point down.'), 'spike-detector')
 
@@ -448,7 +459,9 @@ def build():
          check(fit_decoder, 'Three features, labels the other way round', [[[0, 0, 0], [2, 2, 2]], [1, -1], [[1, 1, 1], [2, 2, 2]]]),
          check(fit_decoder, 'No held-out rows', [[[0], [2]], [-1, 1], []]),
          check(fit_decoder, 'Only one label in training', [[[0], [2]], [1, 1], [[1]]], True),
-         check(fit_decoder, 'A held-out row with one feature too many', [[[0], [2]], [-1, 1], [[1, 2]]], True)],
+         check(fit_decoder, 'Only the label -1 in training', [[[0], [2]], [-1, -1], [[1]]], True),
+         check(fit_decoder, 'A held-out row with one feature too many', [[[0], [2]], [-1, 1], [[1, 2]]], True),
+         check(fit_decoder, 'A training row with one feature too few', [[[0, 1], [2]], [-1, 1], []], True)],
         ['The rule for ties is the one from the units. Only a score above 0 gives +1, so a score of exactly 0 gives -1.',
          'Multiplying weights and features pair by pair and adding everything up is called a dot product.',
          'The function never sees the labels of the held-out rows. The page compares them after the check.',
@@ -456,7 +469,7 @@ def build():
          'If one of the two labels is missing in training, or a row has a different length, raise ValueError.'],
         ['In the small example the -1 rows are [4, 1] and [2, 1]. Their average is [3, 1]. The +1 rows average to [1, 4]. So the weights are [1 - 3, 4 - 1], which is [-2, 3].',
          'Write a helper centroid(rows) first. For every feature j it adds up row[j] over all rows and divides by the number of rows.',
-         'Write a second helper predict(row). It goes through zip(weights, row), adds up w * x, adds the bias, and returns 1 if the score is above 0, otherwise -1. Call it for every row of train_x and test_x.'],
+         'Write a second helper predict(row, weights, bias). It goes through zip(weights, row), adds up w * x, adds the bias, and returns 1 if the score is above 0, otherwise -1. Call it for every row of train_x and test_x.'],
         [dict(code='rows = [[4, 1], [2, 1]]\nprint([row[0] for row in rows])',
               text='A list built in one line: take row[0] from every row in rows. Here that gives the first feature of every trial.')],
         ['code-simple-bci-decoder', 'code-weighted-linear-decoder'],
@@ -464,6 +477,7 @@ def build():
              answer='Not much. Point C at (3, 3) lies exactly on the line, so its score is 0. The rule for ties sends it to -1, and -1 happens to be its label. With the opposite rule it would be 3 of 4. And even a clean 4 of 4 fits a decoder that is right only 40% of the time. Four points are too few to judge a decoder.'),
         ['The points are made up. They are not measurements from a brain.',
          '4 of 4 is no accuracy to expect from a real decoder. Four points are far too few, and one of them lies exactly on the line.',
+         'The rule looks only at the two averages, not at the spread of each feature. A feature with large numbers can drown out a better one.',
          'Whoever changes the decoder after seeing these four labels needs new held-out points.'],
         dict(result='The weights are -2.67 and 2.67 and the bias is 0, so the line runs where both features are equal. All 6 training points and all 4 held-out points are right.',
              limitation='The point (3, 3) lies exactly on the line, so only the rule for ties makes it right. Four of four still fits a decoder that is right only 40% of the time.',
@@ -504,7 +518,10 @@ def build():
          check(control_cursor, 'The speed limit holds in both directions', [[2, -2, 2], 10, 0, 1, 0.1]),
          check(control_cursor, 'With gain 0 the cursor stays at 0', [[1, 1], 0, 0, 4, 0.01]),
          check(control_cursor, 'No targets', [[], 8, 0, 4, 0.01]),
-         check(control_cursor, 'A negative delay', [[1], 8, -1, 4, 0.01], True)],
+         check(control_cursor, 'A negative delay', [[1], 8, -1, 4, 0.01], True),
+         check(control_cursor, 'A negative gain', [[1], -1, 0, 4, 0.01], True),
+         check(control_cursor, 'A speed limit of 0', [[1], 8, 0, 0, 0.01], True),
+         check(control_cursor, 'A time step of 0', [[1], 8, 0, 4, 0], True)],
         ['With dt = 0.01 s, a delay of 8 steps is 80 ms and 15 steps are 150 ms.',
          'Compare the target with the old position, but move on from the newest one.',
          'Positions are in cursor units, velocities in cursor units per second.',
@@ -516,13 +533,13 @@ def build():
         [dict(code='positions = [0.0, 0.4, 0.8]\nprint(positions[-1])',
               text='The index -1 reads the last entry of a list, however long the list is.')],
         ['code-cursor-step'],
-        dict(question='Gain, speed limit and target are the same in all three runs. Why does only the delayed cursor shoot past the target?',
-             answer='It steers by where it was, not by where it is. When it reaches the target, the picture still shows it 80 or 150 ms further back, so it keeps pushing. With 80 ms it goes 9 % too far at the first jump, with 150 ms 37 %. A lower gain helps: with gain 4 instead of 8 the 150 ms cursor overshoots by 13 %. Marathe and Taylor tested this in 2015 with people who steered a disturbed cursor. A delay often cost them about ten times its own length, and a slower cursor could reach the target sooner.'),
+        dict(question='Gain, speed limit and target are the same in all three runs. Why do only the two delayed cursors shoot past the target?',
+             answer='They steer by where they were, not by where they are. When a delayed cursor reaches the target, the picture still shows it 80 or 150 ms further back, so it keeps pushing. With 80 ms it goes 9% too far at the first jump, with 150 ms 37%. A lower gain helps: with gain 4 instead of 8 the 150 ms cursor overshoots by 13%. Marathe and Taylor tested this in 2015 with people who steered a disturbed cursor. A delay often cost them about ten times its own length, and a slower cursor could reach the target sooner.'),
         ['No person steered this cursor, and no brain signal was involved. The controller is one line of arithmetic.',
-         'People notice a delay and adapt to it. This model cannot.',
+         'People can learn to steer with a delay, at least in part. This model cannot.',
          'The delays of 80 and 150 ms are teaching values, not limits for safe use.'],
-        dict(result='At the first jump the cursor goes 9 % too far with 80 ms of delay and 37 % with 150 ms. Without a delay it does not overshoot. With 150 ms it has not settled when the target jumps again.',
-             limitation='The controller always reacts in the same way. A person would notice the delay, slow down and predict where the cursor is. The model also has no noise and no inertia.',
+        dict(result='At the first jump the cursor goes 9% too far with 80 ms of delay and 37% with 150 ms. Without a delay it does not overshoot. With 150 ms it has not settled when the target jumps again.',
+             limitation='The controller always reacts in the same way. A person can notice the delay, slow down and look ahead. The model also has no noise and no inertia.',
              next='Keep the delay of 150 ms and lower the gain from 8 to 4. If the overshoot drops a lot while the cursor still arrives in time, the gain has to be chosen to fit the delay.'),
         delay_sources,
         'Computed for this course with the rule in the task. The target sequence and the delays are teaching values.',
@@ -530,15 +547,15 @@ def build():
 
     pipeline = pipeline_input()
     add('closed-loop-capstone', 'Closed-Loop BCI Capstone', run_pipeline,
-        'Connect four functions into one pipeline, from raw channels to a cursor that stays put when it is not sure.',
+        'Connect four functions into one pipeline, from raw channels to a cursor that gets no new target when the decoder is not sure.',
         'What should the cursor do when a trial gives no clear answer?',
         'Now your pieces work together. Write run_pipeline(data). data is a dictionary with training trials, their labels, test trials and all '
         'settings. Every trial has two channels. For each channel, remove the drift and then detect the dips. The number of events is one '
         'feature, so a trial becomes two numbers. Fit the decoder to the training trials only and let it predict the test trials.\n\n'
         'Then add the third answer you know from the capstone unit. Work out the score of every test trial. If it lies inside the margin or '
         'exactly on its edge, the evidence is too weak, and the prediction becomes 0. A prediction of -1 or +1 is the new target of the '
-        'cursor for hold_steps steps. After a 0 the old target stays for hold_steps steps, so the cursor does not set off anywhere. Let the '
-        'cursor follow, and return every result on the way.',
+        'cursor for hold_steps steps. After a 0 the old target stays for hold_steps steps. The cursor may finish its old move, but it does not start a new one. '
+        'Let the cursor follow, and return every result on the way.',
         ['Refuse a hold_steps below 1, and trials that do not have two channels.',
          'Turn every trial into two event counts: remove the drift, then detect the dips.',
          'Fit the decoder to the training trials and predict the test trials.',
@@ -577,25 +594,29 @@ def build():
          check(run_pipeline, 'Session 2: three times the drift, no delay', [pipeline_input(drift=0.25, delay=0)]),
          check(run_pipeline, 'Session 3: no spikes in any test trial', [pipeline_input(weak_test=True)]),
          check(run_pipeline, 'Small session: scores on the edge of the margin', [small_session([(2, 0), (2, 1), (1, 2), (0, 2)], margin=1)]),
-         check(run_pipeline, 'Small session: channel 1 is dead', [small_session([(0, 1), (0, 2), (0, 1)])]),
+         check(run_pipeline, 'Small session: the bias is not 0', [small_session([(0, 1), (1, 0), (2, 0)], train_trials=[small_trial((0, 0)), small_trial((2, 1))])]),
+         check(run_pipeline, 'Small session: the first channel is dead', [small_session([(0, 1), (0, 2), (0, 1)])]),
          check(run_pipeline, 'Only one label in training', [small_session([(1, 2)], train_labels=[1, 1])], True),
          check(run_pipeline, 'A test trial with only one channel', [small_session([(1,)])], True),
-         check(run_pipeline, 'A hold_steps of 0', [small_session([(1, 2)], hold_steps=0)], True)],
-        ['The settings in data are window, multiplier, sample_rate_hz, margin, hold_steps, gain, delay_steps, max_speed and dt.',
+         check(run_pipeline, 'Every trial has three channels', [small_session([(1, 2, 0)], train_trials=[small_trial((1, 2, 0)), small_trial((2, 1, 0))])], True),
+         check(run_pipeline, 'A hold_steps of 0', [small_session([(1, 2)], hold_steps=0)], True),
+         check(run_pipeline, 'A negative hold_steps', [small_session([(1, 2)], hold_steps=-1)], True)],
+        ['The trials are in data under train_trials, train_labels and test_trials. The settings are window, multiplier, sample_rate_hz, margin, hold_steps, gain, delay_steps, max_speed and dt.',
          'A score is weights times features, added up, plus the bias. fit_decoder gives you the weights and the bias, but not the scores.',
          'The cursor starts at 0. If the very first trial is unsure, 0 is also the target.',
          'The labels of the test trials are not in data. So the function cannot use them, not even by accident.',
          'Use the four functions exactly as in their own projects. The buttons above the editor insert your versions.',
          'If hold_steps is below 1, or a trial does not have two channels, raise ValueError. fit_decoder already refuses a missing label.'],
         ['Insert your four functions first. run_pipeline then only has to call them one after the other.',
-         'Write a helper features(trials). For every channel of every trial: residual = remove_baseline(channel, data["window"])["residual"], and the count is len(detect_runs(residual, data["multiplier"], data["sample_rate_hz"])["events"]).',
+         'Write a helper features(trials, data). For every channel of every trial: residual = remove_baseline(channel, data["window"])["residual"], and the count is len(detect_runs(residual, data["multiplier"], data["sample_rate_hz"])["events"]).',
          'Start with target = 0.0 and go through zip(test_features, test_predictions). Work out the score of the row. If abs(score) <= data["margin"], the prediction is 0 and target stays as it is. Otherwise target = float(prediction). In both cases add [target] * data["hold_steps"] to the targets. [1.0] * 3 is [1.0, 1.0, 1.0].'],
         [dict(code='data = {"window": 5, "gain": 8}\nprint(data["window"] + 1)',
               text='All settings arrive in one dictionary. data["window"] reads one of them.')],
         ['noise-smoother', 'spike-detector', 'leftright-decoder', 'cursor-simulator'],
-        dict(question='In session 3 no test trial has a spike. In the last small session channel 1 is dead. The margin catches only one of these two faults. Which one, and why?',
-             answer='It catches session 3. Without spikes every score is 0, and 0 always lies inside the margin. So the cursor never leaves the middle. With only two answers, the rule for ties would have sent it to -1, although nobody asked for that. The dead channel is worse. Its count is always 0, so every score leans to +1 and lies outside the margin. The chain is sure, and it says +1 every time. A margin protects against weak evidence, not against false evidence. A dead channel needs a check of its own.'),
-        ['All trials are made up. No person, animal or device was recorded.',
+        dict(question='In session 3 no test trial has a spike. In the last small session the first channel is dead. The margin catches only one of these two faults. Which one, and why?',
+             answer='It catches session 3. Without spikes only the bias is left of a score. Here the bias is 0, and 0 always lies inside the margin. So the cursor never leaves the middle. With only two answers, the rule for ties would have sent it to -1, although nobody asked for that. The dead channel is worse. Its count is always 0, so every score leans to +1 and lies outside the margin. The chain is sure, and it says +1 every time. A margin protects against weak evidence, not against false evidence. A dead channel needs a check of its own.'),
+        ['All trials are made up, and a smooth wave stands in for the noise. With the multiplier of 1.5 used here, real noise would cross the line again and again. A silent channel would then report events, and the cursor would move in session 3.',
+         'The trials were fixed before the cursor moved. Nobody saw it and steered against it, so the loop through a person’s eyes is still open.',
          'Four test trials cannot show how well a decoder works.',
          'The margin was given and never tested. How wide it should be depends on what a wrong move costs.',
          'The threshold uses a whole trial at once. So only the cursor part runs step by step, and the detection could not run live like this.',

@@ -438,7 +438,7 @@ test('Python that never started says so and does not count as a check', async ()
   h.broken = '';
   h.click('#project-check');
   await tick();
-  assert.equal(h.text('#project-result h2'), 'All 6 cases passed');
+  assert.equal(h.text('#project-result h2'), 'All 7 cases passed');
   h.close();
 });
 test('new account and newer-tab records cannot be replaced by this project', async () => {
@@ -473,7 +473,7 @@ test('wrong-shaped returned data remains inspectable without crashing or earning
   await tick();
   assert.equal(h.errors.length, 0);
   assert.equal(h.find('#project-finish').disabled, true);
-  assert.match(h.text('#project-result h2'), /^0 of 7 cases passed$/);
+  assert.match(h.text('#project-result h2'), /^0 of 9 cases passed$/);
   assert.match(h.text('.nx-case-help'), /has no key "weights" and "bias"/);
   assert.equal(h.find('.nx-finding'), null, 'A result of the wrong shape has no picture');
   h.close();
@@ -610,7 +610,7 @@ test('1: the answer to a check stands at the button and under the editor, on the
   assert.equal(h.find('main'), main, 'The page is not built again');
   assert.equal(h.find('#project-code'), area);
   assert.equal(h.jumps, jumps, 'Nothing scrolls to the top');
-  assert.equal(h.text('#project-status'), 'All 6 cases passed.');
+  assert.equal(h.text('#project-status'), 'All 7 cases passed.');
   assert.ok(h.find('.nx-win-foot #project-status'), 'The message stands next to the buttons');
   assert.ok(h.find('.nx-editor-win ~ #project-result'), 'The result follows the editor');
   assert.equal(h.w.document.activeElement, h.find('#project-result h2'));
@@ -895,7 +895,7 @@ sys.modules['numpy'] = module
     .replace('above_indices=indices', 'above_indices=np.array(indices)');
   await checked(h, code);
   assert.deepEqual([...h.packages.at(-1)], ['numpy']);
-  assert.equal(h.text('#project-result h2'), 'All 6 cases passed');
+  assert.equal(h.text('#project-result h2'), 'All 7 cases passed');
   assert.deepEqual(h.work(id).attempts.at(-1).result.cases[0].value.above_indices, [3, 5, 6, 9, 10, 13, 16, 19]);
   await checked(h, '# numpy is only named here\n' + projects[0].solution);
   assert.equal(h.packages.at(-1).length, 0);
@@ -936,9 +936,9 @@ test('6: results are pictures and tables, and the raw data is folded away', asyn
       ['Point D', '(5, 1)', '-10.67', '-1', '-1', 'right'],
     ],
     'cursor-simulator': [
-      ['No delay', '0 %', '0.41 s', '0 %', '0.48 s'],
-      ['80 ms delay', '9 %', '0.43 s', '6 %', 'not before the end'],
-      ['150 ms delay', '37 %', 'not before the next jump', '21 %', 'not before the end'],
+      ['No delay', '0%', '0.41 s', '0%', '0.48 s'],
+      ['80 ms delay', '9%', '0.43 s', '6%', 'not before the end'],
+      ['150 ms delay', '37%', 'not before the next jump', '21%', 'not before the end'],
     ],
     'closed-loop-capstone': [
       ['Trial 1', '3 and 1', '-4', '-1', '-1', 'right'],
@@ -965,14 +965,14 @@ test('6: results are pictures and tables, and the raw data is folded away', asyn
   assert.ok(figures()[0].querySelector('line.neuro-series-threshold'), 'The line of the decoder');
   const rings = () => figures()[0].querySelector('svg').querySelectorAll('.nx-point-ring').length;
   assert.equal(rings(), 0);
-  // The capstone shows its margin, the unsure trial, and all five sessions with their own number of trials.
+  // The capstone shows its margin, the unsure trial, and all six sessions with their own number of trials.
   await h.open('closed-loop-capstone');
   assert.ok(figures()[0].querySelector('polygon.neuro-fig-band'), 'The margin along the line');
   assert.match(h.text('#project-result'), /Test trials right: 3 of 4\. Unsure: 1\./);
   assert.match(h.text('#project-result'), /Shaded: trial 3 \(unsure, so the old target stays\)\./);
   assert.deepEqual(
     rows(1).map(row => row.at(-1)),
-    ['-1, +1, 0, +1', '-1, +1, 0, +1', '0, 0, 0, 0', '-1, 0, 0, +1', '+1, +1, +1']
+    ['-1, +1, 0, +1', '-1, +1, 0, +1', '0, 0, 0, 0', '-1, 0, 0, +1', '-1, 0, +1', '+1, +1, +1']
   );
   // A point that comes out wrong gets a ring and a marked row.
   await h.open('leftright-decoder');
@@ -1034,7 +1034,7 @@ for index in result["above_indices"]:
 `;
   assert.ok(own.includes('FACTOR * sum') && own.includes('return result') && own.includes('\nsamples = [-72'));
   await checked(h, own);
-  assert.equal(h.text('#project-result h2'), 'All 6 cases passed');
+  assert.equal(h.text('#project-result h2'), 'All 7 cases passed');
   h.memo();
   h.click('#project-finish');
   const work = h.work(p.id),
@@ -1054,7 +1054,7 @@ for index in result["above_indices"]:
   assert.match(good.stdout, /^Neural Signal Viewer\n\n {2}PASS 1\. The 24-sample recording\n/);
   assert.match(
     good.stdout,
-    /6 of 6 cases passed\.\n\nResult of case 1, The 24-sample recording:\n {2}mean: -60\.208\n/
+    /7 of 7 cases passed\.\n\nResult of case 1, The 24-sample recording:\n {2}mean: -60\.208\n/
   );
   // The runner is honest: with a mistake it says so and ends with an error code.
   const bad = python(file.text.replace('x >= threshold', 'x > threshold'));
@@ -1063,7 +1063,7 @@ for index in result["above_indices"]:
     bad.stdout,
     / {2}FAIL 2\. A sample exactly at the threshold counts\n {7}returned \{.*\}\n {7}expected \{.*\}\n/
   );
-  assert.doesNotMatch(bad.stdout, /6 of 6/);
+  assert.doesNotMatch(bad.stdout, /7 of 7/);
   for (const heading of [
     '# Neural Signal Viewer',
     '## Question',
@@ -1074,7 +1074,7 @@ for index in result["above_indices"]:
   ])
     assert.ok(report.text.includes(heading + '\n'), heading);
   assert.ok(report.text.includes('| Duration | 0.024 s |'));
-  assert.ok(report.text.includes('expected result in 6 of 6 listed cases'));
+  assert.ok(report.text.includes('expected result in 7 of 7 listed cases'));
   for (const key of Core.MEMO) assert.ok(report.text.includes(MEMO[key]));
   assert.ok(report.text.includes(`**What I found**\n\n${MEMO.result}\n`));
   assert.match(report.text, new RegExp(`\\d{1,2} [A-Z][a-z]+ ${new Date().getFullYear()}`));

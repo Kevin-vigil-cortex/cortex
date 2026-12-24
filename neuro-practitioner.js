@@ -463,7 +463,7 @@ function projectJump(positions, from, to, start, target, dt) {
   while (settled && Math.abs(part[settled - 1] - target) <= 0.05 * size) settled--;
   return { past: Math.max(0, past) / size, settled: settled < part.length ? settled * dt : null };
 }
-const projectPercent = share => `${Math.round(100 * share)} %`;
+const projectPercent = share => `${Math.round(100 * share)}%`;
 const projectSigned = value => (value > 0 ? '+1' : value < 0 ? '-1' : value === 0 ? '0' : '?');
 function projectDecoded(points, value) {
   const score = point => value.weights[0] * point.x + value.weights[1] * point.y + value.bias;
@@ -637,7 +637,7 @@ const PROJECT_FINDINGS = {
     return [
       {
         title: 'One target, three delays',
-        lead: 'Overshoot is how far the cursor goes past the target, in percent of the jump. The settling time runs from the jump until the cursor stays within 5 % of it for good.',
+        lead: 'Overshoot is how far the cursor goes past the target, in percent of the jump. The settling time runs from the jump until the cursor stays close to the target for good. Close means within 5% of the jump.',
         figure: projectLines({
           title: 'Target and cursor for every delay',
           source: 'your result',
@@ -1468,7 +1468,7 @@ function projectTakePart(work, isCurrent) {
     next = nextId && NEURO.milestones?.milestones.find(m => m.id === nextId),
     locked = next && !neuroMilestoneUnlocked(next);
   return `<section class="nx-project-part${complete ? ' is-done' : ''}" id="project-take"><h2 tabindex="-1">${complete ? 'Finished. This is yours to show' : 'Take it with you'}</h2>
-    <p class="nx-part-lead">The Python file holds your code, all inputs and a small test runner. It works with plain Python 3. The report tells the story: question, method, results, your memo and the limits.${complete ? '' : ' It is worth showing once all cases pass and your memo is written.'}</p>
+    <p class="nx-part-lead">The Python file holds your code, all inputs and a small test runner. It works with plain Python 3, and it needs NumPy only if your code does. The report tells the story: question, method, results, your memo and the limits.${complete ? '' : ' It is worth showing once all cases pass and your memo is written.'}</p>
     <div class="nx-take"><button class="btn${complete ? ' btn-solid' : ''}" id="project-python">Download ${esc(projectFile(p))}.py</button><button class="btn${complete ? ' btn-solid' : ''}" id="project-report">Download the report</button></div>
     ${complete ? `<p class="nx-fine">Finished on ${projectDay(work.completedAt)}. ${work.completion.assisted ? 'You had opened the solution, and the report says so.' : 'You did not open the solution.'} All listed cases pass. That is not an independent review of your work.</p>` : ''}
     <p class="nx-fine">For your own archive: <button type="button" class="nx-rail-lesson" id="project-record">the saved run as JSON</button></p>

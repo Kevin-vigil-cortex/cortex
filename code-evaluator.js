@@ -236,6 +236,14 @@ const NEURO_PY_PLAIN = [
     'A position has to exist before it can get a new value. append(value) adds one at the end.',
   ],
   [/^IndexError: pop from empty/, 'The list is empty, so there is nothing to take out.'],
+  [
+    /^IndexError: invalid index to scalar/,
+    'This is one single number, and square brackets need a list. Look at what the return line hands back.',
+  ],
+  [
+    /^IndexError: index -\d+ is out of bounds/,
+    'The position is below 0 and lies before the first value. Test it before you use it.',
+  ],
   [/^IndexError/, 'The list is shorter than the position you asked for. Its last position is len(list) - 1.'],
   [
     /^TypeError: \w+ indices must be integers or slices, not (\w+)/,
@@ -549,7 +557,11 @@ function neuroCaseAdvice(item, draft = '', lesson = null, index = 0) {
     isTruth = text => /^(?:True|False)$/.test(text),
     isNumber = text => /^-?\d+(?:\.\d+)?(?:e[-+]?\d+)?$/.test(text),
     same = (a, b) =>
-      a === b || (isNumber(a) && isNumber(b) && Math.abs(a - b) <= 1e-7 * Math.max(Math.abs(a), Math.abs(b), 0.01));
+      a === b ||
+      (isNumber(a) && isNumber(b) && Math.abs(a - b) <= 1e-7 * Math.max(Math.abs(a), Math.abs(b), 0.01)) ||
+      (kind(a) === 'list' && kind(b) === 'list' && alike(neuroPyParts(a), neuroPyParts(b))),
+    // A row that shows 4.0 where the case says 4 is the same row.
+    alike = (x, y) => !!x && !!y && x.length === y.length && x.every((part, i) => same(part, y[i]));
   if (/^[A-Z]\w*(?:Error|Exception)$/.test(want)) {
     if (!failure)
       return got.includes(want)
@@ -564,8 +576,12 @@ function neuroCaseAdvice(item, draft = '', lesson = null, index = 0) {
     }
   }
   if (item.argsPreserved === false) {
-    const given = (lesson?.checks?.cases?.[index]?.args || [[]]).some(Array.isArray) ? 'list' : 'dictionary';
-    return `${got === want ? 'The result is right, but your' : 'Your'} code changed the ${given} it was given${got === 'None' ? ' and handed back nothing' : ''}. ${kind(want) ? `Leave that one as it is, build a new ${given} and return it.` : `Only read from it: pop(), sort() and a new value for one of its entries all change the ${given}.`}`;
+    const arrays = lesson?.checks?.arrays,
+      inputs = (lesson?.checks?.cases?.[index]?.args || [])
+        .filter(value => value && typeof value === 'object')
+        .map(value => (!Array.isArray(value) ? 'dictionary' : arrays ? 'array' : 'list')),
+      given = new Set(inputs).size === 1 ? inputs[0] : 'input';
+    return `${got === want ? 'The result is right, but your' : 'Your'} code changed the ${given} it was given${got === 'None' ? ' and handed back nothing' : ''}. ${kind(want) ? `Leave that one as it is, build a new ${arrays ? 'array' : kind(want)} and return it.` : `Only read from it: pop(), sort() and a new value for one of its entries all change the ${given}.`}`;
   }
   if (failure)
     return line.startsWith('raise')
@@ -628,12 +644,13 @@ function neuroCaseAdvice(item, draft = '', lesson = null, index = 0) {
         return !have.some(other => entry(other)[1] === key && same(entry(other)[2], value));
       });
     const extra = keys(got).filter(key => !keys(want).includes(key));
-    if (extra.length) return `Nobody asked for the entry "${extra[0]}". Leave it out.`;
+    if (extra.length)
+      return `For this input the result should not have the entry "${extra[0]}". Look at the line that adds it.`;
     if (wrong.length)
       return `${wrong.length === 1 ? 'This entry is' : 'These entries are'} not right yet: ${wrong.map(part => `"${entry(part)[1]}"`).join(', ')}.`;
   }
   if (isNumber(want) && isNumber(got) && Number(want) && Number(got) === -Number(want))
-    return 'Only the sign is wrong. Look at the order of the subtraction.';
+    return 'Only the sign is wrong. Look at the order of the subtraction, or at the line that should turn the sign around.';
   if (isNumber(want) && isNumber(got) && /\bround\s*\(/.test(model + code)) {
     const places = text => (text.split('.')[1] || '').length,
       rounds = (long, short) => Number(Number(long).toFixed(places(short))) === Number(short);

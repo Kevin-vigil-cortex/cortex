@@ -719,7 +719,7 @@ test('fit, drawn: every stick runs from its trial to the line, and its length is
     if (dots[i]) near(Math.hypot(dots[i][0] - x, dots[i][1] - from), 0, 0.2, `stick ${i} starts at its trial`);
   });
   // With the best line the broken trial makes 45.3 % of all squared error.
-  assert.match(drawing(made, EXAMPLES.fit.lab.solve).svg, />45 % of the error</);
+  assert.match(drawing(made, EXAMPLES.fit.lab.solve).svg, />45% of the error</);
 });
 
 test('ridge, drawn: both curves share one scale and every weight has its bar', () => {

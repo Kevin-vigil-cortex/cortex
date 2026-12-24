@@ -2966,7 +2966,7 @@ function neuroBenchFit(spec) {
           low = value < level(bests[0], at);
         broken = `${neuroBenchLine(frame, ends(bests[0]), 'neuro-fig-compare nx-live-other')}<path class="nx-live-in" d="${stick(spec.outlier)}" fill="none"/>
         <rect class="nx-live-go is-other" x="${px(ox - 5)}" y="${px(oy - 5)}" width="10" height="10"/>
-        <g class="neuro-fig-text">${neuroBenchTrainTag(`${num(result.share, 0)} % of the error`, ox + (right ? 5 : -5), oy + (low ? 18 : -10), { anchor: right ? 'end' : 'start', quiet: true })}</g>`;
+        <g class="neuro-fig-text">${neuroBenchTrainTag(`${num(result.share, 0)}% of the error`, ox + (right ? 5 : -5), oy + (low ? 18 : -10), { anchor: right ? 'end' : 'start', quiet: true })}</g>`;
       }
       return {
         svg: `${frame.svg}
@@ -2989,7 +2989,7 @@ function neuroBenchFit(spec) {
       return [
         ['Mean squared error', size(result.error)],
         ['Best possible', size(result.best)],
-        ['Above the best', `${num(above, above < 10 ? 1 : 0)} %`, above <= 5 ? 'good' : above > 50 ? 'warn' : ''],
+        ['Above the best', `${num(above, above < 10 ? 1 : 0)}%`, above <= 5 ? 'good' : above > 50 ? 'warn' : ''],
         [
           'On average the line is',
           shift < 0.05 ? 'at the right height' : `${num(shift)} ${yUnit} too ${result.shift > 0 ? 'low' : 'high'}`,
@@ -3262,7 +3262,7 @@ function neuroBenchChance(spec) {
           .join('');
       const tags = neuroBenchTrainRow(
         [
-          { at: frame.x(chance), text: narrow ? 'guessing' : `guessing: ${num(chance)} %`, quiet: true },
+          { at: frame.x(chance), text: narrow ? 'guessing' : `guessing: ${num(chance)}%`, quiet: true },
           { at: at(result.hits), text: `${result.hits} of ${num(state.trials)}` },
         ],
         frame.L,

@@ -43,7 +43,7 @@ const passed = project => ({
   })),
 });
 
-test('all six reference implementations pass the 42 documented input cases in CPython', async () => {
+test('all six reference implementations pass the 57 documented input cases in CPython', async () => {
   assert.equal(projects.length, 6);
   let checks = 0;
   for (const project of projects) {
@@ -55,7 +55,7 @@ test('all six reference implementations pass the 42 documented input cases in CP
     checks += result.cases.length;
     assert.equal((await evaluate(project.starter, project)).passed, false, 'An unimplemented starter cannot pass');
   }
-  assert.equal(checks, 42);
+  assert.equal(checks, 57);
 });
 test('plausible wrong algorithms fail beyond the original example', async () => {
   const mutants = [
@@ -70,6 +70,39 @@ test('plausible wrong algorithms fail beyond the original example', async () => 
   ];
   for (let i = 0; i < projects.length; i++)
     assert.equal((await evaluate(mutants[i], projects[i])).passed, false, 'Weak algorithm passed ' + projects[i].id);
+});
+test('every rule in a task has a case, so a program that forgets one of them fails', async () => {
+  const slips = [
+    // [project, line of the solution, the same line with a slip]
+    [0, 'if x >= threshold]', 'if i and x >= threshold]'],
+    [0, 'sample_rate_hz <= 0', 'sample_rate_hz == 0'],
+    [1, 'min(range(start, i), key=lambda j: samples[j])', 'samples.index(min(samples[start:i]))'],
+    [1, 'multiplier <= 0', 'multiplier == 0'],
+    [1, ' or sample_rate_hz <= 0', ''],
+    [2, '    _values(samples)\n', ''],
+    [2, 'window < 1', 'window == 0'],
+    [2, 'type(window) is not int', 'window is True'],
+    [3, 'len(row) != dimensions', 'len(row) > dimensions'],
+    [3, 'set(train_y) != {-1, 1}', '-1 not in train_y'],
+    [3, 'set(train_y) != {-1, 1}', '1 not in train_y'],
+    [4, ' or gain < 0', ''],
+    [4, ' or delay_steps < 0', ''],
+    [4, ' or max_speed <= 0', ''],
+    [4, ' or dt <= 0', ''],
+    [5, " + decoder['bias']\n", '\n'],
+    [5, 'abs(score) <=', 'abs(row[1] - row[0]) <='],
+    [5, 'abs(score) <=', 'abs(score) <'],
+    [5, "data['hold_steps'] < 1", "data['hold_steps'] == 0"],
+    [5, 'len(trial) != 2', 'len(trial) < 2'],
+  ];
+  await Promise.all(
+    slips.map(async ([index, line, slip]) => {
+      const project = projects[index],
+        code = project.solution.replace(line, slip);
+      assert.notEqual(code, project.solution, line);
+      assert.equal((await evaluate(code, project)).passed, false, `${project.id}: ${line} -> ${slip}`);
+    })
+  );
 });
 test('all project input checksums survive saved JSON and the known signed-zero record remains recoverable', async () => {
   for (const project of projects) {
@@ -169,12 +202,19 @@ test('delayed cursor outputs obey the recurrence, saturation and complete capsto
       assert.deepEqual(expected.targets.slice(i * hold, (i + 1) * hold), Array(hold).fill(target));
     });
   }
-  const [silent, edge, dead] = projects[5].checks.cases.slice(2, 5);
+  const [silent, edge, biased, dead] = [
+    'no spikes in any test trial',
+    'edge of the margin',
+    'the bias is not 0',
+    'the first channel is dead',
+  ].map(name => projects[5].checks.cases.find(item => item.label.includes(name)));
   assert.ok(
     silent.expected.positions.every(position => position === 0),
     'Without spikes the cursor never moves'
   );
   assert.deepEqual(edge.expected.predictions, [-1, 0, 0, 1]);
+  assert.equal(biased.expected.bias, -2.5);
+  assert.deepEqual(biased.expected.predictions, [-1, 0, 1]);
   assert.deepEqual(dead.expected.predictions, [1, 1, 1], 'A margin does not catch a dead channel');
 });
 test('project completion freezes the prediction, code result and memo without changing legacy records', () => {
@@ -319,14 +359,11 @@ test('the numbers in the project texts are the numbers in the data', () => {
   assert.equal(expected.events.length, 4);
   assert.equal(samples[117], -62);
   assert.ok(samples[117] > expected.threshold);
-  const quiet = samples.filter(v => v >= -30);
-  says(
-    detector.look.answer,
-    '-62.0',
-    expected.threshold.toFixed(1),
-    spread(samples).toFixed(1),
-    spread(quiet).toFixed(1)
-  );
+  const lows = [28, 71, 117, 163, 209],
+    quiet = samples.filter((v, i) => lows.every(low => Math.abs(i - low) > 2));
+  assert.equal(quiet.length, samples.length - 25);
+  assert.equal(Math.round(spread(quiet)), 6);
+  says(detector.look.answer, '-62.0', expected.threshold.toFixed(1), spread(samples).toFixed(1), 'about 6 µV');
   const sizes = samples.map(Math.abs).sort((a, b) => a - b),
     noise = (sizes[119] + sizes[120]) / 2 / 0.6745;
   says(detector.extension, 'median', '0.6745', noise.toFixed(1), (-3.5 * noise).toFixed(1));
@@ -366,7 +403,7 @@ test('the numbers in the project texts are the numbers in the data', () => {
     past.map(v => Math.round(Math.max(0, v) * 100)),
     [9, 0, 37]
   );
-  says(cursor.look.answer, '9 %', '37 %');
+  says(cursor.look.answer, '9%', '37%');
   assert.ok(cursor.sources.length >= 3);
   assert.deepEqual(capstone.checks.cases[0].expected.predictions, [-1, 1, 0, 1]);
   says(capstone.modelMemo.result, '3 of 4', 'Trial 3');
