@@ -1154,7 +1154,7 @@ async function renderNeuroAbout() {
       )
       .join('')}
     <h2>Synthetic data</h2>
-    <p>Every signal, trace and dataset here is invented for teaching. None comes from a patient or a real device, and nothing in the course controls hardware. A threshold crossing in an exercise is a numerical event, not a confirmed neuron or a thought.</p>
+    <p>Every signal, trace and dataset you work with here is invented for teaching. None comes from a patient or a real device, and nothing in the course controls hardware. Where a chart or table shows results of real studies, it says so. A threshold crossing in an exercise is a numerical event, not a confirmed neuron or a thought.</p>
     <h2>What finishing means</h2>
     <p>Completing a unit or project records your practice on this device. It is not a grade, certificate or professional qualification. Your first answers, writing and code are kept so you can review them honestly later.</p>
     ${sources.size ? `<h2>Sources cited in the units</h2><ul>${[...sources.values()].map(source => `<li><a href="${esc(source.url)}" target="_blank" rel="noopener">${esc(source.title)}</a></li>`).join('')}</ul>` : ''}
@@ -2211,7 +2211,7 @@ function neuroScatterMarkup(fig) {
   };
   const notes = [
     `Hollow circles: ${esc(fig.groups[0])}. Filled circles: ${esc(fig.groups[1])}.`,
-    ...(fig.lines || []).map((line, i) => `${i ? 'Dotted grey' : 'Dashed amber'} line: ${esc(line.label)}.`),
+    ...(fig.lines || []).map((line, i) => `${i ? 'Dotted gray' : 'Dashed amber'} line: ${esc(line.label)}.`),
   ];
   return neuroFigureFrame(
     fig,
@@ -2744,9 +2744,9 @@ function mountNeuroCodeSandbox(lesson, codeId, opts, shell) {
       failed = cases.findIndex(item => !item.passed),
       advice = neuroCaseAdvice(cases[failed], neuroDraftForPython(feedback.draft ?? work.draft), lesson, failed);
     sandbox.querySelector('[data-check-results]').innerHTML =
-      `${failed >= 0 ? `<div class="nx-case-help"><b>Start with case ${failed + 1}</b><p>${esc(advice || 'Work this one case through by hand, line by line, and find the first step where your code does something else.')}</p></div>` : feedback.explanation ? `<p>${esc(feedback.explanation)}</p>` : ''}${
+      `${failed >= 0 ? `<div class="nx-case-help"><b>Start with case ${failed + 1}</b><p>${esc(neuroPyNeat(advice) || 'Work this one case through by hand, line by line, and find the first step where your code does something else.')}</p></div>` : feedback.explanation ? `<p>${esc(feedback.explanation)}</p>` : ''}${
         cases.length
-          ? `<ol class="nx-cases">${cases.map((item, i) => `<li class="${item.passed ? 'ok' : 'no'}"><b>Case ${i + 1}: ${item.passed ? 'passed' : 'needs work'}</b> <code class="nx-case-call">${esc(neuroCaseCall(lesson, i))}</code><span>expected <code>${esc(item.expected)}</code>, received <code>${esc(item.actual)}</code>${item.line ? ` in line ${item.line}` : ''}${item.argsPreserved === false ? ' · the input was changed' : ''}</span></li>`).join('')}</ol>`
+          ? `<ol class="nx-cases">${cases.map((item, i) => `<li class="${item.passed ? 'ok' : 'no'}"><b>Case ${i + 1}: ${item.passed ? 'passed' : 'needs work'}</b> <code class="nx-case-call">${esc(neuroCaseCall(lesson, i))}</code><span>expected <code>${esc(neuroPyNeat(item.expected))}</code>, received <code>${esc(neuroPyNeat(item.actual))}</code>${item.line ? ` in line ${item.line}` : ''}${item.argsPreserved === false ? ' · the input was changed' : ''}</span></li>`).join('')}</ol>`
           : ''
       }`;
   }
@@ -3045,7 +3045,7 @@ function renderNeuroCode(codeId, opts = {}) {
       ${newer ? '<p class="nx-stage-note">This exercise has been rewritten since you opened it. <button type="button" class="nx-rail-lesson" data-code-again>Start the new version</button> Your earlier code stays saved.</p>' : ''}
       <div class="neuro-block"><span class="label">Concept</span><p class="neuro-prose">${esc(lesson.explanation)}</p>
         <p class="nx-tags">${numpy ? '<span class="nx-tag-tier">Intermediate &middot; NumPy</span>' : ''}<span>${esc(lesson.codingConcept)}</span><span>${esc(lesson.neuroengineeringConcept)}</span></p>
-        ${base ? `<p class="nx-fine nx-builds">The plain-Python version of this is &ldquo;${esc(base.title)}&rdquo;.</p>` : ''}</div>
+        ${base ? `<p class="nx-fine nx-builds">This builds on &ldquo;${esc(base.title)}&rdquo;, an exercise in plain Python.</p>` : ''}</div>
       ${neuroSeriesMarkup(lesson.series)}
       <div class="neuro-block nx-task"><span class="label">${reflection ? 'Your prompt' : 'Your task'}</span><p class="neuro-prose">${esc(lesson.challengePrompt)}</p>
         ${numpy ? '<p class="nx-fine">List inputs arrive as NumPy arrays. Python loads NumPy for this exercise, so the first run takes a little longer.</p>' : ''}</div>
@@ -3460,7 +3460,7 @@ function renderNeuroUnit(stepId, opts = {}) {
   const main = el(`<main class="neuro-page neuro-inner nx-bench nx-unit"><section class="neuro-body">
     <header class="nx-unit-head">
       <button class="backbtn topback" id="neback">&larr; Back to Neuroengineering</button>
-      <span class="neuro-eyebrow">${module ? `Module ${module.index} &middot; ${esc(module.title)} &middot; ` : ''}Unit ${number} / ${neuroPath().steps.length}</span>
+      <span class="neuro-eyebrow">${module ? `Module ${module.index} &middot; ${esc(module.title)} &middot; ` : ''}Unit&nbsp;${number}&nbsp;/&nbsp;${neuroPath().steps.length}</span>
       <h1 class="neuro-h1">${esc(record.content.step.title)}</h1>
       <p class="neuro-unit-sub">${esc(step.explanation || '')}</p>
       <p class="neuro-unit-meta mono">${esc(step.estimatedFocus || '')}${subject ? ` &middot; ${esc(subject.name)}` : ''}</p>

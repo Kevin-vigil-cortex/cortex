@@ -8714,7 +8714,7 @@
     },
     {
      "label": "Record again at 130 samples per second and see whether the peak moves",
-     "rationale": "A true 10 Hz wave stays at 10 Hz at any speed. The fan jumps: 90 Hz at 130 samples per second turns up at 40 Hz. Try both in the plot. If the peak moves with the recorder, it was never at 10 Hz."
+     "rationale": "A true 10 Hz wave stays at 10 Hz at both speeds. The fan jumps: 90 Hz at 130 samples per second turns up at 40 Hz. Try both in the plot. If the peak moves with the recorder, it was never at 10 Hz."
     },
     {
      "label": "Remove everything above 50 Hz on the computer and look again",
@@ -9320,7 +9320,7 @@
     },
     {
      "label": "A penalty of 10,000, so that no weight can follow the noise",
-     "rationale": "No weight follows the noise any more, and none follows the signal either. The largest weight is 0.01, so the decoder always says nearly the mean speed. The held-out error is 14.2, a typical miss of 3.8 cm/s."
+     "rationale": "No weight follows the noise anymore, and none follows the signal either. The largest weight is 0.01, so the decoder always says nearly the mean speed. The held-out error is 14.2, a typical miss of 3.8 cm/s."
     }
    ],
    "bestAnswerIndex": 1,
@@ -13965,7 +13965,7 @@
    "expectedOutput": "2",
    "challengePrompt": "Complete count_events(samples, threshold). samples is a NumPy array of voltages, threshold is negative, both in microvolts. Return how many dips reach the threshold. Samples in a row that are at the threshold or below it belong to the same dip. Do it without a for loop. The mask is ready and already has a False in front, so a dip at the very first sample counts too.",
    "hint": "beyond[1:] is “now” and beyond[:-1] is “just before”. Combine them as in the third box, then count.",
-   "solution": "import numpy as np\n\ndef count_events(samples, threshold):\n    beyond = samples <= threshold\n    # join one False to the front: the trace starts quiet\n    beyond = np.concatenate(([False], beyond))\n    starts = beyond[1:] & ~beyond[:-1]\n    return int(starts.sum())\n\ntrace = np.array([-6, -44, -71, -38, 5, -41])\nprint(count_events(trace, -40))\n",
+   "solution": "import numpy as np\n\ndef count_events(samples, threshold):\n    beyond = samples <= threshold\n    # join one False to the front: the trace starts quiet\n    beyond = np.concatenate(([False], beyond))\n    starts = beyond[1:] & ~beyond[:-1]\n    return starts.sum()\n\ntrace = np.array([-6, -44, -71, -38, 5, -41])\nprint(count_events(trace, -40))\n",
    "oneLineMaster": "A mask next to its shifted copy shows every beginning at once.",
    "difficulty": "intermediate",
    "relatedSubjectId": "neural-signals",
@@ -21300,7 +21300,8 @@
        4.5,
        3.2
       ],
-      "unit": "spikes per second"
+      "unit": "spikes per second",
+      "source": "calculated"
      }
     }
    ],
@@ -21803,7 +21804,8 @@
        59,
        2
       ],
-      "unit": "% of the hum"
+      "unit": "% of the hum",
+      "source": "calculated"
      }
     }
    ],
@@ -23213,7 +23215,8 @@
        85,
        96
       ],
-      "unit": "real alarms per 100"
+      "unit": "real alarms per 100",
+      "source": "calculated"
      },
      "think": {
       "question": "An engineer makes the detector ten times better: now it is wrong in only 0.1% of the quiet windows. How many of its alarms are real?",
@@ -23402,7 +23405,8 @@
         "end": 30,
         "label": "inside the margin"
        }
-      ]
+      ],
+      "source": "calculated"
      }
     },
     {
@@ -23806,7 +23810,8 @@
       3.87
      ]
     },
-    "primaryLabel": "deleted after 7 days"
+    "primaryLabel": "deleted after 7 days",
+    "source": "calculated"
    },
    "commonMistake": "“We keep everything, it might be useful one day.” That feels careful, like never throwing away a receipt. But whatever you keep can be stolen, sold or demanded, and nobody said yes to “one day”. Start with the task and work back to the data it needs.",
    "masteryCriteria": "You can say which data a task needs, and compute how much less spike counts are than a raw recording. You can explain what a consent has to cover. And you can name four things to settle before an implant study starts.",
@@ -24146,7 +24151,8 @@
         "group": 1,
         "label": "330°"
        }
-      ]
+      ],
+      "source": "calculated"
      }
     },
     {
@@ -24543,7 +24549,8 @@
       "yLabel": "Running mean",
       "primaryLabel": "Running mean",
       "threshold": 26,
-      "thresholdLabel": "Today’s resting rate"
+      "thresholdLabel": "Today’s resting rate",
+      "source": "calculated"
      }
     },
     {
@@ -24655,7 +24662,8 @@
         "end": 25,
         "label": "User holds a command"
        }
-      ]
+      ],
+      "source": "calculated"
      },
      "think": {
       "question": "Make the tracker faster, so that it closes half of the gap with every value. How much of a held command is left after three values?",
@@ -24901,7 +24909,8 @@
       },
       "primaryLabel": "Where the cursor is",
       "threshold": 10,
-      "thresholdLabel": "Target"
+      "thresholdLabel": "Target",
+      "source": "calculated"
      }
     },
     {
@@ -25540,7 +25549,8 @@
       "xLabel": "Time (µs)",
       "yLabel": "Current",
       "threshold": 0,
-      "thresholdLabel": "No current"
+      "thresholdLabel": "No current",
+      "source": "calculated"
      }
     },
     {
@@ -25689,7 +25699,8 @@
     "markerIndices": [
      17
     ],
-    "markerLabel": "at 17 points both settings cost 57"
+    "markerLabel": "at 17 points both settings cost 57",
+    "source": "calculated"
    },
    "commonMistake": "Raising the threshold to get rid of a disturbance. In the recording in front of you the bump disappears, and that feels like success. But real events are often smaller than the bump, so they disappear too. Look at how long a disturbance lasts before you look at how high it is, and count both mistakes on the same recording.",
    "masteryCriteria": "You can compute the cost of a setting from two counts and two prices, and find the price at which two settings swap places. You can work out the delay of a confirmation and defend a safe state for a device. And you can compute charge and charge density.",
@@ -26578,7 +26589,8 @@
      ]
     },
     "threshold": -55,
-    "thresholdLabel": "Threshold"
+    "thresholdLabel": "Threshold",
+    "source": "calculated"
    },
    "commonMistake": "Thinking that a stronger input makes a taller spike. It makes spikes come sooner and more often. In a recording, a taller spike usually means that the cell sits closer to the electrode.",
    "masteryCriteria": "You can explain resting potential, threshold and refractory period in your own words, compute two steps of the model by hand, and predict from the drive whether the model neuron fires.",
@@ -26733,7 +26745,8 @@
      5,
      10
     ],
-    "markerLabel": "the two times used in the example"
+    "markerLabel": "the two times used in the example",
+    "source": "calculated"
    },
    "commonMistake": "Thinking of inhibition as an off switch. A pull is one more number in the sum. It can be outvoted, and its effect depends on when and where on the cell it arrives.",
    "masteryCriteria": "You can follow a signal across a synapse, add pushes and pulls to predict a voltage, explain why timing matters, and say why scalp electrodes see slow waves instead of spikes.",
@@ -26879,7 +26892,8 @@
         29.59,
         30.0
        ]
-      }
+      },
+      "source": "calculated"
      }
     },
     {
@@ -27098,7 +27112,8 @@
      5760,
      7.68
     ],
-    "unit": "kB per second"
+    "unit": "kB per second",
+    "source": "calculated"
    },
    "commonMistake": "Thinking that a cell went quiet because its spikes disappeared from the recording. The electrode may have moved, or the tissue around it changed. The cell can be firing as before.",
    "masteryCriteria": "You can rank scalp, surface and needle electrodes by detail and by how invasive they are, explain why a shift of 40 micrometers matters, and compute the data rate of an array.",
@@ -28284,7 +28299,7 @@
    "sections": [
     {
      "title": "One line for everybody?",
-     "text": "Two people have electrode arrays in their cortex. In one of them the noise averages 6.4 µV, in the other 30.8. Now draw a line at -60 µV for both. For the first person it lies at 9 times the noise, and smaller spikes never reach it. For the second it lies at less than twice the noise, and noise alone crosses it hundreds of times per second.\n\nThe line has to fit the noise. So you state it as a multiple of the noise, not as a number of microvolts. The studies with these two people did that, and both used 4.5 times the noise. That puts the line at about -29 µV for one person and at about -139 µV for the other.\n\nThe same is true for two channels of one array, and for one channel on two days."
+     "text": "Two people have electrode arrays in their cortex. In one of them the noise averages 6.4 µV, in the other 30.8. Now draw a line at -60 µV for both. For the first person it lies at 9 times the noise, and smaller spikes never reach it. For the second it lies at less than twice the noise, and noise alone crosses it hundreds of times per second.\n\nThe line has to fit the noise. So you state it as a multiple of the noise, not as a number of microvolts. The studies with these two people did that. To find the spikes, both drew the line at 4.5 times the noise. That is about -29 µV for one person and about -139 µV for the other.\n\nThe same is true for two channels of one array, and for one channel on two days."
     },
     {
      "title": "The spikes spoil the ruler",
@@ -29189,7 +29204,7 @@
     },
     {
      "title": "What the penalty buys",
-     "text": "Back to the toy recording with 40 cells. The table below shows R² on new moments.\n\nWith 20 seconds of data the penalty rescues the large decoder. With 80 seconds it hardly matters any more. So more weights are fine, as long as you have the data to set them or something that holds them back. In the comparison from 2020 neural networks beat the linear decoder after two minutes of training data. They were held back as well, by other means.\n\nTwo limits. You used the held-out moments to choose the penalty, so their error looks a little too good. It is no honest final score. And a penalty that is far too high shrinks every weight to almost nothing. The decoder then says nearly the mean speed, whatever the brain does.",
+     "text": "Back to the toy recording with 40 cells. The table below shows R² on new moments.\n\nWith 20 seconds of data the penalty rescues the large decoder. With 80 seconds it hardly matters anymore. So more weights are fine, as long as you have the data to set them or something that holds them back. In the comparison from 2020 neural networks beat the linear decoder after two minutes of training data. They were held back as well, by other means.\n\nTwo limits. You used the held-out moments to choose the penalty, so their error looks a little too good. It is no honest final score. And a penalty that is far too high shrinks every weight to almost nothing. The decoder then says nearly the mean speed, whatever the brain does.",
      "table": {
       "head": [
        "Decoder",
@@ -29727,7 +29742,7 @@
    "sections": [
     {
      "title": "A probability for every sound",
-     "text": "A woman with ALS tries to say “hello”. Nobody can understand her any more, but the mouth area of her motor cortex still sends the commands.\n\nIn a study from 2023 a neural network listened to such a woman. Every 80 ms it gave a probability to each of 39 sounds. Such a sound is called a phoneme. The h in “hello” is one. Two more answers were allowed. One was silence, and the other was the blank. The blank means “nothing new right now”.\n\nTake the most probable answer at every moment and write them in a row. To keep it readable, we use letters instead of phonemes and _ for the blank. You get something like this:\n\nhh_e_ll_lloo"
+     "text": "A woman with ALS tries to say “hello”. Nobody can understand her anymore, but the mouth area of her motor cortex still sends the commands.\n\nIn a study from 2023 a neural network listened to such a woman. Every 80 ms it gave a probability to each of 39 sounds. Such a sound is called a phoneme. The h in “hello” is one. Two more answers were allowed. One was silence, and the other was the blank. The blank means “nothing new right now”.\n\nTake the most probable answer at every moment and write them in a row. To keep it readable, we use letters instead of phonemes and _ for the blank. You get something like this:\n\nhh_e_ll_lloo"
     },
     {
      "title": "Collapse, then drop the blanks",
@@ -29857,7 +29872,7 @@
     },
     {
      "title": "The person has the last word",
-     "text": "A good language model hides its mistakes. The sentence is smooth, so nobody sees that something went wrong. And the model pulls toward what most people say. Rare names, dialects and unusual wishes get lost first.\n\nSo the person needs a way to say no. The man in the last row used his speech BCI at home for 19 months. He rated the sentences himself. Of 183,060 sentences 53% were completely right at once, and he corrected another 13%. He can spell words that the system does not know, letter by letter. In a private mode nothing is recorded.\n\nThe decoder makes a proposal. The person decides whether it was meant."
+     "text": "A good language model hides its mistakes. The sentence is smooth, so nobody sees that something went wrong. And the model pulls toward what most people say. Rare names, dialects and unusual wishes get lost first.\n\nSo the person needs a way to say no. The man in the last row used his speech BCI at home for 19 months. He rated the sentences himself. Of 183,060 sentences 53% were completely right at once, and he corrected another 13%. He can spell words that the system does not know, letter by letter. When he switches on the privacy mode, nothing is recorded.\n\nThe decoder makes a proposal. The person decides whether it was meant."
     }
    ],
    "keyTerms": [

@@ -298,7 +298,7 @@ assert.equal(Object.keys(byPrompt).length, modules.flatMap(questionsOf).length, 
   assert.equal(exercise.find('.nx-tag-tier').textContent, 'Intermediate · NumPy');
   assert.equal(
     exercise.find('.nx-builds').textContent,
-    `The plain-Python version of this is “${byId['code-weighted-linear-decoder'].title}”.`
+    `This builds on “${byId['code-weighted-linear-decoder'].title}”, an exercise in plain Python.`
   );
   assert.ok(exercise.all('.nx-ex-brief details summary').some(node => node.textContent === 'New to NumPy arrays?'));
   assert.ok(
@@ -378,7 +378,7 @@ assert.equal(Object.keys(byPrompt).length, modules.flatMap(questionsOf).length, 
   }
   list.find('#necodelab-numpy [data-code="code-np-error-costs"]').click();
   assert.equal(list.find('h1').textContent, byId['code-np-error-costs'].title);
-  assert.equal(list.find('.nx-builds'), null, 'An exercise that revisits a lab names no plain-Python version');
+  assert.equal(list.find('.nx-builds'), null, 'An exercise that revisits a lab names no earlier exercise');
   assert.deepEqual(list.errors, []);
 
   /* ----- the draw ----- */

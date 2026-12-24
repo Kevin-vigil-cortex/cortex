@@ -467,6 +467,14 @@ function neuroPyRepr(value) {
       .join(', ')}}`;
   return String(value);
 }
+// A computer rounds far behind the decimal point: 5.000000000000001 next to 5 looks like a mistake and is
+// none. The check itself allows for that, and the page shows nine digits. More would only confuse.
+function neuroPyNeat(text) {
+  return String(text ?? '').replace(/(?<![\w.])-?\d+\.\d{7,}(?:e[-+]\d+)?(?![\w.])/g, digits => {
+    const value = Math.abs(digits) < 1e-12 ? 0 : Number(Number(digits).toPrecision(9));
+    return Number.isInteger(value) ? value.toFixed(1) : String(value);
+  });
+}
 function neuroCaseCall(lesson, index) {
   const args = (lesson.checks?.cases?.[index]?.args || []).map(neuroPyRepr).join(', '),
     text = `${lesson.checks?.function}(${args})`;

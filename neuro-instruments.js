@@ -623,7 +623,7 @@ function neuroBenchCursor(spec) {
         adjustable('limit') && !hidden(full).includes('clipped')
           ? ' Amber stretches: updates where the speed limit clipped the command.'
           : '';
-      return `Dashed amber line: the target. Dots are the positions the loop computes every ${neuroBenchNum(spec.dt)} s.${compare ? ` Dotted grey line: ${esc(compare.label.toLowerCase())}.` : ''}${clip}`;
+      return `Dashed amber line: the target. Dots are the positions the loop computes every ${neuroBenchNum(spec.dt)} s.${compare ? ` Dotted gray line: ${esc(compare.label.toLowerCase())}.` : ''}${clip}`;
     },
     read(state, result, full) {
       // Readouts round to three places. The exact values table keeps five.
@@ -994,7 +994,7 @@ function neuroBenchNeuron(spec) {
       };
     },
     key: () =>
-      `Dashed amber line: the threshold. Dotted grey line: the resting voltage. A stroke to the top edge marks a spike.${pair ? ' Arrows: the two input spikes.' : ''}`,
+      `Dashed amber line: the threshold. Dotted gray line: the resting voltage. A stroke to the top edge marks a spike.${pair ? ' Arrows: the two input spikes.' : ''}`,
     read(state, result) {
       const fired = result.spikes.length;
       if (pair)
@@ -3463,7 +3463,7 @@ function neuroBenchKalman(spec) {
     key: () =>
       path
         ? `Top: two guesses at step ${look} (dotted line below) and what both give together, where a narrow curve means a sure guess. Bottom: the real position (white), the readings (amber dots) and the estimate (mint).`
-        : 'Grey is what the model expects, amber the reading, mint what both give together. The narrower a curve, the surer the guess.',
+        : 'Gray is what the model expects, amber the reading, mint what both give together. The narrower a curve, the surer the guess.',
     read(state, result) {
       const gain = ['Gain', `${num(result.gain, 2)}: go ${num(result.gain * 100, 0)}\u00a0% of the way to the reading`],
         guess = ({ at, variance }) => `${num(at, 2)} ${unit}, variance\u00a0${num(variance, 2)}`;

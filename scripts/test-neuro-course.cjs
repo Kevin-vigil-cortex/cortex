@@ -684,4 +684,10 @@ test('Python errors arrive as the student’s own line, the message and one plai
   assert.match(changed([{ a: 1 }, ['a']], '{}'), /changed the input it was given\. .*build a new dictionary/);
   assert.match(changed([[[1, 2]], [1, 1]], '[[0, 1]]', true), /changed the array it was given\. .*build a new array/);
   assert.equal(advice({ passed: true, expected: '3', actual: '3' }), '');
+  // Rounding noise of the computer is not shown, a real difference still is.
+  const neat = text => page.run(`neuroPyNeat(${JSON.stringify(text)})`);
+  assert.equal(neat('5.000000000000001'), '5.0');
+  assert.equal(neat('[0.30000000000000004, -1.1102230246251565e-16, 5.930318754633062]'), '[0.3, 0.0, 5.93031875]');
+  assert.equal(neat('5.9303'), '5.9303');
+  assert.equal(neat("{'rate': 12, 'v1.00000000001': 'x'}"), "{'rate': 12, 'v1.00000000001': 'x'}");
 });
