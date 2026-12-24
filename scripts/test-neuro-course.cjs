@@ -193,6 +193,8 @@ test('two instruments in one lesson move on their own, and a task is marked when
   assert.ok(hosts.every(host => host.querySelector('[data-bench-won]').hidden));
   sliders[0].value = '60';
   sliders[0].dispatchEvent(new page.w.Event('input', { bubbles: true }));
+  assert.equal(hosts[0].querySelector('[data-bench-won]').hidden, true, 'Not while the slider is still moving');
+  await new Promise(resolve => setTimeout(resolve, 750));
   assert.equal(hosts[0].querySelector('[data-bench-won]').hidden, false);
   assert.match(squash(hosts[0]), /That is mains hum\./);
   assert.equal(hosts[1].querySelector('[data-bench-won]').hidden, true, 'The second one is untouched');
