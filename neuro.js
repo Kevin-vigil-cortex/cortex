@@ -419,9 +419,10 @@ function neuroHeroArt() {
       `<span class="nx-ln" style="--i:${i}"><span class="nx-no">${i + 1}</span><span>${neuroHeroCodeLine(line) || ' '}</span></span>`
   ).join('');
   const last = NEURO_HERO_CODE.length;
-  const trace = neuroTracePath(2400, 60, 34, 27, neuroRng(8));
+  // An electrode outside the cell sees a spike as a dip, which is what the listing looks for.
+  const trace = neuroTracePath(2400, 48, -34, 27, neuroRng(8));
   const dots = trace.xs
-    .map(x => `<circle class="nx-dot" style="--x:${(x / 2400).toFixed(3)}" cx="${x.toFixed(1)}" cy="14" r="4"/>`)
+    .map(x => `<circle class="nx-dot" style="--x:${(x / 2400).toFixed(3)}" cx="${x.toFixed(1)}" cy="95" r="4"/>`)
     .join('');
   return `<div class="nx-editor" aria-hidden="true">
         <div class="nx-editor-bar"><i></i><i></i><i></i><span>bci_pipeline.py</span></div>
