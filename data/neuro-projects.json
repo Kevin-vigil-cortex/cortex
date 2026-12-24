@@ -273,7 +273,7 @@
           "url": "https://docs.python.org/3/library/statistics.html"
         }
       ],
-      "provenance": "A teaching sequence of 24 samples written for this course (data/labs/m1-recording.json). No person, animal or device was recorded.",
+      "provenance": "A teaching sequence of 24 samples written for this course. No person, animal or device was recorded.",
       "preview": {
         "kind": "signal",
         "samples": [
@@ -857,7 +857,7 @@
           "url": "https://doi.org/10.4249/scholarpedia.3583"
         }
       ],
-      "provenance": "A teaching sequence of 240 samples written for this course (data/labs/m2-recording.json). No person, animal or device was recorded.",
+      "provenance": "A teaching sequence of 240 samples written for this course. No person, animal or device was recorded.",
       "preview": {
         "kind": "signal",
         "samples": [

@@ -1068,6 +1068,8 @@ for index in result["above_indices"]:
     assert.ok(!text.includes(work.runId) && !text.includes(work.attempts[0].id));
     assert.doesNotMatch(text, /—| – /);
   }
+  for (const project of projects)
+    assert.doesNotMatch(project.provenance, /\.json|\.py\b|\//, 'No file names of the site in a text for others');
   h.close();
 });
 test('7: code that was changed after the last check is exported as not checked', async () => {

@@ -273,7 +273,7 @@ def build():
              limitation='Twenty-four samples are very few, and I was given the threshold of -50 mV without a reason. The function cannot say what made a sample large.',
              next='Raise the threshold from -50 to -45 mV and compare sample_count with the number of separate bumps. Then change only the sample rate and see which results move.'),
         [stats_source],
-        'A teaching sequence of 24 samples written for this course (data/labs/m1-recording.json). No person, animal or device was recorded.',
+        'A teaching sequence of 24 samples written for this course. No person, animal or device was recorded.',
         dict(kind='signal', samples=m1['samples'], sampleRateHz=1000, units='mV', note='24 made-up samples, one every millisecond.'))
 
     add('spike-detector', 'Spike Detector + Feature Vector', detect_runs,
@@ -335,7 +335,7 @@ def build():
              limitation='The threshold depends on the very spikes it should find, because they raise the standard deviation. And an event is only a dip below a line. It does not say which cell fired.',
              next='Estimate the noise from the median instead and compare the two lists of events. Then halve all dips and look which events disappear first.'),
         [stats_source, *median_sources],
-        'A teaching sequence of 240 samples written for this course (data/labs/m2-recording.json). No person, animal or device was recorded.',
+        'A teaching sequence of 240 samples written for this course. No person, animal or device was recorded.',
         dict(kind='signal', samples=m2['samples'], sampleRateHz=2000, units='µV', note='240 made-up samples at 2,000 samples per second. Your detector will mark the events.'),
         'neural-signal-viewer',
         'Estimate the noise with a median. Take the absolute value of every sample, take the median of these values and divide it by 0.6745. A few large spikes hardly move a median, so the noise comes out at 6.2 µV. With the same multiplier of 3.5 the threshold is -21.8 µV, and all five spikes are found. Quiroga and colleagues proposed this kind of threshold in 2004. To try it, copy the inputs of case 1 into the editor, write a second function below the first one, and print its result with Run.')
