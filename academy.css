@@ -198,6 +198,13 @@
   .neuro-fig-wide { display:none; }
   .neuro-fig-slim { display:block; }
 }
+/* Safari 15 does not know container queries. The width of the screen decides there. */
+@supports not (container-type: inline-size) {
+  @media (max-width: 600px) {
+    .neuro-fig-wide { display:none; }
+    .neuro-fig-slim { display:block; }
+  }
+}
 .neuro-series-threshold { stroke:#e2b86b; }
 .neuro-series-marker { stroke:#eef3f6; }
 .neuro-series table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }

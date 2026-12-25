@@ -7013,7 +7013,7 @@ main.nx-bench > :is(.connect-context, .connect-return) { max-width: 1180px; marg
 
 /* ----- controls ----- */
 .nx-live-controls { display: grid; gap: 14px; margin: 16px 0 0; padding: 16px 20px 0; border-top: 1px solid var(--nx-line); }
-.nx-live-ctl { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 0 12px; }
+.nx-live-ctl { display: grid; grid-template-columns: minmax(min-content, 1fr) minmax(0, auto); align-items: baseline; gap: 0 12px; }
 .nx-live-ctl label,
 .nx-live-sub { color: var(--nx-sub); font-family: var(--nx-mono); font-size: 11px; font-weight: 500; letter-spacing: .12em; line-height: 1.5; text-transform: uppercase; }
 .nx-live-sub { margin: 0 0 -2px; color: var(--nx-mint); }

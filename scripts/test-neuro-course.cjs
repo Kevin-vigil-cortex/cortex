@@ -502,6 +502,7 @@ test('work done inside a unit is marked in the lists, and the statistics never p
   const units = page.saved().units;
   assert.ok(units[FIRST].before, 'The unit was started again');
   assert.deepEqual([stats({ units }).codeDone, stats({ units }).simDone <= 1], [1, true]);
+  assert.equal(stats({ code: { a: { passed: true, ts: 1 }, b: true, c: {} } }).codeDone, 2, 'Passes from summer 2026');
   // Everything there is to do, done in the units and again from the lists.
   const all = {
     pathDone: LIVE.learningPaths[0].steps.map(item => item.id),
@@ -551,6 +552,60 @@ test('a rewritten exercise is offered next to the saved code, and an untouched c
   const silent = await opened(`/neuro?code=${id}`, { data: newer, saved: untouched.saved() });
   assert.equal(silent.find('[data-code-again]'), null);
   assert.match(silent.find('#neuro-code-editor').value, /def fresh/);
+  // After Reset the editor holds the starter, and the page has promised to keep the draft from before.
+  const reset = untouched.saved();
+  reset.code[id].current.previousDraft = 'def mine():\n    return 1';
+  const kept = await opened(`/neuro?code=${id}`, { data: newer, saved: reset });
+  kept.find('[data-code-again]').click();
+  assert.match(kept.saved().code[id].before.previousDraft, /def mine/);
+});
+
+test('a restored backup file cannot put its own HTML on a page', async () => {
+  const TAG = '<a id="owned" href="https://example.org/">Sign in again</a>',
+    lesson = LIVE.neuroCodeLessons.find(item => item.checks && !item.packages && !item.zero),
+    sim = LIVE.simulations.find(item => item.instrument?.kind === 'filter');
+  const code = await opened(`/neuro?code=${lesson.id}`);
+  code.run('saveNeuroProg()');
+  const work = code.saved().code[lesson.id].current;
+  work.attempts.push({
+    draft: work.draft,
+    at: 1,
+    passed: false,
+    message: TAG,
+    stdout: TAG,
+    stderr: TAG,
+    cases: [{ passed: false, actual: TAG, expected: TAG, line: TAG, argsPreserved: false }],
+  });
+  const lab = await opened(`/neuro?sim=${sim.id}`);
+  lab.run('saveNeuroProg()');
+  const record = lab.saved().simWork[sim.id];
+  record.content.instrument.event.name = TAG;
+  // The file also chooses the name of a record. "notes" is a name that the restore check does not look into.
+  const saved = { pathDone: [], code: { notes: { current: work } }, simWork: { notes: record } };
+  for (const [route, text] of [
+    ['/neuro?code=notes', '.nx-cases'],
+    ['/neuro?sim=notes', '.nx-live-key'],
+  ]) {
+    const page = await opened(route, { saved });
+    assert.match(page.find(text).textContent, /<a id="owned"/i, route + ' shows the text');
+    assert.equal(page.find('#owned'), null, route + ' has no link from the file');
+  }
+});
+
+test('the course opens with a project list from before 2.48.0, as after a rollback', async () => {
+  const page = screen('/neuro'),
+    load = page.w.fetch;
+  page.w.fetch = async url => {
+    const data = await (await load(url)).json();
+    for (const project of data.milestones || []) {
+      project.unlockUnit = project.requires.length;
+      delete project.requires;
+    }
+    return { ok: true, json: async () => data };
+  };
+  await page.open();
+  assert.equal(page.all('[data-module]').length > 0, true);
+  assert.deepEqual(page.errors, []);
 });
 
 test('the first lines of Python: an ordered list, the next lesson, and no duplicate in the normal list', async () => {
@@ -658,12 +713,20 @@ test('a checkpoint result from the time of six questions keeps its own total', a
       item.correctIndex,
     ])
   );
-  for (let n = 0; n < 10; n++) {
-    const block = page.find(`#necpquestions [data-q="${n}"]`);
-    block.querySelector(`[data-cp-choice="${right[block.querySelector('p.q').textContent]}"]`).click();
-  }
-  const record = page.saved().checkpoints[id];
-  assert.deepEqual([record.best, record.total, record.passedAt, record.attempts], [10, 10, 5, 2]);
+  const take = good => {
+    for (let n = 0; n < 10; n++) {
+      const block = page.find(`#necpquestions [data-q="${n}"]`),
+        choice = right[block.querySelector('p.q').textContent];
+      block.querySelector(`[data-cp-choice="${n < good ? choice : Number(!choice)}"]`).click();
+    }
+    return page.saved().checkpoints[id];
+  };
+  // Three of ten is less than five of six, so the earlier result stays the best one.
+  let record = take(3);
+  assert.deepEqual([record.best, record.total, record.passedAt, record.attempts], [5, undefined, 5, 2]);
+  page.find('#necpretake').click();
+  record = take(10);
+  assert.deepEqual([record.best, record.total, record.passedAt, record.attempts], [10, 10, 5, 3]);
 });
 
 test('a six-question exam that was under way is drawn again, and page and record agree on a pass', async () => {

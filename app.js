@@ -2502,7 +2502,9 @@ function neuroStatsSnapshot() {
   const units = [];
   for (let unit of Object.values(prog.units || {})) for (; unit?.content; unit = unit.before) units.push(unit);
   const codeDone = new Set([
-    ...Object.keys(prog.code || {}).filter(id => prog.code[id] === true || prog.code[id]?.latest?.passed),
+    ...Object.keys(prog.code || {}).filter(
+      id => prog.code[id] === true || prog.code[id]?.passed || prog.code[id]?.latest?.passed
+    ),
     ...units.filter(unit => unit.codeWork?.attempts?.some(item => item?.passed)).map(unit => unit.content.code?.id),
   ]).size;
   // Labs named unit-… existed only inside a unit and are not in the list that the total counts.

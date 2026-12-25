@@ -202,7 +202,12 @@ const NEURO_PY_PLAIN = [
   [
     /^NameError: name '([^']+)' is not defined/,
     '$1 is meant as text here, so it needs quotation marks: "$1".',
-    (line, [, name], model) => model.includes(`"${name}"`) || model.includes(`'${name}'`),
+    // Many dictionary keys are variable names as well. Then only a line that uses the name as a key counts.
+    (line, [, name], model) =>
+      /^\w+$/.test(name) &&
+      (new RegExp(`(?:return|else|=|append\\()\\s*(["'])${name}\\1`).test(model) ||
+        (new RegExp(`(["'])${name}\\1`).test(model) &&
+          new RegExp(`\\[\\s*${name}\\s*\\]|(?:^|[{,])\\s*${name}\\s*:`).test(line))),
   ],
   [
     /^NameError: name '([^']+)' is not defined/,
@@ -534,7 +539,12 @@ function neuroSilentSlip(code, model) {
     return `Line ${row.line}: between two comparisons write and. The sign & does something else with single numbers.`;
   if (!model.includes('//') && (row = first(({ text }) => text.includes('//'))))
     return `Line ${row.line}: // rounds down to a whole number. / keeps the decimals.`;
-  if (!/\bor\b/.test(model) && /\band\b/.test(model) && (row = first(({ text }) => /\bor\b/.test(text))))
+  // Beside and, behind not, or for the first entry (i == 0 or …), or is usually right.
+  if (
+    !/\bor\b/.test(model) &&
+    /\band\b/.test(model) &&
+    (row = first(({ text }) => /\bor\b/.test(text) && !/\band\b|\bnot \(|\b0 or\b/.test(text)))
+  )
     return `Line ${row.line}: with or it is enough that one of the two is true. If both have to be true, write and.`;
   if ((row = first(({ text }) => /\*\*\s*1\s*\/\s*2\b/.test(text))))
     return `Line ${row.line}: ** comes before /, so this halves the number. For the square root write ** 0.5.`;
@@ -752,7 +762,17 @@ def _cortex_check():
                     line = trace.tb_lineno
                 trace = trace.tb_next
             results.append({'line': line, 'passed': case.get('raises') == type(error).__name__ and unchanged, 'actual': clip(type(error).__name__ + ': ' + str(error)), 'expected': clip(expected_label), 'argsPreserved': unchanged})
-    print(${JSON.stringify(marker)} + json.dumps({'cases': results, 'stdout': output.getvalue()}))
+    # The page takes 32768 characters from one run, and everything travels in this one line. What the
+    # student printed gives way first, then the values for the pictures.
+    report = {'cases': results, 'stdout': output.getvalue()}
+    def too_long():
+        return len(json.dumps(report)) > 32000
+    while too_long() and len(report['stdout']) > 100:
+        report['stdout'] = report['stdout'][:len(report['stdout']) // 2] + '… (cut here)'
+    for item in reversed(results):
+        if too_long():
+            item.pop('value', None)
+    print(${JSON.stringify(marker)} + json.dumps(report))
 _cortex_check()
 `;
 }

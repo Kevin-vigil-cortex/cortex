@@ -2393,7 +2393,7 @@ function neuroBenchFilter(spec) {
       };
     },
     key: () =>
-      `The same ${clock(spec.ms)} ms before and after the filter, on one scale, with white marks where the ${event.name.toLowerCase()} really is. Close up: the first one alone, before (dotted) and after (mint).`,
+      `The same ${clock(spec.ms)} ms before and after the filter, on one scale, with white marks where the ${esc(event.name.toLowerCase())} really is. Close up: the first one alone, before (dotted) and after (mint).`,
     read(state, { left, shape, delay }) {
       const kept = percent(shape.depth / whole.depth),
         hummed = percent(left.hum / before.hum),

@@ -73,6 +73,9 @@ async function loadNeuro() {
     NEURO.data = data;
     NEURO.milestones =
       results[1].status === 'fulfilled' && Array.isArray(results[1].value?.milestones) ? results[1].value : null;
+    // A project list from before 2.48.0 (a rollback, a cached copy) gives a number of units, not their names.
+    for (const ms of NEURO.milestones?.milestones || [])
+      ms.requires ||= data.learningPaths[0].steps.slice(0, ms.unlockUnit).map(step => step.id);
     NEURO.topicMap = Object.fromEntries(data.topics.map(t => [t.id, t]));
     NEURO.simMap = Object.fromEntries(data.simulations.map(s => [s.id, s]));
     NEURO.codeMap = Object.fromEntries(data.neuroCodeLessons.map(c => [c.id, c]));
@@ -974,8 +977,11 @@ function neuroCheckpointChoose(module, questionId, choice) {
   if (score.answered === score.questions.length) {
     run.finishedAt = Date.now();
     record.attempts += 1;
-    record.best = (record.total || 6) === score.questions.length ? Math.max(record.best, score.right) : score.right;
-    record.total = score.questions.length;
+    // The number of questions has changed once, so the share of right answers decides which result is the best.
+    if (score.right / score.questions.length >= record.best / (record.total || 6)) {
+      record.best = score.right;
+      record.total = score.questions.length;
+    }
     record.last = [...run.ids];
     if (neuroCheckpointPasses(score)) record.passedAt ||= run.finishedAt;
   }
@@ -2753,7 +2759,7 @@ function mountNeuroCodeSandbox(lesson, codeId, opts, shell) {
     sandbox.querySelector('[data-check-results]').innerHTML =
       `${failed >= 0 ? `<div class="nx-case-help"><b>Start with case ${failed + 1}</b><p>${esc(neuroPyNeat(advice) || 'Work this one case through by hand, line by line, and find the first step where your code does something else.')}</p></div>` : feedback.explanation ? `<p>${esc(feedback.explanation)}</p>` : ''}${
         cases.length
-          ? `<ol class="nx-cases">${cases.map((item, i) => `<li class="${item.passed ? 'ok' : 'no'}"><b>Case ${i + 1}: ${item.passed ? 'passed' : 'needs work'}</b> <code class="nx-case-call">${esc(neuroCaseCall(lesson, i))}</code><span>expected <code>${esc(neuroPyNeat(item.expected))}</code>, received <code>${esc(neuroPyNeat(item.actual))}</code>${item.line ? ` in line ${item.line}` : ''}${item.argsPreserved === false ? ' · the input was changed' : ''}</span></li>`).join('')}</ol>`
+          ? `<ol class="nx-cases">${cases.map((item, i) => `<li class="${item.passed ? 'ok' : 'no'}"><b>Case ${i + 1}: ${item.passed ? 'passed' : 'needs work'}</b> <code class="nx-case-call">${esc(neuroCaseCall(lesson, i))}</code><span>expected <code>${esc(neuroPyNeat(item.expected))}</code>, received <code>${esc(neuroPyNeat(item.actual))}</code>${item.line ? ` in line ${esc(item.line)}` : ''}${item.argsPreserved === false ? ' · the input was changed' : ''}</span></li>`).join('')}</ol>`
           : ''
       }`;
   }
@@ -3027,7 +3033,13 @@ function neuroCodeRestart(codeId) {
 function renderNeuroCode(codeId, opts = {}) {
   if (!opts.mount && !opts.lesson && neuroCodeRewritten(codeId) && !StudyStorage.paused) {
     const work = NEURO_PROG.code[codeId].current;
-    if (!work.attempts.length && !work.lastRun && !work.manualTrace && work.draft === work.content.codeExample.trim())
+    if (
+      !work.attempts.length &&
+      !work.lastRun &&
+      !work.manualTrace &&
+      work.previousDraft == null &&
+      work.draft === work.content.codeExample.trim()
+    )
       delete NEURO_PROG.code[codeId].current;
   }
   const lesson = opts.lesson || NEURO_PROG.code[codeId]?.current?.content || neuroCode(codeId);

@@ -39,7 +39,8 @@ specs = [
     ('reference', 'Medicine', '/medicine', '22 mechanism and interpretation lessons, 20 synthetic ECG patterns and the separate draft reference pathway. Professional review remains pending.',
      ['data/medicine-foundations.json', 'data/ecg-patterns.json', 'data/medicine-path.json', 'data/pharm.json', 'data/micro.json', 'data/labs.json', 'data/performance-drugs.json'], []),
     ('neuro', 'Neuroengineering', '/neuro', 'Current units, simulations, manual code traces and six reproducible synthetic projects. Running Python still requires its external runtime.',
-     ['data/neuro.json', 'data/neuro-milestones.json', 'data/neuro-projects.json', 'data/labs/m1-recording.json', 'data/labs/m2-recording.json'], ['python-runtime-worker.js']),
+     ['data/neuro.json', 'data/neuro-milestones.json', 'data/neuro-projects.json', 'data/labs/m1-recording.json', 'data/labs/m2-recording.json'],
+     ['python-runtime-worker.js'] + re.findall(r'"src": "(assets/[^"]+)"', (root / 'data/neuro.json').read_text())),
 ]
 
 def entry(path):

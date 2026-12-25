@@ -206,6 +206,9 @@ const STOPS = [
   [RECORD, 'record = {"channel": 7}\nprint(record.channel)', /record\["channel"\]/],
   [RECORD, 'record = {"channel": 7}\nprint(record["Channel"])', /no entry called 'Channel'/],
   [RECORD, 'record = {"channel" = 7}', /colon stands between the key and its value/],
+  [RECORD, 'record = {"channel": 7}\nprint(record[channel])', /needs quotation marks: "channel"/],
+  [RECORD, 'print({channel: 7})', /needs quotation marks: "channel"/],
+  [RECORD, 'rate = spikes / 2', /does not know the name spikes at this point/],
   [RMS, 'print(math.sqrt(4))', /import math on the first line/],
   [RMS, 'print(sqrt(4))', /math\.sqrt here/],
   [RMS, 'import math\nprint(math.sqrt(-4))', /needs 0 or more/],
@@ -322,6 +325,33 @@ test('a wrong result: the help names the slip, and stays silent where it could o
     const { help, passed, check } = await reads(exercise, code);
     assert.equal(passed, false, code);
     assert.match(help, expected, `${code}\n--- reads ---\n${help || check}`);
+  }
+});
+
+test('a right line with or is not blamed for a slip somewhere else', () => {
+  for (const line of [
+    'size > 40 and (size == 60 or size < 300)',
+    'not (size < 40 or size > 300)',
+    'i == 0 or size > 40',
+  ]) {
+    const code = `def count(sizes):\n    n = 1\n    for i, size in enumerate(sizes):\n        if ${line}:\n            n += 1\n    return n`;
+    assert.equal(call('neuroSilentSlip', code, BOTH.solution), '', line);
+  }
+});
+
+test('a right solution that prints a lot still passes, and its result fits into one run', async () => {
+  for (const project of JSON.parse(fs.readFileSync('data/neuro-projects.json')).projects) {
+    const all = project.checks.cases.map((_, i) => i),
+      exercise = { ...project, checks: { ...project.checks, captureResultIndices: all } },
+      code = `${project.solution}\nprint('"\\n' * 7900)\n`;
+    const check = await call('neuroCodeEvaluateOJT', code, exercise, () => {}, {});
+    assert.equal(check.passed, true, `${project.id}: ${check.message} ${check.stderr}`);
+    assert.match(check.stdout, /^"\n/);
+    for (const i of project.checks.captureResultIndices)
+      assert.ok(
+        'value' in check.cases[i] || project.checks.cases[i].raises,
+        `${project.id}: case ${i} has its picture`
+      );
   }
 });
 
