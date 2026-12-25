@@ -340,7 +340,7 @@
    ],
    "diagnosis": "Hypoglycemia secondary to insulin with a skipped meal",
    "pearls": [
-    "Check glucose immediately in any diabetic patient with altered mental status; hypoglycemia is rapidly reversible.",
+    "Check glucose immediately in any patient with diabetes and altered mental status; hypoglycemia is rapidly reversible.",
     "Treat severe hypoglycemia with IV dextrose (or IM glucagon if no IV access); reserve oral glucose for alert patients who can swallow safely.",
     "Long-acting insulin causes prolonged and recurrent hypoglycemia, so observe and recheck glucose before discharge.",
     "Whipple triad (symptoms, low measured glucose, relief with glucose) confirms true hypoglycemia."
@@ -970,7 +970,7 @@
    ],
    "diagnosis": "Autoimmune polyglandular syndrome type 2 (Addison disease with autoimmune thyroiditis and type 1 diabetes)",
    "pearls": [
-    "Falling insulin requirements and unexplained hypoglycemia in a type 1 diabetic should raise suspicion for developing Addison disease.",
+    "Falling insulin requirements and unexplained hypoglycemia in a patient with type 1 diabetes should raise suspicion for developing Addison disease.",
     "In combined adrenal and thyroid failure, always replace glucocorticoid before levothyroxine to avoid precipitating adrenal crisis.",
     "Primary adrenal insufficiency gives low cortisol with high ACTH; 21-hydroxylase antibodies confirm autoimmune etiology.",
     "APS-2 clusters Addison disease, autoimmune thyroid disease, and type 1 diabetes; screen periodically for associated autoimmune conditions."
@@ -5320,7 +5320,7 @@
       "Glycogen storage disease"
      ],
      "answer": 1,
-     "explanation": "The combination of high insulin with suppressed C-peptide, a negative sulfonylurea screen, healthcare access to insulin, possible injection marks, and evasive behavior is classic for factitious hypoglycemia from surreptitious insulin administration, a form of factitious disorder. Insulinoma is excluded because endogenous tumor secretion raises C-peptide, which is suppressed here. Type 1 diabetes presents with hyperglycemia or DKA, not recurrent hypoglycemia in a non-diabetic. Non-islet-cell tumor hypoglycemia is IGF-2-mediated with low insulin and C-peptide. Glycogen storage disease typically presents in childhood with hepatomegaly and a different biochemical profile. Reviewing pharmacy and unit medication records can provide objective corroboration of insulin access."
+     "explanation": "The combination of high insulin with suppressed C-peptide, a negative sulfonylurea screen, healthcare access to insulin, possible injection marks, and evasive behavior is classic for factitious hypoglycemia from surreptitious insulin administration, a form of factitious disorder. Insulinoma is excluded because endogenous tumor secretion raises C-peptide, which is suppressed here. Type 1 diabetes presents with hyperglycemia or DKA, not recurrent hypoglycemia in a person without diabetes. Non-islet-cell tumor hypoglycemia is IGF-2-mediated with low insulin and C-peptide. Glycogen storage disease typically presents in childhood with hepatomegaly and a different biochemical profile. Reviewing pharmacy and unit medication records can provide objective corroboration of insulin access."
     },
     {
      "type": "question",
@@ -5355,7 +5355,7 @@
    "pearls": [
     "High insulin with SUPPRESSED C-peptide indicates exogenous insulin, since injected insulin contains no C-peptide.",
     "A negative sulfonylurea/meglitinide screen distinguishes factitious insulin use from secretagogue-induced hypoglycemia.",
-    "Healthcare or diabetic-household access plus evasive behavior raises suspicion for factitious disorder.",
+    "Healthcare access or a household member with diabetes plus evasive behavior raises suspicion for factitious disorder.",
     "Management is supportive and psychiatric—ensure safety and secure medication access rather than pursue surgery."
    ],
    "id": "endo-059"

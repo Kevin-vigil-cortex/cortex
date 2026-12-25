@@ -3540,7 +3540,7 @@
     {
      "type": "question",
      "label": "INITIAL APPROACH",
-     "question": "In this long-standing diabetic with vomiting of undigested food and a succussion splash, what condition is most likely, and what must be excluded first?",
+     "question": "In this patient with long-standing diabetes, vomiting of undigested food and a succussion splash, what condition is most likely, and what must be excluded first?",
      "options": [
       "Gastroparesis; first exclude mechanical gastric outlet obstruction",
       "Acute gastroenteritis; first obtain stool studies",
@@ -3597,7 +3597,7 @@
    ],
    "diagnosis": "Diabetic gastroparesis",
    "pearls": [
-    "Vomiting of undigested food hours after eating, early satiety, and a succussion splash in a long-standing diabetic suggest gastroparesis.",
+    "Vomiting of undigested food hours after eating, early satiety, and a succussion splash in a patient with long-standing diabetes suggest gastroparesis.",
     "Always exclude mechanical gastric outlet obstruction (endoscopy) before diagnosing gastroparesis.",
     "Confirm with 4-hour solid-phase gastric emptying scintigraphy; hyperglycemia itself delays emptying.",
     "Treat with small low-fat/low-fiber meals, glycemic optimization, and a prokinetic (metoclopramide); avoid opioids and watch for bezoars."
@@ -3631,7 +3631,7 @@
       "A family history of type 2 diabetes"
      ],
      "answer": 1,
-     "explanation": "Early dumping syndrome classically begins 15-30 minutes after a meal, particularly one rich in simple sugars, when hyperosmolar chyme rapidly enters the small bowel and drives fluid shifts plus vasoactive peptide release — producing diaphoresis, palpitations, cramping, and diarrhea. The 1-3 hour post-meal spells describe late dumping (reactive hypoglycemia), a related but distinct phenomenon and not the early-phase mechanism. A healed scar confirms prior surgery but is not itself the symptom mechanism. Family history of diabetes raises baseline metabolic risk but does not explain meal-triggered vasomotor symptoms in a non-diabetic patient. The tight temporal link to high-carbohydrate meals is the key discriminator."
+     "explanation": "Early dumping syndrome classically begins 15-30 minutes after a meal, particularly one rich in simple sugars, when hyperosmolar chyme rapidly enters the small bowel and drives fluid shifts plus vasoactive peptide release — producing diaphoresis, palpitations, cramping, and diarrhea. The 1-3 hour post-meal spells describe late dumping (reactive hypoglycemia), a related but distinct phenomenon and not the early-phase mechanism. A healed scar confirms prior surgery but is not itself the symptom mechanism. Family history of diabetes raises baseline metabolic risk but does not explain meal-triggered vasomotor symptoms in a patient without diabetes. The tight temporal link to high-carbohydrate meals is the key discriminator."
     },
     {
      "type": "question",
@@ -6710,7 +6710,7 @@
       "Ursodeoxycholic acid"
      ],
      "answer": 1,
-     "explanation": "Lifestyle modification with sustained weight loss is the cornerstone of NAFLD/NASH therapy: ≥5% body-weight loss reduces steatosis, 7–10% loss improves steatohepatitis and can regress fibrosis. Optimizing diabetes, lipids, and blood pressure is essential. Vitamin E improves histology in select NON-diabetic biopsy-proven NASH patients but is not recommended broadly and is generally avoided in diabetics like her without biopsy confirmation. Bed rest is counterproductive—physical activity is part of treatment. Ursodeoxycholic acid is not effective for NASH. Therefore, structured diet and exercise producing 7–10% weight loss is the most effective intervention."
+     "explanation": "Lifestyle modification with sustained weight loss is the cornerstone of NAFLD/NASH therapy: ≥5% body-weight loss reduces steatosis, 7–10% loss improves steatohepatitis and can regress fibrosis. Optimizing diabetes, lipids, and blood pressure is essential. Vitamin E improves histology in select patients WITHOUT diabetes who have biopsy-proven NASH but is not recommended broadly and is generally avoided in patients with diabetes like her without biopsy confirmation. Bed rest is counterproductive—physical activity is part of treatment. Ursodeoxycholic acid is not effective for NASH. Therefore, structured diet and exercise producing 7–10% weight loss is the most effective intervention."
     }
    ],
    "diagnosis": "Non-alcoholic steatohepatitis (NASH/MASH) with metabolic syndrome",
@@ -6718,7 +6718,7 @@
     "NAFLD/MASLD is a diagnosis of metabolic steatosis after excluding alcohol and other liver diseases; ALT is typically ≥ AST (ratio <1).",
     "Use FIB-4 first for fibrosis risk—<1.3 has high negative predictive value; escalate to FibroScan for intermediate/high scores.",
     "Sustained weight loss of 7–10% is the most effective therapy and can regress steatohepatitis and fibrosis.",
-    "Statins are safe and indicated for cardiovascular risk in NAFLD; vitamin E is reserved for select non-diabetic biopsy-proven NASH."
+    "Statins are safe and indicated for cardiovascular risk in NAFLD; vitamin E is reserved for select patients without diabetes who have biopsy-proven NASH."
    ],
    "id": "gi-075"
   },
@@ -8377,7 +8377,7 @@
    "setting": "outpatient clinic",
    "patient": "45-year-old woman",
    "chiefComplaint": "Recurrent spells of confusion, sweating, and palpitations relieved by eating.",
-   "history": "A 45-year-old woman presents with several months of episodic confusion, blurred vision, tremor, sweating, and palpitations, typically occurring in the early morning before breakfast or when meals are delayed. On a few occasions her husband found her difficult to arouse and 'glassy-eyed'; symptoms resolve within minutes of drinking juice or eating. She has gained about 6 kg because she now snacks frequently to prevent episodes. She denies use of insulin or sulfonylureas and has no access to such medications; no one in the household is diabetic. PMH is unremarkable. Medications: only a daily multivitamin. No allergies. She does not drink alcohol and does not work in healthcare. Family history: a brother with kidney stones and a parent with a pituitary tumor. ROS notable for the spells described and weight gain; she denies headaches, diarrhea, flushing, or peptic ulcer symptoms, though these are screened given family history. She is otherwise healthy and physically active when not symptomatic.",
+   "history": "A 45-year-old woman presents with several months of episodic confusion, blurred vision, tremor, sweating, and palpitations, typically occurring in the early morning before breakfast or when meals are delayed. On a few occasions her husband found her difficult to arouse and 'glassy-eyed'; symptoms resolve within minutes of drinking juice or eating. She has gained about 6 kg because she now snacks frequently to prevent episodes. She denies use of insulin or sulfonylureas and has no access to such medications; no one in the household has diabetes. PMH is unremarkable. Medications: only a daily multivitamin. No allergies. She does not drink alcohol and does not work in healthcare. Family history: a brother with kidney stones and a parent with a pituitary tumor. ROS notable for the spells described and weight gain; she denies headaches, diarrhea, flushing, or peptic ulcer symptoms, though these are screened given family history. She is otherwise healthy and physically active when not symptomatic.",
    "vitals": {
     "BP": "124/76 mmHg",
     "HR": "78 bpm",

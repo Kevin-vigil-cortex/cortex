@@ -511,7 +511,7 @@
     "why": "This shows the reflex acting on every determinant of blood pressure at once. The mirror scenario — standing up — reveals why the reflex is indispensable, not just corrective."
    },
    {
-    "question": "When you stand up quickly, gravity pools blood in the legs, dropping venous return and arterial pressure momentarily. Walk through how the baroreceptor reflex prevents you from fainting, and why a sluggish reflex (e.g., in some elderly or diabetic patients) causes orthostatic hypotension.",
+    "question": "When you stand up quickly, gravity pools blood in the legs, dropping venous return and arterial pressure momentarily. Walk through how the baroreceptor reflex prevents you from fainting, and why a sluggish reflex (e.g., in some patients who are elderly or have diabetes) causes orthostatic hypotension.",
     "hint": "Falling pressure means less stretch and less firing — so reverse every step of the previous high-pressure response. Then consider what a delayed correction would mean for cerebral perfusion in the first few seconds.",
     "answer": "Standing lowers arterial pressure, reducing baroreceptor stretch and firing. The medulla responds by increasing sympathetic and decreasing vagal output: heart rate and contractility rise, arterioles and veins constrict (raising TPR and venous return), restoring cardiac output and pressure within seconds and maintaining cerebral perfusion. If the reflex is blunted, this correction is delayed or insufficient, so pressure stays low on standing — causing dizziness or fainting (orthostatic hypotension).",
     "why": "Applying the reflex to a real challenge and its failure mode cements understanding of its purpose. The learner is now ready to integrate the entire arc."

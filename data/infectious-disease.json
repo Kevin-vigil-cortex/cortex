@@ -3987,7 +3987,7 @@
       "Discharge immediately on no treatment since it is self-limited"
      ],
      "answer": 0,
-     "explanation": "Identifying and addressing the portal of entry (here, the cracked nasal skin) reduces recurrence, and monitoring her clinical response, glucose control, and for complications is essential. Antifungals are not indicated for a streptococcal infection. Urgent CT and surgical debridement are reserved for suspected necrotizing infection or orbital/deep extension—her well-demarcated superficial plaque without orbital signs, crepitus, or pain out of proportion does not warrant this. Discharging without treatment is unsafe, as untreated erysipelas can progress to systemic infection. Optimizing her glycemic control and reassessing within 48 hours to confirm clinical improvement are also part of appropriate follow-up for this diabetic patient."
+     "explanation": "Identifying and addressing the portal of entry (here, the cracked nasal skin) reduces recurrence, and monitoring her clinical response, glucose control, and for complications is essential. Antifungals are not indicated for a streptococcal infection. Urgent CT and surgical debridement are reserved for suspected necrotizing infection or orbital/deep extension—her well-demarcated superficial plaque without orbital signs, crepitus, or pain out of proportion does not warrant this. Discharging without treatment is unsafe, as untreated erysipelas can progress to systemic infection. Optimizing her glycemic control and reassessing within 48 hours to confirm clinical improvement are also part of appropriate follow-up for this patient with diabetes."
     }
    ],
    "diagnosis": "Erysipelas (group A streptococcal superficial dermal infection)",
@@ -4044,7 +4044,7 @@
       "Erysipelas"
      ],
      "answer": 2,
-     "explanation": "Soft-tissue gas along fascial planes, a high LRINEC score, hyponatremia, elevated creatine kinase (reflecting muscle and soft-tissue necrosis), leukocytosis with bandemia, and lactic acidosis in a diabetic with pain out of proportion confirm necrotizing fasciitis. Uncomplicated cellulitis does not cause crepitus, bullae, anesthesia, gas on imaging, or shock. DVT with phlegmasia produces a swollen, painful limb but not fascial gas, dishwater discharge, or skin necrosis. Erysipelas is a superficial, sharply demarcated, non-necrotic infection without crepitus or systemic collapse. The diagnosis is clinical and surgical; imaging supports but must not delay intervention."
+     "explanation": "Soft-tissue gas along fascial planes, a high LRINEC score, hyponatremia, elevated creatine kinase (reflecting muscle and soft-tissue necrosis), leukocytosis with bandemia, and lactic acidosis in a patient with diabetes and pain out of proportion confirm necrotizing fasciitis. Uncomplicated cellulitis does not cause crepitus, bullae, anesthesia, gas on imaging, or shock. DVT with phlegmasia produces a swollen, painful limb but not fascial gas, dishwater discharge, or skin necrosis. Erysipelas is a superficial, sharply demarcated, non-necrotic infection without crepitus or systemic collapse. The diagnosis is clinical and surgical; imaging supports but must not delay intervention."
     },
     {
      "type": "question",
@@ -4747,7 +4747,7 @@
       "Enterovirus"
      ],
      "answer": 2,
-     "explanation": "Gram-positive diplococci in CSF with a neutrophil-predominant pleocytosis, markedly low CSF glucose, and high protein indicate Streptococcus pneumoniae, the most common cause of community-acquired bacterial meningitis in adults—especially with a parameningeal source (otitis media or mastoiditis) and in an asplenic, diabetic host at high risk for encapsulated organisms. Neisseria meningitidis is a gram-negative diplococcus and often presents with a petechial or purpuric rash. Listeria monocytogenes is a gram-positive rod seen in neonates, the elderly, pregnant, and immunocompromised patients and would prompt adding ampicillin. Enterovirus causes aseptic meningitis with lymphocytic pleocytosis and normal glucose, not this purulent profile. The findings here are textbook pneumococcal meningitis."
+     "explanation": "Gram-positive diplococci in CSF with a neutrophil-predominant pleocytosis, markedly low CSF glucose, and high protein indicate Streptococcus pneumoniae, the most common cause of community-acquired bacterial meningitis in adults—especially with a parameningeal source (otitis media or mastoiditis) and in an asplenic host with diabetes, who is at high risk for encapsulated organisms. Neisseria meningitidis is a gram-negative diplococcus and often presents with a petechial or purpuric rash. Listeria monocytogenes is a gram-positive rod seen in neonates, the elderly, pregnant, and immunocompromised patients and would prompt adding ampicillin. Enterovirus causes aseptic meningitis with lymphocytic pleocytosis and normal glucose, not this purulent profile. The findings here are textbook pneumococcal meningitis."
     },
     {
      "type": "question",

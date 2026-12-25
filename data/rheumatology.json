@@ -4154,7 +4154,7 @@
       "Obtain MRI of the foot"
      ],
      "answer": 1,
-     "explanation": "Acute monoarthritis warrants arthrocentesis to confirm crystals and, critically, to exclude septic arthritis—especially in a diabetic with neuropathy where infection risk is elevated. Synovial fluid analysis for negatively birefringent urate crystals, cell count, Gram stain, and culture is the key diagnostic step. Empiric treatment without aspiration risks missing a joint infection that requires drainage and antibiotics. Urate-lowering therapy should never be started during an acute flare as the sole action and does not treat the acute attack. MRI is unnecessary and does not distinguish crystal arthritis from infection; it adds cost and delay without changing the immediate diagnostic certainty that aspiration provides."
+     "explanation": "Acute monoarthritis warrants arthrocentesis to confirm crystals and, critically, to exclude septic arthritis—especially in a patient with diabetes and neuropathy where infection risk is elevated. Synovial fluid analysis for negatively birefringent urate crystals, cell count, Gram stain, and culture is the key diagnostic step. Empiric treatment without aspiration risks missing a joint infection that requires drainage and antibiotics. Urate-lowering therapy should never be started during an acute flare as the sole action and does not treat the acute attack. MRI is unnecessary and does not distinguish crystal arthritis from infection; it adds cost and delay without changing the immediate diagnostic certainty that aspiration provides."
     },
     {
      "type": "result",
@@ -4216,7 +4216,7 @@
    ],
    "diagnosis": "Acute gout flare in the setting of chronic kidney disease (with NSAIDs and full-dose colchicine contraindicated)",
    "pearls": [
-    "Always aspirate an acute monoarthritis to confirm crystals and exclude septic arthritis, especially in diabetics.",
+    "Always aspirate an acute monoarthritis to confirm crystals and exclude septic arthritis, especially in patients with diabetes.",
     "When NSAIDs and full-dose colchicine are unsafe (CKD, GI bleed, heart failure), glucocorticoids—oral or intra-articular—are the go-to acute gout therapy.",
     "Full-dose colchicine is dangerous in advanced CKD; if used at all it must be markedly dose-reduced and drug interactions checked.",
     "Allopurinol can be used in CKD when started low and titrated slowly to a urate target; probenecid is ineffective in advanced renal impairment."
@@ -5566,7 +5566,7 @@
       "Empiric IV antibiotics for septic arthritis"
      ],
      "answer": 1,
-     "explanation": "Adhesive capsulitis is usually self-limited but protracted, and the cornerstone of treatment is analgesia (NSAIDs/acetaminophen) combined with physical therapy emphasizing gentle range-of-motion and stretching to restore motion; an intra-articular corticosteroid injection can help reduce pain and speed recovery, particularly in the painful freezing phase. Prolonged immobilization worsens stiffness and is contraindicated. Urgent surgery (manipulation under anesthesia or capsular release) is reserved for cases refractory to months of conservative therapy. Antibiotics are inappropriate because the normal ESR/CRP, absence of fever, and chronic course exclude septic arthritis. Optimizing glycemic control also supports recovery in this diabetic patient.",
+     "explanation": "Adhesive capsulitis is usually self-limited but protracted, and the cornerstone of treatment is analgesia (NSAIDs/acetaminophen) combined with physical therapy emphasizing gentle range-of-motion and stretching to restore motion; an intra-articular corticosteroid injection can help reduce pain and speed recovery, particularly in the painful freezing phase. Prolonged immobilization worsens stiffness and is contraindicated. Urgent surgery (manipulation under anesthesia or capsular release) is reserved for cases refractory to months of conservative therapy. Antibiotics are inappropriate because the normal ESR/CRP, absence of fever, and chronic course exclude septic arthritis. Optimizing glycemic control also supports recovery in this patient with diabetes.",
      "reasoning": ""
     },
     {
@@ -5580,14 +5580,14 @@
       "Routine MRI of the shoulder every three months"
      ],
      "answer": 0,
-     "explanation": "Diabetes is the strongest risk factor for adhesive capsulitis; frozen shoulder is more frequent, more severe, and more often bilateral in diabetics, and poor glycemic control is associated with worse outcomes. Improving her HbA1c (currently 8.1 percent) supports recovery and reduces recurrence risk, including in the contralateral shoulder. Chronic opioids are inappropriate for this benign, self-limited condition. Complete activity avoidance promotes further capsular contracture and stiffness, the opposite of the needed mobilization. Serial MRI adds cost without changing management, as the diagnosis is clinical and imaging does not guide routine therapy. Addressing the underlying metabolic driver is the highest-yield additional step.",
+     "explanation": "Diabetes is the strongest risk factor for adhesive capsulitis; frozen shoulder is more frequent, more severe, and more often bilateral in patients with diabetes, and poor glycemic control is associated with worse outcomes. Improving her HbA1c (currently 8.1 percent) supports recovery and reduces recurrence risk, including in the contralateral shoulder. Chronic opioids are inappropriate for this benign, self-limited condition. Complete activity avoidance promotes further capsular contracture and stiffness, the opposite of the needed mobilization. Serial MRI adds cost without changing management, as the diagnosis is clinical and imaging does not guide routine therapy. Addressing the underlying metabolic driver is the highest-yield additional step.",
      "reasoning": ""
     }
    ],
    "diagnosis": "Adhesive capsulitis (frozen shoulder)",
    "pearls": [
     "Adhesive capsulitis causes loss of BOTH active and passive shoulder motion, with external rotation most restricted, distinguishing it from rotator cuff tendinopathy (preserved passive motion).",
-    "Diabetes mellitus and thyroid disease are major risk factors; frozen shoulder in diabetics is more severe and often bilateral.",
+    "Diabetes mellitus and thyroid disease are major risk factors; frozen shoulder in patients with diabetes is more severe and often bilateral.",
     "The course is typically self-limited over months to years through freezing, frozen, and thawing phases.",
     "Treatment is analgesia plus physical therapy for range of motion; intra-articular steroid helps, and refractory cases may need manipulation or capsular release."
    ],
@@ -5968,7 +5968,7 @@
       "Diabetic peripheral neuropathy"
      ],
      "answer": 1,
-     "explanation": "Lumbar spinal stenosis with neurogenic claudication is most likely: an older patient with bilateral buttock/leg pain provoked by walking and standing, relieved by sitting and forward flexion (the classic shopping-cart sign), with normal pulses and a flexed antalgic posture. Peripheral arterial disease is excluded by 2+ symmetric distal pulses, warm well-perfused feet, and posture-dependent rather than effort-only symptoms. Disc herniation with radiculopathy causes dermatomal pain worse with sitting and a positive straight-leg raise, the opposite of this posture pattern. Diabetic neuropathy causes constant distal stocking sensory loss unrelated to walking or posture and he is not described as diabetic. The posture-dependent, pulse-preserved pattern defines spinal stenosis.",
+     "explanation": "Lumbar spinal stenosis with neurogenic claudication is most likely: an older patient with bilateral buttock/leg pain provoked by walking and standing, relieved by sitting and forward flexion (the classic shopping-cart sign), with normal pulses and a flexed antalgic posture. Peripheral arterial disease is excluded by 2+ symmetric distal pulses, warm well-perfused feet, and posture-dependent rather than effort-only symptoms. Disc herniation with radiculopathy causes dermatomal pain worse with sitting and a positive straight-leg raise, the opposite of this posture pattern. Diabetic neuropathy causes constant distal stocking sensory loss unrelated to walking or posture and he is not described as having diabetes. The posture-dependent, pulse-preserved pattern defines spinal stenosis.",
      "reasoning": ""
     },
     {
@@ -7479,7 +7479,7 @@
      "question": "Which factor in this patient most supports a lower threshold for admission and IV antibiotics rather than outpatient oral therapy?",
      "options": [
       "His occupation as a plumber",
-      "Systemic signs (fever 38.3 °C, tachycardia) with spreading cellulitis in a diabetic",
+      "Systemic signs (fever 38.3 °C, tachycardia) with spreading cellulitis in a patient with diabetes",
       "Preserved elbow range of motion",
       "Absence of crystals on aspirate"
      ],
@@ -8301,7 +8301,7 @@
     {
      "type": "question",
      "label": "INITIAL APPROACH",
-     "question": "A diabetic with dense peripheral neuropathy develops a warm, swollen, deformed but minimally painful foot with intact skin. Which diagnosis best fits?",
+     "question": "A patient with diabetes and dense peripheral neuropathy develops a warm, swollen, deformed but minimally painful foot with intact skin. Which diagnosis best fits?",
      "options": [
       "Acute gouty arthritis of the midfoot",
       "Charcot (neuropathic) arthropathy",
@@ -8358,7 +8358,7 @@
    ],
    "diagnosis": "Charcot (neuropathic) arthropathy of the foot in diabetic peripheral neuropathy",
    "pearls": [
-    "Suspect Charcot foot in a diabetic with neuropathy who has a warm, swollen, deformed foot that is far less painful than it looks, with intact skin.",
+    "Suspect Charcot foot in a patient with diabetes and neuropathy who has a warm, swollen, deformed foot that is far less painful than it looks, with intact skin.",
     "A positive elevation/dependency test (erythema fades with leg elevation) helps distinguish Charcot from cellulitis or infection.",
     "Acute management centers on complete offloading and immobilization (total contact cast) until the inflammatory phase resolves.",
     "The rocker-bottom deformity predisposes to plantar ulcers; lifelong protective footwear and podiatric care prevent recurrence and amputation."

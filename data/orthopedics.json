@@ -242,7 +242,7 @@
    "setting": "clinic",
    "patient": "52-year-old woman",
    "chiefComplaint": "Numbness and tingling in the right hand, worst at night, for the past two months.",
-   "history": "A 52-year-old administrative assistant presents with two months of numbness and tingling in her right (dominant) hand that frequently wakes her at night. She describes the symptoms in the thumb, index, middle, and radial half of the ring finger. She often shakes her hand to relieve the sensation. Symptoms worsen with prolonged typing, driving, and holding a phone, and she has begun dropping objects and noticing clumsiness with buttons. There is no neck pain, shoulder pain, or arm pain radiating from the neck. She has no trauma history. Past medical history includes hypothyroidism on levothyroxine 100 mcg daily and obesity with a BMI of 33. She is not diabetic. She takes a multivitamin and has no allergies. She does extensive keyboard work, does not smoke, and drinks alcohol rarely. Family history is noncontributory. She is perimenopausal. She is concerned about permanent nerve damage and whether she will need surgery.",
+   "history": "A 52-year-old administrative assistant presents with two months of numbness and tingling in her right (dominant) hand that frequently wakes her at night. She describes the symptoms in the thumb, index, middle, and radial half of the ring finger. She often shakes her hand to relieve the sensation. Symptoms worsen with prolonged typing, driving, and holding a phone, and she has begun dropping objects and noticing clumsiness with buttons. There is no neck pain, shoulder pain, or arm pain radiating from the neck. She has no trauma history. Past medical history includes hypothyroidism on levothyroxine 100 mcg daily and obesity with a BMI of 33. She does not have diabetes. She takes a multivitamin and has no allergies. She does extensive keyboard work, does not smoke, and drinks alcohol rarely. Family history is noncontributory. She is perimenopausal. She is concerned about permanent nerve damage and whether she will need surgery.",
    "vitals": {
     "BP": "126/80 mmHg",
     "HR": "74 bpm",
@@ -1977,7 +1977,7 @@
    "title": "A Finger That Catches and Locks",
    "difficulty": "easy",
    "setting": "clinic",
-   "patient": "55-year-old diabetic woman",
+   "patient": "55-year-old woman with diabetes",
    "chiefComplaint": "Her ring finger catches when she bends it and sometimes locks in a bent position.",
    "history": "A 55-year-old woman with type 2 diabetes presents with several weeks of her right ring finger 'catching' when she makes a fist. The finger snaps or clicks as she straightens it, and twice it locked in flexion, requiring her to pull it straight with the other hand, which was painful. Symptoms are worst in the morning. She denies trauma, redness, fever, or numbness. PMH includes type 2 diabetes (HbA1c 8.2%) on metformin 1000 mg twice daily, and hypothyroidism on levothyroxine 75 mcg daily. She has no allergies. She works as a seamstress, involving repetitive gripping. She does not smoke and drinks rarely. Her mother had carpal tunnel syndrome. She is frustrated that the locking interferes with her sewing work and is worried she is developing arthritis. She reports no other joint swelling and no constitutional symptoms.",
    "vitals": {
@@ -2000,7 +2000,7 @@
       "Flexor tendon rupture"
      ],
      "answer": 1,
-     "explanation": "The catching, locking, and a tender nodule at the A1 pulley over the distal palmar crease are pathognomonic for trigger finger (stenosing flexor tenosynovitis), in which a thickened tendon/nodule cannot glide smoothly under the A1 pulley—especially common in diabetics. Dupuytren contracture produces painless palmar cords and fixed flexion without triggering. PIP osteoarthritis causes bony Bouchard nodes and joint-line tenderness, not a snapping tendon. Flexor tendon rupture causes loss of active flexion, the opposite of the locking-in-flexion seen here."
+     "explanation": "The catching, locking, and a tender nodule at the A1 pulley over the distal palmar crease are pathognomonic for trigger finger (stenosing flexor tenosynovitis), in which a thickened tendon/nodule cannot glide smoothly under the A1 pulley—especially common in patients with diabetes. Dupuytren contracture produces painless palmar cords and fixed flexion without triggering. PIP osteoarthritis causes bony Bouchard nodes and joint-line tenderness, not a snapping tendon. Flexor tendon rupture causes loss of active flexion, the opposite of the locking-in-flexion seen here."
     },
     {
      "type": "question",
@@ -2013,7 +2013,7 @@
       "Her occasional alcohol use"
      ],
      "answer": 1,
-     "explanation": "Diabetes mellitus is a well-established and strong risk factor for trigger finger; diabetics develop it more frequently, often in multiple digits, and respond less reliably to corticosteroid injection. Repetitive gripping and female sex are associated, but diabetes is the dominant modifiable medical risk factor here. Levothyroxine itself is not causative, though hypothyroidism is a minor association. Age in the 40s–60s is typical but is a demographic association rather than a strong independent driver. Alcohol use is not a recognized risk factor."
+     "explanation": "Diabetes mellitus is a well-established and strong risk factor for trigger finger; patients with diabetes develop it more frequently, often in multiple digits, and respond less reliably to corticosteroid injection. Repetitive gripping and female sex are associated, but diabetes is the dominant modifiable medical risk factor here. Levothyroxine itself is not causative, though hypothyroidism is a minor association. Age in the 40s–60s is typical but is a demographic association rather than a strong independent driver. Alcohol use is not a recognized risk factor."
     },
     {
      "type": "question",
@@ -2026,7 +2026,7 @@
       "Amputation of the affected digit"
      ],
      "answer": 1,
-     "explanation": "First-line treatment for symptomatic trigger finger is a corticosteroid injection into the flexor tendon sheath, often combined with activity modification, NSAIDs, and night splinting; this resolves symptoms in a majority of patients, though diabetics respond somewhat less reliably and may need repeat injection. Surgical A1 pulley release is effective but reserved for cases that fail one to two injections or that present with fixed locking. Antibiotics have no role absent infection. Amputation is never indicated for this benign, treatable condition."
+     "explanation": "First-line treatment for symptomatic trigger finger is a corticosteroid injection into the flexor tendon sheath, often combined with activity modification, NSAIDs, and night splinting; this resolves symptoms in a majority of patients, though patients with diabetes respond somewhat less reliably and may need repeat injection. Surgical A1 pulley release is effective but reserved for cases that fail one to two injections or that present with fixed locking. Antibiotics have no role absent infection. Amputation is never indicated for this benign, treatable condition."
     },
     {
      "type": "question",
@@ -2039,14 +2039,14 @@
       "MRI of the hand to exclude malignancy"
      ],
      "answer": 1,
-     "explanation": "When trigger finger persists or recurs despite one to two corticosteroid injections, surgical A1 pulley release is the appropriate definitive treatment, providing high success and durable relief. Repeated indefinite injections risk tendon and soft-tissue complications and diminishing returns, particularly in diabetics. Long-term systemic corticosteroids are inappropriate for a localized mechanical problem and would worsen glycemic control. MRI is unnecessary because the diagnosis is clinical and there is no clinical suspicion of a tumor; advanced imaging would only delay definitive care."
+     "explanation": "When trigger finger persists or recurs despite one to two corticosteroid injections, surgical A1 pulley release is the appropriate definitive treatment, providing high success and durable relief. Repeated indefinite injections risk tendon and soft-tissue complications and diminishing returns, particularly in patients with diabetes. Long-term systemic corticosteroids are inappropriate for a localized mechanical problem and would worsen glycemic control. MRI is unnecessary because the diagnosis is clinical and there is no clinical suspicion of a tumor; advanced imaging would only delay definitive care."
     }
    ],
    "diagnosis": "Trigger finger (stenosing flexor tenosynovitis)",
    "pearls": [
     "Trigger finger is caused by a mismatch between a thickened flexor tendon/nodule and the A1 pulley, producing catching and locking.",
     "A palpable tender nodule at the distal palmar crease that moves with the tendon is the key exam finding.",
-    "Diabetes is a strong risk factor; diabetics often have multiple digits involved and respond less reliably to injection.",
+    "Diabetes is a strong risk factor; patients with diabetes often have multiple digits involved and respond less reliably to injection.",
     "First-line treatment is corticosteroid injection into the tendon sheath; surgical A1 pulley release is used for refractory cases."
    ],
    "id": "orth-024"
@@ -2055,7 +2055,7 @@
    "title": "A Stiff Shoulder That Won't Loosen Up",
    "difficulty": "easy",
    "setting": "clinic",
-   "patient": "54-year-old diabetic woman",
+   "patient": "54-year-old woman with diabetes",
    "chiefComplaint": "Progressive left shoulder pain and stiffness making it hard to dress and reach behind her back.",
    "history": "A 54-year-old woman with type 2 diabetes presents with 5 months of left shoulder pain and progressive stiffness. It began as a deep ache without injury and has evolved so that she now cannot raise her arm overhead, fasten her bra, or reach into her back pocket. Pain was severe early on, including at night, but has plateaued while stiffness has worsened. She denies numbness, tingling, hand weakness, fevers, or weight loss. PMH includes type 2 diabetes (HbA1c 7.9%) on metformin 1000 mg twice daily and empagliflozin 10 mg daily, plus hypothyroidism on levothyroxine 100 mcg daily. She has no allergies. She is a right-handed office administrator, does not smoke, and drinks rarely. Her sister also had a 'frozen shoulder.' She is concerned that the stiffness is permanent and worried she has a torn rotator cuff that needs surgery. She has tried ibuprofen with limited relief.",
    "vitals": {
@@ -2091,7 +2091,7 @@
       "Right-hand dominance"
      ],
      "answer": 1,
-     "explanation": "Diabetes mellitus is the strongest medical risk factor for adhesive capsulitis; diabetics develop it more often, sometimes bilaterally, and may have a more protracted course. Thyroid disease is also associated, but diabetes is the dominant risk here. Hypertension is not a recognized risk factor. SGLT2 inhibitors do not cause adhesive capsulitis. Hand dominance does not determine which shoulder is affected. Recognizing the diabetes association helps anticipate a longer recovery and the need for optimized glycemic control."
+     "explanation": "Diabetes mellitus is the strongest medical risk factor for adhesive capsulitis; patients with diabetes develop it more often, sometimes bilaterally, and may have a more protracted course. Thyroid disease is also associated, but diabetes is the dominant risk here. Hypertension is not a recognized risk factor. SGLT2 inhibitors do not cause adhesive capsulitis. Hand dominance does not determine which shoulder is affected. Recognizing the diabetes association helps anticipate a longer recovery and the need for optimized glycemic control."
     },
     {
      "type": "question",
@@ -5002,7 +5002,7 @@
       "Plantar fasciitis"
      ],
      "answer": 0,
-     "explanation": "High-energy calcaneal fractures cause substantial swelling and are associated with foot compartment syndrome, which can lead to clawing of the toes and chronic disability if missed; serial neurovascular checks and a low threshold for compartment pressure measurement are essential. Septic arthritis is an infectious complication that develops over time and is not the immediate post-traumatic concern in a closed injury. Charcot neuroarthropathy is a chronic, neuropathy-driven process (e.g., in diabetics), not an acute traumatic complication. Plantar fasciitis is a chronic overuse condition unrelated to acute fracture management. Soft-tissue swelling also dictates timing of any operative fixation."
+     "explanation": "High-energy calcaneal fractures cause substantial swelling and are associated with foot compartment syndrome, which can lead to clawing of the toes and chronic disability if missed; serial neurovascular checks and a low threshold for compartment pressure measurement are essential. Septic arthritis is an infectious complication that develops over time and is not the immediate post-traumatic concern in a closed injury. Charcot neuroarthropathy is a chronic, neuropathy-driven process (e.g., in patients with diabetes), not an acute traumatic complication. Plantar fasciitis is a chronic overuse condition unrelated to acute fracture management. Soft-tissue swelling also dictates timing of any operative fixation."
     }
    ],
    "diagnosis": "Intra-articular calcaneal fracture (with associated L1 vertebral fracture)",
@@ -5573,14 +5573,14 @@
       "Trigger finger"
      ],
      "answer": 1,
-     "explanation": "An untreated felon raises closed-space pressure and can erode into the adjacent distal phalanx, causing osteomyelitis, or extend proximally to seed the flexor sheath, causing septic flexor tenosynovitis; both are serious and limb-threatening complications, especially in a diabetic patient. Carpal tunnel syndrome is a compressive neuropathy unrelated to fingertip infection. Dupuytren contracture is a noninfectious fibroproliferative fascial disease. Trigger finger is a stenosing tenosynovitis of mechanical origin, not an infectious complication of a felon. Timely incision, drainage, and appropriate antibiotics, with glucose optimization, prevent these sequelae."
+     "explanation": "An untreated felon raises closed-space pressure and can erode into the adjacent distal phalanx, causing osteomyelitis, or extend proximally to seed the flexor sheath, causing septic flexor tenosynovitis; both are serious and limb-threatening complications, especially in a patient with diabetes. Carpal tunnel syndrome is a compressive neuropathy unrelated to fingertip infection. Dupuytren contracture is a noninfectious fibroproliferative fascial disease. Trigger finger is a stenosing tenosynovitis of mechanical origin, not an infectious complication of a felon. Timely incision, drainage, and appropriate antibiotics, with glucose optimization, prevent these sequelae."
     }
    ],
    "diagnosis": "Felon (closed-space pulp space infection of the fingertip)",
    "pearls": [
     "A felon is a closed-space abscess of the distal finger pulp, distal to the DIP crease; pus is trapped by fibrous septa, causing a tense, throbbing, exquisitely tender fingertip.",
     "Treat with incision and drainage to decompress the septated pulp plus empiric anti-staphylococcal (often anti-MRSA) antibiotics; antibiotics alone are insufficient.",
-    "Untreated felons can progress to distal phalanx osteomyelitis or septic flexor tenosynovitis, particularly in diabetics.",
+    "Untreated felons can progress to distal phalanx osteomyelitis or septic flexor tenosynovitis, particularly in patients with diabetes.",
     "Distinguish from herpetic whitlow (vesicular, viral, do NOT incise) and from flexor tenosynovitis (Kanavel signs, proximal sheath involvement)."
    ],
    "id": "orth-067"
@@ -7438,10 +7438,10 @@
    "id": "orth-089"
   },
   {
-   "title": "A Hot, Swollen Foot in a Diabetic Man",
+   "title": "A Hot, Swollen Foot in a Man With Diabetes",
    "difficulty": "hard",
    "setting": "clinic",
-   "patient": "60-year-old diabetic man",
+   "patient": "60-year-old man with diabetes",
    "chiefComplaint": "Several weeks of a warm, swollen, increasingly deformed foot without much pain.",
    "history": "A 60-year-old man with long-standing poorly controlled type 2 diabetes presents with 3 weeks of a warm, red, swollen right foot. He noticed the swelling gradually and reports surprisingly little pain given how dramatic the foot looks—he attributes this to his known diabetic neuropathy. There was no clear injury, though he walks a lot for work. He was started on oral antibiotics elsewhere for presumed 'cellulitis,' with no improvement. He denies fever, chills, or drainage. PMH includes type 2 diabetes for 18 years (recent A1c 9.4%), peripheral neuropathy, hypertension, and chronic kidney disease stage 3. Medications include metformin, insulin glargine, lisinopril, and atorvastatin. NKDA. He is a retired delivery driver, former smoker (quit 5 years ago), and drinks rarely. Family history is notable for diabetes. Review of systems is negative for systemic infection symptoms. He reports the redness improves somewhat when he elevates the leg, and the foot has begun to look 'flatter' in the middle, with the arch collapsing.",
    "vitals": {
@@ -7456,7 +7456,7 @@
     {
      "type": "question",
      "label": "INITIAL APPROACH",
-     "question": "A warm, swollen, deforming foot with minimal pain in a neuropathic diabetic—out of proportion to systemic illness—most suggests which diagnosis?",
+     "question": "A warm, swollen, deforming foot with minimal pain in a patient with diabetes and neuropathy—out of proportion to systemic illness—most suggests which diagnosis?",
      "options": [
       "Cellulitis",
       "Charcot neuroarthropathy",
@@ -7526,7 +7526,7 @@
    ],
    "diagnosis": "Charcot neuroarthropathy of the foot",
    "pearls": [
-    "Acute Charcot presents as a warm, red, swollen, deforming foot with disproportionately mild pain in a neuropathic diabetic—commonly misdiagnosed as cellulitis.",
+    "Acute Charcot presents as a warm, red, swollen, deforming foot with disproportionately mild pain in a patient with diabetes and neuropathy—commonly misdiagnosed as cellulitis.",
     "A helpful bedside clue: Charcot erythema decreases with limb elevation, whereas cellulitis erythema persists.",
     "Treatment cornerstone is immediate offloading/immobilization (total-contact cast, non-weight-bearing) until the active phase consolidates.",
     "Untreated collapse causes rocker-bottom deformity with plantar ulceration, osteomyelitis, and amputation; long-term care needs custom footwear, foot surveillance, and glycemic control."
@@ -7534,10 +7534,10 @@
    "id": "orth-090"
   },
   {
-   "title": "Non-Healing Foot Ulcer in a Diabetic Man",
+   "title": "Non-Healing Foot Ulcer in a Man With Diabetes",
    "difficulty": "medium",
    "setting": "inpatient ward",
-   "patient": "64-year-old diabetic man",
+   "patient": "64-year-old man with diabetes",
    "chiefComplaint": "A non-healing ulcer on the bottom of his foot that has worsened over six weeks.",
    "history": "A 64-year-old man with type 2 diabetes (HbA1c 9.4% three weeks ago) is admitted for a plantar foot ulcer beneath the first metatarsal head that has been present for six weeks despite home dressing changes. Over the last few days the surrounding skin became red and the wound began draining yellow fluid with a foul odor. He denies fever or chills but notes he can no longer fit into his work boot. He has diabetic peripheral neuropathy and felt no pain from the ulcer until recently. PMH: type 2 diabetes for 14 years, hypertension, prior right great-toe amputation. Medications: metformin 1000 mg twice daily, insulin glargine 30 units nightly, lisinopril 20 mg daily, aspirin 81 mg daily. Allergies: none. Social: former smoker (30 pack-years, quit 5 years ago), lives alone, drinks alcohol rarely. He works as a warehouse supervisor and is on his feet much of the day. Family history: father had diabetes and coronary disease.",
    "vitals": {
@@ -7638,7 +7638,7 @@
    "title": "Rapidly Worsening Leg Pain and Swelling in the ICU",
    "difficulty": "hard",
    "setting": "ICU",
-   "patient": "55-year-old diabetic man",
+   "patient": "55-year-old man with diabetes",
    "chiefComplaint": "Severe, escalating left leg pain with fever after a minor skin scratch two days ago.",
    "history": "A 55-year-old man with type 2 diabetes presents to the emergency department with 36 hours of rapidly worsening left lower-leg pain and swelling, now admitted to the ICU. He recalls scratching his shin on a fence two days ago. The pain has become excruciating and 'out of proportion' to the modest skin changes, requiring escalating opioids with little relief. Over the last several hours he has felt feverish, lightheaded, and increasingly confused. PMH: type 2 diabetes (HbA1c 10.1%), obesity, hypertension, peripheral arterial disease. Medications: metformin, insulin, amlodipine. Allergies: none. Social: drinks alcohol heavily on weekends, does not smoke. He has not had recent surgery or IV drug use. Family history: noncontributory. On arrival he is tachycardic and hypotensive. The team is concerned that the clinical picture is evolving faster than typical cellulitis, and his analgesic requirement is striking relative to the visible findings.",
    "vitals": {
@@ -7653,7 +7653,7 @@
     {
      "type": "question",
      "label": "INITIAL APPROACH",
-     "question": "Pain out of proportion to exam, crepitus, hemorrhagic bullae, and skin anesthesia in a septic diabetic point most urgently to which diagnosis?",
+     "question": "Pain out of proportion to exam, crepitus, hemorrhagic bullae, and skin anesthesia in a septic patient with diabetes point most urgently to which diagnosis?",
      "options": [
       "Uncomplicated cellulitis",
       "Necrotizing fasciitis",

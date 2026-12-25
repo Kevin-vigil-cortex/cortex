@@ -1551,7 +1551,7 @@
             "Involvement of the inferior rectus causing an elevation deficit"
           ],
           "answer": 2,
-          "explanation": "Pupil sparing — a normal-sized, briskly reactive pupil despite weakness of the extraocular muscles supplied by the third nerve — is the hallmark that most reassures against a compressive aneurysm and favors an ischemic microvascular palsy, common in diabetics and hypertensives. The peripherally situated pupillary fibers keep their blood supply during microvascular infarction of the nerve's core, so the pupil stays normal. Pain is unhelpful for localization because both ischemic and aneurysmal palsies can be painful. Ptosis and deficits of adduction, elevation, and depression occur in third-nerve palsy of any cause and do not distinguish the two. The pupil rule is the high-yield discriminator: pupil-involving palsies demand emergent vascular imaging, whereas truly pupil-sparing complete palsies in vasculopaths can often be observed for spontaneous recovery."
+          "explanation": "Pupil sparing — a normal-sized, briskly reactive pupil despite weakness of the extraocular muscles supplied by the third nerve — is the hallmark that most reassures against a compressive aneurysm and favors an ischemic microvascular palsy, common in patients with diabetes or hypertension. The peripherally situated pupillary fibers keep their blood supply during microvascular infarction of the nerve's core, so the pupil stays normal. Pain is unhelpful for localization because both ischemic and aneurysmal palsies can be painful. Ptosis and deficits of adduction, elevation, and depression occur in third-nerve palsy of any cause and do not distinguish the two. The pupil rule is the high-yield discriminator: pupil-involving palsies demand emergent vascular imaging, whereas truly pupil-sparing complete palsies in vasculopaths can often be observed for spontaneous recovery."
         }
       ],
       "diagnosis": "Compressive oculomotor (CN III) palsy from a posterior communicating artery aneurysm",
@@ -5243,7 +5243,7 @@
             "Start empiric high-dose oral corticosteroids"
           ],
           "answer": 0,
-          "explanation": "Distal, symmetric, length-dependent sensory symptoms in a long-standing diabetic strongly suggest diabetic polyneuropathy, but guidelines recommend screening for common contributing or reversible causes (glycemic control, B12 deficiency, hypothyroidism, renal disease) before attributing it solely to diabetes. These labs are inexpensive, high-yield, and can change management. An MRI lumbar spine is wrong because the deficits are symmetric and length-dependent, not radicular, with no back pain or myelopathic signs. Sural nerve biopsy is invasive and reserved for atypical or suspected vasculitic neuropathies. Empiric corticosteroids treat inflammatory neuropathies such as CIDP and would worsen glycemic control without any indication here."
+          "explanation": "Distal, symmetric, length-dependent sensory symptoms in a patient with long-standing diabetes strongly suggest diabetic polyneuropathy, but guidelines recommend screening for common contributing or reversible causes (glycemic control, B12 deficiency, hypothyroidism, renal disease) before attributing it solely to diabetes. These labs are inexpensive, high-yield, and can change management. An MRI lumbar spine is wrong because the deficits are symmetric and length-dependent, not radicular, with no back pain or myelopathic signs. Sural nerve biopsy is invasive and reserved for atypical or suspected vasculitic neuropathies. Empiric corticosteroids treat inflammatory neuropathies such as CIDP and would worsen glycemic control without any indication here."
         },
         {
           "type": "result",
@@ -5261,7 +5261,7 @@
             "Lumbar spinal stenosis"
           ],
           "answer": 0,
-          "explanation": "A symmetric, length-dependent, predominantly sensory polyneuropathy in a poorly controlled diabetic of 11 years, with normal B12, TSH, and renal function, is classic diabetic distal symmetric polyneuropathy. B12 deficiency is excluded by the normal level (410 pg/mL). CIDP is a subacute or relapsing demyelinating neuropathy with prominent motor involvement, proximal and distal weakness, and patchy nerve conduction slowing or conduction block, none of which fit this slowly progressive sensory picture. Lumbar spinal stenosis causes positional neurogenic claudication and back pain, not a symmetric stocking-glove sensory loss with absent ankle reflexes."
+          "explanation": "A symmetric, length-dependent, predominantly sensory polyneuropathy in a patient with an 11-year history of diabetes, now poorly controlled, and normal B12, TSH, and renal function, is classic diabetic distal symmetric polyneuropathy. B12 deficiency is excluded by the normal level (410 pg/mL). CIDP is a subacute or relapsing demyelinating neuropathy with prominent motor involvement, proximal and distal weakness, and patchy nerve conduction slowing or conduction block, none of which fit this slowly progressive sensory picture. Lumbar spinal stenosis causes positional neurogenic claudication and back pain, not a symmetric stocking-glove sensory loss with absent ankle reflexes."
         },
         {
           "type": "question",
