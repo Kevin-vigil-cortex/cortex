@@ -1549,13 +1549,13 @@
      "id": "eth-bd-q4",
      "prompt": "A program had learned the EEG of 15 people. Half a year later it matched 77% of new EEG snippets to the right person. A company now deletes the names from its EEG files. What does this result mean for those files?",
      "choices": [
-      "Nobody can link these files to a person any more",
+      "The files are anonymous now, as long as nobody adds the names back",
       "Only the company can still link these files to a person",
       "Anybody who has these files can read the names from them",
       "Anybody with a second EEG of a person can look for a match"
      ],
      "correctIndex": 3,
-     "explanation": "By guessing the program would be right in 1 of 15 cases, about 7%. So the pattern works a little like a fingerprint. It contains no name, but it can link two recordings of the same person. The study used a cap with 32 electrodes and only 15 people. A small headband may give away less. Nobody can promise that it gives away nothing.",
+     "explanation": "By guessing the program would be right in 1 of 15 cases, about 7%. So the pattern works a little like a fingerprint. It contains no name, but anybody who has two recordings of the same person can link them, not only the company. Deleting the names does not change that. The study used a cap with 32 electrodes and only 15 people. A small headband may give away less. Nobody can promise that it gives away nothing.",
      "wrongAnswerHint": "A fingerprint has no name on it either. It gives someone away as soon as there is a second one to compare."
     },
     {
@@ -1693,15 +1693,15 @@
     },
     {
      "id": "eth-ai-q5",
-     "prompt": "A year after they got a brain stimulator, 6 of 27 patients noticed a change in their own personality. Of 23 caregivers, 10 noticed such a change in the patient. What follows for the next trial?",
+     "prompt": "A year after they got a brain stimulator, 6 of 27 patients noticed a change in their own personality. Their caregivers were asked as well, and 10 of 23 noticed such a change in the patient. What follows for the next trial?",
      "choices": [
       "Ask the patients, because it is their own personality",
-      "Ask the caregivers, because they noticed more of it",
-      "Ask both, and count only what both of them report",
-      "Ask both, because each group sees what the other misses"
+      "Ask the caregivers, because they noticed it more often",
+      "Ask both, because only what both report is certain",
+      "Ask both, because each group can see what the other misses"
      ],
      "correctIndex": 3,
-     "explanation": "6 of 27 is 22%, and 10 of 23 is 43%. Neither number is the true one. A person can miss a change in themselves, and a caregiver can misjudge one. When the answers differ, you have learned something, and you ask what each of them saw. Counting only what both report would throw that away.",
+     "explanation": "6 of 27 is 22%, and 10 of 23 is 43%. Neither number is the true one. A person can miss a change in themselves, and a caregiver can miss or misjudge one. When the answers differ, you have learned something, and you ask what each of them saw. A change that only one of them reports can be real, too. If you trust only what both report, you lose it.",
      "wrongAnswerHint": "Work out both shares first. Then ask whether one group has to be wrong."
     }
    ],
@@ -2626,15 +2626,15 @@
     },
     {
      "id": "np-mot-q3",
-     "prompt": "An implant in the motor cortex should steer a cursor for ten years. The recorded signals drift from week to week. Which plan deals with that?",
+     "prompt": "An implant in the motor cortex is meant to steer a cursor for ten years. The recorded signals drift from week to week. Which plan deals with that?",
      "choices": [
       "One long calibration at the start, with many more trials",
-      "Short recalibrations, or a decoder that adapts by itself",
+      "Short recalibrations, again and again through the years",
       "More electrodes, so that a few lost ones do not matter",
-      "A fixed decoder, with regular practice for the user"
+      "Regular practice, so that the user makes up for the drift"
      ],
      "correctIndex": 1,
-     "explanation": "The signals go on changing for as long as the implant is used, so the decoder has to follow them. A long first calibration fits the first week better, not the hundredth. More electrodes help, but their signals drift as well. And with practice a user can make up for a small steady error, but not for one that keeps growing.",
+     "explanation": "The signals go on changing for as long as the implant is used, so the decoder has to follow them. Short recalibrations do that, and so does a decoder that adapts by itself. A long first calibration fits the first week better, not the hundredth. More electrodes help, but their signals drift as well. And with practice a user can make up for a small steady error, but not for one that keeps growing.",
      "wrongAnswerHint": "The signals never stop changing, so look for the plan that changes with them."
     },
     {
@@ -3144,10 +3144,10 @@
    "quizQuestions": [
     {
      "id": "re-st-q1",
-     "prompt": "Someone wants to button his shirt again after a stroke. Which training fits best?",
+     "prompt": "Someone wants to button his shirt again after a stroke. He can move his fingers a little. Which training fits best?",
      "choices": [
       "Buttoning by himself, with large buttons at first",
-      "Squeezing a rubber ball by himself, harder every week",
+      "Squeezing a rubber ball, a little harder every week",
       "Buttoning in his mind, with videos that show how it goes",
       "Buttoning with a machine that moves his fingers for him"
      ],
@@ -3170,15 +3170,15 @@
     },
     {
      "id": "re-st-q3",
-     "prompt": "In a trial with 770 people, 669 took the main test after three months. The goal was reached by 103 of 232 after robot training, 118 of 234 after extra practice and 85 of 203 after usual care. How do you read that?",
+     "prompt": "In a trial with 770 people, 669 took the main test after three months. The goal was reached by 103 of 232 after robot training, 118 of 234 after extra practice and 85 of 203 after usual care. In groups of this size, a gap of up to 9 percentage points can be chance. How do you read the result?",
      "choices": [
       "Extra practice won, because 118 is the highest number",
-      "No winner yet, because chance could explain gaps this small",
+      "No winner, because none of the gaps is large enough",
       "Robots beat usual care, because 103 is more than 85",
-      "No winner at all, because the three methods work equally well"
+      "No winner, because the three methods work equally well"
      ],
      "correctIndex": 1,
-     "explanation": "The groups differ in size, so compare shares: 103 / 232 = 44%, 118 / 234 = 50%, 85 / 203 = 42%. Differences of this size can be chance. The trial could not show an advantage over usual care. That does not prove that all three are equal. It means that the new methods have not shown that they are better.",
+     "explanation": "The groups differ in size, so compare shares: 103 / 232 = 44%, 118 / 234 = 50%, 85 / 203 = 42%. Even the largest gap is below 9 percentage points, so it can be chance. The trial could not show an advantage over usual care. That does not prove that all three are equal. It means that the new methods have not shown that they are better.",
      "wrongAnswerHint": "The groups have different sizes. Turn the counts into shares first."
     },
     {
@@ -7925,18 +7925,18 @@
    "choices": [
     {
      "label": "Update every minute in small steps, and tell her",
-     "rationale": "Smaller steps may be gentler. But now the cursor changes under her hands 17 times in a session, and each time a message interrupts her. She never gets used to one decoder."
+     "rationale": "Smaller steps may be gentler. But now the cursor changes while she is steering it, 17 times in a session, and each time a message interrupts her. She never gets used to one decoder."
     },
     {
-     "label": "Switch the updates off for good, and tell her",
-     "rationale": "Signals drift from day to day, as you saw in the unit on drift. Without updates the decoder slowly gets worse, and she pays for the calm with more wrong clicks all day."
+     "label": "Switch the updates off, tell her, and refit once a year",
+     "rationale": "Signals drift from day to day, as you saw in the unit on drift. With one refit a year the decoder slowly gets worse, and she pays for the calm with more wrong clicks all day."
     },
     {
      "label": "Update in a pause, tell her, and offer an undo",
      "rationale": "No click goes wrong while the decoder changes, because she is not clicking. She knows that something is new, and she can go back if it feels worse."
     },
     {
-     "label": "Ask her to click slowly every five minutes",
+     "label": "Ask her to click slowly every five minutes, and tell her why",
      "rationale": "That hands the problem to her. She would have to watch the clock to make up for something the device could simply announce."
     }
    ],
@@ -31138,15 +31138,15 @@
     "id": "bci-path-29-robust-threshold-cp-1"
    },
    {
-    "prompt": "A team decodes cursor movements from crossings. Their line lies at 5 times the noise, and nearly every crossing is a real spike. A colleague suggests 3.5. What should they do?",
+    "prompt": "A team decodes cursor movements from threshold crossings. Their line lies at 5 times the noise, and nearly every crossing is a real spike. A colleague suggests 3.5 times. What should they do?",
     "choices": [
-     "Refuse, because more noise makes a decoder worse",
+     "Refuse, because more noise can only make a decoder worse",
      "Test it, because more spikes can be worth some noise",
-     "Go to 6 instead, because that lets in even less noise",
+     "Go to 6 instead, because less noise can be worth some spikes",
      "Agree, once the spikes on every channel are sorted"
     ],
     "correctIndex": 1,
-    "explanation": "A decoder adds up many channels, so it can live with some false alarms if it gets more real spikes in return. In two monkeys the best lines lay between 3 and 4.5 times the noise. Whether that holds for this person only a test can tell.",
+    "explanation": "A decoder adds up many channels, so it can live with some false alarms if it gets more real spikes in return. At 5 there is hardly any noise left to lose, so a line at 6 would mostly cost real spikes. In two monkeys the best lines lay between 3 and 4.5 times the noise. Whether that holds for this person only a test can tell. Nobody has to sort the spikes first, because a decoder does not need to know which cell fired.",
     "id": "bci-path-29-robust-threshold-cp-2"
    },
    {
@@ -31262,15 +31262,15 @@
     "id": "bci-path-06-feature-extraction-cp-3"
    },
    {
-    "prompt": "You compare two features of one channel over four windows. Feature 1 gives 3, 5, 8 and 4. Feature 2 gives 6.1, 9.9, 16.2 and 7.9. What do you conclude?",
+    "prompt": "You want to tell two states apart, rest and movement. You compare two features of one channel over four windows. Feature 1 gives 3, 5, 8 and 4. Feature 2 gives 6.1, 9.9, 16.2 and 7.9. What do you conclude?",
     "choices": [
      "Feature 2 separates the states better than feature 1",
-     "Feature 2 has less noise than feature 1",
-     "Both together separate two states twice as well",
+     "Feature 1 has less noise, because its values are whole numbers",
+     "Both together separate the states about twice as well",
      "Feature 2 mostly repeats feature 1 on another scale"
     ],
     "correctIndex": 3,
-    "explanation": "Feature 2 is about twice feature 1 in every window. If you know one you can nearly write down the other, so the pair is redundant. Larger numbers alone say nothing about how well a feature separates.",
+    "explanation": "Feature 2 is about twice feature 1 in every window. If you know one you can nearly write down the other, so the pair is redundant. Larger numbers alone say nothing about how well a feature separates, and whole numbers say nothing about its noise.",
     "id": "bci-path-06-feature-extraction-cp-4"
    }
   ],
@@ -32100,7 +32100,7 @@
     "id": "bci-path-12-brain-data-ethics-cp-2"
    },
    {
-    "prompt": "A woman has her speech BCI running and silently counts the pills in a box. What should the team expect in the decoder?",
+    "prompt": "A woman has her speech BCI running. It has no password. In her head she counts the pills in a box. What should the team expect in the decoder’s output?",
     "choices": [
      "Traces of the numbers, although she says nothing",
      "Nothing, because she says nothing aloud",
@@ -32108,7 +32108,7 @@
      "The numbers, but only after she gives a command"
     ],
     "correctIndex": 0,
-    "explanation": "In the study from 2025, silent counting left traces in two people, although nobody had asked them to use inner speech. Whole free thoughts did not come out. A team has to plan for such traces, for example with a password that has to be thought before decoding starts.",
+    "explanation": "In the study from 2025, silent counting left traces in two people, although nobody had asked them to use inner speech. No command was needed, because a decoder without a password listens all the time. Whole free thoughts did not come out. A team has to plan for such traces, for example with a password that has to be thought before decoding starts.",
     "id": "bci-path-12-brain-data-ethics-cp-3"
    },
    {
