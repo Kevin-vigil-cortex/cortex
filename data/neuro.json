@@ -304,7 +304,7 @@
     },
     {
      "id": "bci-cur-q2",
-     "prompt": "The spike counts of this moment say “speed 10”. The movement so far suggests “speed 6”. A Kalman filter has learned that single counts are unreliable. What does it put out?",
+     "prompt": "The newest spike counts say “speed 10”. The movement so far suggests “speed 6”. A Kalman filter has learned that single counts are unreliable. What does it put out?",
      "choices": [
       "Speed 10, the newest value",
       "Speed 8, exactly in the middle",
@@ -617,7 +617,7 @@
     },
     {
      "id": "cn-tr-q5",
-     "prompt": "At home a patient has bad afternoons. In the clinic the symptom does not show, and all checks are normal. What is the best next step?",
+     "prompt": "A patient with a brain stimulator has bad afternoons at home. In the clinic the symptom does not show, and all checks of the device are normal. What is the best next step?",
      "choices": [
       "A slightly higher amplitude for a trial week",
       "A diary of times, tablets and activities",
@@ -731,8 +731,8 @@
      "prompt": "You are looking for a biomarker for one woman’s adaptive Parkinson’s stimulator. Which signal would you build the loop on?",
      "choices": [
       "One that rises within seconds when her movements slow",
-      "One that is strong and clean on her good and bad days alike",
-      "One that matches her slowness well in a laboratory test of one day",
+      "One that is strong, clean and the same on her good and bad days",
+      "One that matches her slowness well and comes from the lab a day later",
       "One that rose with slowness in nine of ten other patients"
      ],
      "correctIndex": 0,
@@ -878,20 +878,20 @@
     },
     {
      "id": "cl-sz-q4",
-     "prompt": "Window A holds the values 0, 10, 0, 10, 0 µV. Window B holds 0, 5, 10, 5, 0 µV. Which one has the greater line length?",
+     "prompt": "The first window holds the values 0, 10, 0, 10, 0 µV, the second one 0, 5, 10, 5, 0 µV. Which one has the greater line length?",
      "choices": [
-      "B, with its smoother rise",
-      "A, with 40 µV against 20 µV",
+      "The second, with its smoother rise",
+      "The first, with 40 µV against 20 µV",
       "Neither, both add up to 20 µV",
       "Neither, both peak at 10 µV"
      ],
      "correctIndex": 1,
-     "explanation": "Add the steps, each without its sign. A: 10 + 10 + 10 + 10 = 40. B: 5 + 5 + 5 + 5 = 20. The values themselves add up to 20 in both windows, and both peak at 10. Line length sees what these two miss: how much the trace moves.",
+     "explanation": "Add the steps, each without its sign. In the first window: 10 + 10 + 10 + 10 = 40. In the second: 5 + 5 + 5 + 5 = 20. The values themselves add up to 20 in both windows, and both peak at 10. Line length sees what these two miss: how much the trace moves.",
      "wrongAnswerHint": "Go from sample to sample and add up the size of every step."
     },
     {
      "id": "cl-sz-q5",
-     "prompt": "In a study from 2011 a detector took 3.5 s with one window and 5 s with two windows in a row. What did the extra wait buy?",
+     "prompt": "In a study from 2011 a detector raised the alarm after 3.5 s when one window had to look like a seizure, and after 5 s when two windows in a row had to. What did the extra wait buy?",
      "choices": [
       "Fewer missed seizures, because two windows contain more signal",
       "Fewer missed seizures, because a weak start gets a second chance",
@@ -899,7 +899,7 @@
       "Fewer false alarms, because fewer of them fit into a day"
      ],
      "correctIndex": 2,
-     "explanation": "The false alarms fell from 2.7 to 0.6 a day, and the price was 1.5 s. A short disturbance fills one window and is gone before the second one ends. A seizure goes on. The extra 1.5 s is nothing in a whole day, so the alarms did not run out of time. Waiting never finds more seizures. It can even lose the shortest ones.",
+     "explanation": "The false alarms fell from 2.7 to 0.6 a day, and the price was 1.5 s. A short disturbance fills one window and is gone before the second one ends. A seizure goes on. The extra 1.5 s is nothing in a whole day, so a day still has room for just as many alarms. Waiting never finds more seizures. It can even lose the shortest ones.",
      "wrongAnswerHint": "Think of signals that last for one window and are gone in the next."
     }
    ],
@@ -1693,7 +1693,7 @@
     },
     {
      "id": "eth-ai-q5",
-     "prompt": "A year after they got a brain stimulator, 6 of 27 patients noticed a change in their personality. Of their caregivers, 10 of 23 did. What follows for the next trial?",
+     "prompt": "A year after they got a brain stimulator, 6 of 27 patients noticed a change in their own personality. Of 23 caregivers, 10 noticed such a change in the patient. What follows for the next trial?",
      "choices": [
       "Ask the patients, because it is their own personality",
       "Ask the caregivers, because they noticed more of it",
@@ -2600,7 +2600,7 @@
    "quizQuestions": [
     {
      "id": "np-mot-q1",
-     "prompt": "Two people steered a robot arm toward objects with signals from the cortex. With help from a camera that watched the objects, they moved more of them successfully. What did the robot take over?",
+     "prompt": "Two people used signals from their cortex to steer a robot arm toward objects. With help from a camera that watched the objects, they moved more of them successfully. What did the robot take over?",
      "choices": [
       "Lining up the hand for the grasp, close to the object",
       "Choosing which of the objects the person should pick up",
@@ -3152,8 +3152,8 @@
       "Buttoning with a machine that moves his fingers for him"
      ],
      "correctIndex": 0,
-     "explanation": "Practice changes what is practiced. Large buttons make the task possible, and then it gets harder step by step. Strength alone does not bring back the fine movements in the right order. Videos cannot take the place of doing it. And when the machine does the work, his own attempt is missing.",
-     "wrongAnswerHint": "Look for the training that contains the movement he wants to get back."
+     "explanation": "Practice changes what is practiced. Large buttons make the task possible, and then it gets harder step by step. Strength alone does not bring back the fine movements in the right order. Imagining it and watching videos cannot take the place of doing it. And when the machine does the work, his own attempt is missing.",
+     "wrongAnswerHint": "Look for the training in which he himself does the movement he wants to get back."
     },
     {
      "id": "re-st-q2",
@@ -5747,7 +5747,7 @@
      "rationale": "A good first check, because it takes a second. But the input to R stays on, just as strong, to the very end. Without L, R would climb to about 40 and stay there, because each group also excites itself."
     },
     {
-     "label": "L holds it down, harder the more L fires",
+     "label": "The more L fires, the harder it holds R down",
      "rationale": "The two groups inhibit each other. At first both are quiet, and the input lets both climb. L is slightly ahead, so it holds R back more than R holds L back. The lead grows until L outweighs the input of R, and the target of R drops to 0. Each group also excites itself, so L ends far above 22. It is no bug, and you can show it: cut the connection from L to R, and R stays up."
     },
     {
@@ -5860,7 +5860,7 @@
    "subjectId": "neuroimaging",
    "relatedTopicId": "nim-lesion-mapping",
    "topicToReviewNext": "nim-lesion-mapping",
-   "scenario": "You work on a stroke ward. A woman had a small stroke yesterday. She speaks fluently, but she can name only 4 of 20 objects on a picture test. The scan shows one small fresh lesion in the left thalamus, a relay station deep in the brain. The language areas of her cortex look undamaged. You write one sentence into her chart.",
+   "scenario": "You work on a stroke ward. A woman had a small stroke yesterday. She speaks fluently, but she can name only 4 of 20 objects on a picture test. The scan shows one small fresh lesion in the left thalamus, a relay station deep in the brain. The language areas of her cortex look undamaged. You write one sentence in her chart.",
    "signalDescription": "Naming: 4 of 20. Lesion: left thalamus, about 1 cm wide. Language cortex: no visible damage. Not done yet: blood flow to the cortex, EEG, a second naming test. The case is invented.",
    "decisionQuestion": "Which sentence do you write?",
    "choices": [
@@ -5874,7 +5874,7 @@
     },
     {
      "label": "“Object names may be stored in the thalamus, so test other words.”",
-     "rationale": "The lesion shows that naming suffers without this spot. That is a statement about need. Where names are stored is another question. A relay station can be needed without storing anything."
+     "rationale": "The lesion shows that naming suffers without this spot. That is a statement about need. Where names are stored is another question, and a test with other words would not answer it. A relay station can be needed without storing anything."
     },
     {
      "label": "“The lesion is too small to cause this, so repeat the test.”",
@@ -6219,7 +6219,7 @@
    "relatedTopicId": "eth-brain-data",
    "scenario": "Your company makes a headband for truck drivers. It measures brain waves at the forehead and beeps when the driver gets sleepy. 240 drivers wear one. Now an insurance company offers a lot of money for the scores. It wants to know who gets tired often.",
    "signalDescription": "You see one night of one driver: a drowsiness score from 0 to 100, one value every ten minutes for eight hours.",
-   "decisionQuestion": "Which of these answers is fair to the drivers?",
+   "decisionQuestion": "Which reply to the insurance company is fair to the drivers?",
    "choices": [
     {
      "label": "Yes, for all drivers, with random numbers instead of names",
@@ -7919,7 +7919,7 @@
    "title": "It Suddenly Feels Off",
    "subjectId": "bci",
    "relatedTopicId": "bci-loop",
-   "scenario": "Elena moves a cursor at home with an implanted BCI. The decoder updates itself every five minutes and does not tell her. She says: “It works fine, and then for half a minute it does something else. I start to think it is me.” You look at one session of 18 minutes.",
+   "scenario": "Elena moves a cursor at home with an implanted BCI. The decoder updates itself every five minutes and does not tell her. She says: “It works fine, and then for half a minute it does something else. I’m starting to think it’s me.” You look at one session of 18 minutes.",
    "signalDescription": "Each point counts the wrong clicks in 20 seconds. The decoder was updated at minutes 5, 10 and 15.",
    "decisionQuestion": "What do you change?",
    "choices": [
@@ -8578,7 +8578,7 @@
    "title": "Room for the Jump",
    "subjectId": "implants-materials",
    "relatedTopicId": "im-electrodes",
-   "scenario": "You prepare a wireless recorder with 96 channels for a woman who will cook with it, not sit in a lab chair. In the test she reaches for a pan, the trace jumps by 3 mV, and for a moment it runs flat. The radio link carries less than 4.5 MB per second. Your team wants every spike to be at least 20 steps deep, so that its shape can be compared later.",
+   "scenario": "You prepare a wireless recorder with 96 channels for a woman who will cook with it, not sit in a lab chair. In the test she reaches for a pan, the trace jumps by 3 mV, and for a moment it runs flat. The radio link carries at most 4.5 MB per second. Your team wants every spike to be at least 20 steps deep, so that its shape can be compared later.",
    "signalDescription": "Half a second of one channel, computed and not recorded: a slow wave, a jump when she moves, and three spikes. The dashed lines are the ends of the input range. The lower plot shows the spike of 70 µV from close up, with the steps of the converter.",
    "decisionQuestion": "The recorder now has 10 bits and a range of 2 mV. What do you change?",
    "choices": [
@@ -8925,7 +8925,7 @@
    "choices": [
     {
      "label": "Lower the factor from 5 to 2 and move the line closer",
-     "rationale": "While the neighbor fires, the program takes the noise for 24.3 µV instead of 8. Even at twice that, the line lies at -48.7 µV and catches only 6 of the 10 spikes. And when the neighbor is silent, the same factor lets 5 false alarms through."
+     "rationale": "While the neighbor fires, the program takes the noise for 24.3 µV instead of 8. Even at twice that, the line lies at about -49 µV and catches only 6 of the 10 spikes. And when the neighbor is silent, the same factor lets 5 false alarms through."
     },
     {
      "label": "Put the line at -30 µV on all 96 channels",
@@ -22720,11 +22720,11 @@
       "3, so click"
      ],
      "correctIndex": 0,
-     "explanation": "2 × 3 = 6, and -0.5 × 28 = -14. With the bias: 6 - 14 + 5 = -3. That is not above 0, so rest. You get 25 if you lose the minus sign of the second weight, -8 if you forget the bias, and 3 if you subtract the wrong way round.",
+     "explanation": "2 × 3 = 6, and -0.5 × 28 = -14. With the bias: 6 - 14 + 5 = -3. That is not above 0, so rest. You get 25 if you lose the minus sign of the second weight, -8 if you forget the bias, and 3 if you lose the minus sign of the result.",
      "id": "bci-path-07-simple-decoder-check-1"
     },
     {
-     "prompt": "On a quiet day 40 of 1,000 windows contain a real click. A decoder gets 95% of all windows right. What do you make of it?",
+     "prompt": "On a quiet day, 40 of 1,000 windows contain a real click. A decoder gets 95% of all windows right. What do you make of it?",
      "choices": [
       "Good, because it lies far above a chance level of 50%",
       "Good, because it must have found most of the 40 clicks",
@@ -24742,7 +24742,7 @@
    ],
    "checks": [
     {
-     "prompt": "Feature X has the weight 2 and a spread of 0.1. Feature Y has the weight 0.01 and a spread of 50. Which one drives the decisions?",
+     "prompt": "Feature X has a weight of 2 and a spread of 0.1. Feature Y has a weight of 0.01 and a spread of 50. Which one drives the decisions?",
      "choices": [
       "X, because its large weight makes up for the small spread",
       "Y, because its wide spread makes up for the small weight",
@@ -26550,7 +26550,7 @@
      "id": "bci-path-20-unit20-capstone-check-1"
     },
     {
-     "prompt": "The cursor goes to the side with more spikes, but only if the lead is larger than the margin of 1. The left electrode is dead, so its count is always 0. The person tries to go left, and the cell at the right electrode still fires 3 spikes, as it often does at rest. What happens?",
+     "prompt": "The cursor goes to the side with more spikes, but only if the difference is larger than the margin of 1. The left electrode is dead, so its count is always 0. The person tries to go left, and the cell at the right electrode still fires 3 spikes, as it often does at rest. What happens?",
      "choices": [
       "The cursor goes right, against the person’s will",
       "The cursor goes left, as the person wants",
@@ -28925,7 +28925,7 @@
      "id": "bci-path-29-robust-threshold-check-1"
     },
     {
-     "prompt": "The noise on a channel stays the same, but its cell now fires three times as often. The program uses the standard deviation of the whole trace. What happens to the line?",
+     "prompt": "The noise on a channel stays the same, but its cell now fires three times as often. The program sets its detection line from the standard deviation of the whole trace. What happens to the line?",
      "choices": [
       "It moves outward, and small spikes get lost",
       "It moves toward zero, and false alarms increase",
@@ -30391,15 +30391,15 @@
      "id": "bci-path-35-brain-to-sentence-check-1"
     },
     {
-     "prompt": "BCI A gets 12% of the words wrong with a vocabulary of 100 words. BCI B gets 15% wrong with 100,000 words. Which one would you rather have for everyday talk?",
+     "prompt": "One BCI gets 12% of the words wrong with a vocabulary of 100 words. Another gets 15% wrong with 100,000 words. Which one would you rather have for everyday talk?",
      "choices": [
-      "Probably A, because 12% is less than 15%",
+      "The first, because 12% is less than 15%",
       "Neither, because both of them make mistakes",
-      "A, because a short list of words is quicker to learn",
-      "B, because it knows nearly every word"
+      "The first, because a short list of words is quicker to learn",
+      "The second, because it knows nearly every word"
      ],
      "correctIndex": 3,
-     "explanation": "With 100 words, most of what you want to say is not on the list. And a word that is not on the list cannot come out right. The 12% only counts sentences made from those 100 words. B has the much harder task and is nearly as good.",
+     "explanation": "With 100 words, most of what you want to say is not on the list. And a word that is not on the list cannot come out right. The 12% only counts sentences made from those 100 words. The second BCI has the much harder task and is nearly as good.",
      "id": "bci-path-35-brain-to-sentence-check-2"
     }
    ],
@@ -31200,15 +31200,15 @@
     "id": "bci-path-30-spike-sorting-cp-2"
    },
    {
-    "prompt": "You recorded two groups for 20 minutes. Group A has 3,000 spikes, group B has 25. Neither of them has an interval shorter than 2 ms. For which group does that mean more?",
+    "prompt": "You recorded two groups for 20 minutes. One has 3,000 spikes, the other 25. Neither of them has an interval shorter than 2 ms. For which group does that mean more?",
     "choices": [
-     "For group A, because a mix would have shown up",
-     "For group B, because few spikes mean few mistakes",
+     "For the large group, because a mix would have shown up",
+     "For the small group, because few spikes mean few mistakes",
      "For both, because the count is 0 in both of them",
      "For neither, because the rule needs two electrodes"
     ],
     "correctIndex": 0,
-    "explanation": "If group A were half one cell and half another, you would expect 7 or 8 short intervals in 20 minutes. Finding none speaks for a clean group. In group B you would expect none either way, so its 0 tells you nothing.",
+    "explanation": "If the large group were half one cell and half another, you would expect 7 or 8 short intervals in 20 minutes. Finding none speaks for a clean group. In the small group you would expect none either way, so its 0 tells you nothing.",
     "id": "bci-path-30-spike-sorting-cp-3"
    },
    {
@@ -31376,7 +31376,7 @@
   ],
   "bci-path-09-decoder-drift": [
    {
-    "prompt": "A channel has the weight 0.4. Overnight its rate rises by 10 spikes per second in every window. What happens to the scores, and which bias repairs it?",
+    "prompt": "A channel has a weight of 0.4. Overnight its rate rises by 10 spikes per second in every window. What happens to the scores, and how should the bias change?",
     "choices": [
      "All scores rise by 10, so lower the bias by 10",
      "All scores rise by 25, so lower the bias by 25",
@@ -31762,15 +31762,15 @@
     "id": "bci-path-08-cursor-control-cp-3"
    },
    {
-    "prompt": "For one update the decoder fails and sends 0. System A reads the output as a velocity. System B reads it as a position, and 0 is the left edge of the screen. What do the two users see?",
+    "prompt": "For one update the decoder fails and sends 0. One cursor takes the output as a velocity. Another takes it as a position, and 0 is the left edge of the screen. What do the two users see?",
     "choices": [
-     "Both cursors jump to the left edge",
-     "Both cursors stop for one update",
-     "A rests for one update, B jumps to the edge",
-     "A jumps to the edge, B rests for one update"
+     "Both cursors jump to the left edge of the screen",
+     "Both cursors stay where they are for one update",
+     "The first cursor rests, and the second jumps to the edge",
+     "The first cursor jumps to the edge, and the second rests"
     ],
     "correctIndex": 2,
-    "explanation": "A velocity of 0 adds nothing, so cursor A stays where it is for one update. A position of 0 is a place, and cursor B goes there. One bad number costs A a small step and throws B across the screen.",
+    "explanation": "A velocity of 0 adds nothing, so the first cursor stays where it is for one update. A position of 0 is a place, and the second cursor goes there. One bad number costs the first user a small step and throws the second cursor across the screen.",
     "id": "bci-path-08-cursor-control-cp-4"
    }
   ],
@@ -31800,15 +31800,15 @@
     "id": "bci-path-16-latency-and-timing-cp-2"
    },
    {
-    "prompt": "On recorded data, decoder A makes fewer errors than decoder B. A uses windows of 250 ms, B windows of 40 ms. How do you decide which one the patient gets?",
+    "prompt": "On recorded data, a decoder with windows of 250 ms makes fewer errors than one with windows of 40 ms. How do you decide which one the patient gets?",
     "choices": [
      "Let the patient try both and compare",
-     "Take A, the one with fewer errors",
-     "Take B, the one with the shorter delay",
+     "Take the one with fewer errors",
+     "Take the one with the shorter delay",
      "Run both on more recordings and compare"
     ],
     "correctIndex": 0,
-    "explanation": "A recording does not react to the screen, so no recording can show what the delay of A costs. B is a good bet, but no more than that: with a very noisy signal, 40 ms may be too short. A test in use settles it.",
+    "explanation": "A recording does not react to the screen, so no recording can show what the delay of the long windows costs. The short windows are a good bet, but no more than that: with a very noisy signal, 40 ms may be too short. A test in use settles it.",
     "id": "bci-path-16-latency-and-timing-cp-3"
    },
    {
@@ -31964,9 +31964,9 @@
    {
     "prompt": "A device switches to “ask first” when the signal is weak. Now the signal hovers around the limit, and the device changes its mode every few seconds. What is the best repair?",
     "choices": [
-     "Leave “ask first” after one second of good signal",
+     "Go back to normal after one second of good signal",
      "Stay with “ask first” for the rest of the session",
-     "Leave “ask first” only after a longer good stretch",
+     "Go back to normal only after a longer good stretch",
      "Keep switching, and hide the mode from the user"
     ],
     "correctIndex": 2,
@@ -32050,15 +32050,15 @@
     "id": "bci-path-11-human-centered-ux-cp-2"
    },
    {
-    "prompt": "You test two versions in the order A, B, B, A. The person gets 12, 17, 18 and 15 right picks per minute. What do you conclude?",
+    "prompt": "You test an old and a new version in the order old, new, new, old. The person gets 12, 17, 18 and 15 right picks per minute. What do you conclude?",
     "choices": [
-     "B is better by 5, as the first two rounds show",
-     "B is better by 3, comparing the best rounds",
+     "The new one is better by 5, as the first two rounds show",
+     "The new one is better by 3, comparing the best rounds",
      "Nothing, because the person got better with practice",
-     "B is better by 4, and steady practice cancels out"
+     "The new one is better by 4, and steady practice cancels out"
     ],
     "correctIndex": 3,
-    "explanation": "A averages (12 + 15) / 2 = 13.5 and B averages (17 + 18) / 2 = 17.5. Steady practice lifts both averages by the same amount in this order. It is still one session, so repeat it on another day.",
+    "explanation": "The old version averages (12 + 15) / 2 = 13.5, the new one (17 + 18) / 2 = 17.5. Steady practice lifts both averages by the same amount in this order. It is still one session, so repeat it on another day.",
     "id": "bci-path-11-human-centered-ux-cp-3"
    },
    {
@@ -32105,14 +32105,14 @@
      "Traces of the numbers, although she says nothing",
      "Nothing, because she says nothing aloud",
      "The numbers, and also why she counts the pills",
-     "The numbers, once she has given the command"
+     "The numbers, but only after she gives a command"
     ],
     "correctIndex": 0,
     "explanation": "In the study from 2025, silent counting left traces in two people, although nobody had asked them to use inner speech. Whole free thoughts did not come out. A team has to plan for such traces, for example with a password that has to be thought before decoding starts.",
     "id": "bci-path-12-brain-data-ethics-cp-3"
    },
    {
-    "prompt": "A company that makes brain implants closes. Two years later the part that one man wears on the outside of his head breaks. What should have been settled before his operation?",
+    "prompt": "A company that makes brain implants closes. Two years later the part that one man wears on the outside of his head breaks. What should have been settled before his operation, so that he could get help now?",
     "choices": [
      "Who may read his stored recordings",
      "Who repairs it, and who pays for that",
@@ -32150,7 +32150,7 @@
     "id": "bci-path-19-data-and-regulatory-cp-2"
    },
    {
-    "prompt": "A BCI was approved with a simple weighted decoder that is refitted every morning. The team now wants to use a neural network that can also read inner speech. What is that?",
+    "prompt": "A BCI was approved with a simple weighted decoder that is refitted every morning. The team now wants to use a neural network that can also read inner speech. What does this count as?",
     "choices": [
      "A daily refit, so the usual morning check covers it",
      "A bug fix, so a test of the changed lines is enough",

@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "build": "d91cb2328fdc91e9f7a1",
+  "build": "ae472c5d435c2b9c01de",
   "packs": [
     {
       "id": "mcat",
@@ -111,8 +111,8 @@
         },
         {
           "url": "/data/academy-curriculum.json",
-          "bytes": 275725,
-          "sha256": "f06bba0319a344d98550902157e1001b877274cab6b980d87773cc59f1ad9950"
+          "bytes": 275729,
+          "sha256": "9cbdc33c21fd5bc1b53a4b8e51b437e34946f0754f498ff6d93214d38c6abf89"
         },
         {
           "url": "/data/index.json",
@@ -515,8 +515,8 @@
         },
         {
           "url": "/data/academy-curriculum.json",
-          "bytes": 275725,
-          "sha256": "f06bba0319a344d98550902157e1001b877274cab6b980d87773cc59f1ad9950"
+          "bytes": 275729,
+          "sha256": "9cbdc33c21fd5bc1b53a4b8e51b437e34946f0754f498ff6d93214d38c6abf89"
         },
         {
           "url": "/data/dat-cards-bio-cell.json",
@@ -974,8 +974,8 @@
         },
         {
           "url": "/data/academy-curriculum.json",
-          "bytes": 275725,
-          "sha256": "f06bba0319a344d98550902157e1001b877274cab6b980d87773cc59f1ad9950"
+          "bytes": 275729,
+          "sha256": "9cbdc33c21fd5bc1b53a4b8e51b437e34946f0754f498ff6d93214d38c6abf89"
         },
         {
           "url": "/data/index.json",
@@ -1203,8 +1203,8 @@
         },
         {
           "url": "/data/academy-curriculum.json",
-          "bytes": 275725,
-          "sha256": "f06bba0319a344d98550902157e1001b877274cab6b980d87773cc59f1ad9950"
+          "bytes": 275729,
+          "sha256": "9cbdc33c21fd5bc1b53a4b8e51b437e34946f0754f498ff6d93214d38c6abf89"
         },
         {
           "url": "/data/cardiology.json",
@@ -1637,8 +1637,8 @@
         },
         {
           "url": "/data/academy-curriculum.json",
-          "bytes": 275725,
-          "sha256": "f06bba0319a344d98550902157e1001b877274cab6b980d87773cc59f1ad9950"
+          "bytes": 275729,
+          "sha256": "9cbdc33c21fd5bc1b53a4b8e51b437e34946f0754f498ff6d93214d38c6abf89"
         },
         {
           "url": "/data/anatomy-foundations.json",
@@ -1861,8 +1861,8 @@
         },
         {
           "url": "/data/academy-curriculum.json",
-          "bytes": 275725,
-          "sha256": "f06bba0319a344d98550902157e1001b877274cab6b980d87773cc59f1ad9950"
+          "bytes": 275729,
+          "sha256": "9cbdc33c21fd5bc1b53a4b8e51b437e34946f0754f498ff6d93214d38c6abf89"
         },
         {
           "url": "/data/ecg-patterns.json",
@@ -2120,8 +2120,8 @@
         },
         {
           "url": "/data/academy-curriculum.json",
-          "bytes": 275725,
-          "sha256": "f06bba0319a344d98550902157e1001b877274cab6b980d87773cc59f1ad9950"
+          "bytes": 275729,
+          "sha256": "9cbdc33c21fd5bc1b53a4b8e51b437e34946f0754f498ff6d93214d38c6abf89"
         },
         {
           "url": "/data/index.json",
@@ -2155,8 +2155,8 @@
         },
         {
           "url": "/data/neuro.json",
-          "bytes": 1301885,
-          "sha256": "30b4f00bbd0a83fd39cca673cb1904daa9b59a68d49110966b577a97b0754e08"
+          "bytes": 1302507,
+          "sha256": "c98979f19d43bfb9c5abcc8ce8b5ddf45e9d24fe59ae5a9c279a69e0a38abca1"
         },
         {
           "url": "/index.html",
