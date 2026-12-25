@@ -554,6 +554,11 @@ test('a rewritten exercise is offered next to the saved code, and an untouched c
   assert.match(silent.find('#neuro-code-editor').value, /def fresh/);
   // After Reset the editor holds the starter, and the page has promised to keep the draft from before.
   const reset = untouched.saved();
+  for (const text of ['codeExample', 'solution']) {
+    reset.code[id].current.previousDraft = reset.code[id].current.content[text];
+    const plain = await opened(`/neuro?code=${id}`, { data: newer, saved: reset });
+    assert.equal(plain.find('[data-code-again]'), null, `${text} is not the student’s own`);
+  }
   reset.code[id].current.previousDraft = 'def mine():\n    return 1';
   const kept = await opened(`/neuro?code=${id}`, { data: newer, saved: reset });
   kept.find('[data-code-again]').click();
@@ -721,8 +726,8 @@ test('a checkpoint result from the time of six questions keeps its own total', a
     }
     return page.saved().checkpoints[id];
   };
-  // Three of ten is less than five of six, so the earlier result stays the best one.
-  let record = take(3);
+  // Seven of ten is less than five of six, so the earlier result stays the best one.
+  let record = take(7);
   assert.deepEqual([record.best, record.total, record.passedAt, record.attempts], [5, undefined, 5, 2]);
   page.find('#necpretake').click();
   record = take(10);

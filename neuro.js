@@ -3032,13 +3032,15 @@ function neuroCodeRestart(codeId) {
 }
 function renderNeuroCode(codeId, opts = {}) {
   if (!opts.mount && !opts.lesson && neuroCodeRewritten(codeId) && !StudyStorage.paused) {
-    const work = NEURO_PROG.code[codeId].current;
+    const work = NEURO_PROG.code[codeId].current,
+      starter = work.content.codeExample.trim();
+    // Reset and Load solution keep the draft from before. Only what the student wrote is worth an offer.
     if (
       !work.attempts.length &&
       !work.lastRun &&
       !work.manualTrace &&
-      work.previousDraft == null &&
-      work.draft === work.content.codeExample.trim()
+      work.draft === starter &&
+      ['', starter, work.content.solution?.trim()].includes((work.previousDraft || '').trim())
     )
       delete NEURO_PROG.code[codeId].current;
   }

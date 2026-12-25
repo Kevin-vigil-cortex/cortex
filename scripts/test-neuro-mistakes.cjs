@@ -208,6 +208,11 @@ const STOPS = [
   [RECORD, 'record = {"channel" = 7}', /colon stands between the key and its value/],
   [RECORD, 'record = {"channel": 7}\nprint(record[channel])', /needs quotation marks: "channel"/],
   [RECORD, 'print({channel: 7})', /needs quotation marks: "channel"/],
+  [
+    RECORD,
+    'def entry(record):\n    channel = record[channel]\n    return channel\nentry({"channel": 7})',
+    /needs quotation marks: "channel"/,
+  ],
   [RECORD, 'rate = spikes / 2', /does not know the name spikes at this point/],
   [RMS, 'print(math.sqrt(4))', /import math on the first line/],
   [RMS, 'print(sqrt(4))', /math\.sqrt here/],
@@ -332,11 +337,18 @@ test('a right line with or is not blamed for a slip somewhere else', () => {
   for (const line of [
     'size > 40 and (size == 60 or size < 300)',
     'not (size < 40 or size > 300)',
+    'not(size < 40 or size > 300)',
+    'size <= 40 or size >= 300',
     'i == 0 or size > 40',
+    '(i == 0) or (size > 40)',
+    'size > 40 or i == 0',
   ]) {
     const code = `def count(sizes):\n    n = 1\n    for i, size in enumerate(sizes):\n        if ${line}:\n            n += 1\n    return n`;
     assert.equal(call('neuroSilentSlip', code, BOTH.solution), '', line);
   }
+  const text =
+    'def count(sizes):\n    n = 1\n    if not sizes:\n        raise ValueError("empty or missing")\n    return n';
+  assert.equal(call('neuroSilentSlip', text, BOTH.solution), '', 'the word or in a text');
 });
 
 test('a right solution that prints a lot still passes, and its result fits into one run', async () => {

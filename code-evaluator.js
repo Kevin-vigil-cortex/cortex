@@ -223,6 +223,15 @@ const NEURO_PY_PLAIN = [
     /^NameError: name '([^']+)' is not defined/,
     'Python does not know the name $1 at this point. Check the spelling, capital letters included, and give it a value on an earlier line.',
   ],
+  // spikes = record[spikes]: the key has the name of the value that gets it.
+  [
+    /^UnboundLocalError: .*variable '([^']+)'/,
+    '$1 is meant as text here, so it needs quotation marks: "$1".',
+    (line, [, name], model) =>
+      /^\w+$/.test(name) &&
+      new RegExp(`(["'])${name}\\1`).test(model) &&
+      new RegExp(`\\[\\s*${name}\\s*\\]`).test(line),
+  ],
   // rms = rms(samples): the value takes the name of the student's own function.
   [
     /^UnboundLocalError: .*variable '([^']+)'/,
@@ -539,11 +548,16 @@ function neuroSilentSlip(code, model) {
     return `Line ${row.line}: between two comparisons write and. The sign & does something else with single numbers.`;
   if (!model.includes('//') && (row = first(({ text }) => text.includes('//'))))
     return `Line ${row.line}: // rounds down to a whole number. / keeps the decimals.`;
-  // Beside and, behind not, or for the first entry (i == 0 or …), or is usually right.
+  // Only the model's own line with and turned into or counts: the same signs and numbers in the same order.
+  // Any other or can be right, such as a reversed test or i == 0 or ….
+  const signs = text => (text.match(/\bnot\b|\band\b|==|[<>!]|\b\d+\b/g) || []).join(' '),
+    test = /^(?:if|elif|while|return)\b/,
+    both = ours.filter(({ text }) => test.test(text) && /\band\b/.test(text)).map(({ text }) => signs(text));
   if (
     !/\bor\b/.test(model) &&
-    /\band\b/.test(model) &&
-    (row = first(({ text }) => /\bor\b/.test(text) && !/\band\b|\bnot \(|\b0 or\b/.test(text)))
+    (row = first(
+      ({ text }) => test.test(text) && /\bor\b/.test(text) && both.includes(signs(text.replace(/\bor\b/, 'and')))
+    ))
   )
     return `Line ${row.line}: with or it is enough that one of the two is true. If both have to be true, write and.`;
   if ((row = first(({ text }) => /\*\*\s*1\s*\/\s*2\b/.test(text))))
