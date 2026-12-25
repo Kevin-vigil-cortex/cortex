@@ -2508,7 +2508,7 @@
     "Temp": "36.9 °C",
     "SpO2": "99% RA"
    },
-   "exam": "Alert, obese woman in no distress. Otoscopy: both tympanic membranes are normal with no retrotympanic mass, fluid, or pulsation behind the drum. There is no tenderness over the mastoid. A soft bruit is audible on auscultation over the right temporal region and posterior to the ear; it diminishes with light compression of the right internal jugular vein. Tuning fork (Weber/Rinne) is symmetric with no conductive or sensorineural loss. Cranial nerves are intact. Dilated fundoscopy reveals bilateral blurring of the optic disc margins. No focal motor or sensory deficit. Neck supple, no thyromegaly.",
+   "exam": "Alert woman with obesity, in no distress. Otoscopy: both tympanic membranes are normal with no retrotympanic mass, fluid, or pulsation behind the drum. There is no tenderness over the mastoid. A soft bruit is audible on auscultation over the right temporal region and posterior to the ear; it diminishes with light compression of the right internal jugular vein. Tuning fork (Weber/Rinne) is symmetric with no conductive or sensorineural loss. Cranial nerves are intact. Dilated fundoscopy reveals bilateral blurring of the optic disc margins. No focal motor or sensory deficit. Neck supple, no thyromegaly.",
    "stages": [
     {
      "type": "question",
@@ -2534,7 +2534,7 @@
       "Vestibular migraine — start a triptan and reassure"
      ],
      "answer": 1,
-     "explanation": "An obese woman of childbearing age on a tetracycline with headaches, transient visual obscurations, papilledema, and pulsatile tinnitus fits idiopathic intracranial hypertension (IIH). The correct sequence is neuroimaging with venography to exclude a mass or venous sinus thrombosis, then lumbar puncture documenting elevated opening pressure with normal CSF constituents. Glomus tympanicum would show a retrotympanic mass behind an intact drum, absent here. Carotid dissection usually presents with neck pain and Horner syndrome, and ultrasound alone is inadequate. Vestibular migraine does not cause papilledema or pulse-synchronous bruit; treating empirically would miss vision-threatening raised pressure."
+     "explanation": "A woman of childbearing age with obesity who takes a tetracycline and has headaches, transient visual obscurations, papilledema, and pulsatile tinnitus fits idiopathic intracranial hypertension (IIH). The correct sequence is neuroimaging with venography to exclude a mass or venous sinus thrombosis, then lumbar puncture documenting elevated opening pressure with normal CSF constituents. Glomus tympanicum would show a retrotympanic mass behind an intact drum, absent here. Carotid dissection usually presents with neck pain and Horner syndrome, and ultrasound alone is inadequate. Vestibular migraine does not cause papilledema or pulse-synchronous bruit; treating empirically would miss vision-threatening raised pressure."
     },
     {
      "type": "result",
@@ -2584,7 +2584,7 @@
    "diagnosis": "Pulsatile tinnitus due to idiopathic intracranial hypertension (IIH)",
    "pearls": [
     "Pulse-synchronous tinnitus with an auscultable bruit that changes with jugular compression is vascular until proven otherwise and warrants angiographic/venographic imaging.",
-    "IIH classically affects obese women of childbearing age; tetracyclines, vitamin A derivatives, and estrogen can precipitate it.",
+    "IIH classically affects women of childbearing age with obesity; tetracyclines, vitamin A derivatives, and estrogen can precipitate it.",
     "Diagnosis requires neuroimaging (with MRV to exclude sinus thrombosis) plus a lumbar puncture opening pressure >25 cm H2O with normal CSF.",
     "First-line therapy is weight loss plus acetazolamide; escalate to surgical CSF diversion or optic nerve sheath fenestration only for vision-threatening or refractory disease."
    ],
@@ -3183,7 +3183,7 @@
    "id": "ent-038"
   },
   {
-   "title": "Black Crusting in the Nose of a Critically Ill Diabetic",
+   "title": "Black Crusting in the Nose of a Critically Ill Man With Diabetes",
    "difficulty": "hard",
    "setting": "ICU",
    "patient": "58-year-old man",
@@ -4531,7 +4531,7 @@
     "Temp": "37.0 °C",
     "SpO2": "99% RA"
    },
-   "exam": "Well-appearing, obese woman. Anterior rhinoscopy: clear watery discharge from the right nasal cavity; mucosa pink and non-edematous, no purulence or polyps. The drip increases with Valsalva and when she leans her head forward. A drop placed on tissue paper produces a clear central area surrounded by a ring ('halo'/double-ring sign). No nasal crusting or septal lesion. Tympanic membranes normal. Cranial nerves intact; visual fields grossly full but optic discs show mild blurring of margins. No meningismus today. Remainder of head and neck exam unremarkable.",
+   "exam": "Well-appearing woman with obesity. Anterior rhinoscopy: clear watery discharge from the right nasal cavity; mucosa pink and non-edematous, no purulence or polyps. The drip increases with Valsalva and when she leans her head forward. A drop placed on tissue paper produces a clear central area surrounded by a ring ('halo'/double-ring sign). No nasal crusting or septal lesion. Tympanic membranes normal. Cranial nerves intact; visual fields grossly full but optic discs show mild blurring of margins. No meningismus today. Remainder of head and neck exam unremarkable.",
    "stages": [
     {
      "type": "question",
@@ -4591,8 +4591,8 @@
       "Obstructive sleep apnea alone"
      ],
      "answer": 0,
-     "explanation": "Spontaneous CSF leaks in an obese woman of childbearing age with headaches, transient visual obscurations, papilledema, and elevated opening pressure (28 cm H2O) strongly suggest idiopathic intracranial hypertension; chronically elevated CSF pressure erodes the skull base and drives spontaneous leaks and high recurrence after repair unless the pressure is controlled (weight loss, acetazolamide, sometimes CSF diversion). Normal pressure hydrocephalus presents with the gait/cognitive/incontinence triad and normal-to-low pressure in older patients. Allergic rhinitis is unrelated to skull-base erosion. OSA may coexist but does not directly cause CSF leaks. Recognizing and treating IIH is essential to durable repair.",
-     "hint": "Obese young woman, headaches, papilledema, opening pressure 28 — what raises CSF pressure?"
+     "explanation": "Spontaneous CSF leaks in a woman of childbearing age with obesity, headaches, transient visual obscurations, papilledema, and elevated opening pressure (28 cm H2O) strongly suggest idiopathic intracranial hypertension; chronically elevated CSF pressure erodes the skull base and drives spontaneous leaks and high recurrence after repair unless the pressure is controlled (weight loss, acetazolamide, sometimes CSF diversion). Normal pressure hydrocephalus presents with the gait/cognitive/incontinence triad and normal-to-low pressure in older patients. Allergic rhinitis is unrelated to skull-base erosion. OSA may coexist but does not directly cause CSF leaks. Recognizing and treating IIH is essential to durable repair.",
+     "hint": "Young woman with obesity, headaches, papilledema, opening pressure 28 — what raises CSF pressure?"
     }
    ],
    "diagnosis": "Spontaneous CSF rhinorrhea from a cribriform plate defect (meningoencephalocele) associated with idiopathic intracranial hypertension",
@@ -4600,7 +4600,7 @@
     "Unilateral clear positional rhinorrhea with a salty taste and a halo/double-ring sign on tissue should prompt evaluation for a CSF leak.",
     "Beta-2 transferrin is the highly specific confirmatory test; bedside glucose testing is unreliable.",
     "High-resolution CT plus CT/MR cisternography localizes the skull-base defect for endoscopic repair.",
-    "Spontaneous leaks in obese women often reflect idiopathic intracranial hypertension; control the pressure to prevent recurrence."
+    "Spontaneous leaks in women with obesity often reflect idiopathic intracranial hypertension; control the pressure to prevent recurrence."
    ],
    "id": "ent-054"
   },
@@ -5301,7 +5301,7 @@
     "Temp": "36.9 °C",
     "SpO2": "96% RA"
    },
-   "exam": "Obese man (BMI 35 kg/m²) with a neck circumference of 44 cm. Oropharyngeal exam shows a crowded airway with a low-lying soft palate and a Mallampati class IV view; tonsils are small (1+). There is mild retrognathia and a large tongue base. Nasal passages are patent with mild septal deviation. Cardiopulmonary exam is unremarkable with regular rhythm and clear lungs; there is no jugular venous distension or peripheral edema. No focal neurologic deficits and normal mood on brief screen. No goiter or facial plethora.",
+   "exam": "Man with obesity (BMI 35 kg/m²) and a neck circumference of 44 cm. Oropharyngeal exam shows a crowded airway with a low-lying soft palate and a Mallampati class IV view; tonsils are small (1+). There is mild retrognathia and a large tongue base. Nasal passages are patent with mild septal deviation. Cardiopulmonary exam is unremarkable with regular rhythm and clear lungs; there is no jugular venous distension or peripheral edema. No focal neurologic deficits and normal mood on brief screen. No goiter or facial plethora.",
    "stages": [
     {
      "type": "question",

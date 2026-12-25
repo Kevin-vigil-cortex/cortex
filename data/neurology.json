@@ -1422,7 +1422,7 @@
             "Give intravenous lorazepam for presumed alcohol withdrawal first"
           ],
           "answer": 1,
-          "explanation": "This is a thiamine-deficient alcoholic with the classic triad pointing to Wernicke encephalopathy, and the cardinal rule is to give thiamine before or together with any glucose. Administering dextrose to a thiamine-depleted patient consumes the last available thiamine as a cofactor for glucose metabolism and can precipitate or worsen Wernicke encephalopathy. Thiamine is given parenterally in high doses. Giving dextrose first and thiamine afterward inverts the safe sequence and risks harm. A head CT may follow to exclude other causes but must not delay immediate thiamine in a patient with this syndrome. Lorazepam treats withdrawal and may be needed later, but it neither addresses the thiamine deficiency nor explains the ophthalmoplegia and ataxia, and it could deepen his obtundation."
+          "explanation": "This is a thiamine-deficient patient with alcohol use disorder and the classic triad pointing to Wernicke encephalopathy, and the cardinal rule is to give thiamine before or together with any glucose. Administering dextrose to a thiamine-depleted patient consumes the last available thiamine as a cofactor for glucose metabolism and can precipitate or worsen Wernicke encephalopathy. Thiamine is given parenterally in high doses. Giving dextrose first and thiamine afterward inverts the safe sequence and risks harm. A head CT may follow to exclude other causes but must not delay immediate thiamine in a patient with this syndrome. Lorazepam treats withdrawal and may be needed later, but it neither addresses the thiamine deficiency nor explains the ophthalmoplegia and ataxia, and it could deepen his obtundation."
         },
         {
           "type": "result",
@@ -1441,7 +1441,7 @@
             "Bacterial meningitis"
           ],
           "answer": 2,
-          "explanation": "The triad of encephalopathy (inattention, disorientation, confabulation), ophthalmoplegia (bilateral lateral rectus weakness with gaze-evoked nystagmus), and ataxia in a malnourished alcoholic is Wernicke encephalopathy, caused by thiamine (vitamin B1) deficiency. The MRI finding of symmetric signal change in the mammillary bodies and medial thalami is highly characteristic. Note that the full triad is present in only a minority of cases, so a low threshold to treat is essential. Hepatic encephalopathy causes confusion and asterixis but not ophthalmoplegia, and he has no asterixis. Pure alcohol intoxication does not produce a fixed bilateral abduction palsy or this MRI pattern. A single cerebellar stroke would not cause symmetric ocular and thalamic findings. Meningitis is unlikely without fever or meningismus."
+          "explanation": "The triad of encephalopathy (inattention, disorientation, confabulation), ophthalmoplegia (bilateral lateral rectus weakness with gaze-evoked nystagmus), and ataxia in a malnourished patient with alcohol use disorder is Wernicke encephalopathy, caused by thiamine (vitamin B1) deficiency. The MRI finding of symmetric signal change in the mammillary bodies and medial thalami is highly characteristic. Note that the full triad is present in only a minority of cases, so a low threshold to treat is essential. Hepatic encephalopathy causes confusion and asterixis but not ophthalmoplegia, and he has no asterixis. Pure alcohol intoxication does not produce a fixed bilateral abduction palsy or this MRI pattern. A single cerebellar stroke would not cause symmetric ocular and thalamic findings. Meningitis is unlikely without fever or meningismus."
         },
         {
           "type": "question",
@@ -1472,7 +1472,7 @@
       ],
       "diagnosis": "Wernicke encephalopathy",
       "pearls": [
-        "Wernicke triad = encephalopathy + ophthalmoplegia + ataxia, but the full triad appears in a minority — treat on suspicion in any malnourished or alcoholic patient.",
+        "Wernicke triad = encephalopathy + ophthalmoplegia + ataxia, but the full triad appears in a minority — treat on suspicion in any patient with malnutrition or alcohol use disorder.",
         "Always give thiamine before or with glucose; dextrose alone can precipitate Wernicke in a thiamine-deficient patient.",
         "Treat established Wernicke with high-dose IV thiamine and replete magnesium, an essential cofactor; oral dosing is inadequate acutely.",
         "Undertreated Wernicke progresses to irreversible Korsakoff amnesia with confabulation — damage centers on the mammillary bodies and medial thalami."
@@ -1668,7 +1668,7 @@
         {
           "type": "question",
           "label": "INITIAL APPROACH",
-          "question": "Given fever, focal spinal pain, and an evolving myelopathy in an injection drug user, what is the most appropriate immediate diagnostic step?",
+          "question": "Given fever, focal spinal pain, and an evolving myelopathy in a patient who injects drugs, what is the most appropriate immediate diagnostic step?",
           "options": [
             "Plain radiographs of the thoracolumbar spine",
             "Lumbar puncture for cerebrospinal fluid analysis",
@@ -1677,7 +1677,7 @@
             "Electromyography and nerve conduction studies"
           ],
           "answer": 2,
-          "explanation": "Fever, focal spinal tenderness, and a progressive myelopathy with a sensory level and bladder involvement in an injection drug user is a spinal epidural abscess until excluded, and emergent MRI of the entire spine with and without gadolinium is the diagnostic test of choice — it defines the abscess, the extent of cord compression, and skip lesions that occur in up to 15% of cases, which is why the whole spine is imaged. Plain films are insensitive early and cannot show the epidural collection or cord. Lumbar puncture is contraindicated because the needle may traverse and seed the abscess and provides little that changes acute management. CT of the abdomen and pelvis does not evaluate the cord. Electrodiagnostics are far too slow for a time-critical compressive emergency and add nothing acutely."
+          "explanation": "Fever, focal spinal tenderness, and a progressive myelopathy with a sensory level and bladder involvement in a patient who injects drugs is a spinal epidural abscess until excluded, and emergent MRI of the entire spine with and without gadolinium is the diagnostic test of choice — it defines the abscess, the extent of cord compression, and skip lesions that occur in up to 15% of cases, which is why the whole spine is imaged. Plain films are insensitive early and cannot show the epidural collection or cord. Lumbar puncture is contraindicated because the needle may traverse and seed the abscess and provides little that changes acute management. CT of the abdomen and pelvis does not evaluate the cord. Electrodiagnostics are far too slow for a time-critical compressive emergency and add nothing acutely."
         },
         {
           "type": "result",
@@ -1710,7 +1710,7 @@
             "Oral antibiotics and outpatient spine follow-up"
           ],
           "answer": 1,
-          "explanation": "A spinal epidural abscess with cord compression and a progressing neurologic deficit is a surgical emergency: emergent decompression and drainage combined with empiric intravenous antibiotics gives the best chance of neurologic recovery, and the speed of surgery is the strongest determinant of outcome — deficits that persist beyond 24–48 hours often become permanent. Empiric coverage must include MRSA (vancomycin) plus a gram-negative agent because Staphylococcus aureus, frequently methicillin-resistant in injection drug users, is the leading pathogen. Antibiotics alone may suffice only for select patients without compression or deficit, not this one. Steroids and plasma exchange treat inflammatory myelitis, not pyogenic abscess, and would worsen infection. Aspiration alone is inadequate for cord compression, and withholding antibiotics to await cultures dangerously delays therapy in a deteriorating, septic patient."
+          "explanation": "A spinal epidural abscess with cord compression and a progressing neurologic deficit is a surgical emergency: emergent decompression and drainage combined with empiric intravenous antibiotics gives the best chance of neurologic recovery, and the speed of surgery is the strongest determinant of outcome — deficits that persist beyond 24–48 hours often become permanent. Empiric coverage must include MRSA (vancomycin) plus a gram-negative agent because Staphylococcus aureus, frequently methicillin-resistant in people who inject drugs, is the leading pathogen. Antibiotics alone may suffice only for select patients without compression or deficit, not this one. Steroids and plasma exchange treat inflammatory myelitis, not pyogenic abscess, and would worsen infection. Aspiration alone is inadequate for cord compression, and withholding antibiotics to await cultures dangerously delays therapy in a deteriorating, septic patient."
         },
         {
           "type": "result",
@@ -1733,7 +1733,7 @@
       ],
       "diagnosis": "Spinal epidural abscess (with T8–T9 vertebral osteomyelitis)",
       "pearls": [
-        "The classic triad is fever, back pain, and neurologic deficit, but all three are present in a minority — keep a very low threshold in injection drug users and diabetics.",
+        "The classic triad is fever, back pain, and neurologic deficit, but all three are present in a minority — keep a very low threshold in people who inject drugs and people with diabetes.",
         "Emergent whole-spine MRI with contrast is the test of choice; skip lesions occur in up to 15%, and LP is contraindicated.",
         "Staphylococcus aureus (often MRSA) is the leading pathogen; empiric therapy must cover MRSA plus gram-negatives.",
         "Outcome hinges on speed — emergent surgical decompression plus prolonged IV antibiotics; deficits persisting beyond 24–48 hours often become permanent."
@@ -3225,7 +3225,7 @@
         "Temp": "36.9 °C",
         "SpO2": "98% RA"
       },
-      "exam": "Obese woman (BMI 38) in no acute distress. Visual acuity 20/20 right, 20/25 left. Fundoscopy: bilateral optic disc elevation with blurred margins and obscuration of vessels at the disc edge — papilledema. Enlarged blind spots on confrontation testing; color vision intact. Incomplete abduction of the left eye on far lateral gaze with horizontal diplopia at distance (partial left CN VI palsy); other eye movements full. Pupils equal and reactive, no afferent pupillary defect. Remaining cranial nerves intact. Motor, sensory, reflexes, coordination, and gait normal. No meningismus.",
+      "exam": "Woman with obesity (BMI 38), in no acute distress. Visual acuity 20/20 right, 20/25 left. Fundoscopy: bilateral optic disc elevation with blurred margins and obscuration of vessels at the disc edge — papilledema. Enlarged blind spots on confrontation testing; color vision intact. Incomplete abduction of the left eye on far lateral gaze with horizontal diplopia at distance (partial left CN VI palsy); other eye movements full. Pupils equal and reactive, no afferent pupillary defect. Remaining cranial nerves intact. Motor, sensory, reflexes, coordination, and gait normal. No meningismus.",
       "stages": [
         {
           "type": "question",
@@ -3256,7 +3256,7 @@
             "Chronic migraine with anxiety-related tinnitus"
           ],
           "answer": 1,
-          "explanation": "She fulfills the modified Dandy criteria: papilledema, an otherwise normal neurologic examination except for a sixth nerve palsy (a nonlocalizing 'false localizing' sign of raised pressure), elevated opening pressure ≥25 cm H2O with normal CSF composition, and neuroimaging excluding structural disease and venous thrombosis—idiopathic intracranial hypertension, in a typical demographic (obese woman of childbearing age) with recent weight gain and minocycline exposure as an aggravating factor. MRV specifically excluded venous sinus thrombosis; smooth bilateral transverse sinus narrowing is a common consequence of raised pressure rather than evidence of clot. Chronic meningitis would show CSF pleocytosis or elevated protein, both absent. Chronic migraine causes neither papilledema, elevated opening pressure, sixth nerve palsy, nor pulse-synchronous tinnitus—attributing objective papilledema to migraine would risk her vision."
+          "explanation": "She fulfills the modified Dandy criteria: papilledema, an otherwise normal neurologic examination except for a sixth nerve palsy (a nonlocalizing 'false localizing' sign of raised pressure), elevated opening pressure ≥25 cm H2O with normal CSF composition, and neuroimaging excluding structural disease and venous thrombosis—idiopathic intracranial hypertension, in a typical demographic (woman of childbearing age with obesity) with recent weight gain and minocycline exposure as an aggravating factor. MRV specifically excluded venous sinus thrombosis; smooth bilateral transverse sinus narrowing is a common consequence of raised pressure rather than evidence of clot. Chronic meningitis would show CSF pleocytosis or elevated protein, both absent. Chronic migraine causes neither papilledema, elevated opening pressure, sixth nerve palsy, nor pulse-synchronous tinnitus—attributing objective papilledema to migraine would risk her vision."
         },
         {
           "type": "question",
@@ -6446,7 +6446,7 @@
             "Brainstem glioma"
           ],
           "answer": 2,
-          "explanation": "Internuclear ophthalmoplegia in a young woman, especially when bilateral, is highly suggestive of multiple sclerosis; combined with prior optic neuritis, a prior sensory myelopathic episode, MRI lesions disseminated in space and time, and CSF-restricted oligoclonal bands, MS is the unifying diagnosis. Myasthenia gravis can mimic INO ('pseudo-INO') but features fatigable, fluctuating weakness, ptosis, and a normal MRI, with negative acetylcholine receptor antibodies here. Wernicke encephalopathy causes ophthalmoplegia with confusion and ataxia in malnourished/alcoholic patients, not this picture. A brainstem glioma would show an expansile mass, not multifocal demyelinating plaques with oligoclonal bands."
+          "explanation": "Internuclear ophthalmoplegia in a young woman, especially when bilateral, is highly suggestive of multiple sclerosis; combined with prior optic neuritis, a prior sensory myelopathic episode, MRI lesions disseminated in space and time, and CSF-restricted oligoclonal bands, MS is the unifying diagnosis. Myasthenia gravis can mimic INO ('pseudo-INO') but features fatigable, fluctuating weakness, ptosis, and a normal MRI, with negative acetylcholine receptor antibodies here. Wernicke encephalopathy causes ophthalmoplegia with confusion and ataxia in patients with malnutrition or alcohol use disorder, not this picture. A brainstem glioma would show an expansile mass, not multifocal demyelinating plaques with oligoclonal bands."
         },
         {
           "type": "question",
@@ -6944,7 +6944,7 @@
             "Wernicke encephalopathy"
           ],
           "answer": 2,
-          "explanation": "The combination of rapidly progressive dementia, startle myoclonus, and cerebellar/visual signs, with MRI showing cortical ribboning and basal ganglia restricted diffusion, is classic for sporadic Creutzfeldt-Jakob disease. Alzheimer disease progresses over years, not weeks, and lacks early myoclonus and DWI ribboning. Autoimmune limbic encephalitis is an important mimic that must be excluded with antibody panels, but it typically shows mesial temporal T2/FLAIR change and often responds to immunotherapy; the diffuse cortical and striatal DWI pattern here favors prion disease. Wernicke encephalopathy causes confusion, ophthalmoplegia, and ataxia in malnourished or alcoholic patients with mammillary body and periaqueductal signal, not this presentation. The fulminant course plus characteristic DWI changes point strongly to CJD, which RT-QuIC can confirm."
+          "explanation": "The combination of rapidly progressive dementia, startle myoclonus, and cerebellar/visual signs, with MRI showing cortical ribboning and basal ganglia restricted diffusion, is classic for sporadic Creutzfeldt-Jakob disease. Alzheimer disease progresses over years, not weeks, and lacks early myoclonus and DWI ribboning. Autoimmune limbic encephalitis is an important mimic that must be excluded with antibody panels, but it typically shows mesial temporal T2/FLAIR change and often responds to immunotherapy; the diffuse cortical and striatal DWI pattern here favors prion disease. Wernicke encephalopathy causes confusion, ophthalmoplegia, and ataxia in patients with malnutrition or alcohol use disorder, with mammillary body and periaqueductal signal, not this presentation. The fulminant course plus characteristic DWI changes point strongly to CJD, which RT-QuIC can confirm."
         },
         {
           "type": "question",

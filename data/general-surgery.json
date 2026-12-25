@@ -3496,7 +3496,7 @@
    "title": "A Growing Bulge Through an Old Surgical Scar",
    "difficulty": "medium",
    "setting": "clinic",
-   "patient": "59-year-old man (obese)",
+   "patient": "59-year-old man with obesity",
    "chiefComplaint": "Progressively enlarging bulge along his old abdominal incision over the past two years.",
    "history": "A 59-year-old man presents to the general surgery clinic for a midline abdominal bulge that has slowly enlarged over two years. He underwent an open exploratory laparotomy with sigmoid colectomy for a perforated diverticulitis four years ago, complicated by a postoperative wound infection that required prolonged packing. The bulge protrudes when he stands or strains and partially reduces when supine. He reports dull aching and dragging discomfort by the end of the day but denies acute severe pain, nausea, vomiting, obstipation, or skin changes overlying the bulge. PMH: type 2 diabetes (HbA1c 8.1%), hypertension, obstructive sleep apnea, and obesity (BMI 38 kg/m²). Medications: metformin 1000 mg twice daily, lisinopril 20 mg daily, atorvastatin 40 mg daily. Allergies: none. Social: former 30-pack-year smoker, quit 1 year ago; drinks alcohol occasionally; works a sedentary desk job. Family history: father with colon cancer at age 70. He is motivated to lose weight and wants a durable repair.",
    "vitals": {
@@ -3661,13 +3661,13 @@
      "label": "PEARL CHECK",
      "question": "Which patient profile is most characteristic of the classic 'little old lady' obturator hernia?",
      "options": [
-      "A young, obese man with a chronic cough",
+      "A young man with obesity and a chronic cough",
       "An emaciated, multiparous, elderly woman with recent weight loss",
       "A muscular young athlete with groin strain",
       "A middle-aged man with a longstanding reducible groin bulge"
      ],
      "answer": 1,
-     "explanation": "Obturator hernias classically occur in thin, elderly, multiparous women who have lost weight (loss of the protective obturator fat pad and a wider female pelvis predispose them)—hence the eponym 'little old lady's hernia.' Choice 1 (obese young man with cough) fits risk factors for inguinal hernia, not obturator. A young athlete with groin strain (choice 3) suggests musculotendinous injury or sports hernia. A middle-aged man with a chronic reducible groin bulge (choice 4) describes a typical inguinal hernia. Recognizing this demographic plus the Howship-Romberg sign is key to diagnosing this often-missed hernia early.",
+     "explanation": "Obturator hernias classically occur in thin, elderly, multiparous women who have lost weight (loss of the protective obturator fat pad and a wider female pelvis predispose them)—hence the eponym 'little old lady's hernia.' Choice 1 (young man with obesity and cough) fits risk factors for inguinal hernia, not obturator. A young athlete with groin strain (choice 3) suggests musculotendinous injury or sports hernia. A middle-aged man with a chronic reducible groin bulge (choice 4) describes a typical inguinal hernia. Recognizing this demographic plus the Howship-Romberg sign is key to diagnosing this often-missed hernia early.",
      "answer_explanations": null
     }
    ],
@@ -5048,7 +5048,7 @@
    "id": "gs-057"
   },
   {
-   "title": "Fever and Right Upper Quadrant Pain in a Diabetic",
+   "title": "Fever and Right Upper Quadrant Pain in a Man With Diabetes",
    "difficulty": "medium",
    "setting": "inpatient ward",
    "patient": "57-year-old man (diabetic)",
@@ -5121,7 +5121,7 @@
      "explanation": "Pyogenic abscesses usually have a source—biliary obstruction/infection or portal seeding from intra-abdominal disease (his recent diverticulitis). Monomicrobial Klebsiella pneumoniae liver abscess is associated with diabetes and, importantly, with occult colorectal cancer and metastatic complications (endophthalmitis), so colonoscopy/colorectal evaluation and tight glycemic control are warranted. Doing nothing risks recurrence and a missed cancer. Antifungal prophylaxis is irrelevant to a bacterial abscess. A thyroid ultrasound is unrelated to the hepatobiliary source of infection."
     }
    ],
-   "diagnosis": "Pyogenic liver abscess (Klebsiella pneumoniae) in a diabetic",
+   "diagnosis": "Pyogenic liver abscess (Klebsiella pneumoniae) in a patient with diabetes",
    "pearls": [
     "Pyogenic liver abscess presents with fever, RUQ pain, leukocytosis, and cholestatic LFTs; CT/US shows a rim-enhancing, often multiloculated collection.",
     "Treat with broad-spectrum IV antibiotics plus image-guided percutaneous drainage; reserve surgery for failed drainage or complications.",
@@ -6302,7 +6302,7 @@
    "setting": "clinic",
    "patient": "21-year-old man",
    "chiefComplaint": "A tender, swollen, draining lump just above the buttock crease for the past five days.",
-   "history": "A 21-year-old man presents with five days of progressively worsening pain and swelling at the top of his buttock cleft. He first noticed a firm, tender bump that enlarged daily; this morning it began spontaneously draining foul-smelling, blood-tinged pus, which transiently relieved the pressure but not the pain. He reports low-grade fevers and difficulty sitting through his college lectures. He recalls similar but milder episodes twice over the past year that resolved on their own. PMH is unremarkable. He takes no regular medications and used acetaminophen 500 mg today. No known drug allergies. Social history: full-time student, sedentary with long hours seated, drives for a rideshare service on weekends, and is a current smoker (half pack per day for three years). He is obese (BMI 32) and notes he is fairly hirsute. He denies diabetes, perianal pain with defecation, rectal bleeding, or weight loss. Family history is noncontributory. Review of systems is otherwise negative aside from the localized symptoms and mild malaise.",
+   "history": "A 21-year-old man presents with five days of progressively worsening pain and swelling at the top of his buttock cleft. He first noticed a firm, tender bump that enlarged daily; this morning it began spontaneously draining foul-smelling, blood-tinged pus, which transiently relieved the pressure but not the pain. He reports low-grade fevers and difficulty sitting through his college lectures. He recalls similar but milder episodes twice over the past year that resolved on their own. PMH is unremarkable. He takes no regular medications and used acetaminophen 500 mg today. No known drug allergies. Social history: full-time student, sedentary with long hours seated, drives for a rideshare service on weekends, and is a current smoker (half pack per day for three years). He has obesity (BMI 32) and notes he is fairly hirsute. He denies diabetes, perianal pain with defecation, rectal bleeding, or weight loss. Family history is noncontributory. Review of systems is otherwise negative aside from the localized symptoms and mild malaise.",
    "vitals": {
     "BP": "126/78 mmHg",
     "HR": "92 bpm",
@@ -7848,7 +7848,7 @@
       "Subxiphoid approach toward the left shoulder"
      ],
      "answer": 0,
-     "explanation": "Emergency needle decompression is performed at the 2nd intercostal space in the midclavicular line OR, per updated guidance with often-better chest-wall access, the 5th intercostal space at the anterior/mid-axillary line—always passing the needle just ABOVE the rib to avoid the neurovascular bundle that runs below each rib. Going through the stab wound is unreliable and may not reach the pleural space at the right spot. The 8th intercostal space midline risks subdiaphragmatic/visceral injury. The subxiphoid-toward-the-shoulder approach is the landmark for pericardiocentesis, not pleural decompression. The neurovascular bundle (intercostal vein, artery, and nerve) runs in the costal groove along the inferior margin of each rib, so the needle is always directed just over the top of the lower rib to avoid injuring these vessels and nerve. Adequate catheter length matters, since a standard short angiocatheter may not reach the pleural space in a muscular or obese adult."
+     "explanation": "Emergency needle decompression is performed at the 2nd intercostal space in the midclavicular line OR, per updated guidance with often-better chest-wall access, the 5th intercostal space at the anterior/mid-axillary line—always passing the needle just ABOVE the rib to avoid the neurovascular bundle that runs below each rib. Going through the stab wound is unreliable and may not reach the pleural space at the right spot. The 8th intercostal space midline risks subdiaphragmatic/visceral injury. The subxiphoid-toward-the-shoulder approach is the landmark for pericardiocentesis, not pleural decompression. The neurovascular bundle (intercostal vein, artery, and nerve) runs in the costal groove along the inferior margin of each rib, so the needle is always directed just over the top of the lower rib to avoid injuring these vessels and nerve. Adequate catheter length matters, since a standard short angiocatheter may not reach the pleural space in an adult who is muscular or has obesity."
     },
     {
      "type": "result",

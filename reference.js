@@ -428,7 +428,7 @@ async function loadRef() {
     ['pharm', 'micro', 'labs']
       .filter(key => !REF[key])
       .map(async key => {
-        const response = await fetch(`data/${key}.json${key === 'labs' ? '?v=3' : ''}`);
+        const response = await fetch(`data/${key}.json${key === 'labs' ? '?v=4' : ''}`);
         if (!response.ok) throw new Error(`${key} reference did not download`);
         const data = await response.json();
         if (
@@ -489,7 +489,7 @@ async function renderReference() {
   if (typeof stopTimer === 'function') stopTimer();
   if (typeof session !== 'undefined') session = null;
   const requestedUrl = location.pathname + location.search;
-  await AcademyLessons.load('reference', 'data/medicine-foundations.json?v=6');
+  await AcademyLessons.load('reference', 'data/medicine-foundations.json?v=7');
   if (
     StudyStorage.paused ||
     MED_VIEW !== requestedView ||

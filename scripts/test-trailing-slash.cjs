@@ -96,3 +96,39 @@ test('a section address with a trailing slash or extra segments is corrected bef
   assert.equal(visit('/nowhere/deep'), '/');
   assert.equal(visit('/#access_token=x'), '/#access_token=x', 'a sign-in return is left alone');
 });
+test('leaving a case that was opened from another page goes to the rotations at their own address', () => {
+  const app = fs.readFileSync('app.js', 'utf8'),
+    source = app.match(/\nfunction renderHome\(\) \{[\s\S]*?\n\}/)[0];
+  const leave = pathname => {
+    const calls = [];
+    new Function('location', 'navigateSection', 'ensureSection', 'stopTimer', `let session; ${source}\nrenderHome();`)(
+      { pathname },
+      key => calls.push('address ' + key),
+      key => (calls.push('rotations ' + key), { then: () => ({ catch() {} }) }),
+      () => {}
+    );
+    return calls;
+  };
+  assert.deepEqual(leave('/practice'), ['rotations practice']);
+  assert.deepEqual(leave('/practice/'), ['rotations practice']);
+  for (const other of ['/mcat', '/stats', '/', '/academy']) assert.deepEqual(leave(other), ['address practice']);
+});
+test('Back from an open case ends it, so its clock and Escape do not reach the next page', async () => {
+  const app = fs.readFileSync('app.js', 'utf8'),
+    source = app.match(/\nfunction initRouter\(\) \{[\s\S]*?\n\}/)[0];
+  const calls = [];
+  let back;
+  const openCase = new Function(
+    'window',
+    'stopTimer',
+    'routeFromUrl',
+    `let _routerReady = false, session = {}; ${source}\ninitRouter(); return () => session;`
+  )(
+    { addEventListener: (type, handler) => (back = handler) },
+    () => calls.push('clock stopped'),
+    async () => calls.push('next page')
+  );
+  await back();
+  assert.deepEqual(calls, ['clock stopped', 'next page']);
+  assert.equal(openCase(), null);
+});

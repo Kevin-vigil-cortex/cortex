@@ -335,6 +335,7 @@ test('archive failure preserves the completed resume and retry does not double-c
 test('a completed resume awaiting archival cannot be overwritten from the home screen', async () => {
   const h = harness();
   await h.home();
+  assert.equal(h.find('#rehearsal-short').disabled, false);
   h.start(['cars']);
   h.click('#rehearsal-nav');
   h.fail = key => key === 'cs-mcat-exam-reviews';
@@ -342,6 +343,7 @@ test('a completed resume awaiting archival cannot be overwritten from the home s
   const next = harness(h.snapshot());
   await next.home();
   assert.ok(next.find('#rehearsal-resume'));
+  assert.equal(next.find('#rehearsal-short').disabled, true, 'a short section would open the saved run instead');
   next.start(['chemPhys']);
   assert.equal(Core.unpack(JSON.parse(next.raw(RESUME))).queue[0].key, 'cars');
   next.run("startSim(['chemPhys'])");
@@ -541,4 +543,71 @@ test('ordinary passage reviews retain their saved wording when current bank cont
     assert.equal(h.run('cars.results.filter(r=>r.correct).length'), 6);
     h.close();
   }
+});
+test('a timed run goes on after Back returns to its page, with one interruption for the time away', async () => {
+  const h = harness();
+  await h.home();
+  h.start(['cars'], 'flexible');
+  h.advance(60000);
+  const see = hidden => {
+    Object.defineProperty(h.w.document, 'hidden', { configurable: true, value: hidden });
+    h.w.document.dispatchEvent(new h.w.Event('visibilitychange'));
+  };
+  h.w.dispatchEvent(Object.assign(new h.w.Event('pagehide'), { persisted: true }));
+  see(true);
+  const remaining = h.state()._remain;
+  assert.equal(h.timers.size, 0, 'the clock stands still while the page is out of sight');
+  h.advance(600000);
+  see(false);
+  assert.equal(h.state().deadline, h.clock + remaining);
+  assert.equal(h.timers.size, 1, 'the clock runs again');
+  h.click('[data-rehearsal-answer="1"]');
+  assert.equal(Core.unpack(JSON.parse(h.raw(RESUME))).answers['0:0'], 1);
+  assert.deepEqual(
+    h.state().timing.interruptions.map(stop => stop.reason),
+    ['hidden-tab']
+  );
+  h.close();
+  const closed = harness();
+  await closed.home();
+  closed.start(['cars'], 'flexible');
+  closed.advance(60000);
+  closed.w.dispatchEvent(Object.assign(new closed.w.Event('pagehide'), { persisted: false }));
+  assert.equal(closed.state().timing.interruptions[0].reason, 'page-closed');
+  closed.close();
+});
+test('a short timed section opens with the number of questions its row names', async () => {
+  const h = harness(),
+    source = fs.readFileSync('mcat.js', 'utf8');
+  h.run(source.slice(source.indexOf('function renderLegacySimHome()'), source.indexOf('function simPool')));
+  // The sets are drawn at random, so one lucky draw proves nothing.
+  for (let round = 0; round < 12; round++)
+    for (let row = 0; row < 4; row++) {
+      h.run("clearResume('sim'); sim = null; renderLegacySimHome()");
+      const button = h.w.document.querySelectorAll('#secs .bp-cat')[row],
+        named = Number.parseInt(button.querySelector('.bp-cat-stat').textContent);
+      button.click();
+      assert.equal(h.state().queue[0].items.length, named);
+      h.run('clearInterval(simTimerId)');
+    }
+  h.close();
+});
+test('“Make this my focus” answers in place, whether or not the lesson is finished', () => {
+  const h = harness(new Map(), START, '/mcat?view=course&unit=protein-structure');
+  h.run(
+    `courseData = ${fs.readFileSync('data/mcat-course.json', 'utf8')}; MCAT.cards = []; var v2Data = {}, repairData = {};`
+  );
+  for (const finished of [false, true]) {
+    h.run(
+      `courseState = McatCourseCore.normalize({}); courseRecord('protein-structure').completedAt = ${finished ? 1 : null};`
+    );
+    h.run("renderCourseUnit('protein-structure', 'record')");
+    assert.equal(h.find('#course-focus').textContent, 'Make this my focus');
+    h.click('#course-focus');
+    assert.equal(h.find('#course-focus')?.textContent, 'This is my focus', 'the learning record stays open');
+    assert.equal(JSON.parse(h.raw('cs-mcat-course-v1')).preferredUnit, 'protein-structure');
+    h.run("renderCourseUnit('protein-structure', 'record')");
+    assert.equal(h.find('#course-focus').textContent, 'This is my focus', 'and it still says so on the next visit');
+  }
+  h.close();
 });

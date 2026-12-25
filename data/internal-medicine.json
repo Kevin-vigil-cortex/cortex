@@ -846,7 +846,7 @@
     "Temp": "36.9 °C",
     "SpO2": "95% RA"
    },
-   "exam": "Obese middle-aged man in no acute distress. BMI 38 kg/m². Neck circumference 44 cm (17.5 in). Oropharynx crowded with a low-lying soft palate and Mallampati class IV airway; tonsils are not enlarged. Nasal passages patent. Cardiac exam: regular rate and rhythm, no murmurs, no JVD, no S3. Lungs clear bilaterally. No lower-extremity edema. Neurologic exam nonfocal with normal strength, reflexes, and gait. No thyromegaly. No cyanosis or clubbing.",
+   "exam": "Middle-aged man with obesity, in no acute distress. BMI 38 kg/m². Neck circumference 44 cm (17.5 in). Oropharynx crowded with a low-lying soft palate and Mallampati class IV airway; tonsils are not enlarged. Nasal passages patent. Cardiac exam: regular rate and rhythm, no murmurs, no JVD, no S3. Lungs clear bilaterally. No lower-extremity edema. Neurologic exam nonfocal with normal strength, reflexes, and gait. No thyromegaly. No cyanosis or clubbing.",
    "stages": [
     {
      "type": "question",
@@ -1458,7 +1458,7 @@
       "Contrast-induced nephropathy"
      ],
      "answer": 0,
-     "explanation": "Reintroducing nutrition to a chronically malnourished patient triggers an insulin surge that drives phosphate, potassium, and magnesium intracellularly, producing refeeding syndrome—hypophosphatemia is the hallmark and can cause cardiac arrhythmias, respiratory failure, and rhabdomyolysis. He is high-risk (cachexia, alcohol use, poor intake), so electrolytes must be monitored and repleted with cautious, gradual caloric advancement and continued thiamine. Hyperosmolar hyperglycemic state is a complication of uncontrolled diabetes, not refeeding a thiamine-deficient alcoholic. Immune reconstitution inflammatory syndrome occurs after starting antiretroviral therapy in HIV, irrelevant here. Contrast-induced nephropathy follows iodinated contrast administration and is unrelated to nutritional repletion. Anticipating refeeding syndrome and pre-emptively correcting electrolytes prevents life-threatening complications."
+     "explanation": "Reintroducing nutrition to a chronically malnourished patient triggers an insulin surge that drives phosphate, potassium, and magnesium intracellularly, producing refeeding syndrome—hypophosphatemia is the hallmark and can cause cardiac arrhythmias, respiratory failure, and rhabdomyolysis. He is high-risk (cachexia, alcohol use, poor intake), so electrolytes must be monitored and repleted with cautious, gradual caloric advancement and continued thiamine. Hyperosmolar hyperglycemic state is a complication of uncontrolled diabetes, not of refeeding a thiamine-deficient patient with alcohol use disorder. Immune reconstitution inflammatory syndrome occurs after starting antiretroviral therapy in HIV, irrelevant here. Contrast-induced nephropathy follows iodinated contrast administration and is unrelated to nutritional repletion. Anticipating refeeding syndrome and pre-emptively correcting electrolytes prevents life-threatening complications."
     }
    ],
    "diagnosis": "Wernicke encephalopathy (thiamine deficiency)",
@@ -2052,7 +2052,7 @@
       "Restrict correction to 1 mEq/L per day with no monitoring"
      ],
      "answer": 1,
-     "explanation": "ODS (central pontine myelinolysis) results from overly rapid correction of chronic hyponatremia. The safe limit is roughly 6-8 mEq/L per 24 hours (and even lower—4-6 mEq/L—in high-risk patients such as those who are alcoholic, malnourished, hypokalemic, or with very low baseline sodium). Sodium should be checked every 2-4 hours during active correction, and if the rate is exceeded, correction can be reversed with free water (D5W) and/or desmopressin. That option is dangerously false. Another option (normalize to 140 in 12 hours) guarantees overcorrection and ODS. A third option's 1 mEq/L/day with no monitoring is impractical and unsafe; symptomatic patients need an initial controlled bump plus vigilant monitoring."
+     "explanation": "ODS (central pontine myelinolysis) results from overly rapid correction of chronic hyponatremia. The safe limit is roughly 6-8 mEq/L per 24 hours (and even lower—4-6 mEq/L—in high-risk patients such as those with alcohol use disorder, malnutrition, hypokalemia, or very low baseline sodium). Sodium should be checked every 2-4 hours during active correction, and if the rate is exceeded, correction can be reversed with free water (D5W) and/or desmopressin. That option is dangerously false. Another option (normalize to 140 in 12 hours) guarantees overcorrection and ODS. A third option's 1 mEq/L/day with no monitoring is impractical and unsafe; symptomatic patients need an initial controlled bump plus vigilant monitoring."
     },
     {
      "type": "question",
@@ -2244,7 +2244,7 @@
    "id": "im-026"
   },
   {
-   "title": "Vomiting Blood in a Known Drinker",
+   "title": "Vomiting Blood in a Man Who Drinks Heavily",
    "difficulty": "hard",
    "setting": "ICU",
    "patient": "55-year-old man",
@@ -4079,7 +4079,7 @@
    "pearls": [
     "Draw at least three sets of blood cultures from separate sites before antibiotics in suspected endocarditis.",
     "Duke major criteria: typical/persistent positive blood cultures and echocardiographic endocardial involvement (vegetation, abscess, new regurgitation).",
-    "Right-sided (tricuspid) endocarditis in injection drug users classically causes septic pulmonary emboli.",
+    "Right-sided (tricuspid) endocarditis in people who inject drugs classically causes septic pulmonary emboli.",
     "MRSA native-valve endocarditis needs IV vancomycin or daptomycin for ~6 weeks; watch for embolic stroke and other embolic phenomena."
    ],
    "id": "im-047"
@@ -4347,7 +4347,7 @@
     "Temp": "36.8 °C",
     "SpO2": "99% RA"
    },
-   "exam": "Well-appearing, obese man in no distress. Oropharynx without lesions or thrush. Neck supple without lymphadenopathy or thyromegaly. Lungs clear bilaterally. Heart regular rate and rhythm, no murmurs, no reproducible chest wall tenderness. Abdomen soft, mildly obese, non-tender, no epigastric mass, no hepatosplenomegaly; bowel sounds normal. No supraclavicular (Virchow) node. Stool guaiac negative on rectal exam. No peripheral edema. Findings are unremarkable aside from central obesity.",
+   "exam": "Well-appearing man with obesity, in no distress. Oropharynx without lesions or thrush. Neck supple without lymphadenopathy or thyromegaly. Lungs clear bilaterally. Heart regular rate and rhythm, no murmurs, no reproducible chest wall tenderness. Abdomen soft, mildly obese, non-tender, no epigastric mass, no hepatosplenomegaly; bowel sounds normal. No supraclavicular (Virchow) node. Stool guaiac negative on rectal exam. No peripheral edema. Findings are unremarkable aside from central obesity.",
    "stages": [
     {
      "type": "question",

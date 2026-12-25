@@ -158,6 +158,18 @@ async function runViewport(browser, viewport) {
     }
     await assertNoCaseSpoilers(page, caseData, `${viewport.name} handoff`);
     await assertNoHorizontalOverflow(page, viewport, 'handoff', overflowChecks);
+    // A shuffled shift adds the rotation's name to its header; the longest one is cut short instead.
+    const longest = pilot.rotations.map(rotation => rotation.name).sort((a, b) => b.length - a.length)[0];
+    const swapHeader = text =>
+      page.evaluate(text => {
+        const node = document.querySelector('.cshift-runbar .center .topstat'),
+          before = node.textContent;
+        node.textContent = text;
+        return before;
+      }, text);
+    const ownHeader = await swapHeader(`Shuffle · ${longest} · Clinical Shift`);
+    await assertNoHorizontalOverflow(page, viewport, 'shuffled shift header', overflowChecks);
+    await swapHeader(ownHeader);
 
     await page.locator('#cshift-open-chart').click();
     await page.waitForSelector('.cshift-task');

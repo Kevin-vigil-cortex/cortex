@@ -1010,7 +1010,7 @@
         "origin": "new",
         "source": {
           "title": "OpenStax College Algebra 2e · Systems of Linear Equations: Two Variables",
-          "url": "https://openstax.org/books/college-algebra-2e/pages/9-1-systems-of-linear-equations-two-variables"
+          "url": "https://openstax.org/books/college-algebra-2e/pages/7-1-systems-of-linear-equations-two-variables"
         },
         "reviewStatus": "author-checked",
         "sourceCheckedOn": "2026-09-16"
@@ -1069,8 +1069,8 @@
       "provenance": {
         "origin": "new",
         "source": {
-          "title": "OpenStax Prealgebra 2e · Solve Uniform Motion Applications",
-          "url": "https://openstax.org/books/prealgebra-2e/pages/3-5-solve-uniform-motion-applications"
+          "title": "OpenStax Elementary Algebra 2e · Solve Uniform Motion Applications",
+          "url": "https://openstax.org/books/elementary-algebra-2e/pages/3-5-solve-uniform-motion-applications"
         },
         "reviewStatus": "author-checked",
         "sourceCheckedOn": "2026-09-16"
@@ -1350,7 +1350,7 @@
         "origin": "new",
         "source": {
           "title": "OpenStax Prealgebra 2e · Decimals and Fractions",
-          "url": "https://openstax.org/books/prealgebra-2e/pages/5-4-decimals-and-fractions"
+          "url": "https://openstax.org/books/prealgebra-2e/pages/5-3-decimals-and-fractions"
         },
         "reviewStatus": "author-checked",
         "sourceCheckedOn": "2026-09-16"

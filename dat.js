@@ -35,7 +35,7 @@ const DAT = window.DAT;
 // scripts/dat-data.cjs is the Node twin of this merge. A file that fails to load is skipped,
 // listed by datDataNotice, and retried on the next loadDAT() call.
 const DAT_DATA_VERSIONS = [
-  'dat-outline.json?v=1',
+  'dat-outline.json?v=2',
   'dat-course-bio-cell.json?v=2',
   'dat-course-bio-diversity.json?v=2',
   'dat-course-bio-systems.json?v=2',
@@ -74,10 +74,10 @@ const DAT_DATA_VERSIONS = [
   'dat-questions-gchem-1.json?v=3',
   'dat-questions-gchem-2.json?v=1',
   'dat-questions-gchem-3.json?v=1',
-  'dat-questions-ochem-1.json?v=1',
+  'dat-questions-ochem-1.json?v=2',
   'dat-questions-ochem-2.json?v=1',
   'dat-questions-ochem-3.json?v=1',
-  'dat-questions-qr-1.json?v=4',
+  'dat-questions-qr-1.json?v=5',
   'dat-questions-qr-2.json?v=1',
   'dat-questions-qr-3.json?v=1',
   'dat-rc.json?v=3',

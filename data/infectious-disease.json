@@ -4996,7 +4996,7 @@
       "Wernicke encephalopathy"
      ],
      "answer": 2,
-     "explanation": "Asymmetric medial temporal lobe and insular involvement on MRI, a lymphocytic CSF pleocytosis with red blood cells (reflecting characteristic hemorrhagic necrosis) and normal glucose, plus temporal periodic discharges on EEG are classic for HSV-1 encephalitis. Bacterial meningitis shows neutrophilic CSF with low glucose and a purulent picture, without focal temporal MRI changes. Ischemic stroke follows a vascular territory and does not cause fever with progressive encephalopathy and CSF pleocytosis. Wernicke encephalopathy presents with confusion, ophthalmoplegia, and ataxia in malnourished or alcoholic patients with mammillary body changes—not temporal-lobe hemorrhagic necrosis or CSF pleocytosis. The limbic and temporal predilection explains the memory, behavior, language, and olfactory hallucination findings; CSF HSV PCR is confirmatory."
+     "explanation": "Asymmetric medial temporal lobe and insular involvement on MRI, a lymphocytic CSF pleocytosis with red blood cells (reflecting characteristic hemorrhagic necrosis) and normal glucose, plus temporal periodic discharges on EEG are classic for HSV-1 encephalitis. Bacterial meningitis shows neutrophilic CSF with low glucose and a purulent picture, without focal temporal MRI changes. Ischemic stroke follows a vascular territory and does not cause fever with progressive encephalopathy and CSF pleocytosis. Wernicke encephalopathy presents with confusion, ophthalmoplegia, and ataxia in patients with malnutrition or alcohol use disorder, with mammillary body changes—not temporal-lobe hemorrhagic necrosis or CSF pleocytosis. The limbic and temporal predilection explains the memory, behavior, language, and olfactory hallucination findings; CSF HSV PCR is confirmatory."
     },
     {
      "type": "question",
@@ -5805,7 +5805,7 @@
     {
      "type": "question",
      "label": "INITIAL APPROACH",
-     "question": "What is the best initial workup for this injection drug user with focal, night-predominant back pain and low-grade fevers?",
+     "question": "What is the best initial workup for this patient who injects drugs and has focal, night-predominant back pain and low-grade fevers?",
      "options": [
       "Lumbar plain films and a short course of muscle relaxants, with PT referral",
       "Empiric broad-spectrum antibiotics started immediately, before any cultures",

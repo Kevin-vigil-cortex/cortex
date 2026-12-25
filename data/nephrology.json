@@ -4426,7 +4426,7 @@
     "Temp": "36.9 °C",
     "SpO2": "98% RA"
    },
-   "exam": "Obese, well-appearing man in no acute distress. Abdomen soft and nontender without rebound or guarding; no palpable masses. There is no current costovertebral angle tenderness. Cardiopulmonary exam is unremarkable. There is a small firm nodule over the right first metatarsophalangeal joint consistent with a tophus, and a similar nodule on the left olecranon. No active joint warmth, effusion, or erythema. Lower extremities without edema. Skin is dry. Neurologic exam is normal.",
+   "exam": "Well-appearing man with obesity, in no acute distress. Abdomen soft and nontender without rebound or guarding; no palpable masses. There is no current costovertebral angle tenderness. Cardiopulmonary exam is unremarkable. There is a small firm nodule over the right first metatarsophalangeal joint consistent with a tophus, and a similar nodule on the left olecranon. No active joint warmth, effusion, or erythema. Lower extremities without edema. Skin is dry. Neurologic exam is normal.",
    "stages": [
     {
      "type": "question",
@@ -7413,7 +7413,7 @@
    "setting": "clinic",
    "patient": "39-year-old man",
    "chiefComplaint": "Two months of leg and facial swelling with foamy urine.",
-   "history": "A 39-year-old man presents to clinic with two months of progressive leg and facial swelling and foamy urine. He reports fatigue and a 6 kg weight gain. He was diagnosed with HIV four years ago but has not been engaged in care and is not on antiretroviral therapy. He denies fever, dysuria, gross hematuria, joint pain, or rash. PMH is otherwise unremarkable. He takes no medications and has no allergies. He works in construction, is a former injection-drug user (abstinent two years), and smokes half a pack daily. Family history is noncontributory and there is no family history of kidney disease. He identifies as Black. Review of systems is positive for mild dyspnea on exertion and decreased urine output but negative for hemoptysis, sinus symptoms, or recent infection. He has had no recent antibiotics or contrast. He reports inconsistent condom use and one episode of oral thrush last year that resolved without treatment. He has never had his CD4 count or viral load formally followed.",
+   "history": "A 39-year-old man presents to clinic with two months of progressive leg and facial swelling and foamy urine. He reports fatigue and a 6 kg weight gain. He was diagnosed with HIV four years ago but has not been engaged in care and is not on antiretroviral therapy. He denies fever, dysuria, gross hematuria, joint pain, or rash. PMH is otherwise unremarkable. He takes no medications and has no allergies. He works in construction, used to inject drugs (abstinent two years), and smokes half a pack daily. Family history is noncontributory and there is no family history of kidney disease. He identifies as Black. Review of systems is positive for mild dyspnea on exertion and decreased urine output but negative for hemoptysis, sinus symptoms, or recent infection. He has had no recent antibiotics or contrast. He reports inconsistent condom use and one episode of oral thrush last year that resolved without treatment. He has never had his CD4 count or viral load formally followed.",
    "vitals": {
     "BP": "138/86 mmHg",
     "HR": "88 bpm",

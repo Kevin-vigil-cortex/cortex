@@ -141,7 +141,7 @@
 .cshift-loading p { margin-top: 16px; color: var(--dim); }
 
 /* ---------- run bar and stepper ---------- */
-.cshift-runbar .center { min-width: 0; }
+.cshift-runbar .center { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .cshift-runbar :is(.topstat, .backbtn) { font-family: "JetBrains Mono", ui-monospace, "SF Mono", "Menlo", "Cascadia Mono", monospace; color: var(--body); }
 .cshift-runbar .backbtn { min-height: 44px; font-size: 12px; }
 .cshift-clock { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border: 1px solid var(--line-bright); color: var(--text); white-space: nowrap; transition: border-color .2s, background .2s; }

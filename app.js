@@ -204,40 +204,40 @@ function saveStreak() {
 
 const SECTION_SCRIPTS = {
   academy: [
-    'study-storage.js?v=7',
+    'study-storage.js?v=8',
     'academy-today.js?v=13',
     'study-backup.js?v=19',
-    'academy-storage.js?v=5',
+    'academy-storage.js?v=6',
     'academy-portfolio-core.js?v=5',
     'academy-portfolio.js?v=4',
   ],
   practice: [
-    'study-storage.js?v=7',
+    'study-storage.js?v=8',
     'clinical-longitudinal-engine.js?v=3',
     'clinical-longitudinal.js?v=4',
     'clinical-shift.js?v=59',
   ],
   mcat: [
-    'study-storage.js?v=7',
+    'study-storage.js?v=8',
     'mcat-item-quality-core.js?v=2',
     'mcat-item-quality.js?v=2',
     'mcat-rehearsal-engine.js?v=3',
-    'mcat-rehearsal.js?v=9',
+    'mcat-rehearsal.js?v=10',
     'mcat-repair-engine.js?v=4',
     'mcat-repair.js?v=10',
     'mcat-workflows.js?v=19',
     'mcat-course-engine.js?v=8',
-    'mcat-course.js?v=23',
+    'mcat-course.js?v=24',
     'mcat-coverage.js?v=3',
     'mcat-v2-engine.js?v=11',
     'mcat-v2.js?v=20',
-    'mcat.js?v=92',
+    'mcat.js?v=93',
   ],
   // dat.js loads second on purpose: it declares window.DAT so later DAT modules can
   // register their pausers at load time. Each milestone appends its own lines here.
   dat: [
-    'study-storage.js?v=7',
-    'dat.js?v=14',
+    'study-storage.js?v=8',
+    'dat.js?v=15',
     'dat-drill-engine.js?v=2',
     'dat-practice.js?v=7',
     'dat-pat-engine.js?v=6',
@@ -254,18 +254,18 @@ const SECTION_SCRIPTS = {
     'dat-coverage.js?v=1',
     'dat-progress.js?v=2',
   ],
-  anatomy: ['study-storage.js?v=7', 'academy-lessons.js?v=7', 'anatomy.js?v=47'],
+  anatomy: ['study-storage.js?v=8', 'academy-lessons.js?v=7', 'anatomy.js?v=47'],
   reference: [
-    'study-storage.js?v=7',
+    'study-storage.js?v=8',
     'ecg-engine.js?v=3',
     'academy-lessons.js?v=7',
-    'reference.js?v=61',
+    'reference.js?v=62',
     'performance-drugs.js?v=28',
     'ekg.js?v=42',
   ],
-  socrates: ['study-storage.js?v=7', 'socrates.js?v=51'],
+  socrates: ['study-storage.js?v=8', 'socrates.js?v=51'],
   neuro: [
-    'study-storage.js?v=7',
+    'study-storage.js?v=8',
     'python-runtime.js?v=7',
     'code-evaluator.js?v=11',
     'neuro-project-engine.js?v=4',
@@ -274,7 +274,7 @@ const SECTION_SCRIPTS = {
     'neuro.js?v=51',
   ],
   lab: [
-    'study-storage.js?v=7',
+    'study-storage.js?v=8',
     'lab-cps-steps.js?v=1',
     'lab-cps-atlas.js?v=2',
     'lab-cps-hunt.js?v=2',
@@ -855,11 +855,31 @@ async function routeFromUrl() {
   return key ? openSection(key) : false;
 }
 
+// Back can also bring back a page that never loaded study-storage.js, such as the home page, with old
+// copies of the shared records or of another account. Nothing on it is unsaved, so it loads again.
+const bootOwner = localStorage.getItem(CortexProgress.OWNER);
+window.addEventListener('pageshow', event => {
+  if (!event.persisted || typeof StudyStorage !== 'undefined') return;
+  if (!navigator.onLine && !window.CortexOffline?.selected()) return;
+  if (
+    localStorage.getItem(CortexProgress.OWNER) !== bootOwner ||
+    STUDY_CORE_KEYS.some(key => localStorage.getItem(key) !== studyBootCopies[key])
+  ) {
+    // The old copy takes no input while the newer one loads. Should that never open, it works again.
+    document.body.inert = true;
+    setTimeout(() => (document.body.inert = false), 10000);
+    location.reload();
+  }
+});
+
 let _routerReady = false;
 function initRouter() {
   if (_routerReady) return;
   _routerReady = true;
   window.addEventListener('popstate', async () => {
+    // Back leaves an open case: its clock stops, and Escape no longer belongs to it.
+    stopTimer();
+    session = null;
     if (!(await routeFromUrl())) renderMission();
   });
 }
@@ -867,7 +887,7 @@ function initRouter() {
 async function loadSpecialty(key) {
   if (store.cache[key]) return store.cache[key];
   const r = await fetch(
-    `data/${key}.json${['cardiology', 'emergency-medicine', 'neurology'].includes(key) ? '?v=4' : ''}`
+    `data/${key}.json${['cardiology', 'emergency-medicine', 'neurology'].includes(key) ? '?v=5' : ''}`
   );
   if (!r.ok) throw new Error(`no data for ${key}`);
   const data = await r.json();
@@ -880,7 +900,7 @@ async function loadSpecialty(key) {
 async function ensureIndex() {
   if (store.index) return store.index;
   try {
-    store.index = await fetch('data/index.json?v=2').then(r => (r.ok ? r.json() : null));
+    store.index = await fetch('data/index.json?v=3').then(r => (r.ok ? r.json() : null));
   } catch {
     store.index = null;
   }
@@ -1674,6 +1694,8 @@ function renderMission() {
 function renderHome() {
   stopTimer();
   session = null;
+  // A case opened from the Progress page still has that page's address, and the rotations only open on theirs.
+  if (location.pathname.replace(/\/$/, '') !== '/practice') return navigateSection('practice');
   ensureSection('practice')
     .then(() => {
       if (typeof window.renderClinicalShift === 'function') window.renderClinicalShift();

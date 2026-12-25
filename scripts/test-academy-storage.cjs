@@ -318,7 +318,9 @@ async function test(name, fn) {
     await button.onclick({ currentTarget: button });
     await button.onclick({ currentTarget: button });
     assert.deepEqual(h.revoked, ['blob:local-test-1']);
-    h.events.pagehide();
+    h.events.pagehide({ persisted: true });
+    assert.deepEqual(h.revoked, ['blob:local-test-1'], 'a page kept in memory for Back keeps its download');
+    h.events.pagehide({ persisted: false });
     assert.deepEqual(h.revoked, ['blob:local-test-1', 'blob:local-test-2']);
     await button.onclick({ currentTarget: button });
     h.render();

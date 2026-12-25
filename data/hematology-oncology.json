@@ -4223,7 +4223,7 @@
     {
      "type": "result",
      "label": "LABS & SMEAR",
-     "content": "CBC: WBC 1.9 ×10³/µL, Hgb 7.6 g/dL, Platelets 18 ×10³/µL\nCoagulation: PT 22 s, aPTT 48 s, fibrinogen 90 mg/dL (low), D-dimer markedly elevated\nPeripheral smear: hypergranular promyelocytes, some with bundles of Auer rods (faggot cells)\nBone marrow: abnormal promyelocytes; MPO strongly positive\nFlow cytometry: CD33+, CD13+, HLA-DR negative, CD34 often negative\nMolecular: PML-RARA fusion / t(15;17) positive"
+     "content": "CBC: WBC 1.9 ×10³/µL, Hgb 7.6 g/dL, Platelets 18 ×10³/µL\nCoagulation: PT 22 s, aPTT 48 s, fibrinogen 90 mg/dL (low), D-dimer markedly elevated\nPeripheral smear: hypergranular promyelocytes, some with bundles of Auer rods\nBone marrow: abnormal promyelocytes; MPO strongly positive\nFlow cytometry: CD33+, CD13+, HLA-DR negative, CD34 often negative\nMolecular: PML-RARA fusion / t(15;17) positive"
     },
     {
      "type": "question",
@@ -4236,7 +4236,7 @@
       "Thrombotic thrombocytopenic purpura"
      ],
      "answer": 0,
-     "explanation": "Hypergranular promyelocytes with bundled Auer rods (faggot cells), strong MPO positivity, HLA-DR negativity, and the t(15;17)/PML-RARA fusion define acute promyelocytic leukemia, a subtype of AML notorious for causing DIC. CML in blast crisis would be BCR-ABL-positive without the PML-RARA fusion. Acute lymphoblastic leukemia shows TdT-positive, MPO-negative lymphoblasts and does not produce promyelocytes or faggot cells. Thrombotic thrombocytopenic purpura causes microangiopathic hemolysis with schistocytes and a normal PT/aPTT, not the promyelocyte proliferation and consumptive coagulopathy seen here."
+     "explanation": "Hypergranular promyelocytes with bundled Auer rods, strong MPO positivity, HLA-DR negativity, and the t(15;17)/PML-RARA fusion define acute promyelocytic leukemia, a subtype of AML notorious for causing DIC. CML in blast crisis would be BCR-ABL-positive without the PML-RARA fusion. Acute lymphoblastic leukemia shows TdT-positive, MPO-negative lymphoblasts and does not produce promyelocytes or bundled Auer rods. Thrombotic thrombocytopenic purpura causes microangiopathic hemolysis with schistocytes and a normal PT/aPTT, not the promyelocyte proliferation and consumptive coagulopathy seen here."
     },
     {
      "type": "question",
@@ -4280,7 +4280,7 @@
    ],
    "diagnosis": "Acute promyelocytic leukemia with DIC (t(15;17)/PML-RARA)",
    "pearls": [
-    "Faggot cells (promyelocytes with bundled Auer rods) plus DIC and t(15;17)/PML-RARA define APL — a medical emergency.",
+    "Promyelocytes with bundled Auer rods plus DIC and t(15;17)/PML-RARA define APL — a medical emergency.",
     "Start ATRA immediately on suspicion, before genetic confirmation, to halt the lethal DIC; support aggressively with platelets, cryoprecipitate, and FFP.",
     "Watch for differentiation syndrome (fever, hypoxia, infiltrates, fluid overload) and treat promptly with dexamethasone.",
     "ATRA plus arsenic trioxide has turned APL from the deadliest into one of the most curable AML subtypes."
@@ -6459,7 +6459,7 @@
    "id": "ho-073"
   },
   {
-   "title": "When a Stable Cirrhotic Suddenly Slips",
+   "title": "When Stable Cirrhosis Suddenly Slips",
    "difficulty": "medium",
    "setting": "Outpatient clinic",
    "patient": "64-year-old man",
@@ -7149,7 +7149,7 @@
     "Temp": "36.9 °C",
     "SpO2": "98% RA"
    },
-   "exam": "The patient is obese and in no acute distress. Cardiopulmonary examination is normal. Abdomen is soft, obese, and nontender with no palpable masses. External genitalia are normal. Speculum examination shows a normal-appearing cervix and a small amount of dark blood in the vaginal vault without an identifiable cervical or vaginal lesion. Bimanual examination reveals a normal-sized, mobile, nontender uterus with no adnexal masses. There is no inguinal lymphadenopathy and no lower-extremity edema.",
+   "exam": "The patient has obesity and is in no acute distress. Cardiopulmonary examination is normal. Abdomen is soft, obese, and nontender with no palpable masses. External genitalia are normal. Speculum examination shows a normal-appearing cervix and a small amount of dark blood in the vaginal vault without an identifiable cervical or vaginal lesion. Bimanual examination reveals a normal-sized, mobile, nontender uterus with no adnexal masses. There is no inguinal lymphadenopathy and no lower-extremity edema.",
    "stages": [
     {
      "type": "question",

@@ -2107,7 +2107,16 @@ button.neuro-ms.done .neuro-ms-sub { color: var(--green); }
   .neuro-terminal-status { flex: 1 1 100%; }
 }
 
+/* .btn sets a display, which beats the browser's own rule for [hidden]. */
+#study-save-conflict [hidden] { display: none !important; }
+
 /* ---------- MCAT in-task header: breadcrumb + safe exit (UX polish) ---------- */
+/* The exit, timer and counter stay on one line; a long topic between them is cut short instead.
+   A page narrower than any phone is a zoomed one: there they may break, so that the question number stays whole. */
+@media (min-width: 301px) {
+  .topbar.runbar { gap: 10px; }
+  .topbar.runbar .side { white-space: nowrap; }
+}
 .topbar.runbar .center { flex: 1 1 auto; min-width: 0; justify-content: center; }
 .run-crumb { display: flex; align-items: center; gap: 7px; min-width: 0; overflow: hidden; white-space: nowrap; }
 .crumb-home { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); flex: 0 0 auto; }
@@ -2133,7 +2142,7 @@ button.neuro-ms.done .neuro-ms-sub { color: var(--green); }
   .run-crumb { gap: 5px; font-size: 9px; }
   .crumb-home, .crumb-seg { font-size: 9px; letter-spacing: .08em; }
   .topbar.runbar .crumb-seg:not(:last-child) { display: none; }
-  .topbar.runbar .crumb-sep:first-of-type { display: none; }
+  .topbar.runbar .crumb-sep:not(:nth-last-child(2)) { display: none; }
 }
 
 /* ---------- MCAT module polish (back, legends, card affordance, hints) ---------- */
