@@ -1124,12 +1124,13 @@ async function renderNeuroAbout() {
   const steps = neuroPath()?.steps || [];
   const numpyCount = (NEURO.data?.neuroCodeLessons || []).filter(neuroCodeUsesNumpy).length;
   const revised = steps.filter(step => neuroUnitLesson(step.order)?.revision).length;
-  const sources = new Map();
-  Object.values(NEURO.data?.unitLessons || {}).forEach(unit =>
-    (unit.sources || []).forEach(source => {
-      if (source?.url && !sources.has(source.url)) sources.set(source.url, source);
-    })
-  );
+  const cited = module => {
+    const found = new Map();
+    for (const step of module.steps)
+      for (const source of neuroUnitLesson(step.order)?.sources || [])
+        if (source?.url && !found.has(source.url)) found.set(source.url, source);
+    return [...found.values()];
+  };
   const root = el('<div></div>');
   root.appendChild(topbar('neuro'));
   const main = el(`<main class="neuro-page neuro-inner neuro-about"><section class="neuro-body">
@@ -1157,7 +1158,13 @@ async function renderNeuroAbout() {
     <p>Every signal, trace and dataset you work with here is invented for teaching. None comes from a patient or a real device, and nothing in the course controls hardware. Where a chart or table shows results of real studies, it says so. A threshold crossing in an exercise is a numerical event, not a confirmed neuron or a thought.</p>
     <h2>What finishing means</h2>
     <p>Completing a unit or project records your practice on this device. It is not a grade, certificate or professional qualification. Your first answers, writing and code are kept so you can review them honestly later.</p>
-    ${sources.size ? `<h2>Sources cited in the units</h2><ul>${[...sources.values()].map(source => `<li><a href="${esc(source.url)}" target="_blank" rel="noopener">${esc(source.title)}</a></li>`).join('')}</ul>` : ''}
+    ${modules.length ? '<h2>Sources cited in the units</h2>' : ''}
+    ${modules
+      .map(module => {
+        const list = cited(module);
+        return `<details class="nx-sources"><summary>Module ${module.index} &middot; ${esc(module.title)} (${list.length})</summary><ul>${list.map(source => `<li><a href="${esc(source.url)}" target="_blank" rel="noopener">${esc(source.title)}</a></li>`).join('')}</ul></details>`;
+      })
+      .join('')}
   </section></main>`);
   main.querySelector('#neback').onclick = () => renderNeuroEngineering();
   root.appendChild(main);
