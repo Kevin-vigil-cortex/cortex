@@ -3341,11 +3341,28 @@ function neuroUnitUntouched(record) {
     !Object.values(record.answers).some(answer => answer.chosen != null)
   );
 }
+// What stays of a unit that is behind the student: the prompts, checks, exercise and lab, which the
+// answers belong to. The text of the lesson goes, because rereading takes it from the course, and the
+// exercise is kept once, beside the code written for it. A browser gives the whole site little room.
+function neuroUnitLighten(record) {
+  const { step, unit, checks, code, sim } = record.content;
+  record.content = {
+    step,
+    unit: unit && { revision: unit.revision, activeRecallPrompts: unit.activeRecallPrompts },
+    checks,
+    code: code && record.codeWork ? { id: code.id } : code,
+    sim,
+  };
+  return record;
+}
 // A second pass through a rewritten unit. The first one, with everything written in it, is kept.
 function neuroUnitRestart(step) {
   if (StudyStorage.paused) return false;
   // One save with both in it. Should the browser have no room left, the old state stays on disk.
-  NEURO_PROG.units[step.id] = { ...neuroNewUnitRecord(step), before: NEURO_PROG.units[step.id] };
+  NEURO_PROG.units[step.id] = {
+    ...neuroNewUnitRecord(step),
+    before: neuroUnitLighten(NEURO_PROG.units[step.id]),
+  };
   return saveNeuroProg();
 }
 function neuroAnswerRecord(record, question) {
@@ -3388,6 +3405,7 @@ function neuroUnitAdvance(record, expectedStage) {
   record.stageIdx++;
   if (record.stageIdx === neuroStageKeys(record.content).length) {
     record.completedAt ||= Date.now();
+    neuroUnitLighten(record);
     if (!NEURO_PROG.pathDone.includes(record.content.step.id)) NEURO_PROG.pathDone.push(record.content.step.id);
   }
   return saveNeuroProg();
@@ -3643,7 +3661,7 @@ function neuroUnitAppend(focus) {
     record.codeWork ||= neuroNewCodeWork(code);
     saveNeuroProg();
     renderNeuroCode(code.id, {
-      lesson: code,
+      lesson: record.codeWork.content,
       work: record.codeWork,
       mount: container,
       requirePass: !peek,
@@ -3772,7 +3790,7 @@ function neuroUnitAppend(focus) {
   if (stage === 'lesson') {
     // Rereading always shows the course as it is today, also when the saved copy is older.
     const newer = !!peek && neuroUnitRewritten(record),
-      unit = newer ? neuroUnitLesson(step.order) : record.content.unit;
+      unit = (peek && neuroUnitLesson(step.order)) || record.content.unit;
     const terms = unit?.keyTerms?.length
       ? `<div class="nx-aside-block"><span class="nx-aside-label">Key terms</span>${neuroTermsMarkup(unit.keyTerms)}<p class="nx-terms-all"><a href="/neuro?view=glossary" data-neuro-glossary>All terms</a></p></div>`
       : '';

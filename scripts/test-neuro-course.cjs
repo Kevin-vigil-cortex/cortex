@@ -397,6 +397,7 @@ test('a unit that was rewritten can be taken again and the earlier record stays'
   const record = page.saved().units[FIRST];
   assert.equal(record.stageIdx, 0);
   assert.equal(record.before.completedAt, 1, 'The finished record is kept inside the new one');
+  assert.ok(before.units[FIRST].content.unit.sections && !record.before.content.unit.sections, 'without its lesson');
   assert.equal(record.content.unit.sections[0].title, 'The new first idea');
   // Someone in the middle of the old version is told as well, and can start over or go on.
   const middle = await opened(`/neuro?unit=${FIRST}`);
@@ -435,7 +436,51 @@ test('the first pass through a unit survives every later rewrite and a browser w
     record = third.saved().units[FIRST];
   assert.equal(record.content.unit.sections[0].title, 'Version 2');
   assert.equal(record.before.completedAt, 1);
-  assert.notEqual(record.before.content.unit.sections[0].title, 'Version 1');
+  assert.equal(record.before.content.unit.revision, first.units[FIRST].content.unit.revision, 'Not version 1');
+});
+
+test('a finished unit keeps the answers with their questions, and the lesson comes from the course', async () => {
+  const page = await opened(`/neuro?unit=${FIRST}`),
+    weigh = value => JSON.stringify(value).length,
+    fresh = weigh(page.saved().units[FIRST]);
+  page.run(`(() => { const record = NEURO_PROG.units['${FIRST}'], c = record.content;
+    const answer = (question, choice) => { neuroAnswerRecord(record, question); neuroChoose(record, question, choice); };
+    for (const key of neuroStageKeys(c)) {
+      if (key === 'recall') record.recall = c.unit.activeRecallPrompts.map((_, i) => ({ draft: 'Words ' + i, revealedAt: 1 }));
+      if (key === 'quiz') c.checks.forEach(q => answer(q, q.correctIndex));
+      if (key === 'code') {
+        record.codeWork = neuroNewCodeWork(c.code);
+        record.codeWork.draft = '# mine\\n' + c.code.solution;
+        record.codeWork.attempts.push({ passed: true, cases: [], draft: record.codeWork.draft, at: 1, support: {} });
+      }
+      if (key === 'sim') answer({ id: 'simulation', choices: c.sim.choices }, c.sim.bestAnswerIndex);
+      if (!neuroUnitAdvance(record, key)) throw Error('stuck at ' + key);
+    } })()`);
+  const record = page.saved().units[FIRST],
+    live = LIVE.unitLessons[String(LIVE.learningPaths[0].steps[0].order)];
+  assert.ok(record.completedAt);
+  assert.deepEqual(Object.keys(record.content.unit), ['revision', 'activeRecallPrompts']);
+  assert.equal(record.content.checks.length, live.checks.length);
+  assert.ok(record.codeWork.content.solution && !record.content.code.solution, 'The exercise is kept once');
+  assert.ok(weigh(record) < fresh * 0.75, `${weigh(record)} of ${fresh} characters`);
+  // Read again by a page that starts from storage: everything can be opened, nothing counts as damaged.
+  const later = await opened(`/neuro?unit=${FIRST}`, { saved: page.saved() }),
+    look = async stage => {
+      later.run(`renderNeuroUnit('${FIRST}', { stage: '${stage}' })`);
+      await tick();
+      return squash(later.find('#neunitstages'));
+    };
+  assert.equal(later.find('dialog'), null);
+  assert.match(squash(later.find('.nx-s-done')), /Words 0/);
+  assert.match(await look('lesson'), /First idea.*Second idea/);
+  assert.ok(!/rewritten after you read it/.test(await look('lesson')));
+  assert.match(await look('recall'), /Words 1/);
+  await look('code');
+  assert.match(later.find('#neuro-code-editor').value, /^# mine/);
+  assert.ok(squash(later.find('.nx-s-code')).includes(record.codeWork.content.challengePrompt.slice(0, 40)));
+  await look('sim');
+  assert.ok(later.find('.nx-s-sim .explain'));
+  assert.deepEqual(later.errors, []);
 });
 
 test('work done inside a unit is marked in the lists, and the statistics never pass their totals', async () => {
