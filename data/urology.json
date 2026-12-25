@@ -1529,7 +1529,7 @@
     {
      "type": "question",
      "label": "INITIAL APPROACH",
-     "question": "A diabetic man with prostatitis remains febrile on appropriate antibiotics with focal prostatic fluctuance. What is the most appropriate next step?",
+     "question": "A man with diabetes and prostatitis remains febrile on appropriate antibiotics with focal prostatic fluctuance. What is the most appropriate next step?",
      "options": [
       "Continue the same antibiotics unchanged for another week and reassess",
       "Obtain prostate imaging (transrectal ultrasound or pelvic CT/MRI) to evaluate for a drainable abscess and recheck blood/urine cultures",
@@ -1537,7 +1537,7 @@
       "Discharge home on oral antibiotics with outpatient follow-up"
      ],
      "answer": 1,
-     "explanation": "Failure to defervesce on appropriate antibiotics plus focal fluctuance signals a possible prostate abscess, so imaging—transrectal ultrasound or pelvic CT/MRI—is the correct next step to identify a drainable collection, along with repeat blood and urine cultures. Continuing identical antibiotics ignores a likely walled-off collection that antibiotics alone cannot clear. Vigorous prostate massage in acute infection/abscess is contraindicated—it can precipitate bacteremia/sepsis. Discharging an ill, febrile, hypotensive diabetic patient is unsafe and misses the evolving abscess requiring drainage.",
+     "explanation": "Failure to defervesce on appropriate antibiotics plus focal fluctuance signals a possible prostate abscess, so imaging—transrectal ultrasound or pelvic CT/MRI—is the correct next step to identify a drainable collection, along with repeat blood and urine cultures. Continuing identical antibiotics ignores a likely walled-off collection that antibiotics alone cannot clear. Vigorous prostate massage in acute infection/abscess is contraindicated—it can precipitate bacteremia/sepsis. Discharging an ill, febrile, hypotensive patient with diabetes is unsafe and misses the evolving abscess requiring drainage.",
      "secondary": "Persistent fever despite correct antibiotics with focal fluctuance means image to find a drainable collection."
     },
     {
@@ -1570,7 +1570,7 @@
       "Pelvic radiation therapy"
      ],
      "answer": 1,
-     "explanation": "Definitive care couples source control—image-guided transrectal/transperineal drainage or transurethral resection/unroofing—with continued culture-directed antibiotics and tight glycemic control in this diabetic patient. Switching to oral antibiotics and observing leaves the undrained abscess and risks worsening sepsis. Radical prostatectomy is not indicated for an infectious abscess and would be morbid and inappropriate in acute sepsis. Pelvic radiation treats malignancy, not infection, and has no role here. Small abscesses (<1-1.5 cm) may resolve with antibiotics alone, but a 3.2 cm septic collection requires drainage.",
+     "explanation": "Definitive care couples source control—image-guided transrectal/transperineal drainage or transurethral resection/unroofing—with continued culture-directed antibiotics and tight glycemic control in this patient with diabetes. Switching to oral antibiotics and observing leaves the undrained abscess and risks worsening sepsis. Radical prostatectomy is not indicated for an infectious abscess and would be morbid and inappropriate in acute sepsis. Pelvic radiation treats malignancy, not infection, and has no role here. Small abscesses (<1-1.5 cm) may resolve with antibiotics alone, but a 3.2 cm septic collection requires drainage.",
      "secondary": "Combine drainage (source control) with culture-directed antibiotics and diabetes control."
     },
     {
@@ -4066,7 +4066,7 @@
     {
      "type": "question",
      "label": "INITIAL APPROACH",
-     "question": "Crepitus, dusky necrotic skin, pain out of proportion, and septic shock in a diabetic point to a surgical emergency. What is the single most important immediate intervention?",
+     "question": "Crepitus, dusky necrotic skin, pain out of proportion, and septic shock in a patient with diabetes point to a surgical emergency. What is the single most important immediate intervention?",
      "options": [
       "CT pelvis first to delineate anatomy before any surgery",
       "Hyperbaric oxygen therapy as the primary treatment",
@@ -4123,7 +4123,7 @@
    ],
    "diagnosis": "Fournier gangrene (necrotizing fasciitis of the perineum)",
    "pearls": [
-    "Fournier gangrene is a surgical emergency: pain out of proportion, crepitus, dusky/necrotic skin, and rapid sepsis in a diabetic—do not delay debridement for imaging.",
+    "Fournier gangrene is a surgical emergency: pain out of proportion, crepitus, dusky/necrotic skin, and rapid sepsis in a patient with diabetes—do not delay debridement for imaging.",
     "Treatment is emergent and repeated surgical debridement plus broad-spectrum (polymicrobial) antibiotics and aggressive resuscitation; antibiotics alone are insufficient.",
     "The infection is typically polymicrobial; cover gram-positives (including MRSA), gram-negatives, and anaerobes, and add clindamycin for toxin suppression.",
     "Diabetes is the leading risk factor; serial second-look debridements and glycemic control are key to survival."
@@ -4157,7 +4157,7 @@
       "Voiding cystourethrogram"
      ],
      "answer": 2,
-     "explanation": "In a septic diabetic with pyelonephritis failing therapy, CT of the abdomen and pelvis is the imaging modality of choice to detect complicated infection, including gas within the renal parenchyma (emphysematous pyelonephritis), abscess, or obstruction. So CT is correct. A plain KUB may occasionally show gas but is far less sensitive and cannot characterize the extent. Renal ultrasound is operator-dependent and can miss or poorly characterize intrarenal gas and parenchymal destruction. A voiding cystourethrogram evaluates vesicoureteral reflux, not acute necrotizing renal infection."
+     "explanation": "In a patient with diabetes, sepsis, and pyelonephritis failing therapy, CT of the abdomen and pelvis is the imaging modality of choice to detect complicated infection, including gas within the renal parenchyma (emphysematous pyelonephritis), abscess, or obstruction. So CT is correct. A plain KUB may occasionally show gas but is far less sensitive and cannot characterize the extent. Renal ultrasound is operator-dependent and can miss or poorly characterize intrarenal gas and parenchymal destruction. A voiding cystourethrogram evaluates vesicoureteral reflux, not acute necrotizing renal infection."
     },
     {
      "type": "result",
@@ -4167,7 +4167,7 @@
     {
      "type": "question",
      "label": "DIAGNOSIS",
-     "question": "CT shows gas within the right renal parenchyma extending into the collecting system in this poorly controlled diabetic. What is the diagnosis?",
+     "question": "CT shows gas within the right renal parenchyma extending into the collecting system in this patient with poorly controlled diabetes. What is the diagnosis?",
      "options": [
       "Simple acute pyelonephritis",
       "Emphysematous pyelonephritis",
@@ -4175,7 +4175,7 @@
       "Obstructing ureteral calculus with hydronephrosis"
      ],
      "answer": 1,
-     "explanation": "Gas within the renal parenchyma in a poorly controlled diabetic with severe sepsis is emphysematous pyelonephritis, a necrotizing, gas-forming infection usually caused by E. coli or Klebsiella. So emphysematous pyelonephritis is correct. Simple acute pyelonephritis does not produce parenchymal gas and would not cause this fulminant course. RCC with necrosis is a solid enhancing mass, not a diffuse gas-forming infection. An obstructing calculus causes hydronephrosis, but the CT explicitly shows no obstructing stone and instead shows parenchymal gas—the hallmark of emphysematous pyelonephritis."
+     "explanation": "Gas within the renal parenchyma in a patient with poorly controlled diabetes and severe sepsis is emphysematous pyelonephritis, a necrotizing, gas-forming infection usually caused by E. coli or Klebsiella. So emphysematous pyelonephritis is correct. Simple acute pyelonephritis does not produce parenchymal gas and would not cause this fulminant course. RCC with necrosis is a solid enhancing mass, not a diffuse gas-forming infection. An obstructing calculus causes hydronephrosis, but the CT explicitly shows no obstructing stone and instead shows parenchymal gas—the hallmark of emphysematous pyelonephritis."
     },
     {
      "type": "question",
@@ -4206,7 +4206,7 @@
    ],
    "diagnosis": "Emphysematous pyelonephritis in poorly controlled diabetes",
    "pearls": [
-    "Emphysematous pyelonephritis is a necrotizing, gas-forming renal infection occurring almost exclusively in poorly controlled diabetics; E. coli and Klebsiella are the usual organisms.",
+    "Emphysematous pyelonephritis is a necrotizing, gas-forming renal infection occurring almost exclusively in patients with poorly controlled diabetes; E. coli and Klebsiella are the usual organisms.",
     "CT is the diagnostic test of choice, showing gas within the renal parenchyma and/or collecting system.",
     "First-line management is resuscitation, IV antibiotics, glycemic control, and kidney-preserving percutaneous drainage when feasible.",
     "Reserve emergency nephrectomy for patients who fail drainage or have extensive parenchymal destruction with refractory sepsis."
@@ -5638,7 +5638,7 @@
    "id": "ur-066"
   },
   {
-   "title": "A Sore, Red, Itchy Glans in a Diabetic Man",
+   "title": "A Sore, Red, Itchy Glans in a Man With Diabetes",
    "difficulty": "easy",
    "setting": "Outpatient clinic",
    "patient": "58-year-old man",
@@ -5656,7 +5656,7 @@
     {
      "type": "question",
      "label": "INITIAL APPROACH",
-     "question": "An uncircumcised, poorly controlled diabetic man has an erythematous glans with curd-like exudate and satellite pustules. What is the most likely diagnosis?",
+     "question": "An uncircumcised man with poorly controlled diabetes has an erythematous glans with curd-like exudate and satellite pustules. What is the most likely diagnosis?",
      "options": [
       "Candidal balanitis",
       "Primary syphilis (chancre)",

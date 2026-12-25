@@ -213,7 +213,7 @@
       "They indicate a glomerulonephritis with low complement"
      ],
      "answer": 1,
-     "explanation": "Contrast-associated AKI is mediated by renal medullary ischemia and direct tubular toxicity but characteristically presents with a relatively benign sediment and frequently a low FENa (often <1%) early in its course, distinguishing it from typical ATN. The absence of peripheral eosinophilia and the normal complement argue strongly against atheroembolic disease, which classically causes eosinophilia and low complement, and against an immune-complex glomerulonephritis. The lack of pyuria, eosinophiluria, rash, or fever makes acute interstitial nephritis unlikely. Together these findings fit the expected profile of contrast nephropathy in a diabetic with CKD."
+     "explanation": "Contrast-associated AKI is mediated by renal medullary ischemia and direct tubular toxicity but characteristically presents with a relatively benign sediment and frequently a low FENa (often <1%) early in its course, distinguishing it from typical ATN. The absence of peripheral eosinophilia and the normal complement argue strongly against atheroembolic disease, which classically causes eosinophilia and low complement, and against an immune-complex glomerulonephritis. The lack of pyuria, eosinophiluria, rash, or fever makes acute interstitial nephritis unlikely. Together these findings fit the expected profile of contrast nephropathy in a patient with diabetes and CKD."
     },
     {
      "type": "question",
@@ -252,7 +252,7 @@
    "id": "nph-003"
   },
   {
-   "title": "Foamy Urine and Swelling in a Diabetic Man",
+   "title": "Foamy Urine and Swelling in a Man With Diabetes",
    "difficulty": "easy",
    "setting": "clinic",
    "patient": "56-year-old man",
@@ -309,7 +309,7 @@
       "Start chronic corticosteroids"
      ],
      "answer": 0,
-     "explanation": "An ACE inhibitor or ARB is the cornerstone of renoprotection in diabetic nephropathy: by reducing intraglomerular pressure it lowers albuminuria and slows progression to end-stage disease, and it is specifically indicated in a hypertensive diabetic with albuminuria. Replacing the dihydropyridine calcium channel blocker, which does not reduce proteinuria, with RAAS blockade is the highest-yield change. A loop diuretic treats edema but does not slow nephropathy. Simply uptitrating amlodipine lowers blood pressure without the antiproteinuric, kidney-protective benefit. Corticosteroids have no role in diabetic nephropathy, which is not an inflammatory immune process."
+     "explanation": "An ACE inhibitor or ARB is the cornerstone of renoprotection in diabetic nephropathy: by reducing intraglomerular pressure it lowers albuminuria and slows progression to end-stage disease, and it is specifically indicated in a patient with hypertension, diabetes, and albuminuria. Replacing the dihydropyridine calcium channel blocker, which does not reduce proteinuria, with RAAS blockade is the highest-yield change. A loop diuretic treats edema but does not slow nephropathy. Simply uptitrating amlodipine lowers blood pressure without the antiproteinuric, kidney-protective benefit. Corticosteroids have no role in diabetic nephropathy, which is not an inflammatory immune process."
     },
     {
      "type": "question",
@@ -716,7 +716,7 @@
       "IgA nephropathy"
      ],
      "answer": 1,
-     "explanation": "A positive anti-phospholipase A2 receptor (anti-PLA2R) antibody in an adult with nephrotic syndrome and normal complement is highly specific for primary membranous nephropathy, the most common cause of nephrotic syndrome in older non-diabetic adults. Minimal change disease lacks a specific serologic marker and is far more common in children. Lupus nephritis would typically show a positive ANA, low complement, and an active sediment, all absent here. IgA nephropathy presents with hematuria rather than isolated nephrotic-range proteinuria and is not associated with anti-PLA2R. The serologic and clinical profile points clearly to primary membranous nephropathy."
+     "explanation": "A positive anti-phospholipase A2 receptor (anti-PLA2R) antibody in an adult with nephrotic syndrome and normal complement is highly specific for primary membranous nephropathy, the most common cause of nephrotic syndrome in older adults without diabetes. Minimal change disease lacks a specific serologic marker and is far more common in children. Lupus nephritis would typically show a positive ANA, low complement, and an active sediment, all absent here. IgA nephropathy presents with hematuria rather than isolated nephrotic-range proteinuria and is not associated with anti-PLA2R. The serologic and clinical profile points clearly to primary membranous nephropathy."
     },
     {
      "type": "result",
@@ -752,7 +752,7 @@
    ],
    "diagnosis": "Primary membranous nephropathy (anti-PLA2R positive)",
    "pearls": [
-    "Membranous nephropathy is the most common cause of nephrotic syndrome in older non-diabetic adults; anti-PLA2R antibody is highly specific for primary disease.",
+    "Membranous nephropathy is the most common cause of nephrotic syndrome in older adults without diabetes; anti-PLA2R antibody is highly specific for primary disease.",
     "Electron microscopy shows subepithelial deposits with a spike-and-dome pattern; immunofluorescence shows granular IgG4 and C3 along capillary loops.",
     "Always evaluate for secondary causes (malignancy, hepatitis B, lupus, drugs like NSAIDs) before labeling membranous nephropathy primary.",
     "Risk-stratify before immunosuppressing — many low-risk patients remit spontaneously on supportive RAAS blockade; rituximab is preferred for higher-risk disease."
@@ -3378,7 +3378,7 @@
    "id": "nph-038"
   },
   {
-   "title": "Fatigue and Abnormal Electrolytes in a Diabetic Man",
+   "title": "Fatigue and Abnormal Electrolytes in a Man With Diabetes",
    "difficulty": "medium",
    "setting": "clinic",
    "patient": "63-year-old man",
@@ -3415,7 +3415,7 @@
     {
      "type": "question",
      "label": "DIAGNOSIS",
-     "question": "Hyperkalemia with a non-gap acidosis, acidic urine, and low renin/low aldosterone in a diabetic points to which diagnosis?",
+     "question": "Hyperkalemia with a non-gap acidosis, acidic urine, and low renin/low aldosterone in a patient with diabetes points to which diagnosis?",
      "options": [
       "Type 1 (distal) RTA",
       "Type 4 RTA (hyporeninemic hypoaldosteronism)",
@@ -3423,7 +3423,7 @@
       "Addison disease"
      ],
      "answer": 1,
-     "explanation": "Type 4 RTA results from aldosterone deficiency or resistance; in diabetics it classically arises from hyporeninemic hypoaldosteronism, producing hyperkalemia and a hyperchloremic non-gap acidosis with a low aldosterone and low renin. Hyperkalemia impairs renal ammoniagenesis, limiting acid excretion. Type 1 distal RTA causes hypokalemia and inappropriately alkaline urine. Type 2 proximal RTA also causes hypokalemia, not hyperkalemia. Addison disease (primary adrenal insufficiency) would show low aldosterone but high renin and typically hyponatremia with high renin; here renin is low, fitting hyporeninemic hypoaldosteronism rather than primary adrenal failure.",
+     "explanation": "Type 4 RTA results from aldosterone deficiency or resistance; in patients with diabetes it classically arises from hyporeninemic hypoaldosteronism, producing hyperkalemia and a hyperchloremic non-gap acidosis with a low aldosterone and low renin. Hyperkalemia impairs renal ammoniagenesis, limiting acid excretion. Type 1 distal RTA causes hypokalemia and inappropriately alkaline urine. Type 2 proximal RTA also causes hypokalemia, not hyperkalemia. Addison disease (primary adrenal insufficiency) would show low aldosterone but high renin and typically hyponatremia with high renin; here renin is low, fitting hyporeninemic hypoaldosteronism rather than primary adrenal failure.",
      "answer_explanation": ""
     },
     {
@@ -4662,7 +4662,7 @@
    "id": "nph-053"
   },
   {
-   "title": "Septic Shock in a Diabetic Woman with Flank Pain",
+   "title": "Septic Shock in a Woman With Diabetes and Flank Pain",
    "difficulty": "hard",
    "setting": "ICU",
    "patient": "59-year-old woman",
@@ -4698,7 +4698,7 @@
     {
      "type": "question",
      "label": "DIAGNOSIS",
-     "question": "The CT shows gas within the renal parenchyma in this poorly controlled diabetic. What is the diagnosis?",
+     "question": "The CT shows gas within the renal parenchyma in this patient with poorly controlled diabetes. What is the diagnosis?",
      "options": [
       "Emphysematous pyelonephritis",
       "Renal abscess",
@@ -4706,7 +4706,7 @@
       "Xanthogranulomatous pyelonephritis"
      ],
      "answer": 0,
-     "explanation": "Gas within the renal parenchyma in a severely ill, poorly controlled diabetic defines emphysematous pyelonephritis, a necrotizing infection usually caused by gas-forming organisms such as E. coli or Klebsiella. A renal abscess is a discrete fluid/pus collection, not parenchymal gas. Obstructive pyonephrosis involves pus in an obstructed, dilated collecting system, typically with a visible obstructing stone, not parenchymal gas. Xanthogranulomatous pyelonephritis is a chronic destructive process associated with chronic obstruction/staghorn calculi, producing a 'bear-paw' enlarged nonfunctioning kidney rather than acute parenchymal gas with fulminant sepsis."
+     "explanation": "Gas within the renal parenchyma in a severely ill patient with poorly controlled diabetes defines emphysematous pyelonephritis, a necrotizing infection usually caused by gas-forming organisms such as E. coli or Klebsiella. A renal abscess is a discrete fluid/pus collection, not parenchymal gas. Obstructive pyonephrosis involves pus in an obstructed, dilated collecting system, typically with a visible obstructing stone, not parenchymal gas. Xanthogranulomatous pyelonephritis is a chronic destructive process associated with chronic obstruction/staghorn calculi, producing a 'bear-paw' enlarged nonfunctioning kidney rather than acute parenchymal gas with fulminant sepsis."
     },
     {
      "type": "question",
@@ -4750,7 +4750,7 @@
    ],
    "diagnosis": "Emphysematous pyelonephritis",
    "pearls": [
-    "Emphysematous pyelonephritis is a necrotizing infection with gas in the renal parenchyma, almost always in poorly controlled diabetics; E. coli and Klebsiella are typical.",
+    "Emphysematous pyelonephritis is a necrotizing infection with gas in the renal parenchyma, almost always in patients with poorly controlled diabetes; E. coli and Klebsiella are typical.",
     "CT is the diagnostic study of choice; parenchymal gas distinguishes it from abscess and pyonephrosis.",
     "Preferred initial management is percutaneous drainage plus antibiotics, resuscitation, and glycemic control, reserving nephrectomy for treatment failure.",
     "Thrombocytopenia, AKI, shock, and altered mental status are poor prognostic markers."
@@ -5905,7 +5905,7 @@
       "Overzealous IV fluid administration"
      ],
      "answer": 1,
-     "explanation": "Post-obstructive diuresis is the expected polyuria after relief of bilateral (or bladder outlet) obstruction: a combination of appropriate excretion of retained urea, sodium, and water, plus a transient tubular concentrating defect and natriuresis. It can be massive and cause volume depletion with electrolyte losses, as seen here. Central diabetes insipidus is not triggered by relieving urinary obstruction and lacks the antecedent retention story. Osmotic diuresis from hyperglycemia would require markedly elevated glucose, and he is not diabetic. Overzealous IV fluids are not described—his polyuria is driven by the post-obstructive state, not iatrogenic fluid loading.",
+     "explanation": "Post-obstructive diuresis is the expected polyuria after relief of bilateral (or bladder outlet) obstruction: a combination of appropriate excretion of retained urea, sodium, and water, plus a transient tubular concentrating defect and natriuresis. It can be massive and cause volume depletion with electrolyte losses, as seen here. Central diabetes insipidus is not triggered by relieving urinary obstruction and lacks the antecedent retention story. Osmotic diuresis from hyperglycemia would require markedly elevated glucose, and he does not have diabetes. Overzealous IV fluids are not described—his polyuria is driven by the post-obstructive state, not iatrogenic fluid loading.",
      "answer_text": "Post-obstructive diuresis"
     },
     {
@@ -7211,7 +7211,7 @@
       "Strict low-protein diet and ACE inhibitor monotherapy"
      ],
      "answer": 1,
-     "explanation": "The renal damage in light-chain deposition disease is driven by ongoing production of the pathogenic monoclonal light chain, so treatment targets the underlying plasma-cell clone, usually with a bortezomib-based regimen (with autologous stem-cell transplant in eligible patients). Reducing the light-chain burden can stabilize or improve renal function. Glycemic control is irrelevant because the patient is not diabetic and the nodules are from light-chain deposition, not diabetes. Corticosteroids alone are inadequate clone-directed therapy. RAAS blockade and dietary protein management are supportive adjuncts that reduce proteinuria but do not address the clonal source and cannot replace clone-directed chemotherapy."
+     "explanation": "The renal damage in light-chain deposition disease is driven by ongoing production of the pathogenic monoclonal light chain, so treatment targets the underlying plasma-cell clone, usually with a bortezomib-based regimen (with autologous stem-cell transplant in eligible patients). Reducing the light-chain burden can stabilize or improve renal function. Glycemic control is irrelevant because the patient does not have diabetes and the nodules are from light-chain deposition, not diabetes. Corticosteroids alone are inadequate clone-directed therapy. RAAS blockade and dietary protein management are supportive adjuncts that reduce proteinuria but do not address the clonal source and cannot replace clone-directed chemotherapy."
     },
     {
      "type": "question",
@@ -7872,7 +7872,7 @@
    "id": "nph-089"
   },
   {
-   "title": "Bloody Urine and Flank Pain in a Diabetic Man",
+   "title": "Bloody Urine and Flank Pain in a Man With Diabetes",
    "difficulty": "hard",
    "setting": "inpatient ward",
    "patient": "55-year-old man",

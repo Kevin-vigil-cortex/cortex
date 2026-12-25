@@ -776,7 +776,7 @@
   "moa": "Directly binds and inhibits renin, blocking angiotensinogen to AngI conversion — blocks RAAS at its first/rate-limiting step.",
   "indications": "Hypertension (typically second-line/adjunct).",
   "side_effects": "Hyperkalemia, hypotension, diarrhea (dose-dependent), angioedema, renal dysfunction.",
-  "pearl": "Do NOT combine with ACEi/ARB in diabetics (ALTITUDE: increased renal failure, stroke, hyperkalemia). Contraindicated in pregnancy.",
+  "pearl": "Do NOT combine with ACEi/ARB in patients with diabetes (ALTITUDE: increased renal failure, stroke, hyperkalemia). Contraindicated in pregnancy.",
   "id": "ace-arb-8",
   "cat": "ace-arb"
  },
@@ -1396,7 +1396,7 @@
   "moa": "Blocks renal SGLT2 -> glucosuria/natriuresis -> osmotic diuresis, preload reduction, and cardioprotective metabolic/hemodynamic effects (mechanism not fully defined).",
   "indications": "HFrEF and HFpEF (reduces HF hospitalization/CV death regardless of diabetes status), T2DM, CKD.",
   "side_effects": "Genital/urinary infections, volume depletion/hypotension, euglycemic DKA, Fournier gangrene (rare).",
-  "pearl": "A pillar of guideline-directed HF therapy ('four pillars': ARNI/ACEi, beta-blocker, MRA, SGLT2i) - benefits even non-diabetics.",
+  "pearl": "A pillar of guideline-directed HF therapy ('four pillars': ARNI/ACEi, beta-blocker, MRA, SGLT2i) - benefits even patients without diabetes.",
   "id": "antianginal-13",
   "cat": "antianginal"
  },
@@ -3456,7 +3456,7 @@
   "moa": "Blocks SGLT2 in proximal tubule, reducing glucose reabsorption and causing glucosuria; insulin-independent",
   "indications": "T2DM; heart failure (HFrEF & HFpEF); CKD — strong renal/cardiac protection",
   "side_effects": "Genital/urinary infections, volume depletion, euglycemic DKA, Fournier gangrene",
-  "pearl": "Proven CV and renal benefit even in non-diabetics. Watch for euglycemic DKA — DKA with normal/near-normal glucose.",
+  "pearl": "Proven CV and renal benefit even in patients without diabetes. Watch for euglycemic DKA — DKA with normal/near-normal glucose.",
   "id": "diabetes-10",
   "cat": "diabetes"
  },

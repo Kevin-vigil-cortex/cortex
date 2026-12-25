@@ -4706,7 +4706,7 @@
    "setting": "inpatient ward",
    "patient": "39-year-old woman",
    "chiefComplaint": "Recurrent episodes of confusion, sweating, and palpitations that resolve after eating.",
-   "history": "A 39-year-old woman is admitted after a witnessed episode of confusion and near-syncope at work; a fingerstick glucose by EMS was 38 mg/dL, and she rapidly improved with juice. Over six months she has had recurrent morning and pre-lunch spells of sweating, tremor, palpitations, blurred vision, and confusion, all relieved by eating. She has gained 8 kg from frequent snacking to avoid symptoms. She is not diabetic and takes no insulin or sulfonylureas; she denies access to such medications. PMH is unremarkable. Medications: a multivitamin only. No allergies. She does not drink alcohol or use illicit drugs. She works as an accountant. Family history: a maternal aunt with 'pancreas tumors' and 'an ulcer problem,' raising suspicion for a hereditary endocrine syndrome. Review of systems is negative for diarrhea, flushing, or kidney stones. On the ward, the team plans a monitored evaluation of her hypoglycemia. She is frightened by the episodes and worried about driving.",
+   "history": "A 39-year-old woman is admitted after a witnessed episode of confusion and near-syncope at work; a fingerstick glucose by EMS was 38 mg/dL, and she rapidly improved with juice. Over six months she has had recurrent morning and pre-lunch spells of sweating, tremor, palpitations, blurred vision, and confusion, all relieved by eating. She has gained 8 kg from frequent snacking to avoid symptoms. She does not have diabetes and takes no insulin or sulfonylureas; she denies access to such medications. PMH is unremarkable. Medications: a multivitamin only. No allergies. She does not drink alcohol or use illicit drugs. She works as an accountant. Family history: a maternal aunt with 'pancreas tumors' and 'an ulcer problem,' raising suspicion for a hereditary endocrine syndrome. Review of systems is negative for diarrhea, flushing, or kidney stones. On the ward, the team plans a monitored evaluation of her hypoglycemia. She is frightened by the episodes and worried about driving.",
    "vitals": {
     "BP": "118/72 mmHg",
     "HR": "84 bpm",
@@ -5051,7 +5051,7 @@
    "title": "Fever and Right Upper Quadrant Pain in a Man With Diabetes",
    "difficulty": "medium",
    "setting": "inpatient ward",
-   "patient": "57-year-old man (diabetic)",
+   "patient": "57-year-old man with diabetes",
    "chiefComplaint": "Several days of fever, chills, and right-upper-quadrant pain.",
    "history": "A 57-year-old man with poorly controlled type 2 diabetes is admitted with five days of fevers to 39°C, rigors, malaise, anorexia, and dull right-upper-quadrant pain. He has had no recent travel abroad. He reports no diarrhea or bloody stools. He had an episode of diverticulitis two months ago treated with oral antibiotics. PMH: type 2 diabetes (last HbA1c 9.6%), hypertension. Medications: metformin 1000 mg twice daily, lisinopril 20 mg daily; he admits poor adherence. No allergies. He does not drink alcohol or use IV drugs. Family history: noncontributory. Review of systems is positive for night sweats and a 3 kg weight loss; negative for jaundice, cough, or dysuria. On the ward he appears unwell and febrile. The admitting team notes leukocytosis and abnormal liver chemistries and obtains cross-sectional imaging of the abdomen. He is concerned about the persistent fevers despite the recent course of antibiotics for his diverticulitis.",
    "vitals": {
@@ -5066,7 +5066,7 @@
     {
      "type": "question",
      "label": "INITIAL APPROACH",
-     "question": "A diabetic with fever, RUQ pain, tender hepatomegaly, and leukocytosis needs imaging. Which study best characterizes a suspected hepatic abscess and guides drainage?",
+     "question": "A patient with diabetes, fever, RUQ pain, tender hepatomegaly, and leukocytosis needs imaging. Which study best characterizes a suspected hepatic abscess and guides drainage?",
      "options": [
       "Plain abdominal radiograph",
       "Contrast-enhanced CT of the abdomen (or ultrasound) showing a rim-enhancing fluid collection, with blood cultures",
@@ -5084,7 +5084,7 @@
     {
      "type": "question",
      "label": "DIAGNOSIS",
-     "question": "A diabetic with no travel history, leukocytosis, elevated alkaline phosphatase, and a 6 cm rim-enhancing multiloculated right-lobe collection most likely has which diagnosis?",
+     "question": "A patient with diabetes, no travel history, leukocytosis, elevated alkaline phosphatase, and a 6 cm rim-enhancing multiloculated right-lobe collection most likely has which diagnosis?",
      "options": [
       "Amebic liver abscess",
       "Pyogenic liver abscess",
@@ -5092,7 +5092,7 @@
       "Echinococcal (hydatid) cyst"
      ],
      "answer": 1,
-     "explanation": "A pyogenic liver abscess is most likely: a diabetic host, systemic sepsis with leukocytosis, cholestatic liver chemistries, and a rim-enhancing, often multiloculated collection are classic; sources include biliary disease and portal seeding from intra-abdominal infection (e.g., recent diverticulitis). An amebic abscess would be suggested by travel to an endemic area and is usually solitary; this patient denies travel. A simple hepatic cyst is thin-walled, nonenhancing, and asymptomatic—not febrile/septic. A hydatid cyst typically shows daughter cysts/calcified wall and an exposure history (sheep/livestock), absent here."
+     "explanation": "A pyogenic liver abscess is most likely: a host with diabetes, systemic sepsis with leukocytosis, cholestatic liver chemistries, and a rim-enhancing, often multiloculated collection are classic; sources include biliary disease and portal seeding from intra-abdominal infection (e.g., recent diverticulitis). An amebic abscess would be suggested by travel to an endemic area and is usually solitary; this patient denies travel. A simple hepatic cyst is thin-walled, nonenhancing, and asymptomatic—not febrile/septic. A hydatid cyst typically shows daughter cysts/calcified wall and an exposure history (sheep/livestock), absent here."
     },
     {
      "type": "question",
@@ -5875,7 +5875,7 @@
     {
      "type": "question",
      "label": "INITIAL APPROACH",
-     "question": "A diabetic man with perineal pain out of proportion, crepitus, skin necrosis, and septic shock most likely has which condition?",
+     "question": "A man with diabetes, perineal pain out of proportion, crepitus, skin necrosis, and septic shock most likely has which condition?",
      "options": [
       "Simple scrotal cellulitis",
       "Necrotizing soft tissue infection (Fournier gangrene)",
@@ -5883,7 +5883,7 @@
       "Strangulated inguinal hernia"
      ],
      "answer": 1,
-     "explanation": "Pain out of proportion, crepitus from subcutaneous gas, skin necrosis with hemorrhagic bullae, foul drainage, and systemic toxicity define necrotizing soft tissue infection, and in the perineum/genitalia this is Fournier gangrene, classically in diabetic, immunocompromised men. Simple cellulitis causes erythema and warmth without crepitus, necrosis, or this degree of toxicity and pain. Epididymo-orchitis causes a tender testis and dysuria, not gangrenous skin and gas. A strangulated hernia causes a tender irreducible groin mass with obstruction, not crepitant perineal necrosis. The constellation of gas, necrosis, and sepsis marks a surgical emergency.",
+     "explanation": "Pain out of proportion, crepitus from subcutaneous gas, skin necrosis with hemorrhagic bullae, foul drainage, and systemic toxicity define necrotizing soft tissue infection, and in the perineum/genitalia this is Fournier gangrene, classically in men with diabetes or immunocompromise. Simple cellulitis causes erythema and warmth without crepitus, necrosis, or this degree of toxicity and pain. Epididymo-orchitis causes a tender testis and dysuria, not gangrenous skin and gas. A strangulated hernia causes a tender irreducible groin mass with obstruction, not crepitant perineal necrosis. The constellation of gas, necrosis, and sepsis marks a surgical emergency.",
      "imageHint": ""
     },
     {
@@ -5944,7 +5944,7 @@
       "Occasional caffeine intake"
      ],
      "answer": 0,
-     "explanation": "Poorly controlled diabetes (HbA1c 11.2%, glucose 412) impairs neutrophil function and microvascular perfusion, making diabetics the classic hosts for Fournier gangrene; aggressive glycemic control and treatment of diabetic ketoacidosis/hyperglycemia are essential to recovery and wound healing. Seasonal allergies do not predispose to necrotizing infection. A remote appendectomy is unrelated to perineal necrotizing infection. Caffeine has no bearing on infection risk. Addressing the immunocompromising state, alongside surgical source control and antibiotics, is central to improving outcomes in this high-mortality disease.",
+     "explanation": "Poorly controlled diabetes (HbA1c 11.2%, glucose 412) impairs neutrophil function and microvascular perfusion, making patients with diabetes the classic hosts for Fournier gangrene; aggressive glycemic control and treatment of diabetic ketoacidosis/hyperglycemia are essential to recovery and wound healing. Seasonal allergies do not predispose to necrotizing infection. A remote appendectomy is unrelated to perineal necrotizing infection. Caffeine has no bearing on infection risk. Addressing the immunocompromising state, alongside surgical source control and antibiotics, is central to improving outcomes in this high-mortality disease.",
      "imageHint": ""
     }
    ],
@@ -6031,7 +6031,7 @@
       "A single episode of low-grade fever"
      ],
      "answer": 1,
-     "explanation": "Deep or complex abscesses (ischiorectal with horseshoe extension, supralevator, intersphincteric) and any concern for necrotizing infection or extensive cellulitis, especially in immunocompromised or diabetic patients, require examination and drainage in the operating room for adequate exposure and source control. A simple superficial, well-localized perianal abscess like this one is appropriately drained at the bedside under local anesthesia. Mild discomfort with sitting and a single low-grade fever are expected with a simple abscess and do not mandate the OR. Recognizing complex anatomy or systemic toxicity is what triggers operative management.",
+     "explanation": "Deep or complex abscesses (ischiorectal with horseshoe extension, supralevator, intersphincteric) and any concern for necrotizing infection or extensive cellulitis, especially in immunocompromised patients or patients with diabetes, require examination and drainage in the operating room for adequate exposure and source control. A simple superficial, well-localized perianal abscess like this one is appropriately drained at the bedside under local anesthesia. Mild discomfort with sitting and a single low-grade fever are expected with a simple abscess and do not mandate the OR. Recognizing complex anatomy or systemic toxicity is what triggers operative management.",
      "imageHint": ""
     }
    ],

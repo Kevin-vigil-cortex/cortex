@@ -242,7 +242,7 @@
    "id": "ent-003"
   },
   {
-   "title": "Relentless Ear Pain and Drainage in a Diabetic Man",
+   "title": "Relentless Ear Pain and Drainage in a Man With Diabetes",
    "difficulty": "hard",
    "setting": "ED",
    "patient": "72-year-old man",
@@ -263,12 +263,12 @@
      "question": "Which combination of features most strongly points to necrotizing (malignant) otitis externa rather than ordinary otitis externa?",
      "options": [
       "Itching and mild canal erythema in a healthy young swimmer",
-      "Severe nocturnal pain out of proportion, granulation tissue at the bony-cartilaginous junction, and cranial neuropathy in a diabetic",
+      "Severe nocturnal pain out of proportion, granulation tissue at the bony-cartilaginous junction, and cranial neuropathy in a patient with diabetes",
       "A bulging tympanic membrane with fever",
       "Bilateral canal erythema that improved with topical drops"
      ],
      "answer": 1,
-     "explanation": "Necrotizing otitis externa is an invasive skull-base osteomyelitis seen in elderly diabetics or immunocompromised patients. The hallmarks are severe, unremitting pain out of proportion to exam (worse at night), granulation tissue at the bony-cartilaginous junction of the canal, failure of topical therapy, and cranial nerve involvement—most often the facial nerve (CN VII) as infection tracks through the stylomastoid foramen. A simple swimmer's ear is self-limited, lacks granulation tissue at the junction, and never causes cranial palsies. A bulging drum indicates otitis media. Improvement with drops argues against invasive disease."
+     "explanation": "Necrotizing otitis externa is an invasive skull-base osteomyelitis seen in elderly patients with diabetes and in immunocompromised patients. The hallmarks are severe, unremitting pain out of proportion to exam (worse at night), granulation tissue at the bony-cartilaginous junction of the canal, failure of topical therapy, and cranial nerve involvement—most often the facial nerve (CN VII) as infection tracks through the stylomastoid foramen. A simple swimmer's ear is self-limited, lacks granulation tissue at the junction, and never causes cranial palsies. A bulging drum indicates otitis media. Improvement with drops argues against invasive disease."
     },
     {
      "type": "question",
@@ -317,7 +317,7 @@
    ],
    "diagnosis": "Necrotizing (malignant) otitis externa with facial nerve palsy",
    "pearls": [
-    "Suspect necrotizing otitis externa in an elderly diabetic or immunocompromised patient with severe nocturnal otalgia out of proportion, granulation tissue at the bony-cartilaginous junction, and failure of topical drops.",
+    "Suspect necrotizing otitis externa in an elderly patient with diabetes or an immunocompromised patient with severe nocturnal otalgia out of proportion, granulation tissue at the bony-cartilaginous junction, and failure of topical drops.",
     "Cranial neuropathies (CN VII first, then IX-XII at the jugular foramen) signal skull-base osteomyelitis and a worse prognosis.",
     "Pseudomonas aeruginosa is the dominant pathogen; treat with prolonged systemic antipseudomonal therapy and biopsy/culture granulation tissue.",
     "ESR/CRP plus CT (bone) and MRI (soft tissue) confirm and monitor disease; tight glucose control and ENT debridement are essential."
@@ -1576,7 +1576,7 @@
    "setting": "clinic",
    "patient": "36-year-old man",
    "chiefComplaint": "He reports an intensely itchy, blocked ear with debris despite using antibiotic ear drops for several weeks.",
-   "history": "A 36-year-old man presents to the clinic with 3 weeks of an intensely itchy, full-feeling right ear that has not improved, and in fact worsened, despite using antibiotic-steroid ear drops prescribed for presumed swimmer's ear. He notes dull discomfort, decreased hearing on that side, and occasional thin discharge. He is an avid swimmer and frequently uses cotton swabs. He denies fever, severe pain, vertigo, or facial weakness. He recently finished the prolonged course of topical antibiotic drops without relief. His PMH is unremarkable; he is not diabetic and not immunocompromised. He takes no systemic medications and has no allergies. He works as a lifeguard, swims daily, and lives alone. There is no family history of ear disease. He reports the itching is the most prominent and distressing symptom and that cleaning the ear with swabs only briefly helps before the fullness returns. He has not had ear surgery and uses no hearing aids. He has noticed small flecks of dark material on his cotton swabs.",
+   "history": "A 36-year-old man presents to the clinic with 3 weeks of an intensely itchy, full-feeling right ear that has not improved, and in fact worsened, despite using antibiotic-steroid ear drops prescribed for presumed swimmer's ear. He notes dull discomfort, decreased hearing on that side, and occasional thin discharge. He is an avid swimmer and frequently uses cotton swabs. He denies fever, severe pain, vertigo, or facial weakness. He recently finished the prolonged course of topical antibiotic drops without relief. His PMH is unremarkable; he does not have diabetes and is not immunocompromised. He takes no systemic medications and has no allergies. He works as a lifeguard, swims daily, and lives alone. There is no family history of ear disease. He reports the itching is the most prominent and distressing symptom and that cleaning the ear with swabs only briefly helps before the fullness returns. He has not had ear surgery and uses no hearing aids. He has noticed small flecks of dark material on his cotton swabs.",
    "vitals": {
     "BP": "122/76 mmHg",
     "HR": "70 bpm",
@@ -1597,7 +1597,7 @@
       "Cholesteatoma"
      ],
      "answer": 1,
-     "explanation": "Intense itching, a sensation of fullness, and cottony debris with visible black fungal hyphae after a course of antibiotic drops point to otomycosis, fungal otitis externa, most often caused by Aspergillus (classically Aspergillus niger giving the black 'pepper' appearance) or Candida; prolonged topical antibiotics promote fungal overgrowth by suppressing normal flora. Bacterial Pseudomonas otitis externa typically causes severe pain and tenderness with purulent discharge rather than itching and fungal elements, and would usually respond to the antibiotic drops. Malignant otitis externa occurs in elderly diabetics/immunocompromised patients with severe pain and granulation tissue at the bony-cartilaginous junction, absent here. Cholesteatoma is a keratin sac in the middle ear/attic with chronic drainage, not canal fungal debris."
+     "explanation": "Intense itching, a sensation of fullness, and cottony debris with visible black fungal hyphae after a course of antibiotic drops point to otomycosis, fungal otitis externa, most often caused by Aspergillus (classically Aspergillus niger giving the black 'pepper' appearance) or Candida; prolonged topical antibiotics promote fungal overgrowth by suppressing normal flora. Bacterial Pseudomonas otitis externa typically causes severe pain and tenderness with purulent discharge rather than itching and fungal elements, and would usually respond to the antibiotic drops. Malignant otitis externa occurs in elderly patients with diabetes or immunocompromise and causes severe pain and granulation tissue at the bony-cartilaginous junction, absent here. Cholesteatoma is a keratin sac in the middle ear/attic with chronic drainage, not canal fungal debris."
     },
     {
      "type": "question",
@@ -3201,7 +3201,7 @@
     {
      "type": "question",
      "label": "INITIAL APPROACH",
-     "question": "A black nasal eschar with insensate, non-bleeding mucosa in a diabetic in DKA with progressing facial/orbital signs is most concerning for which diagnosis?",
+     "question": "A black nasal eschar with insensate, non-bleeding mucosa in a patient with diabetes who is in DKA and has progressing facial/orbital signs is most concerning for which diagnosis?",
      "options": [
       "Uncomplicated viral sinusitis",
       "Allergic rhinitis",
@@ -3209,7 +3209,7 @@
       "Nasal polyposis"
      ],
      "answer": 2,
-     "explanation": "Acute invasive fungal rhinosinusitis—classically mucormycosis caused by Rhizopus and related Mucorales—presents in immunocompromised or diabetic ketoacidotic/acidotic patients with rapidly progressive facial pain, a black necrotic eschar, insensate and poorly bleeding (infarcted) mucosa, and angioinvasive spread to the orbit and brain that causes proptosis, ophthalmoplegia, and cranial neuropathies. The low-pH, iron-rich, hyperglycemic environment of DKA specifically favors fungal proliferation and impairs neutrophil function. Viral sinusitis and allergic rhinitis do not cause tissue necrosis or angioinvasion and would not produce these findings. Nasal polyps are pale and benign without any eschar or infarction. The combination of an acidotic diabetic host, frank tissue necrosis, and orbital extension makes invasive mucormycosis the urgent diagnosis to confirm and treat without delay."
+     "explanation": "Acute invasive fungal rhinosinusitis—classically mucormycosis caused by Rhizopus and related Mucorales—presents in patients with immunocompromise or diabetic ketoacidosis/acidosis, with rapidly progressive facial pain, a black necrotic eschar, insensate and poorly bleeding (infarcted) mucosa, and angioinvasive spread to the orbit and brain that causes proptosis, ophthalmoplegia, and cranial neuropathies. The low-pH, iron-rich, hyperglycemic environment of DKA specifically favors fungal proliferation and impairs neutrophil function. Viral sinusitis and allergic rhinitis do not cause tissue necrosis or angioinvasion and would not produce these findings. Nasal polyps are pale and benign without any eschar or infarction. The combination of diabetes with acidosis, frank tissue necrosis, and orbital extension makes invasive mucormycosis the urgent diagnosis to confirm and treat without delay."
     },
     {
      "type": "question",
@@ -3271,7 +3271,7 @@
    ],
    "diagnosis": "Acute invasive fungal rhinosinusitis (mucormycosis)",
    "pearls": [
-    "Suspect invasive mucormycosis in diabetics in DKA or immunocompromised patients with facial pain and a black necrotic, insensate, non-bleeding nasal eschar.",
+    "Suspect invasive mucormycosis in patients with DKA and in immunocompromised patients with facial pain and a black necrotic, insensate, non-bleeding nasal eschar.",
     "Angioinvasion causes orbital/cavernous-sinus extension (proptosis, ophthalmoplegia, cranial neuropathies); biopsy shows broad pauciseptate hyphae branching at wide angles.",
     "Do not wait for cultures—start treatment immediately based on frozen section and clinical suspicion.",
     "Management is the triad of emergent surgical debridement, liposomal amphotericin B, and correction of the underlying condition (acidosis/hyperglycemia)."
@@ -3284,7 +3284,7 @@
    "setting": "clinic",
    "patient": "27-year-old woman",
    "chiefComplaint": "Long-standing nasal obstruction with thick mucus and facial fullness in a young allergic patient.",
-   "history": "A 27-year-old woman with a history of asthma and allergic rhinitis presents with more than a year of bilateral nasal obstruction, thick tenacious nasal discharge, and a sense of facial pressure and fullness. She reports recurrent 'sinus infections' partially treated with multiple antibiotic courses without lasting improvement. She denies black eschar, severe acute pain, visual changes, or systemic toxicity. PMH: atopic asthma, allergic rhinitis, eczema. Medications: inhaled corticosteroid, cetirizine, intranasal steroid used intermittently. Allergies: dust mite and mold sensitization on prior testing. Social: nonsmoker, teacher. Family history: atopy. She is immunocompetent and not diabetic. She notes the discharge is sometimes described by clinicians as thick and 'peanut-buttery,' and a prior outside CT reportedly showed 'opacified sinuses with bright material.' She has had progressive but painless facial changes, with a sense that one cheek looks slightly fuller. The course has been chronic and indolent rather than fulminant.",
+   "history": "A 27-year-old woman with a history of asthma and allergic rhinitis presents with more than a year of bilateral nasal obstruction, thick tenacious nasal discharge, and a sense of facial pressure and fullness. She reports recurrent 'sinus infections' partially treated with multiple antibiotic courses without lasting improvement. She denies black eschar, severe acute pain, visual changes, or systemic toxicity. PMH: atopic asthma, allergic rhinitis, eczema. Medications: inhaled corticosteroid, cetirizine, intranasal steroid used intermittently. Allergies: dust mite and mold sensitization on prior testing. Social: nonsmoker, teacher. Family history: atopy. She is immunocompetent and does not have diabetes. She notes the discharge is sometimes described by clinicians as thick and 'peanut-buttery,' and a prior outside CT reportedly showed 'opacified sinuses with bright material.' She has had progressive but painless facial changes, with a sense that one cheek looks slightly fuller. The course has been chronic and indolent rather than fulminant.",
    "vitals": {
     "BP": "116/74 mmHg",
     "HR": "72 bpm",
@@ -4800,7 +4800,7 @@
       "Chronic invasive fungal sinusitis"
      ],
      "answer": 1,
-     "explanation": "Granulomatosis with polyangiitis classically affects the upper respiratory tract (crusting, epistaxis, septal perforation, saddle-nose deformity, serous otitis media), the lungs (nodules, hemoptysis), and the kidneys (pauci-immune glomerulonephritis with hematuria). This ENT-lung-kidney pattern with constitutional symptoms and purpura is characteristic. Sarcoidosis causes granulomas but rarely produces this destructive necrotizing nasal disease with glomerulonephritis. Cocaine-induced midline destruction is in the differential for septal/palatal destruction but the patient denies use and lacks the systemic lung/renal/vasculitic features. Invasive fungal sinusitis typically occurs in immunocompromised/diabetic hosts and does not explain the renal disease and purpura.",
+     "explanation": "Granulomatosis with polyangiitis classically affects the upper respiratory tract (crusting, epistaxis, septal perforation, saddle-nose deformity, serous otitis media), the lungs (nodules, hemoptysis), and the kidneys (pauci-immune glomerulonephritis with hematuria). This ENT-lung-kidney pattern with constitutional symptoms and purpura is characteristic. Sarcoidosis causes granulomas but rarely produces this destructive necrotizing nasal disease with glomerulonephritis. Cocaine-induced midline destruction is in the differential for septal/palatal destruction but the patient denies use and lacks the systemic lung/renal/vasculitic features. Invasive fungal sinusitis typically occurs in hosts with immunocompromise or diabetes and does not explain the renal disease and purpura.",
      "hint": "Think of the classic ENT + lung + kidney vasculitis."
     },
     {
@@ -5262,7 +5262,7 @@
       "Antiviral therapy and supportive care only"
      ],
      "answer": 1,
-     "explanation": "Ludwig angina is polymicrobial (viridans streptococci, anaerobes, and staphylococci from odontogenic flora). After airway control, treat with broad-spectrum IV antibiotics such as ampicillin-sulbactam or a combination like ceftriaxone plus metronidazole (add MRSA coverage as indicated), and pursue source control: surgical decompression/drainage of any collection and removal/treatment of the offending tooth. Oral amoxicillin with discharge is grossly inadequate and unsafe for an airway-threatening infection. Antifungals alone target the wrong pathogens. Antivirals with supportive care ignore the bacterial etiology and the need for source control. Glycemic control is also essential in this diabetic patient."
+     "explanation": "Ludwig angina is polymicrobial (viridans streptococci, anaerobes, and staphylococci from odontogenic flora). After airway control, treat with broad-spectrum IV antibiotics such as ampicillin-sulbactam or a combination like ceftriaxone plus metronidazole (add MRSA coverage as indicated), and pursue source control: surgical decompression/drainage of any collection and removal/treatment of the offending tooth. Oral amoxicillin with discharge is grossly inadequate and unsafe for an airway-threatening infection. Antifungals alone target the wrong pathogens. Antivirals with supportive care ignore the bacterial etiology and the need for source control. Glycemic control is also essential in this patient with diabetes."
     },
     {
      "type": "question",
@@ -6616,7 +6616,7 @@
       "Discharge home with reassurance and no antibiotics"
      ],
      "answer": 1,
-     "explanation": "Acute bacterial parotitis without an organized abscess is managed medically: rehydration to restore salivary flow, empiric IV antibiotics covering S. aureus (including MRSA risk) and oral anaerobes, sialogogues (sour candy/lemon) and gland massage to promote ductal drainage, warm compresses, meticulous oral hygiene, and stopping or minimizing anticholinergics. Most cases resolve with these measures plus correcting the underlying dehydration. Surgery is reserved for abscess formation or failure to improve, not diffuse inflammation. Antivirals are wrong—this is bacterial, with gram-positive cocci in clusters on Gram stain. Withholding antibiotics is unsafe in a septic-appearing diabetic patient. Reverse the predisposing factors and treat the infection."
+     "explanation": "Acute bacterial parotitis without an organized abscess is managed medically: rehydration to restore salivary flow, empiric IV antibiotics covering S. aureus (including MRSA risk) and oral anaerobes, sialogogues (sour candy/lemon) and gland massage to promote ductal drainage, warm compresses, meticulous oral hygiene, and stopping or minimizing anticholinergics. Most cases resolve with these measures plus correcting the underlying dehydration. Surgery is reserved for abscess formation or failure to improve, not diffuse inflammation. Antivirals are wrong—this is bacterial, with gram-positive cocci in clusters on Gram stain. Withholding antibiotics is unsafe in a septic-appearing patient with diabetes. Reverse the predisposing factors and treat the infection."
     },
     {
      "type": "question",
@@ -8315,7 +8315,7 @@
       "Permanent tracheostomy in all cases"
      ],
      "answer": 1,
-     "explanation": "Because the infection is odontogenic, definitive source control—extracting or treating the carious offending tooth—plus tight glucose control in this poorly controlled diabetic is essential to prevent recurrence and promote healing. Long-term corticosteroids would impair immune function and worsen glycemic control without addressing the source. Carotid endarterectomy treats atherosclerotic stenosis and has no role here. A permanent tracheostomy is not routinely required; the airway is managed acutely and is typically decannulated once swelling resolves. Eliminating the dental nidus and optimizing diabetes are the durable fixes alongside drainage and antibiotics."
+     "explanation": "Because the infection is odontogenic, definitive source control—extracting or treating the carious offending tooth—plus tight glucose control in this patient with poorly controlled diabetes is essential to prevent recurrence and promote healing. Long-term corticosteroids would impair immune function and worsen glycemic control without addressing the source. Carotid endarterectomy treats atherosclerotic stenosis and has no role here. A permanent tracheostomy is not routinely required; the airway is managed acutely and is typically decannulated once swelling resolves. Eliminating the dental nidus and optimizing diabetes are the durable fixes alongside drainage and antibiotics."
     }
    ],
    "diagnosis": "Parapharyngeal deep neck space abscess (odontogenic)",

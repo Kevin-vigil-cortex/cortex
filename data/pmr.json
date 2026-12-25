@@ -429,7 +429,7 @@
       "Tenderness over the greater tuberosity"
      ],
      "answer": 1,
-     "explanation": "The hallmark of adhesive capsulitis (frozen shoulder) is loss of both active AND passive range of motion in a capsular pattern, with external rotation typically the most restricted — reflecting global capsular contracture. In rotator cuff disease, passive motion is largely preserved even when active motion is limited by pain or weakness. Pain with active overhead reaching is nonspecific and occurs in many shoulder conditions. A positive drop-arm sign suggests a large/full-thickness cuff tear, not capsulitis. Greater tuberosity tenderness points to cuff/subacromial pathology. The equal restriction of active and passive ROM, disproportionately affecting external rotation, is the defining feature here, especially in this diabetic patient."
+     "explanation": "The hallmark of adhesive capsulitis (frozen shoulder) is loss of both active AND passive range of motion in a capsular pattern, with external rotation typically the most restricted — reflecting global capsular contracture. In rotator cuff disease, passive motion is largely preserved even when active motion is limited by pain or weakness. Pain with active overhead reaching is nonspecific and occurs in many shoulder conditions. A positive drop-arm sign suggests a large/full-thickness cuff tear, not capsulitis. Greater tuberosity tenderness points to cuff/subacromial pathology. The equal restriction of active and passive ROM, disproportionately affecting external rotation, is the defining feature here, especially in this patient with diabetes."
     },
     {
      "type": "question",
@@ -442,7 +442,7 @@
       "Social alcohol use"
      ],
      "answer": 1,
-     "explanation": "Diabetes mellitus is the strongest and best-established risk factor for adhesive capsulitis; diabetics develop frozen shoulder more often, more severely, more frequently bilaterally, and with a more protracted course than non-diabetics. Thyroid disease (which she also has) is another recognized association, as are prior immobilization, shoulder surgery/trauma, and female sex in the 40–60 age range. Her teaching occupation is not a specific risk factor. Acetaminophen use is incidental and not causative. Social alcohol consumption is not associated with capsulitis. Recognizing the diabetes-capsulitis link helps anticipate a slower, more difficult recovery and informs counseling about realistic timelines and glycemic optimization."
+     "explanation": "Diabetes mellitus is the strongest and best-established risk factor for adhesive capsulitis; patients with diabetes develop frozen shoulder more often, more severely, more frequently bilaterally, and with a more protracted course than patients without diabetes. Thyroid disease (which she also has) is another recognized association, as are prior immobilization, shoulder surgery/trauma, and female sex in the 40–60 age range. Her teaching occupation is not a specific risk factor. Acetaminophen use is incidental and not causative. Social alcohol consumption is not associated with capsulitis. Recognizing the diabetes-capsulitis link helps anticipate a slower, more difficult recovery and informs counseling about realistic timelines and glycemic optimization."
     },
     {
      "type": "question",
@@ -837,7 +837,7 @@
       "Right-hand dominance"
      ],
      "answer": 1,
-     "explanation": "Diabetes mellitus is a well-established risk factor for trigger finger; diabetics develop it more frequently, often in multiple digits, and respond less reliably to corticosteroid injection. Her HbA1c of 7.8% confirms suboptimal control. Hypothyroidism is also associated, but levothyroxine treatment itself is not the risk — the underlying endocrinopathy is, and her thyroid is being replaced. Social alcohol use has no established link to stenosing tenosynovitis. Hand dominance influences which hand is symptomatic but is not an independent risk factor; repetitive gripping contributes, yet diabetes is the strongest, most exam-relevant association and also predicts a less robust injection response."
+     "explanation": "Diabetes mellitus is a well-established risk factor for trigger finger; patients with diabetes develop it more frequently, often in multiple digits, and respond less reliably to corticosteroid injection. Her HbA1c of 7.8% confirms suboptimal control. Hypothyroidism is also associated, but levothyroxine treatment itself is not the risk — the underlying endocrinopathy is, and her thyroid is being replaced. Social alcohol use has no established link to stenosing tenosynovitis. Hand dominance influences which hand is symptomatic but is not an independent risk factor; repetitive gripping contributes, yet diabetes is the strongest, most exam-relevant association and also predicts a less robust injection response."
     },
     {
      "type": "question",
@@ -868,7 +868,7 @@
       "Repeat the same splinting regimen for another 6 weeks"
      ],
      "answer": 1,
-     "explanation": "After failed splinting, a corticosteroid injection into the flexor tendon sheath at the A1 pulley is the next step and is effective in the majority of non-diabetic patients; even diabetics benefit, though with lower and less durable success and a transient rise in blood glucose she should be warned about. Surgery (open A1 release) is reserved for failure of one or two injections or for fixed locking. Oral prednisone is not standard and exposes her to systemic effects, especially risky with diabetes. Simply repeating an already-failed splinting course wastes time. The correct stepwise escalation is splint to injection to surgery."
+     "explanation": "After failed splinting, a corticosteroid injection into the flexor tendon sheath at the A1 pulley is the next step and is effective in the majority of patients without diabetes; even patients with diabetes benefit, though with lower and less durable success and a transient rise in blood glucose she should be warned about. Surgery (open A1 release) is reserved for failure of one or two injections or for fixed locking. Oral prednisone is not standard and exposes her to systemic effects, especially risky with diabetes. Simply repeating an already-failed splinting course wastes time. The correct stepwise escalation is splint to injection to surgery."
     }
    ],
    "diagnosis": "Trigger finger (stenosing tenosynovitis) of the right middle finger",
@@ -876,7 +876,7 @@
     "The catch occurs as a thickened flexor tendon nodule passes the A1 pulley; the tender nodule sits over the volar MCP joint, not the PIP.",
     "Diabetes predicts both higher incidence and a poorer, less durable response to corticosteroid injection.",
     "Stepwise management: MCP-blocking splint and activity modification, then sheath corticosteroid injection, then A1 pulley release for refractory or locked digits.",
-    "Warn diabetic patients that a steroid injection can transiently elevate blood glucose."
+    "Warn patients with diabetes that a steroid injection can transiently elevate blood glucose."
    ],
    "id": "pmr-011"
   },
@@ -2612,7 +2612,7 @@
      "explanation": "A loose socket with pistoning and distal-end redness from 'verrucous'/choke-type irritation reflects residual-limb volume loss as the limb continues to mature—the classic fix is adding prosthetic sock ply or, if persistent, a socket modification or refit. DVT presents with calf swelling, warmth, and pain, not socket looseness, and is not suggested here. Recurrent gangrene would show necrosis, drainage, or systemic signs—absent in this scenario. It is not benign break-in: ignoring pistoning leads to skin breakdown. Volume fluctuation is expected in the first year and is managed by sock-ply titration before considering a new socket."
     }
    ],
-   "diagnosis": "Transtibial (below-knee) amputation rehabilitation in a dysvascular/diabetic amputee, with residual-limb shaping and K3-level prosthetic prescription",
+   "diagnosis": "Transtibial (below-knee) amputation rehabilitation in an amputee with diabetes and vascular disease, with residual-limb shaping and K3-level prosthetic prescription",
    "pearls": [
     "Residual limb shaping with a shrinker or figure-of-eight elastic wrap precedes any fitting; use a preparatory prosthesis before a definitive one because volume changes for up to a year.",
     "Medicare K-levels drive component selection: K1 SACH foot for household ambulators, K3 energy-storing/dynamic-response foot for variable-cadence community ambulators.",

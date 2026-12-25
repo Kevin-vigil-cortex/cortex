@@ -887,7 +887,7 @@ function initRouter() {
 async function loadSpecialty(key) {
   if (store.cache[key]) return store.cache[key];
   const r = await fetch(
-    `data/${key}.json${['cardiology', 'emergency-medicine', 'neurology'].includes(key) ? '?v=5' : ''}`
+    `data/${key}.json${['cardiology', 'emergency-medicine', 'neurology'].includes(key) ? '?v=6' : ''}`
   );
   if (!r.ok) throw new Error(`no data for ${key}`);
   const data = await r.json();
@@ -900,7 +900,7 @@ async function loadSpecialty(key) {
 async function ensureIndex() {
   if (store.index) return store.index;
   try {
-    store.index = await fetch('data/index.json?v=3').then(r => (r.ok ? r.json() : null));
+    store.index = await fetch('data/index.json?v=4').then(r => (r.ok ? r.json() : null));
   } catch {
     store.index = null;
   }

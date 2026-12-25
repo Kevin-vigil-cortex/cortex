@@ -1941,7 +1941,7 @@
       "Acute angle-closure glaucoma"
      ],
      "answer": 1,
-     "explanation": "Acute, painless, severe monocular vision loss with a pale edematous retina, a cherry-red spot (intact choroidal perfusion showing through at the thin foveola), arterial box-carring, and a dense RAPD is the classic picture of central retinal artery occlusion. CRVO causes the opposite fundus appearance-diffuse retinal hemorrhages, tortuous dilated veins ('blood-and-thunder')-not a pale retina with box-carring. Vitreous hemorrhage obscures the fundus view and is associated with floaters, often in diabetics, without a cherry-red spot. Acute angle closure is painful, with a red eye, hazy cornea, mid-dilated pupil, and very high IOP-none of which are present in this white, soft, painless eye."
+     "explanation": "Acute, painless, severe monocular vision loss with a pale edematous retina, a cherry-red spot (intact choroidal perfusion showing through at the thin foveola), arterial box-carring, and a dense RAPD is the classic picture of central retinal artery occlusion. CRVO causes the opposite fundus appearance-diffuse retinal hemorrhages, tortuous dilated veins ('blood-and-thunder')-not a pale retina with box-carring. Vitreous hemorrhage obscures the fundus view and is associated with floaters, often in patients with diabetes, without a cherry-red spot. Acute angle closure is painful, with a red eye, hazy cornea, mid-dilated pupil, and very high IOP-none of which are present in this white, soft, painless eye."
     },
     {
      "type": "question",
@@ -2037,7 +2037,7 @@
       "Proliferative diabetic retinopathy without occlusion"
      ],
      "answer": 1,
-     "explanation": "Diffuse hemorrhages in all four quadrants with dilated, tortuous veins, disc edema, cotton-wool spots, and macular edema-the 'blood-and-thunder' fundus-define central retinal vein occlusion. CRAO instead shows a pale, whitened retina with a cherry-red spot and box-carring, not widespread hemorrhage. Hypertensive emergency can cause disc edema and some hemorrhages but is typically bilateral and lacks the unilateral venous engorgement and dense four-quadrant hemorrhage of CRVO. Proliferative diabetic retinopathy features neovascularization and is usually bilateral and more symmetric; while this patient is diabetic, the acute, unilateral, venous-pattern picture is occlusive CRVO. His hypertension, diabetes, glaucoma, and OSA are all CRVO risk factors."
+     "explanation": "Diffuse hemorrhages in all four quadrants with dilated, tortuous veins, disc edema, cotton-wool spots, and macular edema-the 'blood-and-thunder' fundus-define central retinal vein occlusion. CRAO instead shows a pale, whitened retina with a cherry-red spot and box-carring, not widespread hemorrhage. Hypertensive emergency can cause disc edema and some hemorrhages but is typically bilateral and lacks the unilateral venous engorgement and dense four-quadrant hemorrhage of CRVO. Proliferative diabetic retinopathy features neovascularization and is usually bilateral and more symmetric; while this patient has diabetes, the acute, unilateral, venous-pattern picture is occlusive CRVO. His hypertension, diabetes, glaucoma, and OSA are all CRVO risk factors."
     },
     {
      "type": "result",
@@ -2120,7 +2120,7 @@
       "Migraine with visual aura"
      ],
      "answer": 1,
-     "explanation": "New flashes (photopsias from vitreoretinal traction), a sudden shower of floaters, and a progressive curtain/shadow in the visual field are the hallmark warning sequence of a rhegmatogenous retinal detachment, especially in a high myope with lattice degeneration and a family history. A simple posterior vitreous detachment causes flashes and floaters but no field-cutting curtain or detached retina-though it can precipitate a tear. Diabetic vitreous hemorrhage causes floaters but this patient is not diabetic and has a visible tear with detachment, not blood. Migraine aura is a transient, often bilateral scintillating scotoma lasting minutes with full recovery, not a persistent monocular curtain with a fundus lesion."
+     "explanation": "New flashes (photopsias from vitreoretinal traction), a sudden shower of floaters, and a progressive curtain/shadow in the visual field are the hallmark warning sequence of a rhegmatogenous retinal detachment, especially in a high myope with lattice degeneration and a family history. A simple posterior vitreous detachment causes flashes and floaters but no field-cutting curtain or detached retina-though it can precipitate a tear. Diabetic vitreous hemorrhage causes floaters but this patient does not have diabetes and has a visible tear with detachment, not blood. Migraine aura is a transient, often bilateral scintillating scotoma lasting minutes with full recovery, not a persistent monocular curtain with a fundus lesion."
     },
     {
      "type": "question",
@@ -4308,7 +4308,7 @@
       "Topical antibiotic drops alone"
      ],
      "answer": 1,
-     "explanation": "Acute dacryocystitis is treated first with systemic (oral or, if systemically ill/diabetic, intravenous) antibiotics covering common organisms such as Staphylococcus and Streptococcus, plus warm compresses; a pointing abscess can be incised and drained. Crucially, probing and irrigation are NOT performed during the acute infection because instrumentation can spread infection and cause cellulitis or fistula. Dacryocystorhinostomy (DCR) is the definitive procedure to bypass the obstruction but is performed electively after the acute infection resolves, not emergently the same day. Topical drops alone are inadequate for an infection within the sac and soft tissues. Antibiotics with supportive care now, and deferred definitive surgery, is the correct sequence; her diabetes and fever lower the threshold for IV therapy and admission.",
+     "explanation": "Acute dacryocystitis is treated first with systemic (oral or, if the patient is systemically ill or has diabetes, intravenous) antibiotics covering common organisms such as Staphylococcus and Streptococcus, plus warm compresses; a pointing abscess can be incised and drained. Crucially, probing and irrigation are NOT performed during the acute infection because instrumentation can spread infection and cause cellulitis or fistula. Dacryocystorhinostomy (DCR) is the definitive procedure to bypass the obstruction but is performed electively after the acute infection resolves, not emergently the same day. Topical drops alone are inadequate for an infection within the sac and soft tissues. Antibiotics with supportive care now, and deferred definitive surgery, is the correct sequence; her diabetes and fever lower the threshold for IV therapy and admission.",
      "subspecialty": "oculoplastics"
     },
     {
@@ -4349,7 +4349,7 @@
    "pearls": [
     "Acute dacryocystitis is a tender, red swelling below the medial canthus with purulent reflux from the punctum, arising from nasolacrimal duct obstruction.",
     "Treat acutely with systemic antibiotics and warm compresses; do NOT probe or irrigate during the acute infection.",
-    "Watch for orbital extension—proptosis, ophthalmoplegia, or vision change—especially in diabetics; escalate to IV antibiotics and imaging.",
+    "Watch for orbital extension—proptosis, ophthalmoplegia, or vision change—especially in patients with diabetes; escalate to IV antibiotics and imaging.",
     "Definitive prevention of recurrence is elective dacryocystorhinostomy after the acute episode resolves."
    ],
    "id": "oph-050"
@@ -5255,7 +5255,7 @@
    ],
    "diagnosis": "Center-involving diabetic macular edema secondary to nonproliferative diabetic retinopathy",
    "pearls": [
-    "Diabetic macular edema is the leading cause of vision loss in diabetics and can occur at any stage of retinopathy.",
+    "Diabetic macular edema is the leading cause of vision loss in patients with diabetes and can occur at any stage of retinopathy.",
     "Macular OCT showing increased central subfield thickness with intraretinal cysts confirms and monitors DME.",
     "Intravitreal anti-VEGF is first-line for center-involving DME with reduced vision, superior to focal laser.",
     "Systemic glycemic and blood pressure control remains the cornerstone of slowing retinopathy progression."
@@ -5307,7 +5307,7 @@
       "Central retinal vein occlusion"
      ],
      "answer": 0,
-     "explanation": "Proliferative diabetic retinopathy is the leading cause of spontaneous vitreous hemorrhage; fragile neovascular vessels bleed, especially as the vitreous separates, and his long-standing diabetes with prior PRP makes this most likely. Rhegmatogenous retinal detachment can cause hemorrhage but the B-scan showed the retina flat and attached, excluding it. A posterior vitreous detachment can tear a vessel and bleed, but in a diabetic with proliferative disease, neovascular bleeding is the dominant mechanism. Central retinal vein occlusion causes diffuse retinal hemorrhages and edema rather than isolated dense vitreous hemorrhage, and would usually allow some fundus view early."
+     "explanation": "Proliferative diabetic retinopathy is the leading cause of spontaneous vitreous hemorrhage; fragile neovascular vessels bleed, especially as the vitreous separates, and his long-standing diabetes with prior PRP makes this most likely. Rhegmatogenous retinal detachment can cause hemorrhage but the B-scan showed the retina flat and attached, excluding it. A posterior vitreous detachment can tear a vessel and bleed, but in a patient with diabetes and proliferative disease, neovascular bleeding is the dominant mechanism. Central retinal vein occlusion causes diffuse retinal hemorrhages and edema rather than isolated dense vitreous hemorrhage, and would usually allow some fundus view early."
     },
     {
      "type": "question",
@@ -8731,7 +8731,7 @@
       "Antifungal therapy alone without antibacterial coverage"
      ],
      "answer": 1,
-     "explanation": "The mainstay is urgent, high-dose intravenous broad-spectrum antibiotics. Because Staphylococcus aureus (often from facial furuncles, as here) is the most common organism, empiric coverage must include anti-staphylococcal therapy with MRSA coverage (e.g., vancomycin) plus broad gram-negative and anaerobic coverage, alongside source control of the facial/sinus infection. Anticoagulation is often added to limit thrombus propagation, weighing bleeding risk. Oral antibiotics or topical drops are grossly inadequate for this life-threatening infection. Enucleation does not treat the sinus thrombosis. Antifungal coverage (for mucormycosis) is important specifically in a diabetic with ketoacidosis and must be considered, but it should be added to—not replace—antibacterial therapy; empiric antibacterial coverage remains the cornerstone here given the staphylococcal facial source."
+     "explanation": "The mainstay is urgent, high-dose intravenous broad-spectrum antibiotics. Because Staphylococcus aureus (often from facial furuncles, as here) is the most common organism, empiric coverage must include anti-staphylococcal therapy with MRSA coverage (e.g., vancomycin) plus broad gram-negative and anaerobic coverage, alongside source control of the facial/sinus infection. Anticoagulation is often added to limit thrombus propagation, weighing bleeding risk. Oral antibiotics or topical drops are grossly inadequate for this life-threatening infection. Enucleation does not treat the sinus thrombosis. Antifungal coverage (for mucormycosis) is important specifically in a patient with diabetic ketoacidosis and must be considered, but it should be added to—not replace—antibacterial therapy; empiric antibacterial coverage remains the cornerstone here given the staphylococcal facial source."
     },
     {
      "type": "question",
@@ -8745,7 +8745,7 @@
       "Open-angle glaucoma"
      ],
      "answer": 1,
-     "explanation": "A poorly controlled diabetic in ketoacidosis with orbital/sinus signs is at high risk for rhino-orbital-cerebral mucormycosis, an angioinvasive fungal infection that also causes proptosis, ophthalmoplegia, and cranial neuropathies and can secondarily thrombose the cavernous sinus; it requires emergent endoscopy looking for black necrotic eschar, tissue biopsy, liposomal amphotericin B, and aggressive surgical debridement. Missing it is fatal. Bacterial conjunctivitis, allergic rhinitis, migraine, and open-angle glaucoma neither explain this fulminant toxic picture nor pose the same mortality. The acidotic, hyperglycemic milieu uniquely favors Mucorales, so this must be actively excluded with nasal/sinus examination and biopsy while broad antibacterial therapy continues."
+     "explanation": "A patient with poorly controlled diabetes and ketoacidosis who has orbital/sinus signs is at high risk for rhino-orbital-cerebral mucormycosis, an angioinvasive fungal infection that also causes proptosis, ophthalmoplegia, and cranial neuropathies and can secondarily thrombose the cavernous sinus; it requires emergent endoscopy looking for black necrotic eschar, tissue biopsy, liposomal amphotericin B, and aggressive surgical debridement. Missing it is fatal. Bacterial conjunctivitis, allergic rhinitis, migraine, and open-angle glaucoma neither explain this fulminant toxic picture nor pose the same mortality. The acidotic, hyperglycemic milieu uniquely favors Mucorales, so this must be actively excluded with nasal/sinus examination and biopsy while broad antibacterial therapy continues."
     },
     {
      "type": "question",
@@ -8767,7 +8767,7 @@
     "Cavernous sinus thrombosis: proptosis, chemosis, painful ophthalmoplegia (CN III, IV, VI), V1–V2 sensory loss, and a pupil abnormality—classically becoming bilateral due to intercavernous communication.",
     "It often follows infection of the midface 'danger triangle' (furuncles squeezed) or paranasal sinuses; Staphylococcus aureus is the most common organism.",
     "Confirm with contrast CT/MRI and MR venography; treat with urgent high-dose IV antibiotics (include MRSA coverage), source control, and consider anticoagulation.",
-    "In a diabetic with ketoacidosis, urgently exclude rhino-orbital-cerebral mucormycosis (black eschar, biopsy, amphotericin B, debridement)."
+    "In a patient with diabetic ketoacidosis, urgently exclude rhino-orbital-cerebral mucormycosis (black eschar, biopsy, amphotericin B, debridement)."
    ],
    "id": "oph-100"
   }

@@ -814,7 +814,7 @@
       "Honey-colored crusting over an erosion"
      ],
      "answer": 1,
-     "explanation": "The combination of a waxy yellow-brown atrophic plaque with visible telangiectasias through epidermal thinning, a raised brownish border, and a tendency to ulcerate is classic for necrobiosis lipoidica, which preferentially affects the pretibial skin of diabetics. Auspitz sign indicates psoriasis, which produces thick silvery scale rather than atrophy. Tense subepidermal bullae suggest bullous pemphigoid or porphyria, not atrophic plaques. Honey-colored crusting is impetigo. The atrophy with telangiectasias, plus this patient's long-standing type 1 diabetes, points strongly toward necrobiosis lipoidica.",
+     "explanation": "The combination of a waxy yellow-brown atrophic plaque with visible telangiectasias through epidermal thinning, a raised brownish border, and a tendency to ulcerate is classic for necrobiosis lipoidica, which preferentially affects the pretibial skin of patients with diabetes. Auspitz sign indicates psoriasis, which produces thick silvery scale rather than atrophy. Tense subepidermal bullae suggest bullous pemphigoid or porphyria, not atrophic plaques. Honey-colored crusting is impetigo. The atrophy with telangiectasias, plus this patient's long-standing type 1 diabetes, points strongly toward necrobiosis lipoidica.",
      "type_note": ""
     },
     {
@@ -847,7 +847,7 @@
       "Wide local surgical excision of all plaques"
      ],
      "answer": 1,
-     "explanation": "First-line therapy for active necrobiosis lipoidica is potent topical corticosteroids under occlusion or intralesional triamcinolone injected into the inflamed advancing border; the goal is to halt progression, as the atrophic center cannot be restored. Steroids should not be applied to the atrophic center, which would worsen atrophy. Isotretinoin is not standard. Terbinafine treats dermatophytes, irrelevant to a granulomatous process. Surgical excision is generally avoided because poor wound healing in diabetics and the Koebner phenomenon risk new lesions at the surgical site; recurrence is common. Tight glycemic control has not been proven to reverse lesions but is still recommended overall.",
+     "explanation": "First-line therapy for active necrobiosis lipoidica is potent topical corticosteroids under occlusion or intralesional triamcinolone injected into the inflamed advancing border; the goal is to halt progression, as the atrophic center cannot be restored. Steroids should not be applied to the atrophic center, which would worsen atrophy. Isotretinoin is not standard. Terbinafine treats dermatophytes, irrelevant to a granulomatous process. Surgical excision is generally avoided because poor wound healing in patients with diabetes and the Koebner phenomenon risk new lesions at the surgical site; recurrence is common. Tight glycemic control has not been proven to reverse lesions but is still recommended overall.",
      "type_note": ""
     },
     {
@@ -867,7 +867,7 @@
    ],
    "diagnosis": "Necrobiosis lipoidica (diabeticorum)",
    "pearls": [
-    "Necrobiosis lipoidica presents as yellow-brown atrophic pretibial plaques with telangiectasias and a raised violaceous border, classically in long-standing diabetics.",
+    "Necrobiosis lipoidica presents as yellow-brown atrophic pretibial plaques with telangiectasias and a raised violaceous border, classically in patients with long-standing diabetes.",
     "Biopsy, when needed, should be taken from the active border and shows palisading granulomatous dermatitis with layered necrobiosis of collagen and plasma cells.",
     "First-line treatment is potent topical or intralesional corticosteroid to the inflamed edge; surgery is avoided due to poor healing and Koebnerization.",
     "Watch for chronic ulceration, secondary infection, and rare squamous cell carcinoma arising within long-standing lesions."
@@ -1856,7 +1856,7 @@
     {
      "type": "question",
      "label": "MONITORING",
-     "question": "What counseling and monitoring point is most important for this diabetic patient on oral terbinafine?",
+     "question": "What counseling and monitoring point is most important for this patient with diabetes on oral terbinafine?",
      "options": [
       "The nail will look normal within two weeks of finishing the pills",
       "No follow-up is needed because terbinafine has no significant interactions or toxicities",
@@ -4346,7 +4346,7 @@
    "id": "dm-053"
   },
   {
-   "title": "Severe Leg Pain and Skin Changes in a Diabetic Man",
+   "title": "Severe Leg Pain and Skin Changes in a Man With Diabetes",
    "difficulty": "hard",
    "setting": "emergency department",
    "patient": "60-year-old man",
@@ -6596,7 +6596,7 @@
       "Topical antifungal monotherapy"
      ],
      "answer": 0,
-     "explanation": "Initial management of prurigo nodularis targets the itch-scratch cycle: high-potency topical or intralesional corticosteroids for individual nodules, emollients, and antipruritic strategies (e.g., menthol, antihistamines, gabapentinoids, or topical calcineurin inhibitors), plus treating any identified underlying systemic cause. this is correct. B is wrong: isotretinoin is for acne/keratinization disorders, not prurigo nodularis. C is wrong: indefinite high-dose systemic steroids carry unacceptable risks, especially in a diabetic with CKD. D is wrong: there is no fungal infection; antifungal monotherapy would not address the pruritic nodules."
+     "explanation": "Initial management of prurigo nodularis targets the itch-scratch cycle: high-potency topical or intralesional corticosteroids for individual nodules, emollients, and antipruritic strategies (e.g., menthol, antihistamines, gabapentinoids, or topical calcineurin inhibitors), plus treating any identified underlying systemic cause. this is correct. B is wrong: isotretinoin is for acne/keratinization disorders, not prurigo nodularis. C is wrong: indefinite high-dose systemic steroids carry unacceptable risks, especially in a patient with diabetes and CKD. D is wrong: there is no fungal infection; antifungal monotherapy would not address the pruritic nodules."
     },
     {
      "type": "question",
@@ -8215,12 +8215,12 @@
      "question": "Which feature combination most strongly suggests the correct, often-overlooked diagnosis rather than an autoimmune blistering disease or bullous cellulitis?",
      "options": [
       "Painful, flaccid bullae with a positive Nikolsky sign and oral erosions",
-      "Spontaneous, painless tense bullae on non-inflamed acral skin in a long-standing diabetic, with negative Nikolsky and no mucosal involvement",
+      "Spontaneous, painless tense bullae on non-inflamed acral skin in a patient with long-standing diabetes, with negative Nikolsky and no mucosal involvement",
       "Tense bullae arising on urticarial, intensely itchy plaques in an elderly patient",
       "A single hot, tender bulla over spreading erythema with fever"
      ],
      "answer": 1,
-     "explanation": "Spontaneous, painless, tense bullae erupting on normal-appearing acral skin (feet/lower legs) in a patient with long-standing diabetes, with a negative Nikolsky sign and no mucosal involvement, is characteristic of bullosis diabeticorum (diabetic bullae), so this is the answer. Painful flaccid bullae with positive Nikolsky and oral erosions suggest pemphigus vulgaris. Tense bullae on urticarial, pruritic plaques in the elderly suggest bullous pemphigoid. A single hot, tender bulla over spreading erythema with fever suggests bullous cellulitis/infection. The painless, noninflammatory, spontaneous nature on acral skin in a diabetic, without mucosal or systemic features, points to this benign but distinctive entity."
+     "explanation": "Spontaneous, painless, tense bullae erupting on normal-appearing acral skin (feet/lower legs) in a patient with long-standing diabetes, with a negative Nikolsky sign and no mucosal involvement, is characteristic of bullosis diabeticorum (diabetic bullae), so this is the answer. Painful flaccid bullae with positive Nikolsky and oral erosions suggest pemphigus vulgaris. Tense bullae on urticarial, pruritic plaques in the elderly suggest bullous pemphigoid. A single hot, tender bulla over spreading erythema with fever suggests bullous cellulitis/infection. The painless, noninflammatory, spontaneous nature on acral skin in a patient with diabetes, without mucosal or systemic features, points to this benign but distinctive entity."
     },
     {
      "type": "question",
@@ -8251,7 +8251,7 @@
       "Empiric IV antibiotics and admission"
      ],
      "answer": 1,
-     "explanation": "Bullosis diabeticorum is self-limited; management is conservative—keep blisters intact to act as a sterile dressing, use gentle wound care, monitor for secondary infection (important in diabetics with neuropathy), and optimize glycemic control—so this is the answer. Systemic corticosteroids are the treatment for autoimmune blistering diseases such as pemphigus or pemphigoid and are unnecessary and potentially harmful here, worsening hyperglycemia. Wide surgical excision is inappropriate for a benign, self-resolving condition. Empiric IV antibiotics and admission are not warranted without evidence of infection. Lesions typically heal over 2-5 weeks without scarring; foot protection and diabetic foot care are key given concurrent neuropathy."
+     "explanation": "Bullosis diabeticorum is self-limited; management is conservative—keep blisters intact to act as a sterile dressing, use gentle wound care, monitor for secondary infection (important in patients with diabetes and neuropathy), and optimize glycemic control—so this is the answer. Systemic corticosteroids are the treatment for autoimmune blistering diseases such as pemphigus or pemphigoid and are unnecessary and potentially harmful here, worsening hyperglycemia. Wide surgical excision is inappropriate for a benign, self-resolving condition. Empiric IV antibiotics and admission are not warranted without evidence of infection. Lesions typically heal over 2-5 weeks without scarring; foot protection and diabetic foot care are key given concurrent neuropathy."
     },
     {
      "type": "question",
@@ -8264,12 +8264,12 @@
       "Because the blisters indicate an underlying internal malignancy"
      ],
      "answer": 1,
-     "explanation": "Although bullosis diabeticorum is benign and self-resolving, peripheral neuropathy (reduced protective sensation), peripheral vascular disease, and impaired wound healing in diabetics mean that ruptured blisters can become secondarily infected or evolve into non-healing diabetic foot ulcers, so this is the answer; vigilant foot care and follow-up are essential. The condition does not transform into pemphigus vulgaris. It is not contagious, as it is not infectious in origin. It is not a marker of internal malignancy; it reflects chronic, poorly controlled diabetes. Patient education on inspecting the feet daily and protecting the skin is a critical part of management."
+     "explanation": "Although bullosis diabeticorum is benign and self-resolving, peripheral neuropathy (reduced protective sensation), peripheral vascular disease, and impaired wound healing in patients with diabetes mean that ruptured blisters can become secondarily infected or evolve into non-healing diabetic foot ulcers, so this is the answer; vigilant foot care and follow-up are essential. The condition does not transform into pemphigus vulgaris. It is not contagious, as it is not infectious in origin. It is not a marker of internal malignancy; it reflects chronic, poorly controlled diabetes. Patient education on inspecting the feet daily and protecting the skin is a critical part of management."
     }
    ],
    "diagnosis": "Bullosis diabeticorum (diabetic bullae)",
    "pearls": [
-    "Bullosis diabeticorum presents as spontaneous, painless, tense bullae on non-inflamed acral skin in long-standing diabetics, with negative Nikolsky and no mucosal involvement.",
+    "Bullosis diabeticorum presents as spontaneous, painless, tense bullae on non-inflamed acral skin in patients with long-standing diabetes, with negative Nikolsky and no mucosal involvement.",
     "Biopsy with DIF is negative (no immune deposits), distinguishing it from pemphigus and bullous pemphigoid when there is diagnostic doubt.",
     "Management is conservative—keep blisters intact, prevent secondary infection, and optimize glycemic control; lesions heal in weeks without scarring.",
     "Coexisting neuropathy and poor healing raise the risk of secondary infection and non-healing ulcers, so diligent diabetic foot care and follow-up are essential."

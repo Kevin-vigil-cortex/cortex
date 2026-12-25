@@ -268,7 +268,7 @@
       "diagnosis": "Primary hyperlipidemia warranting moderate-intensity statin therapy for intermediate 10-year ASCVD risk",
       "pearls": [
         "For primary prevention (age 40–75, LDL 70–189, no diabetes), the statin decision is driven by the pooled cohort equations: intermediate risk (7.5–19.9%) merits a moderate-intensity statin.",
-        "Coronary artery calcium scoring is the guideline-endorsed tiebreaker when the statin decision is uncertain — but CAC 0 does not justify deferral in smokers or diabetics.",
+        "Coronary artery calcium scoring is the guideline-endorsed tiebreaker when the statin decision is uncertain — but CAC 0 does not justify deferral in people who smoke or have diabetes.",
         "Automatic high-intensity statin indications: clinical ASCVD or LDL-C ≥190 mg/dL.",
         "Recheck lipids 4–12 weeks after starting a statin; do not order routine CK or serial LFTs in asymptomatic patients."
       ],
@@ -1541,7 +1541,7 @@
             "Low HDL cholesterol alone"
           ],
           "answer": 0,
-          "explanation": "Lipoprotein(a) is a genetically determined, LDL-like particle carrying apolipoprotein(a) that is independently atherogenic and prothrombotic. Elevated Lp(a) is a leading explanation for premature coronary disease with a strong family history despite near-normal LDL, and it is the most common monogenic-like lipid disorder linked to early events. Low HDL is associated with risk but is a weaker, less specific explanation and is not a strong causal target. Mildly elevated glucose alone does not explain a premature MI in a lean, non-diabetic patient. Homocysteine elevations have not proven to be a major causal, treatable driver of coronary events in trials. Lp(a), being heritable and atherogenic, best reframes his prevention strategy."
+          "explanation": "Lipoprotein(a) is a genetically determined, LDL-like particle carrying apolipoprotein(a) that is independently atherogenic and prothrombotic. Elevated Lp(a) is a leading explanation for premature coronary disease with a strong family history despite near-normal LDL, and it is the most common monogenic-like lipid disorder linked to early events. Low HDL is associated with risk but is a weaker, less specific explanation and is not a strong causal target. Mildly elevated glucose alone does not explain a premature MI in a lean patient without diabetes. Homocysteine elevations have not proven to be a major causal, treatable driver of coronary events in trials. Lp(a), being heritable and atherogenic, best reframes his prevention strategy."
         },
         {
           "type": "result",
@@ -1559,7 +1559,7 @@
             "Lp(a) is only relevant in patients who also have diabetes"
           ],
           "answer": 1,
-          "explanation": "Lp(a) concentration is roughly 80–90% genetically determined, remains relatively stable across life, and is minimally affected by diet or lifestyle — so a single measurement generally suffices for risk assessment. Elevated Lp(a) independently increases risk of atherosclerotic events and calcific aortic stenosis. It does not fluctuate widely day to day. Statins do NOT reliably lower Lp(a) and may modestly raise it, although statins remain essential for lowering LDL and overall ASCVD risk. Lp(a) risk is not confined to diabetics; it is an independent risk marker across populations. Recognizing this reframes prevention toward aggressive LDL/apoB lowering and emerging Lp(a)-directed therapies, plus cascade screening of relatives."
+          "explanation": "Lp(a) concentration is roughly 80–90% genetically determined, remains relatively stable across life, and is minimally affected by diet or lifestyle — so a single measurement generally suffices for risk assessment. Elevated Lp(a) independently increases risk of atherosclerotic events and calcific aortic stenosis. It does not fluctuate widely day to day. Statins do NOT reliably lower Lp(a) and may modestly raise it, although statins remain essential for lowering LDL and overall ASCVD risk. Lp(a) risk is not confined to people with diabetes; it is an independent risk marker across populations. Recognizing this reframes prevention toward aggressive LDL/apoB lowering and emerging Lp(a)-directed therapies, plus cascade screening of relatives."
         },
         {
           "type": "question",
@@ -3728,7 +3728,7 @@
             "Send a D-dimer to rule out pulmonary embolism"
           ],
           "answer": 0,
-          "explanation": "Elderly patients, women, and diabetics frequently present with anginal equivalents — dyspnea, nausea, fatigue, or syncope — instead of chest pain, so acute MI must be actively excluded with an ECG and serial troponins even when pain is absent. Treating presumed gastroenteritis would anchor on the nausea and miss a potentially fatal diagnosis; she has no diarrhea or sick contacts. CT of the abdomen is premature with a completely benign abdominal exam. Albuterol targets bronchospasm, but she has crackles rather than wheezes and no obstructive lung disease history. A D-dimer in an 81-year-old is almost always elevated and nonspecific; pulmonary embolism is conceivable, but the crackles, S4, and heavy risk-factor burden make myocardial ischemia with early pulmonary congestion the diagnosis to chase first."
+          "explanation": "Elderly patients, women, and patients with diabetes frequently present with anginal equivalents — dyspnea, nausea, fatigue, or syncope — instead of chest pain, so acute MI must be actively excluded with an ECG and serial troponins even when pain is absent. Treating presumed gastroenteritis would anchor on the nausea and miss a potentially fatal diagnosis; she has no diarrhea or sick contacts. CT of the abdomen is premature with a completely benign abdominal exam. Albuterol targets bronchospasm, but she has crackles rather than wheezes and no obstructive lung disease history. A D-dimer in an 81-year-old is almost always elevated and nonspecific; pulmonary embolism is conceivable, but the crackles, S4, and heavy risk-factor burden make myocardial ischemia with early pulmonary congestion the diagnosis to chase first."
         },
         {
           "type": "result",
@@ -3761,7 +3761,7 @@
             "A small infarct size producing minimal symptoms"
           ],
           "answer": 1,
-          "explanation": "Longstanding diabetes damages cardiac autonomic afferent fibers — the same process that caused her peripheral neuropathy — so ischemic pain signals never reach conscious perception. This is why a substantial fraction of infarcts in elderly diabetics are silent or atypical. Pain thresholds do change with age, but the specific, well-described mechanism in a diabetic with documented neuropathy is autonomic sensory denervation, not aging alone. She takes no beta-blocker, and beta-blockers blunt heart rate and contractility, not pain perception. Female sex is associated with atypical presentations but does not abolish pain through any defined mechanism. Infarct size does not determine whether pain is felt — silent infarcts can be large, exactly as her markedly elevated and rising troponin suggests."
+          "explanation": "Longstanding diabetes damages cardiac autonomic afferent fibers — the same process that caused her peripheral neuropathy — so ischemic pain signals never reach conscious perception. This is why a substantial fraction of infarcts in elderly patients with diabetes are silent or atypical. Pain thresholds do change with age, but the specific, well-described mechanism in a patient with diabetes and documented neuropathy is autonomic sensory denervation, not aging alone. She takes no beta-blocker, and beta-blockers blunt heart rate and contractility, not pain perception. Female sex is associated with atypical presentations but does not abolish pain through any defined mechanism. Infarct size does not determine whether pain is felt — silent infarcts can be large, exactly as her markedly elevated and rising troponin suggests."
         },
         {
           "type": "question",
@@ -3780,7 +3780,7 @@
       ],
       "diagnosis": "Acute myocardial infarction (NSTEMI) with atypical presentation — silent ischemia in an older woman with diabetes",
       "pearls": [
-        "Elderly diabetic patients often present with anginal equivalents — dyspnea, nausea, fatigue — rather than chest pain; keep a low threshold for ECG and troponin.",
+        "Elderly patients with diabetes often present with anginal equivalents — dyspnea, nausea, fatigue — rather than chest pain; keep a low threshold for ECG and troponin.",
         "Diabetic cardiac autonomic neuropathy blunts ischemic pain perception, producing silent infarction.",
         "A rising troponin with dynamic ST changes defines myocardial infarction regardless of symptoms.",
         "Advanced age alone should not exclude patients from an early invasive strategy in high-risk NSTEMI."

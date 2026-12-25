@@ -483,7 +483,7 @@
       "Order a coronary angiogram to screen for asymptomatic disease"
      ],
      "answer": 0,
-     "explanation": "Comprehensive diabetes care includes cardiovascular risk reduction and complication screening: a 49-year-old with diabetes and LDL 142 warrants a statin (moderate-to-high intensity given her age and risk), plus a baseline dilated retinal exam and annual comprehensive foot exams—so this is the answer. Deferring risk reduction until the A1c normalizes wastes the highest-yield interventions; statins act independently of glucose. Routine aspirin for primary prevention is no longer recommended for all diabetics because bleeding can outweigh benefit; it is individualized by risk. A screening coronary angiogram is invasive and not indicated in an asymptomatic patient."
+     "explanation": "Comprehensive diabetes care includes cardiovascular risk reduction and complication screening: a 49-year-old with diabetes and LDL 142 warrants a statin (moderate-to-high intensity given her age and risk), plus a baseline dilated retinal exam and annual comprehensive foot exams—so this is the answer. Deferring risk reduction until the A1c normalizes wastes the highest-yield interventions; statins act independently of glucose. Routine aspirin for primary prevention is no longer recommended for all patients with diabetes because bleeding can outweigh benefit; it is individualized by risk. A screening coronary angiogram is invasive and not indicated in an asymptomatic patient."
     }
    ],
    "diagnosis": "Type 2 diabetes mellitus, newly diagnosed",
@@ -3988,7 +3988,7 @@
       "Give a proton pump inhibitor and observe for reflux"
      ],
      "answer": 1,
-     "explanation": "For suspected acute coronary syndrome, the first priority is a 12-lead ECG within 10 minutes of arrival to detect ST-elevation MI versus ischemic changes, together with serial cardiac troponins and prompt aspirin (unless contraindicated). A chest radiograph may be obtained but does not diagnose ACS, and discharge based on a normal film would be dangerous. An outpatient stress test is inappropriate for ongoing rest pain concerning for ACS; risk must be addressed emergently. Attributing this presentation to reflux and giving only a PPI risks missing an MI in a high-risk diabetic smoker with classic features. An immediate ECG, troponins, and aspirin constitute the correct initial approach."
+     "explanation": "For suspected acute coronary syndrome, the first priority is a 12-lead ECG within 10 minutes of arrival to detect ST-elevation MI versus ischemic changes, together with serial cardiac troponins and prompt aspirin (unless contraindicated). A chest radiograph may be obtained but does not diagnose ACS, and discharge based on a normal film would be dangerous. An outpatient stress test is inappropriate for ongoing rest pain concerning for ACS; risk must be addressed emergently. Attributing this presentation to reflux and giving only a PPI risks missing an MI in a high-risk patient with diabetes who smokes and has classic features. An immediate ECG, troponins, and aspirin constitute the correct initial approach."
     },
     {
      "type": "result",
@@ -5518,7 +5518,7 @@
     {
      "type": "question",
      "label": "INITIAL APPROACH",
-     "question": "Which test best confirms and stages chronic kidney disease and guides management in this diabetic patient?",
+     "question": "Which test best confirms and stages chronic kidney disease and guides management in this patient with diabetes?",
      "options": [
       "24-hour urine creatinine clearance",
       "Spot urine albumin-to-creatinine ratio (UACR) plus repeat eGFR",
@@ -6690,7 +6690,7 @@
    "setting": "clinic",
    "patient": "28-year-old man",
    "chiefComplaint": "Several days of right ear pain, itching, and discharge worsening with touch.",
-   "history": "A 28-year-old man presents with 3 days of right ear pain, itching, and a sense of fullness, with some clear-to-cloudy drainage. The pain worsens sharply when he tugs on the ear or chews. He swims daily at the community pool this summer on a recreational team. He denies fever, vertigo, hearing loss aside from muffling, and no prior ear surgery. PMH: none; he is not diabetic. Medications: none. Allergies: none. Social: nonsmoker, occasional alcohol, frequent swimmer, uses cotton swabs to clean his ears. Family history: noncontributory. Review of systems is positive for ear pain, pruritus, and otorrhea and negative for fever, severe headache, facial weakness, neck stiffness, deep boring nighttime ear pain, and granulation symptoms. He has had no recent upper respiratory infection and no toothache.",
+   "history": "A 28-year-old man presents with 3 days of right ear pain, itching, and a sense of fullness, with some clear-to-cloudy drainage. The pain worsens sharply when he tugs on the ear or chews. He swims daily at the community pool this summer on a recreational team. He denies fever, vertigo, hearing loss aside from muffling, and no prior ear surgery. PMH: none; he does not have diabetes. Medications: none. Allergies: none. Social: nonsmoker, occasional alcohol, frequent swimmer, uses cotton swabs to clean his ears. Family history: noncontributory. Review of systems is positive for ear pain, pruritus, and otorrhea and negative for fever, severe headache, facial weakness, neck stiffness, deep boring nighttime ear pain, and granulation symptoms. He has had no recent upper respiratory infection and no toothache.",
    "vitals": {
     "BP": "120/76 mmHg",
     "HR": "72 bpm",
@@ -6737,7 +6737,7 @@
       "Topical antibiotic ear drops (e.g., a fluoroquinolone, often with a corticosteroid), with canal cleaning and water precautions"
      ],
      "answer": 3,
-     "explanation": "Uncomplicated acute otitis externa is treated with topical antibiotic ear drops—commonly a fluoroquinolone, often combined with a corticosteroid to reduce canal inflammation—along with gentle cleaning/aural toilet to remove debris and strict water precautions to keep the canal dry. Oral amoxicillin does not cover Pseudomonas and penetrates the canal poorly, so it is not first-line for localized OE. Oral fluconazole targets fungal disease, which is not the typical acute bacterial cause. Systemic IV antipseudomonal therapy is reserved for malignant (necrotizing) otitis externa—suspected in diabetics or the immunocompromised with severe deep pain and granulation tissue—which this healthy patient lacks. If the TM is perforated, choose a non-ototoxic drop."
+     "explanation": "Uncomplicated acute otitis externa is treated with topical antibiotic ear drops—commonly a fluoroquinolone, often combined with a corticosteroid to reduce canal inflammation—along with gentle cleaning/aural toilet to remove debris and strict water precautions to keep the canal dry. Oral amoxicillin does not cover Pseudomonas and penetrates the canal poorly, so it is not first-line for localized OE. Oral fluconazole targets fungal disease, which is not the typical acute bacterial cause. Systemic IV antipseudomonal therapy is reserved for malignant (necrotizing) otitis externa—suspected in patients with diabetes or immunocompromise who have severe deep pain and granulation tissue—which this healthy patient lacks. If the TM is perforated, choose a non-ototoxic drop."
     },
     {
      "type": "question",
@@ -6758,7 +6758,7 @@
     "Pain on tragal/pinna manipulation with an erythematous, edematous, debris-filled canal defines otitis externa—distinct from the bulging, immobile TM of acute otitis media.",
     "Pseudomonas aeruginosa and Staphylococcus aureus are the usual pathogens; topical fluoroquinolone (often with a steroid) plus canal cleaning and water precautions is first-line.",
     "Oral antibiotics are generally unnecessary for uncomplicated otitis externa and do not cover Pseudomonas well.",
-    "Beware necrotizing (malignant) otitis externa in diabetics/immunocompromised: deep boring pain, granulation tissue, and facial nerve involvement require urgent systemic therapy."
+    "Beware necrotizing (malignant) otitis externa in patients with diabetes or immunocompromise: deep boring pain, granulation tissue, and facial nerve involvement require urgent systemic therapy."
    ],
    "id": "fm-080"
   },

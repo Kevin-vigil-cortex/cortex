@@ -322,7 +322,7 @@
       "Start aspirin for primary prevention in all patients with diabetes regardless of risk"
      ],
      "answer": 1,
-     "explanation": "Her ACE inhibitor is well chosen given albuminuria and hypertension, and her statin is appropriate for a diabetic patient with high cardiovascular risk; the best step is to confirm adherence and reinforce both alongside lifestyle measures. A blood pressure target below 110/70 is overly aggressive and risks hypotension; most guidelines target roughly < 130/80. Stopping the statin because the LDL is under 100 is incorrect — statin therapy in diabetes is driven by overall risk, not a single threshold, and she benefits from continued moderate-to-high-intensity therapy. Routine aspirin for primary prevention is no longer recommended for all diabetics because bleeding risk often offsets benefit; it is individualized. Reinforcing guideline-concordant ACE inhibitor and statin therapy is the highest-value action."
+     "explanation": "Her ACE inhibitor is well chosen given albuminuria and hypertension, and her statin is appropriate for a patient with diabetes and high cardiovascular risk; the best step is to confirm adherence and reinforce both alongside lifestyle measures. A blood pressure target below 110/70 is overly aggressive and risks hypotension; most guidelines target roughly < 130/80. Stopping the statin because the LDL is under 100 is incorrect — statin therapy in diabetes is driven by overall risk, not a single threshold, and she benefits from continued moderate-to-high-intensity therapy. Routine aspirin for primary prevention is no longer recommended for all patients with diabetes because bleeding risk often offsets benefit; it is individualized. Reinforcing guideline-concordant ACE inhibitor and statin therapy is the highest-value action."
     }
    ],
    "diagnosis": "Uncontrolled type 2 diabetes mellitus with albuminuric chronic kidney disease",
@@ -330,7 +330,7 @@
     "An A1c well above target on metformin warrants prompt addition of a second agent, not delayed reassessment.",
     "SGLT2 inhibitors and GLP-1 receptor agonists are preferred add-ons in diabetes with CKD, ASCVD, or heart failure for their cardiorenal benefits.",
     "Counsel SGLT2 inhibitor users on sick-day rules (risk of euglycemic DKA) and genital mycotic infections.",
-    "Statin and ACE-inhibitor therapy in diabetic patients are driven by overall cardiovascular and renal risk, not single lab thresholds."
+    "Statin and ACE-inhibitor therapy in patients with diabetes are driven by overall cardiovascular and renal risk, not single lab thresholds."
    ],
    "id": "im-004"
   },
@@ -527,7 +527,7 @@
       "D-dimer"
      ],
      "answer": 2,
-     "explanation": "Serial high-sensitivity cardiac troponin measurements are the most important laboratory test for detecting myocardial injury and diagnosing NSTEMI. A rising and/or falling troponin pattern (a dynamic change) on serial draws, in the right clinical context, defines acute myocardial infarction. CK-MB is far less sensitive and specific than troponin and a single value cannot establish a dynamic pattern. BNP reflects ventricular wall stress and aids heart-failure assessment but does not diagnose acute coronary syndrome. D-dimer is used to risk-stratify for venous thromboembolism, not myocardial injury, and would be a distractor here. Her atypical anginal-equivalent symptoms in a diabetic woman make serial troponins essential, since diabetics and women frequently present without classic chest pain."
+     "explanation": "Serial high-sensitivity cardiac troponin measurements are the most important laboratory test for detecting myocardial injury and diagnosing NSTEMI. A rising and/or falling troponin pattern (a dynamic change) on serial draws, in the right clinical context, defines acute myocardial infarction. CK-MB is far less sensitive and specific than troponin and a single value cannot establish a dynamic pattern. BNP reflects ventricular wall stress and aids heart-failure assessment but does not diagnose acute coronary syndrome. D-dimer is used to risk-stratify for venous thromboembolism, not myocardial injury, and would be a distractor here. Her atypical anginal-equivalent symptoms in a woman with diabetes make serial troponins essential, since patients with diabetes and women frequently present without classic chest pain."
     },
     {
      "type": "result",
@@ -545,7 +545,7 @@
       "Acute pericarditis"
      ],
      "answer": 1,
-     "explanation": "The combination of ischemic symptoms, ST depression and T-wave inversions WITHOUT ST elevation, and a clearly dynamic troponin (rising from 48 to 180 ng/L, well above the reference limit) defines a non-ST-elevation myocardial infarction. STEMI requires diagnostic ST-segment elevation, which is absent. Stable angina is exertional, predictable, relieved by rest, and does NOT cause troponin elevation — her significant troponin rise excludes it. Acute pericarditis produces diffuse ST elevation with PR depression and usually pleuritic, positional pain, not the territorial ST depression and rising troponin seen here. The dynamic troponin plus ischemic ECG changes in the absence of ST elevation is the textbook definition of NSTEMI, frequently presenting atypically in older diabetic women."
+     "explanation": "The combination of ischemic symptoms, ST depression and T-wave inversions WITHOUT ST elevation, and a clearly dynamic troponin (rising from 48 to 180 ng/L, well above the reference limit) defines a non-ST-elevation myocardial infarction. STEMI requires diagnostic ST-segment elevation, which is absent. Stable angina is exertional, predictable, relieved by rest, and does NOT cause troponin elevation — her significant troponin rise excludes it. Acute pericarditis produces diffuse ST elevation with PR depression and usually pleuritic, positional pain, not the territorial ST depression and rising troponin seen here. The dynamic troponin plus ischemic ECG changes in the absence of ST elevation is the textbook definition of NSTEMI, frequently presenting atypically in older women with diabetes."
     },
     {
      "type": "question",
@@ -576,7 +576,7 @@
    ],
    "diagnosis": "Non-ST-elevation myocardial infarction (NSTEMI)",
    "pearls": [
-    "Women and diabetics often present with atypical anginal equivalents (jaw/arm pain, nausea, fatigue) rather than classic chest pain.",
+    "Women and patients with diabetes often present with atypical anginal equivalents (jaw/arm pain, nausea, fatigue) rather than classic chest pain.",
     "A dynamic high-sensitivity troponin (rise and/or fall) with ischemic ECG changes and no ST elevation defines NSTEMI.",
     "NSTEMI management is antiplatelet + anticoagulation + anti-ischemic therapy; fibrinolytics are contraindicated.",
     "High-risk stable NSTEMI warrants early invasive angiography within 24 hours; immediate cath is reserved for instability or refractory ischemia."
@@ -2991,7 +2991,7 @@
      "label": "MANAGEMENT",
      "question": "What is the most appropriate overall treatment strategy for this diabetic foot osteomyelitis with an adjacent abscess?",
      "options": [
-      "Antibiotics alone, avoiding surgery in all diabetics",
+      "Antibiotics alone, avoiding surgery in all patients with diabetes",
       "Combined surgical debridement/source control PLUS culture-directed antibiotics, with glycemic control and offloading",
       "Immediate below-knee amputation as first-line therapy",
       "Topical antibiotics and daily dressing changes only"
@@ -4706,7 +4706,7 @@
    "id": "im-054"
   },
   {
-   "title": "Diabetic Man With Fatigue and Declining Kidney Numbers",
+   "title": "Fatigue and Declining Kidney Numbers in a Man With Diabetes",
    "difficulty": "medium",
    "setting": "clinic",
    "patient": "66-year-old man",
@@ -4738,7 +4738,7 @@
       "Polycystic kidney disease"
      ],
      "answer": 2,
-     "explanation": "eGFR 28 places him in CKD stage G4 (15-29), and an ACR of 780 mg/g is category A3 (severely increased albuminuria). In a long-standing diabetic with retinopathy, hypertension, and progressive albuminuric CKD, diabetic nephropathy is the most likely etiology, with hypertension contributing. Stage G2 is eGFR 60-89—incorrect. There is no contrast exposure or acute rise to suggest AKI. Minimal change disease causes abrupt nephrotic syndrome, typically in children/young adults. PCKD would show enlarged cystic kidneys and a different history."
+     "explanation": "eGFR 28 places him in CKD stage G4 (15-29), and an ACR of 780 mg/g is category A3 (severely increased albuminuria). In a patient with long-standing diabetes, retinopathy, hypertension, and progressive albuminuric CKD, diabetic nephropathy is the most likely etiology, with hypertension contributing. Stage G2 is eGFR 60-89—incorrect. There is no contrast exposure or acute rise to suggest AKI. Minimal change disease causes abrupt nephrotic syndrome, typically in children/young adults. PCKD would show enlarged cystic kidneys and a different history."
     },
     {
      "type": "question",
@@ -6304,7 +6304,7 @@
    "setting": "clinic",
    "patient": "52-year-old man",
    "chiefComplaint": "Follow-up for an abnormal cholesterol panel.",
-   "history": "A 52-year-old man returns to discuss a fasting lipid panel drawn at his last visit. He feels well, with no chest pain, exertional dyspnea, or claudication. He has a history of hypertension well controlled on amlodipine 5 mg daily and is a current smoker of half a pack per day for 30 years. He has never had a heart attack, stroke, or known atherosclerotic disease, and he is not diabetic. He takes no other medications and has no known drug allergies. He works as a truck driver, exercises rarely, and eats a diet heavy in fast food. He drinks alcohol socially. His father had a myocardial infarction at age 58 and his older brother had a coronary stent placed at 55. On review of systems he denies muscle aches, tendon nodules, or symptoms of hypothyroidism. He has no personal history of liver disease. He is motivated to reduce his cardiovascular risk after his brother's recent procedure and wants to discuss whether he needs to start a medication.",
+   "history": "A 52-year-old man returns to discuss a fasting lipid panel drawn at his last visit. He feels well, with no chest pain, exertional dyspnea, or claudication. He has a history of hypertension well controlled on amlodipine 5 mg daily and is a current smoker of half a pack per day for 30 years. He has never had a heart attack, stroke, or known atherosclerotic disease, and he does not have diabetes. He takes no other medications and has no known drug allergies. He works as a truck driver, exercises rarely, and eats a diet heavy in fast food. He drinks alcohol socially. His father had a myocardial infarction at age 58 and his older brother had a coronary stent placed at 55. On review of systems he denies muscle aches, tendon nodules, or symptoms of hypothyroidism. He has no personal history of liver disease. He is motivated to reduce his cardiovascular risk after his brother's recent procedure and wants to discuss whether he needs to start a medication.",
    "vitals": {
     "BP": "128/78 mmHg",
     "HR": "72 bpm",
@@ -6374,7 +6374,7 @@
    ],
    "diagnosis": "Hyperlipidemia warranting statin therapy for primary ASCVD prevention",
    "pearls": [
-    "LDL ≥190 mg/dL mandates high-intensity statin regardless of calculated risk; below that, use the pooled cohort equations in non-diabetic adults 40–75.",
+    "LDL ≥190 mg/dL mandates high-intensity statin regardless of calculated risk; below that, use the pooled cohort equations in adults aged 40–75 without diabetes.",
     "Risk enhancers (family history of premature ASCVD, smoking, low HDL, metabolic syndrome) tip intermediate-risk patients toward statin therapy.",
     "Moderate- to high-intensity statins aim for a 30–50% (or ≥50%) LDL reduction; recheck a lipid panel in 4–12 weeks.",
     "A coronary artery calcium score can reclassify risk when the statin decision is uncertain in intermediate-risk patients."
@@ -7855,7 +7855,7 @@
     {
      "type": "question",
      "label": "INITIAL APPROACH",
-     "question": "Given an obtunded elderly diabetic with dry mucous membranes, poor turgor, sunken eyes, delayed capillary refill, and BP 98/60 with tachycardia, what is the most appropriate immediate priority while labs are pending?",
+     "question": "Given an obtunded elderly patient with diabetes, dry mucous membranes, poor turgor, sunken eyes, delayed capillary refill, and BP 98/60 with tachycardia, what is the most appropriate immediate priority while labs are pending?",
      "options": [
       "Obtain a head CT before any intervention",
       "Administer a subcutaneous long-acting insulin dose",
@@ -7881,7 +7881,7 @@
       "Primary central diabetes insipidus"
      ],
      "answer": 2,
-     "explanation": "Hyperosmolar hyperglycemic state (HHS) is defined by profound hyperglycemia (often >600 mg/dL, here >1000), markedly elevated serum osmolality (>320 mOsm/kg, here ~365), minimal or no ketoacidosis (pH typically >7.30, bicarbonate >18), and altered mental status from the hyperosmolarity. It classically affects older type 2 diabetics with a precipitant such as infection (her UTI). DKA, by contrast, features significant ketoacidosis (pH <7.3, large ketones, anion-gap acidosis) and tends to occur in type 1 diabetes; here ketones are minimal. Metformin-associated lactic acidosis would not explain the extreme hyperglycemia and hyperosmolarity. Diabetes insipidus causes dilute polyuria without marked hyperglycemia. Altered mentation correlates with the degree of hyperosmolarity in HHS."
+     "explanation": "Hyperosmolar hyperglycemic state (HHS) is defined by profound hyperglycemia (often >600 mg/dL, here >1000), markedly elevated serum osmolality (>320 mOsm/kg, here ~365), minimal or no ketoacidosis (pH typically >7.30, bicarbonate >18), and altered mental status from the hyperosmolarity. It classically affects older patients with type 2 diabetes and a precipitant such as infection (her UTI). DKA, by contrast, features significant ketoacidosis (pH <7.3, large ketones, anion-gap acidosis) and tends to occur in type 1 diabetes; here ketones are minimal. Metformin-associated lactic acidosis would not explain the extreme hyperglycemia and hyperosmolarity. Diabetes insipidus causes dilute polyuria without marked hyperglycemia. Altered mentation correlates with the degree of hyperosmolarity in HHS."
     },
     {
      "type": "question",
@@ -7925,7 +7925,7 @@
    ],
    "diagnosis": "Hyperosmolar hyperglycemic state precipitated by urinary tract infection in type 2 diabetes.",
    "pearls": [
-    "HHS: glucose often >600 mg/dL, serum osmolality >320 mOsm/kg, minimal ketosis, pH >7.3—altered mentation tracks with hyperosmolarity; typically older type 2 diabetics with a precipitant like infection.",
+    "HHS: glucose often >600 mg/dL, serum osmolality >320 mOsm/kg, minimal ketosis, pH >7.3—altered mentation tracks with hyperosmolarity; typically older patients with type 2 diabetes and a precipitant like infection.",
     "Aggressive isotonic IV fluid resuscitation is the first priority (huge water deficits); start insulin after fluids are underway and potassium is confirmed adequate.",
     "Correct glucose and osmolality gradually to avoid cerebral edema; add dextrose when glucose nears 250–300 mg/dL while continuing reduced-rate insulin.",
     "Total-body potassium is depleted—monitor closely and replete; hold insulin if K <3.3 mEq/L."
@@ -8742,7 +8742,7 @@
       "A normal common bile duct on repeat imaging"
      ],
      "answer": 1,
-     "explanation": "Gas within the gallbladder wall on imaging indicates emphysematous cholecystitis, a gangrenous, gas-forming infection (often by clostridial or other gas-producing organisms, classically in diabetics) that carries a high risk of perforation and sepsis and demands urgent intervention and broad antimicrobial coverage. This is a true complication requiring escalation. Pain relief with analgesia, a single emesis, and pain-related tachycardia are expected, nonalarming findings. A normal common bile duct is reassuring and argues against ductal obstruction rather than indicating a complication. Other escalation triggers include gangrenous/perforated cholecystitis and gallbladder empyema—each shifting management toward more urgent surgery and potentially broader resuscitation."
+     "explanation": "Gas within the gallbladder wall on imaging indicates emphysematous cholecystitis, a gangrenous, gas-forming infection (often by clostridial or other gas-producing organisms, classically in patients with diabetes) that carries a high risk of perforation and sepsis and demands urgent intervention and broad antimicrobial coverage. This is a true complication requiring escalation. Pain relief with analgesia, a single emesis, and pain-related tachycardia are expected, nonalarming findings. A normal common bile duct is reassuring and argues against ductal obstruction rather than indicating a complication. Other escalation triggers include gangrenous/perforated cholecystitis and gallbladder empyema—each shifting management toward more urgent surgery and potentially broader resuscitation."
     }
    ],
    "diagnosis": "Acute calculous cholecystitis",

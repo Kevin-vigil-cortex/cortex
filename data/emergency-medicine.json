@@ -1658,7 +1658,7 @@
       "id": "em-019"
     },
     {
-      "title": "Rapidly Worsening Perineal Pain and Swelling in a Diabetic Man",
+      "title": "Rapidly Worsening Perineal Pain and Swelling in a Man With Diabetes",
       "difficulty": "hard",
       "setting": "ED",
       "patient": "59-year-old man",
@@ -1684,7 +1684,7 @@
             "An itchy, raised, sharply demarcated plaque"
           ],
           "answer": 1,
-          "explanation": "Pain out of proportion to physical findings, subcutaneous crepitus (gas), skin necrosis, anesthesia of the overlying skin (from destruction of cutaneous nerves), and systemic toxicity are the hallmark red flags of necrotizing soft-tissue infection. Mild erythema with well-defined borders and no systemic symptoms describes uncomplicated cellulitis. Localized warmth that resolves with elevation suggests benign or dependent edema, not necrotizing infection. An itchy, sharply demarcated plaque describes erysipelas or a dermatitis, not a deep necrotizing process. The combination here, in a poorly controlled diabetic with rapid progression, is alarming for Fournier gangrene."
+          "explanation": "Pain out of proportion to physical findings, subcutaneous crepitus (gas), skin necrosis, anesthesia of the overlying skin (from destruction of cutaneous nerves), and systemic toxicity are the hallmark red flags of necrotizing soft-tissue infection. Mild erythema with well-defined borders and no systemic symptoms describes uncomplicated cellulitis. Localized warmth that resolves with elevation suggests benign or dependent edema, not necrotizing infection. An itchy, sharply demarcated plaque describes erysipelas or a dermatitis, not a deep necrotizing process. The combination here, in a patient with poorly controlled diabetes and rapid progression, is alarming for Fournier gangrene."
         },
         {
           "type": "result",
@@ -1694,7 +1694,7 @@
         {
           "type": "question",
           "label": "DIAGNOSIS",
-          "question": "These findings—gas in the perineal soft tissues, profound systemic toxicity, and rapidly spreading necrosis in a diabetic—are diagnostic of which condition?",
+          "question": "These findings—gas in the perineal soft tissues, profound systemic toxicity, and rapidly spreading necrosis in a patient with diabetes—are diagnostic of which condition?",
           "options": [
             "Epididymo-orchitis",
             "Fournier gangrene (necrotizing fasciitis of the perineum/genitalia)",
@@ -1702,7 +1702,7 @@
             "Simple scrotal abscess"
           ],
           "answer": 1,
-          "explanation": "Fournier gangrene is a necrotizing fasciitis of the perineal, genital, and perianal regions—typically polymicrobial—characterized by rapidly progressive necrosis, subcutaneous gas, and sepsis, most common in diabetics and immunocompromised hosts, exactly as seen here. Epididymo-orchitis causes scrotal pain and swelling but not gas-forming necrosis with systemic toxicity and skin necrosis. Incarcerated inguinal hernia presents with a tender groin bulge and bowel obstruction signs, not gas in the soft tissues with fasciitis. A simple scrotal abscess is localized and fluctuant without the diffuse necrosis, crepitus, and septic shock seen here. The CT gas plus clinical picture clinches the diagnosis."
+          "explanation": "Fournier gangrene is a necrotizing fasciitis of the perineal, genital, and perianal regions—typically polymicrobial—characterized by rapidly progressive necrosis, subcutaneous gas, and sepsis, most common in patients with diabetes and immunocompromised hosts, exactly as seen here. Epididymo-orchitis causes scrotal pain and swelling but not gas-forming necrosis with systemic toxicity and skin necrosis. Incarcerated inguinal hernia presents with a tender groin bulge and bowel obstruction signs, not gas in the soft tissues with fasciitis. A simple scrotal abscess is localized and fluctuant without the diffuse necrosis, crepitus, and septic shock seen here. The CT gas plus clinical picture clinches the diagnosis."
         },
         {
           "type": "question",
@@ -1741,13 +1741,13 @@
             "Permanent urinary diversion as the first step before any debridement"
           ],
           "answer": 1,
-          "explanation": "Fournier gangrene requires multidisciplinary, ICU-level critical care with serial operative re-explorations and re-debridements (often every 24–48 hours until the infection is controlled), continued broad-spectrum antibiotics, aggressive resuscitation, glucose management that avoids hypoglycemia in this diabetic, and eventual reconstructive/wound coverage—reflecting its high morbidity and mortality. A single washout with immediate discharge is unsafe and ignores the need for repeated debridement. Outpatient oral antibiotics alone cannot treat this life-threatening infection. Permanent urinary diversion is not the first step; a temporary diverting colostomy or suprapubic catheter may later be used to keep stool or urine off the wound, but definitive debridement is the immediate priority. Survival depends on early, repeated surgical control."
+          "explanation": "Fournier gangrene requires multidisciplinary, ICU-level critical care with serial operative re-explorations and re-debridements (often every 24–48 hours until the infection is controlled), continued broad-spectrum antibiotics, aggressive resuscitation, glucose management that avoids hypoglycemia in this patient with diabetes, and eventual reconstructive/wound coverage—reflecting its high morbidity and mortality. A single washout with immediate discharge is unsafe and ignores the need for repeated debridement. Outpatient oral antibiotics alone cannot treat this life-threatening infection. Permanent urinary diversion is not the first step; a temporary diverting colostomy or suprapubic catheter may later be used to keep stool or urine off the wound, but definitive debridement is the immediate priority. Survival depends on early, repeated surgical control."
         }
       ],
       "diagnosis": "Fournier gangrene (necrotizing fasciitis of the perineum)",
       "pearls": [
         "Pain out of proportion to exam, crepitus, skin necrosis, anesthesia, and systemic toxicity signal necrotizing soft-tissue infection—do not wait for imaging if the diagnosis is clinically clear.",
-        "Fournier gangrene is a polymicrobial necrotizing fasciitis of the perineum, most common in diabetics; subcutaneous gas on CT/plain film supports it.",
+        "Fournier gangrene is a polymicrobial necrotizing fasciitis of the perineum, most common in patients with diabetes; subcutaneous gas on CT/plain film supports it.",
         "Emergent surgical debridement is the definitive, life-saving treatment; antibiotics and resuscitation are adjuncts, never substitutes.",
         "Cover broadly (gram-positives including MRSA, gram-negatives, anaerobes) and add clindamycin/linezolid for toxin suppression; expect serial re-debridements in the ICU."
       ],
@@ -2209,7 +2209,7 @@
       "id": "em-025"
     },
     {
-      "title": "A spreading red leg in a diabetic man",
+      "title": "A spreading red leg in a man with diabetes",
       "difficulty": "easy",
       "setting": "ED",
       "patient": "52-year-old man",
@@ -2235,7 +2235,7 @@
             "Stasis dermatitis"
           ],
           "answer": 1,
-          "explanation": "Unilateral, warm, tender, spreading erythema with indistinct borders, fever, and a portal of entry (the abrasion) in a diabetic patient is the classic picture of cellulitis. Deep vein thrombosis can cause a swollen, tender leg but typically lacks the warmth, advancing erythema, fever, and portal of entry seen here, and erythema in DVT is usually less prominent. Necrotizing fasciitis is excluded by the absence of pain out of proportion, crepitus, bullae, skin necrosis, and rapid systemic toxicity. Stasis dermatitis is usually bilateral, chronic, and associated with venous insufficiency and hyperpigmentation rather than acute unilateral spreading erythema with fever."
+          "explanation": "Unilateral, warm, tender, spreading erythema with indistinct borders, fever, and a portal of entry (the abrasion) in a patient with diabetes is the classic picture of cellulitis. Deep vein thrombosis can cause a swollen, tender leg but typically lacks the warmth, advancing erythema, fever, and portal of entry seen here, and erythema in DVT is usually less prominent. Necrotizing fasciitis is excluded by the absence of pain out of proportion, crepitus, bullae, skin necrosis, and rapid systemic toxicity. Stasis dermatitis is usually bilateral, chronic, and associated with venous insufficiency and hyperpigmentation rather than acute unilateral spreading erythema with fever."
         },
         {
           "type": "question",
@@ -3642,7 +3642,7 @@
             "IV ampicillin"
           ],
           "answer": 0,
-          "explanation": "The Gram stain shows gram-positive cocci in clusters, consistent with Staphylococcus aureus, the most common cause of nongonococcal septic arthritis. Until susceptibilities return, empiric vancomycin is appropriate to cover MRSA, especially in a diabetic patient. That option (oral doxycycline) is inadequate—oral therapy and the wrong spectrum for a deep joint infection. Another option (ceftriaxone monotherapy) covers gonococcus and many gram-negatives but does not reliably cover MRSA, so it is not ideal as sole empiric therapy given the cluster morphology. A third option (ampicillin) covers Enterococcus and Listeria but not staphylococci reliably and not MRSA. Therapy is later narrowed once speciation and susceptibilities return, typically to an antistaphylococcal agent."
+          "explanation": "The Gram stain shows gram-positive cocci in clusters, consistent with Staphylococcus aureus, the most common cause of nongonococcal septic arthritis. Until susceptibilities return, empiric vancomycin is appropriate to cover MRSA, especially in a patient with diabetes. That option (oral doxycycline) is inadequate—oral therapy and the wrong spectrum for a deep joint infection. Another option (ceftriaxone monotherapy) covers gonococcus and many gram-negatives but does not reliably cover MRSA, so it is not ideal as sole empiric therapy given the cluster morphology. A third option (ampicillin) covers Enterococcus and Listeria but not staphylococci reliably and not MRSA. Therapy is later narrowed once speciation and susceptibilities return, typically to an antistaphylococcal agent."
         }
       ],
       "diagnosis": "Septic arthritis of the right knee (Staphylococcus aureus)",
@@ -5170,7 +5170,7 @@
       "id": "em-058"
     },
     {
-      "title": "Non-Healing Foot Ulcer with Drainage in a Diabetic Man",
+      "title": "Non-Healing Foot Ulcer with Drainage in a Man With Diabetes",
       "difficulty": "medium",
       "setting": "ED",
       "patient": "61-year-old man",
@@ -5396,7 +5396,7 @@
             "IV metronidazole alone"
           ],
           "answer": 2,
-          "explanation": "Ludwig angina is polymicrobial, driven by oral flora: viridans streptococci and anaerobes (Prevotella, Fusobacterium, Peptostreptococcus). IV ampicillin-sulbactam, or clindamycin, provides appropriate anaerobic and streptococcal coverage and is first-line; in a diabetic or critically ill patient, adding vancomycin for MRSA is reasonable. Oral antibiotics are inadequate for this airway-threatening deep-space infection requiring admission and IV therapy. Vancomycin alone misses anaerobes and gram-negatives. Ceftriaxone monotherapy has inadequate anaerobic coverage. Metronidazole alone covers anaerobes but misses streptococci and aerobes; it must be combined with a beta-lactam, not used as monotherapy."
+          "explanation": "Ludwig angina is polymicrobial, driven by oral flora: viridans streptococci and anaerobes (Prevotella, Fusobacterium, Peptostreptococcus). IV ampicillin-sulbactam, or clindamycin, provides appropriate anaerobic and streptococcal coverage and is first-line; in a patient who has diabetes or is critically ill, adding vancomycin for MRSA is reasonable. Oral antibiotics are inadequate for this airway-threatening deep-space infection requiring admission and IV therapy. Vancomycin alone misses anaerobes and gram-negatives. Ceftriaxone monotherapy has inadequate anaerobic coverage. Metronidazole alone covers anaerobes but misses streptococci and aerobes; it must be combined with a beta-lactam, not used as monotherapy."
         },
         {
           "type": "question",
@@ -5430,7 +5430,7 @@
       "diagnosis": "Ludwig angina (submandibular space infection) from an odontogenic source with airway compromise",
       "pearls": [
         "Ludwig angina is a bilateral, brawny, rapidly spreading cellulitis of the submandibular/sublingual spaces that kills via airway obstruction — airway management comes first, before imaging.",
-        "It is usually polymicrobial from a lower molar source; treat with ampicillin-sulbactam or clindamycin, adding MRSA coverage in diabetics or the critically ill.",
+        "It is usually polymicrobial from a lower molar source; treat with ampicillin-sulbactam or clindamycin, adding MRSA coverage in patients who have diabetes or are critically ill.",
         "Anticipate a difficult airway: trismus, tongue elevation, and distorted anatomy favor awake fiberoptic or surgical airway with anesthesia/ENT at the bedside.",
         "Diabetes and dental neglect are major risk factors; definitive care requires ICU monitoring plus surgical drainage and dental source control."
       ],
@@ -8285,7 +8285,7 @@
             "First pregnancy (nulliparity)"
           ],
           "answer": 1,
-          "explanation": "Fetal macrosomia—driven here by gestational diabetes and supported by a prior large infant—is the dominant risk factor for shoulder dystocia; diabetic fetuses also have disproportionate shoulder/trunk growth. Maternal age of 24 is unremarkable. GBS colonization affects neonatal sepsis risk, not dystocia mechanics. Rh status is unrelated to dystocia. She is multiparous (G3P2), not nulliparous, and a prior macrosomic delivery is itself a risk factor. That said, shoulder dystocia is unpredictable and can occur without risk factors, so providers must always be prepared with the maneuver sequence.",
+          "explanation": "Fetal macrosomia—driven here by gestational diabetes and supported by a prior large infant—is the dominant risk factor for shoulder dystocia; fetuses of mothers with diabetes also have disproportionate shoulder/trunk growth. Maternal age of 24 is unremarkable. GBS colonization affects neonatal sepsis risk, not dystocia mechanics. Rh status is unrelated to dystocia. She is multiparous (G3P2), not nulliparous, and a prior macrosomic delivery is itself a risk factor. That said, shoulder dystocia is unpredictable and can occur without risk factors, so providers must always be prepared with the maneuver sequence.",
           "result": null
         }
       ],
