@@ -129,6 +129,42 @@ const options = { crypto, now: '2026-09-07T12:00:00.000Z' };
     // The same shorthand without any markup validator is also fine: nothing is parsed as HTML.
     await Backup.create({ 'cs-clinical-shift-v1': data['cs-clinical-shift-v1'] }, 'test', options);
   });
+  await test('Python output with <exec>, <module> or <class ...> in it does not stop the backup of everything else', async () => {
+    const { JSDOM } = require('jsdom'),
+      doc = new JSDOM('').window.document,
+      o = { ...options, checkMarkup: value => Backup.safeMarkup(value, doc) },
+      trace =
+        'Traceback (most recent call last):\n  File "<exec>", line 3, in <module>\nNameError: name \'cout\' is not defined';
+    assert.equal(Backup.safeMarkup(trace, doc), false, 'the HTML parser reads <exec> as a tag');
+    const work = {
+      draft: 'print(type(3))',
+      previousDraft: 'print(<b)',
+      lastRun: { ok: false, reason: 'execution', stdout: "<class 'int'>\n", stderr: trace },
+      latest: {
+        passed: false,
+        comparedDraft: 'print(<a)',
+        stdout: "<class 'str'>",
+        stderr: trace,
+        cases: [{ expected: '<function f at 0x1>', actual: "<class 'list'>", passed: false }],
+      },
+    };
+    const data = {
+      'cs-neuro': JSON.stringify({
+        code: { 'code-a': { current: work, targetOutput: "<class 'int'>" } },
+        units: { 'step-1': { codeWork: work, content: { unit: { title: 'Spikes' } } } },
+        sims: { 'sim-a': { predictions: ['<b higher', 'the same'] } },
+      }),
+      'cs-mcat-log': '[]',
+    };
+    assert.deepEqual((await Backup.parse(await Backup.create(data, 'test', o), o)).data, data);
+    // Texts of the course itself stay checked, and so does the same field name in any other record.
+    const script = '<img src=x onerror=alert(1)>';
+    for (const [key, value] of [
+      ['cs-neuro', { units: { 'step-1': { content: { unit: { sections: [{ text: script }] } } } } }],
+      ['cs-cogpsych', { lessons: { l1: { stdout: script } } }],
+    ])
+      await assert.rejects(Backup.create({ [key]: JSON.stringify(value) }, 'test', o), /no backup was prepared/);
+  });
   await test('Authored snapshot fields still reject script, image and event-handler markup on export and on restore', async () => {
     const { JSDOM } = require('jsdom'),
       doc = new JSDOM('').window.document,

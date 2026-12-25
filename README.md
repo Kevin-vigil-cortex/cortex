@@ -19,7 +19,7 @@ for official AAMC materials or clinical judgment.
 | Clinical Scenarios | `/practice` | 87 Clinical Shift patients across 26 rotations, three longitudinal patient timelines, and a separately labeled classic bank of 2,600 cases in 26 specialties |
 | Anatomy | `/anatomy` | 12 foundation and regional lessons plus draft atlas explorers |
 | Medicine | `/medicine` | 22 mechanism and interpretation lessons, 20 synthetic ECG patterns, a draft reference pathway |
-| Neuroengineering | `/neuro` | Twenty units in four modules, 30 checked coding exercises, 26 decision labs, six projects |
+| Neuroengineering | `/neuro` | 35 units in 7 modules, 65 checked coding exercises (12 for people new to Python, 14 in NumPy), 45 decision labs, 6 projects |
 | Alzheimer's Histology Lab | `/lab` | Two guided CPS I and CPS II silver stain tutorials, a virtual microscope and six illustrated comparisons based on Velasco (1992) |
 
 MCAT, DAT, Clinical Scenarios, Neuroengineering and the Alzheimer's Histology Lab are open on the

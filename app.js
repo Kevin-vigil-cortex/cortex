@@ -105,7 +105,7 @@ const SECTION_INFO = {
   },
 };
 // Public version; independent subject acceptance remains separate.
-const APP_VERSION = '2.47.0';
+const APP_VERSION = '2.48.0';
 function cortexFreeNote(sectionPill, sectionName) {
   return `<p class="free-note"><span class="free-pill">MCAT always free</span><span class="free-pill free-pill--soft">${sectionPill} &middot; free</span><span class="free-note-txt">${sectionName} is free to use — no account, no paywall, no catch.</span></p>`;
 }
@@ -206,7 +206,7 @@ const SECTION_SCRIPTS = {
   academy: [
     'study-storage.js?v=7',
     'academy-today.js?v=13',
-    'study-backup.js?v=18',
+    'study-backup.js?v=19',
     'academy-storage.js?v=5',
     'academy-portfolio-core.js?v=5',
     'academy-portfolio.js?v=4',
@@ -266,12 +266,12 @@ const SECTION_SCRIPTS = {
   socrates: ['study-storage.js?v=7', 'socrates.js?v=51'],
   neuro: [
     'study-storage.js?v=7',
-    'python-runtime.js?v=6',
-    'code-evaluator.js?v=10',
-    'neuro-project-engine.js?v=3',
-    'neuro-practitioner.js?v=14',
-    'neuro-instruments.js?v=1',
-    'neuro.js?v=50',
+    'python-runtime.js?v=7',
+    'code-evaluator.js?v=11',
+    'neuro-project-engine.js?v=4',
+    'neuro-practitioner.js?v=15',
+    'neuro-instruments.js?v=2',
+    'neuro.js?v=51',
   ],
   lab: [
     'study-storage.js?v=7',
@@ -618,7 +618,8 @@ function setupCountUps(scope) {
           io.unobserve(en.target);
         }
       }),
-    { threshold: 0.3 }
+    // From the first visible pixel, so a zero never stands still on the screen.
+    { threshold: 0 }
   );
   parsed.forEach(p => io.observe(p.elm));
 }
@@ -2474,10 +2475,13 @@ function pedStatsFromStorage() {
   return { complete, total, pct, agents, pathways, has: complete > 0 || agents > 0 || pathways > 0 };
 }
 
+// The size of the Neuroengineering course, for pages that open without loading it. A test compares it
+// with data/neuro.json and data/neuro-milestones.json.
+const NEURO_TOTALS = { units: 35, exercises: 65, labs: 45, projects: 6 };
 function neuroStatsSnapshot() {
   const prog = loadJSON('cs-neuro', { pathDone: [], topicQuiz: {}, sims: {}, code: {}, milestones: {} });
   const pathDone = prog.pathDone?.length || 0;
-  const pathTotal = 20;
+  const pathTotal = NEURO_TOTALS.units;
   const knownProjects = [
     'neural-signal-viewer',
     'spike-detector',
@@ -2493,11 +2497,24 @@ function neuroStatsSnapshot() {
     );
   }).length;
   const msLegacy = knownProjects.filter(id => prog.milestones?.[id]?.passed).length;
-  const codeDone = Object.values(prog.code || {}).filter(v => v === true || v?.passed).length;
-  const simDone = new Set([
-    ...Object.keys(prog.sims || {}).filter(id => prog.sims[id]?.ok),
-    ...Object.keys(prog.simWork || {}).filter(id => prog.simWork[id]?.completedAt),
+  // Exercises and labs count whether they were done inside a unit or from the practice lists.
+  // A rewritten unit that was started again keeps the first pass in `before`, and that work still counts.
+  const units = [];
+  for (let unit of Object.values(prog.units || {})) for (; unit?.content; unit = unit.before) units.push(unit);
+  const codeDone = new Set([
+    ...Object.keys(prog.code || {}).filter(
+      id => prog.code[id] === true || prog.code[id]?.passed || prog.code[id]?.latest?.passed
+    ),
+    ...units.filter(unit => unit.codeWork?.attempts?.some(item => item?.passed)).map(unit => unit.content.code?.id),
   ]).size;
+  // Labs named unit-… existed only inside a unit and are not in the list that the total counts.
+  const simDone = new Set(
+    [
+      ...Object.keys(prog.sims || {}).filter(id => prog.sims[id]?.ok),
+      ...Object.keys(prog.simWork || {}).filter(id => prog.simWork[id]?.completedAt),
+      ...units.filter(unit => unit.completedAt && unit.content.sim).map(unit => unit.content.sim.id),
+    ].filter(id => !id.startsWith('unit-'))
+  ).size;
   const quizDone = Object.keys(prog.topicQuiz || {}).length;
   const has = pathDone > 0 || quizDone > 0 || codeDone > 0 || simDone > 0 || msPassed > 0 || msLegacy > 0;
   return {
@@ -2506,11 +2523,11 @@ function neuroStatsSnapshot() {
     pathPct: pathTotal ? Math.round((100 * pathDone) / pathTotal) : 0,
     msPassed,
     msLegacy,
-    msTotal: 6,
+    msTotal: NEURO_TOTALS.projects,
     codeDone,
-    codeTotal: 13,
+    codeTotal: NEURO_TOTALS.exercises,
     simDone,
-    simTotal: 15,
+    simTotal: NEURO_TOTALS.labs,
     quizDone,
     has,
   };
@@ -2631,7 +2648,7 @@ function renderAcademyStats() {
         <div class="metric"><span class="m-num" data-countup="${ns.pathPct}%">${ns.pathDone ? ns.pathPct + '%' : '&mdash;'}</span><span class="m-lab">BCI path</span><span class="m-sub">${ns.pathDone}/${ns.pathTotal} units</span></div>
         <div class="metric"><span class="m-num" data-countup="${ns.msPassed}">${ns.msPassed || '&mdash;'}</span><span class="m-lab">Project comparisons</span><span class="m-sub">of ${ns.msTotal} · ${ns.msLegacy} earlier output checks kept</span></div>
         <div class="metric"><span class="m-num" data-countup="${ns.codeDone}">${ns.codeDone || '&mdash;'}</span><span class="m-lab">NeuroCode</span><span class="m-sub">of ${ns.codeTotal} passed</span></div>
-        <div class="metric"><span class="m-num" data-countup="${ns.simDone}">${ns.simDone || '&mdash;'}</span><span class="m-lab">NeuroSim</span><span class="m-sub">of ${ns.simTotal} correct</span></div>
+        <div class="metric"><span class="m-num" data-countup="${ns.simDone}">${ns.simDone || '&mdash;'}</span><span class="m-lab">NeuroSim</span><span class="m-sub">of ${ns.simTotal} finished</span></div>
       </div>
       ${ns.has ? '<div class="stat-cta"><button class="btn btn-solid" id="stats-neuro">Open Neuroengineering &rarr;</button></div>' : '<p class="stat-empty">No neuro activity yet &mdash; start the BCI Builder path.</p>'}
     </div>

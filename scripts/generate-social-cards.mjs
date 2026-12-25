@@ -330,7 +330,7 @@ function codeLine(line) {
   }
   return out + esc(code.slice(pos)) + (hash < 0 ? '' : `<span class="c">${esc(line.slice(hash))}</span>`);
 }
-// A noisy baseline with extracellular spikes, and a ring over each spike the detector found.
+// A noisy baseline with extracellular spikes, which point down, and a ring under each one the detector found.
 function spikeTrace(width, base, seed) {
   const rand = seeded(seed);
   const spikes = [];
@@ -340,7 +340,7 @@ function spikeTrace(width, base, seed) {
   for (let x = 6; x <= width; x += 6) {
     if (next < spikes.length && x >= spikes[next]) {
       const s = spikes[next++];
-      d += ` L${(s - 3).toFixed(1)} ${(base + 2).toFixed(1)} L${s.toFixed(1)} ${(base - 30 - rand() * 8).toFixed(1)} L${(s + 4).toFixed(1)} ${(base + 13).toFixed(1)} L${(s + 10).toFixed(1)} ${base}`;
+      d += ` L${(s - 3).toFixed(1)} ${(base - 2).toFixed(1)} L${s.toFixed(1)} ${(base + 30 + rand() * 8).toFixed(1)} L${(s + 4).toFixed(1)} ${(base - 13).toFixed(1)} L${(s + 10).toFixed(1)} ${base}`;
       x = Math.ceil((s + 10) / 6) * 6;
       continue;
     }
@@ -354,8 +354,8 @@ function neuro(facts) {
   const lines = NEURO_CODE.map(
     (line, i) => `<span class="ln"><span class="no">${i + 1}</span><span>${codeLine(line) || ' '}</span></span>`
   ).join('');
-  const trace = spikeTrace(1200, 62, 8);
-  const rings = trace.spikes.map(x => `<circle cx="${x.toFixed(1)}" cy="14" r="4"/>`).join('');
+  const trace = spikeTrace(1200, 28, 8);
+  const rings = trace.spikes.map(x => `<circle cx="${x.toFixed(1)}" cy="77" r="4"/>`).join('');
   const css = `
     body {
       --canvas: #05080c; --ink: #eef3f6; --dim: #b4c0cb; --silver: #b4c0cb; --hair: #1d2733; --accent: #6ff0c2;
@@ -504,7 +504,7 @@ export const CARDS = [
   },
   {
     id: 'neuro',
-    rev: 1,
+    rev: 2,
     build: neuro,
     alt: f =>
       `Cortex Medical Academy, Neuroengineering. Where the mind meets the machine: ${f.neuro.units} units, ${f.neuro.exercises} Python exercises, ${f.neuro.labs} labs and ${f.neuro.projects} projects.`,

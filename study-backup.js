@@ -84,6 +84,18 @@
     'reflection',
     'explanation',
   ]);
+  // The Python exercises save what the student typed and what Python printed. An error report names
+  // "<exec>" and "<module>", which only look like tags: neuro.js shows all of these as escaped text.
+  const pythonText = new Set([
+    'stdout',
+    'stderr',
+    'actual',
+    'expected',
+    'targetOutput',
+    'previousDraft',
+    'comparedDraft',
+    'predictions',
+  ]);
   const longitudinalText = new Set(['hypothesis', 'alternative', 'situation', 'uncertainty', 'next', 'changed']);
   const object = v => !!v && typeof v === 'object' && !Array.isArray(v);
   const bytes = text => new TextEncoder().encode(text).length;
@@ -133,7 +145,7 @@
             plainText ||
               learnerText.has(key) ||
               (rootKey === 'cs-clinical-longitudinal-v1' && longitudinalText.has(key)) ||
-              (rootKey === 'cs-neuro' && depth === 0 && key === 'projects') ||
+              (rootKey === 'cs-neuro' && ((depth === 0 && key === 'projects') || pythonText.has(key))) ||
               (rootKey === 'cs-cogpsych' && depth === 0 && key === 'practice') ||
               (rootKey === 'cs-lab-state-v1' &&
                 depth === 0 &&

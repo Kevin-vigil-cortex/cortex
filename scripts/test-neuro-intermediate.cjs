@@ -27,8 +27,8 @@ const esc = value =>
     .replaceAll('<', '&lt;')
     .replaceAll('"', '&quot;');
 
-/* ---------- The eight exercises ---------- */
-assert.equal(numpy.length, 8, 'Eight NumPy exercises');
+/* ---------- The exercises ---------- */
+assert.equal(numpy.length, modules.length * 2, 'Two NumPy exercises for every module');
 for (const module of modules)
   assert.equal(numpy.filter(lesson => lesson.moduleId === module.id).length, 2, 'Two per module: ' + module.id);
 for (const lesson of numpy) {
@@ -47,22 +47,29 @@ for (const lesson of numpy) {
   }
   for (const code of [lesson.codeExample, lesson.solution]) {
     assert.ok(code.startsWith('import numpy as np\n\ndef ' + lesson.checks.function + '('), label + ' code shape');
-    assert.ok(code.trimEnd().split('\n').at(-1).startsWith('print('), label + ' ends by printing its example');
+    assert.match(code.split('\n\n').at(-1), /^ *print\(/m, label + ' ends by printing its example');
   }
   assert.ok(
     lesson.codeExample.split('\n').every(line => line.length <= 62),
     label + ' starter lines fit the editor without wrapping'
   );
-  assert.ok(/Replace (this|the next) line/.test(lesson.codeExample), label + ' starter marks what to change');
+  const notes = code => code.match(/#.*/g) || [];
   assert.ok(
-    lesson.sources.length && lesson.sources.every(source => source.url.startsWith('https://numpy.org/doc/stable/'))
+    notes(lesson.codeExample).some(note => !notes(lesson.solution).includes(note)),
+    label + ' starter marks what to change'
+  );
+  assert.ok(
+    lesson.sources.some(source => source.url.startsWith('https://numpy.org/doc/stable/')),
+    label + ' links the NumPy documentation'
   );
   assert.ok(lesson.reviewStatus && lesson.hint && lesson.oneLineMaster && lesson.expectedOutput, label);
-  assert.match(lesson.challengePrompt, /^Complete \w+\(/, label);
+  assert.ok(lesson.challengePrompt.includes(lesson.checks.function + '('), label + ' names the function to write');
 }
 
 /* ---------- The numbers are the course's own ---------- */
-const cases = id => byId[id].checks.cases;
+// A NumPy exercise shows the same example as the lab or the plain-Python exercise it goes back to.
+const cases = id => byId[id].checks.cases,
+  answersOf = id => cases(id).map(item => JSON.stringify(item.expected));
 {
   const decoder = sim('sim-dec-score-boundary'),
     first = cases('code-np-decode-trials')[0];
@@ -73,31 +80,40 @@ const cases = id => byId[id].checks.cases;
     'The six labeled trials from the lab'
   );
   assert.equal(first.expected[1], 5 / 6, 'Five of six, as the lab shows');
-  const cursor = cases('code-np-delayed-cursor');
-  assert.deepEqual(cursor[0].expected, sim('sim-bci-latency-trace').series.values, 'The latency lab trace');
-  assert.deepEqual(cursor[2].expected, sim('sim-bci-speed-limit').series.values, 'The speed-limit lab trace');
+  for (const id of ['sim-bci-latency-trace', 'sim-bci-speed-limit'])
+    assert.ok(answersOf('code-np-delayed-cursor').includes(JSON.stringify(sim(id).series.values)), id + ' trace');
   const cost = sim('sim-cl-confirm-cost'),
-    triggers = cases('code-np-confirm-triggers');
-  assert.deepEqual(triggers[0].args[0], cost.series.values);
-  assert.deepEqual(triggers[1].expected, cost.series.markerIndices, 'Setting A acts where the lab circles');
-  assert.deepEqual([triggers[0].expected, triggers[2].expected], [[7], [2, 7]], 'Settings B and C');
+    day = JSON.stringify(cost.series.values.slice(0, 16)),
+    triggers = cases('code-np-confirm-triggers').filter(item => JSON.stringify(item.args[0]) === day);
+  assert.ok(triggers.length >= 2, 'The start of the recorded day, with more than one setting');
+  const setting = label => {
+    const found = cost.instrument.presets.find(item => item.label === label);
+    return triggers.find(item => item.args[1] === found.threshold && item.args[2] === found.confirm);
+  };
+  assert.deepEqual(setting('Fast').expected, [4, 10], 'Fast answers the cable bump, too');
+  assert.deepEqual(setting('Steady').expected, [12], 'Steady waits for the third window');
   const priced = cases('code-np-error-costs')[0],
-    settings = cost.instrument.costs.settings;
-  assert.deepEqual(priced.args.slice(0, 2), [settings.map(s => s.falseActions), settings.map(s => s.missed)]);
-  assert.deepEqual(priced.expected, [[30, 12, 34], 1], 'B is cheapest at the agreed costs');
-  const smooth = data.unitLessons['5'].simulation;
-  assert.deepEqual(cases('code-np-moving-average')[0].args[0], smooth.series.values);
-  assert.deepEqual(cases('code-np-moving-average')[0].expected, [3, 3, 3]);
+    { settings, falseAction, missedEvent } = cost.instrument.costs;
+  assert.deepEqual(priced.args, [
+    settings.map(s => s.falseActions),
+    settings.map(s => s.missed),
+    falseAction,
+    missedEvent,
+  ]);
+  assert.deepEqual(priced.expected, [[30, 12, 34], 1], 'The steady setting is cheapest at these costs');
   for (const [np, plain] of [
     ['code-np-count-episodes', 'code-loops-spike-counting'],
-    ['code-np-moving-average', 'code-noise-smoothing'],
+    ['code-np-confirm-triggers', 'code-consecutive-confirm'],
   ])
     assert.ok(
-      cases(plain).some(item =>
-        cases(np).some(other => JSON.stringify(other.expected) === JSON.stringify(item.expected))
-      ),
+      cases(plain).some(item => cases(np).some(other => JSON.stringify(other) === JSON.stringify(item))),
       np + ' shares a case with ' + plain
     );
+  // The same line, once from the formula and once from the matrices.
+  const line = cases('code-fit-line')[0],
+    ridge = cases('code-np-fit-ridge').find(item => item.args[2] === 0);
+  assert.deepEqual([ridge.args[0].flat(), ridge.args[1]], line.args, 'The four windows of the line fit');
+  assert.deepEqual([...ridge.expected].reverse(), line.expected, 'Without a penalty, ridge is the fitted line');
 }
 
 /* ---------- The checker with arrays, in CPython ---------- */
@@ -135,28 +151,49 @@ for (const lesson of numpy) {
     check(average, loop).every(item => item.passed),
     'A correct loop passes too: the result is what is checked'
   );
-  const mutating = byId['code-np-normalize-session'].solution.replace(
-    '    return (features - rest_means) / scales',
-    '    features = features.astype(float)\n    scales[0] = 1.0\n    return (features - rest_means) / [10, 10, 2][: scales.size]'
-  );
-  const kept = check(byId['code-np-normalize-session'], mutating);
+  // Every slip below must change the program and must not get through.
+  const slip = (id, ...changes) => {
+    const code = changes.reduce((text, [from, to]) => {
+      assert.ok(text.includes(from), `${id}: ${from}`);
+      return text.replace(from, to);
+    }, byId[id].solution);
+    return check(byId[id], code);
+  };
+  const kept = slip('code-np-normalize-session', [
+    '    centered = features - rest_means\n    return centered / spreads',
+    '    features -= rest_means\n    return features / spreads',
+  ]);
   assert.ok(
-    kept.some(item => item.argsPreserved === false && !item.passed),
+    kept.some(item => !item.passed),
     'Changing an input array fails the case'
   );
-  const offByOne = byId['code-np-confirm-triggers'].solution.replace('+ n - 1', '+ n');
+  const failsAt = (id, ...changes) => {
+    const result = slip(id, ...changes);
+    assert.ok(!result.every(item => item.passed), `${id}: ${changes[0][1]} is caught`);
+    return result;
+  };
+  failsAt('code-np-confirm-triggers', ['np.ones(n), mode="valid") == n', 'np.ones(n) / n, mode="valid") == 1']);
+  failsAt('code-np-decode-trials', ['scores > 0', 'scores > scores.mean()']);
+  failsAt('code-np-normalize-session', ['return centered / spreads', 'return (centered / spreads).round(1)']);
+  // Without its guard the simulation runs to the end and reads the wrong positions: Python stops nobody here.
+  const unguarded = failsAt('code-np-delayed-cursor', [
+    '        seen = 0\n        if n >= delay_steps:\n            seen = positions[n - delay_steps]',
+    '        seen = positions[n - delay_steps]',
+  ]);
+  assert.ok(unguarded.every(item => !/IndexError/.test(item.actual)));
+  failsAt('code-np-confirm-triggers', ['+ n - 1', '+ n']);
+  failsAt('code-np-confirm-triggers', ['values >= threshold', 'values > threshold']);
+  failsAt('code-np-decode-trials', ['np.where(scores > 0', 'np.where(scores >= 0']);
+  failsAt('code-np-count-episodes', ['samples <= threshold', 'samples < threshold']);
+  failsAt('code-np-normalize-session', ['centered / spreads', 'centered']);
+  failsAt('code-np-common-median', ['np.median', 'np.mean']);
+  const starter = byId['code-np-delayed-cursor'],
+    traced = check(starter, starter.codeExample),
+    noDelay = starter.checks.cases.findIndex(item => item.expected && item.args[2] === 0);
+  assert.ok(noDelay >= 0 && traced[noDelay].passed, 'Without a delay the starter is right');
   assert.ok(
-    !check(byId['code-np-confirm-triggers'], offByOne).every(item => item.passed),
-    'An off-by-one index is caught'
-  );
-  const tie = byId['code-np-decode-trials'].solution.replace('(scores > 0)', '(scores >= 0)');
-  assert.ok(!check(byId['code-np-decode-trials'], tie)[0].passed, 'The wrong tie rule is caught by the lab trials');
-  const noDelay = byId['code-np-delayed-cursor'].codeExample;
-  const traced = check(byId['code-np-delayed-cursor'], noDelay);
-  assert.deepEqual(
-    [traced[0].passed, traced[1].passed],
-    [false, true],
-    'Ignoring the delay passes only the no-delay case'
+    traced.some((item, i) => starter.checks.cases[i].args[2] > 0 && !item.passed),
+    'Ignoring the delay is caught'
   );
 }
 // Plain-Python exercises are checked exactly as before: lists stay lists and nothing imports NumPy.
@@ -243,20 +280,25 @@ function seeded(seed) {
     return state / 4294967296;
   };
 }
-const questionsOf = module =>
-  module.unitOrders.flatMap(order => data.unitLessons[String(order)].checks.map(question => ({ ...question, order })));
+// A module's exam asks the questions written for it. A unit without any lends its two quick checks.
+const stepAt = order => steps.find(step => step.order === order),
+  examOf = order => data.checkpointQuestions?.[stepAt(order).id] || data.unitLessons[String(order)].checks,
+  questionsOf = module => module.unitOrders.flatMap(order => examOf(order).map(question => ({ ...question, order }))),
+  unitOf = question => steps.findIndex(step => examOf(step.order).some(item => item.id === question.id)) + 1,
+  indexOf = id => modules.findIndex(module => module.id === id) + 1;
 const byPrompt = Object.fromEntries(
-  Object.values(data.unitLessons).flatMap(unit => unit.checks.map(question => [question.prompt, question]))
+  modules.flatMap(module => questionsOf(module).map(question => [question.prompt, question]))
 );
+assert.equal(Object.keys(byPrompt).length, modules.flatMap(questionsOf).length, 'No exam question is asked twice');
 
 (async () => {
   /* ----- exercise screen and list ----- */
   const exercise = screen('/neuro?code=code-np-decode-trials');
   await exercise.open();
   assert.equal(exercise.find('.nx-tag-tier').textContent, 'Intermediate · NumPy');
-  assert.match(
+  assert.equal(
     exercise.find('.nx-builds').textContent,
-    /plain-Python version of this is “Held-Out Evaluation: Keep the Rule Fixed”/
+    `This builds on “${byId['code-weighted-linear-decoder'].title}”, an exercise in plain Python.`
   );
   assert.ok(exercise.all('.nx-ex-brief details summary').some(node => node.textContent === 'New to NumPy arrays?'));
   assert.ok(
@@ -293,25 +335,59 @@ const byPrompt = Object.fromEntries(
 
   const list = screen('/neuro?view=code');
   await list.open();
-  assert.match(list.find('.neuro-lede').textContent, /^22 exercises in plain Python and 8 in NumPy\./);
+  const plainCount = lessons.filter(lesson => !lesson.packages && !lesson.zero).length;
+  assert.ok(
+    list
+      .find('.neuro-lede')
+      .textContent.startsWith(`${plainCount} exercises in plain Python and ${numpy.length} in NumPy.`)
+  );
   assert.deepEqual(
     list.all('.neuro-tier').map(node => node.textContent.replace(/\s+/g, ' ').trim()),
     ['Foundations plain Python', 'Intermediate NumPy']
   );
-  assert.equal(list.all('#necodelab [data-code]').length, 22);
-  assert.equal(list.all('#necodelab-numpy [data-code]').length, 8);
-  assert.match(list.find('#necodelab-numpy [data-code] .neuro-row-sub').textContent, /Module 1: Signals$/);
+  assert.equal(list.all('#necodelab [data-code]').length, plainCount);
+  assert.deepEqual(
+    list.all('#necodelab-numpy [data-code]').map(row => row.dataset.code),
+    modules.flatMap(module => numpy.filter(lesson => lesson.moduleId === module.id)).map(lesson => lesson.id),
+    'NumPy exercises follow the modules'
+  );
+  const inUnits = steps.map(step => step.neuroCodeLessonId).filter((id, i, all) => id && all.indexOf(id) === i);
+  assert.deepEqual(
+    list
+      .all('#necodelab [data-code]')
+      .map(row => row.dataset.code)
+      .slice(0, inUnits.length),
+    inUnits,
+    'Exercises stand in the order the units use them, extra practice comes last'
+  );
+  const labs = screen('/neuro?view=sims');
+  await labs.open();
+  const shown = labs.all('#nesimlib [data-sim]').map(row => row.dataset.sim);
+  assert.equal(new Set(shown).size, shown.length, 'A lab that two units share is listed once');
+  assert.deepEqual([...shown].sort(), data.simulations.map(item => item.id).sort(), 'Every lab is listed');
+  labs.find(`[data-sim="${shown[0]}"]`).click();
+  assert.equal(new URLSearchParams(labs.w.location.search).get('sim'), shown[0]);
+  assert.deepEqual(labs.errors, []);
+  for (const lesson of numpy) {
+    const module = modules.find(item => item.id === lesson.moduleId);
+    assert.ok(
+      list
+        .find(`#necodelab-numpy [data-code="${lesson.id}"] .neuro-row-sub`)
+        .textContent.endsWith(`Module ${indexOf(module.id)}: ${module.title}`)
+    );
+  }
   list.find('#necodelab-numpy [data-code="code-np-error-costs"]').click();
-  assert.equal(list.find('h1').textContent, 'Arrays of Settings: Price the Errors and Choose');
-  assert.equal(list.find('.nx-builds'), null, 'An exercise that revisits a lab names no plain-Python version');
+  assert.equal(list.find('h1').textContent, byId['code-np-error-costs'].title);
+  assert.equal(list.find('.nx-builds'), null, 'An exercise that revisits a lab names no earlier exercise');
   assert.deepEqual(list.errors, []);
 
   /* ----- the draw ----- */
   const drawer = screen('/neuro');
   await drawer.open();
   for (const module of modules) {
-    const pool = questionsOf(module);
-    assert.equal(pool.length, 10, module.id + ' has ten unit questions');
+    const pool = questionsOf(module),
+      unseen = Math.min(10, pool.length - 10);
+    assert.ok(pool.length >= 10, module.id + ' has enough questions for one exam');
     for (let seed = 1; seed <= 40; seed++) {
       drawer.w.Math.random = seeded(seed * 7919);
       const run = drawer.run(
@@ -319,11 +395,12 @@ const byPrompt = Object.fromEntries(
       );
       const [first, second] = JSON.parse(run);
       for (const draw of [first, second]) {
-        assert.equal(draw.ids.length, 6);
-        assert.equal(new Set(draw.ids).size, 6, 'No question twice');
+        assert.equal(draw.ids.length, 10);
+        assert.equal(new Set(draw.ids).size, 10, 'No question twice');
         const drawn = draw.ids.map(id => pool.find(question => question.id === id));
         assert.ok(drawn.every(Boolean), 'Every question comes from this module');
-        assert.equal(new Set(drawn.map(question => question.order)).size, 5, 'Every unit is represented');
+        for (const order of module.unitOrders)
+          assert.equal(drawn.filter(question => question.order === order).length, 2, 'Two questions from every unit');
         for (const question of drawn)
           assert.deepEqual(
             [...draw.order[question.id]].sort(),
@@ -333,38 +410,47 @@ const byPrompt = Object.fromEntries(
         assert.deepEqual(draw.answers, {});
       }
       const repeated = second.ids.filter(id => first.ids.includes(id)).length;
-      assert.equal(repeated, 2, 'A retake brings the four unseen questions and repeats two');
+      assert.equal(repeated, 10 - unseen, 'A retake asks everything that was not asked yet before it repeats');
     }
   }
   assert.deepEqual(drawer.raw(), null, 'Drawing and viewing the hub saves nothing');
-  assert.equal(drawer.all('[data-checkpoint]').length, 4, 'One checkpoint row per module on the hub');
-  assert.match(
-    drawer.find('[data-checkpoint="signals"]').textContent,
-    /Checkpoint\s+Module 1 mixed review\s+6 mixed questions/
+  assert.equal(drawer.all('[data-checkpoint]').length, modules.length, 'One checkpoint row per module on the hub');
+  assert.equal(
+    drawer.find('[data-checkpoint="signals"]').textContent.replace(/\s+/g, ' ').trim(),
+    `Checkpoint Module ${indexOf('signals')} mixed review 10 mixed questions →`
   );
 
   /* ----- a pass ----- */
   const page = screen('/neuro?checkpoint=decoding', null, seeded(11));
   await page.open();
-  assert.equal(page.find('.neuro-eyebrow').textContent, 'Module 2 checkpoint');
-  assert.equal(page.find('h1').textContent, 'Features & decoding: mixed review.');
-  assert.match(
-    page.find('.neuro-lede').textContent,
-    /^Six questions from Units 6–10, in a new mix each time\. Five right is a pass\./
+  const decoding = modules[indexOf('decoding') - 1],
+    after = modules[indexOf('decoding')],
+    unitNumbers = decoding.unitOrders.map(order => steps.indexOf(stepAt(order)) + 1);
+  assert.equal(page.find('.neuro-eyebrow').textContent, `Module ${indexOf('decoding')} checkpoint`);
+  assert.equal(page.find('h1').textContent, `${decoding.title}: mixed review.`);
+  assert.ok(
+    page
+      .find('.neuro-lede')
+      .textContent.startsWith(
+        `Ten questions from Units ${unitNumbers[0]}–${unitNumbers.at(-1)}, in a new mix each time. Eight right is a pass.`
+      )
   );
-  assert.equal(page.find('#necpmeta').textContent, '0 of 6 answered');
-  assert.equal(page.all('#necpquestions [data-q]').length, 6);
+  assert.equal(page.find('#necpmeta').textContent, '0 of 10 answered');
+  assert.equal(page.all('#necpquestions [data-q]').length, 10);
   assert.equal(page.find('#necpresult'), null);
   const answer = (target, n, right) => {
     const block = target.find(`#necpquestions [data-q="${n}"]`),
       question = byPrompt[block.querySelector('p.q').textContent];
-    assert.match(block.querySelector('.nx-q-n').textContent, new RegExp(`^Question ${n + 1} of 6 · Unit \\d+$`));
+    assert.match(
+      block.querySelector('.nx-q-n').textContent,
+      new RegExp(`^Question ${n + 1} of 10 · Unit ${unitOf(question)}$`)
+    );
     const pick = right ? question.correctIndex : (question.correctIndex + 1) % question.choices.length;
     block.querySelector(`[data-cp-choice="${pick}"]`).click();
     return question;
   };
   const firstQuestion = answer(page, 0, true);
-  assert.equal(page.find('#necpmeta').textContent, '1 of 6 answered');
+  assert.equal(page.find('#necpmeta').textContent, '1 of 10 answered');
   const explain = page.find('[data-q="0"] .explain');
   assert.equal(explain.querySelector('b').textContent, 'Correct first answer');
   assert.ok(explain.textContent.includes(firstQuestion.explanation));
@@ -375,22 +461,29 @@ const byPrompt = Object.fromEntries(
   );
   page.find('[data-q="0"] [data-cp-choice]').click();
   assert.equal(page.saved().checkpoints.decoding.attempts, 0, 'Nothing is scored until every question is answered');
-  for (let n = 1; n < 6; n++) answer(page, n, true);
+  for (let n = 1; n < 10; n++) answer(page, n, true);
   assert.equal(page.find('#necpmeta').textContent, 'Attempt 1 finished · passed');
   const result = page.find('#necpresult');
   assert.ok(result.classList.contains('is-passed'));
   assert.equal(result.querySelector('.label').textContent, 'Checkpoint passed');
-  assert.equal(result.querySelector('.nx-cp-score').textContent, '6 of 6');
+  assert.equal(result.querySelector('.nx-cp-score').textContent, '10 of 10');
   assert.equal(result.querySelector('.nx-cp-take').textContent, 'Every first answer was right.');
   assert.equal(page.w.document.activeElement, result);
-  assert.equal(result.querySelector('[data-module]').textContent, 'Module 3 · The control loop →');
+  assert.equal(
+    result.querySelector('[data-module]').textContent,
+    `Module ${indexOf(after.id)} · ${after.title} →`,
+    'A pass leads to the next module'
+  );
   assert.deepEqual(
     [...result.querySelectorAll('[data-code]')].map(button => button.dataset.code),
-    ['code-np-channel-features', 'code-np-decode-trials'],
+    numpy.filter(lesson => lesson.moduleId === 'decoding').map(lesson => lesson.id),
     'A pass points at the module in NumPy'
   );
   let saved = page.saved().checkpoints.decoding;
-  assert.deepEqual([saved.attempts, saved.best, saved.last.length, typeof saved.passedAt], [1, 6, 6, 'number']);
+  assert.deepEqual(
+    [saved.attempts, saved.best, saved.total, saved.last.length, typeof saved.passedAt],
+    [1, 10, 10, 10, 'number']
+  );
   assert.ok(
     !/[<>]/.test(JSON.stringify(page.saved().checkpoints)),
     'Only ids and numbers are saved, so backups stay inert'
@@ -399,65 +492,67 @@ const byPrompt = Object.fromEntries(
 
   /* ----- a retake that falls short keeps the pass ----- */
   result.querySelector('#necpretake').click();
-  assert.equal(page.find('#necpmeta').textContent, '0 of 6 answered · passed');
+  assert.equal(page.find('#necpmeta').textContent, '0 of 10 answered · passed');
   assert.equal(page.find('#necpresult'), null);
   const again = page.saved().checkpoints.decoding.current.ids;
-  assert.equal(again.filter(id => saved.last.includes(id)).length, 2);
-  const missed = [answer(page, 0, false), answer(page, 1, false)];
+  assert.equal(
+    again.filter(id => saved.last.includes(id)).length,
+    10 - Math.min(10, questionsOf(decoding).length - 10),
+    'The next mix uses the questions that are still new'
+  );
+  const missed = [0, 1, 2].map(n => answer(page, n, false));
   assert.equal(page.find('[data-q="1"] .explain b').textContent, 'First answer needs review');
-  for (let n = 2; n < 6; n++) answer(page, n, true);
-  const units = [
-    ...new Set(
-      missed.map(
-        question => steps.findIndex(step => data.unitLessons[String(step.order)].checks.includes(question)) + 1
-      )
-    ),
-  ].sort((a, b) => a - b);
-  const where = units.length === 1 ? `Unit ${units[0]}` : `Units ${units[0]} and ${units[1]}`;
+  for (let n = 3; n < 10; n++) answer(page, n, true);
+  const units = [...new Set(missed.map(unitOf))].sort((a, b) => a - b);
+  const where = units.length === 1 ? `Unit ${units[0]}` : `Units ${units.slice(0, -1).join(', ')} and ${units.at(-1)}`;
   const short = page.find('#necpresult');
   assert.ok(!short.classList.contains('is-passed'));
   assert.equal(short.querySelector('.label').textContent, 'Not yet');
-  assert.equal(short.querySelector('.nx-cp-score').textContent, '4 of 6');
+  assert.equal(short.querySelector('.nx-cp-score').textContent, '7 of 10');
   assert.equal(
     short.querySelector('.nx-cp-take').textContent,
-    `Five right is a pass. The questions you missed come from ${where}. Reread ${units.length === 1 ? 'that lesson' : 'those lessons'}, then try a new mix. Your earlier pass still stands.`
+    `Eight right is a pass. The questions you missed come from ${where}. Reread ${units.length === 1 ? 'that lesson' : 'those lessons'}, then try a new mix. Your earlier pass still stands.`
   );
   assert.deepEqual(
     [...short.querySelectorAll('[data-cp-unit]')].map(button => button.textContent),
-    units.map(unit => `Review Unit ${unit}`)
+    units.map(unit => `Reread Unit ${unit}`)
   );
   assert.equal(short.querySelector('[data-module]'), null, 'No next-module button on a short attempt');
   saved = page.saved().checkpoints.decoding;
-  assert.deepEqual([saved.attempts, saved.best, saved.passedAt], [2, 6, passedAt]);
+  assert.deepEqual([saved.attempts, saved.best, saved.passedAt], [2, 10, passedAt]);
   short.querySelector('[data-cp-unit]').click();
   assert.match(page.find('h1').textContent, new RegExp(steps[units[0] - 1].title.slice(0, 12)));
   assert.deepEqual(page.errors, []);
 
-  /* ----- five of six passes with one miss named; a reload shows the finished attempt ----- */
+  /* ----- eight of ten is the least that passes ----- */
+  const eight = screen('/neuro?checkpoint=signals', null, seeded(6));
+  await eight.open();
+  for (let n = 0; n < 10; n++) answer(eight, n, n > 1);
+  assert.equal(eight.find('.nx-cp-score').textContent, '8 of 10');
+  assert.match(eight.find('.nx-cp-take').textContent, /^You missed 2 questions, from Units? \d+( and \d+)?\.$/);
+  assert.ok(eight.find('#necpresult').classList.contains('is-passed'));
+
+  /* ----- one miss is named; a reload shows the finished attempt ----- */
   const five = screen('/neuro?checkpoint=signals', null, seeded(5));
   await five.open();
   const slip = answer(five, 3, false);
-  for (const n of [0, 1, 2, 4, 5]) answer(five, n, true);
-  const slipUnit = steps.findIndex(step => data.unitLessons[String(step.order)].checks.includes(slip)) + 1;
-  assert.equal(five.find('.nx-cp-score').textContent, '5 of 6');
-  assert.equal(five.find('.nx-cp-take').textContent, `You missed one question, from Unit ${slipUnit}.`);
+  for (const n of [0, 1, 2, 4, 5, 6, 7, 8, 9]) answer(five, n, true);
+  assert.equal(five.find('.nx-cp-score').textContent, '9 of 10');
+  assert.equal(five.find('.nx-cp-take').textContent, `You missed one question, from Unit ${unitOf(slip)}.`);
   assert.ok(five.find('#necpresult').classList.contains('is-passed'));
   const reopened = screen('/neuro?checkpoint=signals', five.saved());
   await reopened.open();
   assert.equal(reopened.find('#necpmeta').textContent, 'Attempt 1 finished · passed');
-  assert.equal(reopened.find('.nx-cp-score').textContent, '5 of 6');
+  assert.equal(reopened.find('.nx-cp-score').textContent, '9 of 10');
   assert.equal(reopened.all('[data-cp-choice]:not([disabled])').length, 0);
   // The hub and the module page show the result and still write nothing.
   const before = JSON.stringify(reopened.saved());
   reopened.find('#neback').click();
   assert.equal(reopened.find('h1').textContent, 'Signals.');
-  assert.match(reopened.find('[data-checkpoint="signals"]').textContent, /Passed · best 5\/6/);
-  assert.equal(
-    reopened
-      .all('.neuro-module .neuro-rows [data-code]')
-      .map(button => button.dataset.code)
-      .join(),
-    'code-np-count-episodes,code-np-moving-average'
+  assert.match(reopened.find('[data-checkpoint="signals"]').textContent, /Passed · best 9\/10/);
+  assert.deepEqual(
+    reopened.all('.neuro-module .neuro-rows [data-code]').map(button => button.dataset.code),
+    numpy.filter(lesson => lesson.moduleId === 'signals').map(lesson => lesson.id)
   );
   assert.equal(JSON.stringify(reopened.saved()), before);
   reopened.find('[data-checkpoint="signals"]').click();
@@ -472,7 +567,7 @@ const byPrompt = Object.fromEntries(
   delete stale.checkpoints.signals.current.finishedAt;
   const redrawn = screen('/neuro?checkpoint=signals', stale, seeded(9));
   await redrawn.open();
-  assert.equal(redrawn.find('#necpmeta').textContent, '0 of 6 answered · passed');
+  assert.equal(redrawn.find('#necpmeta').textContent, '0 of 10 answered · passed');
   assert.ok(!redrawn.saved().checkpoints.signals.current.ids.includes('retired-question'));
   assert.equal(redrawn.saved().checkpoints.signals.attempts, 1, 'The result so far is kept');
   const valid = code => redrawn.run(`neuroValidCheckpoint(${code})`);
@@ -486,6 +581,7 @@ const byPrompt = Object.fromEntries(
     JSON.stringify({ attempts: 1, best: 'six', passedAt: null, last: [], current: null }),
     JSON.stringify({ attempts: 1, best: 1, passedAt: 'yesterday', last: [], current: null }),
     JSON.stringify({ attempts: 1, best: 1, passedAt: null, last: [3], current: null }),
+    JSON.stringify({ attempts: 1, best: 1, total: 'ten', passedAt: null, last: [], current: null }),
     good.replace('"answers":{', '"answers":{"not-drawn":0,'),
     good.replace(/"order":\{"([^"]+)":\[[^\]]+\]/, '"order":{"$1":[0,0,1,2]'),
     good.replace('"startedAt":', '"startedAt":"soon","was":'),

@@ -23,12 +23,19 @@ class BrowserWorker {
       global.loadPyodide = async () => {
         if (workerData.mode === 'load-stall') return new Promise(() => {});
         if (workerData.mode === 'load-error') throw Error('Deliberate download failure');
+        if (workerData.mode === 'load-breaks-off') { self.onunhandledrejection({ reason: Error('Broken connection') }); return new Promise(() => {}); }
         let out, err;
-        return { setStdout: options => out = options.batched, setStderr: options => err = options.batched,
-          loadPackage: async packages => { if (packages.includes('missing')) throw Error('Missing package'); },
+        const loadedPackages = {};
+        return { setStdout: options => out = options.batched, setStderr: options => err = options.batched, loadedPackages,
+          loadPackage: async packages => {
+            if (packages.includes('missing')) throw Error('Missing package');
+            // Like Pyodide: a failed download is written to the console, and nothing is thrown.
+            for (const name of packages) if (name !== 'not-downloaded') loadedPackages[name] = 'cdn';
+          },
           toPy: value => Object.assign(value, {destroy() {}}),
           runPythonAsync: async (code, options) => {
             if (code === 'spin') { out('before loop'); while (true) {} }
+            if (code === 'late rejection') { self.onunhandledrejection({ reason: Error('From the student code') }); out('still running'); return; }
             if (code === 'overflow') { for (let i = 0; i < 400; i++) out('x'.repeat(100)); }
             else if (code === 'globals') out(JSON.stringify(options.globals));
             else { out('first'); out('second'); err('diagnostic'); }
@@ -95,6 +102,19 @@ vm.runInContext(runtime, context);
   const loadError = await context.runPythonCode('normal');
   assert.equal(loadError.ok, false);
   assert.match(loadError.stderr, /download failure/);
+  nextMode = 'load-breaks-off';
+  const began = Date.now(),
+    brokenOff = await context.runPythonCode('normal');
+  assert.equal(
+    brokenOff.reason,
+    'runtime',
+    'A connection that breaks off is reported at once, not after the load limit'
+  );
+  assert.match(brokenOff.stderr, /Broken connection/);
+  assert.ok(Date.now() - began < 500);
+  const late = await context.runPythonCode('late rejection');
+  assert.equal(late.ok, true, 'A rejection after the start is the business of the program');
+  assert.match(late.stdout, /still running/);
   nextMode = 'load-stall';
   const controller = new AbortController();
   const loading = context.runPythonCode('normal', { signal: controller.signal });
@@ -119,6 +139,10 @@ vm.runInContext(runtime, context);
   assert.equal(workers.at(-1).terminated, true);
   const unavailablePackage = await context.runPythonCode('normal', { packages: ['missing'] });
   assert.equal(unavailablePackage.ok, false);
+  const silentPackage = await context.runPythonCode('normal', { packages: ['math', 'not-downloaded'] });
+  assert.equal(silentPackage.reason, 'runtime', 'The student code never runs without its package');
+  assert.match(silentPackage.stderr, /download of not-downloaded did not finish/);
+  assert.equal(silentPackage.stdout, '');
   const savingPaused = context.runPythonCode('spin');
   events.get('study-storage-paused')();
   assert.equal((await savingPaused).reason, 'stopped');

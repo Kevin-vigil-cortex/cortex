@@ -4,6 +4,10 @@ import { readFileSync } from 'node:fs';
 // Track the live app version so the "what's new" modal never blocks navigation as versions bump.
 const APP_VERSION =
   (readFileSync(new URL('../app.js', import.meta.url), 'utf8').match(/APP_VERSION\s*=\s*'([^']+)'/) || [])[1] || '';
+// The course grows: every expected number and title comes from its data.
+const COURSE = JSON.parse(readFileSync(new URL('../data/neuro.json', import.meta.url), 'utf8')),
+  { modules, steps } = COURSE.learningPaths[0],
+  firstLesson = COURSE.unitLessons[String(steps[0].order)];
 const viewport = {
   width: Number(process.env.CORTEX_VIEWPORT_WIDTH) || 1280,
   height: Number(process.env.CORTEX_VIEWPORT_HEIGHT) || 900,
@@ -37,8 +41,14 @@ const moduleHeaders = await page.locator('.neuro-trackmod').count();
 const trackInitiallyOpen = await page.locator('#ne-track').evaluate(el => el.open);
 const wideTrack = viewport.width >= 900;
 if (mainCards !== 0) throw new Error(`Main Neuro page should not show old subject cards, found: ${mainCards}`);
-if (topicLibraryCards !== 12) throw new Error(`Hub topic library should show 12 subjects, found: ${topicLibraryCards}`);
-if (moduleHeaders !== 4) throw new Error(`The Track should group units into 4 modules, found: ${moduleHeaders}`);
+if (topicLibraryCards !== COURSE.subjects.length)
+  throw new Error(`Hub topic library should show ${COURSE.subjects.length} subjects, found: ${topicLibraryCards}`);
+if (moduleHeaders !== modules.length)
+  throw new Error(`The Track should group units into ${modules.length} modules, found: ${moduleHeaders}`);
+const openModules = await page
+  .locator('.neuro-trackgroup')
+  .evaluateAll(groups => groups.map((group, i) => (group.open ? i : -1)).filter(i => i >= 0));
+if (openModules.join() !== '0') throw new Error(`Only the module under way should stand open, got: ${openModules}`);
 if (trackInitiallyOpen !== wideTrack)
   throw new Error(`The Track should start ${wideTrack ? 'open on wide screens' : 'collapsed on phones'}`);
 const showUnitsVisible = wideTrack || (await page.locator('.neuro-track-toggle-show').isVisible());
@@ -52,6 +62,12 @@ const trackOpenedFromFoundation = await page.locator('#ne-track').evaluate(el =>
 const hideUnitsVisible = await page.locator('.neuro-track-toggle-hide').isVisible();
 if (!trackOpenedFromFoundation) throw new Error('The Foundations Track button should open the Track dropdown');
 if (!hideUnitsVisible) throw new Error('Open Track should show the Hide units control');
+const lastModule = page.locator('.neuro-trackgroup').last();
+if (await lastModule.locator('.neuro-trackrow').first().isVisible())
+  throw new Error('A module that is not under way should start folded');
+await lastModule.locator('summary').click();
+if (!(await lastModule.locator('.neuro-trackrow').first().isVisible()))
+  throw new Error('A folded module should open with one click');
 await assertNoHorizontalOverflow('Open Track');
 await page.click('.neuro-track-summary');
 await page.click('#ne-library');
@@ -80,20 +96,24 @@ const subjectTopicMetaGap = await page
   });
 if (subjectTopicMetaGap < 4)
   throw new Error(`Question count needs its own line and breathing room, got: ${subjectTopicMetaGap}px`);
-if (subjectTopicTitles[0]?.trim() !== 'LFPs vs. Spikes' || !subjectTopicMeta[0]?.includes('Track Unit 1')) {
-  throw new Error(
-    `Neural Signals should follow Track order, got: ${JSON.stringify({ subjectTopicTitles, subjectTopicMeta })}`
-  );
-}
-if (subjectTopicTitles[1]?.trim() !== 'The Action Potential' || !subjectTopicMeta[1]?.includes('Track Unit 2')) {
-  throw new Error(
-    `Action Potential should be identified as Track Unit 2, got: ${JSON.stringify({ subjectTopicTitles, subjectTopicMeta })}`
-  );
-}
+const firstSubject = COURSE.subjects[0];
+const expectedTopics = COURSE.topics
+  .filter(topic => topic.subjectId === firstSubject.id)
+  .map(topic => ({ title: topic.title, unit: steps.findIndex(step => step.topicId === topic.id) + 1 }))
+  .filter(topic => topic.unit)
+  .sort((a, b) => a.unit - b.unit);
+for (const [i, topic] of expectedTopics.entries())
+  if (
+    subjectTopicTitles[i]?.trim() !== topic.title ||
+    !new RegExp(`Track Unit ${topic.unit}(?!\\d)`).test(subjectTopicMeta[i])
+  )
+    throw new Error(
+      `${firstSubject.name} should follow Track order (${topic.title}, Unit ${topic.unit}), got: ${JSON.stringify({ subjectTopicTitles, subjectTopicMeta })}`
+    );
 await page.locator('.neuro-row').first().click();
 await page.waitForSelector('#ne-atlas', { timeout: 10000 });
 const topicBackText = (await page.locator('#neback').textContent())?.trim();
-if (topicBackText !== '← Back to Neural Signals')
+if (topicBackText !== `← Back to ${firstSubject.name}`)
   throw new Error(`Topic needs a clear destination in its back button, got: ${topicBackText}`);
 const topicNavSeparated = await page.evaluate(() => {
   const back = document.querySelector('#neback')?.getBoundingClientRect();
@@ -151,10 +171,10 @@ if (continueEntryScrollY > 1)
 
 // Current foundation units keep the first answers and review them without retrying to a perfect score.
 const lessonText = (await page.locator('#neunitstages').innerText()).toLowerCase();
-for (const heading of ['Why it matters', 'The idea', 'Mental model', 'Worked example', 'Go deeper'])
+const ideas = firstLesson.sections?.map(section => section.title) || ['The idea'];
+for (const heading of ['Why it matters', ...ideas, 'Mental model', 'Worked example', 'Go deeper'])
   if (!lessonText.includes(heading.toLowerCase())) throw new Error(`The Lesson stage is missing "${heading}"`);
-if (!(await page.locator('#neunitstages figure.neuro-series svg').count()))
-  throw new Error('The Lesson stage should show the unit figure');
+if (!(await page.locator('#neunitstages figure').count())) throw new Error('The Lesson stage should show a figure');
 await page.click('#neuro-unit-next');
 let recallSubmitSeen = false;
 let recallContinueSeen = false;
@@ -251,11 +271,17 @@ if (!aboutText.includes('Review status') || !aboutText.includes('Synthetic data'
   throw new Error('About page must state review status and the synthetic-data rule');
 if (new URL(page.url()).searchParams.get('view') !== 'about') throw new Error('About needs its own link');
 await assertNoHorizontalOverflow('About');
+const decoding = modules.find(module => module.id === 'decoding');
 await page.goto(new URL('/neuro?module=decoding', page.url()).href, { waitUntil: 'networkidle' });
 await page.waitForSelector('.neuro-module', { timeout: 10000 });
 const moduleUnits = await page.locator('.neuro-module .neuro-trackrow').count();
-if (moduleUnits !== 5) throw new Error(`A module page should list 5 units, found: ${moduleUnits}`);
+if (moduleUnits !== decoding.unitOrders.length)
+  throw new Error(`A module page should list ${decoding.unitOrders.length} units, found: ${moduleUnits}`);
 await assertNoHorizontalOverflow('Module page');
+await page.goto(new URL('/neuro?view=glossary', page.url()).href, { waitUntil: 'networkidle' });
+await page.waitForSelector('#nxgloss', { timeout: 10000 });
+if (!(await page.locator('.nx-gloss').count())) throw new Error('The glossary should list the terms');
+await assertNoHorizontalOverflow('Glossary');
 await page.goto(new URL('/neuro?view=python', page.url()).href, { waitUntil: 'networkidle' });
 await page.waitForSelector('#neuro-python-editor', { timeout: 10000 });
 await assertNoHorizontalOverflow('Python primer');

@@ -66,7 +66,7 @@
   async function load() {
     if (catalog) return catalog;
     if (!loading)
-      loading = fetch('data/academy-curriculum.json?v=12')
+      loading = fetch('data/academy-curriculum.json?v=13')
         .then(response => {
           if (!response.ok) throw Error('Curriculum could not load.');
           return response.json();
@@ -141,7 +141,7 @@
         .join('')}</select></label>
       <label for="connect-level">Preparation level<select id="connect-level" name="level"><option value="">All levels</option>${Core.levels.map(l => `<option value="${l}" ${filters.level === l ? 'selected' : ''}>${levelName(l)}</option>`).join('')}</select></label>
       <label for="connect-objective">Shared objective<select id="connect-objective" name="objective"><option value="">Any objective</option>${catalog.objectives.map(o => `<option value="${o.id}" ${filters.objective === o.id ? 'selected' : ''}>${esc(o.title)}</option>`).join('')}</select></label>
-      <label class="connect-check"><input name="drafts" type="checkbox" ${filters.drafts ? 'checked' : ''}>Include the separate draft library</label><button class="btn btn-solid" type="submit">Search</button><a data-connect-view href="${esc(academyUrl('curriculum', { context: context?.id }))}">Clear filters</a></form>
+      ${catalog.entries.some(entry => entry.status === 'draft') ? `<label class="connect-check"><input name="drafts" type="checkbox" ${filters.drafts ? 'checked' : ''}>Include the separate draft library</label>` : ''}<button class="btn btn-solid" type="submit">Search</button><a data-connect-view href="${esc(academyUrl('curriculum', { context: context?.id }))}">Clear filters</a></form>
       <p>Course answers and your private writing are not searched. Independent subject review remains pending. Downloaded packs include this catalog; opening another course offline requires that course’s pack.</p>
       ${
         context
@@ -399,8 +399,9 @@
       );
     }
     // A closed course's Under construction page (main.comingsoon) keeps the return link but
-    // must not offer related-lesson discovery for material the public cannot open.
-    if (context && !main.classList.contains('comingsoon')) {
+    // must not offer related-lesson discovery for material the public cannot open. The neuro lessons
+    // link to their own reference pages; almost none has a connection here, so the link led nowhere.
+    if (context && !context.startsWith('neuro-') && !main.classList.contains('comingsoon')) {
       const url = new URL(academyUrl('curriculum', { context }), location.origin);
       const destination = returnTo || Core.safeReturn(current());
       if (destination) url.searchParams.set('returnTo', destination);

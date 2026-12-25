@@ -8,6 +8,7 @@ self.onmessage = async event => {
   const { id, code, packages, globals } = event.data;
   let stdout = '',
     stderr = '',
+    started = false,
     sinceOutput = 0,
     namespace;
   const send = data => self.postMessage({ id, ...data });
@@ -24,6 +25,11 @@ self.onmessage = async event => {
     sinceOutput += text.length;
     if (sinceOutput >= 4096 || stdout.length + stderr.length === text.length) output();
   };
+  // A download that breaks off inside the loader never reaches the catch below. Without this the page
+  // would wait for the whole load limit.
+  self.onunhandledrejection = event => {
+    if (!started) send({ type: 'result', ok: false, reason: 'runtime', stdout, stderr: String(event.reason) });
+  };
   try {
     importScripts(PYODIDE_CDN + 'pyodide.js');
     send({ type: 'status', text: 'Initializing Python…' });
@@ -31,10 +37,14 @@ self.onmessage = async event => {
     if (packages.length) {
       send({ type: 'status', text: 'Loading exercise packages…' });
       await pyodide.loadPackage(packages);
+      // loadPackage only logs a failed download, and the student's import line would get the blame.
+      const missing = packages.filter(name => !pyodide.loadedPackages[name]);
+      if (missing.length) throw new Error(`The download of ${missing.join(' and ')} did not finish.`);
     }
     pyodide.setStdout({ batched: write('stdout') });
     pyodide.setStderr({ batched: write('stderr') });
     namespace = pyodide.toPy({ ...globals, __name__: '__main__' });
+    started = true;
     send({ type: 'running' });
     const result = await pyodide.runPythonAsync(code, { globals: namespace });
     result?.destroy?.();
@@ -43,7 +53,7 @@ self.onmessage = async event => {
   } catch (error) {
     const detail = String(error.message || error).slice(0, 12000);
     stderr = (stderr + (stderr ? '\n' : '') + detail).slice(0, 32768);
-    send({ type: 'result', ok: false, reason: 'execution', stdout, stderr });
+    send({ type: 'result', ok: false, reason: started ? 'execution' : 'runtime', stdout, stderr });
   } finally {
     namespace?.destroy?.();
   }

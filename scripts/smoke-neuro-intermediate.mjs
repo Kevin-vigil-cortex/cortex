@@ -8,9 +8,17 @@ const BASE = process.env.CORTEX_URL || 'http://localhost:8765/';
 const APP_VERSION =
   (readFileSync(new URL('../app.js', import.meta.url), 'utf8').match(/APP_VERSION\s*=\s*'([^']+)'/) || [])[1] || '';
 const data = JSON.parse(readFileSync(new URL('../data/neuro.json', import.meta.url), 'utf8'));
-const byPrompt = Object.fromEntries(
-  Object.values(data.unitLessons).flatMap(unit => unit.checks.map(question => [question.prompt, question]))
-);
+const path = data.learningPaths[0],
+  // The questions written for the module exams; a unit without any lends its two quick checks.
+  exam = path.steps.flatMap(step => data.checkpointQuestions?.[step.id] || data.unitLessons[String(step.order)].checks),
+  poolOf = id =>
+    path.modules
+      .find(module => module.id === id)
+      .unitOrders.flatMap(order => {
+        const step = path.steps.find(item => item.order === order);
+        return data.checkpointQuestions?.[step.id] || data.unitLessons[String(order)].checks;
+      }).length;
+const byPrompt = Object.fromEntries(exam.map(question => [question.prompt, question]));
 const errors = [];
 const report = {};
 const fail = message => {
@@ -79,21 +87,22 @@ async function answerAll(page, wrong = 0) {
 {
   const page = await open(desktop, 'checkpoint=signals', '#necpquestions [data-q]');
   const units = await page.locator('.nx-q-n').allInnerTexts();
-  if (units.length !== 6 || new Set(units.map(text => text.split('· ')[1])).size !== 5)
-    fail('Six questions covering all five units expected: ' + units.join(' | '));
+  if (units.length !== 10 || new Set(units.map(text => text.split('· ')[1])).size !== 5)
+    fail('Ten questions covering all five units expected: ' + units.join(' | '));
   await page.locator('[data-q="0"] [data-cp-choice]').first().focus();
   await page.keyboard.press('Enter');
   await page.locator('[data-q="0"] .explain').waitFor();
   if (!(await page.evaluate(() => document.activeElement.classList.contains('explain'))))
     fail('Focus should move to the explanation of the answered question');
   const before = await page.evaluate(() => scrollY);
-  if ((await page.locator('#necpmeta').innerText()).toLowerCase() !== '1 of 6 answered') fail('Progress line is wrong');
+  if ((await page.locator('#necpmeta').innerText()).toLowerCase() !== '1 of 10 answered')
+    fail('Progress line is wrong');
   await page.reload();
   await page.waitForSelector('#necpquestions [data-q]');
   if ((await page.locator('[data-q="0"] .explain').count()) !== 1) fail('An answer did not survive a reload');
   const first = await page.evaluate(() => JSON.parse(localStorage.getItem('cs-neuro')).checkpoints.signals);
   const firstRight = first.current.answers[first.current.ids[0]] === byId(first.current.ids[0]).correctIndex ? 1 : 0;
-  for (let n = 1; n < 6; n++) {
+  for (let n = 1; n < 10; n++) {
     const block = page.locator(`#necpquestions [data-q="${n}"]`),
       question = byPrompt[await block.locator('p.q').innerText()];
     await block.locator(`[data-cp-choice="${question.correctIndex}"]`).click();
@@ -101,18 +110,19 @@ async function answerAll(page, wrong = 0) {
   }
   await page.waitForSelector('#necpresult');
   const score = await page.locator('.nx-cp-score').innerText();
-  if (score !== `${5 + firstRight} of 6`) fail('Score is wrong: ' + score);
+  if (score !== `${9 + firstRight} of 10`) fail('Score is wrong: ' + score);
   if (!(await page.evaluate(() => document.activeElement.id === 'necpresult'))) fail('Focus should move to the result');
-  if (!(await page.locator('#necpresult.is-passed').count())) fail('Five or six right should pass');
+  if (!(await page.locator('#necpresult.is-passed').count())) fail('Nine or ten right should pass');
   await page.click('#necpretake');
-  await page.waitForFunction(() => /^0 of 6 answered/i.test(document.querySelector('#necpmeta').innerText));
+  await page.waitForFunction(() => /^0 of 10 answered/i.test(document.querySelector('#necpmeta').innerText));
   const second = await page.evaluate(() => JSON.parse(localStorage.getItem('cs-neuro')).checkpoints.signals);
   const repeated = second.current.ids.filter(id => first.current.ids.includes(id)).length;
-  if (repeated !== 2) fail(`A retake should repeat two questions, not ${repeated}`);
-  await answerAll(page, 2);
+  const expected = 10 - Math.min(10, poolOf('signals') - 10);
+  if (repeated !== expected) fail(`A retake should repeat ${expected} questions, not ${repeated}`);
+  await answerAll(page, 3);
   await page.waitForSelector('#necpresult');
-  if ((await page.locator('.nx-cp-score').innerText()) !== '4 of 6')
-    fail('A retake with two misses should score 4 of 6');
+  if ((await page.locator('.nx-cp-score').innerText()) !== '7 of 10')
+    fail('A retake with three misses should score 7 of 10');
   if (!/Your earlier pass still stands\.$/.test(await page.locator('.nx-cp-take').innerText()))
     fail('An earlier pass should be kept');
   if ((await page.locator('[data-cp-unit]').count()) < 1) fail('A short attempt should offer the units to review');
@@ -120,17 +130,15 @@ async function answerAll(page, wrong = 0) {
   // The module page and the hub show the saved result.
   await page.click('#neback');
   await page.waitForSelector('[data-checkpoint="signals"]');
-  if (!/passed · best \d\/6/i.test(await page.locator('[data-checkpoint="signals"]').innerText()))
+  if (!/passed · best \d+\/10/i.test(await page.locator('[data-checkpoint="signals"]').innerText()))
     fail('The module page should show the pass');
   if ((await page.locator('.neuro-module .neuro-rows [data-code]').count()) !== 2)
     fail('The module page should list its two NumPy exercises');
-  report.checkpoint = { first: score, second: '4 of 6', repeated, scrolledAt: before };
+  report.checkpoint = { first: score, second: '7 of 10', repeated, scrolledAt: before };
   await page.context().close();
 }
 function byId(id) {
-  return Object.values(data.unitLessons)
-    .flatMap(unit => unit.checks)
-    .find(question => question.id === id);
+  return exam.find(question => question.id === id);
 }
 
 /* ----- phone: the new screens fit, and a checkpoint works by touch ----- */
@@ -160,7 +168,8 @@ function byId(id) {
     const over = await overflow(page);
     if (over > 1) fail(`neuro?${query} overflows by ${over}px on a phone`);
   }
-  if ((await page.locator('[data-checkpoint]').count()) !== 4) fail('The hub should show four checkpoint rows');
+  if ((await page.locator('[data-checkpoint]').count()) !== path.modules.length)
+    fail('The hub should show one checkpoint row per module');
   await page.context().close();
 }
 

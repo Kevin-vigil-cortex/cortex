@@ -190,33 +190,25 @@
 .connect-records button { margin:6px; }
 .connect-return { border:1px solid var(--line); border-radius:10px; padding:12px; margin-bottom:24px; font-size:14px; }
 .connect-context { margin-top:32px; padding:16px; border-top:1px solid var(--line); }
-.neuro-project { max-width:1000px; --line:var(--ne-line); --text:var(--ne-text); --bg:var(--ne-surface); }
-.neuro-project section, .neuro-project details { margin:24px 0; }
-.neuro-project h2, .neuro-project h3 { margin:24px 0 12px; }
-.neuro-project p + p { margin-top:12px; }
-.neuro-project ul, .neuro-project ol { padding-left:24px; }
 .neuro-series { margin:24px 0; padding:16px; border:1px solid var(--ne-line); border-radius:10px; }
-.neuro-series-plot { overflow-x:auto; margin:12px 0; }
-.neuro-series-plot svg { display:block; width:100%; min-width:580px; height:auto; }
-.neuro-series-plot:focus-visible { outline:3px solid var(--ne-text); outline-offset:3px; }
+.neuro-series-plot { container-type:inline-size; margin:12px 0; }
+.neuro-series-plot svg { display:block; width:100%; height:auto; }
+.neuro-fig-slim { display:none; max-width:460px; margin:0 auto; }
+@container (max-width: 500px) {
+  .neuro-fig-wide { display:none; }
+  .neuro-fig-slim { display:block; }
+}
+/* Safari 15 does not know container queries. The width of the screen decides there. */
+@supports not (container-type: inline-size) {
+  @media (max-width: 600px) {
+    .neuro-fig-wide { display:none; }
+    .neuro-fig-slim { display:block; }
+  }
+}
 .neuro-series-threshold { stroke:#e2b86b; }
 .neuro-series-marker { stroke:#eef3f6; }
 .neuro-series table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
 .neuro-series th, .neuro-series td { padding:10px; border-bottom:1px solid var(--ne-line); text-align:left; }
-.neuro-project p, .neuro-project li { line-height:1.7; overflow-wrap:anywhere; }
-.neuro-project h1, .neuro-project h2, .neuro-project h3 { overflow-wrap:anywhere; }
-.neuro-project article { border:1px solid var(--line); padding:16px; margin:16px 0; border-radius:10px; }
-.project-field { display:block; margin:24px 0; font-weight:600; }
-.project-field textarea { display:block; box-sizing:border-box; width:100%; min-height:100px; margin-top:10px; padding:14px; border:1px solid var(--line); border-radius:8px; color:var(--text); background:var(--bg); font:inherit; line-height:1.6; resize:vertical; }
-.project-field .neuro-code-draft { font-family:var(--mono); min-height:280px; }
-.project-actions { display:flex; gap:12px; flex-wrap:wrap; }
-.neuro-project button, .neuro-project summary { min-height:44px; white-space:normal; cursor:pointer; }
-.neuro-project summary { padding:10px 0; box-sizing:border-box; }
-.project-json, .project-code { white-space:pre-wrap; overflow-wrap:anywhere; padding:14px; border:1px solid var(--line); border-radius:8px; font:13px/1.6 var(--mono); max-height:450px; overflow:auto; }
-.project-digest { font-family:var(--mono); font-size:12px; overflow-wrap:anywhere; }
-.project-notice { border-left:3px solid var(--text); padding-left:16px; }
-.neuro-project textarea:focus-visible, .neuro-project summary:focus-visible { outline:3px solid var(--text); outline-offset:3px; }
-.neuro-project a { overflow-wrap:anywhere; text-decoration:underline; }
 .clong { max-width:1100px; }
 .clong p, .clong a, .clong h2, .clong h3 { overflow-wrap:anywhere; }
 .clong p { line-height:1.7; }
@@ -259,7 +251,6 @@
 .mcat-quality .quality-export > pre { max-height: 34rem; overflow: auto; border: 1px solid var(--border, #65727d); padding: 1rem; }
 .academy-storage [hidden] { display: none !important; }
 
-.neuro-project-history-button { margin: 0 .5rem .5rem 0; }
 
 /* ----- Course catalog, Midnight layout (November 2026): a navy band, a row of study tools and
    one ruled row per course. Scoped to the catalog page; Today and DAT keep the card rules above. ----- */

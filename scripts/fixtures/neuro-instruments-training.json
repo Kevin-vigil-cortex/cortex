@@ -1,0 +1,529 @@
+{
+  "fit": {
+    "lab": {
+      "kind": "fit",
+      "gate": "open",
+      "title": "Fit the line by hand",
+      "axes": ["Firing rate", "Cursor speed"],
+      "units": ["spikes/s", "cm/s", "cm/s per spike/s"],
+      "points": [
+        [5, 5],
+        [9, 4],
+        [12, 2.5],
+        [14, 6.1],
+        [15, 5],
+        [16, 2.4],
+        [17, 5.5],
+        [19, 6.3],
+        [21, 8.3],
+        [24, 9],
+        [26, 12.2],
+        [32, 7.7],
+        [33, 11.9],
+        [39, 15.6],
+        [41, 11.1],
+        [44, 13.9]
+      ],
+      "outlier": [58, 1],
+      "slope": {
+        "value": 0,
+        "min": -0.2,
+        "max": 0.8,
+        "step": 0.02
+      },
+      "intercept": {
+        "value": 10,
+        "min": -2,
+        "max": 12,
+        "step": 0.5
+      },
+      "explore": "Tilt the line, then move it up or down until it is right on average. Which sticks get shorter, and which get longer?",
+      "task": "Add the broken trial. Then find the best line for all 17 trials, at most 5 % above the smallest possible error.",
+      "goal": [
+        ["outlier", "=", 1],
+        ["ratio", "<=", 1.05]
+      ],
+      "done": "One bad trial out of 17 cut the slope of the best line by more than half. Look at your trials before you trust a line.",
+      "solve": {
+        "outlier": 1,
+        "slope": 0.12,
+        "intercept": 4.5
+      }
+    },
+    "lesson": {
+      "kind": "fit",
+      "gate": "open",
+      "title": "Which line fits these trials?",
+      "axes": ["Firing rate", "Cursor speed"],
+      "units": ["spikes/s", "cm/s", "cm/s per spike/s"],
+      "points": [
+        [9, 3.1],
+        [16, 1.3],
+        [19, 5.9],
+        [23, 3.7],
+        [26, 8.3],
+        [27, 5.2],
+        [30, 9.6],
+        [31, 11.7],
+        [34, 10.4],
+        [35, 9],
+        [42, 13.4],
+        [44, 14.7],
+        [46, 17.1]
+      ],
+      "slope": {
+        "value": 0,
+        "min": -0.2,
+        "max": 0.8,
+        "step": 0.02
+      },
+      "intercept": {
+        "value": 5,
+        "min": -6,
+        "max": 10,
+        "step": 0.5
+      },
+      "explore": "Tilt the line, then change its height until it is right on average. Repeat until the error stops falling.",
+      "task": "Tilt the line, then change its height until it is right on average. Bring the error to at most 10 % above the best.",
+      "goal": [["ratio", "<=", 1.1]],
+      "done": "You fitted a line by trying: you made the squared sticks small. Two short formulas give the best line in one step.",
+      "solve": {
+        "slope": 0.4,
+        "intercept": -3
+      }
+    },
+    "fields": {
+      "axes": "Two names: what the horizontal and the upright axis show. Up to about 20 characters each, so they fit on a phone.",
+      "units": "Three texts: unit of the horizontal axis, unit of the upright axis, unit of the slope (for example cm/s per spike/s).",
+      "points": "The ordinary trials, a list of [x, y]. 4 to 40 of them, 12 to 20 are best. x is 0 or larger, for example 5 to 60 spikes/s.",
+      "outlier": "Optional [x, y] of one broken trial. With it, a check box appears that adds this trial. Put it far from the others.",
+      "slope": "Slider for the slope: value (start), min, max, step. The best slope, with and without the broken trial, must lie inside.",
+      "intercept": "Slider for the height of the line at x = 0: value (start), min, max, step. The best intercepts must lie inside. The plot always shows this whole range, so keep it close to the data."
+    },
+    "facts": {
+      "slope": "Slope of the reader's line.",
+      "intercept": "Height of the reader's line at x = 0.",
+      "outlier": "1 when the broken trial is added, otherwise 0.",
+      "error": "Mean squared error of the reader's line for the trials that are shown.",
+      "best": "Smallest mean squared error any line can have for these trials (closed form of least squares).",
+      "ratio": "error divided by best. 1 is perfect, 1.05 is 5 % above the best.",
+      "shift": "Mean of (trial minus line). Positive: the line is too low on average. 0 when the line passes through the point of both means.",
+      "share": "Share of all squared error that the broken trial makes, in percent. 0 when it is not added."
+    }
+  },
+  "ridge": {
+    "lab": {
+      "kind": "ridge",
+      "gate": "open",
+      "title": "How strict should the penalty be?",
+      "unit": "cm/s",
+      "cells": 8,
+      "bins": 3,
+      "knows": [2, 5, 7],
+      "follow": 0.65,
+      "speed": 4,
+      "train": 30,
+      "held": 30,
+      "seed": 15,
+      "from": 0.1,
+      "perDecade": 5,
+      "penalty": {
+        "value": 1,
+        "min": 1,
+        "max": 26,
+        "step": 1
+      },
+      "explore": "Move the penalty slowly to the right. Watch both errors, and watch the weights shrink.",
+      "task": "Find the penalty with the lowest error on held-out moments, within 2 %. The training error alone will not lead you there.",
+      "goal": [["gap", "<=", 0.02]],
+      "done": "With the smallest penalty, 24 weights also follow the noise of the 30 training moments, and only the held-out moments show it. You used those to choose, so an honest final score needs a third part of the recording.",
+      "solve": {
+        "penalty": 11
+      }
+    },
+    "lesson": {
+      "kind": "ridge",
+      "gate": "open",
+      "title": "Five cells, four time bins",
+      "unit": "cm/s",
+      "cells": 5,
+      "bins": 4,
+      "knows": [1, 4],
+      "follow": 0.7,
+      "speed": 4,
+      "train": 30,
+      "held": 30,
+      "seed": 0,
+      "from": 0.1,
+      "perDecade": 5,
+      "penalty": {
+        "value": 1,
+        "min": 1,
+        "max": 26,
+        "step": 1
+      },
+      "explore": "Move the penalty to the right. The training error only grows, but what does the held-out error do?",
+      "task": "Move the penalty to the right: the training error only grows. Stop where the held-out error is lowest, within 5 %.",
+      "goal": [["gap", "<=", 0.05]],
+      "done": "A little strictness helps with new moments. Too much of it wipes out the useful weights as well.",
+      "solve": {
+        "penalty": 11
+      }
+    },
+    "fields": {
+      "unit": "Unit of the decoded speed, for example cm/s.",
+      "cells": "Number of recorded cells, 2 to 10. Cells times bins may be at most 30 (20 to 24 is a good number).",
+      "bins": "Number of time bins per cell, 1 to 6: the present one and the ones before.",
+      "knows": "Numbers of the cells that follow the speed, counted from 1. Two or three are best. They are shaded in the plot.",
+      "follow": "How closely these cells follow the speed: the correlation between rate and speed, between 0 and 1. 0.6 to 0.7 works well.",
+      "speed": "Typical size (standard deviation) of the speed in the unit above. 4 is a good value.",
+      "train": "Number of training moments, 10 to 60. About as many as there are weights makes the trap visible.",
+      "held": "Number of held-out moments, 10 to 60. They come later in the recording, and the moments between are dropped.",
+      "seed": "Which toy recording: a whole number from 0 to 60. Every number gives other data, so look at the plot after changing it. Some seeds show no clear valley.",
+      "from": "Penalty at the first position of the slider, for example 0.1.",
+      "perDecade": "How many slider positions make the penalty ten times larger, 1 to 12. With 5, position 11 is a hundred times position 1.",
+      "penalty": "Slider over positions, not over penalties: value (start), min 1 or more, max at most 61, step 1. The penalty is from * 10 ** ((position - 1) / perDecade)."
+    },
+    "facts": {
+      "position": "Position of the slider.",
+      "strength": "The penalty itself.",
+      "train": "Mean squared error on the training moments.",
+      "held": "Mean squared error on the held-out moments.",
+      "gap": "Held-out error divided by the smallest held-out error on the slider, minus 1. 0 is the best position, 0.02 is 2 % above it.",
+      "largest": "Size of the largest weight."
+    }
+  },
+  "chance": {
+    "lab": {
+      "kind": "chance",
+      "gate": "open",
+      "title": "Could a guesser do that?",
+      "ways": 2,
+      "trials": {
+        "value": 40,
+        "min": 10,
+        "max": 200,
+        "step": 10
+      },
+      "share": {
+        "value": 52.5,
+        "min": 40,
+        "max": 100,
+        "step": 2.5
+      },
+      "decoders": {
+        "value": 1,
+        "min": 1,
+        "max": 20,
+        "step": 1
+      },
+      "explore": "A decoder chooses between two directions. Change its right answers and watch how much of the hill turns amber.",
+      "task": "Stay at 40 trials. Find the smallest number of right answers that a guesser reaches less than 5 times in 100.",
+      "goal": [
+        ["trials", "=", 40],
+        ["p", "<", 0.05],
+        ["first", "=", 1]
+      ],
+      "done": "It takes 26 of 40, because a guesser reaches 25 or more 7.7 times in 100. Now set the decoders to 20: the best of 20 guessers reaches 26 more than half of the time.",
+      "solve": {
+        "trials": 40,
+        "share": 65
+      }
+    },
+    "lesson": {
+      "kind": "chance",
+      "gate": "open",
+      "title": "The same score, more trials",
+      "ways": 2,
+      "trials": {
+        "value": 40,
+        "min": 8,
+        "max": 200,
+        "step": 8
+      },
+      "share": {
+        "value": 62.5,
+        "min": 50,
+        "max": 100,
+        "step": 2.5
+      },
+      "explore": "Leave the score at 62.5 % and add trials. Watch the hill of the guessers get narrow.",
+      "task": "Keep 62.5 % right answers. Add trials until a guesser does as well less than 5 times in 100.",
+      "goal": [
+        ["accuracy", "=", 62.5],
+        ["p", "<", 0.05]
+      ],
+      "done": "The score stayed at 62.5 %, but from 56 trials on a guesser rarely reaches it. With 200 trials that happens about 2.5 times in 10,000.",
+      "solve": {
+        "trials": 56
+      }
+    },
+    "fields": {
+      "ways": "Number of answers a guesser can choose from, 2 to 40. The guesser is right 1 time in this many.",
+      "trials": "Slider for the number of test trials: value (start), min, max, step, all whole numbers from 4 to 400.",
+      "share": "Slider for the score of the decoder in percent: value (start), min, max, step. The number of right answers is share * trials / 100, rounded, and is written beside the slider. With 40 trials, a step of 2.5 is one right answer.",
+      "decoders": "Optional third slider: how many decoders were tried before the best one was reported. value (start), min, max, step, whole numbers from 1 to 100."
+    },
+    "facts": {
+      "trials": "Number of test trials.",
+      "hits": "Number of right answers.",
+      "accuracy": "Right answers in percent, from the whole number of hits.",
+      "p": "Chance that a guesser gets at least this many right (exact binomial tail).",
+      "first": "1 when one right answer fewer would give p of 0.05 or more. Together with p below 0.05 this is the smallest number of hits that guessing explains badly.",
+      "decoders": "Number of decoders tried (1 without the third slider).",
+      "luck": "Chance that the best of that many guessers does at least this well: 1 - (1 - p) ** decoders. It assumes that the decoders guess independently."
+    }
+  },
+  "kalman": {
+    "lab": {
+      "kind": "kalman",
+      "gate": "open",
+      "title": "Trust the model or the reading?",
+      "unit": "cm",
+      "variances": [0.25, 0.5, 1, 2, 4, 8, 16, 32, 64],
+      "r": {
+        "value": 1,
+        "min": 1,
+        "max": 9,
+        "step": 1
+      },
+      "q": {
+        "value": 6,
+        "min": 1,
+        "max": 9,
+        "step": 1
+      },
+      "path": [
+        [0, 0],
+        [5, 0],
+        [19, 9],
+        [27, 9],
+        [37, 3],
+        [39, 3]
+      ],
+      "noise": 2,
+      "seed": 70,
+      "look": 14,
+      "explore": "Tell the filter how noisy a reading is and how far the hand may move in one step. Does the estimate chase the dots, or does it fall behind?",
+      "task": "The readings scatter by about 2 cm, and the hand moves at most about 1 cm per step. Bring the average miss of the estimate to at most 5 % above the best possible.",
+      "goal": [["ratio", "<=", 1.05]],
+      "done": "Honest numbers do it: ±2 cm for a reading, ±1 cm for a step. Now move both sliders one place the same way: the track stays, because only the ratio of the two counts.",
+      "solve": {
+        "r": 5,
+        "q": 3
+      }
+    },
+    "lesson": {
+      "kind": "kalman",
+      "gate": "open",
+      "title": "One prediction, one reading",
+      "unit": "cm",
+      "variances": [0.1, 0.2, 0.3, 0.5, 0.7, 1, 1.5, 2, 3, 4, 5, 7, 10, 15, 20, 30, 50],
+      "r": {
+        "value": 9,
+        "min": 1,
+        "max": 17,
+        "step": 1
+      },
+      "q": {
+        "value": 4,
+        "min": 1,
+        "max": 17,
+        "step": 1
+      },
+      "before": [2, 0.5],
+      "reading": 5,
+      "explore": "Make the reading noisier or surer. Watch where the mint curve lands, and how wide it is.",
+      "task": "The model expects 2 cm, the reading says 5 cm. Bring the estimate to the middle, 3.5 cm.",
+      "goal": [
+        ["gain", ">=", 0.48],
+        ["gain", "<=", 0.52]
+      ],
+      "done": "The middle means equal trust: the gain is one half when both variances are equal. The model's variance is the old 0.5 plus the change you allow.",
+      "solve": {
+        "r": 6,
+        "q": 4
+      }
+    },
+    "fields": {
+      "unit": "Unit of the position, for example cm.",
+      "variances": "The values both sliders can take, growing, in the square of the unit. Doubling values are best for a track. The spread shown in brackets is the square root.",
+      "r": "Slider over places in the list (counted from 1) for the variance of a reading: value (start), min, max, step 1.",
+      "q": "Slider over places in the same list for the variance that every step adds to the estimate: value (start), min, max, step 1.",
+      "path": "Track mode: the real movement as a list of [step, position]. Steps are whole, start at 0 and end at 59 or earlier. Between two entries the position moves smoothly, equal positions are a rest.",
+      "noise": "Track mode: how much the readings really scatter (standard deviation, same unit as the position).",
+      "seed": "Track mode: which noise, a whole number from 0 to 100. Look at the plot after changing it.",
+      "look": "Track mode: the step whose three curves are shown on top. Choose one where model and reading disagree.",
+      "before": "Single mode (no path): the last estimate as [position, variance].",
+      "reading": "Single mode: the new reading. It must differ from the last position."
+    },
+    "facts": {
+      "gain": "Gain at the step that is shown on top: variance of the model / (variance of the model + variance of the reading).",
+      "estimate": "Combined position at that step.",
+      "variance": "Variance of the combined position at that step.",
+      "error": "Track mode: average absolute miss of the estimate over the whole track.",
+      "raw": "Track mode: average absolute miss of the readings.",
+      "best": "Track mode: smallest error that any setting of the two sliders reaches.",
+      "ratio": "Track mode: error divided by best. 1.05 is 5 % above the best.",
+      "late": "Track mode: the shift in steps at which estimate and real track agree best, 0 to 10.",
+      "way": "Track mode: distance the estimate travels divided by the real distance. Large means jitter."
+    }
+  },
+  "sentence": {
+    "lab": {
+      "kind": "sentence",
+      "gate": "open",
+      "title": "How loud should the language model be?",
+      "weight": {
+        "value": 0,
+        "min": 0,
+        "max": 2,
+        "step": 0.1
+      },
+      "items": [
+        {
+          "right": 1,
+          "options": [
+            {
+              "text": "I feel cold",
+              "signal": 0.26,
+              "language": 0.52
+            },
+            {
+              "text": "I feel gold",
+              "signal": 0.62,
+              "language": 0.08
+            },
+            {
+              "text": "I feel old",
+              "signal": 0.12,
+              "language": 0.4
+            }
+          ]
+        },
+        {
+          "right": 1,
+          "options": [
+            {
+              "text": "Call Elin",
+              "signal": 0.78,
+              "language": 0.06
+            },
+            {
+              "text": "Call Ellen",
+              "signal": 0.16,
+              "language": 0.5
+            },
+            {
+              "text": "Call Alan",
+              "signal": 0.06,
+              "language": 0.44
+            }
+          ]
+        },
+        {
+          "right": 1,
+          "options": [
+            {
+              "text": "I am not fine",
+              "signal": 0.68,
+              "language": 0.1
+            },
+            {
+              "text": "I am now fine",
+              "signal": 0.2,
+              "language": 0.12
+            },
+            {
+              "text": "I am fine",
+              "signal": 0.12,
+              "language": 0.78
+            }
+          ]
+        }
+      ],
+      "explore": "At 0 only the brain signal counts. Turn the language model up and watch which bar becomes the shortest.",
+      "task": "Find a loudness that shows all three sentences as they were meant.",
+      "goal": [["right", "=", 3]],
+      "done": "Too quiet keeps \"I feel gold\", too loud turns Elin into Ellen. Louder still, \"not\" disappears: one wrong word, and the person says the opposite.",
+      "solve": {
+        "weight": 0.6
+      }
+    },
+    "lesson": {
+      "kind": "sentence",
+      "gate": "open",
+      "title": "Water or waiter?",
+      "weight": {
+        "value": 0,
+        "min": 0,
+        "max": 2,
+        "step": 0.1
+      },
+      "items": [
+        {
+          "right": 1,
+          "options": [
+            {
+              "text": "I want the water",
+              "signal": 0.28,
+              "language": 0.75
+            },
+            {
+              "text": "I want the waiter",
+              "signal": 0.62,
+              "language": 0.15
+            },
+            {
+              "text": "I want the winter",
+              "signal": 0.1,
+              "language": 0.1
+            }
+          ]
+        },
+        {
+          "right": 1,
+          "options": [
+            {
+              "text": "Ask Joris",
+              "signal": 0.8,
+              "language": 0.05
+            },
+            {
+              "text": "Ask Doris",
+              "signal": 0.14,
+              "language": 0.45
+            },
+            {
+              "text": "Ask George",
+              "signal": 0.06,
+              "language": 0.5
+            }
+          ]
+        }
+      ],
+      "explore": "Start with the brain signal alone. Then turn the language model up, step by step.",
+      "task": "Start with the brain signal alone. Turn the language model up until both sentences are right.",
+      "goal": [["right", "=", 2]],
+      "done": "The language model repairs \"waiter\". A little more of it, and Joris becomes Doris, because the model expects the common name.",
+      "solve": {
+        "weight": 0.6
+      }
+    },
+    "fields": {
+      "weight": "Slider for the loudness of the language model: value (start), min 0 or more, max 5 or less, step. 0 means the brain signal alone.",
+      "items": "One to three sentences somebody meant. Each has `right` and `options`.",
+      "right": "Number of the option that was meant, counted from 1.",
+      "options": "Two to four candidate sentences, each with text, signal and language.",
+      "text": "The candidate, at most 24 characters, no two alike.",
+      "signal": "How probable the brain signal alone makes this candidate, between 0 and 1. The candidates of one item add up to 1 or less.",
+      "language": "How probable the language model alone makes it, between 0 and 1. The candidates of one item add up to 1 or less."
+    },
+    "facts": {
+      "weight": "Loudness of the language model.",
+      "right": "Number of sentences shown as they were meant.",
+      "wrong": "Number of changed, missing or added words over all sentences.",
+      "wer": "Word error rate in percent: wrong words divided by all words that were meant, times 100."
+    }
+  }
+}

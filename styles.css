@@ -1619,10 +1619,11 @@ button[data-reveal] { opacity: 1; transform: none; }
 .neuro-block { margin-top: 28px; }
 .neuro-block .label { display: block; color: var(--ne-label); margin-bottom: 10px; }
 .neuro-prose { font-size: 15px; line-height: 1.62; color: var(--ne-prose); }
+.neuro-prose + .neuro-prose { margin-top: 12px; }
 .neuro-mono { font-family: var(--mono); font-size: 13px; line-height: 1.7; color: #e4e4ea; white-space: pre-wrap; }
 .neuro-vocab { display: grid; gap: 10px; margin-top: 10px; }
 .neuro-vterm { display: grid; grid-template-columns: 140px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid #222228; font-size: 14px; color: var(--ne-body); }
-.neuro-vterm .k { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ne-label); }
+.neuro-vterm .k { font-family: var(--mono); font-size: 12.5px; line-height: 1.6; color: var(--ne-label); }
 .neuro-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
 .neuro-stage { margin-top: 32px; padding-top: 8px; }
 .neuro-page .stage-head .label { color: var(--ne-label); }
@@ -4426,7 +4427,18 @@ button.neuro-trackms.open:hover { background: var(--ne-surface); }
 .neuro-trackmod-title { flex: 1 1 auto; font-size: 13px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; }
 .neuro-trackmod-stat { font-size: 11px; color: var(--ne-meta); }
 .neuro-trackmod:hover .neuro-trackmod-stat, .neuro-trackmod:focus-visible .neuro-trackmod-stat { color: var(--ne-text); }
-.neuro-trackmod + .neuro-trackrow { margin-top: 0; }
+.neuro-trackmod + .neuro-trackrow, .neuro-page .neuro-trackmod + .neuro-rows { margin-top: 0; }
+.neuro-trackgroup > .neuro-trackmod { margin-top: 0; padding: 20px 2px 16px; border-bottom-color: var(--ne-line); list-style: none; }
+.neuro-trackgroup > .neuro-trackmod::-webkit-details-marker { display: none; }
+.neuro-trackgroup > .neuro-trackmod:hover { border-bottom-color: var(--ne-text); }
+.neuro-trackgroup > .neuro-trackmod:focus-visible { outline: 2px solid var(--ne-text); outline-offset: 2px; }
+.neuro-trackgroup > .neuro-trackmod i { display: inline-block; margin-left: 8px; font-style: normal; transition: transform .16s ease; }
+.neuro-trackgroup[open] > .neuro-trackmod { border-bottom-color: var(--ne-text); }
+.neuro-trackgroup[open] > .neuro-trackmod i { transform: rotate(180deg); }
+.neuro-trackgroup[open] + .neuro-trackgroup { margin-top: 18px; }
+/* the same line above a group of exercises or labs is a plain heading, not a link */
+.neuro-page h2.neuro-trackmod, .neuro-page h3.neuro-trackmod { margin-bottom: 0; font: inherit; cursor: default; }
+#nesimlib { margin-top: 28px; }
 .neuro-module-units { margin-top: 22px; }
 .neuro-module-nav { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 28px; }
 .neuro-unit-sub { margin-top: 10px; color: var(--ne-body); max-width: 68ch; }
@@ -5648,6 +5660,13 @@ html:has(main.neuro-page) .connect-context a { color: var(--nx-mint); }
 .nx-module-name { font-family: var(--serif); font-size: clamp(30px, 2.8vw, 38px); font-weight: 500; line-height: 1.05; transition: color .18s var(--ease-out); }
 .nx-module-lede { max-width: 500px; color: var(--nx-sub); font-size: 16px; line-height: 1.65; }
 .nx-module-go { margin-top: auto; padding-top: 6px; font-size: 15px; font-weight: 600; }
+/* An odd last card would leave an empty cell beside it, so its drawing takes the left half and its text the right. */
+@media (min-width: 1040px) {
+  .nx-module:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template: 1fr auto auto 1fr / 1fr 1fr; column-gap: 61px; }
+  .nx-module:last-child:nth-child(odd) .nx-art { grid-row: 1 / -1; margin-block: 0; }
+  .nx-module:last-child:nth-child(odd) .nx-module-kicker { align-self: end; }
+  .nx-module:last-child:nth-child(odd) .nx-module-go { align-self: start; margin-top: 0; }
+}
 .nx-module-go i { display: inline-block; font-style: normal; transition: transform .18s var(--ease-out); }
 .nx-module:hover { background: var(--nx-panel); }
 .nx-module:hover .nx-module-name { color: var(--nx-mint); }
@@ -6149,12 +6168,6 @@ html:has(main.neuro-page) .connect-context a { color: var(--nx-mint); }
 .nx-rail-steps { position: relative; display: grid; grid-template-columns: repeat(var(--nx-stages, 6), minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
 .nx-rail-steps li {
   position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: center;
-  gap: 2px 8px;
-  padding: 88px 4px 0;
   color: var(--nx-comment);
   font-family: var(--nx-mono);
   font-size: 11px;
@@ -6179,6 +6192,15 @@ html:has(main.neuro-page) .connect-context a { color: var(--nx-mint); }
   background: var(--nx-bg);
   transition: background .3s var(--ease-out), border-color .3s var(--ease-out);
 }
+.nx-rail-go { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 2px 8px; width: 100%; min-height: 0; margin: 0; padding: 88px 4px 6px; border: 0; border-radius: 4px; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: default; }
+.nx-rail-go:not(:disabled) { cursor: pointer; }
+.nx-rail-go:not(:disabled):hover .nx-rail-name { color: var(--nx-mint); text-decoration: underline; text-underline-offset: 4px; }
+.nx-rail-go:focus-visible { outline: 2px solid var(--nx-mint); outline-offset: 2px; }
+.nx-rail-steps li.is-open { color: var(--nx-text); }
+.nx-rail-steps li.is-open::before { box-shadow: 0 0 0 4px rgba(111, 240, 194, .3); }
+.nx-rail-lesson { min-height: 32px; margin: -8px 0; padding: 0; border: 0; background: none; color: var(--nx-mint); font-family: var(--sans); font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.nx-rail-lesson:hover { color: var(--nx-text); }
+.nx-rail-lesson:focus-visible { outline: 2px solid var(--nx-mint); outline-offset: 3px; }
 .nx-rail-steps li[data-state="done"] { color: var(--nx-sub); }
 .nx-rail-steps li[data-state="done"] .nx-rail-n,
 .nx-rail-steps li[data-state="now"] .nx-rail-n { color: var(--nx-mint); }
@@ -6205,6 +6227,7 @@ html:has(main.neuro-page) .connect-context a { color: var(--nx-mint); }
 }
 .nx-bench .neuro-stage > .label::before { content: ""; flex: 0 0 18px; height: 1.5px; background: var(--nx-mint); }
 .nx-stage-note { max-width: 62ch; margin: -8px 0 22px; color: var(--nx-sub); font-size: 15px; line-height: 1.6; }
+#neunitnewer { margin: 16px 0 0; }
 .nx-stage-foot {
   display: flex;
   flex-wrap: wrap;
@@ -6308,7 +6331,7 @@ main.nx-bench > :is(.connect-context, .connect-return) { max-width: 1180px; marg
   list-style: none;
 }
 .nx-bench details:not(.neuro-sandbox-more) > summary::-webkit-details-marker { display: none; }
-.nx-bench details:not(.neuro-sandbox-more) > summary::before { content: "+"; flex: 0 0 12px; color: var(--nx-mint); font-family: var(--nx-mono); font-weight: 500; }
+.nx-bench details:not(.neuro-sandbox-more) > summary::before { content: "+"; flex: none; width: 12px; color: var(--nx-mint); font-family: var(--nx-mono); font-weight: 500; }
 .nx-bench details:not(.neuro-sandbox-more)[open] > summary::before { content: "\2212"; }
 .nx-bench details:not(.neuro-sandbox-more) > summary:hover { color: var(--nx-mint); }
 .nx-bench details > :is(p, ul) { max-width: 66ch; margin: 10px 0 0; color: var(--nx-sub); font-size: 14.5px; line-height: 1.6; }
@@ -6427,18 +6450,100 @@ main.nx-bench > :is(.connect-context, .connect-return) { max-width: 1180px; marg
 .neuro-page .neuro-series figcaption b { font-weight: 600; }
 .neuro-page .neuro-series figcaption span { margin-left: auto; color: var(--nx-comment); font-family: var(--nx-mono); font-size: 11px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
 .neuro-page .neuro-series-plot { margin: 0; padding: 18px 16px 6px; }
-.neuro-page .neuro-series-plot:focus-visible { outline: 2px solid var(--nx-mint); outline-offset: -2px; }
 .neuro-page .neuro-series > p { margin: 0; padding: 4px 20px 0; color: var(--nx-sub); font-size: 14px; line-height: 1.6; }
 .neuro-page .neuro-series > details { padding: 10px 20px 16px; }
 .neuro-page .neuro-series > details > summary { color: var(--nx-text); font-size: 14px; font-weight: 600; cursor: pointer; }
 .neuro-page .neuro-series table { margin-top: 10px; color: var(--nx-sub); font-family: var(--nx-mono); font-size: 12.5px; }
 .neuro-page .neuro-series th,
 .neuro-page .neuro-series td { padding: 8px 10px; border-bottom-color: var(--nx-line); font-weight: 400; }
-.neuro-page .neuro-series thead th { color: var(--nx-comment); font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+/* Never in capitals: these headers carry units, and µV would read as MV. */
+.neuro-page .neuro-series thead th { color: var(--nx-comment); font-size: 12px; font-weight: 500; }
 .neuro-page .neuro-series svg { color: #c3ced8; }
+.nx-pic-stage { padding: 18px; background: #eef2f5; }
+.nx-pic-frame { position: relative; width: 100%; max-width: 560px; margin: 0 auto; }
+.nx-pic-frame img, .nx-pic-frame svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.nx-pic-area.is-a { fill: rgba(6, 120, 84, .62); }
+.nx-pic-area.is-b { fill: rgba(196, 104, 0, .55); }
+.nx-pic-dot { position: absolute; display: grid; place-items: center; width: 26px; height: 26px; margin: -13px 0 0 -13px; border: 2px solid #fff; border-radius: 50%; background: #0a1118; color: #fff; font-family: var(--nx-mono); font-size: 12px; font-weight: 600; }
+.nx-pic-key { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px 20px; margin: 0; padding: 16px 20px 6px; list-style: none; counter-reset: nxpic; }
+.nx-pic-key li { position: relative; padding-left: 28px; color: var(--nx-text); font-size: 15px; line-height: 1.5; counter-increment: nxpic; }
+.nx-pic-key li::before { content: counter(nxpic); position: absolute; top: 2px; left: 0; color: var(--nx-mint); font-family: var(--nx-mono); font-size: 13px; }
+.neuro-page .neuro-series > p.nx-pic-credit { padding-bottom: 16px; color: var(--nx-comment); font-size: 12.5px; }
+.nx-table { margin-top: 20px; border: 1px solid var(--nx-line); border-radius: 10px; background: var(--nx-panel); overflow-x: auto; }
+.nx-table table { width: 100%; border-collapse: collapse; }
+.nx-table th, .nx-table td { padding: 12px 16px; border-bottom: 1px solid var(--nx-line); color: var(--ne-prose); font-size: 15px; font-weight: 400; line-height: 1.45; text-align: left; vertical-align: top; }
+.nx-table tbody tr:last-child > * { border-bottom: 0; }
+.nx-table thead th { color: var(--nx-comment); font-family: var(--nx-mono); font-size: 11.5px; letter-spacing: .04em; }
+.nx-table tbody th { color: var(--nx-text); font-weight: 600; }
+@media (max-width: 640px) {
+  .nx-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .nx-table tr, .nx-table th, .nx-table td { display: block; }
+  .nx-table tbody th { padding: 14px 16px 4px; border-bottom: 0; }
+  .nx-table td { padding: 3px 16px; border-bottom: 0; }
+  .nx-table td::before { content: attr(data-label) ": "; color: var(--nx-comment); }
+  .nx-table tbody tr { padding-bottom: 12px; border-bottom: 1px solid var(--nx-line); }
+  .nx-table tbody tr:last-child { border-bottom: 0; }
+}
+.nx-terms { margin: 0; font-family: var(--sans); font-size: 14.5px; line-height: 1.5; }
+.nx-terms dt { color: var(--nx-text); font-weight: 600; }
+.nx-terms dd { margin: 2px 0 14px; color: var(--nx-sub); }
+.nx-terms dd:last-child { margin-bottom: 0; }
+.nx-terms-all { margin: 16px 0 0; font-size: 14.5px; }
+.nx-gloss-find { display: grid; gap: 8px; max-width: 420px; margin: 28px 0 0; color: var(--nx-sub); font-size: 14px; }
+.nx-gloss-find input { width: 100%; padding: 12px 14px; border: 1px solid var(--nx-line); border-radius: 6px; background: var(--nx-panel); color: var(--nx-text); font: 16px/1.4 var(--sans); }
+.nx-gloss-count { margin: 12px 0 0; color: var(--nx-comment); font-size: 12px; }
+.nx-gloss-letter { display: grid; grid-template-columns: 48px minmax(0, 1fr); padding: 26px 0 10px; border-top: 1px solid var(--nx-line); }
+.nx-gloss-count + .nx-gloss-letter { margin-top: 22px; }
+.nx-gloss-letter[hidden], .nx-gloss[hidden] { display: none; }
+.nx-gloss-letter h2 { margin: 0; color: var(--nx-mint); font: 500 20px/1.3 var(--serif); }
+.nx-gloss-letter dl { margin: 0; }
+.nx-gloss { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 4px 28px; margin: 0 0 18px; }
+.nx-gloss dt { color: var(--nx-text); font-weight: 600; overflow-wrap: anywhere; }
+.nx-gloss dd { margin: 0; max-width: 62ch; color: var(--nx-sub); line-height: 1.55; }
+.nx-gloss dd button { display: block; margin: 4px 0 0; padding: 2px 0; border: 0; background: none; color: var(--nx-comment); font-family: var(--mono); font-size: 12px; text-align: left; cursor: pointer; }
+.nx-gloss dd button:hover { color: var(--nx-mint); }
+@media (max-width: 700px) {
+  .nx-gloss-letter { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .nx-gloss { grid-template-columns: minmax(0, 1fr); }
+  .nx-gloss dd button { padding: 8px 0; }
+}
+.nx-flow-steps { display: flex; margin: 0; padding: 20px 20px 2px; list-style: none; }
+.nx-flow-steps li { position: relative; flex: 1 1 0; min-width: 0; margin-right: 26px; padding: 14px 14px 16px; border: 1px solid var(--nx-line); background: var(--nx-panel); }
+.nx-flow-steps li:last-child { margin-right: 0; }
+.nx-flow-steps li:not(:last-child)::after { content: ''; position: absolute; top: 50%; right: -18px; width: 7px; height: 7px; border: solid var(--nx-mint); border-width: 1.5px 1.5px 0 0; transform: translateY(-50%) rotate(45deg); }
+.nx-flow-steps b { display: block; color: var(--nx-text); font-size: 15px; font-weight: 600; line-height: 1.3; }
+.nx-flow-steps span { display: block; margin-top: 6px; color: var(--nx-sub); font-size: 14px; line-height: 1.45; }
+.nx-flow-steps.is-loop li:first-child { border-color: var(--nx-mint); }
+/* six or seven steps no longer fit side by side */
+.nx-flow-steps.is-long { flex-direction: column; }
+.nx-flow-steps.is-long li { margin: 0 0 26px; }
+.nx-flow-steps.is-long li:last-child { margin-bottom: 0; }
+.nx-flow-steps.is-long li:not(:last-child)::after { top: auto; right: auto; bottom: -17px; left: 50%; transform: translateX(-50%) rotate(135deg); }
+.neuro-page .nx-flow > p:last-child { padding: 14px 20px 18px; }
+.neuro-page .nx-flow > p.nx-flow-back { padding-top: 14px; color: var(--nx-mint); font-family: var(--nx-mono); font-size: 12px; }
+.neuro-page .nx-flow > .nx-flow-back + p { padding-top: 6px; }
+@media (max-width: 760px) {
+  .nx-flow-steps { flex-direction: column; }
+  .nx-flow-steps li { margin: 0 0 26px; }
+  .nx-flow-steps li:last-child { margin-bottom: 0; }
+  .nx-flow-steps li:not(:last-child)::after { top: auto; right: auto; bottom: -17px; left: 50%; transform: translateX(-50%) rotate(135deg); }
+}
+.nx-live-figure > p { max-width: 68ch; margin-top: 12px; color: var(--nx-sub); }
+.nx-think { margin-top: 20px; border: 1px solid var(--nx-line); border-left: 2px solid var(--nx-mint); background: rgba(111, 240, 194, .04); }
+.nx-bench details.nx-think > summary { display: grid; justify-items: start; gap: 6px; min-height: 0; padding: 16px 20px; color: var(--nx-text); font-size: 17px; font-weight: 500; line-height: 1.55; cursor: pointer; list-style: none; }
+.nx-bench details.nx-think > summary::before,
+.nx-bench details.nx-think[open] > summary::before { content: none; }
+.nx-bench details.nx-think > summary::after { content: "Show the answer"; color: var(--nx-mint); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+.nx-bench details.nx-think[open] > summary::after { content: "Hide the answer"; }
+.nx-bench details.nx-think > summary:focus-visible { outline: 2px solid var(--nx-mint); outline-offset: -2px; }
+.nx-think summary b { color: var(--nx-mint); font-family: var(--nx-mono); font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
+.nx-bench .nx-think > p { margin: 0; padding: 0 20px 18px; color: var(--ne-prose); font-size: 16.5px; line-height: 1.65; }
+.nx-bench .nx-newpy .neuro-code { margin: 0; }
+.nx-bench .nx-newpy .neuro-code + p { margin: 10px 0 0; }
+.nx-bench .nx-newpy p + .neuro-code { margin-top: 20px; }
 .neuro-page .neuro-fig-axis { stroke: #55626f; }
 .neuro-page .neuro-fig-grid { stroke: #55626f; stroke-dasharray: 2 6; opacity: .5; }
-.neuro-page .neuro-fig-text { fill: var(--nx-sub); }
+.neuro-page .neuro-fig-text { fill: var(--nx-sub); paint-order: stroke; stroke: var(--nx-panel); stroke-width: 4px; stroke-linejoin: round; }
 .neuro-page .neuro-fig-line,
 .neuro-page .neuro-fig-tick { stroke: var(--nx-mint); }
 .neuro-page .neuro-fig-dot,
@@ -6469,7 +6574,7 @@ main.nx-bench > :is(.connect-context, .connect-return) { max-width: 1180px; marg
 .nx-bench .neuro-block > .label { display: block; margin: 0 0 8px; color: var(--nx-comment); font-family: var(--nx-mono); font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
 .nx-bench .neuro-prose,
 .nx-bench .neuro-block > p { max-width: 66ch; margin: 0; color: var(--ne-prose); font-size: 16px; line-height: 1.65; text-wrap: pretty; }
-.nx-bench .nx-tags { margin-top: 16px; }
+.nx-bench .neuro-block > .nx-tags { margin-top: 16px; }
 .nx-task { padding: 18px 20px 20px; border: 1px solid var(--nx-line); border-left: 2px solid var(--nx-mint); background: var(--nx-panel); }
 .nx-bench .nx-task > .label { color: var(--nx-mint); }
 .nx-bench .nx-task > .neuro-prose { color: var(--nx-text); }
@@ -6568,6 +6673,11 @@ main.nx-bench > :is(.connect-context, .connect-return) { max-width: 1180px; marg
 .nx-cases li.ok::before { content: "\2713"; color: var(--green); }
 .nx-cases li.no::before { content: "\00d7"; color: var(--red); }
 .nx-cases b { color: var(--nx-text); font-weight: 600; }
+.nx-cases .nx-case-call { display: block; margin: 2px 0; }
+.nx-cases li > span { display: block; }
+.nx-case-help { margin: 0 0 14px; padding: 14px 18px 16px; border: 1px solid var(--nx-line); border-left: 2px solid var(--nx-amber); background: rgba(226, 184, 107, .05); }
+.nx-case-help b { display: block; margin-bottom: 4px; color: var(--nx-amber); font-size: 14px; font-weight: 600; }
+.nx-bench .nx-case-help p { margin: 0; color: var(--nx-text); font-size: 16px; line-height: 1.6; }
 .nx-cases code { color: var(--nx-text); font: inherit; }
 .nx-bench [data-check-results] > p { max-width: 66ch; margin: 0 0 12px; color: var(--ne-body); font-size: 15px; line-height: 1.6; }
 .nx-bench [data-extra] > * + * { margin-top: 14px; }
@@ -6602,14 +6712,25 @@ main.nx-bench > :is(.connect-context, .connect-return) { max-width: 1180px; marg
 .nx-lab-close { display: grid; gap: 22px; margin-top: clamp(28px, 3.4vw, 40px); padding-top: clamp(24px, 3vw, 32px); border-top: 1px solid var(--nx-line); outline: none; }
 .nx-lab-close .nx-stage-foot { margin-top: 4px; }
 .nx-done-take { max-width: 29em; margin: 0; color: var(--nx-text); font-family: var(--serif); font-size: clamp(24px, 2.4vw, 31px); font-style: italic; font-weight: 400; line-height: 1.3; }
-.nx-labpage .nx-sources { margin-top: 28px; }
+.nx-labpage .nx-sources,
+.neuro-inner .neuro-body > .nx-sources { margin-top: 28px; }
+.neuro-inner:not(.nx-bench) .nx-sources > summary { font-size: 14.5px; font-weight: 600; cursor: pointer; }
+.neuro-inner:not(.nx-bench) .nx-sources > ul { margin: 10px 0 0; padding-left: 22px; font-size: 14.5px; line-height: 1.6; }
+.neuro-inner:not(.nx-bench) .nx-sources li + li { margin-top: 6px; }
 
 /* ----- a finished unit ----- */
+.nx-next { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 14px; max-width: 760px; margin-top: 34px; }
+.nx-next-card { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 20px 22px 22px; border: 1px solid var(--nx-line); border-left: 2px solid var(--nx-mint); background: var(--nx-panel); color: var(--nx-sub); font-family: var(--sans); font-size: 15px; line-height: 1.55; text-align: left; cursor: pointer; transition: border-color .18s var(--ease-out); }
+.nx-next-card:hover { border-color: var(--nx-mint); }
+.nx-next-card:focus-visible { outline: 2px solid var(--nx-mint); outline-offset: 3px; }
+.nx-next-card b { color: var(--nx-text); font-size: 19px; font-weight: 600; line-height: 1.3; }
+.nx-next-tag { color: var(--nx-mint); font-family: var(--nx-mono); font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
 .nx-done-mark { display: block; width: 54px; height: 54px; color: var(--nx-mint); }
 .nx-done-mark svg { display: block; width: 100%; height: 100%; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .nx-done-mark path { stroke-dasharray: 30; stroke-dashoffset: 0; }
 #app .nx-bench .nx-s-done > h2 { margin: 20px 0 0; color: var(--nx-text); font-family: var(--serif); font-size: clamp(40px, 5vw, 66px); font-weight: 500; line-height: 1; letter-spacing: -.012em; }
 .nx-s-done > .nx-done-take { margin-top: 18px; }
+.nx-done-end { max-width: 60ch; margin: 18px 0 0; color: var(--nx-text); font-size: 18px; line-height: 1.65; }
 .nx-done-score { max-width: 62ch; margin: 16px 0 0; color: var(--nx-sub); font-size: 16px; line-height: 1.6; }
 .nx-review { max-width: 860px; margin-top: 26px; }
 .nx-bench .nx-review > .neuro-block { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--nx-line); }
@@ -6656,7 +6777,7 @@ main.nx-bench > :is(.connect-context, .connect-return) { max-width: 1180px; marg
   .nx-rail { scroll-margin-top: 132px; }
 }
 @media (max-width: 900px) {
-  .nx-rail-steps li { flex-direction: column; align-items: center; gap: 0; }
+  .nx-rail-go { flex-direction: column; align-items: center; gap: 0; }
 }
 @media (max-width: 720px) {
   .nx-bench .neuro-body { padding-top: 22px; padding-right: max(20px, env(safe-area-inset-right, 0px)); padding-left: max(20px, env(safe-area-inset-left, 0px)); }
@@ -6666,7 +6787,7 @@ main.nx-bench > :is(.connect-context, .connect-return) { max-width: 1180px; marg
   .nx-bench .neuro-unit-sub { font-size: 17px; }
   .nx-rail { scroll-margin-top: 122px; }
   .nx-rail-name { display: none; }
-  .nx-rail-steps li { padding-top: 84px; }
+  .nx-rail-go { padding-top: 84px; }
   .nx-bench .neuro-stage > .neuro-kv { grid-template-columns: minmax(0, 1fr); padding: 16px 18px; }
   .nx-sec { padding-left: 0; }
   .nx-sec::before { position: static; display: block; margin-bottom: 8px; }
@@ -6700,6 +6821,128 @@ main.nx-bench > :is(.connect-context, .connect-return) { max-width: 1180px; marg
   .nx-rail-steps li[data-state="now"]::before { animation: none; }
   .nx-rail-live { transition: none; }
   .nx-bench .neuro-deeper-link:hover::after { transform: none; }
+}
+
+/* =========================================================================
+   MIDNIGHT — Neuroengineering, the project pages
+   A project is an exercise page with more below it: the result right under the
+   editor, a memo, and two files to take along. Everything the pages add to the
+   workbench is in this block and stays inside .nx-project, so no name here can
+   change another page. Markup comes from neuro-practitioner.js.
+   ========================================================================= */
+.nx-project .nx-ex-brief > .neuro-prose { color: var(--nx-text); font-size: 18px; }
+.nx-project-start { margin-top: clamp(26px, 3.4vw, 40px); }
+.nx-project-look { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; min-width: 0; }
+.nx-project-look .neuro-series { margin: 0; }
+.nx-project .nx-stage-foot { margin-top: 22px; }
+.nx-project .nx-to-editor { margin: 0; }
+.nx-project .nx-rules { margin: 0; padding-left: 20px; color: var(--ne-prose); font-size: 16px; line-height: 1.6; }
+.nx-project .nx-rules li + li { margin-top: 8px; }
+.nx-project .nx-returns dt { font-family: var(--nx-mono); font-size: 13.5px; font-weight: 500; }
+.nx-project .nx-returns dd { font-size: 15px; overflow-wrap: anywhere; }
+.nx-project .nx-folds { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.nx-project .nx-folds .neuro-code { margin: 10px 0 0; padding: 12px 14px; border: 1px solid var(--nx-line); background: var(--nx-bg); color: #d7e0e8; font-family: var(--nx-mono); font-size: 12.5px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.nx-project .nx-folds .nx-raw,
+.nx-project .nx-checks .neuro-code,
+.nx-project .nx-solution .neuro-code { max-height: 420px; overflow: auto; }
+.nx-project .nx-inputs > ol { display: grid; gap: 16px; margin: 14px 0 0; padding: 0; list-style: none; }
+.nx-project .nx-inputs li { position: relative; padding-top: 14px; border-top: 1px solid var(--nx-line); color: var(--nx-sub); font-size: 14px; line-height: 1.5; }
+.nx-project .nx-inputs li > b { display: block; padding-right: 92px; color: var(--nx-text); font-weight: 600; }
+.nx-project .nx-inputs .nx-fine { display: block; margin-top: 8px; }
+.nx-project .nx-inputs .nx-copy { position: absolute; top: 8px; right: 0; min-height: 32px; padding: 0 12px; font-size: 12.5px; }
+.nx-project .nx-checks { display: grid; gap: 14px; margin: 14px 0 0; padding-left: 22px; color: var(--nx-sub); font-size: 14.5px; line-height: 1.6; }
+
+/* ----- in the editor window: your own functions, and what you expect ----- */
+.nx-project .nx-own { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--nx-line); }
+.nx-project .nx-own > span { margin-right: 4px; color: var(--nx-comment); font-family: var(--nx-mono); font-size: 11.5px; letter-spacing: .04em; }
+.nx-project .nx-own .btn { min-height: 34px; padding: 0 12px; font-size: 13px; }
+.nx-project .nx-predict { max-width: none; padding: 16px 18px 18px; border-top: 1px solid var(--nx-line); }
+.nx-project .nx-predict > label { font-size: 15px; }
+.nx-project .nx-predict .neuro-input { min-height: 76px; background: var(--nx-bg); }
+.nx-project .neuro-input[readonly] { border-style: dashed; color: var(--ne-prose); }
+.nx-project .neuro-input[aria-invalid="true"] { border-color: var(--nx-amber); box-shadow: 0 0 0 1px var(--nx-amber); }
+
+/* ----- hints, the question before the solution, the result ----- */
+#project-help { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; justify-items: start; }
+#project-help:empty,
+#project-result:empty { display: none; }
+.nx-project .sochint { max-width: none; margin: 0; }
+.nx-project .nx-solution { width: 100%; }
+.nx-project .nx-ask { width: 100%; padding: 16px 18px 18px; border: 1px solid var(--nx-line); border-left: 2px solid var(--nx-amber); box-sizing: border-box; background: rgba(242, 201, 125, .07); }
+.nx-project .nx-ask p { margin: 0 0 14px; color: var(--nx-text); font-size: 16px; line-height: 1.55; }
+.nx-project .nx-result { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.nx-project .nx-result > * { margin: 0; }
+.nx-project .nx-result > p,
+.nx-project .nx-finding > p,
+.nx-project .nx-further > p { max-width: 66ch; margin: 0; color: var(--ne-prose); font-size: 16px; line-height: 1.65; }
+#app .nx-project .nx-result > h2 { margin: 8px 0 -4px; color: var(--nx-text); font-family: var(--serif); font-size: clamp(28px, 2.8vw, 36px); font-weight: 500; line-height: 1.1; letter-spacing: -.005em; }
+#app .nx-project :is(.nx-finding, .nx-further) > h3 { margin: 0 0 8px; color: var(--nx-text); font-family: var(--sans); font-size: 18px; font-weight: 600; line-height: 1.35; }
+.nx-project .nx-further { padding: 16px 20px 18px; border: 1px solid var(--nx-line); background: var(--nx-panel); }
+.nx-project .nx-finding .neuro-series { margin-top: 16px; }
+.nx-project .nx-finding .nx-table { margin-top: 14px; }
+.nx-project .nx-finding tbody th { min-width: 110px; }
+.nx-project .nx-think { margin: 0; }
+.nx-project .nx-case-help { margin: 0; }
+.nx-project .nx-case-help.is-right { border-left-color: var(--green); background: rgba(111, 227, 160, .05); }
+.nx-project .nx-case-help.is-right > b { color: var(--green); }
+.nx-project .nx-call { margin: 0; padding: 12px 14px; border: 1px solid var(--nx-line); background: var(--nx-bg); color: #d7e0e8; font-family: var(--nx-mono); font-size: 13px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.nx-project .nx-case-help > .nx-call { margin-top: 12px; }
+.nx-project .nx-case-help > :is(.nx-table, .nx-returns) { margin-top: 14px; }
+.nx-project .nx-table :is(th, td) { font-variant-numeric: tabular-nums; overflow-wrap: break-word; }
+.nx-project .neuro-series > p:last-child { padding-bottom: 16px; }
+.nx-project .nx-table tr.is-off { background: rgba(255, 138, 147, .07); }
+.nx-project .nx-table tr.is-off > * { color: var(--nx-text); }
+.nx-project .nx-table tr.is-off > td:last-child { color: var(--red); }
+/* A result scrolls into view with its first lines, clear of the bar at the top. */
+#project-result h2,
+#project-help :is(.sochint, .nx-ask p, summary),
+#project-take h2,
+#project-prediction,
+.nx-project .nx-editor-win,
+.nx-project .nx-memo .neuro-input { scroll-margin: 128px 0 240px; }
+#project-result h2:focus,
+#project-help p:focus,
+#project-take h2:focus,
+.nx-project .nx-editor-win:focus { outline: none; }
+
+/* ----- pictures: runs that share one scale, points on two sides of a line ----- */
+.nx-project .nx-run { fill: none; stroke-width: 2; stroke-linejoin: round; }
+.nx-project .nx-run.is-target { stroke: var(--nx-sub); stroke-dasharray: 2 4; }
+.nx-project .nx-run.is-a { stroke: var(--nx-text); }
+.nx-project .nx-run.is-b { stroke: var(--nx-mint); }
+.nx-project .nx-run.is-c { stroke: var(--nx-amber); stroke-dasharray: 9 4; }
+.nx-project .nx-key { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; padding: 4px 20px 6px; color: var(--nx-text); font-size: 14px; line-height: 1.5; list-style: none; }
+.nx-project .nx-key li { display: flex; align-items: center; gap: 8px; }
+.nx-project .nx-key svg { flex: 0 0 34px; width: 34px; height: 10px; }
+.nx-project .nx-point.is-plus > :is(circle, rect) { fill: var(--nx-mint); }
+.nx-project .nx-point.is-minus > :is(circle, rect) { fill: var(--nx-panel); stroke: var(--nx-text); stroke-width: 2; }
+.nx-project .nx-point > .nx-point-ring.nx-point-ring { fill: none; stroke: var(--red); stroke-width: 2.5; }
+
+/* ----- below the workbench: memo, files, earlier runs ----- */
+.nx-project-part { margin-top: clamp(40px, 5vw, 60px); padding-top: clamp(28px, 3.2vw, 38px); border-top: 1px solid var(--nx-line); }
+#project-runs { padding-top: 24px; }
+#app .nx-project .nx-project-part > h2 { margin: 0; color: var(--nx-text); font-family: var(--serif); font-size: clamp(30px, 3.2vw, 42px); font-weight: 500; line-height: 1.08; letter-spacing: -.008em; }
+.nx-project-part.is-done > h2::before { content: ""; display: block; width: 54px; height: 2px; margin-bottom: 18px; background: var(--nx-mint); }
+.nx-project .nx-part-lead { max-width: 66ch; margin: 12px 0 0; color: var(--nx-sub); font-size: 16px; line-height: 1.65; }
+.nx-project .nx-memo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 24px; }
+.nx-project .nx-memo .nx-field { max-width: none; }
+.nx-project .nx-memo .neuro-input { min-height: 168px; }
+#project-model:not(:empty) { margin-top: 22px; }
+.nx-project .nx-take { display: flex; flex-wrap: wrap; gap: 10px; }
+.nx-project-part > .nx-take { margin-top: 22px; }
+.nx-project-part > .nx-fine { margin-top: 16px; max-width: 72ch; }
+.nx-project .nx-fine .nx-rail-lesson { font-size: inherit; font-weight: 500; }
+#project-gate { flex: 1 1 300px; }
+@media (min-width: 1100px) {
+  .nx-project .nx-to-editor { display: none; }
+  .nx-project .nx-memo { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .nx-project .nx-take .btn,
+  .nx-project .nx-result-go .btn { flex: 1 1 100%; width: 100%; min-height: 48px; }
+  .nx-project .nx-own .btn { flex: 1 1 auto; min-height: 44px; }
+  .nx-project .nx-inputs .nx-copy { min-height: 44px; }
+  .nx-project .nx-inputs li > b { min-height: 38px; }
 }
 
 /* =========================================================================
@@ -6740,6 +6983,22 @@ main.nx-bench > :is(.connect-context, .connect-return) { max-width: 1180px; marg
 .nx-live .nx-live-faint { opacity: .5; }
 .nx-live-out { stroke: var(--nx-amber); stroke-width: 2.5; stroke-linejoin: round; }
 .nx-live-out-dot { fill: var(--nx-amber); }
+.nx-live-edge.is-quiet { stroke: var(--nx-comment); }
+.nx-live-in { stroke: var(--nx-text); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.nx-live-probe { stroke: var(--nx-amber); stroke-width: 1.5; opacity: .75; }
+.nx-live-bar { fill: var(--nx-sub); }
+.nx-live-bar.is-now { fill: var(--nx-amber); }
+.nx-live-shank { stroke: var(--nx-sub); stroke-width: 3; stroke-linecap: round; }
+.nx-live-cell { fill: #131c27; stroke: var(--nx-comment); stroke-width: 1.5; }
+.nx-live-cell.is-on { stroke: var(--nx-mint); }
+.nx-live-plot .nx-live-cellname { fill: var(--nx-sub); font-family: var(--nx-mono); font-size: 11px; }
+.nx-live-plot .nx-live-cellname.is-on { fill: var(--nx-mint); }
+.nx-live .neuro-fig-line.is-thin { stroke-width: 1.4; }
+.nx-live-paper { fill: #eef2f5; }
+.nx-live-place { fill: #0a1118; stroke: #fff; stroke-width: 2; }
+.nx-live-array { fill: var(--nx-mint); stroke: #0a1118; stroke-width: 2; }
+.nx-live-plot .nx-live-spot { fill: #fff; font-family: var(--nx-mono); font-size: 11.5px; font-weight: 600; }
+.nx-live-plot .nx-live-spot.is-on { fill: #06231a; }
 
 /* The grip is a pointer shortcut. The slider below is the labelled control. */
 .nx-live-grip { position: absolute; z-index: 2; display: grid; place-items: center; width: 44px; height: 40px; margin: -20px 0 0 -22px; cursor: ns-resize; touch-action: none; }
@@ -6754,7 +7013,7 @@ main.nx-bench > :is(.connect-context, .connect-return) { max-width: 1180px; marg
 
 /* ----- controls ----- */
 .nx-live-controls { display: grid; gap: 14px; margin: 16px 0 0; padding: 16px 20px 0; border-top: 1px solid var(--nx-line); }
-.nx-live-ctl { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 0 12px; }
+.nx-live-ctl { display: grid; grid-template-columns: minmax(min-content, 1fr) minmax(0, auto); align-items: baseline; gap: 0 12px; }
 .nx-live-ctl label,
 .nx-live-sub { color: var(--nx-sub); font-family: var(--nx-mono); font-size: 11px; font-weight: 500; letter-spacing: .12em; line-height: 1.5; text-transform: uppercase; }
 .nx-live-sub { margin: 0 0 -2px; color: var(--nx-mint); }
@@ -6789,6 +7048,7 @@ main.nx-bench > :is(.connect-context, .connect-return) { max-width: 1180px; marg
 .nx-live-costs { padding: 12px 20px 2px; }
 .nx-live-costs ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .nx-live-costs li { display: grid; grid-template-columns: 1.4em 18ch minmax(40px, 1fr) 3ch 4em; align-items: center; gap: 4px 10px; color: var(--nx-sub); font-family: var(--nx-mono); font-size: 12.5px; line-height: 1.5; }
+.nx-live-costs.has-names li { grid-template-columns: 6em 18ch minmax(40px, 1fr) 3ch 4em; }
 .nx-live-costs li > i { height: 8px; border-radius: 4px; background: #1a232e; overflow: hidden; }
 .nx-live-costs li > i > i { display: block; height: 100%; border-radius: 4px; background: var(--nx-comment); }
 .nx-live-costs li.is-low > i > i { background: var(--nx-mint); }
@@ -6836,6 +7096,7 @@ main.nx-bench > :is(.connect-context, .connect-return) { max-width: 1180px; marg
   .nx-live-hand .nx-live-tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .nx-live-hand [data-hand-reset] { justify-self: start; }
   .nx-live-costs li { grid-template-columns: 1.4em minmax(40px, 1fr) 3ch 4em; }
+  .nx-live-costs.has-names li { grid-template-columns: 5em minmax(40px, 1fr) 3ch 4em; }
   .nx-live-costs li > span { grid-column: 2 / -1; grid-row: 2; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -6856,7 +7117,7 @@ main.nx-bench > :is(.connect-context, .connect-return) { max-width: 1180px; marg
 .neuro-page .neuro-tier span { color: var(--nx-mint); font-family: var(--nx-mono); font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
 .neuro-page .neuro-tier-note { max-width: 62ch; margin: 0 0 16px; color: var(--nx-sub); font-size: 15.5px; line-height: 1.6; }
 .nx-tags .nx-tag-tier { border-color: rgba(111, 240, 194, .45); color: var(--nx-mint); }
-.nx-ex-brief .nx-builds { margin: 12px 0 0; }
+.nx-bench .nx-ex-brief .nx-builds { margin: 12px 0 0; }
 .nx-ex-brief .nx-task .nx-fine { margin: 10px 0 0; }
 /* ----- checkpoint ----- */
 .neuro-trackcp .neuro-trackms-tag { color: var(--nx-mint, #6ff0c2); }

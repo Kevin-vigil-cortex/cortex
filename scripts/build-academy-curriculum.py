@@ -61,12 +61,13 @@ for filename, track, path in [('anatomy-foundations.json', 'anatomy', '/anatomy'
             revision=lesson.get('revision', 1), sources=lesson['sources'])
 
 neuro = read('neuro.json')
+first_modules = {order for module in neuro['learningPaths'][0]['modules'][:3] for order in module['unitOrders']}
 previous = None
 for step in neuro['learningPaths'][0]['steps']:
     unit = neuro['unitLessons'][str(step['order'])]
     key = 'neuro-unit:' + step['id']
     add(key, 'neuro', step['title'], step['stepObjective'], '/neuro', dict(unit=step['id']),
-        prerequisites=[previous] if previous else [], level='foundation' if step['order'] <= 5 else 'advanced',
+        prerequisites=[previous] if previous else [], level='foundation' if step['order'] in first_modules else 'advanced',
         status='revised' if unit.get('revision') else 'draft', revision=unit.get('revision', 1), kind='Guided unit', sources=unit.get('sources', []))
     previous = key
 for lesson in neuro['neuroCodeLessons']:

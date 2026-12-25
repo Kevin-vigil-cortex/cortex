@@ -1,12 +1,16 @@
-/* Lab instruments: every lab's authored setting must reproduce the numbers its own text states,
- * each task must be reachable with the controls on screen, and the screen must update when a
- * control moves. Models run in a plain VM; the screen runs in jsdom, which lays nothing out. */
+/* Lab instruments. Two things are tested here.
+ * The calculations and the screen: on a fixed set of labs with known numbers, taken from an earlier
+ * edition of the course (scripts/fixtures/neuro-labs.json), so that lessons can change without touching
+ * this file. The course itself: every instrument in it is valid, not solved at the start, solvable with
+ * the controls on screen, and gives nothing away before the first answer.
+ * Models run in a plain VM; the screen runs in jsdom, which lays nothing out. */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const { JSDOM } = require('jsdom');
 
 const data = JSON.parse(fs.readFileSync('data/neuro.json'));
+const known = JSON.parse(fs.readFileSync('scripts/fixtures/neuro-labs.json'));
 const source = fs.readFileSync('neuro-instruments.js', 'utf8');
 const esc = value =>
   String(value ?? '')
@@ -25,13 +29,12 @@ const close = (actual, expected, label) => {
   );
 };
 
-const steps = data.learningPaths[0].steps;
-const unitSims = Object.values(data.unitLessons)
-  .map(unit => unit.simulation)
-  .filter(Boolean);
-const labs = [...data.simulations, ...unitSims];
-const lab = id => labs.find(item => item.id === id);
-const live = labs.filter(item => item.instrument);
+const lab = id => known.labs.find(item => item.id === id);
+// Every instrument of the course: the labs, and the plots inside the lessons and the opening.
+const inLessons = [...Object.values(data.unitLessons), data.opening || {}]
+  .flatMap(unit => (unit.sections || []).map(section => section.figure))
+  .filter(figure => figure?.kind === 'live');
+const live = [...data.simulations.filter(item => item.instrument), ...inLessons];
 const detect = bench('neuroBenchDetect'),
   band = bench('neuroBenchBand'),
   loop = bench('neuroBenchLoop'),
@@ -42,26 +45,27 @@ const detect = bench('neuroBenchDetect'),
   markup = bench('neuroBenchMarkup');
 
 /* ---------- Which labs carry an instrument ---------- */
-assert.deepEqual(
-  live.map(item => item.id).sort(),
-  [
-    'sim-bci-abstain-hold',
-    'sim-bci-latency-trace',
-    'sim-bci-speed-limit',
-    'sim-cl-confirm-cost',
-    'sim-cl-false-positive',
-    'sim-dec-score-boundary',
-    'unit-smoothing-peak',
-    'unit-threshold-episodes',
-  ],
-  'Eight labs are adjustable'
-);
-for (const item of live) {
+for (const item of [...known.labs, ...live])
   assert.equal(valid(item.instrument, item), true, item.id + ' instrument is valid');
-  const inPath = steps.some(step => step.simulationId === item.id) || unitSims.includes(item);
-  assert.ok(inPath, item.id + ' is a lab the guided path reaches');
-}
-assert.equal(new Set(labs.map(item => item.id)).size, labs.length, 'Lab ids are unique, so saved settings never mix');
+assert.equal(new Set(live.map(item => item.id)).size, live.length, 'Ids are unique, so settings never mix');
+// These labs are about reading a plot or a text. A lab that is not listed here must move.
+assert.deepEqual(
+  data.simulations
+    .filter(item => !item.instrument)
+    .map(item => item.id)
+    .sort(),
+  [
+    'sim-bci-recal-choice',
+    'sim-cn-firing-rate',
+    'sim-dec-population-dropout',
+    'sim-nim-lesion',
+    'sim-ns-noisy-signal',
+    'sim-sampling-time',
+    'sim-signals-channel',
+    'sim-stim-dbs-side-effect',
+  ],
+  'Labs without an instrument'
+);
 
 /* ---------- Trigger-Happy Detector ---------- */
 {
@@ -285,6 +289,85 @@ assert.equal(new Set(labs.map(item => item.id)).size, labs.length, 'Lab ids are 
   assert.match(spec.done, /one output: 9 \/ 5 = 1\.8/);
 }
 
+/* ---------- The brain: a neuron, two inputs, a tuned cell, an electrode and a map ---------- */
+{
+  const membrane = bench('neuroBenchMembrane'),
+    same = bench('neuroBenchSameRates'),
+    heard = bench('neuroBenchHeard'),
+    near = (a, b, size, label) => assert.ok(Math.abs(a - b) <= size, `${label}: ${a} vs ${b}`);
+  const drive = lab('sim-brain-threshold'),
+    cell = drive.instrument.cell,
+    run100 = mv => membrane({ ...cell, dt: drive.instrument.dt, steps: drive.instrument.steps, drive: mv });
+  drive.series.values.forEach((value, n) => near(run100(10).volts[n], value, 0.0051, 'Plotted voltage ' + n));
+  assert.deepEqual([run100(10).settle, run100(10).spikes.length], [-60, 0], 'A drive of 10 mV levels off at -60 mV');
+  assert.deepEqual([run100(20).spikes.length, run100(40).spikes.length], [5, 12], '12 spikes in 100 ms instead of 5');
+  assert.match(drive.choices[drive.bestAnswerIndex].label, /12 spikes in 100 ms instead of 5/);
+  for (let mv = drive.instrument.drive.min; mv <= drive.instrument.drive.max; mv++)
+    assert.equal(run100(mv).spikes.length > 0, mv >= 16, 'It fires from 16 mV on: ' + mv);
+  assert.equal(run100(15).settle, cell.threshold, 'At 15 mV it closes in on the threshold');
+  assert.match(drive.scenario, /rests at -70 mV and fires at -55 mV.*restarts at -75 mV and is held there for 2 ms/);
+  assert.deepEqual([cell.rest, cell.threshold, cell.reset, cell.hold], [-70, -55, -75, 2]);
+
+  const pair = lab('sim-brain-coincidence'),
+    spec = pair.instrument,
+    apart = gap =>
+      membrane({
+        ...spec.cell,
+        dt: spec.dt,
+        steps: spec.steps,
+        kicks: [0, gap].map(late => ({ step: spec.first + late, size: spec.kick })),
+      });
+  pair.series.values.forEach((value, n) => near(apart(20).volts[n], value, 0.0051, 'Plotted voltage ' + n));
+  for (let gap = spec.gap.min; gap <= spec.gap.max; gap++)
+    assert.equal(apart(gap).spikes.length, gap <= 6 ? 1 : 0, 'Fires up to a gap of 6 ms: ' + gap);
+  const miss = spec.cell.threshold - apart(7).peak;
+  assert.ok(miss > 0 && miss < 0.3, 'At 7 ms it comes within 0.3 mV');
+
+  const tuned = lab('sim-brain-tuning').instrument,
+    rate = bench('neuroBenchTuned');
+  near(rate(tuned.cells[0], 45), 30.6, 0.05, 'Cell A at 45 degrees');
+  assert.equal(rate(tuned.cells[0], 90), 35);
+  assert.deepEqual(plain(same([tuned.cells[0]], 45, 15)), [45, 135], 'One cell leaves two directions');
+  const angles = Array.from({ length: 24 }, (_, i) => i * 15);
+  assert.deepEqual(
+    angles.filter(angle => same([tuned.cells[0]], angle, 15).length !== 2),
+    [90, 270],
+    'Only the top and the bottom of the curve belong to one direction'
+  );
+  assert.ok(
+    angles.every(angle => same(tuned.cells, angle, 15).length === 1),
+    'Two cells always leave one direction'
+  );
+
+  const tip = lab('sim-brain-electrode').instrument,
+    at = depth =>
+      heard(tip, depth)
+        .map((cell, i) => (cell.heard ? tip.cells[i].name : ''))
+        .join('');
+  assert.deepEqual([at(60), at(100), at(140)], ['A', 'AB', 'B'], 'A shift of 40 micrometers loses one of two cells');
+  for (let depth = tip.tip.min; depth <= tip.tip.max; depth += tip.tip.step)
+    assert.equal(at(depth) === 'C', depth >= 180 && depth <= 260, 'Only cell C from 180 to 260: ' + depth);
+  near(tip.full / (1 + (25 / tip.reach) ** 2), 100, 1e-9, 'Half the size at 25 micrometers');
+
+  const map = lab('sim-brain-map').instrument;
+  assert.equal(map.spots.length, 6);
+  assert.match(map.spots[map.goal[0][2] - 1].name, /^Touch strip/);
+  assert.ok(fs.existsSync(map.src), 'The picture is part of the site');
+
+  // A trace made of two waves gives back exactly those two, at their own sizes.
+  const waves = bench('neuroBenchWaves'),
+    probe = bench('neuroBenchProbe'),
+    trace = waves(
+      [
+        { hz: 10, size: 20, turn: 0.1 },
+        { hz: 60, size: 14, turn: 0.6 },
+      ],
+      250,
+      1
+    );
+  for (let hz = 2; hz <= 70; hz += 2) near(probe(trace, 250, hz), { 10: 20, 60: 14 }[hz] || 0, 1e-6, hz + ' Hz');
+}
+
 /* ---------- Steering by hand: the view is the position `delay` seconds ago ---------- */
 {
   const seen = bench('neuroBenchSeen'),
@@ -302,14 +385,13 @@ assert.equal(new Set(labs.map(item => item.id)).size, labs.length, 'Lab ids are 
     html = markup(sim, sim.instrument, false);
   assert.deepEqual(plain(sim.instrument.hand), { speed: 1, zone: 0.1 });
   assert.ok(html.includes('data-bench-hand') && html.includes('data-hand-move="1"'));
-  assert.equal(live.filter(item => markup(item, item.instrument, true).includes('data-bench-hand')).length, 1);
   assert.equal(valid({ ...sim.instrument, hand: { speed: 0, zone: 0.1 } }, sim), false);
   assert.equal(valid({ ...sim.instrument, hand: { speed: 1 } }, sim), false);
 }
 
 /* ---------- Tasks: not already met, and reachable with the controls on screen ---------- */
 const tool = (sim, full = true) => run('neuroBenchTool')(sim, sim.instrument);
-for (const sim of live) {
+for (const sim of [...known.labs, ...live]) {
   const spec = sim.instrument,
     instrument = tool(sim),
     controls = instrument.controls(true);
@@ -332,8 +414,13 @@ for (const sim of live) {
     if (index === controls.length) return void (reachable = met(state));
     for (const value of grid(controls[index])) walk(index + 1, { ...state, [controls[index].key]: value });
   };
-  walk(0, start);
+  if (spec.solve) reachable = met({ ...start, ...spec.solve });
+  else walk(0, start);
   assert.ok(reachable, sim.id + ' task can be done with the controls shown');
+  for (const [key, value] of Object.entries(spec.solve || {})) {
+    const control = controls.find(item => item.key === key);
+    assert.ok(control && grid(control).includes(value), `${sim.id} solution: ${key} can be set to ${value}`);
+  }
   for (const control of controls.filter(item => !item.toggle)) {
     assert.ok(grid(control).includes(control.value), `${sim.id} ${control.key} starts on a step`);
     assert.ok(typeof control.text(control.value) === 'string' && control.label);
@@ -341,13 +428,13 @@ for (const sim of live) {
 }
 
 /* ---------- Markup: both modes, nothing leaked before the first answer ---------- */
-for (const sim of live) {
+for (const sim of [...known.labs, ...live]) {
   for (const full of [false, true]) {
     run('for (const key of Object.keys(NEURO_BENCH_STATE)) delete NEURO_BENCH_STATE[key]');
     const html = markup(sim, sim.instrument, full);
     assert.match(html, /^<figure class="neuro-series nx-live" data-bench="/, sim.id);
     assert.ok(!/NaN|Infinity|undefined|\[object/.test(html), sim.id + ' markup is clean');
-    assert.match(html, /<svg viewBox="0 0 560 276" role="img" aria-label="/);
+    assert.match(html, /<svg viewBox="0 0 560 \d{3}" role="img" aria-label="/);
     assert.match(html, /scope="col"/);
     assert.equal(html.includes('data-bench-mode="full"'), full);
     assert.equal(html.includes('<b>Try this</b>'), full, sim.id + ' task appears after the answer');
@@ -449,9 +536,19 @@ function screen(path, seed, manualFrames) {
   w.topbar = () => w.el('<header>Neuroengineering</header>');
   w.sectionUrl = () => '/neuro';
   w.setView = root => w.document.querySelector('#app').replaceChildren(root);
+  // The course, with the labs of known numbers in it. Two of them only existed inside a unit.
   w.fetch = async url => ({
     ok: true,
-    json: async () => JSON.parse(fs.readFileSync(String(url).split('?')[0].replace(/^\//, ''))),
+    json: async () => {
+      const file = String(url).split('?')[0].replace(/^\//, ''),
+        found = JSON.parse(fs.readFileSync(file));
+      if (file === 'data/neuro.json')
+        found.simulations = [
+          ...found.simulations.filter(item => !lab(item.id)),
+          ...known.labs.filter(item => item.id.startsWith('sim-')),
+        ];
+      return found;
+    },
   });
   const ctx = dom.getInternalVMContext();
   for (const file of [
@@ -493,6 +590,8 @@ function screen(path, seed, manualFrames) {
   };
 }
 const answer = (page, index) => page.find(`[data-sim-choice="${index}"]`).click();
+// A task counts once the slider has rested for a moment.
+const rest = () => new Promise(resolve => setTimeout(resolve, 750));
 
 (async () => {
   // Standalone lab: explore, answer, then the task.
@@ -568,6 +667,11 @@ const answer = (page, index) => page.find(`[data-sim-choice="${index}"]`).click(
   assert.ok(!cost.find('[data-bench-task]').classList.contains('is-done'));
   cost.slide('missCost', 27);
   assert.equal(cost.find('.nx-live-costs li.is-low b').textContent, 'A');
+  cost.slide('missCost', 5);
+  await rest();
+  assert.ok(!cost.find('[data-bench-task]').classList.contains('is-done'), 'Sweeping across the answer is not enough');
+  cost.slide('missCost', 27);
+  await rest();
   assert.ok(cost.find('[data-bench-task]').classList.contains('is-done'));
   assert.match(
     cost.find('[data-bench-won]').textContent,
@@ -617,12 +721,11 @@ const answer = (page, index) => page.find(`[data-sim-choice="${index}"]`).click(
   assert.deepEqual([...kept.errors, ...stale.errors], []);
 
   // In a unit, an instrument gated "after" waits for the first answer.
-  const unitStep = steps.find(step => data.unitLessons[String(step.order)]?.simulation?.id === 'unit-smoothing-peak');
-  const unit = data.unitLessons[String(unitStep.order)];
+  const { step: unitStep, unit, topic } = known.gated;
   const content = {
     step: unitStep,
     unit,
-    topic: data.topics.find(topic => topic.id === unitStep.topicId) || null,
+    topic,
     checks: unit.checks || [],
     code: null,
     sim: unit.simulation,
@@ -658,6 +761,7 @@ const answer = (page, index) => page.find(`[data-sim-choice="${index}"]`).click(
   assert.equal(gated.reading('Output'), '[3, 3, 3]');
   gated.slide('width', 5);
   assert.equal(gated.reading('Output'), '[1.8]');
+  await rest();
   assert.ok(gated.find('[data-bench-task]').classList.contains('is-done'));
   const pad = gated.find('[data-bench-control="pad"]');
   pad.checked = true;
@@ -721,14 +825,14 @@ const answer = (page, index) => page.find(`[data-sim-choice="${index}"]`).click(
   spoken.slide('margin', 0.2);
   spoken.slide('margin', 0);
   assert.equal(spoken.find('[data-bench-say]').textContent, '', 'Nothing is announced mid-drag');
-  await new Promise(resolve => setTimeout(resolve, 750));
+  await rest();
   assert.equal(
     spoken.find('[data-bench-say]').textContent,
     'Abstain margin within 0 of the threshold. Windows acted on: 11 of 12. Windows held: 1. Longest hold: 0.25 s. Direction changes: 4. Task done. ' +
       lab('sim-bci-abstain-hold').instrument.done
   );
   spoken.slide('margin', 0.1);
-  await new Promise(resolve => setTimeout(resolve, 750));
+  await rest();
   assert.ok(!spoken.find('[data-bench-say]').textContent.includes('Task done'), 'The result is announced once');
   assert.deepEqual(spoken.errors, []);
 

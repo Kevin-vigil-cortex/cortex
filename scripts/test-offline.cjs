@@ -322,6 +322,10 @@ function worker(f) {
           pack.id + ' missing ' + file
         );
     }
+    // The iPhone app takes its files from this list as well.
+    const neuro = manifest.packs.find(pack => pack.id === 'neuro').files.map(file => file.url);
+    for (const [, picture] of fs.readFileSync('data/neuro.json', 'utf8').matchAll(/"src": "(assets\/[^"]+)"/g))
+      assert.ok(neuro.includes('/' + picture), 'The Neuroengineering download has no ' + picture);
   });
   console.log(
     `${checks} offline cache and worker protocol checks passed. Real browser lifecycle, airplane mode and device storage are pending.`
