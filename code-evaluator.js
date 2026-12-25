@@ -218,6 +218,12 @@ const NEURO_PY_PLAIN = [
     /^NameError: name '([^']+)' is not defined/,
     'Python does not know the name $1 at this point. Check the spelling, capital letters included, and give it a value on an earlier line.',
   ],
+  // rms = rms(samples): the value takes the name of the student's own function.
+  [
+    /^UnboundLocalError: .*variable '([^']+)'/,
+    'Inside this function $1 is now the name of a value, so Python cannot find your function $1. Give the value another name.',
+    (line, [, name]) => new RegExp(`^${name}\\s*=[^=].*\\b${name}\\(`).test(line),
+  ],
   [
     /^UnboundLocalError: .*variable '([^']+)'/,
     '$1 is used before it has a value. Give it one inside the function, on an earlier line, above the loop or the if.',

@@ -692,6 +692,10 @@ test('Python errors arrive as the student’s own line, the message and one plai
     report,
     "Line 2:  return cout\nNameError: name 'cout' is not defined\n\nPython does not know the name cout at this point. Check the spelling, capital letters included, and give it a value on an earlier line."
   );
+  const unbound = "UnboundLocalError: cannot access local variable 'rms' where it is not associated with a value",
+    plain = line => page.run(`neuroPythonPlain(${JSON.stringify(unbound)}, ${JSON.stringify(line)}, '')`);
+  assert.match(plain('rms = rms(samples)'), /rms is now the name of a value/);
+  assert.match(plain('total = rms + 1'), /^rms is used before it has a value/);
   const advice = item => page.run(`neuroCaseAdvice(${JSON.stringify(item)})`);
   assert.match(advice({ expected: '3', actual: 'None' }), /print only shows it/);
   assert.match(advice({ expected: 'True', actual: "'True'" }), /quotation marks/);
