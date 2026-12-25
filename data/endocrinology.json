@@ -1252,7 +1252,7 @@
     "Temp": "38.1 °C",
     "SpO2": "96% RA"
    },
-   "exam": "Ill-appearing, obese woman in significant pain. Skin shows bilateral thigh and lower-abdominal indurated, retiform purpuric plaques with central necrotic black eschar and ulceration; surrounding livedo racemosa and intense tenderness disproportionate to findings. Some lesions show purulent drainage and surrounding cellulitis. Distal pulses palpable. No digital gangrene. Functioning AV fistula in left arm with thrill. Cardiac irregularly irregular. Lungs clear. Abdomen obese, soft, with lesions on lower panniculus. No livedo on face. Mild lower-extremity edema.",
+   "exam": "Ill-appearing woman with obesity, in significant pain. Skin shows bilateral thigh and lower-abdominal indurated, retiform purpuric plaques with central necrotic black eschar and ulceration; surrounding livedo racemosa and intense tenderness disproportionate to findings. Some lesions show purulent drainage and surrounding cellulitis. Distal pulses palpable. No digital gangrene. Functioning AV fistula in left arm with thrill. Cardiac irregularly irregular. Lungs clear. Abdomen obese, soft, with lesions on lower panniculus. No livedo on face. Mild lower-extremity edema.",
    "stages": [
     {
      "type": "result",
@@ -2609,7 +2609,7 @@
     "Temp": "36.8 °C",
     "SpO2": "99% RA"
    },
-   "exam": "Centrally obese woman with rounded, plethoric facies and increased dorsocervical and supraclavicular fat pads. Skin is thin with several ecchymoses and wide violaceous abdominal striae. There is proximal muscle weakness (4/5) in the hip flexors. The thyroid is normal and there is no cervical lymphadenopathy. Cardiovascular exam reveals elevated blood pressure with a regular rhythm and no murmur. Hands show changes consistent with rheumatoid arthritis (mild ulnar deviation) without active synovitis. No visual field deficit on confrontation testing.",
+   "exam": "Woman with central obesity, rounded and plethoric facies, and increased dorsocervical and supraclavicular fat pads. Skin is thin with several ecchymoses and wide violaceous abdominal striae. There is proximal muscle weakness (4/5) in the hip flexors. The thyroid is normal and there is no cervical lymphadenopathy. Cardiovascular exam reveals elevated blood pressure with a regular rhythm and no murmur. Hands show changes consistent with rheumatoid arthritis (mild ulnar deviation) without active synovitis. No visual field deficit on confrontation testing.",
    "stages": [
     {
      "type": "question",
@@ -4585,7 +4585,7 @@
    "id": "endo-051"
   },
   {
-   "title": "Frothy urine and rising creatinine in a longtime diabetic",
+   "title": "Frothy urine and rising creatinine in a man with long-standing diabetes",
    "difficulty": "medium",
    "setting": "Outpatient clinic",
    "patient": "59-year-old man",
@@ -5058,7 +5058,7 @@
    "setting": "Outpatient clinic",
    "patient": "22-year-old woman",
    "chiefComplaint": "My blood sugar has been mildly high for years and so was my mom's and my grandmother's, but none of us feel sick.",
-   "history": "A 22-year-old woman is referred for persistently mild fasting hyperglycemia first noted on a college physical at age 18 and stable since. Fasting glucose runs 110-130 mg/dL with an A1c around 6.3-6.6%. She is asymptomatic—no polyuria, polydipsia, weight loss, or blurry vision. She is of normal weight with a BMI of 21 kg/m² and is physically active. She has never had ketoacidosis. Medications are none; she takes a daily multivitamin and has no allergies. She does not smoke or use drugs and drinks rarely. Strikingly, her mother, maternal grandmother, and a maternal aunt all carry a label of 'mild diabetes' or 'borderline sugar' diagnosed young, none obese, several managed with diet or low-dose sulfonylureas, and none requiring insulin even decades later. There is no history of obesity or acanthosis in the family. She was told she might be type 1 or type 2 but the picture never quite fit, and a prior clinician started then stopped metformin because it 'didn't seem necessary.' She has no symptoms of thyroid disease.",
+   "history": "A 22-year-old woman is referred for persistently mild fasting hyperglycemia first noted on a college physical at age 18 and stable since. Fasting glucose runs 110-130 mg/dL with an A1c around 6.3-6.6%. She is asymptomatic—no polyuria, polydipsia, weight loss, or blurry vision. She is of normal weight with a BMI of 21 kg/m² and is physically active. She has never had ketoacidosis. Medications are none; she takes a daily multivitamin and has no allergies. She does not smoke or use drugs and drinks rarely. Strikingly, her mother, maternal grandmother, and a maternal aunt all carry a label of 'mild diabetes' or 'borderline sugar' diagnosed young, none with obesity, several managed with diet or low-dose sulfonylureas, and none requiring insulin even decades later. There is no history of obesity or acanthosis in the family. She was told she might be type 1 or type 2 but the picture never quite fit, and a prior clinician started then stopped metformin because it 'didn't seem necessary.' She has no symptoms of thyroid disease.",
    "vitals": {
     "BP": "112/70 mmHg",
     "HR": "72 bpm",
@@ -8205,7 +8205,7 @@
     "Temp": "36.9 °C",
     "SpO2": "98% RA"
    },
-   "exam": "He is a centrally obese man in no distress. Waist circumference measures 112 cm. BMI is 31 kg/m². Cardiovascular exam reveals a regular rhythm with no murmurs or bruits. Lungs are clear. The abdomen is protuberant and soft with no hepatomegaly appreciated and no tenderness. There is no acanthosis nigricans on the neck. There is no peripheral edema, and distal pulses are intact. Skin shows no xanthomas or xanthelasma. Neurologic exam, including monofilament testing of the feet, is normal.",
+   "exam": "He is a man with central obesity, in no distress. Waist circumference measures 112 cm. BMI is 31 kg/m². Cardiovascular exam reveals a regular rhythm with no murmurs or bruits. Lungs are clear. The abdomen is protuberant and soft with no hepatomegaly appreciated and no tenderness. There is no acanthosis nigricans on the neck. There is no peripheral edema, and distal pulses are intact. Skin shows no xanthomas or xanthelasma. Neurologic exam, including monofilament testing of the feet, is normal.",
    "stages": [
     {
      "type": "question",
@@ -8454,7 +8454,7 @@
     "Temp": "37.8 °C",
     "SpO2": "96% RA"
    },
-   "exam": "He is an obese man in moderate distress, diaphoretic and lying still. The abdomen is distended with marked epigastric tenderness and voluntary guarding; bowel sounds are diminished. There is no rebound or rigidity. There are eruptive yellow papules over the extensor surfaces of both elbows and the buttocks. No scleral icterus is appreciated. There is no flank ecchymosis. Cardiac exam shows tachycardia with a regular rhythm. Lungs are clear. Extremities are warm with intact pulses. A drawn blood sample appears grossly milky.",
+   "exam": "He is a man with obesity, in moderate distress, diaphoretic and lying still. The abdomen is distended with marked epigastric tenderness and voluntary guarding; bowel sounds are diminished. There is no rebound or rigidity. There are eruptive yellow papules over the extensor surfaces of both elbows and the buttocks. No scleral icterus is appreciated. There is no flank ecchymosis. Cardiac exam shows tachycardia with a regular rhythm. Lungs are clear. Extremities are warm with intact pulses. A drawn blood sample appears grossly milky.",
    "stages": [
     {
      "type": "question",
@@ -8978,7 +8978,7 @@
    "id": "endo-099"
   },
   {
-   "title": "Blurry Vision in a Long-Standing Diabetic",
+   "title": "Blurry Vision in a Man With Long-Standing Diabetes",
    "difficulty": "medium",
    "setting": "outpatient clinic",
    "patient": "57-year-old man",

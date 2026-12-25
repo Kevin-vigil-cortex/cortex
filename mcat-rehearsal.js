@@ -161,7 +161,7 @@
   }
   async function load() {
     if (catalog) return catalog;
-    const response = await fetch('data/mcat-rehearsals.json?v=5');
+    const response = await fetch('data/mcat-rehearsals.json?v=6');
     if (!response.ok) throw Error('The rehearsal inventory could not load.');
     const data = await response.json();
     if (
@@ -226,7 +226,7 @@
             )
             .join('') || '<p>No saved timed runs yet.</p>'
         }</div></section>
-        <details><summary>Shorter practice and format information</summary><p>The older short sets remain separate variable-length practice. Their saved timing does not establish a continuous exam-style run.</p><button class="btn" id="rehearsal-short">Open shorter practice</button><p><a href="${esc(data.formatSource.url)}" target="_blank" rel="noopener">AAMC section format</a> · checked ${esc(data.sourceCheckedOn)}. Independent content and rights reviews remain pending for these forms.</p></details><button class="backbtn" id="rehearsal-back">Back to MCAT</button>`
+        <details><summary>Shorter practice and format information</summary><p>The older short sets remain separate variable-length practice. Their saved timing does not establish a continuous exam-style run.</p><button class="btn" id="rehearsal-short" ${previous?.queue?.length ? 'disabled' : ''}>Open shorter practice</button><p><a href="${esc(data.formatSource.url)}" target="_blank" rel="noopener">AAMC section format</a> · checked ${esc(data.sourceCheckedOn)}. Independent content and rights reviews remain pending for these forms.</p></details><button class="backbtn" id="rehearsal-back">Back to MCAT</button>`
       );
       const form = root.querySelector('#rehearsal-setup'),
         status = root.querySelector('#rehearsal-setup-status');
@@ -637,7 +637,8 @@
     }
     return home();
   }
-  window.addEventListener('pagehide', () => pause('page-closed'));
+  // A page kept in memory for Back stays on screen: hiding it pauses the run, showing it again resumes it.
+  window.addEventListener('pagehide', event => event.persisted || pause('page-closed'));
   document.addEventListener('visibilitychange', () => {
     if (!onScreen || !active() || sim.archived) return;
     if (document.hidden) pause('hidden-tab', false);

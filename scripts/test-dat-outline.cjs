@@ -147,5 +147,7 @@ test('targets name real categories, layers are ordered fractions, and the proven
   assert.ok(outline.sources.length > 0);
   for (const source of outline.sources) assert.match(source.url, /^https:/);
   assert.ok(outline.ochemGoLive.includes('April 2026'));
+  // The ADA lists the change as implemented, so the note must not call it planned or open.
+  assert.doesNotMatch(outline.ochemGoLive, /unconfirmed|not confirmed|expected|planned|proposed/i);
   assert.equal(outline.ochemPriorSpec.areas.length, 7);
 });

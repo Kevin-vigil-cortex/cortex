@@ -97,7 +97,7 @@ const MCAT_DATA = [
   ['cards', 'data/mcat-cards.json?v=2', 'flashcards'],
   ['questions', 'data/mcat-questions.json?v=5', 'question drills'],
   ['cars', 'data/mcat-cars.json?v=4', 'CARS passages'],
-  ['sci', 'data/mcat-science-passages.json?v=7', 'science passages'],
+  ['sci', 'data/mcat-science-passages.json?v=8', 'science passages'],
 ];
 function mcatDataPresent(key) {
   return key === 'outline'
@@ -1340,13 +1340,13 @@ function passageBody(title, text, table, contentNote, sources = []) {
     )}${dataTableHTML(table)}${sources.length ? `<details class="course-map"><summary>Sources and context</summary><div><p>These sources support the identified background concepts or research claims. The practice questions are authored by Cortex.</p>${sources.map(source => `<p><a href="${esc(source.url)}" target="_blank" rel="noopener">${esc(source.title)}</a>${source.note ? `<br>${esc(source.note)}` : ''}</p>`).join('')}</div></details>` : ''}</div>`;
 }
 
-/* ---------- Passage Lab (AAMC-style science passages) ---------- */
+/* ---------- Passage Lab (exam-style science passages) ---------- */
 let plab = null;
 function renderPassageHome() {
   const root = el('<div></div>');
   root.appendChild(topbar('mcat'));
   const main = el(`<main class="panel">
-    <div class="hero"><h1>Passage Lab.</h1><p class="sub">AAMC-style science passages — a study, its data, and a question set. The real test is passage-based; train that.</p></div>
+    <div class="hero"><h1>Passage Lab.</h1><p class="sub">Exam-style science passages — a study, its data, and a question set. The real test is passage-based; train that.</p></div>
     <div class="ctl"><span class="label">Section</span><div class="modes" id="psec">
       <button class="mode active" data-s="all">All</button><button class="mode" data-s="chemPhys">C/P</button><button class="mode" data-s="bioBiochem">B/B</button><button class="mode" data-s="psychSoc">P/S</button></div></div>
     <div class="ctl" style="margin-top:18px"><span class="label">Timer</span><div class="modes" id="ptime">
@@ -1541,11 +1541,12 @@ function renderLegacySimHome() {
   </main>`);
   const secs = main.querySelector('#secs');
   ['chemPhys', 'cars', 'bioBiochem', 'psychSoc'].forEach(k => {
-    const n = simPracticeItems(k).length;
+    const items = simPracticeItems(k),
+      n = items.length;
     const row = el(
       `<button class="bp-cat" ${n ? '' : 'disabled'}><span class="bp-cat-id">${SIM_SECTIONS[k].abbr}</span><span class="bp-cat-title">${esc(MCAT.outline.sections[k].name)}</span><span class="bp-cat-stat">${n} q</span></button>`
     );
-    if (n) row.addEventListener('click', () => startSim([k]));
+    if (n) row.addEventListener('click', () => startSim([k], { [k]: items }));
     secs.appendChild(row);
   });
   main.querySelector('#full').addEventListener('click', () => startSim(['chemPhys', 'cars', 'bioBiochem', 'psychSoc']));
@@ -1601,13 +1602,14 @@ function simPracticeItems(key) {
   }
   return chosen.concat(pool.filter(it => !it.passageId).slice(0, key === 'cars' ? 0 : 15));
 }
-function startSim(sectionKeys) {
+// `drawn` holds the random sets the section list has already counted, so the section opens with that count.
+function startSim(sectionKeys, drawn = {}) {
   const saved = loadResume('sim');
   if (saved?.queue?.length) {
     RESUME_SPECS.find(s => s.key === 'sim').resume(saved);
     return;
   }
-  const queue = sectionKeys.map(k => ({ key: k, items: simPracticeItems(k) })).filter(s => s.items.length);
+  const queue = sectionKeys.map(k => ({ key: k, items: drawn[k] || simPracticeItems(k) })).filter(s => s.items.length);
   if (!queue.length) return renderSimHome();
   sim = { queue, attemptId: studyAttemptId(), si: 0, idx: 0, answers: {}, flags: {}, deadline: 0, results: [] };
   beginSection();

@@ -2746,7 +2746,7 @@
       "Indwelling urethral catheter"
      ],
      "answer": 1,
-     "explanation": "First-line management of SUI is conservative: supervised pelvic floor muscle training (Kegel exercises), weight loss in overweight/obese patients (this patient's BMI is 31), and treating contributing factors such as chronic cough. These measures meaningfully reduce leakage and carry minimal risk. A midurethral sling is highly effective but is reserved for patients who fail or decline conservative therapy. Oxybutynin is an antimuscarinic for urge incontinence and does not treat sphincteric stress leakage. An indwelling catheter is inappropriate and harmful for SUI. Weight loss alone can substantially improve continence in obese women."
+     "explanation": "First-line management of SUI is conservative: supervised pelvic floor muscle training (Kegel exercises), weight loss in patients with overweight or obesity (this patient's BMI is 31), and treating contributing factors such as chronic cough. These measures meaningfully reduce leakage and carry minimal risk. A midurethral sling is highly effective but is reserved for patients who fail or decline conservative therapy. Oxybutynin is an antimuscarinic for urge incontinence and does not treat sphincteric stress leakage. An indwelling catheter is inappropriate and harmful for SUI. Weight loss alone can substantially improve continence in women with obesity."
     },
     {
      "type": "question",
@@ -4131,11 +4131,11 @@
    "id": "ur-048"
   },
   {
-   "title": "Critically Ill Diabetic With Fever and Flank Pain",
+   "title": "Critically Ill Woman With Diabetes, Fever, and Flank Pain",
    "difficulty": "hard",
    "setting": "ICU",
    "patient": "61-year-old woman",
-   "chiefComplaint": "High fever, severe right flank pain, and confusion in a poorly controlled diabetic.",
+   "chiefComplaint": "High fever, severe right flank pain, and confusion in a woman with poorly controlled diabetes.",
    "history": "A 61-year-old woman with poorly controlled type 2 diabetes presents with three days of high fever, rigors, severe right flank pain, nausea, vomiting, and progressive confusion. She has had dysuria and decreased urine output. She was started on oral antibiotics two days ago for a presumed urinary tract infection without improvement and has deteriorated. PMH includes type 2 diabetes (HbA1c 12.0%), chronic kidney disease stage 3, and hypertension; medications include insulin (poorly adherent), metformin, and lisinopril; no allergies. She lives with her daughter, does not smoke, and rarely drinks alcohol. Family history is notable for diabetes. Review of systems is positive for fatigue, anorexia, and lightheadedness. On arrival she is hypotensive and tachycardic and is transferred to the ICU. She has no history of nephrolithiasis or urinary instrumentation. Her daughter reports she has been increasingly drowsy and 'not herself' over the past day, with poor oral intake and only small amounts of dark urine.",
    "vitals": {
     "BP": "92/56 mmHg",
@@ -5983,7 +5983,7 @@
     "Temp": "36.8 °C",
     "SpO2": "98% RA"
    },
-   "exam": "Well-appearing, centrally obese man in no distress. No temporal or visual field deficits on confrontation. No gynecomastia and no galactorrhea on chest exam. Thyroid normal. Cardiopulmonary exam unremarkable. Abdomen soft with central adiposity. Genital exam: normal phallus, both testes descended and soft, estimated volume approximately 18 mL bilaterally, no masses or varicocele. Reduced body hair distribution. Neurologic exam intact with normal reflexes and sensation. No peripheral edema.",
+   "exam": "Well-appearing man with central obesity, in no distress. No temporal or visual field deficits on confrontation. No gynecomastia and no galactorrhea on chest exam. Thyroid normal. Cardiopulmonary exam unremarkable. Abdomen soft with central adiposity. Genital exam: normal phallus, both testes descended and soft, estimated volume approximately 18 mL bilaterally, no masses or varicocele. Reduced body hair distribution. Neurologic exam intact with normal reflexes and sensation. No peripheral edema.",
    "stages": [
     {
      "type": "question",
@@ -6014,7 +6014,7 @@
       "Normal aging with no hypogonadism"
      ],
      "answer": 1,
-     "explanation": "Low testosterone with gonadotropins that are low or inappropriately normal indicates secondary (hypogonadotropic) hypogonadism, where the pituitary-hypothalamic axis fails to up-regulate LH/FSH in response to low testosterone. In an obese diabetic man with obstructive sleep apnea, functional secondary hypogonadism is common and partly reversible with weight loss and OSA treatment. Primary hypogonadism would show elevated LH and FSH because the testes fail and feedback inhibition is lost. Androgen insensitivity presents with abnormal sexual development and high testosterone, not this picture. 'Normal aging' is incorrect because he has confirmed low levels plus symptoms; while levels decline with age, a confirmed low value with symptoms warrants the diagnosis and a search for reversible causes."
+     "explanation": "Low testosterone with gonadotropins that are low or inappropriately normal indicates secondary (hypogonadotropic) hypogonadism, where the pituitary-hypothalamic axis fails to up-regulate LH/FSH in response to low testosterone. In a man with obesity, diabetes, and obstructive sleep apnea, functional secondary hypogonadism is common and partly reversible with weight loss and OSA treatment. Primary hypogonadism would show elevated LH and FSH because the testes fail and feedback inhibition is lost. Androgen insensitivity presents with abnormal sexual development and high testosterone, not this picture. 'Normal aging' is incorrect because he has confirmed low levels plus symptoms; while levels decline with age, a confirmed low value with symptoms warrants the diagnosis and a search for reversible causes."
     },
     {
      "type": "question",

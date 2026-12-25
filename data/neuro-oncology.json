@@ -374,7 +374,7 @@
       "Idiopathic intracranial hypertension"
      ],
      "answer": 1,
-     "explanation": "Multiple, non-contiguous cranial neuropathies (bilateral CN VI palsies, trigeminal sensory loss), meningismus, headache, and signs of raised ICP in a patient with metastatic cancer are classic for leptomeningeal carcinomatosis, in which tumor cells seed the subarachnoid space and coat cranial nerves and the meninges. HER2-positive breast cancer is a well-recognized cause. A single parenchymal metastasis produces focal, localizing deficits, not scattered multilevel cranial neuropathies. Bacterial meningitis usually presents acutely with fever and toxicity, absent here. Idiopathic intracranial hypertension occurs typically in young obese women without multifocal cranial neuropathies or a cancer context."
+     "explanation": "Multiple, non-contiguous cranial neuropathies (bilateral CN VI palsies, trigeminal sensory loss), meningismus, headache, and signs of raised ICP in a patient with metastatic cancer are classic for leptomeningeal carcinomatosis, in which tumor cells seed the subarachnoid space and coat cranial nerves and the meninges. HER2-positive breast cancer is a well-recognized cause. A single parenchymal metastasis produces focal, localizing deficits, not scattered multilevel cranial neuropathies. Bacterial meningitis usually presents acutely with fever and toxicity, absent here. Idiopathic intracranial hypertension occurs typically in young women with obesity, without multifocal cranial neuropathies or a cancer context."
     },
     {
      "type": "result",
@@ -4688,7 +4688,7 @@
       "Cerebral venous sinus thrombosis"
      ],
      "answer": 1,
-     "explanation": "A pineal/tectal-region mass compresses the cerebral aqueduct of Sylvius, blocking CSF flow from the third to the fourth ventricle and producing noncommunicating (obstructive) hydrocephalus—hence morning headaches, vomiting, papilledema, and the Cushing response (bradycardia/hypertension). Communicating hydrocephalus (choice 0) results from impaired CSF absorption (e.g., after hemorrhage/meningitis) without a focal obstructing mass. Idiopathic intracranial hypertension (choice 2) occurs typically in obese women without a mass or focal midbrain signs. Venous sinus thrombosis (choice 3) raises ICP but would not selectively cause Parinaud syndrome and aqueductal obstruction."
+     "explanation": "A pineal/tectal-region mass compresses the cerebral aqueduct of Sylvius, blocking CSF flow from the third to the fourth ventricle and producing noncommunicating (obstructive) hydrocephalus—hence morning headaches, vomiting, papilledema, and the Cushing response (bradycardia/hypertension). Communicating hydrocephalus (choice 0) results from impaired CSF absorption (e.g., after hemorrhage/meningitis) without a focal obstructing mass. Idiopathic intracranial hypertension (choice 2) occurs typically in women with obesity, without a mass or focal midbrain signs. Venous sinus thrombosis (choice 3) raises ICP but would not selectively cause Parinaud syndrome and aqueductal obstruction."
     },
     {
      "type": "result",
@@ -8160,7 +8160,7 @@
       "Idiopathic intracranial hypertension"
      ],
      "answer": 1,
-     "explanation": "Positive CSF cytology showing malignant adenocarcinoma cells, with diffuse leptomeningeal/cranial-nerve enhancement, elevated CSF protein, low glucose (consumed by tumor), lymphocytic pleocytosis, and high opening pressure, confirms carcinomatous (neoplastic) meningitis; impaired CSF resorption from leptomeningeal infiltration causes communicating hydrocephalus. Bacterial meningitis usually shows neutrophilic pleocytosis, very high protein, fever/neck stiffness, and positive Gram stain/culture—not malignant cytology. Normal pressure hydrocephalus presents with the classic triad at normal opening pressure without malignant cells or leptomeningeal enhancement. Idiopathic intracranial hypertension causes raised pressure but with normal CSF constituents, normal imaging (no leptomeningeal enhancement), and typically occurs in young obese women. The malignant cytology is diagnostic.",
+     "explanation": "Positive CSF cytology showing malignant adenocarcinoma cells, with diffuse leptomeningeal/cranial-nerve enhancement, elevated CSF protein, low glucose (consumed by tumor), lymphocytic pleocytosis, and high opening pressure, confirms carcinomatous (neoplastic) meningitis; impaired CSF resorption from leptomeningeal infiltration causes communicating hydrocephalus. Bacterial meningitis usually shows neutrophilic pleocytosis, very high protein, fever/neck stiffness, and positive Gram stain/culture—not malignant cytology. Normal pressure hydrocephalus presents with the classic triad at normal opening pressure without malignant cells or leptomeningeal enhancement. Idiopathic intracranial hypertension causes raised pressure but with normal CSF constituents, normal imaging (no leptomeningeal enhancement), and typically occurs in young women with obesity. The malignant cytology is diagnostic.",
      "type_note": ""
     },
     {

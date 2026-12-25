@@ -1421,7 +1421,7 @@
             "Send a urinalysis and discharge with oral antibiotics"
           ],
           "answer": 0,
-          "explanation": "In suspected infective endocarditis, drawing at least three sets of blood cultures from separate venipuncture sites before antibiotics maximizes the yield for the causative organism—a major Duke criterion—and guides targeted therapy. A single culture before antibiotics reduces sensitivity and the ability to demonstrate persistent bacteremia. Starting with TEE is valuable for vegetations but should not delay the culture draw, and TTE is typically obtained first; cultures take priority before antibiotics. Discharging on oral antibiotics with only a urinalysis is dangerous and inappropriate for a febrile IV drug user with a new murmur and embolic stigmata. Cultures first, then prompt empiric therapy."
+          "explanation": "In suspected infective endocarditis, drawing at least three sets of blood cultures from separate venipuncture sites before antibiotics maximizes the yield for the causative organism—a major Duke criterion—and guides targeted therapy. A single culture before antibiotics reduces sensitivity and the ability to demonstrate persistent bacteremia. Starting with TEE is valuable for vegetations but should not delay the culture draw, and TTE is typically obtained first; cultures take priority before antibiotics. Discharging on oral antibiotics with only a urinalysis is dangerous and inappropriate for a febrile patient who injects drugs and has a new murmur and embolic stigmata. Cultures first, then prompt empiric therapy."
         },
         {
           "type": "result",
@@ -1444,7 +1444,7 @@
         {
           "type": "question",
           "label": "MANAGEMENT",
-          "question": "Pending sensitivities, what is the most appropriate empiric antibiotic therapy for this IV drug user with suspected staphylococcal endocarditis?",
+          "question": "Pending sensitivities, what is the most appropriate empiric antibiotic therapy for this patient who injects drugs and has suspected staphylococcal endocarditis?",
           "options": [
             "Oral amoxicillin",
             "Vancomycin (empiric MRSA coverage)",
@@ -1452,7 +1452,7 @@
             "Azithromycin"
           ],
           "answer": 1,
-          "explanation": "In an IV drug user with suspected endocarditis, empiric coverage must include MRSA, so vancomycin is the appropriate empiric choice while awaiting susceptibilities; therapy is later tailored (e.g., to nafcillin/cefazolin if methicillin-susceptible). Oral amoxicillin is inadequate for serious staphylococcal bacteremia and the wrong route for endocarditis. Ceftriaxone monotherapy does not reliably cover MRSA and is insufficient as sole empiric therapy here. Azithromycin is a macrolide with no role in treating staphylococcal endocarditis. Endocarditis requires prolonged IV bactericidal therapy (typically several weeks) guided by organism and valve involvement."
+          "explanation": "In a patient who injects drugs and has suspected endocarditis, empiric coverage must include MRSA, so vancomycin is the appropriate empiric choice while awaiting susceptibilities; therapy is later tailored (e.g., to nafcillin/cefazolin if methicillin-susceptible). Oral amoxicillin is inadequate for serious staphylococcal bacteremia and the wrong route for endocarditis. Ceftriaxone monotherapy does not reliably cover MRSA and is insufficient as sole empiric therapy here. Azithromycin is a macrolide with no role in treating staphylococcal endocarditis. Endocarditis requires prolonged IV bactericidal therapy (typically several weeks) guided by organism and valve involvement."
         },
         {
           "type": "question",
@@ -1481,11 +1481,11 @@
           "explanation": "Indications for early surgery in IE include heart failure from severe valvular dysfunction, uncontrolled infection (persistent bacteremia or abscess despite appropriate antibiotics), and prevention of embolism with large (>10 mm) mobile vegetations or recurrent emboli—exactly the high-risk features in that option. Isolated splinter hemorrhages are a peripheral stigma but not a surgical indication. A single positive culture is a diagnostic data point, not an operative trigger. Defervescence within 48 hours actually indicates a favorable response to medical therapy, arguing against urgent surgery. Surgical timing is individualized with a multidisciplinary endocarditis team."
         }
       ],
-      "diagnosis": "Infective endocarditis (tricuspid valve, MRSA) in an IV drug user",
+      "diagnosis": "Infective endocarditis (tricuspid valve, MRSA) in a patient who injects drugs",
       "pearls": [
         "Draw at least three sets of blood cultures from separate sites before antibiotics in suspected endocarditis—it is a major Duke criterion.",
-        "Right-sided (tricuspid) endocarditis in IV drug users classically causes septic pulmonary emboli with cavitary lung nodules.",
-        "Empirically cover MRSA with vancomycin in IV drug users, then narrow based on susceptibilities; treatment is prolonged IV therapy.",
+        "Right-sided (tricuspid) endocarditis in people who inject drugs classically causes septic pulmonary emboli with cavitary lung nodules.",
+        "Empirically cover MRSA with vancomycin in people who inject drugs, then narrow based on susceptibilities; treatment is prolonged IV therapy.",
         "Surgical indications include heart failure from valve destruction, uncontrolled infection, and recurrent emboli with large mobile vegetations."
       ],
       "id": "em-017"
@@ -3284,7 +3284,7 @@
       "id": "em-037"
     },
     {
-      "title": "Worsening Back Pain and Leg Weakness in an IV Drug User",
+      "title": "Worsening Back Pain and Leg Weakness in a Patient Who Injects Drugs",
       "difficulty": "hard",
       "setting": "ED",
       "patient": "56-year-old man",
@@ -3310,7 +3310,7 @@
             "Diabetic peripheral neuropathy"
           ],
           "answer": 1,
-          "explanation": "The triad of back pain, fever, and progressive neurologic deficit in an IV drug user with risk factors (diabetes, prior bacteremia/endocarditis, recent abscess) is classic for spinal epidural abscess, often with adjacent vertebral osteomyelitis/discitis. The point tenderness, sensory level, upper motor neuron signs, and bladder dysfunction reflect cord compression. That option (mechanical strain) does not cause fever, neurologic deficits, or night pain. Another option (disc herniation) can cause radiculopathy but not fever and systemic illness, and rarely a thoracic sensory level with this infectious context. A third option (diabetic neuropathy) is chronic, distal, and does not cause fever, focal spinal tenderness, or acute weakness. The infectious risk factors plus the neurologic emergency point to epidural abscess."
+          "explanation": "The triad of back pain, fever, and progressive neurologic deficit in a patient who injects drugs and has risk factors (diabetes, prior bacteremia/endocarditis, recent abscess) is classic for spinal epidural abscess, often with adjacent vertebral osteomyelitis/discitis. The point tenderness, sensory level, upper motor neuron signs, and bladder dysfunction reflect cord compression. That option (mechanical strain) does not cause fever, neurologic deficits, or night pain. Another option (disc herniation) can cause radiculopathy but not fever and systemic illness, and rarely a thoracic sensory level with this infectious context. A third option (diabetic neuropathy) is chronic, distal, and does not cause fever, focal spinal tenderness, or acute weakness. The infectious risk factors plus the neurologic emergency point to epidural abscess."
         },
         {
           "type": "question",
@@ -3354,7 +3354,7 @@
             "Topical antibiotics to the forearm abscess only"
           ],
           "answer": 1,
-          "explanation": "Empiric coverage for spinal epidural abscess must include MRSA (Staphylococcus aureus is the most common pathogen, especially in IV drug users) and gram-negative organisms, so vancomycin plus an antipseudomonal/broad gram-negative agent such as cefepime (or ceftriaxone depending on risk) is appropriate. Cultures, ideally blood cultures drawn before antibiotics and intraoperative samples, refine therapy. That option (oral amoxicillin) is grossly inadequate for a deep MRSA-prone infection. Another option (azithromycin) does not cover the relevant pathogens for this serious infection. A third option (topical antibiotics) treats only the superficial abscess and ignores the life-threatening spinal infection. Broad IV coverage targeting MRSA and gram-negatives is the standard empiric choice pending culture results."
+          "explanation": "Empiric coverage for spinal epidural abscess must include MRSA (Staphylococcus aureus is the most common pathogen, especially in people who inject drugs) and gram-negative organisms, so vancomycin plus an antipseudomonal/broad gram-negative agent such as cefepime (or ceftriaxone depending on risk) is appropriate. Cultures, ideally blood cultures drawn before antibiotics and intraoperative samples, refine therapy. That option (oral amoxicillin) is grossly inadequate for a deep MRSA-prone infection. Another option (azithromycin) does not cover the relevant pathogens for this serious infection. A third option (topical antibiotics) treats only the superficial abscess and ignores the life-threatening spinal infection. Broad IV coverage targeting MRSA and gram-negatives is the standard empiric choice pending culture results."
         },
         {
           "type": "question",
@@ -3372,7 +3372,7 @@
       ],
       "diagnosis": "Spinal epidural abscess with vertebral osteomyelitis",
       "pearls": [
-        "Back pain + fever + neurologic deficit in an IV drug user is a spinal epidural abscess until proven otherwise.",
+        "Back pain + fever + neurologic deficit in a patient who injects drugs is a spinal epidural abscess until proven otherwise.",
         "Urgent contrast-enhanced MRI is the test of choice; avoid lumbar puncture, which can seed infection.",
         "Cord compression with progressive deficits needs emergent surgical decompression plus IV antibiotics covering MRSA and gram-negatives.",
         "Neurologic outcome depends heavily on the deficit severity and duration before decompression—diagnose and operate fast."

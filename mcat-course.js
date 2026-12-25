@@ -542,7 +542,7 @@ function courseLearningRecord(body, u, r) {
       : ''
   }
   <h3>Apply this in practice</h3>${loadResume('flash') || loadResume(u.section === 'cars' ? 'cars' : 'plab') ? '<p>A saved card or passage session will resume first. Related practice stays available here.</p>' : ''}<p>${mapped.length} related practice answers saved, including ${missed.length} misses. Repeated attempts may be included.</p><div class="course-related-actions">${cards.length ? `<button class="btn" id="course-cards">Review ${cards.length} related cards</button>` : ''}${passages.map(p => `<button class="btn" data-course-passage="${p.id}">${esc(p.title)} →</button>`).join('')}${u.repairs.map(id => `<button class="btn" data-course-repair="${id}">Short concept repair →</button>`).join('')}</div>
-  ${r.lab.prediction ? `<details class="course-map"><summary>Your prediction & explanation</summary><div class="course-saved-answer"><h3>Prediction</h3><p>${esc(r.lab.prediction)}</p><h3>Explanation</h3><p>${esc(r.lab.reflection || 'No explanation saved yet.')}</p></div></details>` : ''}<div class="course-actions"><button class="btn" id="course-focus">Make this my focus</button></div></section>`;
+  ${r.lab.prediction ? `<details class="course-map"><summary>Your prediction & explanation</summary><div class="course-saved-answer"><h3>Prediction</h3><p>${esc(r.lab.prediction)}</p><h3>Explanation</h3><p>${esc(r.lab.reflection || 'No explanation saved yet.')}</p></div></details>` : ''}<div class="course-actions"><button class="btn" id="course-focus">${courseState.preferredUnit === u.id ? 'This is my focus' : 'Make this my focus'}</button></div></section>`;
   body.querySelectorAll('[data-course-saved-help]').forEach(
     button =>
       (button.onclick = () => {
@@ -559,10 +559,9 @@ function courseLearningRecord(body, u, r) {
     renderCourseUnit(u.id, 'delayed');
   });
   body.querySelector('#course-today').onclick = () => courseGo('today');
-  body.querySelector('#course-focus').onclick = () => {
+  body.querySelector('#course-focus').onclick = event => {
     courseState.preferredUnit = u.id;
-    saveCourse();
-    renderCourseUnit(u.id, r.completedAt ? 'learn' : r.stage);
+    if (saveCourse()) event.currentTarget.textContent = 'This is my focus';
   };
   body.querySelector('#course-cards')?.addEventListener('click', () => {
     const saved = loadResume('flash');

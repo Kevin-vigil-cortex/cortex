@@ -588,7 +588,7 @@
     {
       "id": "rehearsal-biobiochem-a",
       "title": "Biology and biochemistry A",
-      "revision": 2,
+      "revision": 3,
       "section": "bioBiochem",
       "minutes": 95,
       "status": "draft",
@@ -716,7 +716,7 @@
         "bb-biochem-r2-17",
         "bb-bio-11"
       ],
-      "contentSha256": "c211c386b39e904aaa64797c0e77778aad6fc16878b7bfe13effff1ca6eafdd9"
+      "contentSha256": "bc6b0b4fbc2d770d1ba872ea5e966055087cbcbbd5d08aa0ffd76032138db1e5"
     },
     {
       "id": "rehearsal-psychsoc-a",

@@ -4107,7 +4107,7 @@
    "id": "pn-046"
   },
   {
-   "title": "An Obese Teen With Headaches and Transient Visual Blurring",
+   "title": "A Teen With Obesity, Headaches, and Transient Visual Blurring",
    "difficulty": "easy",
    "setting": "Outpatient clinic",
    "patient": "16-year-old girl",
@@ -4120,7 +4120,7 @@
     "Temp": "36.9 °C",
     "SpO2": "100% RA"
    },
-   "exam": "Alert, obese adolescent in mild discomfort. Fundoscopy reveals bilateral optic disc edema (papilledema) with blurred disc margins and obscured vessels. Visual acuity is preserved at 20/25 bilaterally, but visual fields show enlarged blind spots. There is a left abducens (sixth nerve) palsy with incomplete left lateral gaze and horizontal diplopia. Pupils are equal and reactive without an afferent pupillary defect. Remaining cranial nerves intact. Motor strength 5/5, normal tone and reflexes, sensation intact. Coordination and gait are normal. No meningismus, no focal weakness, no rash. The rest of the neurologic and general examination is otherwise unremarkable.",
+   "exam": "Alert adolescent with obesity, in mild discomfort. Fundoscopy reveals bilateral optic disc edema (papilledema) with blurred disc margins and obscured vessels. Visual acuity is preserved at 20/25 bilaterally, but visual fields show enlarged blind spots. There is a left abducens (sixth nerve) palsy with incomplete left lateral gaze and horizontal diplopia. Pupils are equal and reactive without an afferent pupillary defect. Remaining cranial nerves intact. Motor strength 5/5, normal tone and reflexes, sensation intact. Coordination and gait are normal. No meningismus, no focal weakness, no rash. The rest of the neurologic and general examination is otherwise unremarkable.",
    "stages": [
     {
      "type": "question",
@@ -4182,7 +4182,7 @@
    ],
    "diagnosis": "Idiopathic intracranial hypertension (pseudotumor cerebri)",
    "pearls": [
-    "Suspect IIH in an obese adolescent with headache, papilledema, pulsatile tinnitus, transient visual obscurations, and a sixth nerve palsy (a false-localizing sign).",
+    "Suspect IIH in an adolescent with obesity, headache, papilledema, pulsatile tinnitus, transient visual obscurations, and a sixth nerve palsy (a false-localizing sign).",
     "Always image (MRI + MRV) before lumbar puncture to exclude a mass and venous sinus thrombosis.",
     "Diagnosis: elevated opening pressure with normal CSF and normal neuroimaging (modified Dandy criteria).",
     "Treat with acetazolamide, weight loss, and stopping triggers (vitamin A derivatives, tetracyclines); the feared complication is permanent vision loss."

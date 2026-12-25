@@ -185,8 +185,8 @@
     },
     {
       "id": "rehearsal-biobiochem-a",
-      "revision": 2,
-      "sha256": "c211c386b39e904aaa64797c0e77778aad6fc16878b7bfe13effff1ca6eafdd9"
+      "revision": 3,
+      "sha256": "bc6b0b4fbc2d770d1ba872ea5e966055087cbcbbd5d08aa0ffd76032138db1e5"
     },
     {
       "id": "rehearsal-psychsoc-a",
@@ -202,8 +202,16 @@
       "revision": 1,
       "sha256": "083d40788aa7dd4c9f1a80eee8eeae3d4d604662bdabdaba584581140379e5f2"
     },
-    "revision": 2,
-    "contentSha256": "c211c386b39e904aaa64797c0e77778aad6fc16878b7bfe13effff1ca6eafdd9",
+    "revision": 3,
+    "contentSha256": "bc6b0b4fbc2d770d1ba872ea5e966055087cbcbbd5d08aa0ffd76032138db1e5",
+    "copyRevision": {
+      "previous": {
+        "revision": 2,
+        "sha256": "c211c386b39e904aaa64797c0e77778aad6fc16878b7bfe13effff1ca6eafdd9"
+      },
+      "current": 3,
+      "note": "Updated the address of the American Statistical Association statement, which had moved. No passage, question, answer or explanation changed."
+    },
     "independentReview": "pending",
     "rightsReview": "pending",
     "changes": [
@@ -390,7 +398,7 @@
     "sources": [
       "https://openstax.org/books/biology-2e/pages/19-1-population-evolution",
       "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-8-endocrine-regulation-of-kidney-function",
-      "https://www.amstat.org/asa/files/pdfs/p-valuestatement.pdf",
+      "https://www.amstat.org/docs/default-source/amstat-documents/p-valuestatement.pdf",
       "https://doi.org/10.1038/s41467-022-33421-7",
       "https://pmc.ncbi.nlm.nih.gov/articles/PMC2562071/",
       "https://www.endocrine.org/-/media/endocrine/files/cpg/cpg_patient_guide_understanding_primary_aldosteronism.pdf"

@@ -453,6 +453,14 @@ function resetPomoState() {
   pomoSave();
   pomoSync();
 }
+// Back can return to this page as it was left, while a later page changed the timer or the study list.
+window.addEventListener('pageshow', event => {
+  if (!event.persisted) return;
+  pomo = Object.assign({}, POMO_DEFAULTS, loadJSON('cs-pomo', null));
+  pomoRenderList();
+  pomoEnsureTick();
+  pomoStopTickIfIdle();
+});
 window.renderPomodoro = renderPomodoro;
 window.pomoSync = pomoSync;
 window.resetPomoState = resetPomoState;

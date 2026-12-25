@@ -6,7 +6,8 @@ window.AcademyStorage = (() => {
     if (preparedURL) URL.revokeObjectURL(preparedURL);
     preparedURL = null;
   }
-  window.addEventListener('pagehide', clearPrepared);
+  // A page kept in memory for Back still offers its download.
+  window.addEventListener('pagehide', event => event.persisted || clearPrepared());
   function render() {
     clearPrepared();
     const current = ++generation,

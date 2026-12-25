@@ -3181,7 +3181,7 @@
       "Malignant hypertension"
      ],
      "answer": 2,
-     "explanation": "An obese young woman with headache, transient visual obscurations, pulsatile tinnitus, a CN VI palsy, papilledema, elevated CSF opening pressure, normal CSF composition, and normal neuroimaging (aside from signs of raised pressure) meets the criteria for idiopathic intracranial hypertension. Venous sinus thrombosis was excluded by patent sinuses on MR venography. A brain tumor is excluded by the absence of a mass on MRI. Malignant hypertension would feature severely elevated blood pressure and end-organ damage; her blood pressure is normal. The combination of raised pressure with normal CSF and no structural cause defines IIH."
+     "explanation": "A young woman with obesity, headache, transient visual obscurations, pulsatile tinnitus, a CN VI palsy, papilledema, elevated CSF opening pressure, normal CSF composition, and normal neuroimaging (aside from signs of raised pressure) meets the criteria for idiopathic intracranial hypertension. Venous sinus thrombosis was excluded by patent sinuses on MR venography. A brain tumor is excluded by the absence of a mass on MRI. Malignant hypertension would feature severely elevated blood pressure and end-organ damage; her blood pressure is normal. The combination of raised pressure with normal CSF and no structural cause defines IIH."
     },
     {
      "type": "question",
@@ -3212,7 +3212,7 @@
    ],
    "diagnosis": "Idiopathic intracranial hypertension (pseudotumor cerebri)",
    "pearls": [
-    "Suspect IIH in obese young women with headache, transient visual obscurations, pulsatile tinnitus, and papilledema.",
+    "Suspect IIH in young women with obesity, headache, transient visual obscurations, pulsatile tinnitus, and papilledema.",
     "Always obtain neuroimaging (with MR venography) before LP to exclude a mass and venous sinus thrombosis.",
     "Diagnosis requires elevated CSF opening pressure with normal CSF composition and no structural cause.",
     "Treat with weight loss and acetazolamide, stop offending drugs (vitamin A/tetracyclines), and monitor fields to prevent blindness."
@@ -3677,7 +3677,7 @@
     "Temp": "36.8 °C",
     "SpO2": "97% RA"
    },
-   "exam": "Alert, obese man in no acute distress. Visual acuity is 20/20 in each eye. There is an esotropia in primary gaze that increases on attempted left gaze, with limited abduction of the left eye; the right eye abducts fully. The deviation is greater at distance than at near. Pupils are equal, round, and reactive with no afferent defect. Color vision is normal. Dilated fundus exam reveals bilateral optic disc edema with blurred disc margins and absent spontaneous venous pulsations; the maculae and periphery are normal. Facial sensation and strength are intact, and the remainder of the cranial nerve exam is normal. Motor, sensory, coordination, and gait examinations are unremarkable. There is no proptosis or lid retraction.",
+   "exam": "Alert man with obesity, in no acute distress. Visual acuity is 20/20 in each eye. There is an esotropia in primary gaze that increases on attempted left gaze, with limited abduction of the left eye; the right eye abducts fully. The deviation is greater at distance than at near. Pupils are equal, round, and reactive with no afferent defect. Color vision is normal. Dilated fundus exam reveals bilateral optic disc edema with blurred disc margins and absent spontaneous venous pulsations; the maculae and periphery are normal. Facial sensation and strength are intact, and the remainder of the cranial nerve exam is normal. Motor, sensory, coordination, and gait examinations are unremarkable. There is no proptosis or lid retraction.",
    "stages": [
     {
      "type": "question",
@@ -5180,7 +5180,7 @@
    "id": "oph-060"
   },
   {
-   "title": "Gradual Blurry Central Vision in a Diabetic",
+   "title": "Gradual Blurry Central Vision in a Woman With Diabetes",
    "difficulty": "medium",
    "setting": "clinic",
    "patient": "58-year-old woman",
@@ -8510,7 +8510,7 @@
       "Thyroid eye disease"
      ],
      "answer": 1,
-     "explanation": "A young woman with an INO plus a history of episodes separated in time and space (prior optic neuritis causing the left disc pallor and afferent defect, and a prior sensory episode) and worsening with heat (Uhthoff phenomenon) is the classic picture of multiple sclerosis; bilateral or unilateral INO in a young patient is highly suggestive of demyelination. Brainstem stroke causes INO in older patients with vascular risk factors and an abrupt, isolated event. Myasthenia can mimic INO ('pseudo-INO') but is fatigable, pupil-sparing, and lacks central signs like the afferent defect and dysmetria. Wernicke causes ophthalmoplegia with confusion and ataxia in malnourished/alcoholic patients. Thyroid eye disease causes restrictive motility with proptosis, not an MLF syndrome."
+     "explanation": "A young woman with an INO plus a history of episodes separated in time and space (prior optic neuritis causing the left disc pallor and afferent defect, and a prior sensory episode) and worsening with heat (Uhthoff phenomenon) is the classic picture of multiple sclerosis; bilateral or unilateral INO in a young patient is highly suggestive of demyelination. Brainstem stroke causes INO in older patients with vascular risk factors and an abrupt, isolated event. Myasthenia can mimic INO ('pseudo-INO') but is fatigable, pupil-sparing, and lacks central signs like the afferent defect and dysmetria. Wernicke causes ophthalmoplegia with confusion and ataxia in patients with malnutrition or alcohol use disorder. Thyroid eye disease causes restrictive motility with proptosis, not an MLF syndrome."
     },
     {
      "type": "result",

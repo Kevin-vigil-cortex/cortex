@@ -4248,12 +4248,12 @@
     "Temp": "36.9 °C",
     "SpO2": "99% RA"
    },
-   "exam": "Obese adolescent (BMI in the 97th percentile) in mild discomfort, walking with an antalgic, out-toed gait favoring the left leg. The left lower extremity is held in slight external rotation. On examination of the left hip, there is decreased internal rotation and, characteristically, the hip moves into obligatory external rotation and abduction as it is passively flexed. There is mild tenderness in the groin but the knee examination is entirely normal despite the reported knee pain. There is no warmth, erythema, effusion, or skin change over the hip or knee. Distal pulses and neurologic examination of the lower extremity are intact. There is no leg-length discrepancy at rest other than apparent shortening with positioning, and the contralateral hip is normal.",
+   "exam": "Adolescent with obesity (BMI in the 97th percentile), in mild discomfort, walking with an antalgic, out-toed gait favoring the left leg. The left lower extremity is held in slight external rotation. On examination of the left hip, there is decreased internal rotation and, characteristically, the hip moves into obligatory external rotation and abduction as it is passively flexed. There is mild tenderness in the groin but the knee examination is entirely normal despite the reported knee pain. There is no warmth, erythema, effusion, or skin change over the hip or knee. Distal pulses and neurologic examination of the lower extremity are intact. There is no leg-length discrepancy at rest other than apparent shortening with positioning, and the contralateral hip is normal.",
    "stages": [
     {
      "type": "question",
      "label": "INITIAL APPROACH",
-     "question": "An obese adolescent with weeks of hip and knee pain, a limp, and out-toeing should first undergo which evaluation?",
+     "question": "An adolescent with obesity and weeks of hip and knee pain, a limp, and out-toeing should first undergo which evaluation?",
      "options": [
       "MRI of the knee",
       "Plain radiographs of both hips, including anteroposterior and frog-leg lateral views",
@@ -4314,7 +4314,7 @@
    ],
    "diagnosis": "Slipped capital femoral epiphysis (left, stable)",
    "pearls": [
-    "Suspect SCFE in an obese adolescent with hip or referred knee pain, a limp, out-toeing, and loss of hip internal rotation.",
+    "Suspect SCFE in an adolescent with obesity and hip or referred knee pain, a limp, out-toeing, and loss of hip internal rotation.",
     "Order bilateral AP and frog-leg lateral hip radiographs; a positive Klein line (Trethowan sign) confirms the slip.",
     "Make the patient non-weight-bearing and obtain urgent orthopedic consult for in situ screw fixation; avoid forced reduction.",
     "Avascular necrosis of the femoral head is the most feared complication, especially with unstable slips or manipulation."

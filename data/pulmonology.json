@@ -597,7 +597,7 @@
     "Temp": "36.8 °C",
     "SpO2": "95% RA"
    },
-   "exam": "The patient is an obese middle-aged man (BMI 36) with a large neck circumference of about 44 cm. He is alert but appears tired. Oropharyngeal exam shows a crowded posterior pharynx with a Mallampati class IV airway, a low-lying soft palate, and an enlarged uvula; tonsils are not significantly enlarged. The nasal passages are patent. Cardiac exam is regular without murmurs; there is no jugular venous distention or peripheral edema at rest. Lungs are clear to auscultation bilaterally. There is no thyromegaly. Neurologic exam is nonfocal. He has central obesity. No clubbing or cyanosis is present.",
+   "exam": "The patient is a middle-aged man with obesity (BMI 36) and a large neck circumference of about 44 cm. He is alert but appears tired. Oropharyngeal exam shows a crowded posterior pharynx with a Mallampati class IV airway, a low-lying soft palate, and an enlarged uvula; tonsils are not significantly enlarged. The nasal passages are patent. Cardiac exam is regular without murmurs; there is no jugular venous distention or peripheral edema at rest. Lungs are clear to auscultation bilaterally. There is no thyromegaly. Neurologic exam is nonfocal. He has central obesity. No clubbing or cyanosis is present.",
    "stages": [
     {
      "type": "question",
@@ -6350,7 +6350,7 @@
     "Temp": "36.9 °C",
     "SpO2": "90% RA"
    },
-   "exam": "Severely obese woman in no acute distress, breathing comfortably. Plethoric, ruddy facial appearance. Oropharynx crowded with low-lying soft palate (Mallampati IV) and large neck circumference. Lungs clear to auscultation without wheeze or crackles. Cardiac exam reveals a loud P2 and a soft right-sided parasternal heave; no murmurs or gallops. Abdomen obese, soft, nontender. Extremities show 2+ pitting edema to mid-shin bilaterally without calf tenderness or cords. No cyanosis or clubbing. Neurologic exam nonfocal; she yawns repeatedly during the visit.",
+   "exam": "Woman with severe obesity, in no acute distress, breathing comfortably. Plethoric, ruddy facial appearance. Oropharynx crowded with low-lying soft palate (Mallampati IV) and large neck circumference. Lungs clear to auscultation without wheeze or crackles. Cardiac exam reveals a loud P2 and a soft right-sided parasternal heave; no murmurs or gallops. Abdomen obese, soft, nontender. Extremities show 2+ pitting edema to mid-shin bilaterally without calf tenderness or cords. No cyanosis or clubbing. Neurologic exam nonfocal; she yawns repeatedly during the visit.",
    "stages": [
     {
      "type": "question",
@@ -6413,7 +6413,7 @@
    "diagnosis": "Obesity hypoventilation syndrome with secondary erythrocytosis and coexisting severe obstructive sleep apnea",
    "pearls": [
     "OHS requires obesity, awake hypercapnia (PaCO2 ≥45 mmHg), and sleep-disordered breathing after excluding other causes; an awake ABG is the cornerstone test.",
-    "An elevated serum bicarbonate in an obese, sleepy patient is a clue to chronic CO2 retention and should prompt an ABG.",
+    "An elevated serum bicarbonate in a sleepy patient with obesity is a clue to chronic CO2 retention and should prompt an ABG.",
     "Secondary erythrocytosis (high Hgb/Hct) in OHS is an appropriate response to chronic hypoxemia, not polycythemia vera.",
     "PAP therapy plus sustained weight loss is the mainstay; supplemental oxygen alone can worsen hypercapnia by suppressing ventilatory drive."
    ],
@@ -6425,7 +6425,7 @@
    "setting": "clinic",
    "patient": "67-year-old man with heart failure",
    "chiefComplaint": "Frequent nighttime awakenings, daytime fatigue, and a partner's report of an unusual breathing pattern during sleep.",
-   "history": "A 67-year-old man with chronic systolic heart failure presents to clinic with fragmented sleep and daytime fatigue worsening over six months. His wife describes a striking sleep pattern: his breathing gradually deepens, then fades to a complete pause lasting several seconds, then resumes and crescendos again, cycling all night. She denies the loud, choking gasps typical of his brother's sleep apnea. He has mild orthopnea (two pillows) at baseline that is unchanged, no recent weight gain, and no leg swelling. PMH: ischemic cardiomyopathy with LVEF 28%, prior anterior MI, atrial fibrillation, hypertension. Medications: sacubitril-valsartan 97/103 mg twice daily, carvedilol 25 mg twice daily, spironolactone 25 mg daily, furosemide 40 mg daily, apixaban 5 mg twice daily. Allergies: none. Social: former smoker (quit 10 years ago, 20 pack-years), no alcohol or opioids. Family history: brother with obstructive sleep apnea. He is not obese (BMI 26). He denies witnessed snoring or morning headaches but feels unrefreshed.",
+   "history": "A 67-year-old man with chronic systolic heart failure presents to clinic with fragmented sleep and daytime fatigue worsening over six months. His wife describes a striking sleep pattern: his breathing gradually deepens, then fades to a complete pause lasting several seconds, then resumes and crescendos again, cycling all night. She denies the loud, choking gasps typical of his brother's sleep apnea. He has mild orthopnea (two pillows) at baseline that is unchanged, no recent weight gain, and no leg swelling. PMH: ischemic cardiomyopathy with LVEF 28%, prior anterior MI, atrial fibrillation, hypertension. Medications: sacubitril-valsartan 97/103 mg twice daily, carvedilol 25 mg twice daily, spironolactone 25 mg daily, furosemide 40 mg daily, apixaban 5 mg twice daily. Allergies: none. Social: former smoker (quit 10 years ago, 20 pack-years), no alcohol or opioids. Family history: brother with obstructive sleep apnea. He does not have obesity (BMI 26). He denies witnessed snoring or morning headaches but feels unrefreshed.",
    "vitals": {
     "BP": "118/72 mmHg",
     "HR": "70 bpm (irregularly irregular)",
@@ -6438,7 +6438,7 @@
     {
      "type": "question",
      "label": "INITIAL APPROACH",
-     "question": "His wife's description of crescendo-decrescendo breathing with central pauses, in a non-obese man with low-EF heart failure, most strongly suggests which mechanism over classic obstructive sleep apnea?",
+     "question": "His wife's description of crescendo-decrescendo breathing with central pauses, in a man without obesity who has low-EF heart failure, most strongly suggests which mechanism over classic obstructive sleep apnea?",
      "options": [
       "Upper-airway collapse during inspiration",
       "Ventilatory control instability with high loop gain",
@@ -8616,7 +8616,7 @@
       "Legionella pneumophila"
      ],
      "answer": 1,
-     "explanation": "Klebsiella pneumoniae classically causes a severe lobar pneumonia in alcoholics and debilitated patients, producing thick, blood-tinged 'currant-jelly' sputum, dense upper-lobe consolidation, a characteristic bulging fissure (from voluminous inflammatory exudate expanding the lobe), and a tendency to necrosis/abscess formation; the Gram stain of plump encapsulated Gram-negative rods fits. S. pneumoniae is the most common cause of community pneumonia overall but shows Gram-positive lancet-shaped diplococci and rust-colored sputum without the bulging fissure. Mycoplasma causes atypical, patchy interstitial disease in younger patients. Legionella presents with high fevers, hyponatremia, GI symptoms, and is a fastidious Gram-negative not seen well on routine Gram stain.",
+     "explanation": "Klebsiella pneumoniae classically causes a severe lobar pneumonia in debilitated patients and people with alcohol use disorder, producing thick, blood-tinged 'currant-jelly' sputum, dense upper-lobe consolidation, a characteristic bulging fissure (from voluminous inflammatory exudate expanding the lobe), and a tendency to necrosis/abscess formation; the Gram stain of plump encapsulated Gram-negative rods fits. S. pneumoniae is the most common cause of community pneumonia overall but shows Gram-positive lancet-shaped diplococci and rust-colored sputum without the bulging fissure. Mycoplasma causes atypical, patchy interstitial disease in younger patients. Legionella presents with high fevers, hyponatremia, GI symptoms, and is a fastidious Gram-negative not seen well on routine Gram stain.",
      "media": null
     },
     {
@@ -8644,7 +8644,7 @@
       "Pneumothorax"
      ],
      "answer": 0,
-     "explanation": "Klebsiella is notorious for tissue necrosis, and a new cavity with an air-fluid level within the consolidation indicates lung abscess/necrotizing pneumonia, a recognized complication, particularly in alcoholics with aspiration risk. A simple parapneumonic effusion is pleural fluid, not an intraparenchymal cavity with an air-fluid level. Pulmonary embolism would not create a cavity with an air-fluid level and would present with acute pleuritic pain and hypoxemia rather than this radiographic finding. Pneumothorax is air in the pleural space with lung collapse, not a fluid-containing cavity within consolidated lung; the CT clearly shows an abscess cavity.",
+     "explanation": "Klebsiella is notorious for tissue necrosis, and a new cavity with an air-fluid level within the consolidation indicates lung abscess/necrotizing pneumonia, a recognized complication, particularly in people with alcohol use disorder and aspiration risk. A simple parapneumonic effusion is pleural fluid, not an intraparenchymal cavity with an air-fluid level. Pulmonary embolism would not create a cavity with an air-fluid level and would present with acute pleuritic pain and hypoxemia rather than this radiographic finding. Pneumothorax is air in the pleural space with lung collapse, not a fluid-containing cavity within consolidated lung; the CT clearly shows an abscess cavity.",
      "media": null
     },
     {
@@ -8664,7 +8664,7 @@
    ],
    "diagnosis": "Klebsiella pneumoniae lobar pneumonia (complicated by lung abscess)",
    "pearls": [
-    "Klebsiella pneumonia classically affects alcoholics and debilitated patients with thick 'currant-jelly' sputum and a bulging fissure from voluminous exudate.",
+    "Klebsiella pneumonia classically affects debilitated patients and people with alcohol use disorder, with thick 'currant-jelly' sputum and a bulging fissure from voluminous exudate.",
     "Klebsiella has a strong tendency toward tissue necrosis, cavitation, and abscess/empyema formation.",
     "Start empiric IV antibiotics promptly in severe pneumonia after drawing cultures—never delay therapy for culture results.",
     "Most lung abscesses respond to prolonged culture-directed antibiotics; reserve drainage or surgery for medical failure or complications."

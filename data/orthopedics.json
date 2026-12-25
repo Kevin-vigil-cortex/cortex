@@ -3695,7 +3695,7 @@
    "title": "Limping Teen with Knee and Groin Pain",
    "difficulty": "medium",
    "setting": "ED",
-   "patient": "13-year-old obese boy",
+   "patient": "13-year-old boy with obesity",
    "chiefComplaint": "Left knee and groin pain with a limp for three weeks.",
    "history": "A 13-year-old boy is brought to the ED by his mother for 3 weeks of dull, aching left groin and anteromedial knee pain and a worsening limp. There was no specific injury. The pain is worse with activity and improves with rest. Over the past two days he has had more difficulty bearing weight. He denies fever, night sweats, or weight loss. PMH: obesity (BMI 31, >97th percentile); otherwise healthy. He is prepubertal-appearing for age. Medications: none. Allergies: none. Social: lives with mother, sedentary, plays video games. Family history: maternal obesity and type 2 diabetes; no known endocrine disease. Review of systems is negative for rash, recent illness, or other joint involvement. His mother notes he has 'always been a big kid' and that the limp seemed to come on gradually. He has had no prior orthopedic problems. He points to his knee as the main site of pain, but also rubs his groin when asked.",
    "vitals": {
@@ -3705,7 +3705,7 @@
     "Temp": "36.9 °C",
     "SpO2": "99% RA"
    },
-   "exam": "Obese, well-appearing adolescent in mild discomfort, walking with an antalgic, externally-rotated gait and avoiding full weight on the left leg. The left hip has limited internal rotation, abduction, and flexion with pain at end range. When the left hip is passively flexed, the thigh obligately rotates externally and abducts (positive Drehmann sign). There is no warmth, erythema, or effusion of the hip or knee, and the knee exam is unremarkable with full painless knee range of motion. Leg lengths appear mildly unequal with slight shortening on the left. Distal pulses, sensation, and skin are normal. No spinal tenderness.",
+   "exam": "Well-appearing adolescent with obesity, in mild discomfort, walking with an antalgic, externally-rotated gait and avoiding full weight on the left leg. The left hip has limited internal rotation, abduction, and flexion with pain at end range. When the left hip is passively flexed, the thigh obligately rotates externally and abducts (positive Drehmann sign). There is no warmth, erythema, or effusion of the hip or knee, and the knee exam is unremarkable with full painless knee range of motion. Leg lengths appear mildly unequal with slight shortening on the left. Distal pulses, sensation, and skin are normal. No spinal tenderness.",
    "stages": [
     {
      "type": "question",
@@ -3718,7 +3718,7 @@
       "CT of the lumbar spine"
      ],
      "answer": 1,
-     "explanation": "Referred knee or groin pain with a limp and restricted hip internal rotation in an obese adolescent is classic for slipped capital femoral epiphysis (SCFE); AP and frog-leg lateral pelvis/hip radiographs (imaging BOTH hips) are the initial study and best demonstrate posterior/inferior slip of the femoral head. MRI of the knee misses the hip pathology and anchors on the wrong joint—hip disease frequently refers pain to the knee. Knee ultrasound would be normal and unhelpful. Lumbar spine CT is not indicated; there is no back pain or radicular finding. Always image the hips when an adolescent presents with knee pain and a limp."
+     "explanation": "Referred knee or groin pain with a limp and restricted hip internal rotation in an adolescent with obesity is classic for slipped capital femoral epiphysis (SCFE); AP and frog-leg lateral pelvis/hip radiographs (imaging BOTH hips) are the initial study and best demonstrate posterior/inferior slip of the femoral head. MRI of the knee misses the hip pathology and anchors on the wrong joint—hip disease frequently refers pain to the knee. Knee ultrasound would be normal and unhelpful. Lumbar spine CT is not indicated; there is no back pain or radicular finding. Always image the hips when an adolescent presents with knee pain and a limp."
     },
     {
      "type": "result",
@@ -3736,7 +3736,7 @@
       "Transient (toxic) synovitis"
      ],
      "answer": 1,
-     "explanation": "Posteroinferior displacement of the capital femoral epiphysis with a positive Klein line in an obese adolescent is diagnostic of slipped capital femoral epiphysis (SCFE), where the epiphysis slips through the physis (the femoral head stays in the acetabulum while the neck displaces anteriorly/superiorly). Legg-Calvé-Perthes is idiopathic avascular necrosis of the femoral head in younger children (typically 4-8 years) with fragmentation, not physeal slip. Septic arthritis presents with fever, refusal to bear weight, and an inflammatory effusion—absent here and afebrile. Transient synovitis is a self-limited post-viral hip irritability with normal radiographs, not physeal displacement. The Klein-line finding clinches SCFE."
+     "explanation": "Posteroinferior displacement of the capital femoral epiphysis with a positive Klein line in an adolescent with obesity is diagnostic of slipped capital femoral epiphysis (SCFE), where the epiphysis slips through the physis (the femoral head stays in the acetabulum while the neck displaces anteriorly/superiorly). Legg-Calvé-Perthes is idiopathic avascular necrosis of the femoral head in younger children (typically 4-8 years) with fragmentation, not physeal slip. Septic arthritis presents with fever, refusal to bear weight, and an inflammatory effusion—absent here and afebrile. Transient synovitis is a self-limited post-viral hip irritability with normal radiographs, not physeal displacement. The Klein-line finding clinches SCFE."
     },
     {
      "type": "question",
@@ -3767,7 +3767,7 @@
    ],
    "diagnosis": "Slipped capital femoral epiphysis (SCFE), left hip",
    "pearls": [
-    "Adolescent (often obese) with knee/groin pain and a limp—always image the HIP; hip pathology refers to the knee.",
+    "Adolescent (often with obesity) who has knee/groin pain and a limp—always image the HIP; hip pathology refers to the knee.",
     "Obligatory external rotation/abduction with passive hip flexion (Drehmann sign) and a positive Klein line suggest SCFE.",
     "Treatment is urgent: make the patient non-weight-bearing and obtain ortho for in situ screw fixation.",
     "Avascular necrosis is the most feared complication, especially with unstable slips—handle gently, fix promptly."
@@ -3819,7 +3819,7 @@
       "Juvenile idiopathic arthritis"
      ],
      "answer": 1,
-     "explanation": "Sclerosis, a subchondral crescent sign, and fragmentation/flattening of the capital femoral epiphysis in a 4-8-year-old with a painless limp is classic for Legg-Calvé-Perthes disease—idiopathic avascular necrosis of the femoral head. SCFE occurs in older, typically obese adolescents and shows physeal slip, not epiphyseal fragmentation; this child is young, small, and has an intact physis. Septic arthritis presents acutely with fever, severe pain, refusal to bear weight, and an effusion—none present and afebrile. Juvenile idiopathic arthritis usually involves multiple joints with morning stiffness and synovitis rather than isolated femoral-head osteonecrosis. The imaging pattern is diagnostic of Perthes."
+     "explanation": "Sclerosis, a subchondral crescent sign, and fragmentation/flattening of the capital femoral epiphysis in a 4-8-year-old with a painless limp is classic for Legg-Calvé-Perthes disease—idiopathic avascular necrosis of the femoral head. SCFE occurs in older adolescents, typically with obesity, and shows physeal slip, not epiphyseal fragmentation; this child is young, small, and has an intact physis. Septic arthritis presents acutely with fever, severe pain, refusal to bear weight, and an effusion—none present and afebrile. Juvenile idiopathic arthritis usually involves multiple joints with morning stiffness and synovitis rather than isolated femoral-head osteonecrosis. The imaging pattern is diagnostic of Perthes."
     },
     {
      "type": "question",
@@ -4413,7 +4413,7 @@
    ],
    "diagnosis": "Spinal epidural abscess with discitis/osteomyelitis (T5–T8)",
    "pearls": [
-    "Suspect spinal epidural abscess with the triad of back pain, fever, and neurologic deficit—especially in IV drug users, diabetics, and the immunocompromised.",
+    "Suspect spinal epidural abscess with the triad of back pain, fever, and neurologic deficit—especially in people who inject drugs, have diabetes, or are immunocompromised.",
     "Contrast-enhanced MRI is the diagnostic gold standard; avoid lumbar puncture, which risks seeding the subarachnoid space.",
     "Staphylococcus aureus (often MRSA) is the leading pathogen—obtain blood cultures, then start empiric vancomycin plus gram-negative coverage.",
     "Neurologic deficit with cord compression mandates urgent surgical decompression in addition to prolonged IV antibiotics."

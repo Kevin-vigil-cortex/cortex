@@ -2612,7 +2612,7 @@
     "Temp": "37.1 °C",
     "SpO2": "98% RA"
    },
-   "exam": "Obese, well-appearing woman in no distress. Examination of the inframammary folds reveals symmetric, sharply demarcated, beefy-red, moist plaques with associated maceration. At the periphery of the main plaques are numerous discrete satellite papules and pustules extending onto adjacent skin. There is a mild fissure within the deepest portion of the right fold. No honey-colored crust, fluctuance, or purulent abscess is present, and there is no surrounding warmth or advancing erythematous border suggesting cellulitis. Similar but milder erythema is noted in both inguinal folds. The remainder of the skin, including the interdigital web spaces and oral mucosa, is unremarkable. There is no regional lymphadenopathy.",
+   "exam": "Well-appearing woman with obesity, in no distress. Examination of the inframammary folds reveals symmetric, sharply demarcated, beefy-red, moist plaques with associated maceration. At the periphery of the main plaques are numerous discrete satellite papules and pustules extending onto adjacent skin. There is a mild fissure within the deepest portion of the right fold. No honey-colored crust, fluctuance, or purulent abscess is present, and there is no surrounding warmth or advancing erythematous border suggesting cellulitis. Similar but milder erythema is noted in both inguinal folds. The remainder of the skin, including the interdigital web spaces and oral mucosa, is unremarkable. There is no regional lymphadenopathy.",
    "stages": [
     {
      "type": "question",
@@ -4696,7 +4696,7 @@
     {
      "type": "question",
      "label": "DIAGNOSIS",
-     "question": "What does this velvety hyperpigmented skin change most commonly signal in an obese adolescent?",
+     "question": "What does this velvety hyperpigmented skin change most commonly signal in an adolescent with obesity?",
      "options": [
       "A primary fungal infection of the skin",
       "Insulin resistance (often with prediabetes/type 2 diabetes)",
@@ -4704,7 +4704,7 @@
       "An allergic contact reaction to clothing"
      ],
      "answer": 1,
-     "explanation": "Acanthosis nigricans most commonly signals insulin resistance in obese children and adolescents; hyperinsulinemia stimulates keratinocyte and dermal fibroblast growth (via insulin-like growth factor receptors), producing velvety hyperpigmented plaques at flexural sites. It is not a fungal infection—there is no scale and it does not fluoresce or respond to antifungals. Vitamin C deficiency causes scurvy (perifollicular hemorrhage, gingival bleeding), not velvety flexural plaques. Allergic contact dermatitis produces an itchy, often vesicular or scaly eruption limited to areas of contact, not symmetric velvety hyperpigmentation. Recognizing acanthosis nigricans should prompt evaluation for metabolic risk, especially given his polyuria, polydipsia, family history, and obesity."
+     "explanation": "Acanthosis nigricans most commonly signals insulin resistance in children and adolescents with obesity; hyperinsulinemia stimulates keratinocyte and dermal fibroblast growth (via insulin-like growth factor receptors), producing velvety hyperpigmented plaques at flexural sites. It is not a fungal infection—there is no scale and it does not fluoresce or respond to antifungals. Vitamin C deficiency causes scurvy (perifollicular hemorrhage, gingival bleeding), not velvety flexural plaques. Allergic contact dermatitis produces an itchy, often vesicular or scaly eruption limited to areas of contact, not symmetric velvety hyperpigmentation. Recognizing acanthosis nigricans should prompt evaluation for metabolic risk, especially given his polyuria, polydipsia, family history, and obesity."
     },
     {
      "type": "question",
@@ -4735,20 +4735,20 @@
       "Daily skin bleaching with hydroquinone as the sole therapy"
      ],
      "answer": 1,
-     "explanation": "The most effective intervention is lifestyle modification—dietary change and increased physical activity to achieve weight loss—because reducing insulin resistance improves both the metabolic risk and the acanthosis nigricans, which often fades as hyperinsulinemia decreases; metformin may be considered for impaired glucose tolerance/prediabetes in selected adolescents. Long-term corticosteroids would worsen weight, glucose, and insulin resistance. Surgical excision is unnecessary and inappropriate for a benign, reversible metabolic marker. Topical hydroquinone targets only pigmentation cosmetically and does not address the underlying insulin resistance or metabolic risk. Engaging the family in sustainable diet and activity changes is the cornerstone of management for this prediabetic, obese adolescent."
+     "explanation": "The most effective intervention is lifestyle modification—dietary change and increased physical activity to achieve weight loss—because reducing insulin resistance improves both the metabolic risk and the acanthosis nigricans, which often fades as hyperinsulinemia decreases; metformin may be considered for impaired glucose tolerance/prediabetes in selected adolescents. Long-term corticosteroids would worsen weight, glucose, and insulin resistance. Surgical excision is unnecessary and inappropriate for a benign, reversible metabolic marker. Topical hydroquinone targets only pigmentation cosmetically and does not address the underlying insulin resistance or metabolic risk. Engaging the family in sustainable diet and activity changes is the cornerstone of management for this adolescent with prediabetes and obesity."
     },
     {
      "type": "question",
      "label": "RED FLAG",
      "question": "In which scenario would acanthosis nigricans warrant urgent evaluation for an internal malignancy?",
      "options": [
-      "Gradual onset over a year in an obese adolescent with metabolic risk",
+      "Gradual onset over a year in an adolescent with obesity and metabolic risk",
       "Sudden, extensive onset in a thin older adult, with mucosal/palm involvement and weight loss",
       "Symmetric axillary involvement that improves with weight loss",
       "A family history of type 2 diabetes"
      ],
      "answer": 1,
-     "explanation": "Sudden, rapidly extensive acanthosis nigricans in a non-obese, often older adult—particularly with mucosal involvement and 'tripe palms,' plus unexplained weight loss—suggests malignant acanthosis nigricans, classically associated with gastric (and other gastrointestinal) adenocarcinoma, and warrants urgent malignancy evaluation. Gradual onset in an obese adolescent with metabolic risk is the common benign, insulin-resistance-associated form. Symmetric axillary involvement that improves with weight loss is consistent with the benign metabolic type. A family history of type 2 diabetes increases metabolic risk but is not itself a malignancy red flag. Recognizing the abrupt, atypical presentation distinguishes the rare paraneoplastic form from the common benign type."
+     "explanation": "Sudden, rapidly extensive acanthosis nigricans in an adult without obesity, often older—particularly with mucosal involvement and 'tripe palms,' plus unexplained weight loss—suggests malignant acanthosis nigricans, classically associated with gastric (and other gastrointestinal) adenocarcinoma, and warrants urgent malignancy evaluation. Gradual onset in an adolescent with obesity and metabolic risk is the common benign, insulin-resistance-associated form. Symmetric axillary involvement that improves with weight loss is consistent with the benign metabolic type. A family history of type 2 diabetes increases metabolic risk but is not itself a malignancy red flag. Recognizing the abrupt, atypical presentation distinguishes the rare paraneoplastic form from the common benign type."
     }
    ],
    "diagnosis": "Acanthosis nigricans (insulin resistance-associated)",

@@ -1102,7 +1102,7 @@
     "Temp": "37.0 °C",
     "SpO2": "98% RA"
    },
-   "exam": "Obese, well-appearing man in no acute distress today. Mild right costovertebral angle tenderness without rebound. Abdomen soft, nontender, no organomegaly. No suprapubic tenderness. Genitourinary exam normal. No flank ecchymosis. First metatarsophalangeal joints with mild bony prominence but no active warmth, redness, or effusion today. No tophi. Remainder of the exam is unremarkable.",
+   "exam": "Well-appearing man with obesity, in no acute distress today. Mild right costovertebral angle tenderness without rebound. Abdomen soft, nontender, no organomegaly. No suprapubic tenderness. Genitourinary exam normal. No flank ecchymosis. First metatarsophalangeal joints with mild bony prominence but no active warmth, redness, or effusion today. No tophi. Remainder of the exam is unremarkable.",
    "stages": [
     {
      "type": "result",
@@ -6524,7 +6524,7 @@
    "id": "rh-072"
   },
   {
-   "title": "Frothy Urine and Leg Swelling in a Man with Crippling Joint Disease",
+   "title": "Frothy Urine and Leg Swelling in a Man with Severe Joint Disease",
    "difficulty": "hard",
    "setting": "inpatient ward",
    "patient": "57-year-old man",
@@ -6824,7 +6824,7 @@
    "id": "rh-075"
   },
   {
-   "title": "Worsening Breathlessness in a Man with Crippled Hands",
+   "title": "Worsening Breathlessness in a Man with Hand Deformities",
    "difficulty": "hard",
    "setting": "outpatient clinic",
    "patient": "59-year-old man",
@@ -7261,7 +7261,7 @@
     "Temp": "36.8 °C",
     "SpO2": "98% RA"
    },
-   "exam": "Well-appearing, obese man in no distress. Marked reduction in cervical and thoracic spine range of motion with limited extension and rotation. Chest expansion is preserved at 5 cm. There is no spinal tenderness to palpation and no paravertebral muscle spasm. Schober test is normal (>5 cm increase). Sacroiliac joint provocation maneuvers (FABER, sacroiliac compression) are negative and non-tender. Peripheral joints show no synovitis, effusion, or enthesitis at the Achilles or plantar fascia. No dactylitis, psoriatic plaques, or nail pitting. Neurologic exam is intact with normal strength and reflexes. Oropharynx unremarkable.",
+   "exam": "Well-appearing man with obesity, in no distress. Marked reduction in cervical and thoracic spine range of motion with limited extension and rotation. Chest expansion is preserved at 5 cm. There is no spinal tenderness to palpation and no paravertebral muscle spasm. Schober test is normal (>5 cm increase). Sacroiliac joint provocation maneuvers (FABER, sacroiliac compression) are negative and non-tender. Peripheral joints show no synovitis, effusion, or enthesitis at the Achilles or plantar fascia. No dactylitis, psoriatic plaques, or nail pitting. Neurologic exam is intact with normal strength and reflexes. Oropharynx unremarkable.",
    "stages": [
     {
      "type": "question",

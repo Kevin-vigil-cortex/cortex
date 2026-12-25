@@ -77,7 +77,7 @@
       "Annually regardless of symptoms"
      ],
      "answer": 2,
-     "explanation": "Screening EGD for Barrett esophagus is recommended for patients with chronic GERD and multiple risk factors: age 50 or older, male sex, white race, central obesity, tobacco history, and family history of Barrett or esophageal adenocarcinoma. This patient is male, obese, has chronic reflux, and has a prior smoking history, so a one-time screening endoscopy is reasonable. Routine EGD in all GERD patients is not indicated and is low-yield. Symptom response to a PPI does not exclude Barrett, so 'never' is wrong. Constipation is unrelated. Annual endoscopy is not warranted without established Barrett or dysplasia."
+     "explanation": "Screening EGD for Barrett esophagus is recommended for patients with chronic GERD and multiple risk factors: age 50 or older, male sex, white race, central obesity, tobacco history, and family history of Barrett or esophageal adenocarcinoma. This patient is male and has obesity, chronic reflux, and a prior smoking history, so a one-time screening endoscopy is reasonable. Routine EGD in all GERD patients is not indicated and is low-yield. Symptom response to a PPI does not exclude Barrett, so 'never' is wrong. Constipation is unrelated. Annual endoscopy is not warranted without established Barrett or dysplasia."
     }
    ],
    "diagnosis": "Gastroesophageal reflux disease (GERD)",
@@ -85,7 +85,7 @@
     "Typical GERD symptoms in a patient under 60 without alarm features warrant an empiric 8-week PPI trial plus lifestyle modification before any endoscopy.",
     "Alarm features (dysphagia, odynophagia, weight loss, GI bleeding/anemia, recurrent vomiting, mass, age over 60 new-onset) mandate prompt EGD.",
     "PPIs are most effective taken 30-60 minutes before the first meal; partial response is frequently a timing/adherence issue before escalating the dose.",
-    "Consider one-time Barrett esophagus screening in chronic GERD with multiple risk factors (older age, male, obese, smoker)."
+    "Consider one-time Barrett esophagus screening in chronic GERD with multiple risk factors (older age, male sex, obesity, smoking)."
    ],
    "id": "gi-001"
   },
@@ -343,7 +343,7 @@
       "Female sex, age around 40, obesity, multiparity, and estrogen-containing contraceptive use"
      ],
      "answer": 4,
-     "explanation": "The classic gallstone risk factors are summarized as the 'F's: Female, Forty, Fertile (multiparous), and Fat (obesity), with estrogen exposure (pregnancy, oral contraceptives, hormone therapy) promoting cholesterol stone formation. This patient is a 48-year-old obese woman with two pregnancies on a combined oral contraceptive, fitting the profile. Male sex, youth, and low BMI are not classic risks. Smoking and alcohol are not primary drivers of cholesterol gallstones. A high-fiber vegetarian diet is protective, not a risk. NSAID use and H. pylori relate to peptic ulcer disease, not gallstones."
+     "explanation": "Classic gallstone risk factors are female sex, age around 40, previous pregnancies, and obesity, with estrogen exposure (pregnancy, oral contraceptives, hormone therapy) promoting cholesterol stone formation. This patient is a 48-year-old woman with obesity and two pregnancies who takes a combined oral contraceptive, fitting the profile. Male sex, youth, and low BMI are not classic risks. Smoking and alcohol are not primary drivers of cholesterol gallstones. A high-fiber vegetarian diet is protective, not a risk. NSAID use and H. pylori relate to peptic ulcer disease, not gallstones."
     }
    ],
    "diagnosis": "Acute cholecystitis",
@@ -617,7 +617,7 @@
    "id": "gi-007"
   },
   {
-   "title": "Recurrent Upper Belly Pain in a Heavy Drinker",
+   "title": "Recurrent Upper Belly Pain in a Man Who Drinks Heavily",
    "difficulty": "medium",
    "setting": "ward",
    "patient": "45-year-old man",
@@ -4841,7 +4841,7 @@
    "setting": "outpatient clinic",
    "patient": "50-year-old man",
    "chiefComplaint": "A year of progressive weight loss, diarrhea, and migrating joint pains.",
-   "history": "A 50-year-old man presents with roughly 12 months of fatigue, intermittent low-grade fevers, chronic non-bloody diarrhea, and a 12-kg unintentional weight loss. For 2-3 years preceding the GI symptoms he had migratory arthralgias affecting the knees, wrists, and ankles, attributed to 'seronegative arthritis.' More recently he notes abdominal bloating and steatorrhea. He also reports mild cognitive fogginess and intermittent abdominal pain. PMH: the longstanding joint complaints; otherwise healthy. Medications: occasional NSAIDs; no immunosuppressants. Allergies: none. Social: he is a Caucasian farmer in the midwestern United States with extensive soil and livestock exposure, drinks alcohol occasionally, and has never smoked; no foreign travel. Family history: noncontributory. ROS is positive for low-grade fevers, joint pains, and new generalized hyperpigmentation; negative for rash, oral ulcers, hematochezia, and recent antibiotic use. He has lost muscle mass and feels weak.",
+   "history": "A 50-year-old man presents with roughly 12 months of fatigue, intermittent low-grade fevers, chronic non-bloody diarrhea, and a 12-kg unintentional weight loss. For 2-3 years preceding the GI symptoms he had migratory arthralgias affecting the knees, wrists, and ankles, attributed to 'seronegative arthritis.' More recently he notes abdominal bloating and steatorrhea. He also reports mild cognitive fogginess and intermittent abdominal pain. PMH: the longstanding joint complaints; otherwise healthy. Medications: occasional NSAIDs; no immunosuppressants. Allergies: none. Social: he is a white farmer in the midwestern United States with extensive soil and livestock exposure, drinks alcohol occasionally, and has never smoked; no foreign travel. Family history: noncontributory. ROS is positive for low-grade fevers, joint pains, and new generalized hyperpigmentation; negative for rash, oral ulcers, hematochezia, and recent antibiotic use. He has lost muscle mass and feels weak.",
    "vitals": {
     "BP": "110/70 mmHg",
     "HR": "92 bpm",
@@ -4863,7 +4863,7 @@
       "Tropical sprue"
      ],
      "answer": 1,
-     "explanation": "This multisystem illness — chronic arthralgias that PRECEDE GI symptoms by years, malabsorptive diarrhea, weight loss, fever, lymphadenopathy, plus cardiac and neurologic involvement (cognitive change, gait/eye-movement abnormalities) — in a middle-aged Caucasian man with soil/animal exposure is classic for Whipple disease, caused by Tropheryma whipplei. Celiac disease lacks the prominent arthralgia-first course, fever, lymphadenopathy, and CNS/cardiac features. Crohn disease can cause arthralgias and diarrhea but not this systemic, slowly progressive picture with CNS involvement. Intestinal TB is plausible but he has no exposure/travel history and the chronic migratory arthralgia-first pattern points elsewhere. Tropical sprue requires residence/travel in the tropics, which he lacks."
+     "explanation": "This multisystem illness — chronic arthralgias that PRECEDE GI symptoms by years, malabsorptive diarrhea, weight loss, fever, lymphadenopathy, plus cardiac and neurologic involvement (cognitive change, gait/eye-movement abnormalities) — in a middle-aged white man with soil/animal exposure is classic for Whipple disease, caused by Tropheryma whipplei. Celiac disease lacks the prominent arthralgia-first course, fever, lymphadenopathy, and CNS/cardiac features. Crohn disease can cause arthralgias and diarrhea but not this systemic, slowly progressive picture with CNS involvement. Intestinal TB is plausible but he has no exposure/travel history and the chronic migratory arthralgia-first pattern points elsewhere. Tropical sprue requires residence/travel in the tropics, which he lacks."
     },
     {
      "type": "question",
@@ -4929,7 +4929,7 @@
    ],
    "diagnosis": "Whipple disease (Tropheryma whipplei infection)",
    "pearls": [
-    "Suspect Whipple disease in a middle-aged Caucasian man with migratory arthralgias preceding chronic diarrhea, weight loss, fever, lymphadenopathy, and CNS/cardiac involvement.",
+    "Suspect Whipple disease in a middle-aged white man with migratory arthralgias preceding chronic diarrhea, weight loss, fever, lymphadenopathy, and CNS/cardiac involvement.",
     "Diagnosis rests on small-bowel biopsy showing PAS-positive, diastase-resistant foamy macrophages; confirm with T. whipplei PCR.",
     "Treat with a CNS-penetrating induction antibiotic (e.g., IV ceftriaxone) followed by ~1 year of oral trimethoprim-sulfamethoxazole.",
     "CNS relapse is the most feared complication; oculomasticatory myorhythmia is pathognomonic but rare."
@@ -6295,7 +6295,7 @@
       "Alcohol withdrawal delirium"
      ],
      "answer": 1,
-     "explanation": "The combination of known cirrhosis, fluctuating confusion with reversed sleep-wake cycle, asterixis, and fetor hepaticus is classic for hepatic encephalopathy (HE), especially with identifiable precipitants (constipation, medication nonadherence). Asterixis and the absence of focal deficits point away from a structural lesion. Wernicke encephalopathy (confusion, ophthalmoplegia, ataxia) is possible in alcoholics but does not cause asterixis and is less consistent here. Subdural hematoma would typically show focal findings or a trauma history and lacks asterixis. Alcohol withdrawal delirium causes agitation, tremor, autonomic hyperactivity, and hallucinations, but this man quit six months ago and is somnolent rather than hyperadrenergic, making withdrawal very unlikely."
+     "explanation": "The combination of known cirrhosis, fluctuating confusion with reversed sleep-wake cycle, asterixis, and fetor hepaticus is classic for hepatic encephalopathy (HE), especially with identifiable precipitants (constipation, medication nonadherence). Asterixis and the absence of focal deficits point away from a structural lesion. Wernicke encephalopathy (confusion, ophthalmoplegia, ataxia) is possible in people with alcohol use disorder but does not cause asterixis and is less consistent here. Subdural hematoma would typically show focal findings or a trauma history and lacks asterixis. Alcohol withdrawal delirium causes agitation, tremor, autonomic hyperactivity, and hallucinations, but this man quit six months ago and is somnolent rather than hyperadrenergic, making withdrawal very unlikely."
     },
     {
      "type": "question",
@@ -6352,7 +6352,7 @@
    "id": "gi-071"
   },
   {
-   "title": "Fever and a Tense Belly in a Cirrhotic",
+   "title": "Fever and a Tense Belly in a Man With Cirrhosis",
    "difficulty": "hard",
    "setting": "ward",
    "patient": "61-year-old man",
@@ -6653,7 +6653,7 @@
     "Temp": "36.8 °C",
     "SpO2": "99% RA"
    },
-   "exam": "The patient is centrally obese with a body mass index of 33 kg/m². There is acanthosis nigricans at the neck. The abdomen is soft with mild fullness in the right upper quadrant; the liver edge is palpable 1–2 cm below the costal margin and is non-tender, with no splenomegaly. There are no stigmata of chronic liver disease—no spider angiomata, palmar erythema, jaundice, ascites, or asterixis. Cardiac and pulmonary exams are normal. Lower extremities show no edema. There is no scleral icterus. Skin shows no rash or xanthomas.",
+   "exam": "The patient has central obesity with a body mass index of 33 kg/m². There is acanthosis nigricans at the neck. The abdomen is soft with mild fullness in the right upper quadrant; the liver edge is palpable 1–2 cm below the costal margin and is non-tender, with no splenomegaly. There are no stigmata of chronic liver disease—no spider angiomata, palmar erythema, jaundice, ascites, or asterixis. Cardiac and pulmonary exams are normal. Lower extremities show no edema. There is no scleral icterus. Skin shows no rash or xanthomas.",
    "stages": [
     {
      "type": "question",

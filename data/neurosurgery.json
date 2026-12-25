@@ -1196,7 +1196,7 @@
       "Multiple sclerosis"
      ],
      "answer": 1,
-     "explanation": "The Foster Kennedy triad of ipsilateral optic atrophy (from direct optic-nerve compression), contralateral papilledema (from raised intracranial pressure), and anosmia (from olfactory nerve involvement) localizes to a slow-growing subfrontal/anterior cranial fossa mass, classically an olfactory groove or planum sphenoidale meningioma. Bilateral retinal disease would not cause anosmia or this asymmetric optic-nerve picture. Idiopathic intracranial hypertension produces bilateral papilledema in young, often obese women without anosmia or compressive optic atrophy. Multiple sclerosis optic neuritis is typically painful, monocular, and self-limited, and would not explain anosmia with a progressive frontal behavioral syndrome. The triad points to a frontal skull-base tumor."
+     "explanation": "The Foster Kennedy triad of ipsilateral optic atrophy (from direct optic-nerve compression), contralateral papilledema (from raised intracranial pressure), and anosmia (from olfactory nerve involvement) localizes to a slow-growing subfrontal/anterior cranial fossa mass, classically an olfactory groove or planum sphenoidale meningioma. Bilateral retinal disease would not cause anosmia or this asymmetric optic-nerve picture. Idiopathic intracranial hypertension produces bilateral papilledema in young women, often with obesity, without anosmia or compressive optic atrophy. Multiple sclerosis optic neuritis is typically painful, monocular, and self-limited, and would not explain anosmia with a progressive frontal behavioral syndrome. The triad points to a frontal skull-base tumor."
     },
     {
      "type": "question",
@@ -2752,7 +2752,7 @@
     "Restricted diffusion on DWI/ADC distinguishes a pyogenic abscess from a necrotic tumor.",
     "Avoid lumbar puncture when a focal ring-enhancing mass with edema is present, given herniation risk.",
     "Abscesses larger than ~2.5 cm or causing a deficit need stereotactic aspiration plus weeks of IV antibiotics.",
-    "In an IV drug user, a brain abscess is a septic embolus until endocarditis is excluded."
+    "In a patient who injects drugs, a brain abscess is a septic embolus until endocarditis is excluded."
    ],
    "id": "ns-033"
   },
@@ -2801,7 +2801,7 @@
       "Fever reliably distinguishes it from vertebral metastasis"
      ],
      "answer": 0,
-     "explanation": "The classic triad of fever, focal back pain, and neurologic deficit is complete in only a minority of patients with spinal epidural abscess, so a high index of suspicion in at-risk groups, such as diabetics and IV drug users, is essential to avoid catastrophic delays. Back pain is actually the most common presenting symptom, not a rare one, and elevated inflammatory markers (ESR, CRP) are a more sensitive clue than fever, which is variably present. Fever does not reliably separate infection from malignancy, since both can produce systemic symptoms; imaging and cultures make the distinction."
+     "explanation": "The classic triad of fever, focal back pain, and neurologic deficit is complete in only a minority of patients with spinal epidural abscess, so a high index of suspicion in at-risk groups, such as people with diabetes and people who inject drugs, is essential to avoid catastrophic delays. Back pain is actually the most common presenting symptom, not a rare one, and elevated inflammatory markers (ESR, CRP) are a more sensitive clue than fever, which is variably present. Fever does not reliably separate infection from malignancy, since both can produce systemic symptoms; imaging and cultures make the distinction."
     },
     {
      "type": "question",
@@ -2827,12 +2827,12 @@
       "Streptococcus pneumoniae"
      ],
      "answer": 2,
-     "explanation": "Staphylococcus aureus, increasingly methicillin-resistant, causes roughly two-thirds of spinal epidural abscesses, especially with a skin or soft-tissue source and in IV drug users, which is why empiric vancomycin is standard until sensitivities return. Gram-negative rods such as Escherichia coli are more often linked to a urinary source. Pseudomonas aeruginosa has a historical association with IV drug use but is far less common than S. aureus overall. Streptococcus pneumoniae is an uncommon cause of epidural abscess. Tailoring antibiotics to blood and operative cultures is essential once data return."
+     "explanation": "Staphylococcus aureus, increasingly methicillin-resistant, causes roughly two-thirds of spinal epidural abscesses, especially with a skin or soft-tissue source and in people who inject drugs, which is why empiric vancomycin is standard until sensitivities return. Gram-negative rods such as Escherichia coli are more often linked to a urinary source. Pseudomonas aeruginosa has a historical association with IV drug use but is far less common than S. aureus overall. Streptococcus pneumoniae is an uncommon cause of epidural abscess. Tailoring antibiotics to blood and operative cultures is essential once data return."
     }
    ],
    "diagnosis": "Spinal epidural abscess (T8–T11) with cord compression, MRSA",
    "pearls": [
-    "The classic triad (fever, back pain, neurologic deficit) is complete in a minority; suspect it in diabetics and IV drug users.",
+    "The classic triad (fever, back pain, neurologic deficit) is complete in a minority; suspect it in people with diabetes and people who inject drugs.",
     "Urgent whole-spine contrast MRI is the diagnostic test of choice; skip lesions are common.",
     "Neurologic deficit with cord compression mandates emergent surgical decompression plus IV antibiotics.",
     "S. aureus (often MRSA) is the leading pathogen; start empiric vancomycin."
@@ -3247,7 +3247,7 @@
    ],
    "diagnosis": "Idiopathic intracranial hypertension (pseudotumor cerebri)",
    "pearls": [
-    "IIH classically affects obese women of childbearing age; OCPs, tetracyclines, and vitamin A are triggers.",
+    "IIH classically affects women of childbearing age with obesity; OCPs, tetracyclines, and vitamin A are triggers.",
     "Image (with MRV) before LP; papilledema with a CN VI palsy demands exclusion of venous sinus thrombosis.",
     "Diagnosis: opening pressure >25 cm H2O with normal CSF and no mass (modified Dandy criteria).",
     "Acetazolamide plus weight loss first; escalate to nerve sheath fenestration or shunt for failing vision."

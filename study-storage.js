@@ -16,7 +16,9 @@ const StudyStorage = (() => {
   };
   let problem = null,
     dialog = null,
-    allowReload = false;
+    allowReload = false,
+    inMemory = false,
+    opening = 0;
   const ownerKey = typeof CortexProgress !== 'undefined' ? CortexProgress.OWNER : null;
   let owner = null,
     ownerReadable = true;
@@ -193,6 +195,8 @@ const StudyStorage = (() => {
     }
   }
   function showProblem(kind) {
+    // comeBack() settles both cases: a page kept in memory, and one the newer copy is about to replace.
+    if (opening || (inMemory && ['conflict', 'account'].includes(kind))) return;
     if (problem && problem !== 'write' && kind === 'write') return;
     if (['account', 'conflict'].includes(problem) && ['read', 'session'].includes(kind)) return;
     const first = !problem;
@@ -404,6 +408,39 @@ const StudyStorage = (() => {
       }
     }
   }
+  // Back and Forward can bring this page back from the browser's memory just as it was left, while a
+  // later page saved newer work. With nothing unsaved here it opens the newer copy, before any other
+  // handler can write with the old one.
+  function comeBack(event) {
+    if (!inMemory || (event.type === 'visibilitychange' && document.hidden)) return;
+    inMemory = false;
+    // An unfinished case exists only on this page, and without a connection only a downloaded course can
+    // open again. In both cases the page stays, and the next save warns as usual.
+    const openCase = typeof session !== 'undefined' && session && !session.finished,
+      offline = !navigator.onLine && !window.CortexOffline?.selected();
+    if ((problem && !opening) || openCase || offline) return;
+    try {
+      if (sameOwner() && [...stores].every(([key, store]) => localStorage.getItem(key) === store.last)) return;
+    } catch {
+      return; // The next save reports storage that cannot be read.
+    }
+    event.stopImmediatePropagation();
+    // Until the newer copy is there, this one saves nothing, takes no input and stops its clocks.
+    // Should the newer one never open, the usual warning follows.
+    problem = 'conflict';
+    allowReload = true;
+    clearTimeout(opening);
+    opening = setTimeout(() => {
+      opening = 0;
+      showProblem('conflict');
+    }, 10000);
+    window.dispatchEvent(new Event('study-storage-paused'));
+    document.body.inert = true;
+    location.reload();
+  }
+  window.addEventListener('pagehide', event => (inMemory = event.persisted));
+  window.addEventListener('visibilitychange', comeBack, true);
+  window.addEventListener('pageshow', comeBack, true);
   window.addEventListener('storage', event => {
     if (event.storageArea !== localStorage) return;
     try {

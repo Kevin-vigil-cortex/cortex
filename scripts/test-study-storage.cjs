@@ -170,3 +170,232 @@ test('Escape keeps the recovery notice open and Enter cannot activate the lesson
   assert.equal(advances, 1);
   h.close();
 });
+/* Back and Forward can bring a page back from the browser's memory exactly as it was left. */
+const homePage = app.slice(
+  app.indexOf('// Back can also bring back a page that never loaded study-storage.js'),
+  app.indexOf('let _routerReady = false;')
+);
+function kept({ section = true } = {}) {
+  const h = harness();
+  let hidden = false,
+    handled = 0;
+  h.reloads = 0;
+  h.w.reloadPage = () => h.reloads++;
+  h.w.CortexProgress = { OWNER: 'cortex-progress-owner-v1' };
+  Object.defineProperty(h.w.document, 'hidden', { get: () => hidden });
+  const source = section ? storageSource : homePage;
+  vm.runInContext(source.replaceAll('location.reload()', 'reloadPage()'), h.ctx);
+  // Stands for the handlers that save or sync as soon as a page is visible again.
+  h.w.document.addEventListener('visibilitychange', () => hidden || handled++);
+  const show = (type, persisted) => {
+    const target = type === 'visibilitychange' ? h.w.document : h.w;
+    target.dispatchEvent(Object.assign(new h.w.Event(type, { bubbles: true }), { persisted }));
+  };
+  return Object.assign(h, {
+    leave(persisted = true) {
+      show('pagehide', persisted);
+      hidden = true;
+      show('visibilitychange');
+    },
+    back(persisted = true) {
+      hidden = false;
+      show('visibilitychange');
+      show('pageshow', persisted);
+    },
+    backInBackground: () => show('pageshow', true),
+    handled: () => handled,
+    warning: () => h.w.document.querySelector('#study-conflict-title')?.textContent ?? null,
+  });
+}
+test('Back opens newer work instead of calling it a conflict, before any other handler can save', () => {
+  const h = kept();
+  h.leave();
+  h.otherTab('cs-progress', B);
+  assert.equal(h.warning(), null, 'nothing is shown while the page is out of sight');
+  h.back();
+  assert.equal(h.reloads, 1);
+  assert.equal(h.handled(), 0);
+  // Chromium delivers the changes that happened in the meantime after the page is back.
+  h.otherTab('cs-progress', B);
+  assert.equal(h.warning(), null);
+  assert.equal(h.w.localStorage.getItem('cs-progress'), B);
+  h.close();
+});
+test('a page that comes back to unchanged records stays as it was and still notices another tab', () => {
+  const h = kept();
+  h.leave();
+  h.back();
+  assert.equal(h.reloads, 0);
+  assert.equal(h.handled(), 1);
+  assert.equal(h.awardMedicine(), true);
+  h.otherTab('cs-progress', B);
+  assert.equal(h.warning(), 'Newer study work was saved.');
+  assert.equal(h.reloads, 0);
+  h.close();
+});
+test('Back after signing in or out opens the page of the current account', () => {
+  const h = kept();
+  h.leave();
+  h.otherTab('cortex-progress-owner-v1', '{"id":"someone","token":"new"}');
+  assert.equal(h.warning(), null);
+  h.back();
+  assert.equal(h.reloads, 1);
+  assert.equal(h.warning(), null);
+  h.close();
+});
+test('unsaved work keeps its warning and its page when Back returns to it', () => {
+  const h = kept();
+  h.otherTab('cs-progress', B);
+  assert.equal(h.awardMedicine(), false);
+  h.leave();
+  h.back();
+  assert.equal(h.reloads, 0);
+  assert.equal(h.S().conflicted, true);
+  assert.equal(h.warning(), 'Newer study work was saved.');
+  assert.deepEqual(Object.keys(h.S().recovery().records['cs-progress'].thisTab), ['cardiology', 'medicine']);
+  h.close();
+});
+test('the old page stands still while the newer copy opens, and warns if that never opens', () => {
+  const h = kept();
+  let giveUp,
+    clocksStopped = 0;
+  h.w.setTimeout = run => {
+    giveUp = run;
+    return 1;
+  };
+  h.w.addEventListener('study-storage-paused', () => clocksStopped++);
+  h.leave();
+  h.otherTab('cs-progress', B);
+  h.back();
+  assert.equal(h.w.document.body.inert, true);
+  assert.equal(clocksStopped, 1);
+  assert.equal(h.S().writeRaw('cs-history', '[1]'), false, 'not even a record that nobody else changed');
+  assert.equal(h.w.localStorage.getItem('cs-history'), '[]');
+  assert.equal(h.warning(), null);
+  giveUp();
+  assert.equal(h.warning(), 'Newer study work was saved.');
+  assert.equal(h.awardMedicine(), false);
+  assert.equal(h.w.localStorage.getItem('cs-progress'), B);
+  h.close();
+});
+test('leaving again before the newer copy is there does not end in the old page', () => {
+  const h = kept();
+  h.leave();
+  h.otherTab('cs-progress', B);
+  h.back();
+  h.leave();
+  h.back();
+  assert.equal(h.reloads, 2);
+  assert.equal(h.warning(), null);
+  h.close();
+});
+test('a page that comes back in a background tab opens newer work too', () => {
+  const h = kept();
+  h.leave();
+  h.otherTab('cs-progress', B);
+  h.backInBackground();
+  assert.equal(h.reloads, 1);
+  h.close();
+});
+test('an unfinished case and a page without a connection stay, and still warn before saving', () => {
+  for (const keep of [
+    h => vm.runInContext('session = { finished: false }', h.ctx),
+    h => Object.defineProperty(h.w.navigator, 'onLine', { get: () => false }),
+  ]) {
+    const h = kept();
+    keep(h);
+    h.leave();
+    h.otherTab('cs-progress', B);
+    h.back();
+    assert.equal(h.reloads, 0);
+    assert.equal(h.awardMedicine(), false);
+    assert.equal(h.warning(), 'Newer study work was saved.');
+    assert.equal(h.w.localStorage.getItem('cs-progress'), B);
+    h.close();
+  }
+  const done = kept();
+  vm.runInContext('session = { finished: true }', done.ctx);
+  done.leave();
+  done.otherTab('cs-progress', B);
+  done.back();
+  assert.equal(done.reloads, 1);
+  done.close();
+  const downloaded = kept();
+  Object.defineProperty(downloaded.w.navigator, 'onLine', { get: () => false });
+  downloaded.w.CortexOffline = { selected: () => 'a downloaded course' };
+  downloaded.leave();
+  downloaded.otherTab('cs-progress', B);
+  downloaded.back();
+  assert.equal(downloaded.reloads, 1);
+  downloaded.close();
+});
+test('a page in memory still reports storage that fails', () => {
+  const h = kept();
+  h.leave();
+  h.w.Storage.prototype.setItem = () => {
+    throw new Error('full');
+  };
+  assert.equal(h.S().writeRaw('cs-history', '[1]'), false);
+  h.back();
+  assert.equal(h.warning(), 'Your latest work could not be saved.');
+  assert.equal(h.reloads, 0);
+  h.close();
+});
+test('only a page kept in memory opens again: any other one warns as soon as a record changes', () => {
+  const h = kept();
+  h.leave(false);
+  h.otherTab('cs-progress', B);
+  h.back(false);
+  assert.equal(h.reloads, 0);
+  assert.equal(h.warning(), 'Newer study work was saved.');
+  h.close();
+});
+test('the home page also loads again when Back finds newer records or another account', () => {
+  const returns = (change, persisted = true) => {
+    const h = kept({ section: false });
+    h.leave(persisted);
+    change?.(h);
+    h.back(persisted);
+    h.close();
+    return h.reloads;
+  };
+  assert.equal(returns(), 0);
+  assert.equal(
+    returns(h => h.otherTab('cs-progress', B)),
+    1
+  );
+  assert.equal(
+    returns(h => h.otherTab('cortex-progress-owner-v1', '{"id":"someone","token":"new"}')),
+    1
+  );
+  assert.equal(
+    returns(h => h.otherTab('cs-progress', B), false),
+    0
+  );
+  // Without a connection the page would be lost.
+  assert.equal(
+    returns(h => {
+      Object.defineProperty(h.w.navigator, 'onLine', { get: () => false });
+      h.otherTab('cs-progress', B);
+    }),
+    0
+  );
+  const slow = kept({ section: false });
+  let giveUp;
+  slow.w.setTimeout = run => (giveUp = run);
+  slow.leave();
+  slow.otherTab('cs-progress', B);
+  slow.back();
+  assert.equal(slow.w.document.body.inert, true, 'no input is lost on the old copy');
+  giveUp();
+  assert.equal(slow.w.document.body.inert, false);
+  slow.close();
+  // Once a section is open, study-storage.js decides, because it knows about unsaved work.
+  assert.equal(
+    returns(h => {
+      h.loadStorage();
+      h.otherTab('cs-progress', B);
+    }),
+    0
+  );
+});

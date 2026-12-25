@@ -5781,7 +5781,7 @@
     {
      "type": "question",
      "label": "INITIAL APPROACH",
-     "question": "Fever, new regurgitant murmurs, embolic skin/eye stigmata, and a focal stroke in an IV drug user. What is the most appropriate immediate diagnostic priority?",
+     "question": "Fever, new regurgitant murmurs, embolic skin/eye stigmata, and a focal stroke in a patient who injects drugs. What is the most appropriate immediate diagnostic priority?",
      "options": [
       "Obtain at least three sets of blood cultures from separate sites and arrange echocardiography",
       "Start therapeutic anticoagulation for presumed cardioembolic stroke",
@@ -5851,8 +5851,8 @@
    ],
    "diagnosis": "Infective endocarditis with septic cerebral emboli and mycotic aneurysm",
    "pearls": [
-    "Fever, new regurgitant murmur, embolic stigmata (Osler nodes, Janeway lesions, Roth spots, splinter hemorrhages), and stroke in an IV drug user mean infective endocarditis until proven otherwise.",
-    "Get at least three blood culture sets and echocardiography (TTE then TEE); apply modified Duke criteria; S. aureus is the leading organism in IV drug users.",
+    "Fever, new regurgitant murmur, embolic stigmata (Osler nodes, Janeway lesions, Roth spots, splinter hemorrhages), and stroke in a patient who injects drugs mean infective endocarditis until proven otherwise.",
+    "Get at least three blood culture sets and echocardiography (TTE then TEE); apply modified Duke criteria; S. aureus is the leading organism in people who inject drugs.",
     "Avoid anticoagulation, antiplatelets, and tPA in IE-related stroke, mycotic aneurysms and septic infarcts make intracranial hemorrhage risk prohibitive.",
     "Valve surgery timing is multidisciplinary: small ischemic strokes rarely delay needed surgery, but recent intracranial hemorrhage does; treat the underlying opioid use disorder to prevent recurrence."
    ],

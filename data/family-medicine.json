@@ -426,7 +426,7 @@
     "Temp": "36.8 °C",
     "SpO2": "99% RA"
    },
-   "exam": "Well-appearing, obese (BMI 33 kg/m²) woman in no distress. Acanthosis nigricans noted at the posterior neck. Cardiovascular exam normal without murmurs; lungs clear. Abdomen soft, obese, nontender, no organomegaly. Distal pulses intact. Monofilament testing of both feet shows intact protective sensation; no ulcers, deformities, or skin breakdown. Fundoscopic exam without retinopathy. No peripheral edema.",
+   "exam": "Well-appearing woman with obesity (BMI 33 kg/m²), in no distress. Acanthosis nigricans noted at the posterior neck. Cardiovascular exam normal without murmurs; lungs clear. Abdomen soft, obese, nontender, no organomegaly. Distal pulses intact. Monofilament testing of both feet shows intact protective sensation; no ulcers, deformities, or skin breakdown. Fundoscopic exam without retinopathy. No peripheral edema.",
    "stages": [
     {
      "type": "question",
@@ -5339,7 +5339,7 @@
     "Temp": "36.8 °C",
     "SpO2": "95% RA"
    },
-   "exam": "The patient is obese with a crowded oropharynx (Mallampati class IV) and a large tongue; the soft palate and uvula are low-lying. The neck is thick without thyromegaly or lymphadenopathy. Nasal passages are patent. Cardiovascular exam reveals a regular rhythm with a loud S2 but no murmur or gallop; jugular venous pressure is normal. Lungs are clear to auscultation. There is trace lower-extremity edema. There is no focal neurologic deficit. The remainder of the exam is unremarkable.",
+   "exam": "The patient has obesity, a crowded oropharynx (Mallampati class IV), and a large tongue; the soft palate and uvula are low-lying. The neck is thick without thyromegaly or lymphadenopathy. Nasal passages are patent. Cardiovascular exam reveals a regular rhythm with a loud S2 but no murmur or gallop; jugular venous pressure is normal. Lungs are clear to auscultation. There is trace lower-extremity edema. There is no focal neurologic deficit. The remainder of the exam is unremarkable.",
    "stages": [
     {
      "type": "question",
@@ -5500,7 +5500,7 @@
    "id": "fm-065"
   },
   {
-   "title": "Worsening Kidney Numbers in a Long-Standing Diabetic",
+   "title": "Worsening Kidney Numbers in a Man With Long-Standing Diabetes",
    "difficulty": "medium",
    "setting": "clinic",
    "patient": "64-year-old man",
@@ -8403,7 +8403,7 @@
     "Temp": "36.8 °C",
     "SpO2": "97% RA"
    },
-   "exam": "Obese woman in no acute distress. Height 165 cm, weight 103 kg, BMI 37.8 kg/m². Waist circumference increased. Neck supple without thyromegaly; crowded oropharynx (Mallampati III). Lungs clear; heart regular without murmurs. Abdomen obese, soft, nontender, without organomegaly or striae suggestive of Cushing syndrome. Acanthosis nigricans noted at the posterior neck. Both knees show crepitus with mild medial joint-line tenderness and no effusion. No lower-extremity edema. No proximal muscle weakness. Skin without significant ecchymoses.",
+   "exam": "Woman with obesity, in no acute distress. Height 165 cm, weight 103 kg, BMI 37.8 kg/m². Waist circumference increased. Neck supple without thyromegaly; crowded oropharynx (Mallampati III). Lungs clear; heart regular without murmurs. Abdomen obese, soft, nontender, without organomegaly or striae suggestive of Cushing syndrome. Acanthosis nigricans noted at the posterior neck. Both knees show crepitus with mild medial joint-line tenderness and no effusion. No lower-extremity edema. No proximal muscle weakness. Skin without significant ecchymoses.",
    "stages": [
     {
      "type": "question",

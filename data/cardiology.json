@@ -109,7 +109,7 @@
         "Temp": "36.7 °C",
         "SpO2": "99% RA"
       },
-      "exam": "Obese man in no distress. Fundoscopic exam shows no arteriovenous nicking, hemorrhages, or papilledema. Heart is regular with normal S1 and S2; no S4 gallop and no murmurs. Lungs are clear bilaterally. Abdomen is soft and obese with no abdominal or flank bruits. Radial and femoral pulses are full and symmetric without radio-femoral delay. There is no peripheral edema. No moon facies, abdominal striae, or thyromegaly. Blood pressure is similar in both arms.",
+      "exam": "Man with obesity, in no distress. Fundoscopic exam shows no arteriovenous nicking, hemorrhages, or papilledema. Heart is regular with normal S1 and S2; no S4 gallop and no murmurs. Lungs are clear bilaterally. Abdomen is soft and obese with no abdominal or flank bruits. Radial and femoral pulses are full and symmetric without radio-femoral delay. There is no peripheral edema. No moon facies, abdominal striae, or thyromegaly. Blood pressure is similar in both arms.",
       "stages": [
         {
           "type": "question",
@@ -1476,7 +1476,7 @@
             "Infective endocarditis of the tricuspid valve"
           ],
           "answer": 1,
-          "explanation": "With structurally normal leaflets but a dilated annulus and right ventricle, the regurgitation is functional (secondary): left-heart disease and atrial fibrillation raise pulmonary and right-heart pressures, the RV and tricuspid annulus dilate, and the leaflets fail to coapt — even though the valve itself is normal. Primary tricuspid disease (e.g., rheumatic) would show thickened, scarred, or restricted leaflets. Infective endocarditis would produce vegetations and typically fever, often in injection-drug users — absent here. Carcinoid heart disease causes leaflet thickening and retraction with characteristic plaque and is accompanied by flushing/diarrhea and elevated 5-HIAA. The normal leaflets plus annular/RV dilation in the setting of left-heart disease and AF defines functional TR."
+          "explanation": "With structurally normal leaflets but a dilated annulus and right ventricle, the regurgitation is functional (secondary): left-heart disease and atrial fibrillation raise pulmonary and right-heart pressures, the RV and tricuspid annulus dilate, and the leaflets fail to coapt — even though the valve itself is normal. Primary tricuspid disease (e.g., rheumatic) would show thickened, scarred, or restricted leaflets. Infective endocarditis would produce vegetations and typically fever, often in people who inject drugs — absent here. Carcinoid heart disease causes leaflet thickening and retraction with characteristic plaque and is accompanied by flushing/diarrhea and elevated 5-HIAA. The normal leaflets plus annular/RV dilation in the setting of left-heart disease and AF defines functional TR."
         },
         {
           "type": "question",
@@ -3778,7 +3778,7 @@
           "explanation": "She has NSTEMI with high-risk features — a markedly elevated and rising troponin, dynamic ST changes, and signs of heart failure — so the correct disposition is admission with antiplatelet therapy, anticoagulation, a high-intensity statin, gentle diuresis for congestion, and early coronary angiography. Advanced age alone is not a contraindication to an invasive strategy, and elderly patients often derive the greatest absolute benefit. Discharge would send home an evolving infarct. Fibrinolysis is reserved for STEMI without timely PCI access and has no role in NSTEMI. Antibiotics treat a pneumonia that the normal temperature, clear history, and congestion-only chest X-ray argue against. Stress testing is contraindicated during an acute infarction and adds nothing once the diagnosis is biochemically established."
         }
       ],
-      "diagnosis": "Acute myocardial infarction (NSTEMI) with atypical presentation — silent ischemia in an elderly diabetic",
+      "diagnosis": "Acute myocardial infarction (NSTEMI) with atypical presentation — silent ischemia in an older woman with diabetes",
       "pearls": [
         "Elderly diabetic patients often present with anginal equivalents — dyspnea, nausea, fatigue — rather than chest pain; keep a low threshold for ECG and troponin.",
         "Diabetic cardiac autonomic neuropathy blunts ischemic pain perception, producing silent infarction.",
@@ -3801,7 +3801,7 @@
         "Temp": "36.9 °C",
         "SpO2": "98% RA"
       },
-      "exam": "Comfortable, obese man, currently pain-free. JVP normal. Lungs clear bilaterally. Heart: regular rate and rhythm, normal S1 and S2, no murmurs, gallops, or rubs. Chest wall nontender; the pain is not reproduced by palpation or position change. Abdomen soft and nontender without epigastric discomfort. Extremities: no edema, 2+ symmetric pulses, no femoral bruits. No xanthomas or xanthelasma. Neurologic exam grossly intact.",
+      "exam": "Comfortable man with obesity, currently pain-free. JVP normal. Lungs clear bilaterally. Heart: regular rate and rhythm, normal S1 and S2, no murmurs, gallops, or rubs. Chest wall nontender; the pain is not reproduced by palpation or position change. Abdomen soft and nontender without epigastric discomfort. Extremities: no edema, 2+ symmetric pulses, no femoral bruits. No xanthomas or xanthelasma. Neurologic exam grossly intact.",
       "stages": [
         {
           "type": "question",
@@ -3935,7 +3935,7 @@
             "Observe for six more hours without additional therapy"
           ],
           "answer": 0,
-          "explanation": "His troponin is rising (0.09 to 0.31 ng/mL) with persistent ST depression and ongoing pain — this is now a cocaine-associated NSTEMI and should be managed as ACS: anticoagulation, continued nitrates and benzodiazepines, and urgent coronary angiography to define the anatomy, since young cocaine users can have in-situ thrombosis, severe spasm, or surprisingly premature atherosclerosis. Discharge with a climbing troponin would be indefensible. Beta-blockade remains inappropriate in the acute intoxication phase even with improved blood pressure. Empiric fibrinolysis is not indicated without ST elevation, and cocaine-associated hypertension raises intracranial hemorrhage risk. Passive observation while myocardium infarcts wastes the window for intervention. Angiography is preferred precisely because it distinguishes thrombus, which needs PCI, from spasm, which needs vasodilators."
+          "explanation": "His troponin is rising (0.09 to 0.31 ng/mL) with persistent ST depression and ongoing pain — this is now a cocaine-associated NSTEMI and should be managed as ACS: anticoagulation, continued nitrates and benzodiazepines, and urgent coronary angiography to define the anatomy, since young people who use cocaine can have in-situ thrombosis, severe spasm, or surprisingly premature atherosclerosis. Discharge with a climbing troponin would be indefensible. Beta-blockade remains inappropriate in the acute intoxication phase even with improved blood pressure. Empiric fibrinolysis is not indicated without ST elevation, and cocaine-associated hypertension raises intracranial hemorrhage risk. Passive observation while myocardium infarcts wastes the window for intervention. Angiography is preferred precisely because it distinguishes thrombus, which needs PCI, from spasm, which needs vasodilators."
         },
         {
           "type": "question",
@@ -4410,7 +4410,7 @@
         "Temp": "36.8 °C",
         "SpO2": "95% RA"
       },
-      "exam": "Obese woman in no distress at rest. JVP 9 cm at 45 degrees. Carotid upstrokes normal without bruits. Lungs with faint bibasilar crackles; no wheezes. Cardiac exam: regular rate and rhythm, sustained nondisplaced PMI, an S4 at the apex, no S3, no murmurs or rubs. Abdomen obese and nontender without hepatomegaly. Extremities show 1+ pitting edema to the mid-shins bilaterally. Distal pulses 2+ and symmetric. No clubbing or cyanosis.",
+      "exam": "Woman with obesity, in no distress at rest. JVP 9 cm at 45 degrees. Carotid upstrokes normal without bruits. Lungs with faint bibasilar crackles; no wheezes. Cardiac exam: regular rate and rhythm, sustained nondisplaced PMI, an S4 at the apex, no S3, no murmurs or rubs. Abdomen obese and nontender without hepatomegaly. Extremities show 1+ pitting edema to the mid-shins bilaterally. Distal pulses 2+ and symmetric. No clubbing or cyanosis.",
       "stages": [
         {
           "type": "question",
@@ -4424,7 +4424,7 @@
             "Spirometry alone, since obesity suggests a pulmonary cause"
           ],
           "answer": 1,
-          "explanation": "Subacute exertional dyspnea with orthopnea, nocturnal dyspnea, and edema in an elderly hypertensive, obese woman should first be evaluated for heart failure with a natriuretic peptide level, ECG, and transthoracic echocardiogram — noninvasive tests that establish whether ventricular function is reduced or preserved and screen for valve disease. CT pulmonary angiography is not indicated without pleuritic pain, hemoptysis, acute onset, or venous thromboembolism risk factors. Invasive catheterization may eventually be needed if noninvasive testing is equivocal, but it is not the first step. A stress test targets angina-equivalent symptoms and would not explain her congestion. Spirometry may be a reasonable adjunct, but relying on it alone would miss the heart failure signs already evident on her exam (elevated JVP, crackles, edema, S4)."
+          "explanation": "Subacute exertional dyspnea with orthopnea, nocturnal dyspnea, and edema in an elderly woman with hypertension and obesity should first be evaluated for heart failure with a natriuretic peptide level, ECG, and transthoracic echocardiogram — noninvasive tests that establish whether ventricular function is reduced or preserved and screen for valve disease. CT pulmonary angiography is not indicated without pleuritic pain, hemoptysis, acute onset, or venous thromboembolism risk factors. Invasive catheterization may eventually be needed if noninvasive testing is equivocal, but it is not the first step. A stress test targets angina-equivalent symptoms and would not explain her congestion. Spirometry may be a reasonable adjunct, but relying on it alone would miss the heart failure signs already evident on her exam (elevated JVP, crackles, edema, S4)."
         },
         {
           "type": "result",
@@ -4442,7 +4442,7 @@
             "Heart failure with preserved ejection fraction"
           ],
           "answer": 3,
-          "explanation": "She has symptoms and signs of heart failure, an LVEF ≥50%, and objective evidence of elevated filling pressures (E/e' 15, left atrial enlargement, elevated NT-proBNP) — the definition of HFpEF. Her phenotype is classic: elderly, hypertensive, obese, diabetic, with sleep apnea. Note that obesity lowers natriuretic peptide levels, so an NT-proBNP of 820 pg/mL is quite significant in a patient with a BMI of 36. Chronic thromboembolic pulmonary hypertension produces isolated right-sided findings without LV hypertrophy or elevated left-sided filling pressures. Amyloidosis is worth keeping in mind with LVH, but the long hypertension history, ECG showing LVH voltage (amyloid typically shows low voltage), and absence of other red flags make it less likely. The echocardiogram excluded severe aortic stenosis."
+          "explanation": "She has symptoms and signs of heart failure, an LVEF ≥50%, and objective evidence of elevated filling pressures (E/e' 15, left atrial enlargement, elevated NT-proBNP) — the definition of HFpEF. Her phenotype is classic: older age, hypertension, obesity, diabetes, and sleep apnea. Note that obesity lowers natriuretic peptide levels, so an NT-proBNP of 820 pg/mL is quite significant in a patient with a BMI of 36. Chronic thromboembolic pulmonary hypertension produces isolated right-sided findings without LV hypertrophy or elevated left-sided filling pressures. Amyloidosis is worth keeping in mind with LVH, but the long hypertension history, ECG showing LVH voltage (amyloid typically shows low voltage), and absence of other red flags make it less likely. The echocardiogram excluded severe aortic stenosis."
         },
         {
           "type": "question",
@@ -4474,7 +4474,7 @@
       "diagnosis": "Heart failure with preserved ejection fraction (HFpEF)",
       "pearls": [
         "HFpEF is defined by heart failure symptoms, LVEF ≥50%, and objective evidence of elevated filling pressures (elevated E/e', LA enlargement, raised natriuretic peptides).",
-        "Obesity lowers natriuretic peptide levels — a 'modestly' elevated BNP or NT-proBNP in an obese patient is more significant than it looks.",
+        "Obesity lowers natriuretic peptide levels — a 'modestly' elevated BNP or NT-proBNP in a patient with obesity is more significant than it looks.",
         "SGLT2 inhibitors are the first class with trial-proven benefit in HFpEF (EMPEROR-Preserved, DELIVER) and are recommended regardless of diabetes status.",
         "Cornerstones of HFpEF care: loop diuretics for congestion plus aggressive management of hypertension, obesity, atrial fibrillation, and sleep apnea."
       ],
@@ -5286,7 +5286,7 @@
             "Pulmonary thromboembolism with infarction"
           ],
           "answer": 2,
-          "explanation": "An IV drug user with persistent fever, a tricuspid regurgitation murmur (holosystolic at the left lower sternal border, louder with inspiration), and multiple peripheral cavitary nodules has right-sided infective endocarditis throwing septic emboli to the lungs—the classic presentation. Tricuspid vegetations shower the pulmonary circulation, producing multifocal cavitating infarcts. Community-acquired pneumonia does not explain the new murmur or multifocal cavitary nodules across both lungs. Reactivation TB favors upper-lobe apical cavities and a more indolent course without a regurgitant murmur. Pulmonary embolism with infarction can cavitate rarely but does not cause sustained high fevers, leukocytosis, and a new tricuspid murmur in this context."
+          "explanation": "A patient who injects drugs and has persistent fever, a tricuspid regurgitation murmur (holosystolic at the left lower sternal border, louder with inspiration), and multiple peripheral cavitary nodules has right-sided infective endocarditis throwing septic emboli to the lungs—the classic presentation. Tricuspid vegetations shower the pulmonary circulation, producing multifocal cavitating infarcts. Community-acquired pneumonia does not explain the new murmur or multifocal cavitary nodules across both lungs. Reactivation TB favors upper-lobe apical cavities and a more indolent course without a regurgitant murmur. Pulmonary embolism with infarction can cavitate rarely but does not cause sustained high fevers, leukocytosis, and a new tricuspid murmur in this context."
         },
         {
           "type": "question",
