@@ -406,6 +406,14 @@ const StudyStorage = (() => {
         store.last = raw;
         showProblem('conflict');
       }
+      // app.js starts from an empty record when its copy is damaged. The damaged copy is still somebody's
+      // work, so the first save stops and offers it for recovery instead of replacing it.
+      if (raw !== null)
+        try {
+          JSON.parse(raw);
+        } catch {
+          store.readable = false;
+        }
     }
   }
   // Back and Forward can bring this page back from the browser's memory just as it was left, while a

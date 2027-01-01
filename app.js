@@ -204,7 +204,7 @@ function saveStreak() {
 
 const SECTION_SCRIPTS = {
   academy: [
-    'study-storage.js?v=8',
+    'study-storage.js?v=9',
     'academy-today.js?v=13',
     'study-backup.js?v=19',
     'academy-storage.js?v=6',
@@ -212,32 +212,32 @@ const SECTION_SCRIPTS = {
     'academy-portfolio.js?v=4',
   ],
   practice: [
-    'study-storage.js?v=8',
+    'study-storage.js?v=9',
     'clinical-longitudinal-engine.js?v=3',
     'clinical-longitudinal.js?v=4',
     'clinical-shift.js?v=59',
   ],
   mcat: [
-    'study-storage.js?v=8',
+    'study-storage.js?v=9',
     'mcat-item-quality-core.js?v=2',
     'mcat-item-quality.js?v=2',
     'mcat-rehearsal-engine.js?v=3',
-    'mcat-rehearsal.js?v=10',
+    'mcat-rehearsal.js?v=11',
     'mcat-repair-engine.js?v=4',
-    'mcat-repair.js?v=10',
+    'mcat-repair.js?v=11',
     'mcat-workflows.js?v=19',
     'mcat-course-engine.js?v=8',
-    'mcat-course.js?v=24',
-    'mcat-coverage.js?v=3',
+    'mcat-course.js?v=25',
+    'mcat-coverage.js?v=4',
     'mcat-v2-engine.js?v=11',
-    'mcat-v2.js?v=20',
-    'mcat.js?v=93',
+    'mcat-v2.js?v=21',
+    'mcat.js?v=94',
   ],
   // dat.js loads second on purpose: it declares window.DAT so later DAT modules can
   // register their pausers at load time. Each milestone appends its own lines here.
   dat: [
-    'study-storage.js?v=8',
-    'dat.js?v=15',
+    'study-storage.js?v=9',
+    'dat.js?v=16',
     'dat-drill-engine.js?v=2',
     'dat-practice.js?v=7',
     'dat-pat-engine.js?v=6',
@@ -250,31 +250,31 @@ const SECTION_SCRIPTS = {
     'dat-plan.js?v=5',
     'mcat-course-engine.js?v=8',
     'dat-course.js?v=1',
-    'mcat-coverage.js?v=3',
+    'mcat-coverage.js?v=4',
     'dat-coverage.js?v=1',
     'dat-progress.js?v=2',
   ],
-  anatomy: ['study-storage.js?v=8', 'academy-lessons.js?v=7', 'anatomy.js?v=47'],
+  anatomy: ['study-storage.js?v=9', 'academy-lessons.js?v=7', 'anatomy.js?v=47'],
   reference: [
-    'study-storage.js?v=8',
+    'study-storage.js?v=9',
     'ecg-engine.js?v=3',
     'academy-lessons.js?v=7',
-    'reference.js?v=62',
-    'performance-drugs.js?v=28',
+    'reference.js?v=63',
+    'performance-drugs.js?v=29',
     'ekg.js?v=42',
   ],
-  socrates: ['study-storage.js?v=8', 'socrates.js?v=51'],
+  socrates: ['study-storage.js?v=9', 'socrates.js?v=52'],
   neuro: [
-    'study-storage.js?v=8',
+    'study-storage.js?v=9',
     'python-runtime.js?v=7',
     'code-evaluator.js?v=11',
     'neuro-project-engine.js?v=4',
-    'neuro-practitioner.js?v=15',
+    'neuro-practitioner.js?v=16',
     'neuro-instruments.js?v=2',
-    'neuro.js?v=51',
+    'neuro.js?v=52',
   ],
   lab: [
-    'study-storage.js?v=8',
+    'study-storage.js?v=9',
     'lab-cps-steps.js?v=1',
     'lab-cps-atlas.js?v=2',
     'lab-cps-hunt.js?v=2',
@@ -678,15 +678,21 @@ function clinicalStatBand() {
 
 /* ---------- data ---------- */
 
+// How many cases each specialty has. Without it the home page still opens; the case bank offers a retry.
+async function loadCaseCounts() {
+  try {
+    const response = await fetch('data/manifest.json');
+    if (response.ok) store.manifest = await response.json();
+  } catch {
+    /* offline: the counts already held, if any, stay */
+  }
+  return Object.keys(store.manifest).length > 0;
+}
 async function boot() {
   initRouter();
   canonicalizePath();
   fetchVisits();
-  try {
-    store.manifest = await fetch('data/manifest.json').then(r => (r.ok ? r.json() : {}));
-  } catch {
-    /* case data unavailable; the mission page still renders, sections handle it */
-  }
+  await loadCaseCounts();
   const routed = await routeFromUrl(); // deep-link straight into a section (e.g. /medicine)
   if (!routed) renderMission();
   // First visits begin with learning; only returning visitors see release announcements.
@@ -711,6 +717,13 @@ const SEC_PATHS = Object.freeze({
 const PATH_SEC = Object.fromEntries(Object.entries(SEC_PATHS).map(([key, path]) => [path, key]));
 const RETIRED_PATHS = new Set(['genetics', 'ccma']);
 let _sectionRequest = 0;
+// Opening a page is a visit. Anything that downloads first starts one and asks, once it has its data,
+// whether the learner has left since: a late page must not replace the one they went to.
+let _visit = 0;
+function startVisit() {
+  const visit = ++_visit;
+  return { left: () => visit !== _visit };
+}
 
 function sectionUrl(key) {
   const path = SEC_PATHS[key] ? '/' + SEC_PATHS[key] : '/';
@@ -748,6 +761,7 @@ function renderSectionError(key) {
 async function openSection(key) {
   if (key === 'cogpsych') return navigateSection('academy');
   const request = ++_sectionRequest;
+  startVisit();
   if (key !== 'mcat') window.pauseMcatTools?.();
   if (key !== 'dat') window.pauseDatTools?.();
   if (key !== 'lab') window.pauseLabTools?.();
@@ -1105,6 +1119,7 @@ function showUpdateModal() {
 }
 
 function setView(node) {
+  startVisit();
   if (typeof stopPythonCode === 'function') stopPythonCode();
   window.AcademyConnect?.attach(node);
   // Every full view gets the site footer; skip if the view already appended one.
@@ -1287,7 +1302,9 @@ async function renderNeuro() {
   }
   stopTimer();
   session = null;
+  const visit = startVisit();
   await ensureSection('neuro');
+  if (visit.left()) return;
   if (typeof renderNeuroEngineering === 'function') return renderNeuroEngineering({ fromUrl: true });
 }
 
@@ -1597,6 +1614,7 @@ function renderUpdates() {
 
 function renderMission() {
   ++_sectionRequest;
+  startVisit();
   stopTimer();
   session = null;
   const gates = new URLSearchParams(location.search).get('gates') === 'prod';
@@ -1667,8 +1685,10 @@ function renderMission() {
     const button = main.querySelector('#m-quick');
     button.disabled = true;
     button.textContent = 'Opening session…';
+    const visit = startVisit();
     try {
       await ensureSection('mcat');
+      if (visit.left()) return;
       await startMcatQuickSession();
     } catch {
       button.disabled = false;
@@ -1762,6 +1782,25 @@ function renderClinicalCaseBank() {
     </div>
   </main>`);
 
+  const counted = Object.keys(store.manifest).length > 0;
+  if (!counted) {
+    const notice = el(
+      '<aside class="course-notice" role="status"><strong>The case list could not load.</strong><p>Your saved progress is unchanged. Check your connection, then try again.</p><button class="btn" id="cases-retry">Retry loading cases</button></aside>'
+    );
+    notice.querySelector('button').addEventListener('click', async event => {
+      const button = event.currentTarget;
+      button.disabled = true;
+      button.textContent = 'Loading…';
+      const loaded = await loadCaseCounts();
+      if (!button.isConnected) return;
+      if (loaded) return renderClinicalCaseBank();
+      button.disabled = false;
+      button.textContent = 'Still unavailable. Retry';
+    });
+    main.querySelector('.cs-config').before(notice);
+    main.querySelector('#mixed').disabled = true;
+  }
+
   const grid = main.querySelector('.cs-grid');
   for (const sp of SPECIALTIES) {
     const count = store.manifest[sp.key] || 0;
@@ -1771,7 +1810,9 @@ function renderClinicalCaseBank() {
     const xp = p?.xp || 0;
     const rank = rankFor(xp);
     const stat = !count
-      ? 'Generating&hellip;'
+      ? counted
+        ? 'Generating&hellip;'
+        : 'Not loaded'
       : xp > 0
         ? `Rank ${rank.rank} &middot; ${xp.toLocaleString()} XP`
         : `${count} cases`;
@@ -1822,13 +1863,19 @@ function diffMatch(c) {
   return store.diff === 'all' || c.difficulty === store.diff;
 }
 
+function caseLoadFailed() {
+  alert('Couldn’t load this case — check your connection and try again.');
+}
 async function startRandomCase(sp) {
+  const visit = startVisit();
   let data;
   try {
     data = await loadSpecialty(sp.key);
   } catch {
+    if (!visit.left()) caseLoadFailed();
     return;
   }
+  if (visit.left()) return;
   const p = prog(sp.key);
   const eligible = data.cases.filter(diffMatch);
   if (!eligible.length) return;
@@ -1839,8 +1886,10 @@ async function startRandomCase(sp) {
 }
 
 async function startMixedCase() {
+  const visit = startVisit();
   await ensureIndex();
-  if (!store.index) return;
+  if (visit.left()) return;
+  if (!store.index) return caseLoadFailed();
   const pool = store.index.filter(e => store.manifest[e.key] && (store.diff === 'all' || e.difficulty === store.diff));
   if (!pool.length) return;
   // prefer unseen across everything
@@ -1852,14 +1901,16 @@ async function startMixedCase() {
 }
 
 async function startCaseById(id, key) {
+  const visit = startVisit();
   const sp = { key, name: NAME_BY_KEY[key] || key };
   let data;
   try {
     data = await loadSpecialty(key);
   } catch {
-    alert('Couldn’t load this case — check your connection and try again.');
+    if (!visit.left()) caseLoadFailed();
     return;
   }
+  if (visit.left()) return;
   const c = data.cases.find(x => x.id === id);
   if (c) startCase(sp, c);
   else alert('This case is no longer available.');
@@ -2264,7 +2315,9 @@ function scorePill(c, t) {
 }
 
 async function renderReview(tab = 'history') {
+  const visit = startVisit();
   await ensureIndex();
+  if (visit.left()) return;
   stopTimer();
   session = null;
   const stats = clinicalStatBand().slice(2);
@@ -2355,7 +2408,10 @@ async function renderReview(tab = 'history') {
       const q = input.value.trim().toLowerCase();
       rows.replaceChildren();
       if (!store.index) {
-        rows.appendChild(emptyMsg('Search index not loaded.'));
+        rows.appendChild(emptyMsg('The case list for search could not load.'));
+        const retry = el('<button class="btn" id="search-retry">Retry</button>');
+        retry.addEventListener('click', () => renderReview('search'));
+        rows.appendChild(retry);
         return;
       }
       if (q.length < 2) {
@@ -2559,8 +2615,10 @@ function neuroStatsSnapshot() {
 async function renderStats() {
   stopTimer();
   session = null;
+  const visit = startVisit();
   await ensureSection('mcat');
   await loadMCAT();
+  if (visit.left()) return;
   courseGo('progress');
 }
 
@@ -2745,7 +2803,16 @@ function renderAcademyStats() {
       renderComingSoon('reference');
       return;
     }
-    await ensureSection('reference');
+    // These tools belong to Medicine and only open at its address.
+    history.pushState({ sec: 'reference' }, '', sectionUrl('reference'));
+    const visit = startVisit();
+    try {
+      await ensureSection('reference');
+    } catch {
+      if (!visit.left()) renderSectionError('reference');
+      return;
+    }
+    if (visit.left()) return;
     await open();
   };
   const medPathBtn = main.querySelector('#stats-medpath');
@@ -2759,7 +2826,7 @@ function renderAcademyStats() {
   if (pharmBtn)
     pharmBtn.addEventListener('click', () =>
       openMedicineTool(() => {
-        renderRefSet('pharm', 'classes');
+        return openRefSet('pharm', 'classes');
       })
     );
   const pedBtn = main.querySelector('#stats-ped');
@@ -2773,14 +2840,14 @@ function renderAcademyStats() {
   if (microBtn)
     microBtn.addEventListener('click', () =>
       openMedicineTool(() => {
-        renderRefSet('micro', 'learn');
+        return openRefSet('micro', 'learn');
       })
     );
   const labsBtn = main.querySelector('#stats-labs');
   if (labsBtn)
     labsBtn.addEventListener('click', () =>
       openMedicineTool(() => {
-        renderRefSet('labs', 'learn');
+        return openRefSet('labs', 'learn');
       })
     );
   const ekgBtn = main.querySelector('#stats-ekg');

@@ -84,7 +84,9 @@ function ltlUrl(trackId, lessonId, stepIndex) {
   history[sameLesson ? 'replaceState' : 'pushState']({ sec: 'socrates' }, '', url.pathname + url.search);
 }
 async function openLearnToLearn() {
+  const visit = window.startVisit?.();
   await loadLearnCourses();
+  if (visit?.left()) return;
   if (StudyStorage.paused) return;
   const params = new URLSearchParams(location.search);
   const track = params.get('track'),
@@ -166,7 +168,9 @@ function discName(key) {
 async function renderSocrates() {
   if (typeof stopTimer === 'function') stopTimer();
   if (typeof session !== 'undefined') session = null;
+  const visit = window.startVisit?.();
   await loadLearnCourses();
+  if (visit?.left()) return;
   ltlUrl();
 
   const root = el('<div></div>');
@@ -219,7 +223,9 @@ async function renderSocrates() {
 
 /* ---------- course overview ---------- */
 async function renderLearnTrack(trackId, requestedLessonId = null) {
+  const visit = window.startVisit?.();
   await loadLearnCourses();
+  if (visit?.left()) return;
   const track = LTL.byId[trackId];
   if (!track) {
     renderSocrates();
@@ -241,6 +247,7 @@ async function renderLearnTrack(trackId, requestedLessonId = null) {
     } catch {
       dialogueError = true;
     }
+    if (visit?.left()) return;
   }
   const total = SOC.dialogues.length;
   const done = SOC.dialogues.filter(d => SOC_DONE[d.id]).length;
@@ -399,7 +406,9 @@ function ltlStepBody(step) {
 }
 
 async function renderLtlLesson(trackId, lessonId, stepIndex = 0) {
+  const visit = window.startVisit?.();
   await loadLearnCourses();
+  if (visit?.left()) return;
   const track = LTL.byId[trackId];
   const lessonIndex = track?.lessons.findIndex(item => item.id === lessonId) ?? -1;
   if (!track || lessonIndex < 0 || !ltlLessonUnlocked(track, lessonIndex)) return renderLearnTrack(trackId, lessonId);

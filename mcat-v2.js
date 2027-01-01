@@ -235,8 +235,9 @@ function v2Unavailable(view) {
     '<main class="course-page"><h1>Learning tools could not load.</h1><p>Your saved work is unchanged.</p><button class="btn" id="v2-retry">Retry loading</button><button class="btn" data-course-view="practice">Practice</button></main>'
   );
   m.querySelector('#v2-retry').onclick = async () => {
-    await loadMcatV2();
-    v2Go(view);
+    // What is missing can be the lessons or a passage as well as the coaching tools.
+    await loadMCAT();
+    if (m.isConnected) v2Go(view);
   };
   m.querySelector('[data-course-view]').onclick = () => courseGo('practice');
   v2Shell(m, view);
@@ -312,7 +313,7 @@ function renderV2CoachHome() {
   main.querySelector('#coach-park')?.addEventListener('click', v2ParkCoach);
   main.querySelector('#cars-path-retry')?.addEventListener('click', async () => {
     await loadMcatV2();
-    renderV2CoachHome();
+    if (main.isConnected) renderV2CoachHome();
   });
   main.querySelector('#coach-resume')?.addEventListener('click', renderV2Coach);
   main
@@ -717,7 +718,7 @@ function renderV2MathHome() {
     .forEach(button => (button.onclick = () => v2StartTransfer(button.dataset.mathTransfer)));
   main.querySelector('#math-transfer-retry')?.addEventListener('click', async () => {
     await loadMcatV2();
-    renderV2MathHome();
+    if (main.isConnected) renderV2MathHome();
   });
   v2Shell(main, 'math');
 }

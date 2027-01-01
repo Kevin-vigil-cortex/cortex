@@ -62,7 +62,7 @@ test('a section address with a trailing slash or extra segments is corrected bef
   const app = fs.readFileSync('app.js', 'utf8');
   const source = name => app.match(new RegExp(`(?:async )?function ${name}\\(\\) \\{[\\s\\S]*?\\n\\}`))[0];
   const boot = source('boot');
-  assert.ok(boot.indexOf('canonicalizePath()') < boot.indexOf('fetch('), 'corrected before the first fetch');
+  assert.ok(boot.indexOf('canonicalizePath()') < boot.indexOf('loadCaseCounts()'), 'corrected before the first fetch');
   assert.match(source('routeFromUrl'), /canonicalizePath\(\)/, 'and again on Back and Forward');
 
   const visit = address => {

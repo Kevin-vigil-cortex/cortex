@@ -188,7 +188,7 @@ function datDataNotice(main) {
     e.currentTarget.disabled = true;
     e.currentTarget.textContent = 'Loading…';
     await loadDAT();
-    renderDATEntry();
+    if (notice.isConnected) renderDATEntry();
   };
   main.prepend(notice);
 }
@@ -370,7 +370,9 @@ function datRenderLanding() {
 async function renderDATEntry() {
   pauseDatTools();
   if (typeof stopTimer === 'function') stopTimer();
+  const visit = window.startVisit?.();
   await loadDAT();
+  if (visit?.left()) return;
   const params = new URLSearchParams(location.search),
     view = params.get('view') || 'today',
     unit = params.get('unit');

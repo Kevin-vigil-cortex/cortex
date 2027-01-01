@@ -9,7 +9,7 @@ const PED_HORM_LEARN = [
   { key: 'pearl', label: 'Pearl', field: 'pearl', ask: 'One board pearl?' },
 ];
 
-let PED_PROG = typeof loadJSON === 'function' ? loadJSON('cs-ped', null) : null;
+let PED_PROG = StudyStorage.read('cs-ped', null);
 
 function migratePedProg(raw) {
   const base = {
@@ -97,13 +97,10 @@ function pedProgressBand(pct, label, stat) {
 }
 
 PED_PROG = migratePedProg(PED_PROG);
+const pedStore = StudyStorage.watch('cs-ped', () => PED_PROG);
 
 function savePedProg() {
-  if (typeof safeSet === 'function') safeSet('cs-ped', JSON.stringify(PED_PROG));
-  else
-    try {
-      localStorage.setItem('cs-ped', JSON.stringify(PED_PROG));
-    } catch {}
+  return pedStore.save(PED_PROG);
 }
 
 function agentKey(a) {
@@ -211,7 +208,8 @@ async function loadPED() {
   } catch {
     PED.data = null;
   }
-  PED.loaded = true;
+  PED.loaded = Array.isArray(PED.data?.studyPath);
+  if (!PED.loaded) PED.data = null;
 }
 
 function pedModules() {
@@ -305,9 +303,19 @@ window.pedModuleCompleteById = pedModuleCompleteById;
 async function renderPerformanceDrugs(tab = 'hub', opts = {}) {
   if (typeof stopTimer === 'function') stopTimer();
   if (typeof session !== 'undefined') session = null;
+  const visit = window.startVisit?.();
   await loadPED();
+  if (visit?.left()) return;
   if (!PED.data) {
-    renderReference();
+    const root = el('<div></div>');
+    root.appendChild(topbar('reference'));
+    const main = el(
+      '<main class="panel ped-page"><button class="backbtn topback" id="pedback">&larr; Medicine</button><div class="hero"><h1>Performance drugs could not load.</h1><p class="sub">Your saved progress is unchanged. Check your connection, then try again.</p></div><button class="btn btn-solid" id="ped-retry">Try again</button></main>'
+    );
+    main.querySelector('#pedback').onclick = () => renderReference();
+    main.querySelector('#ped-retry').onclick = () => renderPerformanceDrugs(tab, opts);
+    root.appendChild(main);
+    setView(root);
     return;
   }
 
