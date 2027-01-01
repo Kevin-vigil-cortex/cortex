@@ -471,9 +471,33 @@ function medicineHubSnapshot() {
   };
 }
 
-async function medicineContinue() {
+/* Everything that says how far somebody is along the path. The performance-drug modules are counted from
+   their own file; without it, finished modules would read as not started. */
+async function loadMedicine() {
   await loadRef();
   await loadMedPath();
+  if (typeof loadPED === 'function') await loadPED();
+}
+async function openRefSet(key, tab) {
+  const visit = window.startVisit?.();
+  try {
+    await loadMedicine();
+  } catch {
+    // The Medicine page explains the failed download and has the retry.
+    if (!visit?.left()) renderReference();
+    return;
+  }
+  if (!visit?.left()) renderRefSet(key, tab);
+}
+async function medicineContinue() {
+  const visit = window.startVisit?.();
+  try {
+    await loadMedicine();
+  } catch {
+    if (!visit?.left()) medicineHome();
+    return;
+  }
+  if (visit?.left()) return;
   const path = medicinePathProgress();
   if (!path.next) return renderReference();
   await openMedicinePathNode(path.next.node);
@@ -502,8 +526,7 @@ async function renderReference() {
   if (toolParams.get('tool') === 'ecg')
     return renderEKG(toolParams.get('mode'), { record: toolParams.get('record'), focus: toolParams.get('focus') });
   try {
-    await loadRef();
-    await loadMedPath();
+    await loadMedicine();
     if (
       MED_VIEW !== requestedView ||
       location.pathname !== '/medicine' ||
@@ -1085,7 +1108,8 @@ function buildGuidedLearn(body, cfg, data, refProg, saveProg, key, opts = {}) {
       if (i >= order.length) {
         if (gidx < cats.length - 1) {
           gidx++;
-          refProg.guidedSection = gidx;
+          // Going over an earlier one again never moves the saved place back.
+          refProg.guidedSection = Math.max(refProg.guidedSection || 0, gidx);
           saveProg();
           paint();
         } else {

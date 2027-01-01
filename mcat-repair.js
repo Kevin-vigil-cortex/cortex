@@ -86,13 +86,17 @@ function launchRepairRecommendation(rec) {
   renderRepairSession();
 }
 async function startMcatQuickSession() {
+  const visit = window.startVisit?.();
   await loadMCAT();
+  if (visit?.left()) return;
   if (!repairData) return renderRepairHub();
   const rec = McatRepairCore.recommend(repairData.concepts, repairState, QLOG, Date.now());
   launchRepairRecommendation(rec);
 }
 async function renderRepairHub() {
+  const visit = window.startVisit?.();
   await loadMcatRepairs();
+  if (visit?.left()) return;
   const root = el('<div></div>');
   root.appendChild(topbar('mcat'));
   const main = el(

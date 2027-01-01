@@ -292,6 +292,9 @@
         .forEach(button => (button.onclick = () => courseOpenExam(button.dataset.rehearsalReview)));
       root.querySelector('#rehearsal-short').onclick = renderLegacySimHome;
       root.querySelector('#rehearsal-back').onclick = renderMCAT;
+      // A form is unavailable when its questions did not download: offer them again here.
+      if (reports.some(report => report.error) && typeof mcatDataNotice === 'function')
+        mcatDataNotice(root.querySelector('main'));
       setView(root);
       lockControls(root);
     } catch {
@@ -304,7 +307,7 @@
       root.querySelector('#rehearsal-retry').onclick = async () => {
         catalog = null;
         await loadMCAT();
-        home(selected);
+        if (root.isConnected) home(selected);
       };
       root.querySelector('#rehearsal-saved').onclick = renderCourseProgress;
       setView(root);

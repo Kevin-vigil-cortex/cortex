@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "build": "41c120b3c5e40c90b207",
+  "build": "a48d06424c467ad5c5c0",
   "packs": [
     {
       "id": "mcat",
@@ -56,8 +56,8 @@
         },
         {
           "url": "/app.js",
-          "bytes": 123115,
-          "sha256": "67cdee9b208d24befa68ca2de7a50af65dd9a2555245478b9e33a5ef9d7606e5"
+          "bytes": 125673,
+          "sha256": "e05555b1e65b31b2515b09a7c0f4942baf7bc61c61764ab19515c1658b51ef36"
         },
         {
           "url": "/assets/fonts/cormorant-garamond-latin-wght-italic.woff2",
@@ -197,7 +197,7 @@
         {
           "url": "/index.html",
           "bytes": 9614,
-          "sha256": "39c4b5c4a8f08b1bf7f626b3fd04b50ff074d99cebe3136b2e325fff57a3789c"
+          "sha256": "263cffb48a813ee233a2fc051b9722e1c7bc1909a0aab697e05a96cd7446dc57"
         },
         {
           "url": "/lab-cps-atlas.css",
@@ -226,13 +226,13 @@
         },
         {
           "url": "/mcat-course.js",
-          "bytes": 60273,
-          "sha256": "a41c85b19507fb765321bc2d73ed577436df11e8f5f520a28c31dbdaae655da3"
+          "bytes": 60727,
+          "sha256": "fe7fa84c98fa6d4a010c09d083cc2f7f5542e53a5907ef252cd47ae5231ac1a6"
         },
         {
           "url": "/mcat-coverage.js",
-          "bytes": 8610,
-          "sha256": "3b698fb235ac84059aa9ee89a060d9bcd37284ff23625abe3de3d448aeb99b96"
+          "bytes": 8629,
+          "sha256": "a539465395406cc07925a36037c679777af18ef1aa365f60c0cad99dbd1319d4"
         },
         {
           "url": "/mcat-item-quality-core.js",
@@ -251,8 +251,8 @@
         },
         {
           "url": "/mcat-rehearsal.js",
-          "bytes": 33602,
-          "sha256": "e7ca9c4491d183ffcaa879a526aa28ca70e3ae12a5294a0140f1296ea5028685"
+          "bytes": 33855,
+          "sha256": "5d3c98d44aa20629a87189dd08d895377202535d85bfa4f6bfccf9071897d7f3"
         },
         {
           "url": "/mcat-repair-engine.js",
@@ -266,8 +266,8 @@
         },
         {
           "url": "/mcat-repair.js",
-          "bytes": 17924,
-          "sha256": "4cb911995b9dfcb31b68fb9a86a1ed79e1520fcc122f524fb99ba369bcd68ab0"
+          "bytes": 18060,
+          "sha256": "ace3d2bad9a2d8df83682170c49be25f1cf2ae1d4537a61129537fb2f97af6d9"
         },
         {
           "url": "/mcat-v2-engine.js",
@@ -281,8 +281,8 @@
         },
         {
           "url": "/mcat-v2.js",
-          "bytes": 95747,
-          "sha256": "5c61dd16cb993c9da067fabdaffccfa68fc570f32c4e8c3f76f7197d30b9e6fa"
+          "bytes": 95894,
+          "sha256": "d3750fbe5a8219a67df58665726012f3838e3f32f2c584460a9644c1039ccd4a"
         },
         {
           "url": "/mcat-workflows.css",
@@ -296,8 +296,8 @@
         },
         {
           "url": "/mcat.js",
-          "bytes": 113794,
-          "sha256": "49efc77ffd962156a442f6b80197130ec3871acb6b3171e9a1f4901a44c1e36e"
+          "bytes": 114209,
+          "sha256": "2e65d6eea5d51c9afe5b01c25e43d5e118fb4799882a0458cfb1c06e536e0e6c"
         },
         {
           "url": "/offline-core.js",
@@ -326,8 +326,8 @@
         },
         {
           "url": "/study-storage.js",
-          "bytes": 20113,
-          "sha256": "a43e63ee9d968a77ecdcc0cc1aedc812ae5bdb2c1deae439acd70e477a9f7ce8"
+          "bytes": 20438,
+          "sha256": "02633dcfd4379d47f87ec3048931f7020f7f14f4c0cb842c883bce96cadc3d13"
         },
         {
           "url": "/styles.css",
@@ -390,8 +390,8 @@
         },
         {
           "url": "/app.js",
-          "bytes": 123115,
-          "sha256": "67cdee9b208d24befa68ca2de7a50af65dd9a2555245478b9e33a5ef9d7606e5"
+          "bytes": 125673,
+          "sha256": "e05555b1e65b31b2515b09a7c0f4942baf7bc61c61764ab19515c1658b51ef36"
         },
         {
           "url": "/assets/fonts/cormorant-garamond-latin-wght-italic.woff2",
@@ -510,8 +510,8 @@
         },
         {
           "url": "/dat.js",
-          "bytes": 19708,
-          "sha256": "b7ce34c02563ee758cdfd4d12495bf3b155ccdba2b8b73fd740ad9d04178bf32"
+          "bytes": 19800,
+          "sha256": "073f456755e8c11c34bbf8e656f2e58e3d8a2a0927156727c5669d83dd0b3332"
         },
         {
           "url": "/data/academy-curriculum.json",
@@ -781,7 +781,7 @@
         {
           "url": "/index.html",
           "bytes": 9614,
-          "sha256": "39c4b5c4a8f08b1bf7f626b3fd04b50ff074d99cebe3136b2e325fff57a3789c"
+          "sha256": "263cffb48a813ee233a2fc051b9722e1c7bc1909a0aab697e05a96cd7446dc57"
         },
         {
           "url": "/lab-cps-atlas.css",
@@ -810,8 +810,8 @@
         },
         {
           "url": "/mcat-coverage.js",
-          "bytes": 8610,
-          "sha256": "3b698fb235ac84059aa9ee89a060d9bcd37284ff23625abe3de3d448aeb99b96"
+          "bytes": 8629,
+          "sha256": "a539465395406cc07925a36037c679777af18ef1aa365f60c0cad99dbd1319d4"
         },
         {
           "url": "/mcat-repair.css",
@@ -855,8 +855,8 @@
         },
         {
           "url": "/study-storage.js",
-          "bytes": 20113,
-          "sha256": "a43e63ee9d968a77ecdcc0cc1aedc812ae5bdb2c1deae439acd70e477a9f7ce8"
+          "bytes": 20438,
+          "sha256": "02633dcfd4379d47f87ec3048931f7020f7f14f4c0cb842c883bce96cadc3d13"
         },
         {
           "url": "/styles.css",
@@ -919,8 +919,8 @@
         },
         {
           "url": "/app.js",
-          "bytes": 123115,
-          "sha256": "67cdee9b208d24befa68ca2de7a50af65dd9a2555245478b9e33a5ef9d7606e5"
+          "bytes": 125673,
+          "sha256": "e05555b1e65b31b2515b09a7c0f4942baf7bc61c61764ab19515c1658b51ef36"
         },
         {
           "url": "/assets/fonts/cormorant-garamond-latin-wght-italic.woff2",
@@ -1000,7 +1000,7 @@
         {
           "url": "/index.html",
           "bytes": 9614,
-          "sha256": "39c4b5c4a8f08b1bf7f626b3fd04b50ff074d99cebe3136b2e325fff57a3789c"
+          "sha256": "263cffb48a813ee233a2fc051b9722e1c7bc1909a0aab697e05a96cd7446dc57"
         },
         {
           "url": "/lab-cps-atlas.css",
@@ -1059,8 +1059,8 @@
         },
         {
           "url": "/socrates.js",
-          "bytes": 35041,
-          "sha256": "7011d41461fbd49bd9617c0a7ee6f85487e8c6279c15ce86b3c1a51bfda18384"
+          "bytes": 35344,
+          "sha256": "4f1fa3b7ead6e2341bba8250a30cb066036c53d14a54a50ba3234a2ce0b04ba9"
         },
         {
           "url": "/study-backup.js",
@@ -1069,8 +1069,8 @@
         },
         {
           "url": "/study-storage.js",
-          "bytes": 20113,
-          "sha256": "a43e63ee9d968a77ecdcc0cc1aedc812ae5bdb2c1deae439acd70e477a9f7ce8"
+          "bytes": 20438,
+          "sha256": "02633dcfd4379d47f87ec3048931f7020f7f14f4c0cb842c883bce96cadc3d13"
         },
         {
           "url": "/styles.css",
@@ -1133,8 +1133,8 @@
         },
         {
           "url": "/app.js",
-          "bytes": 123115,
-          "sha256": "67cdee9b208d24befa68ca2de7a50af65dd9a2555245478b9e33a5ef9d7606e5"
+          "bytes": 125673,
+          "sha256": "e05555b1e65b31b2515b09a7c0f4942baf7bc61c61764ab19515c1658b51ef36"
         },
         {
           "url": "/assets/fonts/cormorant-garamond-latin-wght-italic.woff2",
@@ -1364,7 +1364,7 @@
         {
           "url": "/index.html",
           "bytes": 9614,
-          "sha256": "39c4b5c4a8f08b1bf7f626b3fd04b50ff074d99cebe3136b2e325fff57a3789c"
+          "sha256": "263cffb48a813ee233a2fc051b9722e1c7bc1909a0aab697e05a96cd7446dc57"
         },
         {
           "url": "/lab-cps-atlas.css",
@@ -1428,8 +1428,8 @@
         },
         {
           "url": "/study-storage.js",
-          "bytes": 20113,
-          "sha256": "a43e63ee9d968a77ecdcc0cc1aedc812ae5bdb2c1deae439acd70e477a9f7ce8"
+          "bytes": 20438,
+          "sha256": "02633dcfd4379d47f87ec3048931f7020f7f14f4c0cb842c883bce96cadc3d13"
         },
         {
           "url": "/styles.css",
@@ -1502,8 +1502,8 @@
         },
         {
           "url": "/app.js",
-          "bytes": 123115,
-          "sha256": "67cdee9b208d24befa68ca2de7a50af65dd9a2555245478b9e33a5ef9d7606e5"
+          "bytes": 125673,
+          "sha256": "e05555b1e65b31b2515b09a7c0f4942baf7bc61c61764ab19515c1658b51ef36"
         },
         {
           "url": "/assets/brain-lateral.svg",
@@ -1673,7 +1673,7 @@
         {
           "url": "/index.html",
           "bytes": 9614,
-          "sha256": "39c4b5c4a8f08b1bf7f626b3fd04b50ff074d99cebe3136b2e325fff57a3789c"
+          "sha256": "263cffb48a813ee233a2fc051b9722e1c7bc1909a0aab697e05a96cd7446dc57"
         },
         {
           "url": "/lab-cps-atlas.css",
@@ -1737,8 +1737,8 @@
         },
         {
           "url": "/study-storage.js",
-          "bytes": 20113,
-          "sha256": "a43e63ee9d968a77ecdcc0cc1aedc812ae5bdb2c1deae439acd70e477a9f7ce8"
+          "bytes": 20438,
+          "sha256": "02633dcfd4379d47f87ec3048931f7020f7f14f4c0cb842c883bce96cadc3d13"
         },
         {
           "url": "/styles.css",
@@ -1806,8 +1806,8 @@
         },
         {
           "url": "/app.js",
-          "bytes": 123115,
-          "sha256": "67cdee9b208d24befa68ca2de7a50af65dd9a2555245478b9e33a5ef9d7606e5"
+          "bytes": 125673,
+          "sha256": "e05555b1e65b31b2515b09a7c0f4942baf7bc61c61764ab19515c1658b51ef36"
         },
         {
           "url": "/assets/fonts/cormorant-garamond-latin-wght-italic.woff2",
@@ -1922,7 +1922,7 @@
         {
           "url": "/index.html",
           "bytes": 9614,
-          "sha256": "39c4b5c4a8f08b1bf7f626b3fd04b50ff074d99cebe3136b2e325fff57a3789c"
+          "sha256": "263cffb48a813ee233a2fc051b9722e1c7bc1909a0aab697e05a96cd7446dc57"
         },
         {
           "url": "/lab-cps-atlas.css",
@@ -1976,8 +1976,8 @@
         },
         {
           "url": "/performance-drugs.js",
-          "bytes": 54353,
-          "sha256": "46bd5510bafdc716900417792c54e0ab7710177d464acbb12b31302a811e7e7f"
+          "bytes": 54998,
+          "sha256": "6f07a63f9d6a1c0cdf7d3ff3af8d4b0ce7374c1929264fbe6d9218e65a1aa7f8"
         },
         {
           "url": "/pomodoro.js",
@@ -1986,8 +1986,8 @@
         },
         {
           "url": "/reference.js",
-          "bytes": 55157,
-          "sha256": "fa64371a38256cd93cfed104830776af81f41408818141055c9dac8ce68b2f13"
+          "bytes": 55999,
+          "sha256": "0a80d8df3dcb9a76aec8bcd5bfe86f9a0c9ccce5d99d29891a389035b72a0ebd"
         },
         {
           "url": "/study-backup.js",
@@ -1996,8 +1996,8 @@
         },
         {
           "url": "/study-storage.js",
-          "bytes": 20113,
-          "sha256": "a43e63ee9d968a77ecdcc0cc1aedc812ae5bdb2c1deae439acd70e477a9f7ce8"
+          "bytes": 20438,
+          "sha256": "02633dcfd4379d47f87ec3048931f7020f7f14f4c0cb842c883bce96cadc3d13"
         },
         {
           "url": "/styles.css",
@@ -2060,8 +2060,8 @@
         },
         {
           "url": "/app.js",
-          "bytes": 123115,
-          "sha256": "67cdee9b208d24befa68ca2de7a50af65dd9a2555245478b9e33a5ef9d7606e5"
+          "bytes": 125673,
+          "sha256": "e05555b1e65b31b2515b09a7c0f4942baf7bc61c61764ab19515c1658b51ef36"
         },
         {
           "url": "/assets/brain-lateral.svg",
@@ -2171,7 +2171,7 @@
         {
           "url": "/index.html",
           "bytes": 9614,
-          "sha256": "39c4b5c4a8f08b1bf7f626b3fd04b50ff074d99cebe3136b2e325fff57a3789c"
+          "sha256": "263cffb48a813ee233a2fc051b9722e1c7bc1909a0aab697e05a96cd7446dc57"
         },
         {
           "url": "/lab-cps-atlas.css",
@@ -2215,8 +2215,8 @@
         },
         {
           "url": "/neuro-practitioner.js",
-          "bytes": 93587,
-          "sha256": "ea400098ccc30e2087823855f1127b49c29b9aa8b1e09a23c8d2576dff9b1b91"
+          "bytes": 93620,
+          "sha256": "7fce30108a7f102124019979861755c02ea560b8c2dd682ecae37456be26805f"
         },
         {
           "url": "/neuro-project-engine.js",
@@ -2225,8 +2225,8 @@
         },
         {
           "url": "/neuro.js",
-          "bytes": 201198,
-          "sha256": "8d12d9485bc531f6e30480e0ad9c84473cb52a4e6bbc816b70435c0e43fbea91"
+          "bytes": 201785,
+          "sha256": "5a0a66d7076b257a3e94f46a5bae48f72143c2583ea90758d4f2ebebc1bf0ee1"
         },
         {
           "url": "/offline-core.js",
@@ -2265,8 +2265,8 @@
         },
         {
           "url": "/study-storage.js",
-          "bytes": 20113,
-          "sha256": "a43e63ee9d968a77ecdcc0cc1aedc812ae5bdb2c1deae439acd70e477a9f7ce8"
+          "bytes": 20438,
+          "sha256": "02633dcfd4379d47f87ec3048931f7020f7f14f4c0cb842c883bce96cadc3d13"
         },
         {
           "url": "/styles.css",

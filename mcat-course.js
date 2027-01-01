@@ -174,20 +174,23 @@ function wireCourseModes(main, rerender) {
       })
   );
 }
+// Shown in place of a page whose lessons did not download. It keeps that page's address and goes back to it.
+function courseUnavailable(reopen, view = 'course', unit) {
+  coursePauseTools();
+  const main = el(
+    '<main class="course-page"><h1>Course unavailable</h1><p>Lessons could not load. Your saved progress is unchanged.</p><button class="btn" id="course-retry">Retry</button><button class="btn" data-course-view="practice">Open practice</button></main>'
+  );
+  main.querySelector('#course-retry').onclick = async () => {
+    await loadMcatCourse();
+    if (view === 'coverage') await loadMCAT();
+    if (main.isConnected) reopen();
+  };
+  main.querySelector('[data-course-view]').onclick = () => courseGo('practice');
+  courseView(main, view, unit);
+}
 function renderCourseHome() {
   coursePauseTools();
-  if (!courseData) {
-    const main = el(
-      '<main class="course-page"><h1>Course unavailable</h1><p>Lessons could not load. Your saved progress is unchanged.</p><button class="btn" id="course-retry">Retry</button><button class="btn" data-course-view="practice">Open practice</button></main>'
-    );
-    main.querySelector('#course-retry').onclick = async () => {
-      await loadMcatCourse();
-      renderCourseHome();
-    };
-    main.querySelector('[data-course-view]').onclick = () => courseGo('practice');
-    courseView(main);
-    return;
-  }
+  if (!courseData) return courseUnavailable(renderCourseHome);
   const m = McatCourseCore.metrics(courseData, courseState),
     rec = courseRec();
   const main =
@@ -237,6 +240,7 @@ function courseStudyTaskDone(r, unitId) {
   if (typeof v2CompleteActivity === 'function') v2CompleteActivity('course', unitId);
 }
 function renderCourseUnit(id, requested) {
+  if (!courseData) return courseUnavailable(() => renderCourseUnit(id, requested), 'course', id);
   const u = courseUnit(id);
   if (!u) return renderCourseHome();
   coursePauseTools();
@@ -672,7 +676,7 @@ function courseLab(host, u, r) {
   draw();
 }
 function renderCoursePlacement() {
-  if (!courseData) return renderCourseHome();
+  if (!courseData) return courseUnavailable(renderCoursePlacement, 'course', 'starting-check');
   coursePauseTools();
   const placementUnits = courseData.units.filter(u => u.placementEligible !== false);
   const p = courseState.placement,
@@ -863,7 +867,7 @@ function courseSavedWork(main) {
 }
 function renderCourseProgress() {
   coursePauseTools();
-  if (!courseData) return renderCourseHome();
+  if (!courseData) return courseUnavailable(renderCourseProgress, 'progress');
   const m = McatCourseCore.metrics(courseData, courseState),
     reports = courseExamReports(),
     ratio = x => (x.total ? `${Math.round((100 * x.correct) / x.total)}%` : '—');
