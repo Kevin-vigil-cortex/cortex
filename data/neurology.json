@@ -148,7 +148,7 @@
             "Findings are nondiagnostic; repeat imaging in 6 hours"
           ],
           "answer": 0,
-          "explanation": "A small ischemic core (15 mL) with a large volume of hypoperfused but salvageable tissue (90 mL), giving a mismatch ratio of 6, is a favorable profile. DAWN and DEFUSE-3 showed that selected patients with anterior circulation large vessel occlusion and this kind of core-penumbra mismatch benefit from endovascular thrombectomy 6-24 hours after last known well. The findings are not a completed infarct; the point is that most threatened tissue is still salvageable. Thrombolysis is not made safe by perfusion imaging and remains outside its time window. The data are clearly diagnostic, so repeating imaging in 6 hours would only allow the penumbra to infarct."
+          "explanation": "A small ischemic core (15 mL) with a large volume of hypoperfused but salvageable tissue (90 mL), giving a mismatch ratio of 6, is a favorable profile. DAWN and DEFUSE-3 showed that selected patients with anterior circulation large vessel occlusion and this kind of core-penumbra mismatch benefit from endovascular thrombectomy 6-24 hours after last known well. The findings are not a completed infarct; the point is that most threatened tissue is still salvageable. Perfusion imaging does not make thrombolysis safe regardless of time. The data are clearly diagnostic, so repeating imaging in 6 hours would only allow the penumbra to infarct."
         },
         {
           "type": "question",
@@ -158,10 +158,10 @@
             "Yes, give alteplase since she is within 9 hours of waking",
             "Give half-dose alteplase as a bridge to thrombectomy",
             "Thrombolysis is mandatory before thrombectomy in all cases",
-            "No - last known well is >4.5 hours, so she is outside the window; proceed to thrombectomy"
+            "No - proceed directly to thrombectomy, which is available now and supported by her imaging"
           ],
           "answer": 3,
-          "explanation": "Her last known well is over 4.5 hours ago, so IV thrombolysis is contraindicated by time; the correct path is mechanical thrombectomy based on the favorable perfusion profile. Giving alteplase because she presented within 9 hours of waking confuses discovery time with last known well and would expose her to bleeding risk without proven benefit. Half-dose alteplase as a bridge is not a validated strategy here and still violates the time window. Thrombolysis is not mandatory before thrombectomy; in late-window, mismatch-selected patients, thrombectomy alone is appropriate. Selection by physiology, not the clock alone, drives late-window care."
+          "explanation": "Her last known well is about 9 hours ago, past the standard 4.5-hour window, and she has a large vessel occlusion with a favorable perfusion profile, so the best path is prompt mechanical thrombectomy. Time alone is not an absolute bar: the 2026 stroke guideline supports thrombolysis for selected patients with unknown onset or 4.5 to 9 hours from onset who meet advanced imaging criteria. She is at the edge of that range with thrombectomy available. Counting 9 hours from waking confuses discovery time with last known well. Half-dose alteplase as a bridge is not a validated strategy. Thrombolysis is not mandatory before thrombectomy; in late-window, mismatch-selected patients, thrombectomy alone is appropriate. Selection by physiology, not the clock alone, drives late-window care."
         },
         {
           "type": "question",
@@ -174,7 +174,7 @@
             "Start lifelong dual antiplatelet therapy instead"
           ],
           "answer": 2,
-          "explanation": "She has newly diagnosed atrial fibrillation and a large completed infarct. Starting full-dose anticoagulation immediately markedly increases the risk of hemorrhagic transformation of a large infarct. Never anticoagulating is wrong because AFib with a high CHA2DS2-VASc score confers substantial recurrent embolic risk. Indefinite dual antiplatelet therapy is inferior to anticoagulation for cardioembolic prevention and adds bleeding risk. The correct approach is to delay oral anticoagulation, guided by infarct size and bleeding risk, often using a staged 1-3-6-12 day strategy in which larger strokes wait longer, after confirming no hemorrhagic transformation on follow-up imaging. This balances recurrence against bleeding."
+          "explanation": "She has newly diagnosed atrial fibrillation and a large completed infarct. Starting full-dose anticoagulation immediately markedly increases the risk of hemorrhagic transformation of a large infarct. Never anticoagulating is wrong because AFib with a high CHA2DS2-VASc score confers substantial recurrent embolic risk. Indefinite dual antiplatelet therapy is inferior to anticoagulation for cardioembolic prevention and adds bleeding risk. The correct approach is to delay oral anticoagulation, guided by infarct size and bleeding risk, after confirming no hemorrhagic transformation on follow-up imaging. Trials now support starting a DOAC within about 4 days in most patients, but they included few very severe strokes, so a longer delay is reasonable after a large infarct. This balances recurrence against bleeding."
         }
       ],
       "diagnosis": "Right M1 large vessel occlusion stroke treated with late-window mechanical thrombectomy",
@@ -182,7 +182,7 @@
         "Wake-up and late-presenting strokes can still be treated: CT/MR perfusion identifies salvageable penumbra.",
         "DAWN and DEFUSE-3 support thrombectomy 6-24 hours from last known well in selected LVO patients with favorable mismatch.",
         "A small ischemic core with a large penumbra (high mismatch ratio) predicts benefit from reperfusion.",
-        "The thrombolysis clock starts at last known well, not when symptoms were discovered."
+        "The thrombolysis clock starts at last known well, not when symptoms were discovered; selected patients past 4.5 hours may still qualify by advanced imaging."
       ],
       "id": "nr-002"
     },
@@ -856,13 +856,13 @@
           "label": "MANAGEMENT",
           "question": "When should oral anticoagulation be initiated?",
           "options": [
-            "Within the first 24 hours regardless of infarct size",
+            "Immediately, before repeat brain imaging",
             "Never, given her age and bleeding risk",
-            "Delay several days, guided by infarct size (e.g., the '1-3-6-12 day' approach), once hemorrhagic transformation is excluded",
+            "Start a DOAC early, within about 4 days of the stroke, once hemorrhagic transformation is excluded",
             "Treat with aspirin alone indefinitely instead of anticoagulation"
           ],
           "answer": 2,
-          "explanation": "After excluding hemorrhagic transformation, the evidence-based approach to a moderate-sized cardioembolic infarct is to delay oral anticoagulation for several days, guided by infarct size and bleeding risk, commonly using the staged 1-3-6-12 day strategy in which larger strokes wait longer. Starting within 24 hours regardless of size increases hemorrhagic transformation risk for larger infarcts. Never anticoagulating leaves a high CHA2DS2-VASc patient unprotected from recurrent embolism. Aspirin alone indefinitely is inferior to anticoagulation for AFib-related stroke prevention. Timing balances early recurrence against hemorrhagic transformation."
+          "explanation": "After imaging excludes hemorrhagic transformation, starting a DOAC within about 4 days is supported for a moderate-sized cardioembolic infarct. In the CATALYST analysis of randomized trials, starting within 4 days lowered recurrent stroke by 30% compared with starting later, with no increase in bleeding into the brain. This has moved practice away from the older 1-3-6-12 day rule, which made larger strokes wait longer. Few patients with very severe strokes were studied, so a longer, individualized delay is still reasonable for very large infarcts or any hemorrhage. Starting before brain imaging risks anticoagulating a patient who is already bleeding. Never anticoagulating leaves a high CHA2DS2-VASc patient unprotected from recurrent embolism. Aspirin alone indefinitely is inferior to anticoagulation for AFib-related stroke prevention."
         },
         {
           "type": "question",
@@ -882,7 +882,7 @@
       "pearls": [
         "Atrial fibrillation causes cardioembolic strokes, which are often larger and carry a higher risk of hemorrhagic transformation.",
         "CHA2DS2-VASc guides long-term anticoagulation; a high score in AFib mandates anticoagulation over antiplatelet therapy.",
-        "Timing of anticoagulation after cardioembolic stroke balances recurrence against hemorrhagic transformation (commonly the '1-3-6-12 day' approach).",
+        "Timing of anticoagulation after cardioembolic stroke balances recurrence against hemorrhagic transformation (starting a DOAC within about 4 days is supported once imaging excludes hemorrhage; individualize for very large infarcts).",
         "DOACs are preferred over warfarin for nonvalvular AFib stroke prevention."
       ],
       "id": "nr-010"
@@ -1281,11 +1281,11 @@
           "options": [
             "Intravenous vitamin K and fresh frozen plasma",
             "Resume apixaban once his symptoms stabilize",
-            "Hold apixaban, reverse anticoagulation with andexanet alfa or 4-factor prothrombin complex concentrate, and obtain urgent neurosurgical consultation for evacuation",
+            "Hold apixaban, reverse anticoagulation with 4-factor prothrombin complex concentrate, and obtain urgent neurosurgical consultation for evacuation",
             "Mannitol infusion and observation in the emergency department"
           ],
           "answer": 2,
-          "explanation": "A symptomatic 18-mm subdural hematoma with 7 mm of midline shift in a deteriorating patient requires holding and reversing the anticoagulant plus urgent neurosurgical consultation; collections of this size with shift and progressive deficits are treated with surgical evacuation, most often burr-hole drainage for chronic subdurals. Apixaban, a factor Xa inhibitor, is reversed with andexanet alfa or, where unavailable, 4-factor prothrombin complex concentrate. Vitamin K and fresh frozen plasma reverse warfarin, not direct Xa inhibitors — a near-normal INR does not exclude a therapeutic apixaban effect. Resuming apixaban now would feed ongoing hemorrhage; reintroduction is deferred until after treatment and imaging stability, balanced against his stroke risk. Mannitol with passive observation temporizes intracranial pressure at best and ignores both the ongoing anticoagulant effect and the definitive surgical problem."
+          "explanation": "A symptomatic 18-mm subdural hematoma with 7 mm of midline shift in a deteriorating patient requires holding and reversing the anticoagulant plus urgent neurosurgical consultation; collections of this size with shift and progressive deficits are treated with surgical evacuation, most often burr-hole drainage for chronic subdurals. Apixaban, a factor Xa inhibitor, is reversed with 4-factor prothrombin complex concentrate; the specific agent andexanet alfa was withdrawn from the US market in December 2025 over clotting risk. Vitamin K and fresh frozen plasma reverse warfarin, not direct Xa inhibitors — a near-normal INR does not exclude a therapeutic apixaban effect. Resuming apixaban now would feed ongoing hemorrhage; reintroduction is deferred until after treatment and imaging stability, balanced against his stroke risk. Mannitol with passive observation temporizes intracranial pressure at best and ignores both the ongoing anticoagulant effect and the definitive surgical problem."
         },
         {
           "type": "question",
@@ -1305,7 +1305,7 @@
       "pearls": [
         "In an elderly anticoagulated patient, weeks of fluctuating confusion, headache, and gait decline after minor (even forgotten) head trauma is a chronic subdural until CT proves otherwise.",
         "Subdural blood is crescentic and crosses sutures; mixed densities mean bleeding of different ages. Bridging-vein tears in an atrophic brain are the mechanism.",
-        "A normal INR does not exclude a direct oral anticoagulant effect — reverse apixaban with andexanet alfa or 4-factor PCC before surgery.",
+        "A normal INR does not exclude a direct oral anticoagulant effect — reverse apixaban with 4-factor PCC before surgery.",
         "After burr-hole drainage, a subdural drain left for 24–48 hours significantly reduces recurrence and mortality."
       ],
       "id": "nr-015"

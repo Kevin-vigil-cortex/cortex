@@ -4181,7 +4181,7 @@
       "Andexanet alfa"
      ],
      "answer": 1,
-     "explanation": "For warfarin-associated ICH with an elevated INR, the standard is rapid reversal with four-factor prothrombin complex concentrate (4F-PCC) PLUS IV vitamin K. PCC works within minutes to replace vitamin K-dependent factors (II, VII, IX, X) and corrects the INR faster and with less volume than plasma; IV vitamin K is given concurrently because PCC's effect is transient and vitamin K provides durable correction by restoring hepatic factor synthesis. Vitamin K alone is far too slow (hours) for an expanding bleed. FFP is inferior to PCC—slower, large volume, risk of overload—and is only used when PCC is unavailable. Andexanet alfa reverses factor Xa inhibitors (apixaban/rivaroxaban), not warfarin.",
+     "explanation": "For warfarin-associated ICH with an elevated INR, the standard is rapid reversal with four-factor prothrombin complex concentrate (4F-PCC) PLUS IV vitamin K. PCC works within minutes to replace vitamin K-dependent factors (II, VII, IX, X) and corrects the INR faster and with less volume than plasma; IV vitamin K is given concurrently because PCC's effect is transient and vitamin K provides durable correction by restoring hepatic factor synthesis. Vitamin K alone is far too slow (hours) for an expanding bleed. FFP is inferior to PCC—slower, large volume, risk of overload—and is only used when PCC is unavailable. Andexanet alfa targeted factor Xa inhibitors (apixaban/rivaroxaban), not warfarin, and was withdrawn from the US market in December 2025.",
      "isCorrect": null
     },
     {
@@ -4261,15 +4261,15 @@
     {
      "type": "question",
      "label": "MANAGEMENT",
-     "question": "She has an apixaban-associated ICH with her last dose ~3 hours ago and an elevated anti-Xa level. What is the most appropriate specific reversal agent?",
+     "question": "She has an apixaban-associated ICH with her last dose ~3 hours ago and an elevated anti-Xa level. What is the most appropriate reversal agent?",
      "options": [
       "Idarucizumab",
-      "Andexanet alfa (a recombinant factor Xa decoy) as the targeted reversal agent for apixaban/rivaroxaban; 4-factor PCC is a reasonable alternative if andexanet is unavailable",
+      "4-factor prothrombin complex concentrate (4F-PCC)",
       "Protamine sulfate",
       "Vitamin K plus fresh frozen plasma"
      ],
      "answer": 1,
-     "explanation": "Andexanet alfa is the targeted reversal agent for factor Xa inhibitors (apixaban, rivaroxaban): it is a recombinant, catalytically inactive factor Xa decoy that sequesters the drug, and it is indicated for life-threatening bleeding such as ICH, particularly when the last dose was recent (within ~18 hours) and the anti-Xa level is elevated. Where andexanet is unavailable, 4-factor PCC is a reasonable alternative. Idarucizumab specifically reverses dabigatran (a direct thrombin inhibitor), not apixaban. Protamine reverses heparin. Vitamin K plus FFP is the warfarin strategy and is ineffective for direct Xa inhibitors. Activated charcoal can be considered if the last dose was very recent (within ~2-4 hours).",
+     "explanation": "4-factor prothrombin complex concentrate (4F-PCC) is the reversal strategy for life-threatening bleeding such as ICH on a factor Xa inhibitor (apixaban, rivaroxaban): it supplies clotting factors to overcome the drug rather than binding it. Reversal matters most when the last dose was recent and the anti-Xa level is elevated, as here. Andexanet alfa, a recombinant factor Xa decoy, was the targeted agent, but it was withdrawn from the US market in December 2025 after data showed more serious and fatal clotting events. Idarucizumab specifically reverses dabigatran (a direct thrombin inhibitor), not apixaban. Protamine reverses heparin. Vitamin K plus FFP is the warfarin strategy and is ineffective for direct Xa inhibitors. Activated charcoal can be considered if the last dose was very recent (within ~2-4 hours).",
      "isCorrect": null
     },
     {
@@ -4304,7 +4304,7 @@
    "diagnosis": "Apixaban (DOAC, factor Xa inhibitor)-associated intracerebral hemorrhage",
    "pearls": [
     "Standard INR/PT/aPTT are unreliable for factor Xa inhibitors; a calibrated anti-Xa assay best reflects apixaban/rivaroxaban effect, but reversal is driven by timing and clinical picture.",
-    "Andexanet alfa is the targeted reversal agent for apixaban/rivaroxaban; idarucizumab reverses dabigatran; 4F-PCC is the alternative when andexanet is unavailable.",
+    "4F-PCC is used to reverse apixaban/rivaroxaban in life-threatening bleeding; idarucizumab reverses dabigatran. Andexanet alfa left the US market in December 2025.",
     "Alteplase is contraindicated within 48 hours of a DOAC dose (for ischemic stroke) and always in hemorrhage; lower systolic BP smoothly to ~140 mmHg.",
     "After anticoagulant-associated ICH, hold anticoagulation and decide on delayed, individualized resumption versus left atrial appendage occlusion."
    ],

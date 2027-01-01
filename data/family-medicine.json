@@ -2494,22 +2494,22 @@
      "question": "For this patient without established cardiovascular disease or diabetes, what is the most appropriate next step to guide statin therapy?",
      "options": [
       "Start a high-intensity statin immediately without further assessment",
-      "Calculate his 10-year ASCVD risk using the pooled cohort risk estimator",
+      "Calculate his 10-year ASCVD risk using the PREVENT equations",
       "Order coronary angiography",
       "Recommend no treatment because he is asymptomatic"
      ],
      "answer": 1,
-     "explanation": "In primary prevention (no established ASCVD or diabetes) for an adult aged 40-75 with LDL between 70 and 189 mg/dL, the next step is to estimate the 10-year ASCVD risk with the pooled cohort equations; this risk category drives the decision and intensity of statin therapy along with shared decision-making. Starting a statin without risk stratification skips the guideline-recommended step (though his risk factors make treatment likely). Coronary angiography is invasive and not indicated in an asymptomatic patient. Withholding treatment simply because he is asymptomatic ignores his substantial modifiable risk and family history; risk must be quantified first."
+     "explanation": "In primary prevention (no established ASCVD or diabetes) for an adult aged 30-79 with LDL between 70 and 189 mg/dL, the next step is to estimate the 10-year ASCVD risk with the PREVENT equations, which have replaced the pooled cohort equations; this risk category drives the decision and intensity of statin therapy along with shared decision-making. Starting a statin without risk stratification skips the guideline-recommended step (though his risk factors make treatment likely). Coronary angiography is invasive and not indicated in an asymptomatic patient. Withholding treatment simply because he is asymptomatic ignores his substantial modifiable risk and family history; risk must be quantified first."
     },
     {
      "type": "result",
      "label": "LABS & RISK",
-     "content": "Fasting lipid panel:\nTotal cholesterol 248 mg/dL\nLDL-C 168 mg/dL\nHDL-C 38 mg/dL\nTriglycerides 190 mg/dL\nHemoglobin A1c 5.6%\nCalculated 10-year ASCVD risk: 22% (high risk)"
+     "content": "Fasting lipid panel:\nTotal cholesterol 248 mg/dL\nLDL-C 168 mg/dL\nHDL-C 38 mg/dL\nTriglycerides 190 mg/dL\nHemoglobin A1c 5.6%\nCalculated 10-year ASCVD risk (PREVENT equations): 9.6% (intermediate risk, 5 to <10%)"
     },
     {
      "type": "question",
      "label": "MANAGEMENT",
-     "question": "Based on a 10-year ASCVD risk of 22%, what statin intensity is most appropriate?",
+     "question": "His 10-year ASCVD risk of 9.6% is just below the high-risk cutoff of 10%, and his LDL-C is 168 mg/dL. Which treatment is most appropriate?",
      "options": [
       "No statin; lifestyle changes alone",
       "Low-intensity statin",
@@ -2517,7 +2517,7 @@
       "A fibrate as first-line"
      ],
      "answer": 2,
-     "explanation": "A 10-year ASCVD risk of 22% places him in the high-risk category (≥20% is high risk), so a high-intensity statin to lower LDL by >=50% is appropriate, alongside intensive lifestyle change. Lifestyle alone is insufficient given his elevated calculated risk and LDL. Low-intensity statins are reserved for those who cannot tolerate higher doses. Fibrates primarily lower triglycerides and are not first-line for LDL-driven ASCVD risk reduction; statins are the cornerstone. Smoking cessation should also be strongly addressed."
+     "explanation": "A PREVENT 10-year ASCVD risk of 9.6% is at the top of the intermediate category (5 to <10%), where a moderate- to high-intensity statin is recommended. With an LDL-C of 168 mg/dL, active smoking, and risk so close to the high-risk cutoff (≥10%), a high-intensity statin to lower LDL by >=50% is the best of these choices, alongside intensive lifestyle change. Lifestyle alone is insufficient given his elevated calculated risk and LDL. Low-intensity statins are reserved for those who cannot tolerate higher doses. Fibrates primarily lower triglycerides and are not first-line for LDL-driven ASCVD risk reduction; statins are the cornerstone. Smoking cessation should also be strongly addressed."
     },
     {
      "type": "question",
@@ -2525,12 +2525,12 @@
      "question": "He still hopes to avoid medication with diet alone. What is the best counseling about lifestyle and statin therapy?",
      "options": [
       "Lifestyle change can replace statins entirely at his risk level",
-      "Lifestyle modification (diet, exercise, smoking cessation) is essential and complementary, but at his high risk a statin is recommended in addition, not instead",
+      "Lifestyle modification (diet, exercise, smoking cessation) is essential and complementary, but at his level of risk a statin is recommended in addition, not instead",
       "Diet has no effect on cardiovascular risk",
       "He should try diet for a year before any statin regardless of risk"
      ],
      "answer": 1,
-     "explanation": "Lifestyle modification, a heart-healthy diet, regular exercise, weight loss, and especially smoking cessation, is foundational and complements pharmacotherapy, but at a calculated high ASCVD risk it does not replace a statin; the strongest evidence for risk reduction at this level supports adding a statin. Claiming lifestyle alone suffices at high risk underestimates his danger. Saying diet has no effect is false; diet meaningfully influences lipids and risk. Delaying a statin for a year of diet alone is inappropriate for a high-risk patient and forgoes proven benefit. Smoking cessation here offers among the greatest absolute risk reductions available."
+     "explanation": "Lifestyle modification, a heart-healthy diet, regular exercise, weight loss, and especially smoking cessation, is foundational and complements pharmacotherapy, but at his calculated ASCVD risk and LDL it does not replace a statin; the strongest evidence for risk reduction at this level supports adding a statin. Claiming lifestyle alone suffices underestimates his danger. Saying diet has no effect is false; diet meaningfully influences lipids and risk. Delaying a statin for a year of diet alone is inappropriate for a patient at this level of risk and forgoes proven benefit. Smoking cessation here offers among the greatest absolute risk reductions available."
     },
     {
      "type": "question",
@@ -2546,11 +2546,11 @@
      "explanation": "After initiating or adjusting statin therapy, a follow-up lipid panel in about 4-12 weeks assesses adherence and the LDL-lowering response (expecting >=50% reduction with high-intensity therapy), with periodic monitoring thereafter (e.g., every 3-12 months). Routine weekly liver enzyme and CK monitoring is unnecessary; baseline transaminases are reasonable, and CK is checked when muscle symptoms arise rather than on a fixed weekly schedule. Doing no follow-up labs misses non-adherence and inadequate response. Waiting 5 years to recheck delays detection of suboptimal control. Counsel him to report muscle pain, and reinforce lifestyle and smoking cessation at follow-up."
     }
    ],
-   "diagnosis": "Hyperlipidemia (elevated LDL, high ASCVD risk)",
+   "diagnosis": "Hyperlipidemia (elevated LDL, intermediate ASCVD risk)",
    "pearls": [
-    "In primary prevention for adults 40-75 with LDL 70-189, calculate the 10-year ASCVD risk to guide statin decisions.",
-    "High ASCVD risk warrants a high-intensity statin aiming for >=50% LDL reduction, plus aggressive lifestyle change.",
-    "Lifestyle modification and smoking cessation complement but do not replace statins in high-risk patients.",
+    "In primary prevention for adults 30-79 with LDL 70-189, calculate the 10-year ASCVD risk with the PREVENT equations to guide statin decisions.",
+    "PREVENT risk of 5 to <10% calls for a moderate- to high-intensity statin; risk of 10% or more warrants a high-intensity statin aiming for >=50% LDL reduction, plus aggressive lifestyle change.",
+    "Lifestyle modification and smoking cessation complement but do not replace statins when a statin is indicated.",
     "Recheck a lipid panel 4-12 weeks after starting therapy to confirm adherence and response, then monitor periodically."
    ],
    "id": "fm-030"
@@ -3259,15 +3259,15 @@
       "Start allopurinol at full target dose immediately with no prophylaxis"
      ],
      "answer": 1,
-     "explanation": "Urate-lowering therapy with allopurinol is initiated after the acute flare resolves, started low and titrated up to a serum urate target (commonly <6 mg/dL, or <5 mg/dL with tophi), with concurrent anti-inflammatory prophylaxis (low-dose colchicine or NSAID) for several months because urate-lowering can paradoxically trigger flares early on. Avoiding urate-lowering therapy entirely is wrong for recurrent gout, tophi, or urate nephrolithiasis. Thiazide diuretics like hydrochlorothiazide RAISE serum urate and can precipitate gout, so reconsidering his antihypertensive (e.g., switching toward losartan, which is mildly uricosuric) is appropriate. Starting at full dose without titration or prophylaxis increases flare risk and adverse effects."
+     "explanation": "Urate-lowering therapy with allopurinol can be started once the acute flare resolves (the ACR also supports starting during a flare if anti-inflammatory treatment is given), started low and titrated up to a serum urate target (commonly <6 mg/dL, or <5 mg/dL with tophi), with concurrent anti-inflammatory prophylaxis (low-dose colchicine or NSAID) for several months because urate-lowering can paradoxically trigger flares early on. Avoiding urate-lowering therapy entirely is wrong for recurrent gout, tophi, or urate nephrolithiasis. Thiazide diuretics like hydrochlorothiazide RAISE serum urate and can precipitate gout, so reconsidering his antihypertensive (e.g., switching toward losartan, which is mildly uricosuric) is appropriate. Starting at full dose without titration or prophylaxis increases flare risk and adverse effects."
     }
    ],
    "diagnosis": "Gout, acute",
    "pearls": [
     "Acute gout: sudden, exquisitely painful monoarthritis, classically the first MTP (podagra); arthrocentesis showing negatively birefringent needle-shaped urate crystals confirms it and helps exclude septic arthritis.",
     "Serum uric acid can be normal during an acute flare, do not rely on it to diagnose or exclude gout.",
-    "Treat acute flares with an NSAID, colchicine, or glucocorticoid; do NOT start or stop urate-lowering therapy during the flare.",
-    "Begin allopurinol after the flare, titrate to a urate target (<6 mg/dL) with colchicine/NSAID prophylaxis; thiazides and alcohol/purine-rich diets raise urate."
+    "Treat acute flares with an NSAID, colchicine, or glucocorticoid; do NOT stop established urate-lowering therapy during the flare, and only start it with anti-inflammatory cover.",
+    "Begin allopurinol after the flare (or during it with anti-inflammatory cover), titrate to a urate target (<6 mg/dL) with colchicine/NSAID prophylaxis; thiazides and alcohol/purine-rich diets raise urate."
    ],
    "id": "fm-040"
   },

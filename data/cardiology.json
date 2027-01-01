@@ -205,22 +205,22 @@
           "options": [
             "Begin high-intensity statin therapy without further evaluation",
             "Repeat the lipid panel in 5 years",
-            "Calculate her 10-year ASCVD risk using the pooled cohort equations",
+            "Calculate her 10-year ASCVD risk using the PREVENT equations",
             "Start ezetimibe monotherapy",
             "Order invasive coronary angiography"
           ],
           "answer": 2,
-          "explanation": "For primary prevention in adults aged 40–75 with LDL-C between 70 and 189 mg/dL and no diabetes, the statin decision is anchored to the estimated 10-year ASCVD risk from the pooled cohort equations, which integrate age, sex, blood pressure, cholesterol, smoking, and diabetes. Secondary causes (hypothyroidism, diabetes, liver disease) should be excluded at the same time. High-intensity statin without risk calculation is reserved for clinical ASCVD or LDL-C ≥190 mg/dL; her LDL of 158 mg/dL does not automatically qualify. Repeating the panel in 5 years ignores an actionable result in a smoker with hypertension. Ezetimibe is an add-on agent, not initial monotherapy. Invasive angiography has no role in an asymptomatic patient."
+          "explanation": "For primary prevention in adults aged 30–79 with LDL-C between 70 and 189 mg/dL and no diabetes, the statin decision is anchored to the estimated 10-year ASCVD risk from the PREVENT equations, which integrate age, sex, blood pressure, cholesterol, smoking, diabetes, and kidney function and have replaced the older pooled cohort equations. Secondary causes (hypothyroidism, diabetes, liver disease) should be excluded at the same time. High-intensity statin without risk calculation is reserved for clinical ASCVD or LDL-C ≥190 mg/dL; her LDL of 158 mg/dL does not automatically qualify. Repeating the panel in 5 years ignores an actionable result in a smoker with hypertension. Ezetimibe is an add-on agent, not initial monotherapy. Invasive angiography has no role in an asymptomatic patient."
         },
         {
           "type": "result",
           "label": "RISK CALCULATION & LABS",
-          "content": "10-year ASCVD risk (pooled cohort equations): 12.4% — intermediate risk (7.5–19.9%)\nHbA1c 5.5%\nTSH 1.6 µIU/mL\nAST 22 U/L, ALT 25 U/L\nCreatinine 0.8 mg/dL\nConfirmed fasting lipid panel: LDL-C 158 mg/dL, HDL-C 46 mg/dL, triglycerides 170 mg/dL"
+          "content": "10-year ASCVD risk (PREVENT equations): 4.8% — borderline risk (3 to <5%)\nHbA1c 5.5%\nTSH 1.6 µIU/mL\nAST 22 U/L, ALT 25 U/L\nCreatinine 0.8 mg/dL\nConfirmed fasting lipid panel: LDL-C 158 mg/dL, HDL-C 46 mg/dL, triglycerides 170 mg/dL"
         },
         {
           "type": "question",
           "label": "MANAGEMENT",
-          "question": "Based on her 10-year ASCVD risk of 12.4%, which of the following is the most appropriate management?",
+          "question": "Based on her 10-year ASCVD risk of 4.8%, her LDL-C of 158 mg/dL, and her ongoing smoking, which of the following is the most appropriate management to offer?",
           "options": [
             "Lifestyle changes alone, with repeat lipid panel in 5 years",
             "Moderate-intensity statin therapy (e.g., atorvastatin 20 mg daily)",
@@ -229,7 +229,7 @@
             "Ezetimibe monotherapy"
           ],
           "answer": 1,
-          "explanation": "Her risk of 12.4% places her in the intermediate-risk category (7.5–19.9%), for which guidelines recommend a moderate-intensity statin — such as atorvastatin 20 mg or rosuvastatin 10 mg — targeting a 30–49% LDL-C reduction, alongside lifestyle change and aggressive smoking-cessation support. Her active smoking and hypertension are risk enhancers that strengthen the case for treatment. Lifestyle alone is insufficient at this risk level and delays proven event reduction. PCSK9 inhibitors are reserved for clinical ASCVD or familial hypercholesterolemia inadequately controlled on maximal statin therapy. Fenofibrate is used mainly for triglycerides ≥500 mg/dL to prevent pancreatitis, not for LDL lowering. Ezetimibe is an adjunct when statins are not tolerated or LDL goals are unmet, not first-line monotherapy."
+          "explanation": "Her risk of 4.8% places her at the top of the borderline category (3 to <5%), where the decision is individualized and, if a statin is chosen, moderate intensity is used — such as atorvastatin 20 mg or rosuvastatin 10 mg — targeting a 30–49% LDL-C reduction, alongside lifestyle change and aggressive smoking-cessation support. Her LDL-C close to 160 mg/dL, active smoking, and hypertension favor offering treatment. Waiting 5 years to look again leaves those risks unaddressed. PCSK9 inhibitors are reserved for clinical ASCVD or familial hypercholesterolemia inadequately controlled on maximal statin therapy. Fenofibrate is used mainly for triglycerides ≥500 mg/dL to prevent pancreatitis, not for LDL lowering. Ezetimibe is an adjunct when statins are not tolerated or LDL goals are unmet, not first-line monotherapy."
         },
         {
           "type": "question",
@@ -243,7 +243,7 @@
             "Resting transthoracic echocardiogram"
           ],
           "answer": 0,
-          "explanation": "When the statin decision is uncertain in intermediate-risk patients, guidelines endorse coronary artery calcium scoring as the best tiebreaker. A CAC score of 100 or more, or at or above the 75th percentile for age and sex, favors starting a statin, while a score of zero generally supports deferral — with the important caveat that deferral does not apply to active smokers, patients with diabetes, or those with a strong family history, so her smoking already tempers a zero result. Stress echocardiography detects flow-limiting ischemia, not subclinical atherosclerosis, and is inappropriate in an asymptomatic patient. Carotid intima-media thickness is no longer recommended for routine risk refinement. High-sensitivity troponin is not a guideline tool for statin decisions. A resting echocardiogram evaluates structure and function, not atherosclerotic burden."
+          "explanation": "When the statin decision is uncertain in borderline- or intermediate-risk patients, guidelines endorse coronary artery calcium scoring as the best tiebreaker. A CAC score of 100 or more, or at or above the 75th percentile for age and sex, favors starting a statin, while a score of zero generally supports deferral — with the important caveat that deferral does not apply to active smokers, patients with diabetes, or those with a strong family history, so her smoking already tempers a zero result. Stress echocardiography detects flow-limiting ischemia, not subclinical atherosclerosis, and is inappropriate in an asymptomatic patient. Carotid intima-media thickness is no longer recommended for routine risk refinement. High-sensitivity troponin is not a guideline tool for statin decisions. A resting echocardiogram evaluates structure and function, not atherosclerotic burden."
         },
         {
           "type": "result",
@@ -265,9 +265,9 @@
           "explanation": "A repeat lipid panel 4–12 weeks after statin initiation confirms the expected 30–49% LDL-C reduction for a moderate-intensity agent and serves as the single best adherence check; thereafter, testing every 3–12 months is reasonable. Baseline transaminases are recommended before starting, but routine serial liver function tests are not — they are checked only if symptoms such as fatigue, anorexia, or jaundice develop, since serious hepatotoxicity is rare. Routine creatine kinase monitoring is likewise not recommended in asymptomatic patients; CK is reserved for those with muscle pain or weakness. Skipping follow-up testing forfeits the chance to detect nonadherence or inadequate response. Waiting 5 years defeats the purpose of confirming treatment effect."
         }
       ],
-      "diagnosis": "Primary hyperlipidemia warranting moderate-intensity statin therapy for intermediate 10-year ASCVD risk",
+      "diagnosis": "Primary hyperlipidemia warranting moderate-intensity statin therapy for borderline 10-year ASCVD risk with a high coronary calcium score",
       "pearls": [
-        "For primary prevention (age 40–75, LDL 70–189, no diabetes), the statin decision is driven by the pooled cohort equations: intermediate risk (7.5–19.9%) merits a moderate-intensity statin.",
+        "For primary prevention (LDL 70–189, no diabetes), the statin decision is driven by the PREVENT equations: low <3%, borderline 3 to <5%, intermediate 5 to <10%, high ≥10%. A moderate-intensity statin is the choice when borderline risk is treated.",
         "Coronary artery calcium scoring is the guideline-endorsed tiebreaker when the statin decision is uncertain — but CAC 0 does not justify deferral in people who smoke or have diabetes.",
         "Automatic high-intensity statin indications: clinical ASCVD or LDL-C ≥190 mg/dL.",
         "Recheck lipids 4–12 weeks after starting a statin; do not order routine CK or serial LFTs in asymptomatic patients."

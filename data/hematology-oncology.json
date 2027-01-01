@@ -571,7 +571,7 @@
       "Iron supplementation"
      ],
      "answer": 1,
-     "explanation": "Hydroxyurea is the disease-modifying therapy that reduces the frequency of vaso-occlusive crises and acute chest syndrome by increasing fetal hemoglobin (HbF), which inhibits HbS polymerization; she should continue and have the dose optimized. Lifelong daily opioids do not prevent crises and carry dependence and hyperalgesia risks. Routine monthly transfusions are used for specific indications (e.g., stroke prevention), not for general pain-crisis prophylaxis, and add iron-overload risk. Iron supplementation is contraindicated/unnecessary—patients with sickle cell disease are at risk for iron overload, not deficiency, unless specifically documented. Newer agents (e.g., L-glutamine, crizanlizumab, voxelotor) are adjuncts in selected patients."
+     "explanation": "Hydroxyurea is the disease-modifying therapy that reduces the frequency of vaso-occlusive crises and acute chest syndrome by increasing fetal hemoglobin (HbF), which inhibits HbS polymerization; she should continue and have the dose optimized. Lifelong daily opioids do not prevent crises and carry dependence and hyperalgesia risks. Routine monthly transfusions are used for specific indications (e.g., stroke prevention), not for general pain-crisis prophylaxis, and add iron-overload risk. Iron supplementation is contraindicated/unnecessary—patients with sickle cell disease are at risk for iron overload, not deficiency, unless specifically documented. Newer agents (e.g., L-glutamine, crizanlizumab) are adjuncts in selected patients. Voxelotor was withdrawn in September 2024 over safety."
     }
    ],
    "diagnosis": "Sickle cell disease (HbSS) — acute vaso-occlusive pain crisis",
@@ -4603,11 +4603,11 @@
      "options": [
       "Immediate allogeneic hematopoietic stem cell transplant",
       "Intensive AML-type induction chemotherapy",
-      "Erythropoiesis-stimulating agent (e.g., epoetin alfa), guided by serum EPO level and transfusion burden",
+      "Luspatercept",
       "Hydroxyurea to lower the blast count"
      ],
      "answer": 2,
-     "explanation": "For lower-risk MDS with symptomatic anemia and a low serum EPO level, erythropoiesis-stimulating agents are first-line and can reduce transfusion needs; luspatercept is especially effective in MDS with ring sideroblasts/SF3B1 mutation. Allogeneic transplant is the only cure but is reserved for higher-risk disease given its toxicity, especially at age 75. Intensive AML induction is for higher-risk MDS or transformation, not lower-risk disease with 4% blasts. Hydroxyurea controls proliferative myeloid disorders and does not treat the cytopenias of lower-risk MDS."
+     "explanation": "For lower-risk MDS with anemia that may need regular transfusion, luspatercept is approved first-line. In the COMMANDS trial 58.5% of patients became transfusion independent with a hemoglobin rise, versus 31.2% on epoetin alfa, and it is especially effective in MDS with ring sideroblasts/SF3B1 mutation, as here. Erythropoiesis-stimulating agents remain an alternative, mainly when the serum EPO level is low. Allogeneic transplant is the only cure but is reserved for higher-risk disease given its toxicity, especially at age 75. Intensive AML induction is for higher-risk MDS or transformation, not lower-risk disease with 4% blasts. Hydroxyurea controls proliferative myeloid disorders and does not treat the cytopenias of lower-risk MDS."
     },
     {
      "type": "question",
@@ -4627,7 +4627,7 @@
    "pearls": [
     "Refractory macrocytic anemia with cytopenias and a low reticulocyte count despite replete B12/folate should prompt evaluation for myelodysplastic syndrome.",
     "Hallmark smear findings include oval macrocytes, hypogranular and pseudo-Pelger-Huet neutrophils; marrow shows ring sideroblasts and multilineage dysplasia with under 20% blasts.",
-    "Risk stratify with IPSS-R: lower-risk disease is treated supportively (ESAs, luspatercept for ring sideroblast/SF3B1 subtype), while higher-risk disease prompts hypomethylating agents or transplant.",
+    "Risk stratify with IPSS-R: lower-risk disease is treated supportively (luspatercept first-line, especially for the ring sideroblast/SF3B1 subtype; ESAs are an alternative), while higher-risk disease prompts hypomethylating agents or transplant.",
     "Chronic transfusion leads to iron overload; monitor ferritin and consider chelation in transfusion-dependent lower-risk patients."
    ],
    "id": "ho-052"
@@ -6687,15 +6687,15 @@
     {
      "type": "question",
      "label": "MANAGEMENT",
-     "question": "Staging shows a locally advanced (T3) node-positive esophageal adenocarcinoma without distant metastases. What is the standard approach?",
+     "question": "Staging shows a locally advanced (T3) node-positive esophageal adenocarcinoma without distant metastases. He is fit for intensive treatment. What is the preferred approach?",
      "options": [
       "Immediate esophagectomy alone",
-      "Neoadjuvant chemoradiation followed by esophagectomy",
+      "Perioperative chemotherapy (FLOT) before and after esophagectomy",
       "Endoscopic mucosal resection",
       "Palliative stenting only"
      ],
      "answer": 1,
-     "explanation": "For locally advanced, resectable (e.g., T3 and/or node-positive) esophageal cancer, neoadjuvant chemoradiation followed by esophagectomy improves survival over surgery alone and is standard. Immediate esophagectomy alone is reserved for early-stage disease. Endoscopic mucosal resection is curative only for very early, mucosa-confined (T1a/high-grade dysplasia) lesions, not a T3 node-positive tumor. Palliative stenting relieves dysphagia in metastatic/unresectable disease but does not treat curable locoregional cancer. This patient still has no distant metastases, so curative-intent trimodality therapy is appropriate."
+     "explanation": "For locally advanced, resectable (e.g., T3 and/or node-positive) esophageal adenocarcinoma, perioperative FLOT chemotherapy with esophagectomy is preferred in fit patients. In the ESOPEC trial it gave longer survival than chemoradiation followed by surgery (median about 5.5 versus 3 years). Neoadjuvant chemoradiation remains an option for some patients, such as those who cannot tolerate FLOT. Immediate esophagectomy alone is reserved for early-stage disease. Endoscopic mucosal resection is curative only for very early, mucosa-confined (T1a/high-grade dysplasia) lesions, not a T3 node-positive tumor. Palliative stenting relieves dysphagia in metastatic/unresectable disease but does not treat curable locoregional cancer. This patient still has no distant metastases, so curative-intent combined therapy is appropriate."
     }
    ],
    "diagnosis": "Distal esophageal adenocarcinoma arising in Barrett esophagus (locally advanced)",
@@ -6703,7 +6703,7 @@
     "Progressive dysphagia (solids then liquids) plus weight loss is mechanical obstruction until proven otherwise—get EGD with biopsy, not a PPI trial.",
     "GERD → Barrett (intestinal metaplasia with goblet cells) → adenocarcinoma of the distal esophagus; squamous cell cancer links to smoking, alcohol, achalasia, and webs in the proximal esophagus.",
     "EUS is best for T/N (locoregional) staging; add PET/CT to detect distant metastasis.",
-    "Locally advanced resectable esophageal cancer: neoadjuvant chemoradiation then esophagectomy; EMR only for mucosa-confined early lesions."
+    "Locally advanced resectable esophageal adenocarcinoma: perioperative FLOT with esophagectomy in fit patients (chemoradiation then surgery is the alternative); EMR only for mucosa-confined early lesions."
    ],
    "id": "ho-076"
   },

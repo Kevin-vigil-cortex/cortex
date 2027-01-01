@@ -3519,7 +3519,7 @@
       "Order an abdominal ultrasound as the definitive preoperative study for large defects"
      ],
      "answer": 1,
-     "explanation": "For a large complex incisional hernia, a CT scan of the abdomen and pelvis is the imaging study of choice. It precisely measures the fascial defect width, identifies hernia contents, assesses for loss of domain (hernia sac volume relative to abdominal cavity), and helps plan whether component separation or mesh will be needed. Direct primary suture repair (choice 1) of a large defect has unacceptably high recurrence and ignores planning needs. A binder (choice 3) is only a temporizing/symptom measure, not definitive. Ultrasound (choice 4) is operator-dependent and inadequate for mapping large midline defects and loss of domain; CT is far superior for surgical planning.",
+     "explanation": "For a large complex incisional hernia, a CT scan of the abdomen and pelvis is the imaging study of choice. It precisely measures the fascial defect width, identifies hernia contents, assesses for loss of domain (hernia sac volume relative to abdominal cavity), and helps plan whether component separation or mesh will be needed. Direct primary suture repair of a large defect has unacceptably high recurrence and ignores planning needs. A binder is only a temporizing/symptom measure, not definitive. Ultrasound is operator-dependent and inadequate for mapping large midline defects and loss of domain; CT is far superior for surgical planning.",
      "answer_explanations": null
     },
     {
@@ -3538,7 +3538,7 @@
       "Begin therapeutic anticoagulation to prevent perioperative DVT"
      ],
      "answer": 1,
-     "explanation": "Glycemic control (HbA1c 8.1% is elevated), weight reduction (BMI 38), and confirmed smoking cessation are the highest-yield modifiable factors. Poor glucose control, obesity, and active smoking all markedly increase surgical site infection, wound dehiscence, and hernia recurrence. Statins (choice 1) should be continued and are not a relevant bleeding concern. Prolonged preoperative oral antibiotics (choice 3) do not prevent SSI and promote resistance; perioperative prophylaxis is given at induction. Routine therapeutic anticoagulation (choice 4) is not indicated electively and increases bleeding; mechanical and standard pharmacologic VTE prophylaxis is used perioperatively, not therapeutic dosing.",
+     "explanation": "Glycemic control (HbA1c 8.1% is elevated), weight reduction (BMI 38), and confirmed smoking cessation are the highest-yield modifiable factors. Poor glucose control, obesity, and active smoking all markedly increase surgical site infection, wound dehiscence, and hernia recurrence. Statins should be continued and are not a relevant bleeding concern. Prolonged preoperative oral antibiotics do not prevent SSI and promote resistance; perioperative prophylaxis is given at induction. Routine therapeutic anticoagulation is not indicated electively and increases bleeding; mechanical and standard pharmacologic VTE prophylaxis is used perioperatively, not therapeutic dosing.",
      "answer_explanations": null
     },
     {
@@ -3552,7 +3552,7 @@
       "Laparoscopic intraperitoneal bridging mesh leaving the defect open with no fascial closure"
      ],
      "answer": 1,
-     "explanation": "A large midline defect with lateralized rectus muscles benefits from component separation to mobilize the abdominal wall and restore the linea alba tension-free, combined with retromuscular (sublay/Rives-Stoppa) mesh reinforcement, which has the lowest recurrence and good wound outcomes. Posterior component separation via transversus abdominis release is a workhorse for this. Primary suture repair alone (choice 1) has very high recurrence for defects this size. Onlay mesh over skin without fascial closure (choice 3) is not a real anatomic repair. Bridging mesh without fascial reapproximation (choice 4) leaves the defect open, restores neither function nor the linea alba, and has higher recurrence/bulging than mesh-reinforced primary fascial closure.",
+     "explanation": "A large midline defect with lateralized rectus muscles benefits from component separation to mobilize the abdominal wall and restore the linea alba tension-free, combined with retromuscular (sublay/Rives-Stoppa) mesh reinforcement, which has the lowest recurrence and good wound outcomes. Posterior component separation via transversus abdominis release is a workhorse for this. Primary suture repair alone has very high recurrence for defects this size. Onlay mesh over skin without fascial closure is not a real anatomic repair. Bridging mesh without fascial reapproximation leaves the defect open, restores neither function nor the linea alba, and has higher recurrence/bulging than mesh-reinforced primary fascial closure.",
      "answer_explanations": null
     },
     {
@@ -3566,7 +3566,7 @@
       "Remove all closed-suction drains within the first 12 hours postoperatively"
      ],
      "answer": 1,
-     "explanation": "After large abdominal wall reconstruction, returning viscera to a tightened cavity can raise intra-abdominal pressure, so monitoring for abdominal compartment syndrome (oliguria, rising airway pressures, abdominal distension) is critical, along with watching for surgical site occurrences (seroma, infection) given the large dissection. Early ambulation and pulmonary hygiene reduce VTE and atelectasis. Heavy core exercise (choice 1) is contraindicated early and risks disruption. Strict prolonged NPO (choice 3) is unnecessary; diet advances with return of bowel function. Drains (choice 4) are left until output is low to prevent seroma; removing them at 12 hours is premature and increases fluid collections.",
+     "explanation": "After large abdominal wall reconstruction, returning viscera to a tightened cavity can raise intra-abdominal pressure, so monitoring for abdominal compartment syndrome (oliguria, rising airway pressures, abdominal distension) is critical, along with watching for surgical site occurrences (seroma, infection) given the large dissection. Early ambulation and pulmonary hygiene reduce VTE and atelectasis. Heavy core exercise is contraindicated early and risks disruption. Strict prolonged NPO is unnecessary; diet advances with return of bowel function. Drains are left until output is low to prevent seroma; removing them at 12 hours is premature and increases fluid collections.",
      "answer_explanations": null
     }
    ],
@@ -3606,7 +3606,7 @@
       "Upper GI series with barium to evaluate gastric outlet"
      ],
      "answer": 1,
-     "explanation": "The presentation—SBO without prior surgery (so adhesions are unlikely), a thin multiparous elderly woman, and a positive Howship-Romberg sign—is classic for an obturator hernia, which is best identified with CT abdomen/pelvis. CT shows a loop of bowel between the pectineus and obturator externus muscles and confirms the level of obstruction. Discharge with laxatives (choice 1) is dangerous given obstruction and strangulation risk. Colonoscopy (choice 3) evaluates colon, not the small-bowel obstruction or hernia, and is risky in acute SBO. An upper GI barium study (choice 4) is inappropriate in suspected mechanical SBO and barium can complicate management.",
+     "explanation": "The presentation—SBO without prior surgery (so adhesions are unlikely), a thin multiparous elderly woman, and a positive Howship-Romberg sign—is classic for an obturator hernia, which is best identified with CT abdomen/pelvis. CT shows a loop of bowel between the pectineus and obturator externus muscles and confirms the level of obstruction. Discharge with laxatives is dangerous given obstruction and strangulation risk. Colonoscopy evaluates colon, not the small-bowel obstruction or hernia, and is risky in acute SBO. An upper GI barium study is inappropriate in suspected mechanical SBO and barium can complicate management.",
      "answer_explanations": null
     },
     {
@@ -3625,7 +3625,7 @@
       "A dilated, fluid-filled appendix with a fecalith"
      ],
      "answer": 1,
-     "explanation": "The pathognomonic CT finding is bowel herniating through the obturator canal, seen as a loop wedged between the pectineus and obturator externus (or externus/internus) muscles—this localizes the hernia precisely. Dilated loops with air-fluid levels (choice 1) confirm obstruction but are nonspecific to cause. Free air under the diaphragm (choice 3) indicates perforation, not the hernia itself, and is absent here. A dilated appendix with fecalith (choice 4) describes appendicitis, an unrelated diagnosis. CT's ability to show the bowel in the obturator canal is why it is the key test for this often-occult hernia.",
+     "explanation": "The pathognomonic CT finding is bowel herniating through the obturator canal, seen as a loop wedged between the pectineus and obturator externus (or externus/internus) muscles—this localizes the hernia precisely. Dilated loops with air-fluid levels confirm obstruction but are nonspecific to cause. Free air under the diaphragm indicates perforation, not the hernia itself, and is absent here. A dilated appendix with fecalith describes appendicitis, an unrelated diagnosis. CT's ability to show the bowel in the obturator canal is why it is the key test for this often-occult hernia.",
      "answer_explanations": null
     },
     {
@@ -3639,7 +3639,7 @@
       "Therapeutic enema and aggressive bowel regimen"
      ],
      "answer": 1,
-     "explanation": "An incarcerated obturator hernia causing bowel obstruction requires prompt operative intervention—reduction of the herniated bowel, resection of any nonviable segment, and repair/closure of the obturator defect (with mesh or primary suture, often via a laparotomy or laparoscopic approach). Strangulation risk is high because the canal is narrow and rigid. Outpatient follow-up (choice 1) risks bowel necrosis and death. NG decompression alone (choice 3) is supportive only; the incarcerated hernia will not resolve and can strangulate. Enemas/bowel regimens (choice 4) treat constipation, not a mechanical incarcerated hernia, and delay needed surgery.",
+     "explanation": "An incarcerated obturator hernia causing bowel obstruction requires prompt operative intervention—reduction of the herniated bowel, resection of any nonviable segment, and repair/closure of the obturator defect (with mesh or primary suture, often via a laparotomy or laparoscopic approach). Strangulation risk is high because the canal is narrow and rigid. Outpatient follow-up risks bowel necrosis and death. NG decompression alone is supportive only; the incarcerated hernia will not resolve and can strangulate. Enemas/bowel regimens treat constipation, not a mechanical incarcerated hernia, and delay needed surgery.",
      "answer_explanations": null
     },
     {
@@ -3653,7 +3653,7 @@
       "Perform only a diverting loop ileostomy without resecting the dead segment"
      ],
      "answer": 1,
-     "explanation": "Bowel that remains dusky with no return of color, peristalsis, or mesenteric pulsation is nonviable and must be resected, typically followed by primary anastomosis in a stable patient, after which the obturator defect is repaired. Returning dead bowel to the abdomen (choice 1) leads to perforation, peritonitis, and sepsis. Leaving bowel in the canal to 'tamponade' (choice 3) is not a recognized maneuver and perpetuates strangulation. A diverting ileostomy without resecting necrotic bowel (choice 4) leaves dead tissue in situ, causing ongoing sepsis—the necrotic segment must be removed.",
+     "explanation": "Bowel that remains dusky with no return of color, peristalsis, or mesenteric pulsation is nonviable and must be resected, typically followed by primary anastomosis in a stable patient, after which the obturator defect is repaired. Returning dead bowel to the abdomen leads to perforation, peritonitis, and sepsis. Leaving bowel in the canal to 'tamponade' is not a recognized maneuver and perpetuates strangulation. A diverting ileostomy without resecting necrotic bowel leaves dead tissue in situ, causing ongoing sepsis—the necrotic segment must be removed.",
      "answer_explanations": null
     },
     {
@@ -3667,7 +3667,7 @@
       "A middle-aged man with a longstanding reducible groin bulge"
      ],
      "answer": 1,
-     "explanation": "Obturator hernias classically occur in thin, elderly, multiparous women who have lost weight (loss of the protective obturator fat pad and a wider female pelvis predispose them)—hence the eponym 'little old lady's hernia.' Choice 1 (young man with obesity and cough) fits risk factors for inguinal hernia, not obturator. A young athlete with groin strain (choice 3) suggests musculotendinous injury or sports hernia. A middle-aged man with a chronic reducible groin bulge (choice 4) describes a typical inguinal hernia. Recognizing this demographic plus the Howship-Romberg sign is key to diagnosing this often-missed hernia early.",
+     "explanation": "Obturator hernias classically occur in thin, elderly, multiparous women who have lost weight (loss of the protective obturator fat pad and a wider female pelvis predispose them)—hence the eponym 'little old lady's hernia.' A young man with obesity and a chronic cough has risk factors for inguinal hernia, not obturator. A young athlete with groin strain suggests musculotendinous injury or sports hernia. A middle-aged man with a chronic reducible groin bulge describes a typical inguinal hernia. Recognizing this demographic plus the Howship-Romberg sign is key to diagnosing this often-missed hernia early.",
      "answer_explanations": null
     }
    ],
@@ -3707,7 +3707,7 @@
       "Start a muscle relaxant and physical therapy for presumed muscle strain"
      ],
      "answer": 0,
-     "explanation": "A Spigelian hernia is often occult on exam because the defect is small and lies beneath the intact external oblique aponeurosis. Dynamic ultrasound performed with Valsalva is an excellent first test to demonstrate the fascial defect and protruding sac; CT is used if ultrasound is equivocal and to map anatomy. Reassurance alone (choice 2) misses a hernia with real incarceration risk. Emergent surgery without imaging (choice 3) is inappropriate for an intermittent reducible bulge without obstruction. Muscle relaxants/PT (choice 4) treat the wrong diagnosis and delay identification of a hernia that warrants repair.",
+     "explanation": "A Spigelian hernia is often occult on exam because the defect is small and lies beneath the intact external oblique aponeurosis. Dynamic ultrasound performed with Valsalva is an excellent first test to demonstrate the fascial defect and protruding sac; CT is used if ultrasound is equivocal and to map anatomy. Reassurance alone misses a hernia with real incarceration risk. Emergent surgery without imaging is inappropriate for an intermittent reducible bulge without obstruction. Muscle relaxants/PT treat the wrong diagnosis and delay identification of a hernia that warrants repair.",
      "answer_explanations": null
     },
     {
@@ -3726,7 +3726,7 @@
       "Directly through the floor of Hesselbach's triangle in the groin"
      ],
      "answer": 1,
-     "explanation": "A Spigelian hernia protrudes through the Spigelian fascia (the aponeurotic layer along the semilunar line, the lateral border of the rectus), most commonly near the arcuate line. Because the sac frequently remains beneath an intact external oblique aponeurosis (an interparietal/interstitial location), it dissects between muscle layers rather than producing an obvious subcutaneous bulge—making it hard to palpate. Choice 1 describes a femoral hernia. Choice 3 describes an umbilical hernia. Choice 4 (floor of Hesselbach's triangle) describes a direct inguinal hernia. The interparietal nature explains why imaging is often needed to confirm a Spigelian hernia.",
+     "explanation": "A Spigelian hernia protrudes through the Spigelian fascia (the aponeurotic layer along the semilunar line, the lateral border of the rectus), most commonly near the arcuate line. Because the sac frequently remains beneath an intact external oblique aponeurosis (an interparietal/interstitial location), it dissects between muscle layers rather than producing an obvious subcutaneous bulge—making it hard to palpate. Passage through the femoral canal describes a femoral hernia, through the umbilical ring an umbilical hernia, and through the floor of Hesselbach's triangle a direct inguinal hernia. The interparietal nature explains why imaging is often needed to confirm a Spigelian hernia.",
      "answer_explanations": null
     },
     {
@@ -3740,7 +3740,7 @@
       "Repeat imaging in one year and operate only if it enlarges"
      ],
      "answer": 1,
-     "explanation": "Spigelian hernias carry a comparatively high incarceration/strangulation risk because the defect is small with firm fascial edges; elective surgical repair is therefore generally recommended once diagnosed, even if currently reducible. Watchful waiting (choice 1) is reasonable for some small minimally symptomatic ventral hernias but is less appropriate here given the incarceration risk and the patient's symptoms. A binder (choice 3) does not address the defect and is not definitive. Deferring with surveillance imaging (choice 4) exposes the patient to ongoing incarceration risk; repair (often laparoscopic with mesh) is preferred.",
+     "explanation": "Spigelian hernias carry a comparatively high incarceration/strangulation risk because the defect is small with firm fascial edges; elective surgical repair is therefore generally recommended once diagnosed, even if currently reducible. Watchful waiting is reasonable for some small minimally symptomatic ventral hernias but is less appropriate here given the incarceration risk and the patient's symptoms. A binder does not address the defect and is not definitive. Deferring with surveillance imaging exposes the patient to ongoing incarceration risk; repair (often laparoscopic with mesh) is preferred.",
      "answer_explanations": null
     },
     {
@@ -3754,7 +3754,7 @@
       "Open onlay skin graft over the bulge"
      ],
      "answer": 1,
-     "explanation": "Laparoscopic repair with mesh is commonly favored for Spigelian hernias: it allows direct visualization to confirm the often-occult defect, enables mesh reinforcement (lower recurrence than suture alone), and avoids a large incision. A midline laparotomy with suture-only repair (choice 1) is unnecessarily morbid and primary suture alone has higher recurrence. Percutaneous drainage (choice 3) is meaningless for a hernia (there is nothing to drain). An onlay skin graft (choice 4) is not a hernia repair. Open repair is also acceptable, but among the options, laparoscopic mesh repair is the best described technique.",
+     "explanation": "Laparoscopic repair with mesh is commonly favored for Spigelian hernias: it allows direct visualization to confirm the often-occult defect, enables mesh reinforcement (lower recurrence than suture alone), and avoids a large incision. A midline laparotomy with suture-only repair is unnecessarily morbid and primary suture alone has higher recurrence. Percutaneous drainage is meaningless for a hernia (there is nothing to drain). An onlay skin graft is not a hernia repair. Open repair is also acceptable, but among the options, laparoscopic mesh repair is the best described technique.",
      "answer_explanations": null
     },
     {
@@ -3768,7 +3768,7 @@
       "Prescribe oral antibiotics and reassess in one week"
      ],
      "answer": 1,
-     "explanation": "A firm, exquisitely tender, irreducible bulge with vomiting signals incarceration with possible strangulation/obstruction—a surgical emergency requiring prompt evaluation, resuscitation, and urgent operative repair (with bowel resection if nonviable). Elective scheduling (choice 1) is unsafe when strangulation is suspected. Continuous home manual pressure (choice 3) risks reducing nonviable bowel and delays care. Oral antibiotics with delayed reassessment (choice 4) do not treat mechanical incarceration and risk bowel necrosis. Recognizing the transition from reducible to incarcerated is essential to timely surgical care.",
+     "explanation": "A firm, exquisitely tender, irreducible bulge with vomiting signals incarceration with possible strangulation/obstruction—a surgical emergency requiring prompt evaluation, resuscitation, and urgent operative repair (with bowel resection if nonviable). Elective scheduling is unsafe when strangulation is suspected. Continuous home manual pressure risks reducing nonviable bowel and delays care. Oral antibiotics with delayed reassessment do not treat mechanical incarceration and risk bowel necrosis. Recognizing the transition from reducible to incarcerated is essential to timely surgical care.",
      "answer_explanations": null
     }
    ],
@@ -3813,7 +3813,7 @@
       "Fine-needle aspiration for cytology only"
      ],
      "answer": 0,
-     "explanation": "Image-guided core needle biopsy is the standard next step for a suspicious (BI-RADS 4/5) breast lesion: it provides histology, distinguishes invasive from in situ disease, and yields receptor status (ER/PR/HER2) to guide treatment—all while being minimally invasive. Six-month follow-up (choice 2) is appropriate for BI-RADS 3 (probably benign), not BI-RADS 5. Excisional biopsy as the first step (choice 3) is more invasive and may compromise subsequent oncologic surgical planning; core biopsy should come first. FNA cytology (choice 4) cannot reliably distinguish invasive from in situ disease or provide architecture and is inferior to core biopsy here.",
+     "explanation": "Image-guided core needle biopsy is the standard next step for a suspicious (BI-RADS 4/5) breast lesion: it provides histology, distinguishes invasive from in situ disease, and yields receptor status (ER/PR/HER2) to guide treatment—all while being minimally invasive. Six-month follow-up is appropriate for BI-RADS 3 (probably benign), not BI-RADS 5. Excisional biopsy as the first step is more invasive and may compromise subsequent oncologic surgical planning; core biopsy should come first. FNA cytology cannot reliably distinguish invasive from in situ disease or provide architecture and is inferior to core biopsy here.",
      "answer_explanations": null
     },
     {
@@ -3832,7 +3832,7 @@
       "Bilateral mastectomy with removal of all axillary nodes regardless of findings"
      ],
      "answer": 1,
-     "explanation": "For invasive breast cancer with a clinically and radiologically negative axilla, sentinel lymph node biopsy is the standard to assess nodal status with low morbidity, sparing most patients a full axillary dissection. Routine complete axillary dissection in all patients (choice 1) causes unnecessary lymphedema and is reserved for selected node-positive disease. Skipping nodal evaluation (choice 3) is incorrect—nodal status is critical for staging and prognosis in invasive cancer. Bilateral mastectomy with full axillary clearance (choice 4) is overtreatment for unilateral early-stage cancer without a genetic/clinical indication.",
+     "explanation": "For invasive breast cancer with a clinically and radiologically negative axilla, sentinel lymph node biopsy is the standard to assess nodal status with low morbidity, sparing most patients a full axillary dissection. Routine complete axillary dissection in all patients causes unnecessary lymphedema and is reserved for selected node-positive disease. Skipping nodal evaluation is incorrect—nodal status is critical for staging and prognosis in invasive cancer. Bilateral mastectomy with full axillary clearance is overtreatment for unilateral early-stage cancer without a genetic/clinical indication.",
      "answer_explanations": null
     },
     {
@@ -3846,7 +3846,7 @@
       "Cryoablation of the tumor as definitive curative therapy"
      ],
      "answer": 1,
-     "explanation": "For a small, unifocal invasive cancer with adequate breast-to-tumor ratio in a patient who wants breast preservation, breast-conserving surgery (lumpectomy) with sentinel node biopsy plus adjuvant whole-breast radiation gives survival equivalent to mastectomy with better cosmesis. Total mastectomy (choice 1) is more than needed when conservation is feasible and the patient prefers it. Endocrine therapy alone without surgery (choice 3) is not standard curative treatment for operable invasive cancer (it is sometimes used in frail elderly patients, not as first choice here). Cryoablation (choice 4) is investigational and not standard definitive therapy for invasive breast cancer.",
+     "explanation": "For a small, unifocal invasive cancer with adequate breast-to-tumor ratio in a patient who wants breast preservation, breast-conserving surgery (lumpectomy) with sentinel node biopsy plus adjuvant whole-breast radiation gives survival equivalent to mastectomy with better cosmesis. Total mastectomy is more than needed when conservation is feasible and the patient prefers it. Endocrine therapy alone without surgery is not standard curative treatment for operable invasive cancer (it is sometimes used in frail elderly patients, not as first choice here). Cryoablation is investigational and not standard definitive therapy for invasive breast cancer.",
      "answer_explanations": null
     },
     {
@@ -3860,7 +3860,7 @@
       "High-dose chemotherapy with autologous stem cell rescue"
      ],
      "answer": 0,
-     "explanation": "Hormone receptor-positive (ER/PR+) breast cancer is treated with adjuvant endocrine therapy; in a postmenopausal woman, an aromatase inhibitor (e.g., anastrozole, letrozole) is a standard choice to reduce recurrence. Trastuzumab (choice 2) targets HER2 and is only used in HER2-positive disease—this tumor is HER2-negative. Saying no systemic therapy is ever indicated (choice 3) is wrong; endocrine therapy substantially reduces recurrence in ER+ disease. High-dose chemotherapy with stem cell rescue (choice 4) is not standard for early breast cancer and carries excessive toxicity. Whether to add chemotherapy depends on genomic risk scores, but endocrine therapy is clearly indicated here.",
+     "explanation": "Hormone receptor-positive (ER/PR+) breast cancer is treated with adjuvant endocrine therapy; in a postmenopausal woman, an aromatase inhibitor (e.g., anastrozole, letrozole) is a standard choice to reduce recurrence. Trastuzumab targets HER2 and is only used in HER2-positive disease—this tumor is HER2-negative. Saying no systemic therapy is ever indicated is wrong; endocrine therapy substantially reduces recurrence in ER+ disease. High-dose chemotherapy with stem cell rescue is not standard for early breast cancer and carries excessive toxicity. Whether to add chemotherapy depends on genomic risk scores, but endocrine therapy is clearly indicated here.",
      "answer_explanations": null
     }
    ],
@@ -3900,7 +3900,7 @@
       "Incise and drain the breast for presumed deep abscess"
      ],
      "answer": 1,
-     "explanation": "A non-lactating woman with rapidly progressive erythema, edema, and peau d'orange that fails antibiotics must be evaluated for inflammatory breast cancer without delay. The next step is prompt diagnostic imaging (mammogram and ultrasound) plus biopsy, including a skin punch biopsy and core biopsy of any underlying lesion, to look for dermal lymphatic invasion and confirm carcinoma. Another antibiotic course (choice 1) only delays diagnosis—the hallmark is failure to improve on antibiotics. Reassurance/observation (choice 3) is dangerous. Empiric incision and drainage (choice 4) is inappropriate when there is no fluctuant abscess and high suspicion for malignancy.",
+     "explanation": "A non-lactating woman with rapidly progressive erythema, edema, and peau d'orange that fails antibiotics must be evaluated for inflammatory breast cancer without delay. The next step is prompt diagnostic imaging (mammogram and ultrasound) plus biopsy, including a skin punch biopsy and core biopsy of any underlying lesion, to look for dermal lymphatic invasion and confirm carcinoma. Another antibiotic course only delays diagnosis—the hallmark is failure to improve on antibiotics. Reassurance/observation is dangerous. Empiric incision and drainage is inappropriate when there is no fluctuant abscess and high suspicion for malignancy.",
      "answer_explanations": null
     },
     {
@@ -3919,7 +3919,7 @@
       "Benign ductal hyperplasia without atypia"
      ],
      "answer": 1,
-     "explanation": "Inflammatory breast cancer is a clinicopathologic diagnosis; the classic confirmatory finding is tumor emboli (carcinoma cells) within the dermal lymphatics, which obstruct lymphatic drainage and produce the erythema and peau d'orange. A spiculated mass with calcifications (choice 1) describes a typical invasive cancer but is not the defining feature of IBC, which often lacks a discrete mass. Granulomatous inflammation (choice 3) suggests granulomatous mastitis, not IBC. Benign ductal hyperplasia (choice 4) is not cancer at all. Importantly, even if dermal lymphatic invasion is not seen on a given biopsy, the diagnosis can still be made clinically—but its presence is confirmatory.",
+     "explanation": "Inflammatory breast cancer is a clinicopathologic diagnosis; the classic confirmatory finding is tumor emboli (carcinoma cells) within the dermal lymphatics, which obstruct lymphatic drainage and produce the erythema and peau d'orange. A spiculated mass with calcifications describes a typical invasive cancer but is not the defining feature of IBC, which often lacks a discrete mass. Granulomatous inflammation suggests granulomatous mastitis, not IBC. Benign ductal hyperplasia is not cancer at all. Importantly, even if dermal lymphatic invasion is not seen on a given biopsy, the diagnosis can still be made clinically—but its presence is confirmatory.",
      "answer_explanations": null
     },
     {
@@ -3933,7 +3933,7 @@
       "Stage IV by definition in all cases; begin hospice discussion"
      ],
      "answer": 1,
-     "explanation": "Inflammatory breast cancer is classified as T4d, making it at least clinical stage IIIB at presentation (and frequently node-positive). Because of its aggressiveness and high metastatic potential, systemic staging imaging (CT chest/abdomen/pelvis and bone scan, or PET/CT) is essential to evaluate for distant disease before treatment. It is not stage 0/DCIS (choice 1)—it is invasive with dermal lymphatic involvement. It is never stage I or treated with upfront lumpectomy (choice 3); breast conservation is contraindicated in IBC. It is not stage IV by definition (choice 4)—many cases are nonmetastatic (stage III) and treated with curative intent.",
+     "explanation": "Inflammatory breast cancer is classified as T4d, making it at least clinical stage IIIB at presentation (and frequently node-positive). Because of its aggressiveness and high metastatic potential, systemic staging imaging (CT chest/abdomen/pelvis and bone scan, or PET/CT) is essential to evaluate for distant disease before treatment. It is not stage 0/DCIS—it is invasive with dermal lymphatic involvement. It is never stage I or treated with upfront lumpectomy; breast conservation is contraindicated in IBC. It is not stage IV by definition—many cases are nonmetastatic (stage III) and treated with curative intent.",
      "answer_explanations": null
     },
     {
@@ -3947,7 +3947,7 @@
       "Endocrine therapy alone given the patient's age"
      ],
      "answer": 1,
-     "explanation": "Nonmetastatic IBC is treated with a trimodality approach in a specific order: neoadjuvant systemic therapy first (chemotherapy, plus HER2-targeted agents like trastuzumab/pertuzumab for HER2-positive disease), followed by modified radical mastectomy (not breast conservation), then post-mastectomy radiation. Upfront lumpectomy (choice 1) is contraindicated—breast conservation is not appropriate in IBC and systemic therapy must come first. Radiation alone (choice 3) omits essential systemic and surgical therapy. Endocrine therapy alone (choice 4) is inadequate and inappropriate here (the tumor is ER-negative and IBC requires aggressive multimodal treatment).",
+     "explanation": "Nonmetastatic IBC is treated with a trimodality approach in a specific order: neoadjuvant systemic therapy first (chemotherapy, plus HER2-targeted agents like trastuzumab/pertuzumab for HER2-positive disease), followed by modified radical mastectomy (not breast conservation), then post-mastectomy radiation. Upfront lumpectomy is contraindicated—breast conservation is not appropriate in IBC and systemic therapy must come first. Radiation alone omits essential systemic and surgical therapy. Endocrine therapy alone is inadequate and inappropriate here (the tumor is ER-negative and IBC requires aggressive multimodal treatment).",
      "answer_explanations": null
     },
     {
@@ -3961,7 +3961,7 @@
       "A normal contralateral breast"
      ],
      "answer": 1,
-     "explanation": "Both mastitis and IBC cause erythema and warmth, so those overlap; the discriminating clue is rapidly progressive peau d'orange that does NOT respond to antibiotics, especially in a non-lactating, often older woman—this should trigger evaluation for IBC. Erythema and warmth alone (choice 1) are nonspecific and present in both. Mild tenderness (choice 3) is also nonspecific. A normal contralateral breast (choice 4) is expected in both unilateral mastitis and IBC and does not distinguish them. The teaching point: any 'mastitis' that fails to improve on antibiotics warrants biopsy to exclude IBC.",
+     "explanation": "Both mastitis and IBC cause erythema and warmth, so those overlap; the discriminating clue is rapidly progressive peau d'orange that does NOT respond to antibiotics, especially in a non-lactating, often older woman—this should trigger evaluation for IBC. Erythema and warmth alone are nonspecific and present in both. Mild tenderness is also nonspecific. A normal contralateral breast is expected in both unilateral mastitis and IBC and does not distinguish them. The teaching point: any 'mastitis' that fails to improve on antibiotics warrants biopsy to exclude IBC.",
      "answer_explanations": null
     }
    ],
@@ -4001,7 +4001,7 @@
       "Skin punch biopsy of the erythematous area"
      ],
      "answer": 1,
-     "explanation": "Breast ultrasound is the test of choice to evaluate a suspected lactational breast abscess: it confirms a fluid collection, characterizes its size and location, and can guide aspiration. It is fast, radiation-free, and ideal in a young lactating woman. MRI (choice 1) is unnecessary and not first-line for a suspected abscess. Mammography (choice 3) is painful in an acutely inflamed lactating breast, less useful for distinguishing fluid, and not first-line here. Skin punch biopsy (choice 4) would be considered for suspected inflammatory breast cancer in a non-lactating patient who fails antibiotics—not for an acute lactational abscess with clear infectious features.",
+     "explanation": "Breast ultrasound is the test of choice to evaluate a suspected lactational breast abscess: it confirms a fluid collection, characterizes its size and location, and can guide aspiration. It is fast, radiation-free, and ideal in a young lactating woman. MRI is unnecessary and not first-line for a suspected abscess. Mammography is painful in an acutely inflamed lactating breast, less useful for distinguishing fluid, and not first-line here. Skin punch biopsy would be considered for suspected inflammatory breast cancer in a non-lactating patient who fails antibiotics—not for an acute lactational abscess with clear infectious features.",
      "answer_explanations": null
     },
     {
@@ -4020,7 +4020,7 @@
       "Mastectomy of the affected breast"
      ],
      "answer": 1,
-     "explanation": "For most lactational breast abscesses (especially smaller, accessible ones), ultrasound-guided needle aspiration combined with antibiotics is preferred—it is less invasive than incision and drainage, preserves cosmesis, and allows continued breastfeeding; aspiration may be repeated if the collection reaccumulates. Formal incision and drainage (choice 1) is reserved for large, multiloculated, or skin-compromised abscesses or aspiration failures, not routine first-line. Antibiotics alone (choice 3) are insufficient once a drainable collection exists. Mastectomy (choice 4) is grossly inappropriate for a benign infectious abscess.",
+     "explanation": "For most lactational breast abscesses (especially smaller, accessible ones), ultrasound-guided needle aspiration combined with antibiotics is preferred—it is less invasive than incision and drainage, preserves cosmesis, and allows continued breastfeeding; aspiration may be repeated if the collection reaccumulates. Formal incision and drainage is reserved for large, multiloculated, or skin-compromised abscesses or aspiration failures, not routine first-line. Antibiotics alone are insufficient once a drainable collection exists. Mastectomy is grossly inappropriate for a benign infectious abscess.",
      "answer_explanations": null
     },
     {
@@ -4034,7 +4034,7 @@
       "Ciprofloxacin"
      ],
      "answer": 0,
-     "explanation": "Lactational abscesses are usually caused by Staphylococcus aureus, so a beta-lactamase-stable penicillin (dicloxacillin) or a first-generation cephalosporin (cephalexin) is appropriate empiric therapy, with coverage broadened (e.g., trimethoprim-sulfamethoxazole or clindamycin) if MRSA is a concern—and these are compatible with breastfeeding. Oral vancomycin (choice 2) is not systemically absorbed (used for C. difficile) and would not treat a breast infection. Metronidazole monotherapy (choice 3) targets anaerobes and does not cover S. aureus adequately. Ciprofloxacin (choice 4) is not first-line for staph and fluoroquinolones are generally avoided when better options exist.",
+     "explanation": "Lactational abscesses are usually caused by Staphylococcus aureus, so a beta-lactamase-stable penicillin (dicloxacillin) or a first-generation cephalosporin (cephalexin) is appropriate empiric therapy, with coverage broadened (e.g., trimethoprim-sulfamethoxazole or clindamycin) if MRSA is a concern—and these are compatible with breastfeeding. Oral vancomycin is not systemically absorbed (used for C. difficile) and would not treat a breast infection. Metronidazole monotherapy targets anaerobes and does not cover S. aureus adequately. Ciprofloxacin is not first-line for staph and fluoroquinolones are generally avoided when better options exist.",
      "answer_explanations": null
     },
     {
@@ -4048,7 +4048,7 @@
       "Breastfeed only from the affected side to 'clear the infection' through the baby"
      ],
      "answer": 1,
-     "explanation": "Mothers should continue breastfeeding or pumping/expressing from the affected breast—this maintains milk drainage, relieves engorgement, speeds resolution, and is safe for the infant even with a treated abscess; emptying the breast is part of therapy. Stopping abruptly (choice 1) worsens engorgement and stasis and can prolong infection. Permanently discarding milk and switching to formula (choice 3) is unnecessary. Breastfeeding 'only' from the infected side as a cure (choice 4) is incorrect framing—the goal is regular drainage of the affected breast, not selectively nursing only on it. Brief interruption is only needed if pain prevents feeding, in which case the breast should still be expressed.",
+     "explanation": "Mothers should continue breastfeeding or pumping/expressing from the affected breast—this maintains milk drainage, relieves engorgement, speeds resolution, and is safe for the infant even with a treated abscess; emptying the breast is part of therapy. Stopping abruptly worsens engorgement and stasis and can prolong infection. Permanently discarding milk and switching to formula is unnecessary. Breastfeeding 'only' from the infected side as a cure is incorrect framing—the goal is regular drainage of the affected breast, not selectively nursing only on it. Brief interruption is only needed if pain prevents feeding, in which case the breast should still be expressed.",
      "answer_explanations": null
     }
    ],
@@ -4088,7 +4088,7 @@
       "Antifungal cream for presumed candidal dermatitis"
      ],
      "answer": 1,
-     "explanation": "A persistent eczematous nipple lesion that fails topical therapy must be biopsied to exclude Paget disease of the nipple. A full-thickness punch or wedge biopsy of the nipple lesion provides diagnosis, and bilateral diagnostic mammography (with ultrasound/MRI as needed) evaluates for underlying DCIS or invasive cancer. Another steroid trial (choice 1) dangerously delays diagnosis—the hallmark is a lesion that does not heal. Reassurance/observation (choice 3) risks progression of an underlying malignancy. Empiric antifungal therapy (choice 4) treats the wrong condition; eczematous nipple changes that persist require tissue diagnosis, not more empiric creams. A key clue: Paget disease involves the nipple and spreads to areola, whereas benign eczema typically spares the nipple.",
+     "explanation": "A persistent eczematous nipple lesion that fails topical therapy must be biopsied to exclude Paget disease of the nipple. A full-thickness punch or wedge biopsy of the nipple lesion provides diagnosis, and bilateral diagnostic mammography (with ultrasound/MRI as needed) evaluates for underlying DCIS or invasive cancer. Another steroid trial dangerously delays diagnosis—the hallmark is a lesion that does not heal. Reassurance/observation risks progression of an underlying malignancy. Empiric antifungal therapy treats the wrong condition; eczematous nipple changes that persist require tissue diagnosis, not more empiric creams. A key clue: Paget disease involves the nipple and spreads to areola, whereas benign eczema typically spares the nipple.",
      "answer_explanations": null
     },
     {
@@ -4107,7 +4107,7 @@
       "Eczema associated with atopic dermatitis"
      ],
      "answer": 1,
-     "explanation": "The biopsy showing intraepidermal Paget cells (large cells with pale cytoplasm, CK7/HER2 positive) confirms Paget disease of the nipple. The vast majority of cases are associated with an underlying breast malignancy—most often DCIS, and frequently invasive ductal carcinoma—so the breast must be fully evaluated, as was done here (DCIS found). Contact dermatitis (choice 1) and atopic eczema (choice 4) are benign and would not show Paget cells; they also typically spare the nipple. Candidiasis (choice 3) is a fungal infection, not a malignant intraepidermal process. Recognizing the malignant association is the entire point—Paget disease is essentially a marker of underlying breast cancer.",
+     "explanation": "The biopsy showing intraepidermal Paget cells (large cells with pale cytoplasm, CK7/HER2 positive) confirms Paget disease of the nipple. The vast majority of cases are associated with an underlying breast malignancy—most often DCIS, and frequently invasive ductal carcinoma—so the breast must be fully evaluated, as was done here (DCIS found). Contact dermatitis and atopic eczema are benign and would not show Paget cells; they also typically spare the nipple. Candidiasis is a fungal infection, not a malignant intraepidermal process. Recognizing the malignant association is the entire point—Paget disease is essentially a marker of underlying breast cancer.",
      "answer_explanations": null
     },
     {
@@ -4121,7 +4121,7 @@
       "Observation with serial mammograms only"
      ],
      "answer": 1,
-     "explanation": "Treatment of Paget disease must address both the nipple lesion and the underlying breast cancer. Options include total (simple) mastectomy, or breast-conserving surgery that resects the nipple-areolar complex together with the underlying DCIS/tumor followed by whole-breast radiation—both are acceptable depending on disease extent and patient preference. Sentinel node biopsy is added if invasive disease is present or mastectomy is performed. Topical chemotherapy alone (choice 1) does not treat underlying breast cancer. Excising only nipple skin (choice 3) leaves the underlying DCIS untreated. Observation (choice 4) is inappropriate for a diagnosed malignancy.",
+     "explanation": "Treatment of Paget disease must address both the nipple lesion and the underlying breast cancer. Options include total (simple) mastectomy, or breast-conserving surgery that resects the nipple-areolar complex together with the underlying DCIS/tumor followed by whole-breast radiation—both are acceptable depending on disease extent and patient preference. Sentinel node biopsy is added if invasive disease is present or mastectomy is performed. Topical chemotherapy alone does not treat underlying breast cancer. Excising only nipple skin leaves the underlying DCIS untreated. Observation is inappropriate for a diagnosed malignancy.",
      "answer_explanations": null
     },
     {
@@ -4135,7 +4135,7 @@
       "There is mild scaling"
      ],
      "answer": 1,
-     "explanation": "A classic teaching point: Paget disease starts on and involves the nipple itself, then extends onto the areola, whereas benign nipple eczema usually begins on the areola and characteristically spares the nipple. This pattern, plus a non-healing course despite topical steroids, should prompt biopsy. Itching (choice 1) and scaling (choice 4) occur in both conditions and are nonspecific. Unilaterality (choice 3) can occur in either (eczema can be unilateral too), so it is not reliable. Any persistent unilateral nipple change should ultimately be biopsied regardless, but the nipple-involvement pattern is the most useful clinical discriminator.",
+     "explanation": "A classic teaching point: Paget disease starts on and involves the nipple itself, then extends onto the areola, whereas benign nipple eczema usually begins on the areola and characteristically spares the nipple. This pattern, plus a non-healing course despite topical steroids, should prompt biopsy. Itching and scaling occur in both conditions and are nonspecific. Unilaterality can occur in either (eczema can be unilateral too), so it is not reliable. Any persistent unilateral nipple change should ultimately be biopsied regardless, but the nipple-involvement pattern is the most useful clinical discriminator.",
      "answer_explanations": null
     },
     {
@@ -4149,7 +4149,7 @@
       "Bilateral mastectomy in every case"
      ],
      "answer": 0,
-     "explanation": "When mastectomy is planned (which precludes later sentinel mapping) or when invasive carcinoma is identified, sentinel lymph node biopsy should be performed to assess the axilla, since occult invasion is common in Paget disease. Routine complete axillary dissection in everyone (choice 2) causes unnecessary lymphedema and is reserved for proven significant nodal disease. Skipping nodal assessment because 'DCIS never spreads' (choice 3) is unsafe here—occult invasion may upstage the disease, and SLNB is especially important when mastectomy removes the option of later sentinel mapping. Bilateral mastectomy in every case (choice 4) is overtreatment without a specific indication.",
+     "explanation": "When mastectomy is planned (which precludes later sentinel mapping) or when invasive carcinoma is identified, sentinel lymph node biopsy should be performed to assess the axilla, since occult invasion is common in Paget disease. Routine complete axillary dissection in everyone causes unnecessary lymphedema and is reserved for proven significant nodal disease. Skipping nodal assessment because 'DCIS never spreads' is unsafe here—occult invasion may upstage the disease, and SLNB is especially important when mastectomy removes the option of later sentinel mapping. Bilateral mastectomy in every case is overtreatment without a specific indication.",
      "answer_explanations": null
     }
    ],
@@ -4189,7 +4189,7 @@
       "PET/CT scan"
      ],
      "answer": 1,
-     "explanation": "In women under ~30, breast ultrasound is the preferred first-line imaging for a palpable mass because dense breast tissue limits mammographic sensitivity and ultrasound reliably distinguishes solid from cystic lesions while avoiding radiation. This is part of the triple assessment (clinical exam, imaging, and tissue sampling if needed). Mammography (choice 1) is first-line in older women but less useful and generally avoided as the initial test in this age group due to dense tissue and radiation. MRI (choice 3) is reserved for problem-solving or high-risk screening, not initial evaluation of a simple palpable mass. PET/CT (choice 4) has no role in evaluating a benign-appearing breast lump.",
+     "explanation": "In women under ~30, breast ultrasound is the preferred first-line imaging for a palpable mass because dense breast tissue limits mammographic sensitivity and ultrasound reliably distinguishes solid from cystic lesions while avoiding radiation. This is part of the triple assessment (clinical exam, imaging, and tissue sampling if needed). Mammography is first-line in older women but less useful and generally avoided as the initial test in this age group due to dense tissue and radiation. MRI is reserved for problem-solving or high-risk screening, not initial evaluation of a simple palpable mass. PET/CT has no role in evaluating a benign-appearing breast lump.",
      "answer_explanations": null
     },
     {
@@ -4208,7 +4208,7 @@
       "Phyllodes tumor with rapid growth"
      ],
      "answer": 1,
-     "explanation": "A young woman with a smooth, rubbery, freely mobile, nontender mass and an ultrasound showing a well-circumscribed, oval, parallel-oriented hypoechoic solid mass is classic for a fibroadenoma, the most common benign breast tumor in this age group. Invasive ductal carcinoma (choice 1) typically presents as a hard, irregular, fixed mass with suspicious imaging (spiculation, taller-than-wide), uncommon at 24 without risk factors. A breast abscess (choice 3) would be painful, erythematous, and fluctuant—an inflammatory picture, not present here. Phyllodes tumor (choice 4) can mimic fibroadenoma but is rarer, often larger and rapidly growing; the small size, classic features, and slow course favor fibroadenoma.",
+     "explanation": "A young woman with a smooth, rubbery, freely mobile, nontender mass and an ultrasound showing a well-circumscribed, oval, parallel-oriented hypoechoic solid mass is classic for a fibroadenoma, the most common benign breast tumor in this age group. Invasive ductal carcinoma typically presents as a hard, irregular, fixed mass with suspicious imaging (spiculation, taller-than-wide), uncommon at 24 without risk factors. A breast abscess would be painful, erythematous, and fluctuant—an inflammatory picture, not present here. Phyllodes tumor can mimic fibroadenoma but is rarer, often larger and rapidly growing; the small size, classic features, and slow course favor fibroadenoma.",
      "answer_explanations": null
     },
     {
@@ -4222,7 +4222,7 @@
       "Repeat ultrasound in 5 years"
      ],
      "answer": 1,
-     "explanation": "Triple assessment combines clinical exam, imaging, and tissue sampling; for a solid mass, core needle biopsy (or fine-needle aspiration in some settings) provides a histologic/cytologic diagnosis that should be concordant with the benign clinical and imaging impression. Immediate excisional biopsy (choice 1) is unnecessary for a probably-benign lesion and is more invasive than needed as a first step. Saying no sampling is ever needed (choice 3) is too absolute—solid masses generally warrant confirmation, and biopsy resolves uncertainty. A 5-year interval (choice 4) is far too long for short-term surveillance and is not how probably-benign lesions are followed (typically short-interval imaging at ~6 months).",
+     "explanation": "Triple assessment combines clinical exam, imaging, and tissue sampling; for a solid mass, core needle biopsy (or fine-needle aspiration in some settings) provides a histologic/cytologic diagnosis that should be concordant with the benign clinical and imaging impression. Immediate excisional biopsy is unnecessary for a probably-benign lesion and is more invasive than needed as a first step. Saying no sampling is ever needed is too absolute—solid masses generally warrant confirmation, and biopsy resolves uncertainty. A 5-year interval is far too long for short-term surveillance and is not how probably-benign lesions are followed (typically short-interval imaging at ~6 months).",
      "answer_explanations": null
     },
     {
@@ -4236,7 +4236,7 @@
       "Stop all imaging follow-up and never reassess"
      ],
      "answer": 1,
-     "explanation": "A small, asymptomatic, biopsy-confirmed fibroadenoma concordant with imaging can be safely observed with short-interval follow-up (e.g., clinical exam and ultrasound). Excision is reserved for fibroadenomas that enlarge, are large (often cited >2-3 cm) or symptomatic, cause patient anxiety/preference, or show discordant or atypical/suspicious features (raising concern for phyllodes). Mandatory excision of all fibroadenomas (choice 1) is overtreatment. Chemotherapy (choice 3) is absurd for a benign tumor. Abandoning all follow-up (choice 4) is inappropriate—at least short-interval surveillance is standard to confirm stability.",
+     "explanation": "A small, asymptomatic, biopsy-confirmed fibroadenoma concordant with imaging can be safely observed with short-interval follow-up (e.g., clinical exam and ultrasound). Excision is reserved for fibroadenomas that enlarge, are large (often cited >2-3 cm) or symptomatic, cause patient anxiety/preference, or show discordant or atypical/suspicious features (raising concern for phyllodes). Mandatory excision of all fibroadenomas is overtreatment. Chemotherapy is absurd for a benign tumor. Abandoning all follow-up is inappropriate—at least short-interval surveillance is standard to confirm stability.",
      "answer_explanations": null
     }
    ],
@@ -4276,7 +4276,7 @@
       "MRI of the neck and serum thyroglobulin"
      ],
      "answer": 1,
-     "explanation": "Initial evaluation of a thyroid nodule starts with serum TSH and a dedicated thyroid/neck ultrasound. TSH assesses thyroid function (a low TSH suggests an autonomously functioning, usually benign nodule and prompts a radionuclide scan), and ultrasound characterizes the nodule's sonographic risk features and guides whether FNA is needed. CT with contrast (choice 1) is not first-line and iodinated contrast can interfere with later radioiodine therapy; antibodies are not the initial step for a nodule. A radioiodine uptake scan (choice 3) is only indicated if TSH is low, not routinely first; calcitonin is not a universal initial test. MRI and thyroglobulin (choice 4) are not appropriate initial evaluation of a nodule.",
+     "explanation": "Initial evaluation of a thyroid nodule starts with serum TSH and a dedicated thyroid/neck ultrasound. TSH assesses thyroid function (a low TSH suggests an autonomously functioning, usually benign nodule and prompts a radionuclide scan), and ultrasound characterizes the nodule's sonographic risk features and guides whether FNA is needed. CT with contrast is not first-line and iodinated contrast can interfere with later radioiodine therapy; antibodies are not the initial step for a nodule. A radioiodine uptake scan is only indicated if TSH is low, not routinely first; calcitonin is not a universal initial test. MRI and thyroglobulin are not appropriate initial evaluation of a nodule.",
      "answer_explanations": null
     },
     {
@@ -4295,7 +4295,7 @@
       "Order a radioactive iodine uptake scan"
      ],
      "answer": 1,
-     "explanation": "A solid hypoechoic nodule that is taller-than-wide with irregular margins and microcalcifications carries high sonographic suspicion (and the size exceeds the FNA threshold), so ultrasound-guided FNA is the next step to obtain cytology and risk-stratify with the Bethesda system. Reassurance and a 2-year rescan (choice 1) is inappropriate for a high-suspicion nodule. Going straight to total thyroidectomy without cytology (choice 3) skips the diagnostic step that guides the extent of surgery. A radioiodine uptake scan (choice 4) is indicated only when TSH is low (to evaluate a hyperfunctioning nodule); TSH here is normal, so a scan is not the next step.",
+     "explanation": "A solid hypoechoic nodule that is taller-than-wide with irregular margins and microcalcifications carries high sonographic suspicion (and the size exceeds the FNA threshold), so ultrasound-guided FNA is the next step to obtain cytology and risk-stratify with the Bethesda system. Reassurance and a 2-year rescan is inappropriate for a high-suspicion nodule. Going straight to total thyroidectomy without cytology skips the diagnostic step that guides the extent of surgery. A radioiodine uptake scan is indicated only when TSH is low (to evaluate a hyperfunctioning nodule); TSH here is normal, so a scan is not the next step.",
      "answer_explanations": null
     },
     {
@@ -4314,7 +4314,7 @@
       "Radioactive iodine ablation instead of any surgery"
      ],
      "answer": 1,
-     "explanation": "For papillary thyroid carcinoma, total thyroidectomy is appropriate here given the tumor is >1 cm and especially with a history of childhood neck irradiation, which raises the risk of multifocal disease and recurrence; total thyroidectomy also facilitates radioiodine therapy and thyroglobulin surveillance. (Lobectomy can be acceptable for small, low-risk, unifocal tumors without high-risk features, but those caveats are not met here.) Saying lobectomy is mandatory for all (choice 1) is incorrect. Active surveillance (choice 3) is reserved for very small low-risk papillary microcarcinomas, not a 2.1 cm tumor with a radiation history. Radioiodine alone without surgery (choice 4) is not primary curative therapy for a resectable papillary cancer.",
+     "explanation": "For papillary thyroid carcinoma, total thyroidectomy is appropriate here given the tumor is >1 cm and especially with a history of childhood neck irradiation, which raises the risk of multifocal disease and recurrence; total thyroidectomy also facilitates radioiodine therapy and thyroglobulin surveillance. (Lobectomy can be acceptable for small, low-risk, unifocal tumors without high-risk features, but those caveats are not met here.) Saying lobectomy is mandatory for all is incorrect. Active surveillance is reserved for very small low-risk papillary microcarcinomas, not a 2.1 cm tumor with a radiation history. Radioiodine alone without surgery is not primary curative therapy for a resectable papillary cancer.",
      "answer_explanations": null
     },
     {
@@ -4328,7 +4328,7 @@
       "Begin lifelong high-dose iodine supplementation to prevent recurrence"
      ],
      "answer": 1,
-     "explanation": "After total thyroidectomy, key early complications are hypocalcemia from hypoparathyroidism (monitor calcium, watch for perioral tingling/Chvostek/Trousseau) and recurrent laryngeal nerve injury causing hoarseness/voice change. Patients require levothyroxine replacement (with TSH suppression as indicated), and serum thyroglobulin is used as a tumor marker for recurrence surveillance, often with radioiodine in higher-risk cases. No follow-up (choice 1) is unsafe. Stopping all thyroid hormone (choice 3) would cause hypothyroidism—replacement is required after total thyroidectomy. High-dose iodine supplementation (choice 4) is not a recurrence-prevention strategy and is not indicated.",
+     "explanation": "After total thyroidectomy, key early complications are hypocalcemia from hypoparathyroidism (monitor calcium, watch for perioral tingling/Chvostek/Trousseau) and recurrent laryngeal nerve injury causing hoarseness/voice change. Patients require levothyroxine replacement (with TSH suppression as indicated), and serum thyroglobulin is used as a tumor marker for recurrence surveillance, often with radioiodine in higher-risk cases. No follow-up is unsafe. Stopping all thyroid hormone would cause hypothyroidism—replacement is required after total thyroidectomy. High-dose iodine supplementation is not a recurrence-prevention strategy and is not indicated.",
      "answer_explanations": null
     }
    ],
@@ -4368,7 +4368,7 @@
       "Serum thyroid peroxidase antibody"
      ],
      "answer": 1,
-     "explanation": "This constellation strongly suggests medullary thyroid carcinoma (MTC) arising from parafollicular C cells, which secrete calcitonin; serum calcitonin (and CEA) are the key tumor markers, elevated in MTC and useful for diagnosis and monitoring. Thyroglobulin (choice 1) is a marker for differentiated (papillary/follicular) thyroid cancer derived from follicular cells, not MTC. Thyroid-stimulating immunoglobulin (choice 3) is a marker of Graves disease, unrelated here. TPO antibody (choice 4) indicates autoimmune thyroiditis (e.g., Hashimoto), not MTC. The clinical clues (mucosal neuromas, marfanoid body habitus, family history) point toward MEN2-associated MTC, for which calcitonin is the specific marker.",
+     "explanation": "This constellation strongly suggests medullary thyroid carcinoma (MTC) arising from parafollicular C cells, which secrete calcitonin; serum calcitonin (and CEA) are the key tumor markers, elevated in MTC and useful for diagnosis and monitoring. Thyroglobulin is a marker for differentiated (papillary/follicular) thyroid cancer derived from follicular cells, not MTC. Thyroid-stimulating immunoglobulin is a marker of Graves disease, unrelated here. TPO antibody indicates autoimmune thyroiditis (e.g., Hashimoto), not MTC. The clinical clues (mucosal neuromas, marfanoid body habitus, family history) point toward MEN2-associated MTC, for which calcitonin is the specific marker.",
      "answer_explanations": null
     },
     {
@@ -4387,7 +4387,7 @@
       "Diabetes insipidus"
      ],
      "answer": 1,
-     "explanation": "In MEN2, MTC coexists with pheochromocytoma, which must be excluded BEFORE thyroid (or any) surgery by measuring plasma free metanephrines or 24-hour urine metanephrines/catecholamines (and imaging if positive). An undiagnosed pheochromocytoma can precipitate a lethal intraoperative hypertensive crisis; if present, it must be resected first (after alpha-blockade). His hypertension, flushing, palpitations, and headaches are red flags. Primary hyperparathyroidism (choice 1) occurs in MEN2A and should be assessed, but the life-threatening must-exclude-before-surgery condition is pheochromocytoma. Cushing syndrome (choice 3) and diabetes insipidus (choice 4) are not part of the MEN2 syndrome and are not the priority here.",
+     "explanation": "In MEN2, MTC coexists with pheochromocytoma, which must be excluded BEFORE thyroid (or any) surgery by measuring plasma free metanephrines or 24-hour urine metanephrines/catecholamines (and imaging if positive). An undiagnosed pheochromocytoma can precipitate a lethal intraoperative hypertensive crisis; if present, it must be resected first (after alpha-blockade). His hypertension, flushing, palpitations, and headaches are red flags. Primary hyperparathyroidism occurs in MEN2A and should be assessed, but the life-threatening must-exclude-before-surgery condition is pheochromocytoma. Cushing syndrome and diabetes insipidus are not part of the MEN2 syndrome and are not the priority here.",
      "answer_explanations": null
     },
     {
@@ -4401,7 +4401,7 @@
       "BRAF V600E testing only"
      ],
      "answer": 1,
-     "explanation": "Medullary thyroid carcinoma, especially in MEN2 (MEN2A/MEN2B), is caused by germline activating mutations in the RET proto-oncogene; RET mutation testing should be performed in patients with MTC and is critical for identifying at-risk family members who may need prophylactic thyroidectomy. BRCA1/2 (choice 1) relates to breast/ovarian cancer syndromes, not MEN2. APC (choice 3) is associated with familial adenomatous polyposis, unrelated here. BRAF V600E (choice 4) is relevant to papillary thyroid carcinoma and melanoma, not the diagnosis or hereditary basis of MTC. Identifying a RET mutation also guides cascade testing and the timing of prophylactic surgery in relatives.",
+     "explanation": "Medullary thyroid carcinoma, especially in MEN2 (MEN2A/MEN2B), is caused by germline activating mutations in the RET proto-oncogene; RET mutation testing should be performed in patients with MTC and is critical for identifying at-risk family members who may need prophylactic thyroidectomy. BRCA1/2 relates to breast/ovarian cancer syndromes, not MEN2. APC is associated with familial adenomatous polyposis, unrelated here. BRAF V600E is relevant to papillary thyroid carcinoma and melanoma, not the diagnosis or hereditary basis of MTC. Identifying a RET mutation also guides cascade testing and the timing of prophylactic surgery in relatives.",
      "answer_explanations": null
     },
     {
@@ -4420,7 +4420,7 @@
       "Treat both tumors with radiation instead of surgery"
      ],
      "answer": 1,
-     "explanation": "The pheochromocytoma must be addressed first—after adequate preoperative alpha-blockade (then beta-blockade if needed)—to prevent a catastrophic intraoperative hypertensive crisis; the thyroid surgery follows. MTC is not radioiodine-sensitive (C cells don't take up iodine), so the treatment is total thyroidectomy with central compartment (and indicated lateral) lymph node dissection, given MTC's propensity for early nodal spread. Doing the thyroidectomy first (choice 1) risks a lethal crisis from the untreated pheochromocytoma. Lobectomy alone (choice 3) is inadequate for MTC, which is often bilateral/multifocal in hereditary disease and requires total thyroidectomy. Radiation instead of surgery (choice 4) is not curative primary therapy for these tumors.",
+     "explanation": "The pheochromocytoma must be addressed first—after adequate preoperative alpha-blockade (then beta-blockade if needed)—to prevent a catastrophic intraoperative hypertensive crisis; the thyroid surgery follows. MTC is not radioiodine-sensitive (C cells don't take up iodine), so the treatment is total thyroidectomy with central compartment (and indicated lateral) lymph node dissection, given MTC's propensity for early nodal spread. Doing the thyroidectomy first risks a lethal crisis from the untreated pheochromocytoma. Lobectomy alone is inadequate for MTC, which is often bilateral/multifocal in hereditary disease and requires total thyroidectomy. Radiation instead of surgery is not curative primary therapy for these tumors.",
      "answer_explanations": null
     }
    ],

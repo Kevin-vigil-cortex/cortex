@@ -3070,7 +3070,7 @@
       "Reassure and treat with rest alone"
      ],
      "answer": 1,
-     "explanation": "Acute gout flares are treated with anti-inflammatory therapy: an NSAID (e.g., naproxen or indomethacin), colchicine, or systemic/intra-articular corticosteroids—choice depends on comorbidities such as his hypertension and renal function. Starting allopurinol DURING a flare is a classic error: abruptly lowering serum urate mobilizes crystals and can prolong or worsen the attack, so urate-lowering therapy is initiated only after the acute inflammation settles (or with anti-inflammatory prophylaxis). Probenecid is likewise a urate-lowering agent inappropriate to start mid-flare. Rest alone under-treats a severe, debilitating attack. The key teaching point is to treat inflammation now and defer urate-lowering initiation.",
+     "explanation": "Acute gout flares are treated with anti-inflammatory therapy: an NSAID (e.g., naproxen or indomethacin), colchicine, or systemic/intra-articular corticosteroids—choice depends on comorbidities such as his hypertension and renal function. Allopurinol does not treat the pain of a flare, so it is the wrong choice as the only treatment. When urate-lowering therapy is indicated, the ACR conditionally supports starting it during a flare as long as anti-inflammatory treatment is also given; many clinicians still wait until the flare settles. Probenecid is likewise a urate-lowering agent, not a flare treatment. Rest alone under-treats a severe, debilitating attack. The key teaching point is to treat the inflammation first, and never use urate-lowering therapy without that cover.",
      "diagnosis": ""
     },
     {
@@ -3084,7 +3084,7 @@
       "Use chronic daily high-dose NSAIDs as the sole long-term strategy"
      ],
      "answer": 0,
-     "explanation": "He now meets indications for chronic urate-lowering therapy (recurrent flares plus a tophus), so allopurinol is started—once the acute flare has resolved—and titrated to a target serum urate (commonly <6 mg/dL), with low-dose colchicine or NSAID prophylaxis during the first months to prevent paradoxical mobilization flares. Diet alone lowers urate only modestly and is insufficient given his tophaceous, recurrent disease. Starting high-dose allopurinol without prophylaxis risks triggering flares and dosing should start low and uptitrate. Chronic high-dose NSAIDs alone treat inflammation but do not lower the urate burden and carry GI/renal risks. Addressing his thiazide, alcohol, and diet complements pharmacologic therapy.",
+     "explanation": "He now meets indications for chronic urate-lowering therapy (recurrent flares plus a tophus), so allopurinol is started and titrated to a target serum urate (commonly <6 mg/dL), with low-dose colchicine or NSAID prophylaxis during the first months to prevent paradoxical mobilization flares. Diet alone lowers urate only modestly and is insufficient given his tophaceous, recurrent disease. Starting high-dose allopurinol without prophylaxis risks triggering flares and dosing should start low and uptitrate. Chronic high-dose NSAIDs alone treat inflammation but do not lower the urate burden and carry GI/renal risks. Addressing his thiazide, alcohol, and diet complements pharmacologic therapy.",
      "diagnosis": ""
     },
     {
@@ -3106,8 +3106,8 @@
    "pearls": [
     "Arthrocentesis with polarized microscopy (needle-shaped, negatively birefringent crystals) confirms gout and rules out septic arthritis.",
     "Serum uric acid is often normal during an acute flare—do not rely on it to diagnose or exclude gout.",
-    "Treat flares with NSAIDs, colchicine, or steroids; never START allopurinol mid-flare as it can worsen the attack.",
-    "Start urate-lowering therapy for recurrent flares/tophi after the flare settles, titrate to target urate, and use prophylaxis during initiation."
+    "Treat flares with NSAIDs, colchicine, or steroids; allopurinol does not treat a flare, and if started during one it needs anti-inflammatory cover.",
+    "Start urate-lowering therapy for recurrent flares/tophi (after the flare, or during it with anti-inflammatory cover), titrate to target urate, and use prophylaxis during initiation."
    ],
    "id": "im-036"
   },
@@ -6324,26 +6324,26 @@
      "label": "INITIAL APPROACH",
      "question": "To guide statin therapy in this 52-year-old without diabetes or known ASCVD, what is the most appropriate next step?",
      "options": [
-      "Calculate his 10-year ASCVD risk using the pooled cohort equations",
+      "Calculate his 10-year ASCVD risk using the PREVENT equations",
       "Start a high-intensity statin without further risk assessment",
       "Order a coronary angiogram",
       "Repeat the lipid panel in one year and take no action now"
      ],
      "answer": 0,
-     "explanation": "For primary prevention in adults 40–75 without diabetes and with LDL 70–189 mg/dL, the 10-year ASCVD risk (pooled cohort equations) drives the statin decision. His LDL of 172 mg/dL is below the 190 mg/dL threshold that would mandate a statin automatically, so risk calculation is needed. Starting a high-intensity statin without assessment skips the step that determines intensity and indication. A coronary angiogram is invasive and not a screening tool in an asymptomatic patient. Deferring action a year ignores a clearly atherogenic profile and his risk factors, missing an opportunity for prevention."
+     "explanation": "For primary prevention in adults 30–79 without diabetes and with LDL 70–189 mg/dL, the 10-year ASCVD risk (PREVENT equations, which have replaced the pooled cohort equations) drives the statin decision. His LDL of 172 mg/dL is below the 190 mg/dL threshold that would mandate a statin automatically, so risk calculation is needed. Starting a high-intensity statin without assessment skips the step that determines intensity and indication. A coronary angiogram is invasive and not a screening tool in an asymptomatic patient. Deferring action a year ignores a clearly atherogenic profile and his risk factors, missing an opportunity for prevention."
     },
     {
      "type": "question",
      "label": "DIAGNOSIS",
-     "question": "His calculated 10-year ASCVD risk is 14.5%. How is his risk category classified under the ACC/AHA cholesterol guideline?",
+     "question": "His calculated 10-year ASCVD risk with the PREVENT equations is 6.6%. How is his risk category classified under the 2026 ACC/AHA dyslipidemia guideline?",
      "options": [
-      "Low risk (<5%)",
-      "Borderline risk (5–7.4%)",
-      "Intermediate risk (7.5–19.9%)",
-      "High risk (≥20%)"
+      "Low risk (<3%)",
+      "Borderline risk (3 to <5%)",
+      "Intermediate risk (5 to <10%)",
+      "High risk (≥10%)"
      ],
      "answer": 2,
-     "explanation": "A 10-year ASCVD risk of 7.5% to 19.9% is the intermediate-risk category, where moderate- to high-intensity statin therapy is recommended, especially in the presence of risk-enhancing factors. Low risk is <5% and borderline is 5–7.4%, both below his 14.5% value. High risk is ≥20%, which his score does not reach. Categorizing him as intermediate is important because it favors statin initiation after a clinician–patient discussion, and his risk enhancers (current smoking, family history of premature coronary disease, low HDL, metabolic features) strengthen the case for treatment. Documenting the category also frames the shared decision-making conversation and clarifies how aggressively to lower his LDL and address his other modifiable risk factors going forward."
+     "explanation": "A PREVENT 10-year ASCVD risk of 5% to <10% is the intermediate-risk category, where moderate- to high-intensity statin therapy is recommended, especially in the presence of risk-enhancing factors. Low risk is <3% and borderline is 3 to <5%, both below his 6.6% value. High risk is ≥10%, which his score does not reach. These cut points are lower than the older ones because PREVENT gives lower estimates for similar patients. Categorizing him as intermediate is important because it favors statin initiation after a clinician–patient discussion, and his risk enhancers (current smoking, family history of premature coronary disease, low HDL, metabolic features) strengthen the case for treatment. Documenting the category also frames the shared decision-making conversation and clarifies how aggressively to lower his LDL and address his other modifiable risk factors going forward."
     },
     {
      "type": "question",
@@ -6374,7 +6374,7 @@
    ],
    "diagnosis": "Hyperlipidemia warranting statin therapy for primary ASCVD prevention",
    "pearls": [
-    "LDL ≥190 mg/dL mandates high-intensity statin regardless of calculated risk; below that, use the pooled cohort equations in adults aged 40–75 without diabetes.",
+    "LDL ≥190 mg/dL mandates high-intensity statin regardless of calculated risk; below that, use the PREVENT equations in adults aged 30–79 without diabetes.",
     "Risk enhancers (family history of premature ASCVD, smoking, low HDL, metabolic syndrome) tip intermediate-risk patients toward statin therapy.",
     "Moderate- to high-intensity statins aim for a 30–50% (or ≥50%) LDL reduction; recheck a lipid panel in 4–12 weeks.",
     "A coronary artery calcium score can reclassify risk when the statin decision is uncertain in intermediate-risk patients."

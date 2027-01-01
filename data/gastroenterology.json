@@ -7223,7 +7223,7 @@
       "Cholestyramine alone"
      ],
      "answer": 2,
-     "explanation": "Ursodeoxycholic acid (ursodiol), typically 13-15 mg/kg/day, is the established first-line therapy for primary biliary cholangitis. It improves the cholestatic biochemistry, delays histologic progression, and prolongs transplant-free survival, particularly in early disease. Obeticholic acid is a second-line agent added for inadequate biochemical response to ursodiol, not initial monotherapy, and its use has been restricted in decompensated cirrhosis. Immunosuppression with prednisone/azathioprine is treatment for autoimmune hepatitis, not PBC. Cholestyramine treats the symptom of pruritus but is not disease-modifying; it should be given as adjunctive therapy, separated from ursodiol dosing, rather than as the primary treatment.",
+     "explanation": "Ursodeoxycholic acid (ursodiol), typically 13-15 mg/kg/day, is the established first-line therapy for primary biliary cholangitis. It improves the cholestatic biochemistry, delays histologic progression, and prolongs transplant-free survival, particularly in early disease. Obeticholic acid was a second-line agent, never initial monotherapy, and was withdrawn from the US market in September 2025 over liver injury; elafibranor and seladelpar are current second-line options after an inadequate response to ursodiol. Immunosuppression with prednisone/azathioprine is treatment for autoimmune hepatitis, not PBC. Cholestyramine treats the symptom of pruritus but is not disease-modifying; it should be given as adjunctive therapy, separated from ursodiol dosing, rather than as the primary treatment.",
      "hint": "The first-line agent is a bile acid that improves biochemistry and survival."
     },
     {
@@ -7245,7 +7245,7 @@
    "pearls": [
     "PBC presents in middle-aged women with fatigue and pruritus, a cholestatic enzyme pattern (high ALP/GGT), elevated IgM, and positive AMA in ~95%.",
     "Diagnosis can be made without biopsy when AMA is positive and cholestatic enzymes are elevated; biopsy is reserved for AMA-negative or overlap cases.",
-    "Ursodeoxycholic acid is first-line and improves transplant-free survival; obeticholic acid or fibrates are second-line for inadequate responders.",
+    "Ursodeoxycholic acid is first-line and improves transplant-free survival; elafibranor, seladelpar, or fibrates are second-line for inadequate responders.",
     "Screen for osteoporosis and fat-soluble vitamin deficiency; treat pruritus with cholestyramine dosed apart from ursodiol."
    ],
    "id": "gi-081"

@@ -220,13 +220,13 @@
      "label": "MANAGEMENT",
      "question": "She takes apixaban, a factor Xa inhibitor. What is the preferred anticoagulation reversal strategy?",
      "options": [
-      "Andexanet alfa (or 4-factor PCC if andexanet is unavailable)",
+      "4-factor prothrombin complex concentrate (4F-PCC)",
       "IV vitamin K and fresh frozen plasma",
       "Protamine sulfate",
       "Idarucizumab"
      ],
      "answer": 0,
-     "explanation": "Apixaban is a direct factor Xa inhibitor; its specific reversal agent is andexanet alfa, with 4-factor prothrombin complex concentrate as the widely used alternative when andexanet is unavailable or cost-prohibitive. Vitamin K and fresh frozen plasma reverse warfarin (a vitamin K antagonist), not direct oral anticoagulants. Protamine reverses heparin, not oral Xa inhibitors. Idarucizumab specifically reverses dabigatran, a direct thrombin (IIa) inhibitor, not a factor Xa inhibitor. Rapid reversal limits hematoma expansion and is a priority before or alongside surgical planning."
+     "explanation": "Apixaban is a direct factor Xa inhibitor; it is reversed with 4-factor prothrombin complex concentrate. Andexanet alfa, the specific reversal agent, was withdrawn from the US market in December 2025 because of thromboembolic risk. Vitamin K and fresh frozen plasma reverse warfarin (a vitamin K antagonist), not direct oral anticoagulants. Protamine reverses heparin, not oral Xa inhibitors. Idarucizumab specifically reverses dabigatran, a direct thrombin (IIa) inhibitor, not a factor Xa inhibitor. Rapid reversal limits hematoma expansion and is a priority before or alongside surgical planning."
     },
     {
      "type": "result",
@@ -250,7 +250,7 @@
    "diagnosis": "Acute subdural hematoma in a patient anticoagulated with apixaban",
    "pearls": [
     "Acute subdural hematoma is hyperdense and crescentic, crosses sutures, and classically arises from torn bridging veins after falls.",
-    "Reversal is drug-specific: andexanet alfa (or 4-factor PCC) for factor Xa inhibitors, idarucizumab for dabigatran, vitamin K/PCC for warfarin.",
+    "Reversal is drug-specific: 4-factor PCC for factor Xa inhibitors, idarucizumab for dabigatran, vitamin K/PCC for warfarin.",
     "Operative thresholds for acute subdural: clot thickness >10 mm or midline shift >5 mm, or any clot with neurologic decline.",
     "Ground-level falls in anticoagulated older adults carry a high risk of significant intracranial hemorrhage — always image."
    ],
