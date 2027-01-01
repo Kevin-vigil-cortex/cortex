@@ -137,6 +137,7 @@ async function renderNeuroMilestone(id) {
   let data;
   try {
     [, data] = await Promise.all([loadNeuro(), loadNeuroProjects()]);
+    await loadNeuroMilestones();
   } catch (error) {
     if (token === neuroProjectGeneration && loading.isConnected) {
       loading.querySelector('h1').textContent = 'The project could not open.';

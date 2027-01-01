@@ -23,7 +23,9 @@ function setup() {
   const run = code => vm.runInContext(code, context);
   run(fs.readFileSync('mcat-course.js', 'utf8'));
   const app = fs.readFileSync('app.js', 'utf8');
-  run('let _sectionRequest = 0; const COMING_SOON = new Set(); const SECTION_SCRIPTS = {};');
+  run(
+    'let _sectionRequest = 0; const startVisit = () => {}; const COMING_SOON = new Set(); const SECTION_SCRIPTS = {};'
+  );
   run(app.slice(app.indexOf('async function openSection(key)'), app.indexOf('function sectionFromPath()')));
   return { run, events };
 }

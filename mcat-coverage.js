@@ -28,7 +28,7 @@
   }
   function render() {
     coursePauseTools();
-    if (!courseData || !MCAT.outline) return renderCourseHome();
+    if (!courseData || !MCAT.outline) return courseUnavailable(render, 'coverage');
     const data = rows(MCAT.outline, courseData, MCAT);
     const params = new URLSearchParams(location.search);
     const category = params.get('category');

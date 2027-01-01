@@ -117,7 +117,7 @@ function mcatDataNotice(main) {
     e.currentTarget.disabled = true;
     e.currentTarget.textContent = 'Loading…';
     await loadMCAT();
-    renderMCATEntry();
+    if (notice.isConnected) renderMCATEntry();
   };
   main.prepend(notice);
 }
@@ -311,7 +311,9 @@ async function renderMCATEntry() {
   coursePauseTools();
   if (new URLSearchParams(location.search).get('view') === 'quality' && window.McatItemQuality)
     return McatItemQuality.render();
+  const visit = window.startVisit?.();
   await loadMCAT();
+  if (visit?.left()) return;
   const params = new URLSearchParams(location.search),
     view = params.get('view'),
     unit = params.get('unit');
@@ -396,7 +398,9 @@ async function renderMCAT() {
   }
   sim = null;
   drill = null;
+  const visit = window.startVisit?.();
   await loadMCAT();
+  if (visit?.left()) return;
 
   const due = dueCount(),
     fresh = newCount();
@@ -1202,6 +1206,10 @@ function renderCarsHome() {
   studyReportButton('cars', main);
   const rb = resumeBtn('cars');
   if (rb) main.querySelector('.endbtns').prepend(rb);
+  if (!MCAT.cars.length) {
+    main.querySelector('#rand').disabled = true;
+    mcatDataNotice(main);
+  }
   root.appendChild(main);
   setView(root);
 }
@@ -2483,7 +2491,8 @@ function renderGuide(useOriginal = false) {
       const saved = loadResume(spec.key);
       if (saved?.guideTask) {
         delete saved.guideTask;
-        saveResume(spec.key, saved);
+        // Saved as it stands. saveResume() would count the time since its last use against a paused clock.
+        StudyStorage.watch('cs-mcat-r-' + spec.key, () => saved).save(saved);
       }
     });
     if (repairState?.active?.guideTask) {

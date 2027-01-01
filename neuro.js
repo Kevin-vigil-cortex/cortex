@@ -48,6 +48,20 @@ function saveNeuroProg() {
 }
 let neuroLoading = null;
 
+function neuroAcceptMilestones(list) {
+  NEURO.milestones = Array.isArray(list?.milestones) ? list : null;
+  // A project list from before 2.48.0 (a rollback, a cached copy) gives a number of units, not their names.
+  for (const ms of NEURO.milestones?.milestones || [])
+    ms.requires ||= NEURO.data.learningPaths[0].steps.slice(0, ms.unlockUnit).map(step => step.id);
+}
+// The course opens without its project list. Whatever needs the list asks for it again here.
+async function loadNeuroMilestones() {
+  if (NEURO.milestones) return;
+  const response = await fetch('data/neuro-milestones.json?v=6');
+  if (!response.ok) throw new Error('The project list did not download.');
+  neuroAcceptMilestones(await response.json());
+  if (!NEURO.milestones) throw new Error('The project list did not download.');
+}
 async function loadNeuro() {
   if (NEURO.loaded) return;
   if (neuroLoading) return neuroLoading;
@@ -71,11 +85,7 @@ async function loadNeuro() {
     )
       throw new Error('Neuroengineering lessons have an invalid structure');
     NEURO.data = data;
-    NEURO.milestones =
-      results[1].status === 'fulfilled' && Array.isArray(results[1].value?.milestones) ? results[1].value : null;
-    // A project list from before 2.48.0 (a rollback, a cached copy) gives a number of units, not their names.
-    for (const ms of NEURO.milestones?.milestones || [])
-      ms.requires ||= data.learningPaths[0].steps.slice(0, ms.unlockUnit).map(step => step.id);
+    neuroAcceptMilestones(results[1].status === 'fulfilled' ? results[1].value : null);
     NEURO.topicMap = Object.fromEntries(data.topics.map(t => [t.id, t]));
     NEURO.simMap = Object.fromEntries(data.simulations.map(s => [s.id, s]));
     NEURO.codeMap = Object.fromEntries(data.neuroCodeLessons.map(c => [c.id, c]));
@@ -614,9 +624,11 @@ async function renderNeuroEngineering(options = {}) {
   if (typeof session !== 'undefined') session = null;
   if (options.fromUrl && new URLSearchParams(location.search).has('project'))
     return renderNeuroMilestone(new URLSearchParams(location.search).get('project'));
+  const visit = window.startVisit?.();
   try {
     await loadNeuro();
   } catch {
+    if (visit?.left()) return;
     const root = el('<div></div>');
     root.appendChild(topbar('neuro'));
     const main = el(
@@ -627,6 +639,7 @@ async function renderNeuroEngineering(options = {}) {
     setView(root);
     return;
   }
+  if (visit?.left()) return;
   const params = new URLSearchParams(options.fromUrl ? location.search : '');
   if (neuroKnownAddress(params)) {
     if (params.has('unit')) return renderNeuroUnit(params.get('unit'), { stage: params.get('stage') });
@@ -785,11 +798,7 @@ async function renderNeuroEngineering(options = {}) {
     const button = event.currentTarget;
     button.disabled = true;
     try {
-      const response = await fetch('data/neuro-milestones.json?v=6');
-      if (!response.ok) throw new Error('Unavailable');
-      const data = await response.json();
-      if (!Array.isArray(data?.milestones)) throw new Error('Invalid project list');
-      NEURO.milestones = data;
+      await loadNeuroMilestones();
       if (button.isConnected) renderNeuroEngineering();
     } catch {
       button.textContent = 'Project list still unavailable. Retry';
@@ -1120,11 +1129,13 @@ function renderNeuroCheckpoint(moduleId) {
 
 async function renderNeuroAbout() {
   if (typeof stopTimer === 'function') stopTimer();
+  const visit = window.startVisit?.();
   try {
     await loadNeuro();
   } catch {
     /* The page still explains the course without the unit list. */
   }
+  if (visit?.left()) return;
   neuroRoute(null, null, null, 'about');
   const modules = neuroModules();
   const steps = neuroPath()?.steps || [];
@@ -1380,11 +1391,14 @@ print(count_at_or_above(samples, threshold), "samples at or above", threshold)
   };
   main.querySelector('#neback').onclick = () => renderNeuroEngineering();
   const firstUnit = async () => {
+    const visit = window.startVisit?.();
     try {
       await loadNeuro();
     } catch {
+      if (visit?.left()) return;
       return renderNeuroEngineering();
     }
+    if (visit?.left()) return;
     const first = neuroPath()?.steps[0];
     if (first) renderNeuroUnit(first.id);
     else renderNeuroEngineering();
@@ -1402,7 +1416,9 @@ print(count_at_or_above(samples, threshold), "samples at or above", threshold)
 async function renderNeuroLibrary() {
   if (typeof stopTimer === 'function') stopTimer();
   if (typeof session !== 'undefined') session = null;
+  const visit = window.startVisit?.();
   await loadNeuro();
+  if (visit?.left()) return;
 
   const pg = pathProgress();
   const codeN = NEURO.data?.neuroCodeLessons?.length || 0;
