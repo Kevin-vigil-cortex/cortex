@@ -64,3 +64,11 @@ test('MCAT practice is described as exam-style, not as the test maker’s own', 
   for (const name of fs.readdirSync('.').filter(name => /\.(html|js)$/.test(name) && name !== 'changelog.js'))
     assert.doesNotMatch(fs.readFileSync(name, 'utf8'), /AAMC[- ]style/i, name);
 });
+
+test('the footer on every page asks readers to use their own discretion', () => {
+  const app = fs.readFileSync('app.js', 'utf8'),
+    notice = app.match(/<p class="sf-discretion">([^<]+)<\/p>/)?.[1] || '';
+  assert.match(notice, /your own discretion/);
+  assert.match(notice, /not yet been reviewed by independent clinicians/);
+  assert.match(notice, /Nothing here is medical advice/);
+});
