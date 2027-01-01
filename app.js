@@ -1407,6 +1407,7 @@ function siteFooter() {
     </div>
     <p class="sf-tag">Free, evidence-based medical study for everyone &mdash; our MCAT preparation is, and always will be, free.</p>
     <p class="sf-founder">Founded by Kevin Vigil</p>
+    <p class="sf-discretion">Not yet reviewed by outside experts. Use your own discretion. Not medical advice.</p>
     <p class="sf-legal">&copy; ${yr} Cortex Medical Academy &middot; v${APP_VERSION} &middot; Last updated ${PUBLIC_CHANGELOG[0].date} &middot; Original study content with guided self-review. Not a substitute for official AAMC materials or clinical judgment.</p>
   </footer>`);
   f.querySelector('.sf-brand').addEventListener('click', e => {
