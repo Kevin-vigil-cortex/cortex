@@ -744,7 +744,7 @@
   "type": "Obligate intracellular; Gram-negative-like but lacks classic muramic acid/peptidoglycan sacculus ('chlamydial anomaly'); biphasic EB/RB cycle",
   "morphology": "Cytoplasmic inclusions on Giemsa/iodine; NAAT is test of choice; 'energy parasite' (uses host ATP)",
   "diseases": "Serovars A-C: trachoma (leading infectious cause of blindness); D-K: urethritis/cervicitis, PID, neonatal conjunctivitis & pneumonia; L1-L3: lymphogranuloma venereum (LGV)",
-  "treatment": "Azithromycin single dose or doxycycline 7 days; treat partners; co-treat empirically for gonorrhea",
+  "treatment": "Doxycycline 7 days (preferred); azithromycin single dose in pregnancy or as an alternative; treat partners; test for gonorrhea too",
   "pearl": "Elementary body = infectious/Enters; Reticulate body = Replicates. #1 reportable bacterial STI; reactive arthritis (can't see/pee/climb a tree)",
   "id": "atypicals-2",
   "cat": "atypicals"
@@ -864,7 +864,7 @@
   "type": "Acid-fast bacillus (obligate intracellular; cannot be cultured in vitro)",
   "morphology": "Unculturable in vitro; grows in armadillos & mouse footpad; prefers cool temps (~30C, skin/extremities/nerves); acid-fast bacilli in skin/nerve biopsy (Schwann cell tropism)",
   "diseases": "Leprosy (Hansen disease): tuberculoid (paucibacillary, strong Th1/cell-mediated, few well-defined hypopigmented lesions) vs lepromatous (multibacillary, Th2/humoral, diffuse, communicable)",
-  "treatment": "Tuberculoid (paucibacillary): Dapsone + Rifampin x6 mo. Lepromatous (multibacillary): Dapsone + Rifampin + Clofazimine x12 mo",
+  "treatment": "WHO: Dapsone + Rifampin + Clofazimine for all patients: x6 mo if tuberculoid (paucibacillary), x12 mo if lepromatous (multibacillary)",
   "pearl": "Lepromatous = 'leonine facies', symmetric anesthetic lesions, glove-and-stocking sensory loss, madarosis (loss of lateral eyebrows); armadillo reservoir; cool-temp tropism",
   "id": "mycobacteria-spiro-2",
   "cat": "mycobacteria-spiro"
@@ -1084,7 +1084,7 @@
   "type": "Enveloped, linear dsDNA virus (Poxviridae); largest/most complex DNA virus, brick-shaped",
   "morphology": "Replicates in CYTOPLASM (carries own DNA-dependent RNA polymerase). Guarnieri bodies (variola); Molluscum: Henderson-Paterson cytoplasmic inclusion bodies.",
   "diseases": "Smallpox (variola, eradicated 1980); molluscum contagiosum (umbilicated papules); mpox (monkeypox); cowpox; orf.",
-  "treatment": "Tecovirimat (smallpox/mpox); molluscum self-limited or curettage/cryotherapy/cantharidin.",
+  "treatment": "Tecovirimat (smallpox); mpox care is mainly supportive, since tecovirimat did not speed healing in clade II mpox; molluscum self-limited or curettage/cryotherapy/cantharidin.",
   "pearl": "Only DNA virus replicating in cytoplasm. Molluscum = flesh-colored umbilicated papules; widespread/giant lesions in HIV/AIDS.",
   "id": "dna-viruses-12",
   "cat": "dna-viruses"
@@ -1164,8 +1164,8 @@
   "type": "Virus — enveloped, (-) ssRNA, helical, Pneumovirus (Pneumoviridae; formerly Paramyxovirus family)",
   "morphology": "F (fusion) protein→fused multinucleated syncytia; NO hemagglutinin/neuraminidase (G protein for attachment, unlike other paramyxos)",
   "diseases": "#1 cause of bronchiolitis & pneumonia in infants <1 yr; wheezing, respiratory distress, apnea; URI in older children/adults",
-  "treatment": "Supportive (ribavirin reserved/rarely used); prevent with palivizumab or nirsevimab (anti-F mAbs) in high-risk infants; maternal/older-adult vaccines available",
-  "pearl": "Syncytia formation. Bronchiolitis in infants <1 yr. Nirsevimab/palivizumab prophylaxis for high-risk/preemies.",
+  "treatment": "Supportive (ribavirin reserved/rarely used); prevent with maternal vaccine, or nirsevimab or clesrovimab (anti-F mAbs) for infants <8 mo; older-adult vaccines available",
+  "pearl": "Syncytia formation. Bronchiolitis in infants <1 yr. Nirsevimab or clesrovimab for infants without maternal vaccine protection; palivizumab is no longer available.",
   "id": "rna-viruses-8",
   "cat": "rna-viruses"
  },
@@ -1384,7 +1384,7 @@
   "type": "Protozoa (apicomplexan, blood/sporozoan)",
   "morphology": "Giemsa smear: ring forms (resemble falciparum) + pathognomonic Maltese cross tetrad; NO gametocytes; NO hemozoin pigment",
   "diseases": "Babesiosis: fever, hemolytic anemia; severe/fulminant in asplenic patients; NO periodic fever cycle",
-  "treatment": "Atovaquone + azithromycin (mild); clindamycin + quinine (severe)",
+  "treatment": "Atovaquone + azithromycin (oral if mild; IV azithromycin if severe); clindamycin + quinine is the alternative; consider exchange transfusion if severe",
   "pearl": "Ixodes scapularis tick (same as Lyme, NE USA); asplenia = severe disease; Maltese cross is the buzzword; can co-infect with Borrelia.",
   "id": "parasites-3",
   "cat": "parasites"

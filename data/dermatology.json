@@ -2251,7 +2251,7 @@
      "question": "He has numerous lesions across a broad area ('field' damage). What treatment approach is most appropriate?",
      "options": [
       "Cryotherapy of a single lesion only and no further therapy",
-      "Field-directed therapy such as topical 5-fluorouorouracil, imiquimod, or photodynamic therapy",
+      "Field-directed therapy such as topical 5-fluorouracil, imiquimod, or photodynamic therapy",
       "Wide local excision of the entire scalp",
       "Oral isotretinoin as first-line"
      ],
@@ -5843,7 +5843,7 @@
       "It appeared at 2 months of age rather than at birth"
      ],
      "answer": 1,
-     "explanation": "A capillary malformation (port-wine birthmark) involving the V1/ophthalmic distribution — forehead and upper eyelid — carries the highest risk for Sturge-Weber syndrome, with associated leptomeningeal angiomatosis and glaucoma. this is correct. A is wrong: port-wine stains are non-blanching capillary malformations, and blanching would suggest a transient lesion, not increased syndrome risk. C is wrong: lower-face (V2/V3) involvement alone carries much lower SWS risk than V1. D is wrong: capillary malformations of SWS are congenital and present at birth; lesions appearing later (like infantile hemangiomas) are a different entity and do not fit this history of a birthmark present since birth."
+     "explanation": "A capillary malformation (port-wine birthmark) involving the V1/ophthalmic distribution — forehead and upper eyelid — carries the highest risk for Sturge-Weber syndrome, with associated leptomeningeal angiomatosis and glaucoma. Option A is wrong: port-wine stains are non-blanching capillary malformations, and blanching would suggest a transient lesion, not increased syndrome risk. Option C is wrong: lower-face (V2/V3) involvement alone carries much lower SWS risk than V1. Option D is wrong: capillary malformations of SWS are congenital and present at birth; lesions appearing later (like infantile hemangiomas) are a different entity and do not fit this history of a birthmark present since birth."
     },
     {
      "type": "result",
@@ -5861,7 +5861,7 @@
       "Germline VHL tumor-suppressor mutation"
      ],
      "answer": 2,
-     "explanation": "Sturge-Weber syndrome is caused by a somatic mosaic activating mutation in GNAQ (R183Q), which drives both the capillary malformation and the leptomeningeal angiomatosis; it is not inherited, which fits the negative family history. this is correct. A (NF1) causes neurofibromatosis type 1 — café-au-lait macules, neurofibromas, Lisch nodules — not port-wine stains. B (TSC1/TSC2) causes tuberous sclerosis with ash-leaf macules and angiofibromas. D (VHL) causes von Hippel-Lindau with retinal/CNS hemangioblastomas, not a facial capillary malformation. The mosaic, non-germline nature explains why SWS is sporadic."
+     "explanation": "Sturge-Weber syndrome is caused by a somatic mosaic activating mutation in GNAQ (R183Q), which drives both the capillary malformation and the leptomeningeal angiomatosis; it is not inherited, which fits the negative family history. Option A (NF1) causes neurofibromatosis type 1 — café-au-lait macules, neurofibromas, Lisch nodules — not port-wine stains. Option B (TSC1/TSC2) causes tuberous sclerosis with ash-leaf macules and angiofibromas. Option D (VHL) causes von Hippel-Lindau with retinal/CNS hemangioblastomas, not a facial capillary malformation. The mosaic, non-germline nature explains why SWS is sporadic."
     },
     {
      "type": "question",
@@ -5874,7 +5874,7 @@
       "Proceed directly to hemispherectomy before trying medication"
      ],
      "answer": 1,
-     "explanation": "This infant has recurrent focal seizures, hemiparesis, and confirmed leptomeningeal angiomatosis, so antiseizure medication is indicated; many SWS centers also use low-dose aspirin to reduce venous stasis-related stroke-like episodes. this is correct. A is wrong: he has had a clear seizure with structural brain involvement and a focal deficit — this is not a benign single event. C is wrong: propranolol treats infantile hemangiomas, not the capillary/leptomeningeal vascular malformation of SWS. D is wrong: surgery (e.g., hemispherectomy) is reserved for medically refractory, disabling epilepsy after optimal medical therapy fails, not as first-line."
+     "explanation": "This infant has recurrent focal seizures, hemiparesis, and confirmed leptomeningeal angiomatosis, so antiseizure medication is indicated; many SWS centers also use low-dose aspirin to reduce venous stasis-related stroke-like episodes. Option A is wrong: he has had a clear seizure with structural brain involvement and a focal deficit — this is not a benign single event. Option C is wrong: propranolol treats infantile hemangiomas, not the capillary/leptomeningeal vascular malformation of SWS. Option D is wrong: surgery (e.g., hemispherectomy) is reserved for medically refractory, disabling epilepsy after optimal medical therapy fails, not as first-line."
     },
     {
      "type": "question",
@@ -5887,7 +5887,7 @@
       "Allergic conjunctivitis from the birthmark"
      ],
      "answer": 1,
-     "explanation": "Glaucoma occurs in up to ~30-70% of SWS patients with V1 involvement, particularly when the upper eyelid is affected, and untreated elevated IOP causes buphthalmos and permanent optic nerve damage. Lifelong ophthalmologic monitoring with IOP measurement is essential — this is correct. A is wrong: he is not on steroids, and cataract is not the immediate threat. C is wrong: retinoblastoma is a leukocoria-presenting malignancy unrelated to SWS; SWS eye risk is glaucoma and choroidal vascular malformation. D is wrong: allergic conjunctivitis is benign and unrelated to the buphthalmos and elevated IOP seen here."
+     "explanation": "Glaucoma occurs in up to ~30-70% of SWS patients with V1 involvement, particularly when the upper eyelid is affected, and untreated elevated IOP causes buphthalmos and permanent optic nerve damage. Lifelong ophthalmologic monitoring with IOP measurement is essential. Option A is wrong: he is not on steroids, and cataract is not the immediate threat. Option C is wrong: retinoblastoma is a leukocoria-presenting malignancy unrelated to SWS; SWS eye risk is glaucoma and choroidal vascular malformation. Option D is wrong: allergic conjunctivitis is benign and unrelated to the buphthalmos and elevated IOP seen here."
     }
    ],
    "diagnosis": "Sturge-Weber syndrome (V1 port-wine capillary malformation with leptomeningeal angiomatosis and glaucoma)",
@@ -5926,7 +5926,7 @@
       "A solitary port-wine stain plus seizures"
      ],
      "answer": 1,
-     "explanation": "Six or more café-au-lait macules (>5 mm prepubertal) combined with axillary or inguinal (Crowe sign) freckling are two of the diagnostic criteria for neurofibromatosis type 1 and are highly characteristic — this is correct. A is wrong: a single CALM with coarse overlying hair suggests a congenital nevus or McCune-Albright-type lesion, not NF1. C is wrong: hypopigmented macules and a shagreen patch are features of tuberous sclerosis. D is wrong: a port-wine stain with seizures suggests Sturge-Weber, a different neurocutaneous disorder. The number and pattern of pigmented lesions here point clearly to NF1."
+     "explanation": "Six or more café-au-lait macules (>5 mm prepubertal) combined with axillary or inguinal (Crowe sign) freckling are two of the diagnostic criteria for neurofibromatosis type 1 and are highly characteristic. Option A is wrong: a single CALM with coarse overlying hair suggests a congenital nevus or McCune-Albright-type lesion, not NF1. Option C is wrong: hypopigmented macules and a shagreen patch are features of tuberous sclerosis. Option D is wrong: a port-wine stain with seizures suggests Sturge-Weber, a different neurocutaneous disorder. The number and pattern of pigmented lesions here point clearly to NF1."
     },
     {
      "type": "question",
@@ -5939,7 +5939,7 @@
       "Cherry-red spots"
      ],
      "answer": 2,
-     "explanation": "Lisch nodules are pigmented iris hamartomas that appear as dome-shaped tan-brown elevations and are a hallmark of NF1, found in the majority of children by school age — this is correct. A is wrong: Brushfield spots are speckled white/gray peripheral iris spots associated with Down syndrome. B is wrong: Kayser-Fleischer rings are copper deposits at the corneal limbus seen in Wilson disease. D is wrong: a cherry-red macular spot is a retinal (not iris) finding in lysosomal storage diseases. Lisch nodules are asymptomatic but add a major diagnostic criterion for NF1."
+     "explanation": "Lisch nodules are pigmented iris hamartomas that appear as dome-shaped tan-brown elevations and are a hallmark of NF1, found in the majority of children by school age. Option A is wrong: Brushfield spots are speckled white/gray peripheral iris spots associated with Down syndrome. Option B is wrong: Kayser-Fleischer rings are copper deposits at the corneal limbus seen in Wilson disease. Option D is wrong: a cherry-red macular spot is a retinal (not iris) finding in lysosomal storage diseases. Lisch nodules are asymptomatic but add a major diagnostic criterion for NF1."
     },
     {
      "type": "question",
@@ -5952,7 +5952,7 @@
       "Renal ultrasound to screen for angiomyolipomas"
      ],
      "answer": 0,
-     "explanation": "NF1 management centers on regular surveillance: annual blood pressure (risk of pheochromocytoma and renal artery stenosis), monitoring for learning disabilities/ADHD (very common and consistent with his school struggles), and ophthalmologic evaluation for optic pathway gliomas. this is correct. B is wrong: routine whole-body PET-CT is not standard screening and carries radiation risk without indication. C is wrong: cardiac rhabdomyomas are associated with tuberous sclerosis, not NF1. D is wrong: renal angiomyolipomas are a tuberous sclerosis feature; while NF1 has its own renovascular concerns, routine renal ultrasound screening is not the priority over BP, learning, and eye surveillance."
+     "explanation": "NF1 management centers on regular surveillance: annual blood pressure (risk of pheochromocytoma and renal artery stenosis), monitoring for learning disabilities/ADHD (very common and consistent with his school struggles), and ophthalmologic evaluation for optic pathway gliomas. Option B is wrong: routine whole-body PET-CT is not standard screening and carries radiation risk without indication. Option C is wrong: cardiac rhabdomyomas are associated with tuberous sclerosis, not NF1. Option D is wrong: renal angiomyolipomas are a tuberous sclerosis feature; while NF1 has its own renovascular concerns, routine renal ultrasound screening is not the priority over BP, learning, and eye surveillance."
     },
     {
      "type": "question",
@@ -5965,7 +5965,7 @@
       "Vestibular schwannoma"
      ],
      "answer": 0,
-     "explanation": "Optic pathway gliomas (typically low-grade pilocytic astrocytomas) occur in roughly 15% of NF1 children, usually before age 6, and can cause proptosis, decreased visual acuity, or precocious puberty if the hypothalamus is involved — hence routine eye exams. this is correct. B is wrong: retinoblastoma is a sporadic/RB1-related malignancy not characteristic of NF1. C is wrong: choroidal melanoma is an adult uveal malignancy, not an NF1 childhood concern. D is wrong: bilateral vestibular schwannomas are the hallmark of neurofibromatosis type 2, a genetically distinct disorder, not NF1."
+     "explanation": "Optic pathway gliomas (typically low-grade pilocytic astrocytomas) occur in roughly 15% of NF1 children, usually before age 6, and can cause proptosis, decreased visual acuity, or precocious puberty if the hypothalamus is involved — hence routine eye exams. Option B is wrong: retinoblastoma is a sporadic/RB1-related malignancy not characteristic of NF1. Option C is wrong: choroidal melanoma is an adult uveal malignancy, not an NF1 childhood concern. Option D is wrong: bilateral vestibular schwannomas are the hallmark of neurofibromatosis type 2, a genetically distinct disorder, not NF1."
     }
    ],
    "diagnosis": "Neurofibromatosis type 1 (NF1)",
@@ -6004,7 +6004,7 @@
       "Incontinentia pigmenti"
      ],
      "answer": 1,
-     "explanation": "Ash-leaf (hypomelanotic) macules, facial angiofibromas (often mistaken for acne), and a shagreen patch are three classic cutaneous criteria for tuberous sclerosis complex, especially with infantile spasms and developmental delay — this is correct. A is wrong: NF1 produces hyperpigmented café-au-lait macules and neurofibromas, not hypopigmented macules or angiofibromas. C is wrong: Sturge-Weber causes a port-wine capillary malformation and leptomeningeal angiomatosis, not these lesions. D is wrong: incontinentia pigmenti follows Blaschko lines with vesicular, verrucous, and swirled hyperpigmented stages, an entirely different pattern."
+     "explanation": "Ash-leaf (hypomelanotic) macules, facial angiofibromas (often mistaken for acne), and a shagreen patch are three classic cutaneous criteria for tuberous sclerosis complex, especially with infantile spasms and developmental delay. Option A is wrong: NF1 produces hyperpigmented café-au-lait macules and neurofibromas, not hypopigmented macules or angiofibromas. Option C is wrong: Sturge-Weber causes a port-wine capillary malformation and leptomeningeal angiomatosis, not these lesions. Option D is wrong: incontinentia pigmenti follows Blaschko lines with vesicular, verrucous, and swirled hyperpigmented stages, an entirely different pattern."
     },
     {
      "type": "result",
@@ -6022,7 +6022,7 @@
       "Pilocytic astrocytoma of the optic nerve"
      ],
      "answer": 1,
-     "explanation": "A SEGA classically arises from subependymal nodules near the foramen of Monro in tuberous sclerosis and can obstruct CSF flow, causing hydrocephalus — this is correct and matches the enhancing lesion on MRI. A is wrong: medulloblastoma is a posterior fossa malignancy not associated with TSC. C is wrong: craniopharyngioma arises in the sellar/suprasellar region from Rathke pouch remnants, unrelated to TSC. D is wrong: optic nerve pilocytic astrocytoma (optic pathway glioma) is the NF1-associated tumor. SEGAs may be treated with mTOR inhibitors or surgery."
+     "explanation": "A SEGA classically arises from subependymal nodules near the foramen of Monro in tuberous sclerosis and can obstruct CSF flow, causing hydrocephalus — this is correct and matches the enhancing lesion on MRI. Option A is wrong: medulloblastoma is a posterior fossa malignancy not associated with TSC. Option C is wrong: craniopharyngioma arises in the sellar/suprasellar region from Rathke pouch remnants, unrelated to TSC. Option D is wrong: optic nerve pilocytic astrocytoma (optic pathway glioma) is the NF1-associated tumor. SEGAs may be treated with mTOR inhibitors or surgery."
     },
     {
      "type": "question",
@@ -6035,7 +6035,7 @@
       "Vascular endothelial growth factor (VEGF) inhibitors"
      ],
      "answer": 1,
-     "explanation": "TSC is caused by loss of TSC1/TSC2, which normally inhibit the mTOR pathway; loss leads to mTOR overactivation. mTOR inhibitors such as everolimus shrink SEGAs and renal angiomyolipomas and can reduce seizure burden — this is correct. A is wrong: TNF inhibitors target inflammatory cytokines (psoriasis, IBD), not the mTOR pathway. C is wrong: calcineurin inhibitors are immunosuppressants used in transplant and atopic dermatitis, not targeted TSC therapy. D is wrong: VEGF inhibitors are antiangiogenic agents for various cancers but are not the pathway-specific therapy for TSC."
+     "explanation": "TSC is caused by loss of TSC1/TSC2, which normally inhibit the mTOR pathway; loss leads to mTOR overactivation. mTOR inhibitors such as everolimus shrink SEGAs and renal angiomyolipomas and can reduce seizure burden. Option A is wrong: TNF inhibitors target inflammatory cytokines (psoriasis, IBD), not the mTOR pathway. Option C is wrong: calcineurin inhibitors are immunosuppressants used in transplant and atopic dermatitis, not targeted TSC therapy. Option D is wrong: VEGF inhibitors are antiangiogenic agents for various cancers but are not the pathway-specific therapy for TSC."
     },
     {
      "type": "question",
@@ -6048,7 +6048,7 @@
       "Carbamazepine"
      ],
      "answer": 0,
-     "explanation": "Vigabatrin is the preferred first-line therapy for infantile spasms specifically in the setting of tuberous sclerosis and is often dramatically effective — this is correct (it is monitored for peripheral visual field loss). B is wrong: phenytoin is a sodium-channel blocker for focal/generalized tonic-clonic seizures, not first-line for spasms. C is wrong: ethosuximide treats absence seizures only. D is wrong: carbamazepine can worsen or is not indicated for infantile spasms and may aggravate certain generalized epilepsies. The TSC association makes vigabatrin the standout choice here."
+     "explanation": "Vigabatrin is the preferred first-line therapy for infantile spasms specifically in the setting of tuberous sclerosis and is often dramatically effective — this is correct (it is monitored for peripheral visual field loss). Option B is wrong: phenytoin is a sodium-channel blocker for focal/generalized tonic-clonic seizures, not first-line for spasms. Option C is wrong: ethosuximide treats absence seizures only. Option D is wrong: carbamazepine can worsen or is not indicated for infantile spasms and may aggravate certain generalized epilepsies. The TSC association makes vigabatrin the standout choice here."
     }
    ],
    "diagnosis": "Tuberous sclerosis complex (TSC2 mutation)",
@@ -6087,7 +6087,7 @@
       "Hypothyroidism induced by topical steroids"
      ],
      "answer": 1,
-     "explanation": "Erythroderma (>90% BSA erythema) causes massive cutaneous vasodilation, leading to uncontrolled transepidermal heat and water loss (hypothermia), insensible fluid loss with hypovolemia, and a high-output state straining the heart. this is correct and explains hypothermia, tachycardia, and edema. A is wrong: vasoconstriction would retain heat — the opposite of what occurs in erythroderma. C is wrong: there is no hypothalamic/central thermoregulatory failure; the loss is peripheral. D is wrong: while hypothyroidism causes cold intolerance, it does not explain the acute erythroderma; the mechanism here is cutaneous, not endocrine."
+     "explanation": "Erythroderma (>90% BSA erythema) causes massive cutaneous vasodilation, leading to uncontrolled transepidermal heat and water loss (hypothermia), insensible fluid loss with hypovolemia, and a high-output state straining the heart. this is correct and explains hypothermia, tachycardia, and edema. Option A is wrong: vasoconstriction would retain heat — the opposite of what occurs in erythroderma. Option C is wrong: there is no hypothalamic/central thermoregulatory failure; the loss is peripheral. Option D is wrong: while hypothyroidism causes cold intolerance, it does not explain the acute erythroderma; the mechanism here is cutaneous, not endocrine."
     },
     {
      "type": "result",
@@ -6105,7 +6105,7 @@
       "Occasional alcohol consumption"
      ],
      "answer": 0,
-     "explanation": "Abrupt withdrawal of systemic corticosteroids is a classic trigger for erythrodermic (and pustular) psoriasis — a key reason systemic steroids are generally avoided in plaque psoriasis. He was given prednisone then stopped it abruptly, fitting the timeline. this is correct. B is wrong: atorvastatin is not a recognized trigger of erythrodermic psoriasis. C is wrong: while ACE inhibitors can rarely aggravate psoriasis, abrupt steroid withdrawal is the far more likely and classic precipitant here. D is wrong: occasional alcohol can worsen psoriasis modestly but does not explain this acute, severe flare like steroid withdrawal does."
+     "explanation": "Abrupt withdrawal of systemic corticosteroids is a classic trigger for erythrodermic (and pustular) psoriasis — a key reason systemic steroids are generally avoided in plaque psoriasis. He was given prednisone then stopped it abruptly, fitting the timeline. Option B is wrong: atorvastatin is not a recognized trigger of erythrodermic psoriasis. Option C is wrong: while ACE inhibitors can rarely aggravate psoriasis, abrupt steroid withdrawal is the far more likely and classic precipitant here. Option D is wrong: occasional alcohol can worsen psoriasis modestly but does not explain this acute, severe flare like steroid withdrawal does."
     },
     {
      "type": "question",
@@ -6118,7 +6118,7 @@
       "Start broad empiric chemotherapy for presumed cutaneous lymphoma"
      ],
      "answer": 2,
-     "explanation": "Erythroderma is a dermatologic emergency. Initial care is supportive: thermoregulation/warming, IV fluid and electrolyte repletion, nutritional support, bland emollients and wet wraps, and treating the underlying cause — here, restarting effective psoriasis therapy (e.g., cyclosporine, acitretin, or biologics rather than systemic steroids). this is correct. A is wrong: he is hemodynamically unstable and hypothermic — outpatient management is unsafe. B is wrong: reintroducing systemic steroids risks rebound and is the very class implicated in the flare. D is wrong: biopsy shows psoriasis, not lymphoma; empiric chemotherapy is inappropriate."
+     "explanation": "Erythroderma is a dermatologic emergency. Initial care is supportive: thermoregulation/warming, IV fluid and electrolyte repletion, nutritional support, bland emollients and wet wraps, and treating the underlying cause — here, restarting effective psoriasis therapy (e.g., cyclosporine, acitretin, or biologics rather than systemic steroids). Option A is wrong: he is hemodynamically unstable and hypothermic — outpatient management is unsafe. Option B is wrong: reintroducing systemic steroids risks rebound and is the very class implicated in the flare. Option D is wrong: biopsy shows psoriasis, not lymphoma; empiric chemotherapy is inappropriate."
     },
     {
      "type": "question",
@@ -6170,7 +6170,7 @@
       "Koebner phenomenon"
      ],
      "answer": 1,
-     "explanation": "The Auspitz sign is pinpoint bleeding produced when the scale of a psoriatic plaque is removed, reflecting dilated dermal capillaries beneath thinned suprapapillary epidermis — this is correct. A is wrong: the Nikolsky sign is sloughing of skin with lateral pressure, seen in pemphigus and SJS/TEN. C is wrong: Darier sign is wheal formation when a mastocytosis lesion is stroked. D is wrong: the Koebner phenomenon is the appearance of lesions at sites of trauma (which does occur in psoriasis) but is not what bleeding-on-scale-removal describes. The Auspitz sign supports a psoriasiform process."
+     "explanation": "The Auspitz sign is pinpoint bleeding produced when the scale of a psoriatic plaque is removed, reflecting dilated dermal capillaries beneath thinned suprapapillary epidermis. Option A is wrong: the Nikolsky sign is sloughing of skin with lateral pressure, seen in pemphigus and SJS/TEN. Option C is wrong: Darier sign is wheal formation when a mastocytosis lesion is stroked. Option D is wrong: the Koebner phenomenon is the appearance of lesions at sites of trauma (which does occur in psoriasis) but is not what bleeding-on-scale-removal describes. The Auspitz sign supports a psoriasiform process."
     },
     {
      "type": "question",
@@ -6183,7 +6183,7 @@
       "Epstein-Barr virus mononucleosis"
      ],
      "answer": 0,
-     "explanation": "Guttate psoriasis classically erupts 1-3 weeks after group A streptococcal pharyngitis, particularly in children and young adults, due to immune cross-reactivity (superantigen-driven T-cell activation). this is correct and fits the preceding sore throat. B is wrong: acute HIV causes a morbilliform rash with mononucleosis-like illness, not silvery-scaled guttate papules with the Auspitz sign. C is wrong: secondary syphilis characteristically involves the palms and soles, which are spared here. D is wrong: EBV mononucleosis can cause a rash (especially after aminopenicillins) but not this guttate, Auspitz-positive eruption tied to strep."
+     "explanation": "Guttate psoriasis classically erupts 1-3 weeks after group A streptococcal pharyngitis, particularly in children and young adults, due to immune cross-reactivity (superantigen-driven T-cell activation). this is correct and fits the preceding sore throat. Option B is wrong: acute HIV causes a morbilliform rash with mononucleosis-like illness, not silvery-scaled guttate papules with the Auspitz sign. Option C is wrong: secondary syphilis characteristically involves the palms and soles, which are spared here. Option D is wrong: EBV mononucleosis can cause a rash (especially after aminopenicillins) but not this guttate, Auspitz-positive eruption tied to strep."
     },
     {
      "type": "question",
@@ -6196,7 +6196,7 @@
       "Patch testing for contact allergens"
      ],
      "answer": 1,
-     "explanation": "A throat culture (if still symptomatic) or, more usefully given timing, elevated anti-streptococcal antibody titers (ASO, anti-DNase B) help confirm the recent strep infection that precipitated guttate psoriasis. this is correct. A is wrong: direct immunofluorescence is used for autoimmune blistering disease, not psoriasis confirmation. C is wrong: while sexually active, her presentation (silvery scale, Auspitz sign, palm/sole sparing, strep prodrome) is classic guttate psoriasis, not syphilis—though STI screening is reasonable separately. D is wrong: patch testing evaluates allergic contact dermatitis, which does not fit this acute post-strep guttate eruption."
+     "explanation": "A throat culture (if still symptomatic) or, more usefully given timing, elevated anti-streptococcal antibody titers (ASO, anti-DNase B) help confirm the recent strep infection that precipitated guttate psoriasis. Option A is wrong: direct immunofluorescence is used for autoimmune blistering disease, not psoriasis confirmation. Option C is wrong: while sexually active, her presentation (silvery scale, Auspitz sign, palm/sole sparing, strep prodrome) is classic guttate psoriasis, not syphilis—though STI screening is reasonable separately. Option D is wrong: patch testing evaluates allergic contact dermatitis, which does not fit this acute post-strep guttate eruption."
     },
     {
      "type": "question",
@@ -6209,7 +6209,7 @@
       "Oral isotretinoin"
      ],
      "answer": 2,
-     "explanation": "Guttate psoriasis is often self-limited but is treated with topical corticosteroids and vitamin D analogues (calcipotriene); narrowband UVB phototherapy is first-line for more widespread cutaneous involvement. this is correct. A is wrong: methotrexate is reserved for severe or refractory psoriasis, not first-line for a first guttate episode. B is wrong: systemic steroids can trigger rebound/pustular flares and are avoided in psoriasis. D is wrong: isotretinoin is used for acne and some keratinization disorders; it is not standard psoriasis therapy (acitretin, a different retinoid, has a role in severe psoriasis but not as first-line here)."
+     "explanation": "Guttate psoriasis is often self-limited but is treated with topical corticosteroids and vitamin D analogues (calcipotriene); narrowband UVB phototherapy is first-line for more widespread cutaneous involvement. Option A is wrong: methotrexate is reserved for severe or refractory psoriasis, not first-line for a first guttate episode. Option B is wrong: systemic steroids can trigger rebound/pustular flares and are avoided in psoriasis. Option D is wrong: isotretinoin is used for acne and some keratinization disorders; it is not standard psoriasis therapy (acitretin, a different retinoid, has a role in severe psoriasis but not as first-line here)."
     }
    ],
    "diagnosis": "Guttate psoriasis (post-streptococcal)",
@@ -6248,7 +6248,7 @@
       "Osteophyte formation and crepitus"
      ],
      "answer": 1,
-     "explanation": "Dactylitis (uniform 'sausage digit' swelling from combined joint and tendon-sheath inflammation) and enthesitis (inflammation at tendon/ligament insertions such as the Achilles) are hallmark features of psoriatic arthritis and the seronegative spondyloarthropathies — this is correct. A is wrong: tophi are urate deposits seen in gout, not PsA. C is wrong: while tenosynovitis contributes, 'tenosynovitis and bursitis only' omits the defining enthesitis and dactylitis terminology. D is wrong: osteophytes and crepitus describe osteoarthritis, a non-inflammatory degenerative process, inconsistent with the inflammatory morning stiffness and dactylitis here."
+     "explanation": "Dactylitis (uniform 'sausage digit' swelling from combined joint and tendon-sheath inflammation) and enthesitis (inflammation at tendon/ligament insertions such as the Achilles) are hallmark features of psoriatic arthritis and the seronegative spondyloarthropathies. Option A is wrong: tophi are urate deposits seen in gout, not PsA. Option C is wrong: while tenosynovitis contributes, 'tenosynovitis and bursitis only' omits the defining enthesitis and dactylitis terminology. Option D is wrong: osteophytes and crepitus describe osteoarthritis, a non-inflammatory degenerative process, inconsistent with the inflammatory morning stiffness and dactylitis here."
     },
     {
      "type": "result",
@@ -6266,7 +6266,7 @@
       "Osteoarthritis"
      ],
      "answer": 2,
-     "explanation": "Psoriatic arthritis is a seronegative (RF/anti-CCP negative) spondyloarthropathy; the 'pencil-in-cup' deformity, DIP-joint involvement, dactylitis, enthesitis, nail pitting/onycholysis, and psoriasis history are classic — this is correct. A is wrong: rheumatoid arthritis is typically symmetric, spares DIPs, and is RF/anti-CCP positive with marginal erosions (no bony proliferation). B is wrong: gout would show negatively birefringent crystals and tophi with a normal-to-high but variable urate; his uric acid is not diagnostic and the pattern fits PsA. D is wrong: osteoarthritis is non-inflammatory with osteophytes and Heberden nodes, not erosive 'pencil-in-cup' change with elevated inflammatory markers."
+     "explanation": "Psoriatic arthritis is a seronegative (RF/anti-CCP negative) spondyloarthropathy; the 'pencil-in-cup' deformity, DIP-joint involvement, dactylitis, enthesitis, nail pitting/onycholysis, and psoriasis history are classic. Option A is wrong: rheumatoid arthritis is typically symmetric, spares DIPs, and is RF/anti-CCP positive with marginal erosions (no bony proliferation). Option B is wrong: gout would show negatively birefringent crystals and tophi with a normal-to-high but variable urate; his uric acid is not diagnostic and the pattern fits PsA. Option D is wrong: osteoarthritis is non-inflammatory with osteophytes and Heberden nodes, not erosive 'pencil-in-cup' change with elevated inflammatory markers."
     },
     {
      "type": "question",
@@ -6279,7 +6279,7 @@
       "Allopurinol to lower uric acid"
      ],
      "answer": 1,
-     "explanation": "Active psoriatic arthritis with erosions warrants disease-modifying therapy. Methotrexate is commonly used for peripheral arthritis and skin disease, with escalation to TNF inhibitors (or IL-17/IL-23 inhibitors) for inadequate response, erosive disease, or axial involvement — this is correct. A is wrong: NSAIDs relieve symptoms but do not prevent erosive joint damage. C is wrong: chronic systemic steroids are avoided in psoriatic disease (rebound/erythrodermic flare risk on tapering) and do not adequately control erosive arthritis. D is wrong: allopurinol treats gout; his presentation is PsA, so urate-lowering therapy is not indicated."
+     "explanation": "Active psoriatic arthritis with erosions warrants disease-modifying therapy. Methotrexate is commonly used for peripheral arthritis and skin disease, with escalation to TNF inhibitors (or IL-17/IL-23 inhibitors) for inadequate response, erosive disease, or axial involvement. Option A is wrong: NSAIDs relieve symptoms but do not prevent erosive joint damage. Option C is wrong: chronic systemic steroids are avoided in psoriatic disease (rebound/erythrodermic flare risk on tapering) and do not adequately control erosive arthritis. Option D is wrong: allopurinol treats gout; his presentation is PsA, so urate-lowering therapy is not indicated."
     },
     {
      "type": "question",
@@ -6292,7 +6292,7 @@
       "Raynaud phenomenon"
      ],
      "answer": 0,
-     "explanation": "Acute anterior uveitis is a recognized extra-articular feature of HLA-B27-associated spondyloarthropathies, including psoriatic arthritis; it presents with a painful red eye, photophobia, and blurred vision and requires urgent ophthalmologic treatment to prevent complications — this is correct. B is wrong: progressive painless hearing loss is not a feature of PsA. C is wrong: carpal tunnel syndrome is a compressive neuropathy not specific to PsA. D is wrong: Raynaud phenomenon is associated with connective-tissue diseases like scleroderma and lupus, not characteristically with PsA/HLA-B27 spondyloarthropathies."
+     "explanation": "Acute anterior uveitis is a recognized extra-articular feature of HLA-B27-associated spondyloarthropathies, including psoriatic arthritis; it presents with a painful red eye, photophobia, and blurred vision and requires urgent ophthalmologic treatment to prevent complications. Option B is wrong: progressive painless hearing loss is not a feature of PsA. Option C is wrong: carpal tunnel syndrome is a compressive neuropathy not specific to PsA. Option D is wrong: Raynaud phenomenon is associated with connective-tissue diseases like scleroderma and lupus, not characteristically with PsA/HLA-B27 spondyloarthropathies."
     }
    ],
    "diagnosis": "Psoriatic arthritis",
@@ -6331,7 +6331,7 @@
       "Associated intense pruritus"
      ],
      "answer": 1,
-     "explanation": "Nummular (discoid) eczema produces coin-shaped plaques that are uniformly scaly/crusted across the lesion without the central clearing typical of tinea, and KOH is negative for hyphae — this is correct. A actually describes tinea corporis (annular, central clearing, active advancing border), so it is wrong as a distinguishing feature of eczema. C is wrong: location alone does not distinguish them—both can occur on the legs. D is wrong: pruritus occurs in both conditions and is nonspecific. A negative KOH plus uniform plaque morphology points to nummular eczema over tinea."
+     "explanation": "Nummular (discoid) eczema produces coin-shaped plaques that are uniformly scaly/crusted across the lesion without the central clearing typical of tinea, and KOH is negative for hyphae. A actually describes tinea corporis (annular, central clearing, active advancing border), so it is wrong as a distinguishing feature of eczema. Option C is wrong: location alone does not distinguish them—both can occur on the legs. Option D is wrong: pruritus occurs in both conditions and is nonspecific. A negative KOH plus uniform plaque morphology points to nummular eczema over tinea."
     },
     {
      "type": "question",
@@ -6344,7 +6344,7 @@
       "Order serum IgE and food allergy panel"
      ],
      "answer": 1,
-     "explanation": "With a negative KOH, characteristic morphology, an atopic background, and winter xerosis, nummular eczema is a clinical diagnosis; confirming the negative KOH (and using fungal culture only if genuine doubt remains) is the appropriate, low-cost next step. this is correct. A is wrong: biopsy is reserved for atypical or refractory cases, not routine. C is wrong: empiric terbinafine is illogical after a failed antifungal and negative KOH—it would not treat eczema. D is wrong: serum IgE and food panels are not useful for diagnosing or managing nummular eczema and do not change management."
+     "explanation": "With a negative KOH, characteristic morphology, an atopic background, and winter xerosis, nummular eczema is a clinical diagnosis; confirming the negative KOH (and using fungal culture only if genuine doubt remains) is the appropriate, low-cost next step. Option A is wrong: biopsy is reserved for atypical or refractory cases, not routine. Option C is wrong: empiric terbinafine is illogical after a failed antifungal and negative KOH—it would not treat eczema. Option D is wrong: serum IgE and food panels are not useful for diagnosing or managing nummular eczema and do not change management."
     },
     {
      "type": "question",
@@ -6357,7 +6357,7 @@
       "Systemic corticosteroids for a 3-week taper"
      ],
      "answer": 0,
-     "explanation": "Nummular eczema is treated with mid- to high-potency topical corticosteroids for the inflamed plaques, generous emollients to repair the dry skin barrier, and trigger avoidance (limit hot showers and harsh/deodorant soaps) — this is correct. B is wrong: acyclovir treats herpetic infections, not eczema. C is wrong: antifungals already failed and KOH is negative—continuing them is futile. D is wrong: systemic steroids are not first-line for localized nummular eczema and risk rebound and systemic adverse effects; topical therapy with barrier repair is preferred."
+     "explanation": "Nummular eczema is treated with mid- to high-potency topical corticosteroids for the inflamed plaques, generous emollients to repair the dry skin barrier, and trigger avoidance (limit hot showers and harsh/deodorant soaps). Option B is wrong: acyclovir treats herpetic infections, not eczema. Option C is wrong: antifungals already failed and KOH is negative—continuing them is futile. Option D is wrong: systemic steroids are not first-line for localized nummular eczema and risk rebound and systemic adverse effects; topical therapy with barrier repair is preferred."
     },
     {
      "type": "question",
@@ -6370,7 +6370,7 @@
       "Contact urticaria"
      ],
      "answer": 0,
-     "explanation": "Excoriated, weepy eczema commonly becomes secondarily infected with Staphylococcus aureus, producing honey-colored crusting, increased oozing, and surrounding erythema/warmth; this warrants topical or oral antibiotics in addition to eczema care — this is correct. B is wrong: nummular eczema does not undergo malignant transformation, and SCC would present as a non-healing indurated lesion over months to years. C is wrong: superimposed tinea is uncommon and would not classically produce honey-colored crust. D is wrong: contact urticaria causes transient wheals on exposure, not honey-colored crusted, warm, oozing plaques."
+     "explanation": "Excoriated, weepy eczema commonly becomes secondarily infected with Staphylococcus aureus, producing honey-colored crusting, increased oozing, and surrounding erythema/warmth; this warrants topical or oral antibiotics in addition to eczema care. Option B is wrong: nummular eczema does not undergo malignant transformation, and SCC would present as a non-healing indurated lesion over months to years. Option C is wrong: superimposed tinea is uncommon and would not classically produce honey-colored crust. Option D is wrong: contact urticaria causes transient wheals on exposure, not honey-colored crusted, warm, oozing plaques."
     }
    ],
    "diagnosis": "Nummular (discoid) eczema",
@@ -6409,7 +6409,7 @@
       "Herpetic whitlow"
      ],
      "answer": 0,
-     "explanation": "Dyshidrotic eczema (pompholyx) classically produces crops of intensely pruritic, deep-seated 'tapioca' vesicles on the palms, lateral fingers, and soles, often triggered by stress, sweating, and contact irritants/allergens — this is correct. B is wrong: bullous pemphigoid causes large tense bullae on an urticarial base in older adults, typically on flexures/trunk, not tapioca palmar vesicles. C is wrong: tinea manuum shows scaling (often one-hand-two-feet) with positive KOH; her KOH is negative. D is wrong: herpetic whitlow is a painful, grouped vesicular infection usually on a single digit, not symmetric pruritic palmar vesicles."
+     "explanation": "Dyshidrotic eczema (pompholyx) classically produces crops of intensely pruritic, deep-seated 'tapioca' vesicles on the palms, lateral fingers, and soles, often triggered by stress, sweating, and contact irritants/allergens. Option B is wrong: bullous pemphigoid causes large tense bullae on an urticarial base in older adults, typically on flexures/trunk, not tapioca palmar vesicles. Option C is wrong: tinea manuum shows scaling (often one-hand-two-feet) with positive KOH; her KOH is negative. Option D is wrong: herpetic whitlow is a painful, grouped vesicular infection usually on a single digit, not symmetric pruritic palmar vesicles."
     },
     {
      "type": "question",
@@ -6422,7 +6422,7 @@
       "Serum protein electrophoresis"
      ],
      "answer": 0,
-     "explanation": "Pompholyx can be exacerbated by contact allergens (notably nickel) and irritants; her hairdressing exposure and prior nickel earring reaction make patch testing a useful step to identify and avoid a modifiable trigger — this is correct. B is wrong: direct immunofluorescence evaluates autoimmune blistering diseases (pemphigus/pemphigoid), which this is not. C is wrong: a Tzanck smear detects multinucleated giant cells in herpetic infections, not relevant to eczematous vesicles. D is wrong: serum protein electrophoresis screens for paraproteinemias and has no role in evaluating dyshidrotic eczema."
+     "explanation": "Pompholyx can be exacerbated by contact allergens (notably nickel) and irritants; her hairdressing exposure and prior nickel earring reaction make patch testing a useful step to identify and avoid a modifiable trigger. Option B is wrong: direct immunofluorescence evaluates autoimmune blistering diseases (pemphigus/pemphigoid), which this is not. Option C is wrong: a Tzanck smear detects multinucleated giant cells in herpetic infections, not relevant to eczematous vesicles. Option D is wrong: serum protein electrophoresis screens for paraproteinemias and has no role in evaluating dyshidrotic eczema."
     },
     {
      "type": "question",
@@ -6435,7 +6435,7 @@
       "Long-term daily systemic corticosteroids"
      ],
      "answer": 1,
-     "explanation": "First-line treatment of a dyshidrotic eczema flare is high-potency topical corticosteroids, supportive measures (cool soaks/compresses, emollients), and reducing exposure to irritants and allergens—using protective gloves at work and managing sweating/stress. this is correct. A is wrong: terbinafine treats dermatophyte infection, but KOH is negative. C is wrong: acyclovir is for herpes, not eczema. D is wrong: chronic systemic steroids are inappropriate for recurrent localized hand eczema given adverse effects; short bursts or steroid-sparing agents (e.g., topical calcineurin inhibitors, phototherapy) are reserved for refractory disease."
+     "explanation": "First-line treatment of a dyshidrotic eczema flare is high-potency topical corticosteroids, supportive measures (cool soaks/compresses, emollients), and reducing exposure to irritants and allergens—using protective gloves at work and managing sweating/stress. Option A is wrong: terbinafine treats dermatophyte infection, but KOH is negative. Option C is wrong: acyclovir is for herpes, not eczema. Option D is wrong: chronic systemic steroids are inappropriate for recurrent localized hand eczema given adverse effects; short bursts or steroid-sparing agents (e.g., topical calcineurin inhibitors, phototherapy) are reserved for refractory disease."
     },
     {
      "type": "question",
@@ -6448,7 +6448,7 @@
       "Switch to a low-iodine diet"
      ],
      "answer": 1,
-     "explanation": "Chronic/relapsing pompholyx is best managed long-term with barrier protection (wearing gloves for wet/chemical work), frequent emollients, gentle non-irritating skin care, and avoidance of identified contact allergens (e.g., nickel) and excessive moisture/sweating — this is correct. A is wrong: avoiding all hand washing is impractical and unhygienic; the goal is gentle washing and immediate moisturizing. C is wrong: prophylactic antibiotics are not indicated without recurrent infection. D is wrong: while systemic nickel ingestion is debated, a 'low-iodine diet' is not an evidence-based intervention for dyshidrotic eczema."
+     "explanation": "Chronic/relapsing pompholyx is best managed long-term with barrier protection (wearing gloves for wet/chemical work), frequent emollients, gentle non-irritating skin care, and avoidance of identified contact allergens (e.g., nickel) and excessive moisture/sweating. Option A is wrong: avoiding all hand washing is impractical and unhygienic; the goal is gentle washing and immediate moisturizing. Option C is wrong: prophylactic antibiotics are not indicated without recurrent infection. Option D is wrong: while systemic nickel ingestion is debated, a 'low-iodine diet' is not an evidence-based intervention for dyshidrotic eczema."
     }
    ],
    "diagnosis": "Dyshidrotic eczema (pompholyx)",
@@ -6487,7 +6487,7 @@
       "Tinea corporis"
      ],
      "answer": 1,
-     "explanation": "Lichen simplex chronicus is a localized area of lichenification (thickened skin with exaggerated skin lines) resulting from a chronic itch-scratch cycle, classically on accessible sites such as the nape, ankles, and genitals — this is correct and fits the solitary, accentuated plaque. A is wrong: lichen planus shows pruritic, polygonal, planar violaceous papules with Wickham striae, often on the wrists, not a single lichenified scratch plaque. C is wrong: psoriasis has well-demarcated plaques with silvery scale at typical extensor sites, usually multiple, with nail/scalp findings. D is wrong: tinea is annular with central clearing and a positive KOH."
+     "explanation": "Lichen simplex chronicus is a localized area of lichenification (thickened skin with exaggerated skin lines) resulting from a chronic itch-scratch cycle, classically on accessible sites such as the nape, ankles, and genitals — this is correct and fits the solitary, accentuated plaque. Option A is wrong: lichen planus shows pruritic, polygonal, planar violaceous papules with Wickham striae, often on the wrists, not a single lichenified scratch plaque. Option C is wrong: psoriasis has well-demarcated plaques with silvery scale at typical extensor sites, usually multiple, with nail/scalp findings. Option D is wrong: tinea is annular with central clearing and a positive KOH."
     },
     {
      "type": "question",
@@ -6500,7 +6500,7 @@
       "IgG autoantibodies against desmoglein"
      ],
      "answer": 1,
-     "explanation": "Lichen simplex chronicus is driven by a self-perpetuating itch-scratch cycle: repeated rubbing/scratching thickens the skin, which itself itches more, often worsened by psychological stress and anxiety (as in this patient). this is correct. A is wrong: an autoimmune attack on basal keratinocytes describes lichen planus. C is wrong: dermatophyte invasion describes tinea, which has different morphology and a positive KOH. D is wrong: anti-desmoglein IgG autoantibodies cause pemphigus vulgaris, a blistering disease, not a lichenified scratch plaque."
+     "explanation": "Lichen simplex chronicus is driven by a self-perpetuating itch-scratch cycle: repeated rubbing/scratching thickens the skin, which itself itches more, often worsened by psychological stress and anxiety (as in this patient). Option A is wrong: an autoimmune attack on basal keratinocytes describes lichen planus. Option C is wrong: dermatophyte invasion describes tinea, which has different morphology and a positive KOH. Option D is wrong: anti-desmoglein IgG autoantibodies cause pemphigus vulgaris, a blistering disease, not a lichenified scratch plaque."
     },
     {
      "type": "question",
@@ -6513,7 +6513,7 @@
       "Systemic chemotherapy"
      ],
      "answer": 1,
-     "explanation": "First-line therapy is a mid- to high-potency topical corticosteroid—often under occlusion to enhance penetration and act as a physical barrier against scratching—combined with behavioral strategies to break the itch-scratch cycle and address contributing stress/anxiety; antihistamines or topical calcineurin inhibitors can help. this is correct. A is wrong: there is no fungal infection (morphology and history fit LSC). C is wrong: surgical excision is unnecessary and would not address the underlying scratching behavior. D is wrong: this is a benign condition; chemotherapy has no role."
+     "explanation": "First-line therapy is a mid- to high-potency topical corticosteroid—often under occlusion to enhance penetration and act as a physical barrier against scratching—combined with behavioral strategies to break the itch-scratch cycle and address contributing stress/anxiety; antihistamines or topical calcineurin inhibitors can help. Option A is wrong: there is no fungal infection (morphology and history fit LSC). Option C is wrong: surgical excision is unnecessary and would not address the underlying scratching behavior. Option D is wrong: this is a benign condition; chemotherapy has no role."
     },
     {
      "type": "question",
@@ -6526,7 +6526,7 @@
       "Recommend daily exfoliation with abrasive scrubs"
      ],
      "answer": 0,
-     "explanation": "For refractory lichen simplex chronicus, intralesional corticosteroid injection can deliver potent anti-inflammatory effect directly to the thickened plaque, and persistent non-response should prompt reconsideration of the diagnosis (e.g., biopsy to exclude psoriasis, mycosis fungoides, or other entities) — this is correct. B is wrong: lifelong systemic steroids are inappropriate for a localized benign condition. C is wrong: antibiotics are unnecessary without secondary infection. D is wrong: abrasive scrubbing is a form of mechanical trauma that perpetuates the itch-scratch cycle and would worsen the condition."
+     "explanation": "For refractory lichen simplex chronicus, intralesional corticosteroid injection can deliver potent anti-inflammatory effect directly to the thickened plaque, and persistent non-response should prompt reconsideration of the diagnosis (e.g., biopsy to exclude psoriasis, mycosis fungoides, or other entities). Option B is wrong: lifelong systemic steroids are inappropriate for a localized benign condition. Option C is wrong: antibiotics are unnecessary without secondary infection. Option D is wrong: abrasive scrubbing is a form of mechanical trauma that perpetuates the itch-scratch cycle and would worsen the condition."
     }
    ],
    "diagnosis": "Lichen simplex chronicus",
@@ -6565,7 +6565,7 @@
       "Scabies"
      ],
      "answer": 0,
-     "explanation": "Prurigo nodularis presents as multiple firm, hyperkeratotic, intensely pruritic nodules from chronic scratching/picking, typically on extensor surfaces in reachable areas, with relative sparing of the central upper back ('butterfly sign') — this is correct. B is wrong: nodular melanoma is usually a single pigmented growing lesion, not crops of symmetric pruritic nodules. C is wrong: bullous pemphigoid causes tense bullae on an urticarial base, not excoriated nodules. D is wrong: scabies causes burrows in finger webs/wrists and intense pruritus, but the morphology of large excoriated nodules with the butterfly-sign distribution and no burrows favors prurigo nodularis (though scabies should be excluded)."
+     "explanation": "Prurigo nodularis presents as multiple firm, hyperkeratotic, intensely pruritic nodules from chronic scratching/picking, typically on extensor surfaces in reachable areas, with relative sparing of the central upper back ('butterfly sign'). Option B is wrong: nodular melanoma is usually a single pigmented growing lesion, not crops of symmetric pruritic nodules. Option C is wrong: bullous pemphigoid causes tense bullae on an urticarial base, not excoriated nodules. Option D is wrong: scabies causes burrows in finger webs/wrists and intense pruritus, but the morphology of large excoriated nodules with the butterfly-sign distribution and no burrows favors prurigo nodularis (though scabies should be excluded)."
     },
     {
      "type": "result",
@@ -6583,7 +6583,7 @@
       "Empiric permethrin and declare scabies regardless of findings"
      ],
      "answer": 1,
-     "explanation": "Prurigo nodularis is often secondary to chronic pruritus from systemic disease, so a targeted workup for underlying causes is essential: renal failure (she has CKD), cholestatic liver disease, thyroid dysfunction, diabetes, HIV, iron deficiency, and—given red flags like weight loss and night sweats—screening for malignancy/lymphoma. this is correct. A is wrong: ignoring an underlying systemic itch driver risks missing treatable or serious disease. C is wrong: Mohs surgery treats skin cancers, not benign prurigo nodules. D is wrong: while scabies should be excluded, reflexively declaring scabies and treating empirically without evaluation is inappropriate given her morphology and systemic features."
+     "explanation": "Prurigo nodularis is often secondary to chronic pruritus from systemic disease, so a targeted workup for underlying causes is essential: renal failure (she has CKD), cholestatic liver disease, thyroid dysfunction, diabetes, HIV, iron deficiency, and—given red flags like weight loss and night sweats—screening for malignancy/lymphoma. Option A is wrong: ignoring an underlying systemic itch driver risks missing treatable or serious disease. Option C is wrong: Mohs surgery treats skin cancers, not benign prurigo nodules. Option D is wrong: while scabies should be excluded, reflexively declaring scabies and treating empirically without evaluation is inappropriate given her morphology and systemic features."
     },
     {
      "type": "question",
@@ -6596,7 +6596,7 @@
       "Topical antifungal monotherapy"
      ],
      "answer": 0,
-     "explanation": "Initial management of prurigo nodularis targets the itch-scratch cycle: high-potency topical or intralesional corticosteroids for individual nodules, emollients, and antipruritic strategies (e.g., menthol, antihistamines, gabapentinoids, or topical calcineurin inhibitors), plus treating any identified underlying systemic cause. this is correct. B is wrong: isotretinoin is for acne/keratinization disorders, not prurigo nodularis. C is wrong: indefinite high-dose systemic steroids carry unacceptable risks, especially in a patient with diabetes and CKD. D is wrong: there is no fungal infection; antifungal monotherapy would not address the pruritic nodules."
+     "explanation": "Initial management of prurigo nodularis targets the itch-scratch cycle: high-potency topical or intralesional corticosteroids for individual nodules, emollients, and antipruritic strategies (e.g., menthol, antihistamines, gabapentinoids, or topical calcineurin inhibitors), plus treating any identified underlying systemic cause. Option B is wrong: isotretinoin is for acne/keratinization disorders, not prurigo nodularis. Option C is wrong: indefinite high-dose systemic steroids carry unacceptable risks, especially in a patient with diabetes and CKD. Option D is wrong: there is no fungal infection; antifungal monotherapy would not address the pruritic nodules."
     },
     {
      "type": "question",
@@ -6609,7 +6609,7 @@
       "Topical benzoyl peroxide"
      ],
      "answer": 0,
-     "explanation": "Dupilumab, an IL-4Rα antagonist blocking IL-4/IL-13 signaling, is approved for prurigo nodularis and effectively reduces nodules and pruritus in refractory disease; other options include gabapentinoids, phototherapy, and immunosuppressants. this is correct. B is wrong: allopurinol lowers uric acid for gout and has no role here. C is wrong: metronidazole is an antimicrobial/antiprotozoal without indication in prurigo nodularis. D is wrong: topical benzoyl peroxide treats acne and would not control the type-2-driven pruritus and nodules of prurigo nodularis."
+     "explanation": "Dupilumab, an IL-4Rα antagonist blocking IL-4/IL-13 signaling, is approved for prurigo nodularis and effectively reduces nodules and pruritus in refractory disease; other options include gabapentinoids, phototherapy, and immunosuppressants. Option B is wrong: allopurinol lowers uric acid for gout and has no role here. Option C is wrong: metronidazole is an antimicrobial/antiprotozoal without indication in prurigo nodularis. Option D is wrong: topical benzoyl peroxide treats acne and would not control the type-2-driven pruritus and nodules of prurigo nodularis."
     }
    ],
    "diagnosis": "Prurigo nodularis",

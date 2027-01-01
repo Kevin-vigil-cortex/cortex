@@ -1068,7 +1068,7 @@
       "Discharge home the same day on aspirin alone"
      ],
      "answer": 1,
-     "explanation": "Post-thrombectomy patients require close neuro-ICU monitoring for reperfusion hemorrhage and hemodynamic management. Although she has cardioembolic AF requiring long-term anticoagulation, restarting it is timed to infarct size and bleeding risk (the '1-3-6-12 day' principle), guided by follow-up imaging, rather than started immediately. Resuming apixaban in the suite or starting a heparin drip immediately after a large reperfused infarct risks hemorrhagic transformation. Same-day discharge on aspirin alone is unsafe after a large stroke with an LVO and does not address her need for anticoagulation and monitoring."
+     "explanation": "Post-thrombectomy patients require close neuro-ICU monitoring for reperfusion hemorrhage and hemodynamic management. Although she has cardioembolic AF requiring long-term anticoagulation, restarting it is timed to infarct size and bleeding risk, guided by follow-up imaging, rather than started immediately. Trials now support starting a DOAC within about 4 days in many patients, so the older fixed 1-3-6-12 day rule is no longer followed; very large infarcts or any hemorrhage still call for an individualized delay. Resuming apixaban in the suite or starting a heparin drip immediately after a large reperfused infarct risks hemorrhagic transformation. Same-day discharge on aspirin alone is unsafe after a large stroke with an LVO and does not address her need for anticoagulation and monitoring."
     }
    ],
    "diagnosis": "Right MCA (M1) large vessel occlusion treated with extended-window mechanical thrombectomy",
@@ -2113,7 +2113,7 @@
       "No antithrombotic therapy needed"
      ],
      "answer": 2,
-     "explanation": "Her stroke is cardioembolic from atrial fibrillation, so therapeutic anticoagulation—typically a DOAC such as apixaban—is the indicated secondary prevention, with the start time individualized to infarct size and hemorrhagic transformation risk (often guided by the '1-3-6-12 day' framework). Dual antiplatelet therapy is for certain non-cardioembolic mechanisms and is inferior to anticoagulation for AF. Carotid endarterectomy addresses anterior-circulation carotid stenosis, irrelevant to a cardioembolic basilar apex stroke. Withholding antithrombotic therapy leaves her at very high recurrence risk. This event likely occurred precisely because anticoagulation was interrupted and not restarted."
+     "explanation": "Her stroke is cardioembolic from atrial fibrillation, so therapeutic anticoagulation—typically a DOAC such as apixaban—is the indicated secondary prevention, with the start time individualized to infarct size and hemorrhagic transformation risk. Trials now support starting a DOAC within about 4 days in many patients, so the older fixed 1-3-6-12 day rule is no longer followed; very large infarcts or any hemorrhage still call for an individualized delay. Dual antiplatelet therapy is for certain non-cardioembolic mechanisms and is inferior to anticoagulation for AF. Carotid endarterectomy addresses anterior-circulation carotid stenosis, irrelevant to a cardioembolic basilar apex stroke. Withholding antithrombotic therapy leaves her at very high recurrence risk. This event likely occurred precisely because anticoagulation was interrupted and not restarted."
     }
    ],
    "diagnosis": "Top of the basilar (basilar apex) syndrome from cardioembolism due to interrupted anticoagulation for atrial fibrillation",
@@ -2375,7 +2375,7 @@
       "Bilateral carotid endarterectomy"
      ],
      "answer": 1,
-     "explanation": "Her stroke is cardioembolic from atrial fibrillation, so therapeutic anticoagulation—typically a DOAC like apixaban—is the indicated secondary prevention, with the resumption time individualized to infarct size and hemorrhagic transformation risk (the '1-3-6-12 day' framework). Aspirin monotherapy is inferior to anticoagulation for AF-related stroke prevention. Dual antiplatelet therapy is used for certain non-cardioembolic mechanisms and is not appropriate (and is inferior) for AF here, while adding bleeding risk. Carotid endarterectomy addresses anterior-circulation carotid stenosis and is irrelevant to a cardioembolic posterior-circulation (occipital) stroke. The lapse in her anticoagulation is the modifiable factor that most likely precipitated this event."
+     "explanation": "Her stroke is cardioembolic from atrial fibrillation, so therapeutic anticoagulation—typically a DOAC like apixaban—is the indicated secondary prevention, with the resumption time individualized to infarct size and hemorrhagic transformation risk. Trials now support starting a DOAC within about 4 days in many patients, so the older fixed 1-3-6-12 day rule is no longer followed; very large infarcts or any hemorrhage still call for an individualized delay. Aspirin monotherapy is inferior to anticoagulation for AF-related stroke prevention. Dual antiplatelet therapy is used for certain non-cardioembolic mechanisms and is not appropriate (and is inferior) for AF here, while adding bleeding risk. Carotid endarterectomy addresses anterior-circulation carotid stenosis and is irrelevant to a cardioembolic posterior-circulation (occipital) stroke. The lapse in her anticoagulation is the modifiable factor that most likely precipitated this event."
     },
     {
      "type": "question",
@@ -4181,7 +4181,7 @@
       "Andexanet alfa"
      ],
      "answer": 1,
-     "explanation": "For warfarin-associated ICH with an elevated INR, the standard is rapid reversal with four-factor prothrombin complex concentrate (4F-PCC) PLUS IV vitamin K. PCC works within minutes to replace vitamin K-dependent factors (II, VII, IX, X) and corrects the INR faster and with less volume than plasma; IV vitamin K is given concurrently because PCC's effect is transient and vitamin K provides durable correction by restoring hepatic factor synthesis. Vitamin K alone is far too slow (hours) for an expanding bleed. FFP is inferior to PCC—slower, large volume, risk of overload—and is only used when PCC is unavailable. Andexanet alfa reverses factor Xa inhibitors (apixaban/rivaroxaban), not warfarin.",
+     "explanation": "For warfarin-associated ICH with an elevated INR, the standard is rapid reversal with four-factor prothrombin complex concentrate (4F-PCC) PLUS IV vitamin K. PCC works within minutes to replace vitamin K-dependent factors (II, VII, IX, X) and corrects the INR faster and with less volume than plasma; IV vitamin K is given concurrently because PCC's effect is transient and vitamin K provides durable correction by restoring hepatic factor synthesis. Vitamin K alone is far too slow (hours) for an expanding bleed. FFP is inferior to PCC—slower, large volume, risk of overload—and is only used when PCC is unavailable. Andexanet alfa targeted factor Xa inhibitors (apixaban/rivaroxaban), not warfarin, and was withdrawn from the US market in December 2025.",
      "isCorrect": null
     },
     {
@@ -4261,15 +4261,15 @@
     {
      "type": "question",
      "label": "MANAGEMENT",
-     "question": "She has an apixaban-associated ICH with her last dose ~3 hours ago and an elevated anti-Xa level. What is the most appropriate specific reversal agent?",
+     "question": "She has an apixaban-associated ICH with her last dose ~3 hours ago and an elevated anti-Xa level. What is the most appropriate reversal agent?",
      "options": [
       "Idarucizumab",
-      "Andexanet alfa (a recombinant factor Xa decoy) as the targeted reversal agent for apixaban/rivaroxaban; 4-factor PCC is a reasonable alternative if andexanet is unavailable",
+      "4-factor prothrombin complex concentrate (4F-PCC)",
       "Protamine sulfate",
       "Vitamin K plus fresh frozen plasma"
      ],
      "answer": 1,
-     "explanation": "Andexanet alfa is the targeted reversal agent for factor Xa inhibitors (apixaban, rivaroxaban): it is a recombinant, catalytically inactive factor Xa decoy that sequesters the drug, and it is indicated for life-threatening bleeding such as ICH, particularly when the last dose was recent (within ~18 hours) and the anti-Xa level is elevated. Where andexanet is unavailable, 4-factor PCC is a reasonable alternative. Idarucizumab specifically reverses dabigatran (a direct thrombin inhibitor), not apixaban. Protamine reverses heparin. Vitamin K plus FFP is the warfarin strategy and is ineffective for direct Xa inhibitors. Activated charcoal can be considered if the last dose was very recent (within ~2-4 hours).",
+     "explanation": "4-factor prothrombin complex concentrate (4F-PCC) is the reversal strategy for life-threatening bleeding such as ICH on a factor Xa inhibitor (apixaban, rivaroxaban): it supplies clotting factors to overcome the drug rather than binding it. Reversal matters most when the last dose was recent and the anti-Xa level is elevated, as here. Andexanet alfa, a recombinant factor Xa decoy, was the targeted agent, but it was withdrawn from the US market in December 2025 after data showed more serious and fatal clotting events. Idarucizumab specifically reverses dabigatran (a direct thrombin inhibitor), not apixaban. Protamine reverses heparin. Vitamin K plus FFP is the warfarin strategy and is ineffective for direct Xa inhibitors. Activated charcoal can be considered if the last dose was very recent (within ~2-4 hours).",
      "isCorrect": null
     },
     {
@@ -4304,7 +4304,7 @@
    "diagnosis": "Apixaban (DOAC, factor Xa inhibitor)-associated intracerebral hemorrhage",
    "pearls": [
     "Standard INR/PT/aPTT are unreliable for factor Xa inhibitors; a calibrated anti-Xa assay best reflects apixaban/rivaroxaban effect, but reversal is driven by timing and clinical picture.",
-    "Andexanet alfa is the targeted reversal agent for apixaban/rivaroxaban; idarucizumab reverses dabigatran; 4F-PCC is the alternative when andexanet is unavailable.",
+    "4F-PCC is used to reverse apixaban/rivaroxaban in life-threatening bleeding; idarucizumab reverses dabigatran. Andexanet alfa left the US market in December 2025.",
     "Alteplase is contraindicated within 48 hours of a DOAC dose (for ischemic stroke) and always in hemorrhage; lower systolic BP smoothly to ~140 mmHg.",
     "After anticoagulant-associated ICH, hold anticoagulation and decide on delayed, individualized resumption versus left atrial appendage occlusion."
    ],
@@ -8301,12 +8301,12 @@
      "question": "Imaging shows multiple moderate-sized infarcts; she has atrial fibrillation. What is the most appropriate antithrombotic strategy?",
      "options": [
       "Start full-dose anticoagulation immediately on day 1 of the strokes",
-      "Initiate anticoagulation for atrial fibrillation but time it based on infarct size/hemorrhagic risk (often delayed several days for larger strokes)",
+      "Initiate anticoagulation for atrial fibrillation but time it based on infarct size/hemorrhagic risk (often within several days, later for very large strokes)",
       "Treat with aspirin alone indefinitely and never anticoagulate",
       "Give intravenous thrombolysis now, two days after onset"
      ],
      "answer": 1,
-     "explanation": "Atrial fibrillation with cardioembolic stroke warrants anticoagulation for secondary prevention, but timing must balance recurrent embolism against hemorrhagic transformation. For larger or multiple infarcts, anticoagulation is typically delayed several days to ~2 weeks (the '1-3-6-12 day' style guidance) after confirming no significant hemorrhage, whereas very small strokes may be started earlier. Starting full anticoagulation on day 1 of sizable acute infarcts increases hemorrhagic transformation risk. Aspirin alone is inferior to anticoagulation for AF-related stroke prevention. IV thrombolysis is only for the hyperacute window (within 4.5 hours) and is contraindicated two days out and with completed infarcts. Risk-stratified, appropriately timed anticoagulation is correct."
+     "explanation": "Atrial fibrillation with cardioembolic stroke warrants anticoagulation for secondary prevention, but timing must balance recurrent embolism against hemorrhagic transformation. Once imaging confirms no significant hemorrhage, starting a DOAC within about 4 days is supported for many patients, including those with moderate infarcts; very large infarcts or any hemorrhage call for a longer, individualized delay. Starting full anticoagulation on day 1 of sizable acute infarcts increases hemorrhagic transformation risk. Aspirin alone is inferior to anticoagulation for AF-related stroke prevention. IV thrombolysis is only for the hyperacute window (within 4.5 hours) and is contraindicated two days out and with completed infarcts. Risk-stratified, appropriately timed anticoagulation is correct."
     },
     {
      "type": "question",

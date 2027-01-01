@@ -4724,7 +4724,7 @@
         "Bronchiolitis is a clinical diagnosis in infants <2 years with a viral prodrome plus diffuse wheeze/crackles; routine CXR, CBC, and viral testing are NOT recommended.",
         "Treatment is supportive — suctioning, oxygen for hypoxemia, and hydration; bronchodilators and steroids are not routinely beneficial.",
         "Apnea is an early and dangerous feature in young infants (especially <2–3 months, ex-premature); witnessed apnea mandates admission and monitoring.",
-        "Palivizumab prophylaxis is reserved for high-risk infants (prematurity, chronic lung disease, hemodynamically significant heart disease)."
+        "Nirsevimab or clesrovimab is recommended for infants under 8 months whose mothers were not vaccinated against RSV in pregnancy; palivizumab is no longer available after December 2025."
       ],
       "id": "em-053"
     },
@@ -5410,7 +5410,7 @@
             "Outpatient dental follow-up in one week"
           ],
           "answer": 1,
-          "explanation": "Definitive care is ICU admission for airway monitoring plus urgent surgical consultation (oral/maxillofacial or ENT) for incision and drainage of any drainable collection and source control of the offending tooth, alongside IV antibiotics and glycemic control. The CT shows a drainable collection and soft-tissue gas, mandating operative drainage rather than antibiotics alone. Discharge (A, E) is unsafe with a secured airway and deep-space infection. Medical therapy alone with delayed imaging ignores the drainable collection and source. Hyperbaric oxygen is not standard for Ludwig angina and would not address the airway or the drainable abscess; surgical source control is the priority."
+          "explanation": "Definitive care is ICU admission for airway monitoring plus urgent surgical consultation (oral/maxillofacial or ENT) for incision and drainage of any drainable collection and source control of the offending tooth, alongside IV antibiotics and glycemic control. The CT shows a drainable collection and soft-tissue gas, mandating operative drainage rather than antibiotics alone. Discharge is unsafe with a secured airway and deep-space infection. Medical therapy alone with delayed imaging ignores the drainable collection and source. Hyperbaric oxygen is not standard for Ludwig angina and would not address the airway or the drainable abscess; surgical source control is the priority."
         },
         {
           "type": "question",
@@ -5628,7 +5628,7 @@
             "Begin high-dose aspirin alone and observe"
           ],
           "answer": 1,
-          "explanation": "This is giant cell (temporal) arteritis with impending visual loss. Because vision loss can become permanent and bilateral within hours to days, high-dose corticosteroids must be started immediately on clinical suspicion — do not wait for the biopsy. The biopsy remains positive for up to about 2 weeks after steroids begin, so treatment does not erase the diagnosis. Outpatient biopsy without treatment risks blindness in the interim. Deferring treatment for MRI is dangerous. Triptans are inappropriate and contraindicated in the elderly with vascular disease. Aspirin is a useful adjunct to reduce ischemic events but is not a substitute for steroids."
+          "explanation": "This is giant cell (temporal) arteritis with impending visual loss. Because vision loss can become permanent and bilateral within hours to days, high-dose corticosteroids must be started immediately on clinical suspicion — do not wait for the biopsy. The biopsy remains positive for up to about 2 weeks after steroids begin, so treatment does not erase the diagnosis. Outpatient biopsy without treatment risks blindness in the interim. Deferring treatment for MRI is dangerous. Triptans are inappropriate and contraindicated in the elderly with vascular disease. Aspirin is not a substitute for steroids."
         },
         {
           "type": "result",
@@ -5666,16 +5666,16 @@
         {
           "type": "question",
           "label": "MANAGEMENT",
-          "question": "Which additional medication is most appropriate to add to corticosteroids to reduce ischemic complications?",
+          "question": "Which additional medication is most appropriate to add to corticosteroids to help control the disease and reduce steroid exposure?",
           "options": [
-            "Low-dose aspirin",
+            "Tocilizumab",
             "Therapeutic warfarin",
             "Methotrexate as monotherapy",
             "Sumatriptan",
             "Calcium channel blocker uptitration"
           ],
           "answer": 0,
-          "explanation": "Low-dose aspirin is commonly added in GCA to reduce the risk of cranial ischemic events such as vision loss and stroke. Therapeutic warfarin is not indicated and adds bleeding risk without proven benefit. Methotrexate or tocilizumab may be used as steroid-sparing agents to reduce cumulative steroid toxicity, but methotrexate is an adjunct, not monotherapy replacing steroids. Triptans are vasoconstrictors, contraindicated, and irrelevant. Uptitrating a calcium channel blocker addresses blood pressure, not the arteritis. Patients on prolonged high-dose steroids also need bone protection (calcium, vitamin D, bisphosphonate) and glucose monitoring."
+          "explanation": "Tocilizumab, an IL-6 receptor blocker, is added to glucocorticoids in GCA to sustain remission and lower the total steroid dose. Low-dose aspirin is no longer added routinely: it is conditionally recommended only when GCA critically narrows or limits flow in the vertebral or carotid arteries. Therapeutic warfarin is not indicated and adds bleeding risk without proven benefit. Methotrexate can be a steroid-sparing adjunct, but not monotherapy replacing steroids. Triptans are vasoconstrictors, contraindicated, and irrelevant. Uptitrating a calcium channel blocker addresses blood pressure, not the arteritis. Patients on prolonged high-dose steroids also need bone protection (calcium, vitamin D, bisphosphonate) and glucose monitoring."
         }
       ],
       "diagnosis": "Giant cell (temporal) arteritis with impending anterior ischemic optic neuropathy",
@@ -5683,7 +5683,7 @@
         "Suspect giant cell arteritis in patients over 50 with new headache, scalp tenderness, jaw claudication, or visual change — and start high-dose steroids immediately, before biopsy.",
         "ESR and CRP are markedly elevated; expect a normocytic anemia and thrombocytosis. A normal ESR does not fully exclude GCA if clinical suspicion is high.",
         "Temporal artery biopsy is the gold standard and remains positive for up to ~2 weeks after steroids start, so never delay treatment for it.",
-        "Add low-dose aspirin to reduce ischemic events, and protect against steroid complications (bone, glucose); GCA frequently overlaps with polymyalgia rheumatica."
+        "Consider tocilizumab as a steroid-sparing agent, reserve aspirin for critical vertebral or carotid involvement, and protect against steroid complications (bone, glucose); GCA frequently overlaps with polymyalgia rheumatica."
       ],
       "id": "em-064"
     },
@@ -6206,7 +6206,7 @@
             "Positive Dix-Hallpike with fatigable nystagmus"
           ],
           "answer": 1,
-          "explanation": "The central (dangerous) HINTS pattern is the opposite of what reassures: a NORMAL/negative head impulse test, DIRECTION-CHANGING (gaze-evoked) nystagmus, and a PRESENT skew deviation — remembered by INFARCT (Impulse Normal, Fast-phase Alternating, Refixation on Cover Test). Any one of these three suggests a central lesion. In contrast, a peripheral vestibular neuritis gives an ABNORMAL head impulse (corrective saccade), unidirectional horizontal nystagmus that suppresses with fixation, and no skew (A, C). No nystagmus at all does not fit the acute vestibular syndrome and warrants other workup. A positive Dix-Hallpike with fatigable nystagmus indicates BPPV, a peripheral positional disorder."
+          "explanation": "The central (dangerous) HINTS pattern is the opposite of what reassures: a NORMAL/negative head impulse test, DIRECTION-CHANGING (gaze-evoked) nystagmus, and a PRESENT skew deviation — remembered by INFARCT (Impulse Normal, Fast-phase Alternating, Refixation on Cover Test). Any one of these three suggests a central lesion. In contrast, a peripheral vestibular neuritis gives an ABNORMAL head impulse (corrective saccade), unidirectional horizontal nystagmus that suppresses with fixation, and no skew. No nystagmus at all does not fit the acute vestibular syndrome and warrants other workup. A positive Dix-Hallpike with fatigable nystagmus indicates BPPV, a peripheral positional disorder."
         },
         {
           "type": "result",
@@ -7841,7 +7841,7 @@
             "Guillain-Barré syndrome"
           ],
           "answer": 1,
-          "explanation": "The temporal link to a dive with rapid ascent and a skipped safety stop, plus the classic features—'the bends' (deep joint pain), cutis marmorata (skin marbling), and a spinal-cord syndrome (sensory level, leg weakness, bladder dysfunction)—is decompression sickness (Type II, neurologic). Inert gas (nitrogen) comes out of solution as bubbles in tissues and blood. Septic arthritis shows hot, swollen joints and systemic infection, absent here. Stroke would not produce a discrete spinal sensory level with bilateral leg involvement in this dive context. Guillain-Barré (C/D) is areflexic, ascending, and subacute over days—not minutes after diving. Recognizing DCS triggers time-critical treatment."
+          "explanation": "The temporal link to a dive with rapid ascent and a skipped safety stop, plus the classic features—'the bends' (deep joint pain), cutis marmorata (skin marbling), and a spinal-cord syndrome (sensory level, leg weakness, bladder dysfunction)—is decompression sickness (Type II, neurologic). Inert gas (nitrogen) comes out of solution as bubbles in tissues and blood. Septic arthritis shows hot, swollen joints and systemic infection, absent here. Stroke would not produce a discrete spinal sensory level with bilateral leg involvement in this dive context. Guillain-Barré is areflexic, ascending, and subacute over days—not minutes after diving. Recognizing DCS triggers time-critical treatment."
         },
         {
           "type": "question",
@@ -7937,7 +7937,7 @@
             "Broad-spectrum antibiotics"
           ],
           "answer": 1,
-          "explanation": "Descent is the single most important and definitive treatment for HAPE; even a few hundred to ~1,000 meters often produces rapid improvement, ideally combined with supplemental oxygen. If descent is impossible, oxygen, a portable hyperbaric (Gamow) bag, and pharmacologic therapy bridge the patient. Intubation is reserved for respiratory failure refractory to oxygen and is not first-line. Furosemide is not recommended—HAPE is noncardiogenic and patients are often intravascularly dry; diuresis risks hypotension. Antibiotics (B/D) treat pneumonia, not HAPE, though the two can be hard to distinguish and antibiotics may be added if infection is suspected. Descend and oxygenate first."
+          "explanation": "Descent is the single most important and definitive treatment for HAPE; even a few hundred to ~1,000 meters often produces rapid improvement, ideally combined with supplemental oxygen. If descent is impossible, oxygen, a portable hyperbaric (Gamow) bag, and pharmacologic therapy bridge the patient. Intubation is reserved for respiratory failure refractory to oxygen and is not first-line. Furosemide is not recommended—HAPE is noncardiogenic and patients are often intravascularly dry; diuresis risks hypotension. Antibiotics treat pneumonia, not HAPE, though the two can be hard to distinguish and antibiotics may be added if infection is suspected. Descend and oxygenate first."
         },
         {
           "type": "result",

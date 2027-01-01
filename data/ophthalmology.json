@@ -1968,11 +1968,11 @@
      "options": [
       "There is robust, guideline-mandated evidence that ocular massage and anterior chamber paracentesis restore vision in most patients",
       "Hyperbaric oxygen is contraindicated in all cases of CRAO",
-      "Intravenous thrombolysis (tPA) given within an early time window (generally up to ~4.5 hours) is the most promising acute therapy and is the subject of current evidence and stroke-center protocols",
+      "Intravenous thrombolysis within about 4.5 hours is the treatment most studied, but benefit is unproven, so it is decided case by case through a stroke center",
       "Intravitreal anti-VEGF injection is the standard acute treatment for CRAO"
      ],
      "answer": 2,
-     "explanation": "Because CRAO is a retinal infarct, the most promising acute intervention is IV thrombolysis delivered within an early window (commonly cited as up to roughly 4.5 hours from onset), administered through stroke-center pathways-this is the central time-window dilemma and why rapid recognition matters. Conservative maneuvers (ocular massage, paracentesis, breathing into a bag, IOP-lowering drops) are commonly attempted but have weak, unproven efficacy; they are not guideline-mandated cures. Hyperbaric oxygen is actually an adjunct used at some centers, not universally contraindicated. Anti-VEGF treats later neovascularization (e.g., in ischemic vein occlusion or diabetic disease), not the acute arterial blockage. Time is retina."
+     "explanation": "Because CRAO is a retinal infarct, IV thrombolysis within about 4.5 hours of onset has been studied most, but benefit is unproven. In the TenCRAOS trial, tenecteplase did not improve vision recovery over aspirin (20% versus 24%), and one patient had a fatal brain bleed. Any decision belongs in a stroke-center pathway, and rapid recognition still matters because these patients need an urgent stroke workup. Conservative maneuvers (ocular massage, paracentesis, breathing into a bag, IOP-lowering drops) are commonly attempted but have weak, unproven efficacy; they are not guideline-mandated cures. Hyperbaric oxygen is actually an adjunct used at some centers, not universally contraindicated. Anti-VEGF treats later neovascularization (e.g., in ischemic vein occlusion or diabetic disease), not the acute arterial blockage. Time is retina."
     },
     {
      "type": "question",
@@ -4495,7 +4495,7 @@
       "Begin atropine penalization of the fixing eye as definitive therapy"
      ],
      "answer": 1,
-     "explanation": "Infantile esotropia with a large, constant, non-accommodative deviation is corrected surgically, typically bilateral medial rectus recession, performed early (commonly by 6-24 months once the angle is stable) to give the best chance of developing binocular fusion and gross stereopsis. Spectacles help only if a meaningful hyperopic/accommodative component exists, which it does not here. Observation to age 5 (B/C) wastes the critical period and risks permanent loss of binocularity and amblyopia. Atropine penalization treats amblyopia, not the misalignment itself, and free alternation here suggests amblyopia is not currently the dominant problem; it does not correct a large constant tropia."
+     "explanation": "Infantile esotropia with a large, constant, non-accommodative deviation is corrected surgically, typically bilateral medial rectus recession, performed early (commonly by 6-24 months once the angle is stable) to give the best chance of developing binocular fusion and gross stereopsis. Spectacles help only if a meaningful hyperopic/accommodative component exists, which it does not here. Observation to age 5 wastes the critical period and risks permanent loss of binocularity and amblyopia. Atropine penalization treats amblyopia, not the misalignment itself, and free alternation here suggests amblyopia is not currently the dominant problem; it does not correct a large constant tropia."
     },
     {
      "type": "question",
@@ -6696,12 +6696,12 @@
      "question": "Biopsy confirms OSSN (carcinoma in situ) without scleral invasion. What is an appropriate definitive management approach for the ocular lesion?",
      "options": [
       "Observation alone",
-      "Surgical excision with wide margins using a 'no-touch' technique plus cryotherapy to the margins, and/or topical chemotherapy (interferon alfa-2b, 5-FU, or mitomycin C)",
+      "Surgical excision with wide margins using a 'no-touch' technique plus cryotherapy to the margins, and/or topical chemotherapy (5-FU or mitomycin C)",
       "Immediate orbital exenteration",
       "Topical antibiotics"
      ],
      "answer": 1,
-     "explanation": "Localized OSSN is treated by complete excision with wide margins using a 'no-touch' technique to avoid seeding, combined with cryotherapy to the conjunctival margins; topical chemotherapy (interferon alfa-2b, 5-fluorouracil, or mitomycin C) is used alone for diffuse disease or as adjuvant therapy to reduce recurrence, and alcohol epitheliectomy clears corneal involvement. Observation alone risks progression to invasive carcinoma. Orbital exenteration is reserved for extensive intraocular/orbital invasion, not in-situ disease without scleral invasion. Topical antibiotics do not treat neoplasia. Crucially, managing the systemic disease—restarting effective antiretroviral therapy to improve immune function—reduces recurrence and complements local therapy.",
+     "explanation": "Localized OSSN is treated by complete excision with wide margins using a 'no-touch' technique to avoid seeding, combined with cryotherapy to the conjunctival margins; topical chemotherapy (5-fluorouracil or mitomycin C; interferon alfa-2b was widely used but its production has stopped) is used alone for diffuse disease or as adjuvant therapy to reduce recurrence, and alcohol epitheliectomy clears corneal involvement. Observation alone risks progression to invasive carcinoma. Orbital exenteration is reserved for extensive intraocular/orbital invasion, not in-situ disease without scleral invasion. Topical antibiotics do not treat neoplasia. Crucially, managing the systemic disease—restarting effective antiretroviral therapy to improve immune function—reduces recurrence and complements local therapy.",
      "answer_index_is_zero_based": true
     },
     {
@@ -6737,7 +6737,7 @@
    "pearls": [
     "OSSN spans conjunctival/corneal intraepithelial neoplasia to invasive SCC—look for a gelatinous, leukoplakic limbal lesion with feeder vessels and a grayish corneal epithelial sheet.",
     "Major risk factors: UV exposure, HPV, smoking, and immunosuppression—new/aggressive OSSN should prompt HIV testing.",
-    "Treat with wide 'no-touch' excision plus margin cryotherapy and/or topical chemotherapy (interferon, 5-FU, mitomycin C); alcohol epitheliectomy clears the cornea.",
+    "Treat with wide 'no-touch' excision plus margin cryotherapy and/or topical chemotherapy (5-FU or mitomycin C; interferon alfa-2b is largely unavailable); alcohol epitheliectomy clears the cornea.",
     "Optimize immune status (antiretroviral therapy) to reduce recurrence; an atypical 'pterygium' may actually be OSSN."
    ],
    "id": "oph-078"
@@ -7632,7 +7632,7 @@
       "Anterior polar cataract"
      ],
      "answer": 1,
-     "explanation": "A posterior subcapsular cataract (PSC) sits centrally just in front of the posterior capsule, directly in the visual axis, so it disproportionately impairs near vision and causes prominent glare/halos in bright light and with pupillary constriction (e.g., reading, oncoming headlights). Nuclear sclerotic cataract chiefly reduces distance vision, yellows colors, and can cause a 'second sight' myopic shift, not selective near-vision glare. Cortical cataract (B/C) produces peripheral spoke-like opacities and glare but less central near-vision loss early on. Anterior polar cataract is a small congenital central anterior opacity, usually visually insignificant. The central posterior location explains the glare and reading difficulty."
+     "explanation": "A posterior subcapsular cataract (PSC) sits centrally just in front of the posterior capsule, directly in the visual axis, so it disproportionately impairs near vision and causes prominent glare/halos in bright light and with pupillary constriction (e.g., reading, oncoming headlights). Nuclear sclerotic cataract chiefly reduces distance vision, yellows colors, and can cause a 'second sight' myopic shift, not selective near-vision glare. Cortical cataract produces peripheral spoke-like opacities and glare but less central near-vision loss early on. Anterior polar cataract is a small congenital central anterior opacity, usually visually insignificant. The central posterior location explains the glare and reading difficulty."
     },
     {
      "type": "question",

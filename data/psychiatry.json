@@ -392,7 +392,7 @@
       "A benzodiazepine taper alone"
      ],
      "answer": 1,
-     "explanation": "First-line pharmacotherapy for schizophrenia is an antipsychotic, typically a second-generation agent such as risperidone, olanzapine, aripiprazole, or paliperidone, chosen by side-effect profile and patient factors. Clozapine is the most effective antipsychotic but is reserved for treatment-resistant schizophrenia (failure of two adequate antipsychotic trials) because of agranulocytosis risk and mandatory ANC monitoring; it is not first-line at initial presentation. SSRIs treat depressive or anxiety symptoms but do not address psychosis. A benzodiazepine alone may transiently calm agitation but does not treat the underlying psychotic disorder. Starting a second-generation antipsychotic with close monitoring is the standard initial approach."
+     "explanation": "First-line pharmacotherapy for schizophrenia is an antipsychotic, typically a second-generation agent such as risperidone, olanzapine, aripiprazole, or paliperidone, chosen by side-effect profile and patient factors. Clozapine is the most effective antipsychotic but is reserved for treatment-resistant schizophrenia (failure of two adequate antipsychotic trials) because of agranulocytosis risk and the need for regular ANC monitoring; it is not first-line at initial presentation. SSRIs treat depressive or anxiety symptoms but do not address psychosis. A benzodiazepine alone may transiently calm agitation but does not treat the underlying psychotic disorder. Starting a second-generation antipsychotic with close monitoring is the standard initial approach."
     },
     {
      "type": "question",
@@ -1545,7 +1545,7 @@
       "Thrombocytopenia; transfuse platelets and continue clozapine"
      ],
      "answer": 2,
-     "explanation": "An ANC below 500/µL meets the threshold for severe neutropenia (agranulocytosis) under clozapine REMS monitoring. Clozapine must be stopped immediately and the patient must NOT be rechallenged, because re-exposure can cause recurrent, potentially fatal agranulocytosis. The patient also requires urgent treatment of the febrile neutropenia. An ANC of 380/µL is not mild neutropenia (mild is roughly 1000-1499) and is far from normal, so continuing the drug or reassuring and discharging would be dangerous. The platelets and hemoglobin are normal, so this is isolated neutropenia, not thrombocytopenia, and platelet transfusion is not indicated. Recognizing ANC <500 as agranulocytosis mandating immediate, permanent clozapine cessation is the crucial decision point."
+     "explanation": "An ANC below 500/µL meets the threshold for severe neutropenia (agranulocytosis) in the clozapine prescribing information. Clozapine must be stopped immediately and the patient must NOT be rechallenged, because re-exposure can cause recurrent, potentially fatal agranulocytosis. The patient also requires urgent treatment of the febrile neutropenia. An ANC of 380/µL is not mild neutropenia (mild is roughly 1000-1499) and is far from normal, so continuing the drug or reassuring and discharging would be dangerous. The platelets and hemoglobin are normal, so this is isolated neutropenia, not thrombocytopenia, and platelet transfusion is not indicated. Recognizing ANC <500 as agranulocytosis mandating immediate, permanent clozapine cessation is the crucial decision point."
     },
     {
      "type": "question",
@@ -1563,15 +1563,15 @@
     {
      "type": "question",
      "label": "NEXT STEP",
-     "question": "What does the clozapine REMS program require regarding ANC monitoring, and why did this case slip through?",
+     "question": "What ANC monitoring does the clozapine prescribing information recommend, and why did this case slip through?",
      "options": [
       "Monitoring is optional and left to clinician discretion",
-      "Regular ANC monitoring (weekly for the first 6 months, then less frequently) is mandatory, and he missed required draws",
+      "Regular ANC monitoring (weekly for the first 6 months, then less frequently) is recommended, and he missed scheduled draws",
       "ANC need only be checked once at baseline",
       "Monitoring is required only for the first two weeks of therapy"
      ],
      "answer": 1,
-     "explanation": "The clozapine REMS (Risk Evaluation and Mitigation Strategy) program mandates regular ANC monitoring: weekly for the first 6 months, every 2 weeks for months 6-12, and monthly thereafter if counts remain normal, with pharmacies dispensing only when an acceptable ANC is documented. This patient missed his required weekly draws (he was only 8 months in, when at least biweekly monitoring applies), allowing developing agranulocytosis to go undetected until he became febrile. Monitoring is not optional, not a single baseline check, and not limited to the first two weeks. The structured schedule exists precisely to catch falling counts before life-threatening infection occurs. Reinforcing adherence to REMS monitoring is essential, and his lapse is the proximate reason the agranulocytosis was caught late."
+     "explanation": "The clozapine prescribing information recommends regular ANC monitoring: weekly for the first 6 months, every 2 weeks for months 6-12, and monthly thereafter if counts remain normal. FDA ended the separate clozapine REMS program in June 2025, so pharmacies no longer need a documented ANC to dispense, but the monitoring itself is still recommended. This patient missed his scheduled draws (he was only 8 months in, when at least biweekly monitoring applies), allowing developing agranulocytosis to go undetected until he became febrile. Monitoring is not optional, not a single baseline check, and not limited to the first two weeks. The structured schedule exists precisely to catch falling counts before life-threatening infection occurs. Reinforcing adherence to ANC monitoring is essential, and his lapse is the proximate reason the agranulocytosis was caught late."
     },
     {
      "type": "question",
@@ -1592,7 +1592,7 @@
     "Any patient on clozapine with fever or sore throat needs an urgent CBC with differential to assess the ANC; pharyngitis may herald agranulocytosis.",
     "ANC <500/µL is agranulocytosis: stop clozapine immediately and never rechallenge.",
     "Febrile neutropenia is an emergency: admit for empiric broad-spectrum IV antibiotics after cultures, involve hematology, and consider G-CSF.",
-    "Clozapine REMS mandates scheduled ANC monitoring (weekly x6 months, then biweekly, then monthly); missed draws let agranulocytosis go undetected."
+    "The clozapine label recommends scheduled ANC monitoring (weekly x6 months, then biweekly, then monthly); missed draws let agranulocytosis go undetected. The REMS program ended in June 2025."
    ],
    "id": "py-019"
   },
@@ -2889,7 +2889,7 @@
       "He has prominent negative symptoms such as flat affect"
      ],
      "answer": 0,
-     "explanation": "Delusional disorder is characterized by one or more delusions—often non-bizarre (plausible scenarios like infidelity)—persisting ≥1 month, with functioning otherwise relatively unimpaired and behavior not obviously odd apart from the delusion's impact. Crucially, criterion A for schizophrenia (hallucinations, disorganized speech, negative symptoms, grossly disorganized behavior) is not met. His single non-bizarre delusion with intact function fits (That option). Options B, C, and D each describe core features of schizophrenia (hallucinations, disorganized speech, negative symptoms) that are absent here and would argue against delusional disorder. The preserved functioning and isolated, plausible delusion are the hallmark distinguishing features."
+     "explanation": "Delusional disorder is characterized by one or more delusions—often non-bizarre (plausible scenarios like infidelity)—persisting ≥1 month, with functioning otherwise relatively unimpaired and behavior not obviously odd apart from the delusion's impact. Crucially, criterion A for schizophrenia (hallucinations, disorganized speech, negative symptoms, grossly disorganized behavior) is not met. His single non-bizarre delusion with intact function fits (That option). Option B, option C, and option D each describe core features of schizophrenia (hallucinations, disorganized speech, negative symptoms) that are absent here and would argue against delusional disorder. The preserved functioning and isolated, plausible delusion are the hallmark distinguishing features."
     },
     {
      "type": "question",
@@ -3133,7 +3133,7 @@
       "Metformin and amlodipine"
      ],
      "answer": 1,
-     "explanation": "Lithium is renally cleared, and its level rises when sodium/volume status or renal handling changes. Thiazide diuretics cause natriuresis and volume contraction, increasing proximal lithium reabsorption, while NSAIDs reduce renal prostaglandin–mediated blood flow and lithium clearance—both elevate lithium levels (That option). Her new hydrochlorothiazide plus frequent ibuprofen, compounded by GI fluid losses, set up toxicity. Another option includes lisinopril (ACE inhibitors can raise lithium but are not her new agents here) and acetaminophen, which does not significantly affect lithium. Options C and D list agents (PPI, statin, metformin, amlodipine) that do not meaningfully alter lithium clearance. The thiazide–NSAID combination is the classic, high-yield culprit."
+     "explanation": "Lithium is renally cleared, and its level rises when sodium/volume status or renal handling changes. Thiazide diuretics cause natriuresis and volume contraction, increasing proximal lithium reabsorption, while NSAIDs reduce renal prostaglandin–mediated blood flow and lithium clearance—both elevate lithium levels (That option). Her new hydrochlorothiazide plus frequent ibuprofen, compounded by GI fluid losses, set up toxicity. Another option includes lisinopril (ACE inhibitors can raise lithium but are not her new agents here) and acetaminophen, which does not significantly affect lithium. Option C and option D list agents (PPI, statin, metformin, amlodipine) that do not meaningfully alter lithium clearance. The thiazide–NSAID combination is the classic, high-yield culprit."
     },
     {
      "type": "result",
@@ -3455,7 +3455,7 @@
       "Transient irritability that improves with reassurance"
      ],
      "answer": 1,
-     "explanation": "Baby blues are common (up to 80% of mothers), peak around days 3-5, and resolve by about two weeks without significant functional impairment. This patient's symptoms began around day 10, have persisted past four weeks, and are worsening with clear functional impairment and pervasive guilt, defining postpartum (peripartum-onset) major depression rather than the blues. Options A, C, and D describe the mild, transient, self-limited features typical of baby blues. The key discriminators are duration (>2 weeks), severity, and impairment, all present here."
+     "explanation": "Baby blues are common (up to 80% of mothers), peak around days 3-5, and resolve by about two weeks without significant functional impairment. This patient's symptoms began around day 10, have persisted past four weeks, and are worsening with clear functional impairment and pervasive guilt, defining postpartum (peripartum-onset) major depression rather than the blues. Option A, option C, and option D describe the mild, transient, self-limited features typical of baby blues. The key discriminators are duration (>2 weeks), severity, and impairment, all present here."
     },
     {
      "type": "question",
@@ -7967,7 +7967,7 @@
       "Place her on hospice care"
      ],
      "answer": 1,
-     "explanation": "The workup reveals reversible drivers: a urinary tract infection, constipation (no BM for 4 days), and undertreated arthritic pain (elevated PAINAD with guarding). Treating the UTI, relieving constipation, and providing scheduled analgesia—alongside non-pharmacologic measures (consistent routines, calm environment, redirection, activity, addressing the bathing approach)—directly target the causes and frequently resolve BPSD. Scheduled haloperidol treats a symptom while ignoring the cause and carries the boxed-warning mortality risk and EPS/QT concerns. Increasing donepezil (B-distractor C) does not treat acute agitation and may worsen GI symptoms. Hospice is unwarranted—she has reversible, treatable conditions, not an imminent terminal decline."
+     "explanation": "The workup reveals reversible drivers: a urinary tract infection, constipation (no BM for 4 days), and undertreated arthritic pain (elevated PAINAD with guarding). Treating the UTI, relieving constipation, and providing scheduled analgesia—alongside non-pharmacologic measures (consistent routines, calm environment, redirection, activity, addressing the bathing approach)—directly target the causes and frequently resolve BPSD. Scheduled haloperidol treats a symptom while ignoring the cause and carries the boxed-warning mortality risk and EPS/QT concerns. Increasing donepezil does not treat acute agitation and may worsen GI symptoms. Hospice is unwarranted—she has reversible, treatable conditions, not an imminent terminal decline."
     },
     {
      "type": "question",

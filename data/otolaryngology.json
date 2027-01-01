@@ -6040,7 +6040,7 @@
    "setting": "clinic",
    "patient": "50-year-old woman",
    "chiefComplaint": "Months of throat clearing, a lump-in-throat feeling, and morning hoarseness.",
-   "history": "A 50-year-old woman presents with about six months of constant throat clearing, a persistent sensation of a lump in her throat that does not interfere with swallowing, and intermittent hoarseness that is worst in the mornings. She also describes a chronic nonproductive cough and the feeling of postnasal drainage. She denies true heartburn or regurgitation, which is why she initially thought the problem was sinus-related; two courses of antibiotics and a nasal steroid gave no relief. She denies dysphagia, odynophagia, weight loss, or hemoptysis. She is a never-smoker and drinks wine a few nights weekly, often late in the evening with a large dinner. She is overweight (BMI 31) and reports the symptoms worsen after eating spicy food and when lying down. PMH: well-controlled asthma and seasonal allergies. Medications: fluticasone-salmeterol inhaler, loratadine 10 mg daily. No known drug allergies. She works as a schoolteacher and uses her voice heavily. Family history is unremarkable.",
+   "history": "A 50-year-old woman presents with about six months of constant throat clearing, a persistent sensation of a lump in her throat that does not interfere with swallowing, and intermittent hoarseness that is worst in the mornings. She also describes a chronic nonproductive cough and the feeling of postnasal drainage. She has mild heartburn about twice a week after late dinners but had not connected it with her throat, so she initially thought the problem was sinus-related; two courses of antibiotics and a nasal steroid gave no relief. She denies dysphagia, odynophagia, weight loss, or hemoptysis. She is a never-smoker and drinks wine a few nights weekly, often late in the evening with a large dinner. She is overweight (BMI 31) and reports the symptoms worsen after eating spicy food and when lying down. PMH: well-controlled asthma and seasonal allergies. Medications: fluticasone-salmeterol inhaler, loratadine 10 mg daily. No known drug allergies. She works as a schoolteacher and uses her voice heavily. Family history is unremarkable.",
    "vitals": {
     "BP": "126/78 mmHg",
     "HR": "76 bpm",
@@ -6061,7 +6061,7 @@
       "Vocal cord nodules"
      ],
      "answer": 0,
-     "explanation": "The constellation of throat clearing, globus, morning hoarseness, chronic cough, and posterior laryngeal erythema/edema (interarytenoid and posterior commissure changes) is classic for laryngopharyngeal reflux (LPR). Notably, most LPR patients lack classic heartburn because reflux events are brief, upright, and proximal. Early glottic carcinoma would show a cord lesion on laryngoscopy and is far less likely in a never-smoker with bilaterally symmetric inflammatory findings. Chronic rhinosinusitis was already treated without benefit and would not explain posterior laryngeal inflammation. Vocal cord nodules cause hoarseness from voice overuse but produce discrete midcord lesions, not diffuse posterior laryngitis."
+     "explanation": "The constellation of throat clearing, globus, morning hoarseness, chronic cough, and posterior laryngeal erythema/edema (interarytenoid and posterior commissure changes) is classic for laryngopharyngeal reflux (LPR). Her heartburn supports it, although many LPR patients have none because reflux events are brief, upright, and proximal. Early glottic carcinoma would show a cord lesion on laryngoscopy and is far less likely in a never-smoker with bilaterally symmetric inflammatory findings. Chronic rhinosinusitis was already treated without benefit and would not explain posterior laryngeal inflammation. Vocal cord nodules cause hoarseness from voice overuse but produce discrete midcord lesions, not diffuse posterior laryngitis."
     },
     {
      "type": "question",
@@ -6074,12 +6074,12 @@
       "Behavioral and dietary modification plus an empiric proton pump inhibitor trial"
      ],
      "answer": 3,
-     "explanation": "For suspected LPR with characteristic symptoms and laryngeal findings, the standard initial strategy is aggressive lifestyle/dietary modification (weight loss, avoiding late meals, alcohol, caffeine, spicy/acidic foods, elevating the head of bed) combined with an empiric PPI trial, typically twice daily for 2-3 months. pH/impedance testing is reserved for refractory or diagnostically uncertain cases, not the first step. Fundoplication is a last resort for proven, medication-refractory reflux. H2 blockers alone are less effective than PPIs for acid suppression in LPR and are generally adjuncts (e.g., bedtime dosing), not first-line monotherapy. Empiric treatment is both diagnostic and therapeutic here."
+     "explanation": "When throat symptoms come with typical reflux symptoms such as her heartburn, the initial strategy is aggressive lifestyle/dietary modification (weight loss, avoiding late meals, alcohol, caffeine, spicy/acidic foods, elevating the head of bed) combined with an empiric PPI trial, typically twice daily for 2-3 months. pH/impedance testing comes first when throat symptoms occur without heartburn or regurgitation, because laryngoscopy findings alone do not prove reflux (ACG 2022), and it is also used when treatment fails. Fundoplication is a last resort for proven, medication-refractory reflux. H2 blockers alone are less effective than PPIs for acid suppression in LPR and are generally adjuncts (e.g., bedtime dosing), not first-line monotherapy. Response to an empiric trial is then judged at 8-12 weeks."
     },
     {
      "type": "question",
      "label": "PATIENT COUNSELING",
-     "question": "The patient asks why she needs to take the medication twice daily for so long when she has no heartburn. What is the best explanation?",
+     "question": "The patient asks why she needs to take the medication twice daily for so long when her heartburn is only mild. What is the best explanation?",
      "options": [
       "LPR responds within a few days, so the long course is precautionary only",
       "The dose must be high to treat her concurrent asthma",
@@ -6113,7 +6113,7 @@
     "Most LPR patients lack classic heartburn because reflux is brief, upright, and proximal—'silent reflux.'",
     "Posterior laryngeal erythema, interarytenoid edema, and pooled secretions are the hallmark laryngoscopic signs.",
     "Laryngeal mucosa is far more acid-sensitive than esophageal mucosa, so LPR needs longer, twice-daily PPI therapy.",
-    "Objective pH/impedance testing is for refractory or uncertain cases and is mandatory before considering surgery."
+    "Extraesophageal symptoms without heartburn or regurgitation call for reflux testing before a PPI trial; testing is also needed when treatment fails and before any surgery."
    ],
    "id": "ent-072"
   },

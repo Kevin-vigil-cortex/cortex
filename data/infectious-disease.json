@@ -2480,7 +2480,7 @@
       "Routine chest physiotherapy at home to prevent recurrence"
      ],
      "answer": 0,
-     "explanation": "RSV prevention now includes the long-acting monoclonal antibody nirsevimab for infants entering or born during their first RSV season, as well as maternal RSV vaccination during pregnancy; reducing tobacco-smoke exposure, encouraging breastfeeding, and hand hygiene also lower risk and severity. Inhaled or systemic corticosteroids do not prevent bronchiolitis. Antibiotics neither prevent nor treat this viral illness. Chest physiotherapy is not recommended for bronchiolitis and does not prevent recurrence. Palivizumab remains an option for selected high-risk infants such as certain preterm infants or those with hemodynamically significant heart disease. Generally either nirsevimab or maternal vaccination, rather than both, is used for a given infant, and hand hygiene plus avoiding crowded indoor settings during peak season further reduce transmission to vulnerable babies."
+     "explanation": "RSV prevention now includes the long-acting monoclonal antibody nirsevimab for infants entering or born during their first RSV season, as well as maternal RSV vaccination during pregnancy; reducing tobacco-smoke exposure, encouraging breastfeeding, and hand hygiene also lower risk and severity. Inhaled or systemic corticosteroids do not prevent bronchiolitis. Antibiotics neither prevent nor treat this viral illness. Chest physiotherapy is not recommended for bronchiolitis and does not prevent recurrence. Clesrovimab is another long-acting antibody for infants under 8 months. Palivizumab, once used for selected high-risk infants, is no longer available after December 2025. Generally either nirsevimab or maternal vaccination, rather than both, is used for a given infant, and hand hygiene plus avoiding crowded indoor settings during peak season further reduce transmission to vulnerable babies."
     }
    ],
    "diagnosis": "RSV bronchiolitis",
@@ -3144,7 +3144,7 @@
       "A test-of-cure stool assay should be sent to confirm eradication before discharge"
      ],
      "answer": 1,
-     "explanation": "Recurrence is common, occurring in roughly 15-25% after a first episode and at higher rates after subsequent ones. Management of a first recurrence includes fidaxomicin, or a tapered-and-pulsed oral vancomycin course (or vancomycin if fidaxomicin was used initially); the monoclonal antibody bezlotoxumab can be added to reduce recurrence in high-risk patients, and fecal microbiota transplantation is recommended after multiple recurrences. That option grossly underestimates recurrence. Another option is wrong; intravenous metronidazole alone is inadequate because luminal therapy is needed. A third option is incorrect; do NOT send tests of cure, because stool assays (especially NAAT) remain positive for weeks after clinical resolution and would prompt inappropriate retreatment. Treat the patient's symptoms, not the test result."
+     "explanation": "Recurrence is common, occurring in roughly 15-25% after a first episode and at higher rates after subsequent ones. Management of a first recurrence includes fidaxomicin, or a tapered-and-pulsed oral vancomycin course (or vancomycin if fidaxomicin was used initially); the monoclonal antibody bezlotoxumab has been off the market since January 2025, and fecal microbiota transplantation is recommended after multiple recurrences. That option grossly underestimates recurrence. Another option is wrong; intravenous metronidazole alone is inadequate because luminal therapy is needed. A third option is incorrect; do NOT send tests of cure, because stool assays (especially NAAT) remain positive for weeks after clinical resolution and would prompt inappropriate retreatment. Treat the patient's symptoms, not the test result."
     }
    ],
    "diagnosis": "Clostridioides difficile colitis (antibiotic-associated)",
@@ -3152,7 +3152,7 @@
     "Test only loose stool for C. difficile (GDH plus toxin EIA, or NAAT); never send tests of cure, as assays stay positive for weeks.",
     "Stop the inciting antibiotic; first-line therapy is oral vancomycin or fidaxomicin (metronidazole only if those are unavailable).",
     "Intravenous vancomycin does not treat C. difficile; it must be given orally (or per rectum in ileus) to reach the colon.",
-    "Recurrence affects 15-25%; options include fidaxomicin, tapered/pulsed vancomycin, bezlotoxumab, and FMT after multiple recurrences; avoid antimotility agents."
+    "Recurrence affects 15-25%; options include fidaxomicin, tapered/pulsed vancomycin, and FMT after multiple recurrences; avoid antimotility agents."
    ],
    "id": "inf-037"
   },
@@ -8136,13 +8136,13 @@
      "label": "MANAGEMENT",
      "question": "Given his asplenia, 8% parasitemia, severe hemolysis, and hemodynamic compromise, what is the most appropriate treatment?",
      "options": [
-      "Oral atovaquone plus azithromycin alone",
+      "Oral atovaquone plus oral azithromycin as an outpatient",
       "Chloroquine",
-      "IV clindamycin plus quinine, with consideration of red-cell exchange transfusion",
+      "IV azithromycin plus oral atovaquone, with consideration of red-cell exchange transfusion",
       "Doxycycline monotherapy"
      ],
      "answer": 2,
-     "explanation": "This is severe babesiosis, an asplenic patient with high parasitemia (~8%), brisk hemolysis, renal impairment, and cardiopulmonary compromise, so the regimen is IV clindamycin plus quinine, and red-cell exchange transfusion should be considered for high parasitemia (often cited at >10%, or lower with severe end-organ disease, severe hemolysis, or asplenia). Atovaquone plus azithromycin alone is the preferred regimen for mild-to-moderate disease but is generally reserved for non-severe cases. Chloroquine treats malaria, not Babesia, and is ineffective. Doxycycline monotherapy is not effective therapy for babesiosis; it treats co-infecting tick-borne bacteria, not Babesia. For severe disease, clindamycin-quinine plus consideration of exchange transfusion, with supportive care, is the guideline-based approach."
+     "explanation": "This is severe babesiosis, an asplenic patient with high parasitemia (~8%), brisk hemolysis, renal impairment, and cardiopulmonary compromise, so he needs hospital treatment with IV azithromycin plus oral atovaquone, and red-cell exchange transfusion should be considered for high parasitemia (often cited at >10%, or lower with severe end-organ disease, severe hemolysis, or asplenia). The same two drugs given entirely by mouth are for mild-to-moderate disease, not for a patient this ill. Clindamycin plus quinine is the alternative regimen. Chloroquine treats malaria, not Babesia, and is ineffective. Doxycycline monotherapy is not effective therapy for babesiosis; it treats co-infecting tick-borne bacteria, not Babesia. For severe disease, IV azithromycin with atovaquone plus consideration of exchange transfusion, with supportive care, is the guideline-based approach."
     },
     {
      "type": "question",
@@ -8162,7 +8162,7 @@
    "pearls": [
     "Suspect babesiosis with fever and Coombs-negative hemolytic anemia after exposure in the northeastern/upper-midwestern U.S.; intraerythrocytic Maltese-cross tetrads are pathognomonic.",
     "Asplenia, advanced age, and immunocompromise predict severe disease; follow parasitemia and degree of hemolysis.",
-    "Treat mild disease with atovaquone + azithromycin; treat severe disease with IV clindamycin + quinine, and consider red-cell exchange transfusion for high parasitemia or severe end-organ involvement.",
+    "Treat mild disease with atovaquone + azithromycin; treat severe disease with IV azithromycin + oral atovaquone (clindamycin + quinine is the alternative), and consider red-cell exchange transfusion for high parasitemia or severe end-organ involvement.",
     "Screen for co-infection with Lyme disease and anaplasmosis (shared Ixodes tick vector)."
    ],
    "id": "inf-096"

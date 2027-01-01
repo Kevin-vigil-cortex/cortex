@@ -571,7 +571,7 @@
       "Iron supplementation"
      ],
      "answer": 1,
-     "explanation": "Hydroxyurea is the disease-modifying therapy that reduces the frequency of vaso-occlusive crises and acute chest syndrome by increasing fetal hemoglobin (HbF), which inhibits HbS polymerization; she should continue and have the dose optimized. Lifelong daily opioids do not prevent crises and carry dependence and hyperalgesia risks. Routine monthly transfusions are used for specific indications (e.g., stroke prevention), not for general pain-crisis prophylaxis, and add iron-overload risk. Iron supplementation is contraindicated/unnecessary—patients with sickle cell disease are at risk for iron overload, not deficiency, unless specifically documented. Newer agents (e.g., L-glutamine, crizanlizumab, voxelotor) are adjuncts in selected patients."
+     "explanation": "Hydroxyurea is the disease-modifying therapy that reduces the frequency of vaso-occlusive crises and acute chest syndrome by increasing fetal hemoglobin (HbF), which inhibits HbS polymerization; she should continue and have the dose optimized. Lifelong daily opioids do not prevent crises and carry dependence and hyperalgesia risks. Routine monthly transfusions are used for specific indications (e.g., stroke prevention), not for general pain-crisis prophylaxis, and add iron-overload risk. Iron supplementation is contraindicated/unnecessary—patients with sickle cell disease are at risk for iron overload, not deficiency, unless specifically documented. Newer agents (e.g., L-glutamine, crizanlizumab) are adjuncts in selected patients. Voxelotor was withdrawn in September 2024 over safety."
     }
    ],
    "diagnosis": "Sickle cell disease (HbSS) — acute vaso-occlusive pain crisis",
@@ -1466,7 +1466,7 @@
       "Anaphylaxis; treat with corticosteroids only"
      ],
      "answer": 1,
-     "explanation": "Elevated BNP, JVD, an S3, and hypertension indicate cardiogenic/hydrostatic pulmonary edema from volume overload—transfusion-associated circulatory overload (TACO)—which is treated with diuretics, oxygen, upright positioning, and slowing/limiting further transfusion. Calling this TRALI (A, C) is incorrect because TRALI has normal filling pressures and does not respond to diuresis; and epinephrine is for anaphylaxis. Anaphylaxis presents with urticaria/bronchospasm/angioedema, not signs of fluid overload, and is treated with epinephrine, not steroids alone. This contrast underscores the core teaching point: TACO vs TRALI are distinguished by volume status/BNP, and their treatments (diuresis vs supportive ventilation) differ accordingly."
+     "explanation": "Elevated BNP, JVD, an S3, and hypertension indicate cardiogenic/hydrostatic pulmonary edema from volume overload—transfusion-associated circulatory overload (TACO)—which is treated with diuretics, oxygen, upright positioning, and slowing/limiting further transfusion. Calling this TRALI is incorrect because TRALI has normal filling pressures and does not respond to diuresis; and epinephrine is for anaphylaxis. Anaphylaxis presents with urticaria/bronchospasm/angioedema, not signs of fluid overload, and is treated with epinephrine, not steroids alone. This contrast underscores the core teaching point: TACO vs TRALI are distinguished by volume status/BNP, and their treatments (diuresis vs supportive ventilation) differ accordingly."
     }
    ],
    "diagnosis": "Transfusion-related acute lung injury (TRALI)",
@@ -2108,7 +2108,7 @@
       "Hydroxyurea"
      ],
      "answer": 1,
-     "explanation": "Terminal complement inhibition with eculizumab or ravulizumab (anti-C5) blocks the membrane attack complex, dramatically reducing intravascular hemolysis, transfusion need, and thrombotic risk; patients must receive meningococcal vaccination (and often antibiotic prophylaxis) because C5 blockade increases susceptibility to Neisseria, making it the correct choice. He also needs anticoagulation for the acute thrombosis. Corticosteroids have no durable role. Splenectomy (D, phlebotomy aside) is ineffective because hemolysis is intravascular/complement-mediated, and surgery raises thrombosis risk; phlebotomy is irrelevant. Hydroxyurea treats myeloproliferative disease, not PNH. Allogeneic stem cell transplant remains the only cure and is considered for severe marrow failure."
+     "explanation": "Terminal complement inhibition with eculizumab or ravulizumab (anti-C5) blocks the membrane attack complex, dramatically reducing intravascular hemolysis, transfusion need, and thrombotic risk; patients must receive meningococcal vaccination (and often antibiotic prophylaxis) because C5 blockade increases susceptibility to Neisseria, making it the correct choice. He also needs anticoagulation for the acute thrombosis. Corticosteroids have no durable role. Splenectomy is ineffective because hemolysis is intravascular/complement-mediated, and surgery raises thrombosis risk; phlebotomy is irrelevant. Hydroxyurea treats myeloproliferative disease, not PNH. Allogeneic stem cell transplant remains the only cure and is considered for severe marrow failure."
     },
     {
      "type": "question",
@@ -2162,7 +2162,7 @@
       "Start corticosteroids empirically"
      ],
      "answer": 2,
-     "explanation": "Fever in a neutropenic patient is a medical emergency; after blood and site cultures, empiric broad-spectrum antibiotics (e.g., an antipseudomonal beta-lactam) must start immediately because untreated neutropenic sepsis is rapidly fatal, making it the correct choice. Deferring the marrow biopsy or treatment (A, B) ignores the acute infection risk. Platelet transfusion may be indicated for active bleeding or very low counts, but a goal of 150k is excessive and does not address the febrile neutropenia priority. Empiric steroids are inappropriate before a diagnosis and could worsen infection. Stabilize and treat the life-threatening neutropenic fever first, then pursue the marrow diagnosis."
+     "explanation": "Fever in a neutropenic patient is a medical emergency; after blood and site cultures, empiric broad-spectrum antibiotics (e.g., an antipseudomonal beta-lactam) must start immediately because untreated neutropenic sepsis is rapidly fatal, making it the correct choice. Deferring the marrow biopsy or treatment ignores the acute infection risk. Platelet transfusion may be indicated for active bleeding or very low counts, but a goal of 150k is excessive and does not address the febrile neutropenia priority. Empiric steroids are inappropriate before a diagnosis and could worsen infection. Stabilize and treat the life-threatening neutropenic fever first, then pursue the marrow diagnosis."
     },
     {
      "type": "result",
@@ -4603,11 +4603,11 @@
      "options": [
       "Immediate allogeneic hematopoietic stem cell transplant",
       "Intensive AML-type induction chemotherapy",
-      "Erythropoiesis-stimulating agent (e.g., epoetin alfa), guided by serum EPO level and transfusion burden",
+      "Luspatercept",
       "Hydroxyurea to lower the blast count"
      ],
      "answer": 2,
-     "explanation": "For lower-risk MDS with symptomatic anemia and a low serum EPO level, erythropoiesis-stimulating agents are first-line and can reduce transfusion needs; luspatercept is especially effective in MDS with ring sideroblasts/SF3B1 mutation. Allogeneic transplant is the only cure but is reserved for higher-risk disease given its toxicity, especially at age 75. Intensive AML induction is for higher-risk MDS or transformation, not lower-risk disease with 4% blasts. Hydroxyurea controls proliferative myeloid disorders and does not treat the cytopenias of lower-risk MDS."
+     "explanation": "For lower-risk MDS with anemia that may need regular transfusion, luspatercept is approved first-line. In the COMMANDS trial 58.5% of patients became transfusion independent with a hemoglobin rise, versus 31.2% on epoetin alfa, and it is especially effective in MDS with ring sideroblasts/SF3B1 mutation, as here. Erythropoiesis-stimulating agents remain an alternative, mainly when the serum EPO level is low. Allogeneic transplant is the only cure but is reserved for higher-risk disease given its toxicity, especially at age 75. Intensive AML induction is for higher-risk MDS or transformation, not lower-risk disease with 4% blasts. Hydroxyurea controls proliferative myeloid disorders and does not treat the cytopenias of lower-risk MDS."
     },
     {
      "type": "question",
@@ -4627,7 +4627,7 @@
    "pearls": [
     "Refractory macrocytic anemia with cytopenias and a low reticulocyte count despite replete B12/folate should prompt evaluation for myelodysplastic syndrome.",
     "Hallmark smear findings include oval macrocytes, hypogranular and pseudo-Pelger-Huet neutrophils; marrow shows ring sideroblasts and multilineage dysplasia with under 20% blasts.",
-    "Risk stratify with IPSS-R: lower-risk disease is treated supportively (ESAs, luspatercept for ring sideroblast/SF3B1 subtype), while higher-risk disease prompts hypomethylating agents or transplant.",
+    "Risk stratify with IPSS-R: lower-risk disease is treated supportively (luspatercept first-line, especially for the ring sideroblast/SF3B1 subtype; ESAs are an alternative), while higher-risk disease prompts hypomethylating agents or transplant.",
     "Chronic transfusion leads to iron overload; monitor ferritin and consider chelation in transfusion-dependent lower-risk patients."
    ],
    "id": "ho-052"
@@ -6687,15 +6687,15 @@
     {
      "type": "question",
      "label": "MANAGEMENT",
-     "question": "Staging shows a locally advanced (T3) node-positive esophageal adenocarcinoma without distant metastases. What is the standard approach?",
+     "question": "Staging shows a locally advanced (T3) node-positive esophageal adenocarcinoma without distant metastases. He is fit for intensive treatment. What is the preferred approach?",
      "options": [
       "Immediate esophagectomy alone",
-      "Neoadjuvant chemoradiation followed by esophagectomy",
+      "Perioperative chemotherapy (FLOT) before and after esophagectomy",
       "Endoscopic mucosal resection",
       "Palliative stenting only"
      ],
      "answer": 1,
-     "explanation": "For locally advanced, resectable (e.g., T3 and/or node-positive) esophageal cancer, neoadjuvant chemoradiation followed by esophagectomy improves survival over surgery alone and is standard. Immediate esophagectomy alone is reserved for early-stage disease. Endoscopic mucosal resection is curative only for very early, mucosa-confined (T1a/high-grade dysplasia) lesions, not a T3 node-positive tumor. Palliative stenting relieves dysphagia in metastatic/unresectable disease but does not treat curable locoregional cancer. This patient still has no distant metastases, so curative-intent trimodality therapy is appropriate."
+     "explanation": "For locally advanced, resectable (e.g., T3 and/or node-positive) esophageal adenocarcinoma, perioperative FLOT chemotherapy with esophagectomy is preferred in fit patients. In the ESOPEC trial it gave longer survival than chemoradiation followed by surgery (median about 5.5 versus 3 years). Neoadjuvant chemoradiation remains an option for some patients, such as those who cannot tolerate FLOT. Immediate esophagectomy alone is reserved for early-stage disease. Endoscopic mucosal resection is curative only for very early, mucosa-confined (T1a/high-grade dysplasia) lesions, not a T3 node-positive tumor. Palliative stenting relieves dysphagia in metastatic/unresectable disease but does not treat curable locoregional cancer. This patient still has no distant metastases, so curative-intent combined therapy is appropriate."
     }
    ],
    "diagnosis": "Distal esophageal adenocarcinoma arising in Barrett esophagus (locally advanced)",
@@ -6703,7 +6703,7 @@
     "Progressive dysphagia (solids then liquids) plus weight loss is mechanical obstruction until proven otherwise—get EGD with biopsy, not a PPI trial.",
     "GERD → Barrett (intestinal metaplasia with goblet cells) → adenocarcinoma of the distal esophagus; squamous cell cancer links to smoking, alcohol, achalasia, and webs in the proximal esophagus.",
     "EUS is best for T/N (locoregional) staging; add PET/CT to detect distant metastasis.",
-    "Locally advanced resectable esophageal cancer: neoadjuvant chemoradiation then esophagectomy; EMR only for mucosa-confined early lesions."
+    "Locally advanced resectable esophageal adenocarcinoma: perioperative FLOT with esophagectomy in fit patients (chemoradiation then surgery is the alternative); EMR only for mucosa-confined early lesions."
    ],
    "id": "ho-076"
   },
@@ -8096,7 +8096,7 @@
       "Radiation followed by chemotherapy without surgery"
      ],
      "answer": 2,
-     "explanation": "Standard management of localized high-grade osteosarcoma is neoadjuvant multiagent chemotherapy (e.g., methotrexate, doxorubicin, cisplatin) followed by wide surgical resection with limb salvage when feasible, then adjuvant chemotherapy guided by tumor necrosis on the resection specimen. Surgery alone leaves patients at high risk of relapse from micrometastatic disease. Osteosarcoma is relatively radioresistant, so radiation is not definitive therapy (B, E). Imatinib targets GIST/CML, not osteosarcoma. The combined chemotherapy-plus-surgery approach dramatically improved survival over surgery alone."
+     "explanation": "Standard management of localized high-grade osteosarcoma is neoadjuvant multiagent chemotherapy (e.g., methotrexate, doxorubicin, cisplatin) followed by wide surgical resection with limb salvage when feasible, then adjuvant chemotherapy guided by tumor necrosis on the resection specimen. Surgery alone leaves patients at high risk of relapse from micrometastatic disease. Osteosarcoma is relatively radioresistant, so radiation is not definitive therapy. Imatinib targets GIST/CML, not osteosarcoma. The combined chemotherapy-plus-surgery approach dramatically improved survival over surgery alone."
     }
    ],
    "diagnosis": "Osteosarcoma of the distal femur",
@@ -8183,7 +8183,7 @@
       "Observation with serial imaging"
      ],
      "answer": 2,
-     "explanation": "Ewing sarcoma is treated with multiagent systemic chemotherapy (classically VDC alternating with IE) as the backbone, because micrometastatic disease is presumed even in localized cases, followed by local control with surgery and/or radiation. Unlike osteosarcoma, Ewing sarcoma is radiosensitive, so radiation is a valid local-control option, but neither surgery nor radiation alone addresses systemic disease (A, B). Imatinib is not active in Ewing sarcoma. Observation is inappropriate for an aggressive malignancy. Chemotherapy markedly improves survival and is essential."
+     "explanation": "Ewing sarcoma is treated with multiagent systemic chemotherapy (classically VDC alternating with IE) as the backbone, because micrometastatic disease is presumed even in localized cases, followed by local control with surgery and/or radiation. Unlike osteosarcoma, Ewing sarcoma is radiosensitive, so radiation is a valid local-control option, but neither surgery nor radiation alone addresses systemic disease. Imatinib is not active in Ewing sarcoma. Observation is inappropriate for an aggressive malignancy. Chemotherapy markedly improves survival and is essential."
     },
     {
      "type": "question",
@@ -8284,7 +8284,7 @@
       "Discontinuing all eye exams after age 5"
      ],
      "answer": 1,
-     "explanation": "Germline RB1 mutation carriers need genetic counseling and lifelong surveillance because of elevated risk of second cancers (especially osteosarcoma and other sarcomas, melanoma, and pineoblastoma), and at-risk relatives (including this child's affected father's other children) should be screened. Treated retinoblastoma still requires ongoing ophthalmologic and oncologic follow-up, so stopping is unsafe (A, E). Vision rehabilitation supports education rather than avoiding it. Surveillance is broad for sarcomas and other tumors, not narrowly chest x-rays for lung cancer."
+     "explanation": "Germline RB1 mutation carriers need genetic counseling and lifelong surveillance because of elevated risk of second cancers (especially osteosarcoma and other sarcomas, melanoma, and pineoblastoma), and at-risk relatives (including this child's affected father's other children) should be screened. Treated retinoblastoma still requires ongoing ophthalmologic and oncologic follow-up, so stopping is unsafe. Vision rehabilitation supports education rather than avoiding it. Surveillance is broad for sarcomas and other tumors, not narrowly chest x-rays for lung cancer."
     }
    ],
    "diagnosis": "Bilateral hereditary retinoblastoma (germline RB1 mutation)",
@@ -8357,7 +8357,7 @@
       "Retinoblastoma from an RB1 mutation"
      ],
      "answer": 1,
-     "explanation": "This child's macrosomia, umbilical hernia/abdominal wall defect, and hemihypertrophy fit Beckwith-Wiedemann syndrome, an overgrowth disorder linked to the 11p15 region that predisposes to Wilms tumor (and hepatoblastoma), warranting tumor surveillance. WT1 is on chromosome 11p13; WAGR (Wilms, Aniridia, GU anomalies, Range of developmental delay) involves an 11p13 deletion including WT1, but WT1 is a tumor suppressor, not an oncogene, and this child has no aniridia. NF1, Down syndrome, and RB1 are not the classic Wilms-overgrowth associations described here (C, D, E)."
+     "explanation": "This child's macrosomia, umbilical hernia/abdominal wall defect, and hemihypertrophy fit Beckwith-Wiedemann syndrome, an overgrowth disorder linked to the 11p15 region that predisposes to Wilms tumor (and hepatoblastoma), warranting tumor surveillance. WT1 is on chromosome 11p13; WAGR (Wilms, Aniridia, GU anomalies, Range of developmental delay) involves an 11p13 deletion including WT1, but WT1 is a tumor suppressor, not an oncogene, and this child has no aniridia. NF1, Down syndrome, and RB1 are not the classic Wilms-overgrowth associations described here."
     },
     {
      "type": "question",
@@ -8512,7 +8512,7 @@
       "Echocardiogram"
      ],
      "answer": 1,
-     "explanation": "The combination of skull bony defects, chronic refractory rash, ear drainage, and new polyuria/polydipsia raises concern for Langerhans cell histiocytosis (LCH) with central diabetes insipidus from hypothalamic-pituitary involvement. Appropriate workup includes imaging for lytic bone lesions and paired serum/urine osmolality with electrolytes to evaluate DI. A random glucose with reassurance misses both DI and the systemic disease. Allergy testing and stronger antifungals (C, D) chase a misdiagnosed rash. An echocardiogram does not address these findings."
+     "explanation": "The combination of skull bony defects, chronic refractory rash, ear drainage, and new polyuria/polydipsia raises concern for Langerhans cell histiocytosis (LCH) with central diabetes insipidus from hypothalamic-pituitary involvement. Appropriate workup includes imaging for lytic bone lesions and paired serum/urine osmolality with electrolytes to evaluate DI. A random glucose with reassurance misses both DI and the systemic disease. Allergy testing and stronger antifungals chase a misdiagnosed rash. An echocardiogram does not address these findings."
     },
     {
      "type": "result",
@@ -8613,7 +8613,7 @@
       "Diphenhydramine alone"
      ],
      "answer": 1,
-     "explanation": "Highly emetogenic chemotherapy (e.g., anthracycline-cyclophosphamide, AC) requires multidrug prophylaxis: a 5-HT3 antagonist (ondansetron/palonosetron), an NK1 receptor antagonist (aprepitant/fosaprepitant), and dexamethasone, with olanzapine added (a 4-drug regimen) for further control. Her first cycle failed because she received only single-agent ondansetron, which is inadequate for highly emetogenic regimens. Metoclopramide or diphenhydramine alone are insufficient single agents for this risk level (C, E). Reactive-only treatment is wrong because preventing the first bad experience is key and reduces conditioned anticipatory symptoms."
+     "explanation": "Highly emetogenic chemotherapy (e.g., anthracycline-cyclophosphamide, AC) requires multidrug prophylaxis: a 5-HT3 antagonist (ondansetron/palonosetron), an NK1 receptor antagonist (aprepitant/fosaprepitant), and dexamethasone, with olanzapine added (a 4-drug regimen) for further control. Her first cycle failed because she received only single-agent ondansetron, which is inadequate for highly emetogenic regimens. Metoclopramide or diphenhydramine alone are insufficient single agents for this risk level. Reactive-only treatment is wrong because preventing the first bad experience is key and reduces conditioned anticipatory symptoms."
     },
     {
      "type": "question",
@@ -8728,7 +8728,7 @@
       "Immediate heart transplant evaluation as first step"
      ],
      "answer": 1,
-     "explanation": "Anthracycline cardiomyopathy with reduced EF is treated like other HFrEF: guideline-directed medical therapy with a neurohormonal blocker (ACE inhibitor/ARB or ARNI), a beta-blocker, an aldosterone antagonist as appropriate, and a loop diuretic for volume overload, with cardio-oncology co-management; early treatment can partially recover function. Continuing or resuming anthracyclines worsens cardiotoxicity (A, C). Calcium channel blockers (especially nondihydropyridines) are not first-line and can worsen systolic HF. Fluid restriction alone undertreats HFrEF. Transplant is reserved for refractory end-stage disease, not the first step."
+     "explanation": "Anthracycline cardiomyopathy with reduced EF is treated like other HFrEF: guideline-directed medical therapy with a neurohormonal blocker (ACE inhibitor/ARB or ARNI), a beta-blocker, an aldosterone antagonist as appropriate, and a loop diuretic for volume overload, with cardio-oncology co-management; early treatment can partially recover function. Continuing or resuming anthracyclines worsens cardiotoxicity. Calcium channel blockers (especially nondihydropyridines) are not first-line and can worsen systolic HF. Fluid restriction alone undertreats HFrEF. Transplant is reserved for refractory end-stage disease, not the first step."
     },
     {
      "type": "question",
@@ -8782,7 +8782,7 @@
       "Elevated D-dimer indicating PE"
      ],
      "answer": 0,
-     "explanation": "In methemoglobinemia, the arterial PaO2 (dissolved oxygen) is normal/high because the lungs oxygenate blood normally, but the pulse oximeter reads a falsely low SpO2 (trending toward ~85%) because methemoglobin absorbs light similarly at both wavelengths. The discrepancy between a high calculated SaO2 (from PaO2) and the low measured SpO2 is the classic 'saturation gap.' A markedly low PaO2 would indicate a true oxygenation/lung problem, not methemoglobinemia. Normal everything ignores the abnormality. A widened A-a gradient from pneumonia or PE points to pulmonary/embolic causes, inconsistent with clear lungs and oxygen-refractory cyanosis (D, E)."
+     "explanation": "In methemoglobinemia, the arterial PaO2 (dissolved oxygen) is normal/high because the lungs oxygenate blood normally, but the pulse oximeter reads a falsely low SpO2 (trending toward ~85%) because methemoglobin absorbs light similarly at both wavelengths. The discrepancy between a high calculated SaO2 (from PaO2) and the low measured SpO2 is the classic 'saturation gap.' A markedly low PaO2 would indicate a true oxygenation/lung problem, not methemoglobinemia. Normal everything ignores the abnormality. A widened A-a gradient from pneumonia or PE points to pulmonary/embolic causes, inconsistent with clear lungs and oxygen-refractory cyanosis."
     },
     {
      "type": "result",
@@ -8801,7 +8801,7 @@
       "Sulfhemoglobinemia"
      ],
      "answer": 1,
-     "explanation": "Methemoglobinemia is confirmed by an elevated methemoglobin level on co-oximetry, chocolate-brown blood, and a saturation gap, here acquired from oxidizing drugs (dapsone, topical benzocaine/local anesthetics) that convert hemoglobin iron from ferrous (Fe2+) to ferric (Fe3+), which cannot bind oxygen. Carbon monoxide poisoning elevates carboxyhemoglobin (normal here) and produces cherry-red, not brown, blood. PE and congenital cyanotic heart disease are excluded by clear lungs/normal PaO2 and absence of cardiac findings (C, D). Sulfhemoglobinemia is a separate oxidized-hemoglobin entity but is not detected by standard co-oximetry as methemoglobin and is not reversed by methylene blue."
+     "explanation": "Methemoglobinemia is confirmed by an elevated methemoglobin level on co-oximetry, chocolate-brown blood, and a saturation gap, here acquired from oxidizing drugs (dapsone, topical benzocaine/local anesthetics) that convert hemoglobin iron from ferrous (Fe2+) to ferric (Fe3+), which cannot bind oxygen. Carbon monoxide poisoning elevates carboxyhemoglobin (normal here) and produces cherry-red, not brown, blood. PE and congenital cyanotic heart disease are excluded by clear lungs/normal PaO2 and absence of cardiac findings. Sulfhemoglobinemia is a separate oxidized-hemoglobin entity but is not detected by standard co-oximetry as methemoglobin and is not reversed by methylene blue."
     },
     {
      "type": "question",
@@ -8829,7 +8829,7 @@
       "Lactose intolerance"
      ],
      "answer": 1,
-     "explanation": "G6PD deficiency is critical to consider: methylene blue relies on NADPH generated by G6PD to be reduced to its active form, so in G6PD deficiency it is often ineffective AND can itself act as an oxidant precipitating hemolysis. In such patients, alternatives such as ascorbic acid, exchange transfusion, or supportive care are used. Hypertension, gout, migraine, and lactose intolerance (A, C, D, E) do not alter methemoglobinemia management. This is also why dapsone (an oxidant cleared in part via pathways affected by G6PD status) is a classic precipitant and why screening for G6PD deficiency matters."
+     "explanation": "G6PD deficiency is critical to consider: methylene blue relies on NADPH generated by G6PD to be reduced to its active form, so in G6PD deficiency it is often ineffective AND can itself act as an oxidant precipitating hemolysis. In such patients, alternatives such as ascorbic acid, exchange transfusion, or supportive care are used. Hypertension, gout, migraine, and lactose intolerance do not alter methemoglobinemia management. This is also why dapsone (an oxidant cleared in part via pathways affected by G6PD status) is a classic precipitant and why screening for G6PD deficiency matters."
     },
     {
      "type": "question",

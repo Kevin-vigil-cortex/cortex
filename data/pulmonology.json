@@ -5037,12 +5037,12 @@
      "question": "Which bundle element most directly reduces the risk of future ventilator-associated pneumonia?",
      "options": [
       "Keeping the patient flat (supine) at all times",
-      "Elevating the head of bed 30-45 degrees, daily sedation interruption with spontaneous breathing trials, and oral care with chlorhexidine",
+      "Elevating the head of bed 30-45 degrees, daily sedation interruption with spontaneous breathing trials, and daily oral care with toothbrushing",
       "Routine prophylactic systemic antibiotics for all ventilated patients",
       "Changing the ventilator circuit every 24 hours regardless of soiling"
      ],
      "answer": 1,
-     "explanation": "Evidence-based VAP prevention bundles emphasize semi-recumbent positioning (head of bed elevated 30-45 degrees) to reduce aspiration, daily sedation interruption paired with spontaneous breathing trials to shorten ventilation time, oral care/decontamination, and minimizing ventilator days. Keeping the patient supine increases aspiration risk and is the opposite of best practice. Routine prophylactic systemic antibiotics do not prevent VAP and drive resistance, so they are not recommended. Frequent scheduled ventilator-circuit changes do not reduce VAP and may increase it; circuits should be changed only when visibly soiled or malfunctioning. The combination of positioning, sedation/ventilation minimization, and oral care is the cornerstone of prevention.",
+     "explanation": "Evidence-based VAP prevention bundles emphasize semi-recumbent positioning (head of bed elevated 30-45 degrees) to reduce aspiration, daily sedation interruption paired with spontaneous breathing trials to shorten ventilation time, daily oral care with toothbrushing, and minimizing ventilator days. Chlorhexidine mouth care is no longer recommended, because its benefit is unclear and some studies suggest harm. Keeping the patient supine increases aspiration risk and is the opposite of best practice. Routine prophylactic systemic antibiotics do not prevent VAP and drive resistance, so they are not recommended. Frequent scheduled ventilator-circuit changes do not reduce VAP and may increase it; circuits should be changed only when visibly soiled or malfunctioning. The combination of positioning, sedation/ventilation minimization, and oral care is the cornerstone of prevention.",
      "isCorrect": false
     }
    ],
@@ -5051,7 +5051,7 @@
     "VAP is pneumonia >48 hours after intubation: new/progressive infiltrate plus fever, abnormal WBC, purulent secretions, and worsening oxygenation.",
     "Obtain a lower-respiratory specimen for culture before/at antibiotic initiation to enable later de-escalation.",
     "With MDR risk factors, cover Pseudomonas plus MRSA empirically, then narrow based on susceptibilities.",
-    "Prevention bundle: head-of-bed elevation, daily sedation interruption with SBTs, oral care, and minimizing ventilator days."
+    "Prevention bundle: head-of-bed elevation, daily sedation interruption with SBTs, oral care with toothbrushing (without chlorhexidine), and minimizing ventilator days."
    ],
    "id": "pm-057"
   },

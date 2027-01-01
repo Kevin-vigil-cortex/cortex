@@ -781,7 +781,7 @@
     "Painless gross hematuria in an older adult, especially a smoker, is bladder cancer until proven otherwise and requires CT urography PLUS cystoscopy.",
     "Smoking is the leading modifiable risk factor; occupational aromatic amines (aniline dyes, rubber, leather) are classic exposures.",
     "TURBT is both diagnostic and therapeutic and must sample muscularis propria to determine muscle invasion - the key staging branch point.",
-    "Non-muscle-invasive high-grade tumors are treated with intravesical BCG; muscle-invasive disease warrants neoadjuvant chemotherapy and radical cystectomy."
+    "Non-muscle-invasive high-grade tumors are treated with intravesical BCG; muscle-invasive disease warrants perioperative systemic therapy and radical cystectomy."
    ],
    "id": "ur-009"
   },
@@ -6268,20 +6268,20 @@
     {
      "type": "question",
      "label": "DIAGNOSIS",
-     "question": "The aldosterone-to-renin ratio is markedly elevated. What is the appropriate next step before deciding on treatment?",
+     "question": "The aldosterone-to-renin ratio is markedly elevated, her renin is suppressed, and her potassium stayed low off the thiazide. She is interested in surgery. What is the appropriate next step?",
      "options": [
       "Proceed directly to adrenalectomy",
-      "Perform a confirmatory test (e.g., saline infusion or oral salt-loading) to demonstrate non-suppressible aldosterone",
+      "Accept the diagnosis and move on to adrenal CT and subtype testing; a suppression test can be skipped",
       "Start spironolactone immediately and stop the workup",
       "Order a PET scan of the whole body"
      ],
      "answer": 1,
-     "explanation": "A positive ARR is a screening result and should be confirmed with a test demonstrating that aldosterone fails to suppress with sodium loading (saline infusion test or oral salt-loading with 24-hour urinary aldosterone), establishing autonomous aldosterone secretion. Proceeding directly to adrenalectomy is premature without confirmation and without adrenal vein sampling to lateralize the source. Starting spironolactone and stopping the workup forgoes the chance to identify a surgically curable unilateral adenoma and interferes with subsequent testing. A whole-body PET scan is not part of the standard aldosteronism algorithm. Biochemical confirmation is the correct next step."
+     "explanation": "Spontaneous hypokalemia with suppressed renin and clearly elevated aldosterone makes primary aldosteronism very likely. The 2025 Endocrine Society guideline lets clinicians skip the aldosterone suppression test (saline infusion or oral salt loading) in this situation and go on to adrenal CT and, for surgical candidates, adrenal vein sampling. The suppression test is still useful when the picture is less clear. Proceeding directly to adrenalectomy is premature without locating the source. Starting spironolactone and stopping the workup forgoes the chance to find a surgically curable unilateral adenoma and interferes with later testing. A whole-body PET scan is not part of the standard aldosteronism algorithm."
     },
     {
      "type": "question",
      "label": "MANAGEMENT",
-     "question": "After confirmation, CT shows a 1.4 cm left adrenal nodule. The patient is 48 and would consider surgery. What is the next step to guide treatment?",
+     "question": "CT shows a 1.4 cm left adrenal nodule. The patient is 48 and would consider surgery. What is the next step to guide treatment?",
      "options": [
       "Adrenal vein sampling to determine whether aldosterone excess is unilateral or bilateral",
       "Bilateral adrenalectomy",
@@ -6308,7 +6308,7 @@
    "diagnosis": "Primary hyperaldosteronism (Conn syndrome)",
    "pearls": [
     "Screen for primary aldosteronism in resistant hypertension with hypokalemia using the aldosterone-to-renin ratio (high aldosterone, suppressed renin).",
-    "Confirm a positive ARR with a sodium-loading/saline suppression test before treatment decisions.",
+    "Confirm a positive ARR with a sodium-loading or saline suppression test when the picture is unclear; it can be skipped with spontaneous hypokalemia, suppressed renin, and clearly elevated aldosterone.",
     "Adrenal vein sampling lateralizes unilateral (surgical) vs bilateral (medical) disease and outperforms CT alone.",
     "Unilateral adenoma is cured by adrenalectomy; bilateral hyperplasia is treated with spironolactone or eplerenone."
    ],
@@ -6816,12 +6816,12 @@
      "question": "TURBT confirms muscle-invasive (T2) high-grade urothelial carcinoma with no distant metastases. What is the standard definitive treatment?",
      "options": [
       "Intravesical BCG alone",
-      "Neoadjuvant cisplatin-based chemotherapy followed by radical cystectomy (or bladder-preserving chemoradiation in selected patients)",
+      "Perioperative systemic therapy (such as enfortumab vedotin with pembrolizumab) with radical cystectomy, or bladder-preserving chemoradiation in selected patients",
       "Active surveillance",
       "Topical chemotherapy instillation only"
      ],
      "answer": 1,
-     "explanation": "Muscle-invasive bladder cancer (≥T2) without metastases is treated with neoadjuvant cisplatin-based chemotherapy followed by radical cystectomy with urinary diversion, which improves survival; selected patients may pursue bladder-preserving trimodal therapy (maximal TURBT plus chemoradiation). Intravesical BCG is for non-muscle-invasive (high-risk Ta/T1/CIS) disease and is inadequate for muscle invasion. Active surveillance is not appropriate for invasive high-grade cancer. Topical/intravesical chemotherapy does not penetrate or treat muscle-invasive disease. Note that cisplatin eligibility depends on adequate renal function, underscoring why the obstruction was first relieved. Neoadjuvant chemotherapy with radical cystectomy is the standard."
+     "explanation": "Muscle-invasive bladder cancer (≥T2) without metastases is treated with systemic therapy before and after radical cystectomy with urinary diversion. In 2026 the FDA extended perioperative enfortumab vedotin plus pembrolizumab to all patients with muscle-invasive disease after it improved event-free and overall survival over neoadjuvant gemcitabine-cisplatin. Cisplatin-based chemotherapy, now often with durvalumab, remains an alternative; selected patients may pursue bladder-preserving trimodal therapy (maximal TURBT plus chemoradiation). Intravesical BCG is for non-muscle-invasive (high-risk Ta/T1/CIS) disease and is inadequate for muscle invasion. Active surveillance is not appropriate for invasive high-grade cancer. Topical/intravesical chemotherapy does not penetrate or treat muscle-invasive disease. Cisplatin needs adequate renal function, another reason the obstruction was relieved first. Perioperative systemic therapy with radical cystectomy is the standard."
     }
    ],
    "diagnosis": "Muscle-invasive bladder cancer with obstructive hydronephrosis",
@@ -6829,7 +6829,7 @@
     "Painless gross hematuria with clots in an older smoker requires cystoscopy, CT urography, and urine cytology.",
     "A tumor at the trigone can obstruct a ureteral orifice, causing hydronephrosis and postrenal acute kidney injury.",
     "TURBT establishes diagnosis and muscle-invasion status; relieve obstruction with a stent or nephrostomy to recover renal function.",
-    "Muscle-invasive disease is treated with neoadjuvant cisplatin-based chemotherapy plus radical cystectomy (or chemoradiation in select cases)."
+    "Muscle-invasive disease is treated with perioperative systemic therapy (enfortumab vedotin plus pembrolizumab, or cisplatin-based chemotherapy) and radical cystectomy, or chemoradiation in select cases."
    ],
    "id": "ur-080"
   },

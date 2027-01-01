@@ -1433,13 +1433,13 @@
      "label": "COMPLICATION",
      "question": "While awaiting the operating room, which physiologic complication must you anticipate and monitor for, given the level and severity of his injury?",
      "options": [
-      "Neurogenic shock with hypotension and bradycardia",
+      "Acute urinary retention from a neurogenic bladder",
       "Hypertensive emergency from cord injury",
       "Immediate hyperkalemic cardiac arrest from a single dose of any medication",
       "Acute pancreatitis"
      ],
      "answer": 0,
-     "explanation": "Significant spinal cord injury, particularly at higher thoracic levels but possible with severe injuries, can produce neurogenic shock from loss of sympathetic tone, characterized by hypotension with paradoxical bradycardia, which requires vigilant monitoring and supportive management (fluids and vasopressors as needed). A hypertensive emergency (autonomic dysreflexia) is a chronic phenomenon seen later in patients with injuries at or above T6, not an acute concern in this immediate phase. Hyperkalemic arrest is a specific risk with succinylcholine in the subacute/chronic phase of denervation, not an immediate single-dose certainty now. Acute pancreatitis is unrelated to this spinal injury."
+     "explanation": "An L1 burst fracture with conus compression threatens the sacral segments that empty the bladder, and he has already had trouble starting urination since the fall. Check a post-void residual or bladder scan, place a catheter if he is retaining, and follow perianal sensation and rectal tone, because an overdistended bladder can be injured without much pain. Neurogenic shock (hypotension with bradycardia) comes from loss of sympathetic tone in cervical and upper thoracic cord injuries, typically at or above T6, so hypotension in this patient should prompt a search for bleeding first. A hypertensive emergency (autonomic dysreflexia) is a later problem in injuries at or above T6. Hyperkalemic arrest is a risk with succinylcholine once denervation has developed, not from a single dose of any medication now. Acute pancreatitis is unrelated to this spinal injury."
     }
    ],
    "diagnosis": "L1 thoracolumbar burst fracture with retropulsion and incomplete neurologic deficit",
@@ -1447,7 +1447,7 @@
     "Axial-load (fall onto feet/back) injuries cause burst fractures from anterior and middle column failure with canal retropulsion; get CT for bone and MRI for cord/ligaments.",
     "Burst fractures are distinguished from simple wedge compression fractures by middle-column failure, retropulsion, and widened interpediculate distance.",
     "TLICS integrates injury morphology, posterior ligamentous complex integrity, and neurologic status; high scores (deficit plus PLC disruption) favor surgery.",
-    "Unstable burst fractures with neurologic deficit and cord compression warrant surgical decompression and stabilization; watch for neurogenic shock (hypotension with bradycardia)."
+    "Unstable burst fractures with neurologic deficit and cord compression warrant surgical decompression and stabilization; watch for urinary retention from conus or cauda equina injury. Neurogenic shock belongs to cervical and upper thoracic injuries."
    ],
    "id": "orth-017"
   },
@@ -3085,7 +3085,7 @@
       "Probenecid during the acute attack"
      ],
      "answer": 0,
-     "explanation": "Acute gout flares are treated with anti-inflammatory therapy: an NSAID such as indomethacin, colchicine, or corticosteroids (oral, intra-articular, or systemic), chosen based on comorbidities. Allopurinol should not be started during an acute flare, as lowering urate acutely can prolong the attack; urate-lowering therapy is begun later (often with prophylaxis) once the flare settles, and it is continued without interruption if the patient is already on it. IV vancomycin is for septic arthritis, which was excluded by the negative Gram stain and crystal findings. Probenecid is a uricosuric urate-lowering agent and, like allopurinol, is not used to treat the acute attack. Given his hypertension/renal function, steroids or colchicine are reasonable choices."
+     "explanation": "Acute gout flares are treated with anti-inflammatory therapy: an NSAID such as indomethacin, colchicine, or corticosteroids (oral, intra-articular, or systemic), chosen based on comorbidities. Allopurinol does not treat the acute attack; urate-lowering therapy is begun with anti-inflammatory cover, either once the flare settles or, as the ACR also supports, during it, and it is continued without interruption if the patient is already on it. IV vancomycin is for septic arthritis, which was excluded by the negative Gram stain and crystal findings. Probenecid is a uricosuric urate-lowering agent and, like allopurinol, is not used to treat the acute attack. Given his hypertension/renal function, steroids or colchicine are reasonable choices."
     },
     {
      "type": "question",
@@ -3106,7 +3106,7 @@
     "Always aspirate an acute hot monoarticular joint to exclude septic arthritis before attributing it to crystals.",
     "Gout crystals are needle-shaped and negatively birefringent (yellow when parallel); pseudogout crystals are rhomboid and positively birefringent.",
     "Serum uric acid is often normal during a flare and cannot confirm or exclude gout acutely.",
-    "Treat acute flares with NSAIDs, colchicine, or steroids; never start (but do not stop) urate-lowering therapy during a flare."
+    "Treat acute flares with NSAIDs, colchicine, or steroids; do not stop urate-lowering therapy during a flare, and only start it with anti-inflammatory cover."
    ],
    "id": "orth-037"
   },
@@ -6216,7 +6216,7 @@
     {
      "type": "question",
      "label": "NEXT STEP",
-     "question": "His pain worsens, the compartment becomes rock-hard, and passive toe extension is exquisitely painful. Measured anterior compartment pressure is 45 mmHg with a diastolic BP of 90 (delta pressure 45). What is the most appropriate next step?",
+     "question": "His pain worsens, the compartment becomes rock-hard, and passive toe extension is exquisitely painful. Measured anterior compartment pressure is 65 mmHg with a diastolic BP of 90 (delta pressure 25). What is the most appropriate next step?",
      "options": [
       "Elevate the leg above the heart and observe",
       "Apply a circumferential compressive dressing",
@@ -6224,7 +6224,7 @@
       "Start therapeutic anticoagulation"
      ],
      "answer": 2,
-     "explanation": "Wait—reassess the numbers: a delta pressure (diastolic minus compartment) at or below 30 mmHg, or unequivocal clinical compartment syndrome, mandates emergent fasciotomy. Here the clinical picture (rock-hard compartment, severe passive-stretch pain) is diagnostic regardless of the exact delta, and limb viability depends on prompt decompression. Elevating the leg lowers the perfusion gradient and worsens ischemia—the limb should be kept at heart level, not raised, and certainly not just observed. A compressive dressing further raises compartment pressure and is contraindicated. Anticoagulation treats DVT, not compartment syndrome, and adds bleeding risk. Emergent fasciotomy is the answer."
+     "explanation": "A delta pressure (diastolic minus compartment) at or below 30 mmHg, or unequivocal clinical compartment syndrome, mandates emergent fasciotomy. Here the delta pressure is 25 mmHg and the clinical picture (rock-hard compartment, severe passive-stretch pain) agrees, and limb viability depends on prompt decompression. Elevating the leg lowers the perfusion gradient and worsens ischemia—the limb should be kept at heart level, not raised, and certainly not just observed. A compressive dressing further raises compartment pressure and is contraindicated. Anticoagulation treats DVT, not compartment syndrome, and adds bleeding risk. Emergent fasciotomy is the answer."
     },
     {
      "type": "question",

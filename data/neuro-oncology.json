@@ -1875,7 +1875,7 @@
     "A focal seizure with an epigastric/olfactory aura in an adult should prompt brain imaging to exclude a structural lesion.",
     "A cortically based, calcified frontal lobe mass in a young-to-middle-aged adult is classic for oligodendroglioma.",
     "Oligodendroglioma requires BOTH IDH mutation and 1p/19q codeletion—this molecular pair defines the tumor and predicts strong chemoradiation sensitivity.",
-    "Maximal safe resection improves seizure control and survival and supplies tissue for essential molecular classification."
+    "Maximal safe resection improves seizure control and survival and supplies tissue for essential molecular classification. Vorasidenib is an option after surgery for grade 2 IDH-mutant tumors."
    ],
    "id": "no-021"
   },
@@ -1940,7 +1940,7 @@
       "Chemotherapy alone with temozolomide, avoiding surgery entirely"
      ],
      "answer": 1,
-     "explanation": "Modern evidence favors early maximal safe resection in low-grade glioma: greater extent of resection is associated with longer progression-free and overall survival and delays malignant transformation, while also providing definitive tissue. Pure indefinite observation and a fixed 10-year delay are outdated 'wait-and-watch' strategies now reserved at most for small, asymptomatic, surgically inaccessible lesions with close surveillance. Whole-brain radiotherapy is excessively toxic and not first-line for a focal low-grade glioma. Temozolomide alone without surgery forgoes the survival benefit of resection and is not the standard initial approach for an accessible tumor."
+     "explanation": "Modern evidence favors early maximal safe resection in low-grade glioma: greater extent of resection is associated with longer progression-free and overall survival and delays malignant transformation, while also providing definitive tissue. Pure indefinite observation and a fixed 10-year delay are outdated 'wait-and-watch' strategies now reserved at most for small, asymptomatic, surgically inaccessible lesions with close surveillance. Whole-brain radiotherapy is excessively toxic and not first-line for a focal low-grade glioma. Temozolomide alone without surgery forgoes the survival benefit of resection and is not the standard initial approach for an accessible tumor. Vorasidenib, an IDH1/2 inhibitor, has been FDA-approved since August 2024 for grade 2 IDH-mutant astrocytoma or oligodendroglioma after surgery (age 12 and older) and can delay radiation and chemotherapy."
     },
     {
      "type": "question",
@@ -2380,7 +2380,7 @@
       "Observation off all therapy"
      ],
      "answer": 1,
-     "explanation": "Standard practice in AIDS with positive Toxoplasma serology and compatible multiple ring-enhancing lesions is empiric anti-toxoplasmosis therapy (pyrimethamine, sulfadiazine, leucovorin) with clinical and radiographic reassessment at about two weeks; clear improvement supports toxoplasmosis, whereas failure to respond prompts biopsy to evaluate for lymphoma. Immediate biopsy is reserved for atypical cases, negative serology, single lesions with lymphoma features, or treatment failure. Empiric high-dose methotrexate or whole-brain radiation without confirming lymphoma is inappropriate. Observation off therapy risks rapid deterioration from untreated toxoplasmosis. Restarting ART is also essential."
+     "explanation": "Standard practice in AIDS with positive Toxoplasma serology and compatible multiple ring-enhancing lesions is empiric anti-toxoplasmosis therapy (pyrimethamine, sulfadiazine, leucovorin) with clinical and radiographic reassessment at about two weeks; clear improvement supports toxoplasmosis, whereas failure to respond prompts biopsy to evaluate for lymphoma. Immediate biopsy is reserved for atypical cases, negative serology, single lesions with lymphoma features, or treatment failure. Empiric high-dose methotrexate or whole-brain radiation without confirming lymphoma is inappropriate. Observation off therapy risks rapid deterioration from untreated toxoplasmosis. Restarting ART is also essential. Trimethoprim-sulfamethoxazole is also a recommended regimen, used when pyrimethamine is unavailable or delayed."
     },
     {
      "type": "result",
@@ -2627,7 +2627,7 @@
       "Visual evoked potentials alone"
      ],
      "answer": 1,
-     "explanation": "MRI of the brain with dedicated pituitary/sellar imaging and contrast is the best test to evaluate a chiasmal compressive lesion, defining a sellar mass such as a pituitary macroadenoma and its relationship to the chiasm and cavernous sinuses. Orbital CT targets the orbits and poorly characterizes the sella and parasellar soft tissue. Carotid duplex (B/C) evaluates extracranial carotid stenosis, irrelevant here. Lumbar puncture does not localize or characterize a compressive sellar mass and could be hazardous with a mass. Visual evoked potentials assess conduction but do not reveal the structural cause; formal perimetry plus MRI are the priorities."
+     "explanation": "MRI of the brain with dedicated pituitary/sellar imaging and contrast is the best test to evaluate a chiasmal compressive lesion, defining a sellar mass such as a pituitary macroadenoma and its relationship to the chiasm and cavernous sinuses. Orbital CT targets the orbits and poorly characterizes the sella and parasellar soft tissue. Carotid duplex evaluates extracranial carotid stenosis, irrelevant here. Lumbar puncture does not localize or characterize a compressive sellar mass and could be hazardous with a mass. Visual evoked potentials assess conduction but do not reveal the structural cause; formal perimetry plus MRI are the priorities."
     },
     {
      "type": "result",
@@ -2646,7 +2646,7 @@
       "This confirms Cushing disease"
      ],
      "answer": 1,
-     "explanation": "A large sellar mass with only a mildly elevated prolactin indicates the 'stalk effect': the tumor disrupts the pituitary stalk, reducing dopaminergic inhibition and modestly raising prolactin—consistent with a non-functioning macroadenoma rather than a true prolactinoma (which usually produces markedly higher prolactin, often >200 ng/mL with a macroadenoma). Thus a dopamine agonist as definitive therapy is not appropriate here. The prolactin is mildly elevated, not normal, and a tumor is clearly present. It does not indicate a GH-secreting tumor (D; IGF-1 normal, no acromegaly) or Cushing disease. The low free T4 and low-normal cortisol also suggest hypopituitarism from compression."
+     "explanation": "A large sellar mass with only a mildly elevated prolactin indicates the 'stalk effect': the tumor disrupts the pituitary stalk, reducing dopaminergic inhibition and modestly raising prolactin—consistent with a non-functioning macroadenoma rather than a true prolactinoma (which usually produces markedly higher prolactin, often >200 ng/mL with a macroadenoma). Thus a dopamine agonist as definitive therapy is not appropriate here. The prolactin is mildly elevated, not normal, and a tumor is clearly present. It does not indicate a GH-secreting tumor (IGF-1 normal, no acromegaly) or Cushing disease. The low free T4 and low-normal cortisol also suggest hypopituitarism from compression."
     },
     {
      "type": "question",
@@ -3413,7 +3413,7 @@
       "Start a tyrosine kinase inhibitor for the brain lesions"
      ],
      "answer": 0,
-     "explanation": "Small, asymptomatic CNS hemangioblastomas in VHL are managed with serial imaging surveillance, intervening (microsurgical resection or stereotactic radiosurgery) only when lesions enlarge, become symptomatic, or develop associated cysts, because patients harbor multiple lesions over a lifetime and prophylactic removal of all of them carries unacceptable cumulative morbidity. Resecting everything immediately is excessive and harmful. Whole-CNS radiation is inappropriate for benign, multifocal lesions. Systemic TKIs such as belzutifan (an HIF-2alpha inhibitor) are emerging for VHL-associated tumors, but a TKI is not standard for small asymptomatic brain hemangioblastomas. Surveillance with selective treatment is the standard.",
+     "explanation": "Small, asymptomatic CNS hemangioblastomas in VHL are managed with serial imaging surveillance, intervening (microsurgical resection or stereotactic radiosurgery) only when lesions enlarge, become symptomatic, or develop associated cysts, because patients harbor multiple lesions over a lifetime and prophylactic removal of all of them carries unacceptable cumulative morbidity. Resecting everything immediately is excessive and harmful. Whole-CNS radiation is inappropriate for benign, multifocal lesions. Tyrosine kinase inhibitors are not standard for small asymptomatic brain hemangioblastomas. Belzutifan, an HIF-2alpha inhibitor rather than a tyrosine kinase inhibitor, has been FDA-approved since 2021 for VHL-associated CNS hemangioblastomas that need treatment but not immediate surgery. Surveillance with selective treatment is the standard.",
      "feedback": ""
     }
    ],
@@ -4016,7 +4016,7 @@
       "Observation with serial imaging"
      ],
      "answer": 1,
-     "explanation": "Because DIPG diffusely infiltrates the pons and encases vital structures, it is unresectable; focal radiation therapy is the standard treatment and provides temporary symptom relief and disease control but is not curative. Gross total resection is impossible without devastating brainstem injury and is not attempted. No chemotherapy regimen has demonstrated cure or durable benefit, though clinical trials are encouraged. Observation is inappropriate for a rapidly progressive grade 4 tumor with neurologic decline. Median survival remains under one year despite radiation, so early integration of palliative care and honest prognostic counseling with the family is essential."
+     "explanation": "Because DIPG diffusely infiltrates the pons and encases vital structures, it is unresectable; focal radiation therapy is the standard treatment and provides temporary symptom relief and disease control but is not curative. Gross total resection is impossible without devastating brainstem injury and is not attempted. No chemotherapy regimen has demonstrated cure or durable benefit, though clinical trials are encouraged. Observation is inappropriate for a rapidly progressive grade 4 tumor with neurologic decline. Median survival remains under one year despite radiation, so early integration of palliative care and honest prognostic counseling with the family is essential. If an H3 K27M-mutant tumor progresses after earlier therapy, dordaviprone is an option from age 1 year (FDA accelerated approval, August 2025); it is not curative."
     },
     {
      "type": "question",
@@ -4036,7 +4036,7 @@
    "pearls": [
     "Multiple cranial neuropathies with long-tract signs and ataxia localize to the pons.",
     "A diffusely infiltrative pontine mass engulfing the basilar artery in a child is classic DIPG (diffuse midline glioma, H3 K27M-mutant, WHO grade 4).",
-    "DIPG is unresectable; focal radiation is palliative standard of care with median survival under one year.",
+    "DIPG is unresectable; focal radiation is palliative standard of care with median survival under one year. Dordaviprone is an option for H3 K27M-mutant tumors that progress.",
     "Contrast this with pilocytic astrocytoma — well-circumscribed, cystic, enhancing, and curable by resection."
    ],
    "id": "no-045"
@@ -4509,7 +4509,7 @@
       "A single large café-au-lait macule with irregular borders"
      ],
      "answer": 1,
-     "explanation": "The NIH/revised diagnostic criteria for neurofibromatosis type 1 require two or more features; this boy meets several: ≥6 café-au-lait macules >5 mm (prepubertal cutoff), axillary and inguinal freckling (Crowe sign), cutaneous neurofibromas, and Lisch nodules (iris hamartomas). This combination is highly specific. Soft bumps and freckling alone (choice 1) are suggestive but incomplete without the macule count. Learning difficulties and family history (choice 3) support but do not by themselves establish NF1. A single large macule with irregular 'coast of Maine' borders (choice 4) suggests McCune-Albright/fibrous dysplasia, not NF1, whose macules have smooth 'coast of California' borders."
+     "explanation": "The NIH/revised diagnostic criteria for neurofibromatosis type 1 require two or more features; this boy meets several: ≥6 café-au-lait macules >5 mm (prepubertal cutoff), axillary and inguinal freckling (Crowe sign), cutaneous neurofibromas, and Lisch nodules (iris hamartomas). This combination is highly specific. Soft bumps and freckling alone are suggestive but incomplete without the macule count. Learning difficulties and family history support but do not by themselves establish NF1. A single large macule with irregular 'coast of Maine' borders suggests McCune-Albright/fibrous dysplasia, not NF1, whose macules have smooth 'coast of California' borders."
     },
     {
      "type": "question",
@@ -4522,7 +4522,7 @@
       "Retinal astrocytic hamartomas"
      ],
      "answer": 2,
-     "explanation": "The pigmented, dome-shaped lesions on the iris are Lisch nodules, melanocytic hamartomas characteristic of NF1 that increase in frequency with age and are best seen on slit-lamp examination. Kayser-Fleischer rings (choice 0) are copper deposits at the corneal limbus seen in Wilson disease. Brushfield spots (choice 1) are speckled iris findings associated with Down syndrome. Retinal astrocytic hamartomas (choice 3) are associated with tuberous sclerosis, not NF1, and are found on the retina rather than the iris."
+     "explanation": "The pigmented, dome-shaped lesions on the iris are Lisch nodules, melanocytic hamartomas characteristic of NF1 that increase in frequency with age and are best seen on slit-lamp examination. Kayser-Fleischer rings are copper deposits at the corneal limbus seen in Wilson disease. Brushfield spots are speckled iris findings associated with Down syndrome. Retinal astrocytic hamartomas are associated with tuberous sclerosis, not NF1, and are found on the retina rather than the iris."
     },
     {
      "type": "question",
@@ -4535,7 +4535,7 @@
       "Annual renal ultrasound for angiomyolipoma"
      ],
      "answer": 1,
-     "explanation": "Children with NF1 require annual ophthalmologic examinations during early childhood because optic pathway gliomas, the most common CNS tumor in NF1, typically present before age 6–8 and may be asymptomatic initially. Detecting subtle visual acuity or field loss prompts MRI and management. Pheochromocytoma (choice 0) does occur in NF1 but is rare in childhood and screened by blood pressure plus symptom-directed testing, not routine ultrasound. Cardiac rhabdomyoma (choice 2) and renal angiomyolipoma (choice 3) are features of tuberous sclerosis, not NF1."
+     "explanation": "Children with NF1 require annual ophthalmologic examinations during early childhood because optic pathway gliomas, the most common CNS tumor in NF1, typically present before age 6–8 and may be asymptomatic initially. Detecting subtle visual acuity or field loss prompts MRI and management. Pheochromocytoma does occur in NF1 but is rare in childhood and screened by blood pressure plus symptom-directed testing, not routine ultrasound. Cardiac rhabdomyoma and renal angiomyolipoma are features of tuberous sclerosis, not NF1."
     },
     {
      "type": "result",
@@ -4553,7 +4553,7 @@
       "Begin high-dose corticosteroids indefinitely"
      ],
      "answer": 2,
-     "explanation": "NF1-associated optic pathway gliomas are typically low-grade (pilocytic) and often indolent; many remain stable or even regress. The standard approach is observation with serial MRI and formal ophthalmologic assessment, reserving chemotherapy (carboplatin/vincristine or a MEK inhibitor such as selumetinib) for documented radiographic or visual progression. Immediate resection (choice 0) would sacrifice vision and is not indicated for a stable monocular tumor. Radiation (choice 1) is avoided in young NF1 patients due to risks of moyamoya, secondary malignancy, and cognitive injury. Indefinite corticosteroids (choice 3) are not disease-directed therapy."
+     "explanation": "NF1-associated optic pathway gliomas are typically low-grade (pilocytic) and often indolent; many remain stable or even regress. The standard approach is observation with serial MRI and formal ophthalmologic assessment, reserving chemotherapy (carboplatin/vincristine or a MEK inhibitor such as selumetinib) for documented radiographic or visual progression. Immediate resection would sacrifice vision and is not indicated for a stable monocular tumor. Radiation is avoided in young NF1 patients due to risks of moyamoya, secondary malignancy, and cognitive injury. Indefinite corticosteroids are not disease-directed therapy."
     }
    ],
    "diagnosis": "Neurofibromatosis type 1 with associated optic pathway glioma",
@@ -4592,7 +4592,7 @@
       "Adrenal insufficiency"
      ],
      "answer": 1,
-     "explanation": "Diencephalic syndrome is a classic presentation of hypothalamic/optic-chiasmatic tumors in young children: severe emaciation despite normal or increased caloric intake, a paradoxically alert and euphoric demeanor, and often preserved linear growth. It results from hypothalamic dysfunction affecting energy homeostasis. General cancer cachexia (choice 0) usually accompanies anorexia and an ill-appearing child, not euphoria. Anorexia nervosa (choice 2) is implausible at age 5 and involves reduced intake and distorted body image. Adrenal insufficiency (choice 3) causes weakness, hypotension, hyperpigmentation, and salt craving rather than euphoria with preserved appetite."
+     "explanation": "Diencephalic syndrome is a classic presentation of hypothalamic/optic-chiasmatic tumors in young children: severe emaciation despite normal or increased caloric intake, a paradoxically alert and euphoric demeanor, and often preserved linear growth. It results from hypothalamic dysfunction affecting energy homeostasis. General cancer cachexia usually accompanies anorexia and an ill-appearing child, not euphoria. Anorexia nervosa is implausible at age 5 and involves reduced intake and distorted body image. Adrenal insufficiency causes weakness, hypotension, hyperpigmentation, and salt craving rather than euphoria with preserved appetite."
     },
     {
      "type": "question",
@@ -4605,7 +4605,7 @@
       "Bilateral lateral geniculate nuclei"
      ],
      "answer": 1,
-     "explanation": "Bitemporal field loss localizes to the optic chiasm, where crossing nasal retinal fibers are compressed; the asymmetric acuity loss and right afferent pupillary defect indicate additional anterior right optic nerve involvement. Combined with diencephalic syndrome, this points to an optic-chiasmatic/hypothalamic glioma, the characteristic location in NF1. Occipital cortex injury (choice 0) produces homonymous hemianopia with macular sparing, not bitemporal loss. A cavernous sinus lesion (choice 2) affects cranial nerves III, IV, V1–V2, and VI, causing ophthalmoplegia rather than chiasmal field loss. Bilateral lateral geniculate lesions (choice 3) are exceedingly rare and would not cause diencephalic syndrome."
+     "explanation": "Bitemporal field loss localizes to the optic chiasm, where crossing nasal retinal fibers are compressed; the asymmetric acuity loss and right afferent pupillary defect indicate additional anterior right optic nerve involvement. Combined with diencephalic syndrome, this points to an optic-chiasmatic/hypothalamic glioma, the characteristic location in NF1. Occipital cortex injury produces homonymous hemianopia with macular sparing, not bitemporal loss. A cavernous sinus lesion affects cranial nerves III, IV, V1–V2, and VI, causing ophthalmoplegia rather than chiasmal field loss. Bilateral lateral geniculate lesions are exceedingly rare and would not cause diencephalic syndrome."
     },
     {
      "type": "result",
@@ -4623,7 +4623,7 @@
       "Observe with repeat MRI in one year given NF1"
      ],
      "answer": 2,
-     "explanation": "This symptomatic, progressive optic-chiasmatic/hypothalamic glioma causing visual loss and diencephalic syndrome requires treatment. In young children, first-line therapy is chemotherapy (classically carboplatin and vincristine, or increasingly a MEK inhibitor such as selumetinib in NF1) to control growth while sparing vision and avoiding radiation toxicity. Radiotherapy (choice 0) is avoided in young NF1 patients due to vasculopathy, secondary tumors, and cognitive injury. Aggressive resection (choice 1) of a chiasmatic-hypothalamic glioma risks devastating endocrine and visual injury and is not standard. Observation (choice 3) is inappropriate given documented symptomatic progression."
+     "explanation": "This symptomatic, progressive optic-chiasmatic/hypothalamic glioma causing visual loss and diencephalic syndrome requires treatment. In young children, first-line therapy is chemotherapy (classically carboplatin and vincristine, or increasingly a MEK inhibitor such as selumetinib in NF1) to control growth while sparing vision and avoiding radiation toxicity. Radiotherapy is avoided in young NF1 patients due to vasculopathy, secondary tumors, and cognitive injury. Aggressive resection of a chiasmatic-hypothalamic glioma risks devastating endocrine and visual injury and is not standard. Observation is inappropriate given documented symptomatic progression."
     },
     {
      "type": "question",
@@ -4636,7 +4636,7 @@
       "Inflammatory bowel disease"
      ],
      "answer": 0,
-     "explanation": "Hypothalamic-chiasmatic tumors and their treatment commonly disrupt the hypothalamic-pituitary axis, producing central precocious puberty, growth hormone deficiency, hypothyroidism, adrenal insufficiency, and occasionally diabetes insipidus; lifelong endocrine surveillance is essential. Restrictive cardiomyopathy (choice 1) is unrelated to this tumor or carboplatin/vincristine/MEK-inhibitor therapy. Primary hyperparathyroidism (choice 2) is not associated with hypothalamic gliomas or NF1. Inflammatory bowel disease (choice 3) has no link to optic pathway/hypothalamic glioma management."
+     "explanation": "Hypothalamic-chiasmatic tumors and their treatment commonly disrupt the hypothalamic-pituitary axis, producing central precocious puberty, growth hormone deficiency, hypothyroidism, adrenal insufficiency, and occasionally diabetes insipidus; lifelong endocrine surveillance is essential. Restrictive cardiomyopathy is unrelated to this tumor or carboplatin/vincristine/MEK-inhibitor therapy. Primary hyperparathyroidism is not associated with hypothalamic gliomas or NF1. Inflammatory bowel disease has no link to optic pathway/hypothalamic glioma management."
     }
    ],
    "diagnosis": "Optic pathway/hypothalamic glioma with diencephalic syndrome in NF1",
@@ -4675,7 +4675,7 @@
       "Foville syndrome — dorsal pons"
      ],
      "answer": 1,
-     "explanation": "The tetrad of vertical (up) gaze palsy, pupillary light-near dissociation, convergence-retraction nystagmus, and eyelid retraction (Collier sign) defines Parinaud syndrome, localizing to the dorsal midbrain (tectal/pretectal region). A mass here, often a pineal-region tumor, compresses the vertical gaze center and pretectal pupillary fibers. Weber syndrome (choice 0) involves the ventral midbrain causing CN III palsy with contralateral hemiparesis. Horner syndrome (choice 2) is miosis, ptosis, and anhidrosis from sympathetic disruption. Foville syndrome (choice 3) is a pontine syndrome with ipsilateral facial palsy and gaze palsy, not vertical gaze loss with light-near dissociation."
+     "explanation": "The tetrad of vertical (up) gaze palsy, pupillary light-near dissociation, convergence-retraction nystagmus, and eyelid retraction (Collier sign) defines Parinaud syndrome, localizing to the dorsal midbrain (tectal/pretectal region). A mass here, often a pineal-region tumor, compresses the vertical gaze center and pretectal pupillary fibers. Weber syndrome involves the ventral midbrain causing CN III palsy with contralateral hemiparesis. Horner syndrome is miosis, ptosis, and anhidrosis from sympathetic disruption. Foville syndrome is a pontine syndrome with ipsilateral facial palsy and gaze palsy, not vertical gaze loss with light-near dissociation."
     },
     {
      "type": "question",
@@ -4688,7 +4688,7 @@
       "Cerebral venous sinus thrombosis"
      ],
      "answer": 1,
-     "explanation": "A pineal/tectal-region mass compresses the cerebral aqueduct of Sylvius, blocking CSF flow from the third to the fourth ventricle and producing noncommunicating (obstructive) hydrocephalus—hence morning headaches, vomiting, papilledema, and the Cushing response (bradycardia/hypertension). Communicating hydrocephalus (choice 0) results from impaired CSF absorption (e.g., after hemorrhage/meningitis) without a focal obstructing mass. Idiopathic intracranial hypertension (choice 2) occurs typically in women with obesity, without a mass or focal midbrain signs. Venous sinus thrombosis (choice 3) raises ICP but would not selectively cause Parinaud syndrome and aqueductal obstruction."
+     "explanation": "A pineal/tectal-region mass compresses the cerebral aqueduct of Sylvius, blocking CSF flow from the third to the fourth ventricle and producing noncommunicating (obstructive) hydrocephalus—hence morning headaches, vomiting, papilledema, and the Cushing response (bradycardia/hypertension). Communicating hydrocephalus results from impaired CSF absorption (e.g., after hemorrhage/meningitis) without a focal obstructing mass. Idiopathic intracranial hypertension occurs typically in women with obesity, without a mass or focal midbrain signs. Venous sinus thrombosis raises ICP but would not selectively cause Parinaud syndrome and aqueductal obstruction."
     },
     {
      "type": "result",
@@ -4706,7 +4706,7 @@
       "Start acetazolamide and observe"
      ],
      "answer": 1,
-     "explanation": "Symptomatic obstructive hydrocephalus from a pineal-region mass is best managed with CSF diversion via endoscopic third ventriculostomy (ETV), which bypasses the aqueductal block and frequently allows simultaneous endoscopic biopsy for tissue diagnosis. Lumbar puncture (choice 0) is contraindicated with obstructive hydrocephalus and a posterior mass because of herniation risk. Mannitol alone with discharge (choice 2) is only a temporizing measure and ignores definitive CSF diversion. Acetazolamide with observation (choice 3) is inadequate for acute obstructive hydrocephalus and risks neurologic deterioration. Tissue diagnosis and tumor-directed therapy follow CSF diversion."
+     "explanation": "Symptomatic obstructive hydrocephalus from a pineal-region mass is best managed with CSF diversion via endoscopic third ventriculostomy (ETV), which bypasses the aqueductal block and frequently allows simultaneous endoscopic biopsy for tissue diagnosis. Lumbar puncture is contraindicated with obstructive hydrocephalus and a posterior mass because of herniation risk. Mannitol alone with discharge is only a temporizing measure and ignores definitive CSF diversion. Acetazolamide with observation is inadequate for acute obstructive hydrocephalus and risks neurologic deterioration. Tissue diagnosis and tumor-directed therapy follow CSF diversion."
     },
     {
      "type": "question",
@@ -4719,7 +4719,7 @@
       "Tectal pilocytic astrocytoma — indolent and rarely metastasizes"
      ],
      "answer": 2,
-     "explanation": "A malignant small round blue cell tumor with rosettes (Homer Wright/Flexner-Wintersteiner) in the pineal region, negative germ cell markers, and leptomeningeal drop metastases is pineoblastoma, a WHO grade 4 embryonal tumor that disseminates through CSF—hence the need for craniospinal staging and craniospinal irradiation plus chemotherapy. Pineocytoma (choice 0) is a well-differentiated, indolent tumor without drop metastases. Germinoma (choice 1) is radiosensitive but usually shows mildly elevated beta-hCG and lacks an embryonal small-round-cell histology with rosettes. Tectal pilocytic astrocytoma (choice 3) is low-grade, indolent, and does not seed the neuraxis."
+     "explanation": "A malignant small round blue cell tumor with rosettes (Homer Wright/Flexner-Wintersteiner) in the pineal region, negative germ cell markers, and leptomeningeal drop metastases is pineoblastoma, a WHO grade 4 embryonal tumor that disseminates through CSF—hence the need for craniospinal staging and craniospinal irradiation plus chemotherapy. Pineocytoma is a well-differentiated, indolent tumor without drop metastases. Germinoma is radiosensitive but usually shows mildly elevated beta-hCG and lacks an embryonal small-round-cell histology with rosettes. Tectal pilocytic astrocytoma is low-grade, indolent, and does not seed the neuraxis."
     },
     {
      "type": "question",
@@ -4732,7 +4732,7 @@
       "Chemotherapy alone with no radiation given the patient's age"
      ],
      "answer": 1,
-     "explanation": "Pineoblastoma readily seeds the neuraxis, so complete staging requires craniospinal MRI and CSF cytology; given confirmed dissemination, therapy combines maximal safe resection, craniospinal irradiation, and multiagent chemotherapy. Local resection alone (choice 0) ignores the high metastatic potential and is not curative. Focal pineal radiation sparing the spine (choice 2) would undertreat documented drop metastases. Chemotherapy alone (choice 3) is insufficient for cure in pineoblastoma; radiation is integral, though strategies are modified to limit toxicity in very young children—this 10-year-old can receive craniospinal irradiation."
+     "explanation": "Pineoblastoma readily seeds the neuraxis, so complete staging requires craniospinal MRI and CSF cytology; given confirmed dissemination, therapy combines maximal safe resection, craniospinal irradiation, and multiagent chemotherapy. Local resection alone ignores the high metastatic potential and is not curative. Focal pineal radiation sparing the spine would undertreat documented drop metastases. Chemotherapy alone is insufficient for cure in pineoblastoma; radiation is integral, though strategies are modified to limit toxicity in very young children—this 10-year-old can receive craniospinal irradiation."
     }
    ],
    "diagnosis": "Pineoblastoma with Parinaud syndrome, obstructive hydrocephalus, and CSF dissemination",
@@ -4771,7 +4771,7 @@
       "Renal tubular acidosis"
      ],
      "answer": 1,
-     "explanation": "Persistent polyuria with consistently dilute, pale urine, intense thirst, and nocturia in an adolescent with new neuro-ophthalmologic signs strongly suggests central diabetes insipidus from a hypothalamic-pituitary lesion impairing ADH secretion. Diabetes mellitus (choice 0) causes osmotic diuresis but urine would contain glucose and the patient would typically have hyperglycemia and weight loss with polyphagia. Primary polydipsia (choice 2) is a diagnosis of exclusion and would not explain the upgaze palsy or growth deceleration. Renal tubular acidosis (choice 3) causes metabolic acidosis and electrolyte disturbances, not isolated dilute polyuria with neurologic signs."
+     "explanation": "Persistent polyuria with consistently dilute, pale urine, intense thirst, and nocturia in an adolescent with new neuro-ophthalmologic signs strongly suggests central diabetes insipidus from a hypothalamic-pituitary lesion impairing ADH secretion. Diabetes mellitus causes osmotic diuresis but urine would contain glucose and the patient would typically have hyperglycemia and weight loss with polyphagia. Primary polydipsia is a diagnosis of exclusion and would not explain the upgaze palsy or growth deceleration. Renal tubular acidosis causes metabolic acidosis and electrolyte disturbances, not isolated dilute polyuria with neurologic signs."
     },
     {
      "type": "question",
@@ -4784,7 +4784,7 @@
       "Frontal lobe and corpus callosum"
      ],
      "answer": 1,
-     "explanation": "Central DI implicates the suprasellar/hypothalamic-pituitary axis, while Parinaud syndrome implicates the pineal/dorsal midbrain. Synchronous lesions in both the suprasellar and pineal regions ('bifocal' midline tumors) are a hallmark of intracranial germ cell tumors, classically germinoma, in adolescents. Cerebellum/fourth ventricle (choice 0) would cause ataxia and fourth-ventricular hydrocephalus, not DI. Temporal lobe/hippocampus (choice 2) would cause seizures or memory problems. Frontal lobe/corpus callosum (choice 3) would cause behavioral or gait changes, not this midline endocrine-plus-tectal picture."
+     "explanation": "Central DI implicates the suprasellar/hypothalamic-pituitary axis, while Parinaud syndrome implicates the pineal/dorsal midbrain. Synchronous lesions in both the suprasellar and pineal regions ('bifocal' midline tumors) are a hallmark of intracranial germ cell tumors, classically germinoma, in adolescents. Cerebellum/fourth ventricle would cause ataxia and fourth-ventricular hydrocephalus, not DI. Temporal lobe/hippocampus would cause seizures or memory problems. Frontal lobe/corpus callosum would cause behavioral or gait changes, not this midline endocrine-plus-tectal picture."
     },
     {
      "type": "result",
@@ -4802,7 +4802,7 @@
       "Pineoblastoma — embryonal tumor without tumor-marker elevation"
      ],
      "answer": 1,
-     "explanation": "A bifocal midline tumor with modestly elevated beta-hCG and normal AFP is characteristic of intracranial germinoma; germinomas may secrete low-level beta-hCG (from syncytiotrophoblastic cells) but not AFP, and they are exquisitely radiosensitive and chemosensitive with excellent cure rates. Markedly elevated AFP (choice 0) defines an NGGCT (yolk sac/embryonal carcinoma component), which behaves more aggressively. Craniopharyngioma (choice 2) is a calcified suprasellar cystic mass without marker elevation and is not bifocal. Pineoblastoma (choice 3) is an embryonal pineal tumor without germ cell marker elevation and would not explain the suprasellar mass with DI."
+     "explanation": "A bifocal midline tumor with modestly elevated beta-hCG and normal AFP is characteristic of intracranial germinoma; germinomas may secrete low-level beta-hCG (from syncytiotrophoblastic cells) but not AFP, and they are exquisitely radiosensitive and chemosensitive with excellent cure rates. Markedly elevated AFP defines an NGGCT (yolk sac/embryonal carcinoma component), which behaves more aggressively. Craniopharyngioma is a calcified suprasellar cystic mass without marker elevation and is not bifocal. Pineoblastoma is an embryonal pineal tumor without germ cell marker elevation and would not explain the suprasellar mass with DI."
     },
     {
      "type": "question",
@@ -4815,7 +4815,7 @@
       "Fluid restriction is the mainstay of managing his polyuria"
      ],
      "answer": 1,
-     "explanation": "Central DI from posterior pituitary/hypothalamic involvement requires desmopressin (DDAVP) replacement and rarely recovers; meanwhile germinoma is managed primarily with radiotherapy—classically craniospinal or whole-ventricular irradiation, frequently combined with chemotherapy to allow dose reduction—achieving high cure rates without the need for upfront resection. Expecting DI to resolve with chemotherapy (choice 0) is incorrect. Gross total resection (choice 2) is not first-line for radiosensitive germinoma. Fluid restriction (choice 3) is dangerous in central DI, risking hypernatremia and dehydration; the problem is ADH deficiency, not water excess."
+     "explanation": "Central DI from posterior pituitary/hypothalamic involvement requires desmopressin (DDAVP) replacement and rarely recovers; meanwhile germinoma is managed primarily with radiotherapy—classically craniospinal or whole-ventricular irradiation, frequently combined with chemotherapy to allow dose reduction—achieving high cure rates without the need for upfront resection. Expecting DI to resolve with chemotherapy is incorrect. Gross total resection is not first-line for radiosensitive germinoma. Fluid restriction is dangerous in central DI, risking hypernatremia and dehydration; the problem is ADH deficiency, not water excess."
     }
    ],
    "diagnosis": "Pineal/suprasellar germinoma presenting with central diabetes insipidus and Parinaud syndrome",
@@ -4854,7 +4854,7 @@
       "CT abdomen/pelvis to search for a primary tumor"
      ],
      "answer": 0,
-     "explanation": "The midline picture (suprasellar endocrine dysfunction with DI and hypopituitarism plus pineal/dorsal-midbrain signs) demands brain MRI with contrast, germ cell tumor markers in serum AND CSF (AFP, beta-hCG), and a complete pituitary hormone evaluation to characterize a likely intracranial germ cell tumor and its endocrine impact. Upfront lumbar puncture (choice 1) is unsafe with possible elevated ICP/obstruction and is not the first step. Water deprivation testing alone (choice 2) ignores the obvious need for imaging in a patient with focal neurologic signs. CT abdomen/pelvis (choice 3) misdirects the workup; this is a primary CNS midline tumor, not a metastasis search."
+     "explanation": "The midline picture (suprasellar endocrine dysfunction with DI and hypopituitarism plus pineal/dorsal-midbrain signs) demands brain MRI with contrast, germ cell tumor markers in serum AND CSF (AFP, beta-hCG), and a complete pituitary hormone evaluation to characterize a likely intracranial germ cell tumor and its endocrine impact. Upfront lumbar puncture is unsafe with possible elevated ICP/obstruction and is not the first step. Water deprivation testing alone ignores the obvious need for imaging in a patient with focal neurologic signs. CT abdomen/pelvis misdirects the workup; this is a primary CNS midline tumor, not a metastasis search."
     },
     {
      "type": "result",
@@ -4872,7 +4872,7 @@
       "Langerhans cell histiocytosis"
      ],
      "answer": 1,
-     "explanation": "A markedly elevated AFP indicates a non-germinomatous germ cell tumor (NGGCT)—most commonly a yolk sac (endodermal sinus) tumor or a mixed/embryonal component—because pure germinomas do NOT secrete AFP (they may secrete only low-level beta-hCG). This distinction is critical: NGGCTs are more aggressive and less radiosensitive than germinomas. Pure germinoma (choice 0) is excluded by the elevated AFP. Craniopharyngioma (choice 2) is a calcified cystic mass without tumor-marker elevation. Langerhans cell histiocytosis (choice 3) can cause DI and a thickened stalk but does not raise AFP/beta-hCG and lacks a solid suprasellar mass with these markers."
+     "explanation": "A markedly elevated AFP indicates a non-germinomatous germ cell tumor (NGGCT)—most commonly a yolk sac (endodermal sinus) tumor or a mixed/embryonal component—because pure germinomas do NOT secrete AFP (they may secrete only low-level beta-hCG). This distinction is critical: NGGCTs are more aggressive and less radiosensitive than germinomas. Pure germinoma is excluded by the elevated AFP. Craniopharyngioma is a calcified cystic mass without tumor-marker elevation. Langerhans cell histiocytosis can cause DI and a thickened stalk but does not raise AFP/beta-hCG and lacks a solid suprasellar mass with these markers."
     },
     {
      "type": "question",
@@ -4885,7 +4885,7 @@
       "Begin chemotherapy only after complete resection of the mass"
      ],
      "answer": 0,
-     "explanation": "In CNS germ cell tumors, sufficiently elevated AFP/beta-hCG are diagnostic, so histologic biopsy can be deferred. NGGCTs are treated with neoadjuvant (induction) chemotherapy followed by radiation; second-look surgery is reserved for residual or marker-negative residual masses (which may be teratomatous). Upfront gross total resection (choice 1) is not the standard first step and carries high morbidity in this location; chemotherapy precedes/shrinks the tumor. Radiation alone (choice 2) is inadequate because NGGCTs are less radiosensitive than germinomas and require chemotherapy. Giving chemotherapy only after complete resection (choice 3) inverts the correct sequence—chemo is neoadjuvant."
+     "explanation": "In CNS germ cell tumors, sufficiently elevated AFP/beta-hCG are diagnostic, so histologic biopsy can be deferred. NGGCTs are treated with neoadjuvant (induction) chemotherapy followed by radiation; second-look surgery is reserved for residual or marker-negative residual masses (which may be teratomatous). Upfront gross total resection is not the standard first step and carries high morbidity in this location; chemotherapy precedes/shrinks the tumor. Radiation alone is inadequate because NGGCTs are less radiosensitive than germinomas and require chemotherapy. Giving chemotherapy only after complete resection inverts the correct sequence—chemo is neoadjuvant."
     },
     {
      "type": "question",
@@ -4898,7 +4898,7 @@
       "Start growth hormone therapy"
      ],
      "answer": 1,
-     "explanation": "He has panhypopituitarism with central adrenal insufficiency (low AM cortisol and low ACTH). Glucocorticoid replacement must be started FIRST, before levothyroxine, because giving thyroid hormone to a cortisol-deficient patient accelerates cortisol metabolism and can precipitate adrenal crisis. Starting levothyroxine first (choice 0) is therefore dangerous. Testosterone (choice 2) and growth hormone (choice 3) address less acute deficiencies and are not priorities during acute management; GH is also generally deferred until oncologic treatment is complete. Desmopressin for DI and stress-dose steroids around procedures are also part of safe management."
+     "explanation": "He has panhypopituitarism with central adrenal insufficiency (low AM cortisol and low ACTH). Glucocorticoid replacement must be started FIRST, before levothyroxine, because giving thyroid hormone to a cortisol-deficient patient accelerates cortisol metabolism and can precipitate adrenal crisis. Starting levothyroxine first is therefore dangerous. Testosterone and growth hormone address less acute deficiencies and are not priorities during acute management; GH is also generally deferred until oncologic treatment is complete. Desmopressin for DI and stress-dose steroids around procedures are also part of safe management."
     },
     {
      "type": "question",
@@ -4911,7 +4911,7 @@
       "Ignore the mass since markers normalized"
      ],
      "answer": 1,
-     "explanation": "When tumor markers normalize but a mass persists or enlarges, the residual tissue often represents mature teratoma ('growing teratoma syndrome') or other marker-negative residual disease that is chemo- and radio-resistant; the correct step is second-look surgical resection. Switching to palliative care (choice 0) is premature when markers have responded. Repeating chemotherapy indefinitely (choice 2) will not eliminate a mature teratoma, which does not respond to chemo/radiation. Ignoring the mass (choice 3) risks continued growth, mass effect, and rarely malignant transformation; resection is both diagnostic and therapeutic."
+     "explanation": "When tumor markers normalize but a mass persists or enlarges, the residual tissue often represents mature teratoma ('growing teratoma syndrome') or other marker-negative residual disease that is chemo- and radio-resistant; the correct step is second-look surgical resection. Switching to palliative care is premature when markers have responded. Repeating chemotherapy indefinitely will not eliminate a mature teratoma, which does not respond to chemo/radiation. Ignoring the mass risks continued growth, mass effect, and rarely malignant transformation; resection is both diagnostic and therapeutic."
     }
    ],
    "diagnosis": "CNS non-germinomatous germ cell tumor (suprasellar, AFP-secreting) with panhypopituitarism",
@@ -4950,7 +4950,7 @@
       "Loss of smell explained entirely by chronic decongestant overuse"
      ],
      "answer": 1,
-     "explanation": "Beta-2 transferrin is essentially specific for CSF; its presence in nasal drainage indicates a CSF leak through an eroded skull base (cribriform plate), signaling an aggressive process that has breached the anterior cranial fossa floor. This warrants cross-sectional imaging (CT and MRI) before any biopsy. Unilateral epistaxis with a friable mass (choice 0) is actually a red flag for neoplasm, not benign polyps, which are usually bilateral and pale. Allergic rhinitis (choice 2) causes bilateral pale boggy mucosa, not a unilateral friable mass. Decongestant overuse (choice 3) causes rhinitis medicamentosa, not anosmia with a mass and CSF leak."
+     "explanation": "Beta-2 transferrin is essentially specific for CSF; its presence in nasal drainage indicates a CSF leak through an eroded skull base (cribriform plate), signaling an aggressive process that has breached the anterior cranial fossa floor. This warrants cross-sectional imaging (CT and MRI) before any biopsy. Unilateral epistaxis with a friable mass is actually a red flag for neoplasm, not benign polyps, which are usually bilateral and pale. Allergic rhinitis causes bilateral pale boggy mucosa, not a unilateral friable mass. Decongestant overuse causes rhinitis medicamentosa, not anosmia with a mass and CSF leak."
     },
     {
      "type": "result",
@@ -4968,7 +4968,7 @@
       "Juvenile nasopharyngeal angiofibroma"
      ],
      "answer": 2,
-     "explanation": "A dumbbell-shaped mass straddling the cribriform plate with characteristic peripheral cysts at the tumor-brain interface, arising from olfactory neuroepithelium, plus small round blue cells with Homer Wright rosettes and neurofibrillary stroma, defines esthesioneuroblastoma (olfactory neuroblastoma). Inverted papilloma (choice 0) is a benign lateral-wall lesion with a 'cerebriform' pattern that lacks rosettes and rarely erodes intracranially. Sinonasal squamous cell carcinoma (choice 1) shows keratinizing epithelial malignancy, not rosettes/neurofibrillary stroma. Juvenile nasopharyngeal angiofibroma (choice 3) occurs in adolescent males, arises at the sphenopalatine foramen, and is a vascular fibrous tumor without these histologic features."
+     "explanation": "A dumbbell-shaped mass straddling the cribriform plate with characteristic peripheral cysts at the tumor-brain interface, arising from olfactory neuroepithelium, plus small round blue cells with Homer Wright rosettes and neurofibrillary stroma, defines esthesioneuroblastoma (olfactory neuroblastoma). Inverted papilloma is a benign lateral-wall lesion with a 'cerebriform' pattern that lacks rosettes and rarely erodes intracranially. Sinonasal squamous cell carcinoma shows keratinizing epithelial malignancy, not rosettes/neurofibrillary stroma. Juvenile nasopharyngeal angiofibroma occurs in adolescent males, arises at the sphenopalatine foramen, and is a vascular fibrous tumor without these histologic features."
     },
     {
      "type": "question",
@@ -4981,7 +4981,7 @@
       "Breslow depth; thickness in millimeters determines stage"
      ],
      "answer": 0,
-     "explanation": "Esthesioneuroblastoma is staged by the Kadish system (modified): A = confined to the nasal cavity, B = extension to paranasal sinuses, C = beyond sinuses (including orbit/skull base/intracranial), and D = cervical or distant metastasis. Intracranial/dural extension, as seen here, denotes advanced (Kadish C, or D if metastatic) disease, which is prognostically important and typically requires combined-modality therapy. Gleason grading (choice 1) is for prostate cancer. Ann Arbor staging (choice 2) is for lymphoma, not this neuroectodermal tumor. Breslow depth (choice 3) applies to cutaneous melanoma."
+     "explanation": "Esthesioneuroblastoma is staged by the Kadish system (modified): A = confined to the nasal cavity, B = extension to paranasal sinuses, C = beyond sinuses (including orbit/skull base/intracranial), and D = cervical or distant metastasis. Intracranial/dural extension, as seen here, denotes advanced (Kadish C, or D if metastatic) disease, which is prognostically important and typically requires combined-modality therapy. Gleason grading is for prostate cancer. Ann Arbor staging is for lymphoma, not this neuroectodermal tumor. Breslow depth applies to cutaneous melanoma."
     },
     {
      "type": "question",
@@ -4994,7 +4994,7 @@
       "Antibiotics and nasal steroids to shrink the mass"
      ],
      "answer": 1,
-     "explanation": "Advanced esthesioneuroblastoma with skull base/intracranial extension is best managed with combined-modality therapy: surgical resection (open craniofacial or endoscopic-assisted anterior skull base resection) with negative margins and dural/skull base reconstruction to repair the CSF leak, followed by adjuvant radiotherapy; chemotherapy is added for high-grade (Hyams grade) or advanced disease. Chemotherapy alone (choice 0) is not definitive for localized resectable disease. Observation (choice 2) is inappropriate for an invasive malignancy with a CSF leak. Antibiotics and steroids (choice 3) treat infection/inflammation, not a malignant tumor, and would dangerously delay care."
+     "explanation": "Advanced esthesioneuroblastoma with skull base/intracranial extension is best managed with combined-modality therapy: surgical resection (open craniofacial or endoscopic-assisted anterior skull base resection) with negative margins and dural/skull base reconstruction to repair the CSF leak, followed by adjuvant radiotherapy; chemotherapy is added for high-grade (Hyams grade) or advanced disease. Chemotherapy alone is not definitive for localized resectable disease. Observation is inappropriate for an invasive malignancy with a CSF leak. Antibiotics and steroids treat infection/inflammation, not a malignant tumor, and would dangerously delay care."
     },
     {
      "type": "question",
@@ -5007,7 +5007,7 @@
       "Cluster headache"
      ],
      "answer": 1,
-     "explanation": "A patient with a prior anterior skull base defect and CSF leak who presents with fever, headache, and neck stiffness must be evaluated emergently for bacterial meningitis (often pneumococcal), a feared complication of breached dura communicating with the nasal cavity. Prompt blood cultures, neuroimaging, lumbar puncture when safe, and empiric antibiotics are indicated, along with evaluation for a recurrent CSF leak. Migraine (choice 0), tension headache (choice 2), and cluster headache (choice 3) do not cause fever and meningismus and would be dangerous misdiagnoses in this high-risk setting."
+     "explanation": "A patient with a prior anterior skull base defect and CSF leak who presents with fever, headache, and neck stiffness must be evaluated emergently for bacterial meningitis (often pneumococcal), a feared complication of breached dura communicating with the nasal cavity. Prompt blood cultures, neuroimaging, lumbar puncture when safe, and empiric antibiotics are indicated, along with evaluation for a recurrent CSF leak. Migraine, tension headache, and cluster headache do not cause fever and meningismus and would be dangerous misdiagnoses in this high-risk setting."
     }
    ],
    "diagnosis": "Esthesioneuroblastoma (olfactory neuroblastoma) with cribriform plate erosion and CSF leak",
@@ -5046,7 +5046,7 @@
       "Serous otitis media"
      ],
      "answer": 1,
-     "explanation": "A pulsatile, vascular retrotympanic mass producing pulsatile tinnitus, with Brown sign (blanching on pneumatic otoscopy), is highly characteristic of a glomus (paraganglioma) tumor at the jugular foramen/middle ear. The accompanying lower cranial neuropathies (IX, X, XI, XII) reflect jugular foramen and hypoglossal canal involvement. Cholesteatoma (choice 0) is a pearly keratin mass causing conductive loss but is not pulsatile or vascular. Vestibular schwannoma (choice 2) causes sensorineural hearing loss and imbalance via CN VIII, not a pulsatile middle-ear mass. Serous otitis media (choice 3) shows a dull effusion, not a pulsatile vascular mass with cranial neuropathies."
+     "explanation": "A pulsatile, vascular retrotympanic mass producing pulsatile tinnitus, with Brown sign (blanching on pneumatic otoscopy), is highly characteristic of a glomus (paraganglioma) tumor at the jugular foramen/middle ear. The accompanying lower cranial neuropathies (IX, X, XI, XII) reflect jugular foramen and hypoglossal canal involvement. Cholesteatoma is a pearly keratin mass causing conductive loss but is not pulsatile or vascular. Vestibular schwannoma causes sensorineural hearing loss and imbalance via CN VIII, not a pulsatile middle-ear mass. Serous otitis media shows a dull effusion, not a pulsatile vascular mass with cranial neuropathies."
     },
     {
      "type": "question",
@@ -5059,7 +5059,7 @@
       "Foramen rotundum and the foramen spinosum"
      ],
      "answer": 1,
-     "explanation": "Cranial nerves IX, X, and XI exit through the jugular foramen, while CN XII exits through the adjacent hypoglossal canal; involvement of all four (a Collet-Sicard pattern) localizes tumor spread to the jugular foramen plus the hypoglossal canal at the skull base. The internal acoustic meatus and foramen ovale (choice 0) carry CN VII/VIII and V3, respectively—not the lower cranial nerves. The superior orbital fissure/optic canal (choice 2) carry CN III, IV, V1, VI and the optic nerve. Foramen rotundum/spinosum (choice 3) transmit V2 and the middle meningeal artery, not IX–XII."
+     "explanation": "Cranial nerves IX, X, and XI exit through the jugular foramen, while CN XII exits through the adjacent hypoglossal canal; involvement of all four (a Collet-Sicard pattern) localizes tumor spread to the jugular foramen plus the hypoglossal canal at the skull base. The internal acoustic meatus and foramen ovale carry CN VII/VIII and V3, respectively—not the lower cranial nerves. The superior orbital fissure/optic canal carry CN III, IV, V1, VI and the optic nerve. Foramen rotundum/spinosum transmit V2 and the middle meningeal artery, not IX–XII."
     },
     {
      "type": "result",
@@ -5077,7 +5077,7 @@
       "Air-fluid levels; perform a sweat chloride test"
      ],
      "answer": 1,
-     "explanation": "The 'salt-and-pepper' appearance reflects the mix of hyperintense foci (subacute hemorrhage/slow flow, the 'salt') and serpentine flow voids from rapid arterial flow (the 'pepper') characteristic of a hypervascular paraganglioma. Because some paragangliomas (especially with SDHx mutations) secrete catecholamines, screening with plasma free metanephrines and 24-hour urine catecholamines/metanephrines is essential before any surgery or angiography to avoid an intraoperative hypertensive crisis. Calcification/bone scan (choice 0), fat/lipid panel (choice 2), and air-fluid levels/sweat chloride (choice 3) misinterpret the imaging and the needed biochemical screen."
+     "explanation": "The 'salt-and-pepper' appearance reflects the mix of hyperintense foci (subacute hemorrhage/slow flow, the 'salt') and serpentine flow voids from rapid arterial flow (the 'pepper') characteristic of a hypervascular paraganglioma. Because some paragangliomas (especially with SDHx mutations) secrete catecholamines, screening with plasma free metanephrines and 24-hour urine catecholamines/metanephrines is essential before any surgery or angiography to avoid an intraoperative hypertensive crisis. Calcification/bone scan, fat/lipid panel, and air-fluid levels/sweat chloride misinterpret the imaging and the needed biochemical screen."
     },
     {
      "type": "question",
@@ -5090,7 +5090,7 @@
       "Treat with radioactive iodine ablation"
      ],
      "answer": 1,
-     "explanation": "For a catecholamine-secreting paraganglioma, adequate alpha-adrenergic blockade (e.g., phenoxybenzamine or doxazosin) must precede surgery or angiographic manipulation to prevent hypertensive crisis; beta-blockade, if needed for tachycardia, is added only AFTER alpha-blockade. Because glomus jugulare tumors are highly vascular, preoperative embolization reduces intraoperative blood loss. Starting beta-blockade first (choice 0) risks unopposed alpha vasoconstriction and crisis. Skipping blockade (choice 2) is dangerous even with mild elevation given catecholamine surges during manipulation. Radioactive iodine (choice 3) treats thyroid tissue/MIBG-avid disease differently and is not the primary therapy here."
+     "explanation": "For a catecholamine-secreting paraganglioma, adequate alpha-adrenergic blockade (e.g., phenoxybenzamine or doxazosin) must precede surgery or angiographic manipulation to prevent hypertensive crisis; beta-blockade, if needed for tachycardia, is added only AFTER alpha-blockade. Because glomus jugulare tumors are highly vascular, preoperative embolization reduces intraoperative blood loss. Starting beta-blockade first risks unopposed alpha vasoconstriction and crisis. Skipping blockade is dangerous even with mild elevation given catecholamine surges during manipulation. Radioactive iodine treats thyroid tissue/MIBG-avid disease differently and is not the primary therapy here."
     },
     {
      "type": "question",
@@ -5103,7 +5103,7 @@
       "Annual colonoscopy as the principal surveillance"
      ],
      "answer": 1,
-     "explanation": "SDHx (here SDHD) mutations cause hereditary paraganglioma-pheochromocytoma syndrome with risk of multifocal head-and-neck paragangliomas, pheochromocytomas, and other tumors; affected patients need lifelong biochemical and imaging surveillance and should be referred for genetic counseling so at-risk relatives can be tested (SDHD shows a parent-of-origin/paternal transmission pattern). Stopping screening after one tumor (choice 0) misses metachronous lesions. Prophylactic adrenalectomy for all carriers (choice 2) is not standard. Annual colonoscopy (choice 3) is not the principal surveillance for this syndrome."
+     "explanation": "SDHx (here SDHD) mutations cause hereditary paraganglioma-pheochromocytoma syndrome with risk of multifocal head-and-neck paragangliomas, pheochromocytomas, and other tumors; affected patients need lifelong biochemical and imaging surveillance and should be referred for genetic counseling so at-risk relatives can be tested (SDHD shows a parent-of-origin/paternal transmission pattern). Stopping screening after one tumor misses metachronous lesions. Prophylactic adrenalectomy for all carriers is not standard. Annual colonoscopy is not the principal surveillance for this syndrome."
     }
    ],
    "diagnosis": "Glomus jugulare (jugular foramen paraganglioma), SDHD-related, catecholamine-secreting",
@@ -5142,7 +5142,7 @@
       "Benign positional vertigo—perform Dix-Hallpike"
      ],
      "answer": 1,
-     "explanation": "Although diabetes can cause microvascular CN VI palsy, a progressive, weeks-to-months course with persistent worsening headaches is a red flag for a compressive skull base lesion; the abducens nerve has a long intracranial course (including Dorello canal at the clivus) making it vulnerable to clival masses and raised ICP. MRI of the brain and skull base with contrast is the essential next step. Microvascular palsy (choice 0) is typically painless or acutely painful and self-resolves in ~3 months—not progressive. Myasthenia (choice 2) causes fatigable, pupil-sparing, variable diplopia, not a fixed nerve-pattern palsy with headache. BPPV (choice 3) causes vertigo, not diplopia."
+     "explanation": "Although diabetes can cause microvascular CN VI palsy, a progressive, weeks-to-months course with persistent worsening headaches is a red flag for a compressive skull base lesion; the abducens nerve has a long intracranial course (including Dorello canal at the clivus) making it vulnerable to clival masses and raised ICP. MRI of the brain and skull base with contrast is the essential next step. Microvascular palsy is typically painless or acutely painful and self-resolves in ~3 months—not progressive. Myasthenia causes fatigable, pupil-sparing, variable diplopia, not a fixed nerve-pattern palsy with headache. BPPV causes vertigo, not diplopia."
     },
     {
      "type": "result",
@@ -5160,7 +5160,7 @@
       "Nasopharyngeal carcinoma"
      ],
      "answer": 0,
-     "explanation": "A midline clival, markedly T2-hyperintense, lytic and destructive mass with a lobulated 'soap-bubble' appearance arising from notochordal remnants is classic for chordoma. Its strict midline origin and bony destruction with intratumoral fragments (rather than chondroid matrix) favor chordoma. Chondrosarcoma (choice 1) is typically OFF-midline (petroclival synchondrosis) and shows chondroid 'arc-and-ring' calcifications—absent here. Pituitary macroadenoma (choice 2) arises from the sella, not the clivus, and usually does not cause this lytic clival destruction. Nasopharyngeal carcinoma (choice 3) arises from the nasopharyngeal mucosa with cervical nodal spread and a different imaging pattern."
+     "explanation": "A midline clival, markedly T2-hyperintense, lytic and destructive mass with a lobulated 'soap-bubble' appearance arising from notochordal remnants is classic for chordoma. Its strict midline origin and bony destruction with intratumoral fragments (rather than chondroid matrix) favor chordoma. Chondrosarcoma is typically OFF-midline (petroclival synchondrosis) and shows chondroid 'arc-and-ring' calcifications—absent here. Pituitary macroadenoma arises from the sella, not the clivus, and usually does not cause this lytic clival destruction. Nasopharyngeal carcinoma arises from the nasopharyngeal mucosa with cervical nodal spread and a different imaging pattern."
     },
     {
      "type": "question",
@@ -5173,7 +5173,7 @@
       "CD20"
      ],
      "answer": 1,
-     "explanation": "Chordoma derives from notochordal remnants and characteristically expresses brachyury (a notochordal transcription factor) along with epithelial markers (cytokeratin) and S100; physaliphorous (bubbly, vacuolated) cells are the histologic hallmark. Chondrosarcoma is brachyury- and cytokeratin-NEGATIVE (S100-positive only), so brachyury positivity reliably distinguishes the two—an important prognostic and therapeutic distinction. Synaptophysin (choice 0) marks neuroendocrine tumors. Thyroglobulin (choice 2) marks thyroid tissue. CD20 (choice 3) marks B-cell lymphomas. None of these are characteristic of chordoma."
+     "explanation": "Chordoma derives from notochordal remnants and characteristically expresses brachyury (a notochordal transcription factor) along with epithelial markers (cytokeratin) and S100; physaliphorous (bubbly, vacuolated) cells are the histologic hallmark. Chondrosarcoma is brachyury- and cytokeratin-NEGATIVE (S100-positive only), so brachyury positivity reliably distinguishes the two—an important prognostic and therapeutic distinction. Synaptophysin marks neuroendocrine tumors. Thyroglobulin marks thyroid tissue. CD20 marks B-cell lymphomas. None of these are characteristic of chordoma."
     },
     {
      "type": "question",
@@ -5186,7 +5186,7 @@
       "Watchful waiting because chordomas are benign"
      ],
      "answer": 0,
-     "explanation": "Chordomas are locally aggressive and relatively radioresistant; the standard of care is maximal safe surgical resection (often endoscopic endonasal at the clivus) followed by high-dose adjuvant radiotherapy, preferentially with particle therapy (proton or carbon-ion beam) to deliver tumoricidal doses while sparing the adjacent brainstem. Chemotherapy alone (choice 1) is ineffective—chordomas are notably chemoresistant. Low-dose conventional photon radiotherapy alone (choice 2) is inadequate given radioresistance and the high doses required. Watchful waiting (choice 3) is wrong; although slow-growing, chordomas are malignant, locally invasive, and recur, with significant morbidity if untreated."
+     "explanation": "Chordomas are locally aggressive and relatively radioresistant; the standard of care is maximal safe surgical resection (often endoscopic endonasal at the clivus) followed by high-dose adjuvant radiotherapy, preferentially with particle therapy (proton or carbon-ion beam) to deliver tumoricidal doses while sparing the adjacent brainstem. Chemotherapy alone is ineffective—chordomas are notably chemoresistant. Low-dose conventional photon radiotherapy alone is inadequate given radioresistance and the high doses required. Watchful waiting is wrong; although slow-growing, chordomas are malignant, locally invasive, and recur, with significant morbidity if untreated."
     },
     {
      "type": "question",
@@ -5199,7 +5199,7 @@
       "Chordomas universally regress with hormonal therapy"
      ],
      "answer": 1,
-     "explanation": "Chordomas are characterized by high local recurrence rates even after aggressive treatment; most morbidity and mortality arise from local progression and brainstem/cranial nerve compromise rather than distant spread (which occurs late and less commonly). Therefore long-term serial MRI surveillance is essential. Guaranteed cure with no follow-up (choice 0) is false given recurrence rates. Monthly PET for distant metastasis (choice 2) overstates metastatic risk and is not standard surveillance. Hormonal therapy (choice 3) has no established role in chordoma, which is not hormone-responsive."
+     "explanation": "Chordomas are characterized by high local recurrence rates even after aggressive treatment; most morbidity and mortality arise from local progression and brainstem/cranial nerve compromise rather than distant spread (which occurs late and less commonly). Therefore long-term serial MRI surveillance is essential. Guaranteed cure with no follow-up is false given recurrence rates. Monthly PET for distant metastasis overstates metastatic risk and is not standard surveillance. Hormonal therapy has no established role in chordoma, which is not hormone-responsive."
     }
    ],
    "diagnosis": "Clival chordoma presenting with abducens (CN VI) palsy",
@@ -5238,7 +5238,7 @@
       "Empiric antibiotics for sinusitis"
      ],
      "answer": 1,
-     "explanation": "A constant, progressive CN VI palsy with a deep skull base-type ache that is non-migrainous and refractory to triptans is a red flag for a compressive skull base lesion and requires MRI of the brain and skull base with contrast. The petrous apex/petroclival region and Dorello canal place the abducens nerve at risk from petroclival tumors. Escalating migraine therapy (choice 0) ignores localizing neurologic signs. High-flow oxygen for cluster headache (choice 2) misdiagnoses a focal cranial neuropathy. Empiric antibiotics for sinusitis (choice 3) are inappropriate without sinus disease and would dangerously delay imaging."
+     "explanation": "A constant, progressive CN VI palsy with a deep skull base-type ache that is non-migrainous and refractory to triptans is a red flag for a compressive skull base lesion and requires MRI of the brain and skull base with contrast. The petrous apex/petroclival region and Dorello canal place the abducens nerve at risk from petroclival tumors. Escalating migraine therapy ignores localizing neurologic signs. High-flow oxygen for cluster headache misdiagnoses a focal cranial neuropathy. Empiric antibiotics for sinusitis are inappropriate without sinus disease and would dangerously delay imaging."
     },
     {
      "type": "result",
@@ -5256,7 +5256,7 @@
       "Metastasis — multiple lytic lesions without calcification"
      ],
      "answer": 1,
-     "explanation": "Skull base chondrosarcoma classically arises OFF-midline at the petro-occipital (petroclival) synchondrosis and shows chondroid 'arc-and-ring' (rings-and-arcs) calcifications, both of which distinguish it from chordoma, which is typically strictly MIDLINE (clival) and lacks chondroid matrix. This location and calcification pattern, plus T2 hyperintensity, point to chondrosarcoma. Meningioma (choice 2) is dural-based with homogeneous enhancement and a dural tail, not arc-and-ring chondroid calcification. Metastasis (choice 3) usually presents as multiple lesions and would be unusual as a solitary calcified petroclival mass with these features."
+     "explanation": "Skull base chondrosarcoma classically arises OFF-midline at the petro-occipital (petroclival) synchondrosis and shows chondroid 'arc-and-ring' (rings-and-arcs) calcifications, both of which distinguish it from chordoma, which is typically strictly MIDLINE (clival) and lacks chondroid matrix. This location and calcification pattern, plus T2 hyperintensity, point to chondrosarcoma. Meningioma is dural-based with homogeneous enhancement and a dural tail, not arc-and-ring chondroid calcification. Metastasis usually presents as multiple lesions and would be unusual as a solitary calcified petroclival mass with these features."
     },
     {
      "type": "question",
@@ -5269,7 +5269,7 @@
       "HMB-45- and Melan-A-positive"
      ],
      "answer": 1,
-     "explanation": "Chondrosarcoma is a cartilaginous tumor that is S100-positive but NEGATIVE for brachyury and cytokeratin, whereas chordoma (notochordal origin) is positive for both brachyury and cytokeratin. Thus an S100-positive, brachyury-negative, cytokeratin-negative profile confirms chondrosarcoma and excludes chordoma—an important distinction given differing biology and prognosis. Brachyury/cytokeratin positivity (choice 0) defines chordoma. Synaptophysin/chromogranin (choice 2) indicate neuroendocrine tumors. HMB-45/Melan-A (choice 3) indicate melanoma. Only the S100-positive, brachyury/cytokeratin-negative pattern fits chondrosarcoma."
+     "explanation": "Chondrosarcoma is a cartilaginous tumor that is S100-positive but NEGATIVE for brachyury and cytokeratin, whereas chordoma (notochordal origin) is positive for both brachyury and cytokeratin. Thus an S100-positive, brachyury-negative, cytokeratin-negative profile confirms chondrosarcoma and excludes chordoma—an important distinction given differing biology and prognosis. Brachyury/cytokeratin positivity defines chordoma. Synaptophysin/chromogranin indicate neuroendocrine tumors. HMB-45/Melan-A indicate melanoma. Only the S100-positive, brachyury/cytokeratin-negative pattern fits chondrosarcoma."
     },
     {
      "type": "question",
@@ -5282,7 +5282,7 @@
       "Hormonal therapy; prognosis identical to chordoma"
      ],
      "answer": 1,
-     "explanation": "Like chordoma, skull base chondrosarcoma is treated with maximal safe surgical resection followed by high-dose particle radiotherapy (proton or carbon-ion) because conventional cartilage tumors are relatively radioresistant and adjacent to the brainstem. Importantly, skull base chondrosarcoma generally carries a BETTER prognosis (higher long-term local control and survival) than chordoma. Chemotherapy alone (choice 0) is not effective for conventional chondrosarcoma. Observation (choice 2) is wrong—these are malignant, locally aggressive tumors. Hormonal therapy (choice 3) has no role and the prognosis is not identical to chordoma; chondrosarcoma typically does better."
+     "explanation": "Like chordoma, skull base chondrosarcoma is treated with maximal safe surgical resection followed by high-dose particle radiotherapy (proton or carbon-ion) because conventional cartilage tumors are relatively radioresistant and adjacent to the brainstem. Importantly, skull base chondrosarcoma generally carries a BETTER prognosis (higher long-term local control and survival) than chordoma. Chemotherapy alone is not effective for conventional chondrosarcoma. Observation is wrong—these are malignant, locally aggressive tumors. Hormonal therapy has no role and the prognosis is not identical to chordoma; chondrosarcoma typically does better."
     },
     {
      "type": "question",
@@ -5295,7 +5295,7 @@
       "Annual mammography as the principal surveillance modality"
      ],
      "answer": 1,
-     "explanation": "Despite a better prognosis than chordoma, skull base chondrosarcoma can recur locally and threaten adjacent cranial nerves and the brainstem, so long-term serial MRI surveillance with periodic cranial nerve assessment is appropriate. Forgoing imaging (choice 0) is unsafe given recurrence potential. Monthly bone scans for metastasis (choice 2) overstate the (low) distant metastatic risk of low-grade skull base chondrosarcoma and are not standard. Annual mammography (choice 3) is unrelated to surveillance of this skull base tumor."
+     "explanation": "Despite a better prognosis than chordoma, skull base chondrosarcoma can recur locally and threaten adjacent cranial nerves and the brainstem, so long-term serial MRI surveillance with periodic cranial nerve assessment is appropriate. Forgoing imaging is unsafe given recurrence potential. Monthly bone scans for metastasis overstate the (low) distant metastatic risk of low-grade skull base chondrosarcoma and are not standard. Annual mammography is unrelated to surveillance of this skull base tumor."
     }
    ],
    "diagnosis": "Skull base (petroclival) chondrosarcoma presenting with abducens palsy",
@@ -5334,7 +5334,7 @@
       "The cavernous sinus affecting CN III, IV, VI only"
      ],
      "answer": 1,
-     "explanation": "Sensory loss across V1–V3 with a diminished corneal reflex (afferent V1) plus weakness of the muscles of mastication (motor branch of V3, causing jaw deviation toward the weak side) localizes to the trigeminal nerve, especially at the trigeminal (Gasserian) ganglion in Meckel cave where all divisions converge. CN VII (choice 0) controls facial expression and would cause facial droop, not facial numbness or jaw weakness. The cervical plexus (choice 2) supplies the neck/scalp, not the face or masticatory muscles. The cavernous sinus syndrome (choice 3) affects ocular motor nerves and V1/V2 but would not typically cause V3 motor (masticatory) weakness with jaw deviation."
+     "explanation": "Sensory loss across V1–V3 with a diminished corneal reflex (afferent V1) plus weakness of the muscles of mastication (motor branch of V3, causing jaw deviation toward the weak side) localizes to the trigeminal nerve, especially at the trigeminal (Gasserian) ganglion in Meckel cave where all divisions converge. CN VII controls facial expression and would cause facial droop, not facial numbness or jaw weakness. The cervical plexus supplies the neck/scalp, not the face or masticatory muscles. The cavernous sinus syndrome affects ocular motor nerves and V1/V2 but would not typically cause V3 motor (masticatory) weakness with jaw deviation."
     },
     {
      "type": "question",
@@ -5347,7 +5347,7 @@
       "Plain skull radiograph showing a fracture"
      ],
      "answer": 1,
-     "explanation": "A trigeminal schwannoma classically appears on contrast MRI as a well-circumscribed, enhancing, often dumbbell-shaped mass extending between the posterior fossa (cisternal segment) and the middle fossa (Meckel cave/cavernous region), with the waist at the porus trigeminus. MRI with contrast is the study of choice for cranial nerve tumors. Non-contrast CT showing atrophy (choice 0) does not identify a cranial nerve tumor. Carotid ultrasound (choice 2) evaluates vascular stenosis, irrelevant here. A plain skull radiograph for fracture (choice 3) would miss a soft-tissue cranial nerve tumor entirely."
+     "explanation": "A trigeminal schwannoma classically appears on contrast MRI as a well-circumscribed, enhancing, often dumbbell-shaped mass extending between the posterior fossa (cisternal segment) and the middle fossa (Meckel cave/cavernous region), with the waist at the porus trigeminus. MRI with contrast is the study of choice for cranial nerve tumors. Non-contrast CT showing atrophy does not identify a cranial nerve tumor. Carotid ultrasound evaluates vascular stenosis, irrelevant here. A plain skull radiograph for fracture would miss a soft-tissue cranial nerve tumor entirely."
     },
     {
      "type": "result",
@@ -5365,7 +5365,7 @@
       "Metastatic carcinoma to the skull base"
      ],
      "answer": 0,
-     "explanation": "A well-circumscribed, dumbbell-shaped enhancing mass straddling the middle and posterior fossae across Meckel cave with smooth bony remodeling and absence of edema is the classic appearance of a trigeminal schwannoma, a benign nerve sheath tumor. Cavernous sinus meningioma (choice 1) is dural-based with a dural tail and tends to encase rather than remodel structures, and typically causes ophthalmoplegia. Trigeminal neuralgia from a vascular loop (choice 2) is a functional pain syndrome without a mass and without sensory loss or masticatory weakness. Skull base metastasis (choice 3) is usually destructive/lytic with an aggressive appearance and a known primary, not a smoothly remodeling encapsulated mass."
+     "explanation": "A well-circumscribed, dumbbell-shaped enhancing mass straddling the middle and posterior fossae across Meckel cave with smooth bony remodeling and absence of edema is the classic appearance of a trigeminal schwannoma, a benign nerve sheath tumor. Cavernous sinus meningioma is dural-based with a dural tail and tends to encase rather than remodel structures, and typically causes ophthalmoplegia. Trigeminal neuralgia from a vascular loop is a functional pain syndrome without a mass and without sensory loss or masticatory weakness. Skull base metastasis is usually destructive/lytic with an aggressive appearance and a known primary, not a smoothly remodeling encapsulated mass."
     },
     {
      "type": "question",
@@ -5378,7 +5378,7 @@
       "Cytotoxic chemotherapy"
      ],
      "answer": 1,
-     "explanation": "A symptomatic, enlarging trigeminal schwannoma with progressive neurologic deficits is treated with microsurgical resection, with stereotactic radiosurgery (e.g., Gamma Knife) reserved for smaller tumors, residual/recurrent disease, or poor surgical candidates; small asymptomatic tumors may be observed. Carbamazepine without follow-up (choice 0) treats trigeminal neuralgia pain but ignores a growing mass causing deficits. Whole-brain radiation (choice 2) is inappropriate for a benign, localized schwannoma and carries unnecessary toxicity. Cytotoxic chemotherapy (choice 3) has no role for a benign nerve sheath tumor."
+     "explanation": "A symptomatic, enlarging trigeminal schwannoma with progressive neurologic deficits is treated with microsurgical resection, with stereotactic radiosurgery (e.g., Gamma Knife) reserved for smaller tumors, residual/recurrent disease, or poor surgical candidates; small asymptomatic tumors may be observed. Carbamazepine without follow-up treats trigeminal neuralgia pain but ignores a growing mass causing deficits. Whole-brain radiation is inappropriate for a benign, localized schwannoma and carries unnecessary toxicity. Cytotoxic chemotherapy has no role for a benign nerve sheath tumor."
     },
     {
      "type": "question",
@@ -5391,7 +5391,7 @@
       "Recommend prophylactic mastoidectomy"
      ],
      "answer": 1,
-     "explanation": "While most trigeminal schwannomas are sporadic, multiple schwannomas—or bilateral vestibular schwannomas—should prompt evaluation for neurofibromatosis type 2 (or schwannomatosis); a careful history, skin/eye exam, and dedicated imaging help identify a tumor-predisposition syndrome, which has implications for surveillance and genetic counseling. Schwannomas are benign, so calling them malignant and treating with chemotherapy (choice 0) is incorrect. Lifelong anticoagulation (choice 2) is unrelated to schwannoma management. Prophylactic mastoidectomy (choice 3) is not indicated for a trigeminal nerve tumor."
+     "explanation": "While most trigeminal schwannomas are sporadic, multiple schwannomas—or bilateral vestibular schwannomas—should prompt evaluation for neurofibromatosis type 2 (or schwannomatosis); a careful history, skin/eye exam, and dedicated imaging help identify a tumor-predisposition syndrome, which has implications for surveillance and genetic counseling. Schwannomas are benign, so calling them malignant and treating with chemotherapy is incorrect. Lifelong anticoagulation is unrelated to schwannoma management. Prophylactic mastoidectomy is not indicated for a trigeminal nerve tumor."
     }
    ],
    "diagnosis": "Trigeminal schwannoma involving Meckel cave",
@@ -6120,7 +6120,7 @@
       "Phenobarbital long-term"
      ],
      "answer": 1,
-     "explanation": "Levetiracetam is preferred in brain tumor patients because it is a non-enzyme-inducing antiseizure medication, avoiding interactions with chemotherapy, corticosteroids, and other drugs, and is well tolerated. Enzyme-inducing agents, carbamazepine, phenytoin, and phenobarbital, induce hepatic cytochrome P450, accelerating metabolism of many chemotherapeutic and supportive medications and reducing their efficacy, which is undesirable when systemic therapy is planned. Phenytoin additionally has erratic kinetics and a rash risk (notably with cranial radiation). Phenobarbital is sedating and strongly inducing. Choosing a non-inducing agent like levetiracetam (or lacosamide/valproate considerations aside) minimizes drug-drug interactions during the patient's oncologic treatment, which is the angle this case emphasizes."
+     "explanation": "Levetiracetam is preferred in brain tumor patients because it is a non-enzyme-inducing antiseizure medication, avoiding interactions with chemotherapy, corticosteroids, and other drugs, and is well tolerated. Enzyme-inducing agents, carbamazepine, phenytoin, and phenobarbital, induce hepatic cytochrome P450, accelerating metabolism of many chemotherapeutic and supportive medications and reducing their efficacy, which is undesirable when systemic therapy is planned. Phenytoin additionally has erratic kinetics and a rash risk (notably with cranial radiation). Phenobarbital is sedating and strongly inducing. Choosing a non-inducing agent like levetiracetam (or lacosamide/valproate considerations aside) minimizes drug-drug interactions during the patient's oncologic treatment."
     }
    ],
    "diagnosis": "Tumor-associated epilepsy from a low-grade glioma (presenting as status epilepticus)",

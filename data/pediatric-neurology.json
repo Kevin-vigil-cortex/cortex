@@ -1354,7 +1354,7 @@
    "pearls": [
     "Areflexia PLUS extensor plantar responses in a child with progressive ataxia is the classic clue to Friedreich ataxia (combined peripheral, dorsal-column, and corticospinal involvement).",
     "It is autosomal recessive due to a GAA trinucleotide repeat expansion in the frataxin (FXN) gene; pes cavus, kyphoscoliosis, diabetes, and hypertrophic cardiomyopathy round out the picture.",
-    "Hypertrophic cardiomyopathy is the leading cause of death—obtain ECG/echocardiogram and follow with cardiology; screen for diabetes.",
+    "Hypertrophic cardiomyopathy is the leading cause of death—obtain ECG/echocardiogram and follow with cardiology; screen for diabetes. Omaveloxolone is FDA-approved for Friedreich ataxia from age 16.",
     "Always check serum vitamin E to exclude ataxia with vitamin E deficiency, a clinically identical but treatable mimic."
    ],
    "id": "pn-015"
@@ -1945,10 +1945,10 @@
       "Breastfeeding is contraindicated because buprenorphine passes into milk",
       "Formula feeding is required because she is hepatitis C positive",
       "Breastfeeding should wait until the infant's withdrawal fully resolves",
-      "Breastfeeding is encouraged if she is stable on treatment and abstinent from illicit drugs and not HIV-positive"
+      "Breastfeeding is encouraged if she is stable on treatment and abstinent from illicit drugs"
      ],
      "answer": 3,
-     "explanation": "Breastfeeding is encouraged for mothers stable on buprenorphine or methadone maintenance who are abstinent from illicit drugs and not HIV-positive, because minimal drug transfers into milk and breastfeeding reduces NAS severity, improves bonding, and shortens treatment. It is not contraindicated simply because trace drug enters milk. Hepatitis C is not a contraindication to breastfeeding unless nipples are cracked or bleeding. Delaying breastfeeding until withdrawal resolves is counterproductive, since breastfeeding itself helps soothe and may lessen withdrawal—however, this mother's admitted ongoing illicit opioid use must be addressed, and continued illicit use would change the recommendation."
+     "explanation": "Breastfeeding is encouraged for mothers stable on buprenorphine or methadone maintenance who are abstinent from illicit drugs, because minimal drug transfers into milk and breastfeeding reduces NAS severity, improves bonding, and shortens treatment. It is not contraindicated simply because trace drug enters milk. HIV is no longer an absolute bar in the United States: with antiretroviral therapy and a sustained undetectable viral load the risk of transmission is under 1% but not zero, so feeding is a shared decision. Hepatitis C is not a contraindication to breastfeeding unless nipples are cracked or bleeding. Delaying breastfeeding until withdrawal resolves is counterproductive, since breastfeeding itself helps soothe and may lessen withdrawal—however, this mother's admitted ongoing illicit opioid use must be addressed, and continued illicit use would change the recommendation."
     }
    ],
    "diagnosis": "Neonatal abstinence syndrome (neonatal opioid withdrawal) with neurologic manifestations",
@@ -2771,7 +2771,7 @@
       "Surgical facial nerve decompression"
      ],
      "answer": 0,
-     "explanation": "Early oral corticosteroids (e.g., prednisolone ~1 mg/kg/day for 7-10 days), started within 72 hours of onset, improve the likelihood of complete recovery and are the mainstay of Bell palsy therapy; meticulous eye protection (artificial tears, lubricating ointment, taping the lid at night) is critical because the eye cannot fully close. Observation alone misses the benefit of timely steroids. Doxycycline treats Lyme, which was ruled out here. Surgical decompression is not indicated for typical Bell palsy and carries significant risk. Antivirals add little for most cases and are not first-line monotherapy."
+     "explanation": "Early oral corticosteroids (e.g., prednisolone ~1 mg/kg/day for 7-10 days), started within 72 hours of onset, improve recovery in adults and are commonly given to children as well, although the evidence in children is weaker: the BellPIC trial found no clear benefit at 1 month (49% recovered with prednisolone versus 57% with placebo), and most children recover either way; meticulous eye protection (artificial tears, lubricating ointment, taping the lid at night) is critical because the eye cannot fully close. Observation with no treatment at all leaves the eye unprotected. Doxycycline treats Lyme, which was ruled out here. Surgical decompression is not indicated for typical Bell palsy and carries significant risk. Antivirals add little for most cases and are not first-line monotherapy."
     },
     {
      "type": "question",
@@ -2791,7 +2791,7 @@
    "pearls": [
     "Forehead involvement (cannot wrinkle the brow) marks a peripheral CN VII palsy; forehead sparing implies a central lesion.",
     "In Lyme-endemic areas, always consider Borrelia facial palsy — it is frequently bilateral and treated with antibiotics, not steroids.",
-    "Start oral corticosteroids within 72 hours and protect the cornea relentlessly, since incomplete eye closure risks exposure keratopathy.",
+    "Corticosteroids are usually offered within 72 hours, though benefit in children is unproven; always protect the cornea relentlessly, since incomplete eye closure risks exposure keratopathy.",
     "Preauricular/ear-canal vesicles suggest Ramsay Hunt syndrome (zoster), which warrants antivirals and carries a worse prognosis."
    ],
    "id": "pn-031"
@@ -4513,7 +4513,7 @@
       "Ventriculoperitoneal shunt alone"
      ],
      "answer": 1,
-     "explanation": "Fractionated focal radiation therapy is the standard of care and the only intervention reliably shown to provide transient clinical improvement and modest survival benefit in DIPG; conventional chemotherapy has not improved outcomes, and the prognosis remains poor (median survival under one year). Surgical resection is not feasible: the tumor diffusely infiltrates eloquent brainstem and cannot be safely removed; biopsy is now done for molecular profiling and trials but is not therapeutic. Whole-brain radiation with intrathecal chemotherapy is the paradigm for leukemic CNS disease/medulloblastoma staging, not DIPG. Bevacizumab is not standard first-line therapy. A VP shunt addresses hydrocephalus only and does not treat the tumor; this patient has no overt hydrocephalus."
+     "explanation": "Fractionated focal radiation therapy is the standard of care and the only intervention reliably shown to provide transient clinical improvement and modest survival benefit in DIPG; conventional chemotherapy has not improved outcomes, and the prognosis remains poor (median survival under one year). Surgical resection is not feasible: the tumor diffusely infiltrates eloquent brainstem and cannot be safely removed; biopsy is now done for molecular profiling and trials but is not therapeutic. Whole-brain radiation with intrathecal chemotherapy is the paradigm for leukemic CNS disease/medulloblastoma staging, not DIPG. Bevacizumab is not standard first-line therapy. A VP shunt addresses hydrocephalus only and does not treat the tumor; this patient has no overt hydrocephalus. If an H3 K27M-mutant tumor progresses after earlier therapy, dordaviprone is an option from age 1 year (FDA accelerated approval, August 2025); it is not curative."
     },
     {
      "type": "question",
@@ -5621,7 +5621,7 @@
     {
      "type": "question",
      "label": "MANAGEMENT",
-     "question": "Which disease-specific therapy is used to slow neurologic progression in Niemann-Pick type C?",
+     "question": "Which of these disease-specific therapies is used to slow neurologic progression in Niemann-Pick type C?",
      "options": [
       "Penicillamine (copper chelation)",
       "Miglustat (a substrate-reduction glucosylceramide synthase inhibitor)",
@@ -5629,7 +5629,7 @@
       "Low-copper diet and zinc"
      ],
      "answer": 1,
-     "explanation": "Miglustat, an inhibitor of glucosylceramide synthase (substrate reduction therapy), is used to slow neurologic progression in NPC and is approved for neurologic manifestations in many countries; supportive/multidisciplinary care addresses dystonia, seizures, and cataplexy (the latter often responsive to anticholinergics/protriptyline). Penicillamine and low-copper diet/zinc treat Wilson disease. Imiglucerase ERT treats Gaucher disease but does not address the CNS lipid-trafficking defect of NPC. There is no curative therapy for NPC; miglustat plus comprehensive symptom management is the current standard.",
+     "explanation": "Miglustat, an inhibitor of glucosylceramide synthase (substrate reduction therapy), is used to slow neurologic progression in NPC and is approved for neurologic manifestations in many countries; supportive/multidisciplinary care addresses dystonia, seizures, and cataplexy (the latter often responsive to anticholinergics/protriptyline). Penicillamine and low-copper diet/zinc treat Wilson disease. Imiglucerase ERT treats Gaucher disease but does not address the CNS lipid-trafficking defect of NPC. In September 2024 the FDA approved two drugs for neurologic NPC: arimoclomol, taken with miglustat (age 2 years and older), and levacetylleucine (15 kg and heavier). There is no curative therapy, so comprehensive symptom management continues alongside them.",
      "additional": null
     }
    ],
@@ -5638,7 +5638,7 @@
     "Vertical supranuclear gaze palsy (impaired downgaze with intact doll's-eye) plus splenomegaly and school decline should prompt evaluation for Niemann-Pick type C.",
     "Gelastic cataplexy—loss of tone triggered by laughter—is a distinctive NPC clue.",
     "Plasma oxysterols and lyso-sphingomyelin are useful biomarkers; sea-blue histiocytes/foamy macrophages support the diagnosis; confirm with NPC1/NPC2 genetics.",
-    "Miglustat (substrate reduction) can slow neurologic decline; always exclude Wilson disease (KF rings, low ceruloplasmin) in a child with movement disorder plus liver findings."
+    "Miglustat (substrate reduction) can slow neurologic decline, and arimoclomol (with miglustat) and levacetylleucine were FDA-approved in 2024; always exclude Wilson disease (KF rings, low ceruloplasmin) in a child with movement disorder plus liver findings."
    ],
    "id": "pn-063"
   },
