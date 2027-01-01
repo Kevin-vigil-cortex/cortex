@@ -5141,7 +5141,7 @@ a.btn.btn-solid:not(.neuro-btn) { color: #fff; }
 .sf-link:hover { color: var(--numeral); }
 .sf-tag { margin-top: 12px; color: var(--body); font-size: 15px; }
 .sf-founder { color: var(--dim); font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: .18em; }
-.sf-discretion { margin-top: 14px; font-size: 14px; line-height: 1.6; }
+.sf-discretion { margin-top: 14px; font-size: 13px; line-height: 1.6; }
 .sf-legal { color: var(--dim); font-family: var(--sans); font-size: 13px; letter-spacing: 0; }
 
 /* ----- home ----- */

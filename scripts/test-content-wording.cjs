@@ -69,6 +69,6 @@ test('the footer on every page asks readers to use their own discretion', () => 
   const app = fs.readFileSync('app.js', 'utf8'),
     notice = app.match(/<p class="sf-discretion">([^<]+)<\/p>/)?.[1] || '';
   assert.match(notice, /your own discretion/);
-  assert.match(notice, /not yet been reviewed by independent clinicians/);
-  assert.match(notice, /Nothing here is medical advice/);
+  assert.match(notice, /Not yet reviewed by outside experts/);
+  assert.match(notice, /Not medical advice/);
 });
