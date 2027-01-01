@@ -3898,7 +3898,7 @@
       "Toxic multinodular goiter"
      ],
      "answer": 2,
-     "explanation": "A painless, biphasic thyroid disorder — transient hyperthyroidism followed by hypothyroidism within the first year postpartum, often in a woman with thyroid autoantibodies — is classic for postpartum thyroiditis, an autoimmune destructive thyroiditis. Graves disease (B's distractor, that option) causes sustained hyperthyroidism with ophthalmopathy and a bruit, not a self-limited biphasic course. Subacute granulomatous thyroiditis follows a viral illness and produces a painful, tender goiter — her gland is nontender. Toxic multinodular goiter causes hyperthyroidism from autonomous nodules without a subsequent hypothyroid phase and is uncommon at her age. The painless biphasic postpartum pattern is the key clue."
+     "explanation": "A painless, biphasic thyroid disorder — transient hyperthyroidism followed by hypothyroidism within the first year postpartum, often in a woman with thyroid autoantibodies — is classic for postpartum thyroiditis, an autoimmune destructive thyroiditis. Graves disease causes sustained hyperthyroidism with ophthalmopathy and a bruit, not a self-limited biphasic course. Subacute granulomatous thyroiditis follows a viral illness and produces a painful, tender goiter — her gland is nontender. Toxic multinodular goiter causes hyperthyroidism from autonomous nodules without a subsequent hypothyroid phase and is uncommon at her age. The painless biphasic postpartum pattern is the key clue."
     },
     {
      "type": "question",
@@ -3942,7 +3942,7 @@
       "No follow-up thyroid testing is needed once symptoms resolve"
      ],
      "answer": 1,
-     "explanation": "Postpartum thyroiditis recurs in a large proportion of subsequent pregnancies, and a meaningful fraction of women — especially those with high anti-TPO titers — progress to permanent hypothyroidism over subsequent years, so counseling and periodic monitoring are warranted. Future pregnancy is entirely possible (A is false). The disorder is destructive and self-limited, not a cause of lifelong hyperthyroidism. Ongoing surveillance is important precisely because permanent hypothyroidism can develop, so stopping all testing is incorrect. Annual TSH screening is recommended given her antibody-positive status."
+     "explanation": "Postpartum thyroiditis recurs in a large proportion of subsequent pregnancies, and a meaningful fraction of women — especially those with high anti-TPO titers — progress to permanent hypothyroidism over subsequent years, so counseling and periodic monitoring are warranted. Future pregnancy is entirely possible. The disorder is destructive and self-limited, not a cause of lifelong hyperthyroidism. Ongoing surveillance is important precisely because permanent hypothyroidism can develop, so stopping all testing is incorrect. Annual TSH screening is recommended given her antibody-positive status."
     }
    ],
    "diagnosis": "Postpartum thyroiditis",
@@ -4121,7 +4121,7 @@
       "She should avoid all future pregnancies permanently"
      ],
      "answer": 2,
-     "explanation": "AFLP is linked to inherited fetal defects of mitochondrial fatty-acid oxidation, most notably LCHAD deficiency; the newborn should be evaluated because affected infants can have life-threatening hypoglycemia and metabolic crises that are treatable if identified. Maternal liver function typically recovers fully after delivery, so transplantation is rarely needed and permanent failure is not the rule. The condition does carry genetic implications for the infant (so B is false). While AFLP can recur, it does not mandate permanent avoidance of pregnancy; women are counseled about recurrence risk and monitored. Screening the neonate for LCHAD is the key downstream action."
+     "explanation": "AFLP is linked to inherited fetal defects of mitochondrial fatty-acid oxidation, most notably LCHAD deficiency; the newborn should be evaluated because affected infants can have life-threatening hypoglycemia and metabolic crises that are treatable if identified. Maternal liver function typically recovers fully after delivery, so transplantation is rarely needed and permanent failure is not the rule. The condition does carry genetic implications for the infant. While AFLP can recur, it does not mandate permanent avoidance of pregnancy; women are counseled about recurrence risk and monitored. Screening the neonate for LCHAD is the key downstream action."
     }
    ],
    "diagnosis": "Acute fatty liver of pregnancy",

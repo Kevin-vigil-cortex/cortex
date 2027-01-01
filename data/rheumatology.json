@@ -2662,7 +2662,7 @@
       "Empiric antiparasitic therapy alone"
      ],
      "answer": 1,
-     "explanation": "EGPA with poor-prognosis organ involvement—here cardiac disease (reduced EF, elevated troponin) and mononeuritis multiplex—requires high-dose systemic glucocorticoids plus a second immunosuppressant such as cyclophosphamide or rituximab to induce remission. Inhaled steroids/montelukast escalation treats asthma but is grossly inadequate for systemic organ-threatening vasculitis (and leukotriene-receptor antagonists are not a treatment for the vasculitis itself). Antihistamines/allergen avoidance (B for atopy) do not treat vasculitis. Empiric antiparasitic therapy targets hypereosinophilia from helminths, which is excluded by the vasculitic, ANCA-positive picture. Cardiac involvement is the leading cause of death in EGPA, mandating aggressive immunosuppression."
+     "explanation": "EGPA with poor-prognosis organ involvement—here cardiac disease (reduced EF, elevated troponin) and mononeuritis multiplex—requires high-dose systemic glucocorticoids plus a second immunosuppressant such as cyclophosphamide or rituximab to induce remission. Inhaled steroids/montelukast escalation treats asthma but is grossly inadequate for systemic organ-threatening vasculitis (and leukotriene-receptor antagonists are not a treatment for the vasculitis itself). Antihistamines/allergen avoidance do not treat vasculitis. Empiric antiparasitic therapy targets hypereosinophilia from helminths, which is excluded by the vasculitic, ANCA-positive picture. Cardiac involvement is the leading cause of death in EGPA, mandating aggressive immunosuppression."
     },
     {
      "type": "question",
@@ -2675,7 +2675,7 @@
       "Ustekinumab (anti-IL-12/23)"
      ],
      "answer": 0,
-     "explanation": "Mepolizumab, an anti-IL-5 monoclonal antibody, targets the eosinophil-driving cytokine IL-5 and is approved for EGPA; it reduces relapses, controls eosinophilic asthma, and lowers glucocorticoid requirements, particularly in non–organ-threatening or relapsing disease. Adalimumab (B, anti-TNF) is used in conditions like rheumatoid arthritis and inflammatory bowel disease, not EGPA. Tocilizumab (C, anti-IL-6) is used in giant cell arteritis and RA, not as standard EGPA therapy. Ustekinumab (D, anti-IL-12/23) is used in psoriasis/psoriatic arthritis and Crohn disease, not EGPA. Because IL-5 drives eosinophilia, anti-IL-5 therapy is the rational targeted agent for steroid-sparing maintenance in EGPA."
+     "explanation": "Mepolizumab, an anti-IL-5 monoclonal antibody, targets the eosinophil-driving cytokine IL-5 and is approved for EGPA; it reduces relapses, controls eosinophilic asthma, and lowers glucocorticoid requirements, particularly in non–organ-threatening or relapsing disease. Adalimumab (anti-TNF) is used in conditions like rheumatoid arthritis and inflammatory bowel disease, not EGPA. Tocilizumab (anti-IL-6) is used in giant cell arteritis and RA, not as standard EGPA therapy. Ustekinumab (anti-IL-12/23) is used in psoriasis/psoriatic arthritis and Crohn disease, not EGPA. Because IL-5 drives eosinophilia, anti-IL-5 therapy is the rational targeted agent for steroid-sparing maintenance in EGPA."
     },
     {
      "type": "question",
@@ -8610,12 +8610,12 @@
      "question": "He responds well to prednisone but his disease has already relapsed once. Which approach is most appropriate for long-term management and monitoring?",
      "options": [
       "Stop all therapy permanently once symptoms resolve and discharge from follow-up",
-      "Maintain remission with a steroid-sparing agent (e.g., rituximab) and monitor for relapse, including organ function and IgG4 levels",
+      "Maintain remission with a steroid-sparing agent (e.g., inebilizumab or rituximab) and monitor for relapse, including organ function and IgG4 levels",
       "Continue high-dose prednisone indefinitely with no tapering",
       "Repeat ureteral stenting alone whenever obstruction recurs"
      ],
      "answer": 1,
-     "explanation": "IgG4-related disease is frequently relapsing, so after induction the priority is sustaining remission—often with a steroid-sparing agent such as rituximab (especially in relapsing disease)—while monitoring clinically, with serial imaging, organ-function labs (e.g., renal function, liver tests), and trends in serum IgG4, because untreated relapses cause progressive, irreversible organ fibrosis. Stopping therapy and follow-up entirely ignores the high relapse rate, as already demonstrated in this patient. Indefinite high-dose prednisone carries unacceptable cumulative toxicity and is not the maintenance strategy. Repeat stenting alone treats mechanical obstruction but leaves the underlying inflammatory disease untreated, allowing continued damage."
+     "explanation": "IgG4-related disease is frequently relapsing, so after induction the priority is sustaining remission—often with a steroid-sparing agent such as inebilizumab (the first FDA-approved drug for this disease, April 2025) or rituximab, especially in relapsing disease—while monitoring clinically, with serial imaging, organ-function labs (e.g., renal function, liver tests), and trends in serum IgG4, because untreated relapses cause progressive, irreversible organ fibrosis. Stopping therapy and follow-up entirely ignores the high relapse rate, as already demonstrated in this patient. Indefinite high-dose prednisone carries unacceptable cumulative toxicity and is not the maintenance strategy. Repeat stenting alone treats mechanical obstruction but leaves the underlying inflammatory disease untreated, allowing continued damage."
     }
    ],
    "diagnosis": "IgG4-related disease (retroperitoneal fibrosis, IgG4-related sialadenitis/dacryoadenitis, autoimmune pancreatitis)",

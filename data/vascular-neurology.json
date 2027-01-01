@@ -1068,7 +1068,7 @@
       "Discharge home the same day on aspirin alone"
      ],
      "answer": 1,
-     "explanation": "Post-thrombectomy patients require close neuro-ICU monitoring for reperfusion hemorrhage and hemodynamic management. Although she has cardioembolic AF requiring long-term anticoagulation, restarting it is timed to infarct size and bleeding risk (the '1-3-6-12 day' principle), guided by follow-up imaging, rather than started immediately. Resuming apixaban in the suite or starting a heparin drip immediately after a large reperfused infarct risks hemorrhagic transformation. Same-day discharge on aspirin alone is unsafe after a large stroke with an LVO and does not address her need for anticoagulation and monitoring."
+     "explanation": "Post-thrombectomy patients require close neuro-ICU monitoring for reperfusion hemorrhage and hemodynamic management. Although she has cardioembolic AF requiring long-term anticoagulation, restarting it is timed to infarct size and bleeding risk, guided by follow-up imaging, rather than started immediately. Trials now support starting a DOAC within about 4 days in many patients, so the older fixed 1-3-6-12 day rule is no longer followed; very large infarcts or any hemorrhage still call for an individualized delay. Resuming apixaban in the suite or starting a heparin drip immediately after a large reperfused infarct risks hemorrhagic transformation. Same-day discharge on aspirin alone is unsafe after a large stroke with an LVO and does not address her need for anticoagulation and monitoring."
     }
    ],
    "diagnosis": "Right MCA (M1) large vessel occlusion treated with extended-window mechanical thrombectomy",
@@ -2113,7 +2113,7 @@
       "No antithrombotic therapy needed"
      ],
      "answer": 2,
-     "explanation": "Her stroke is cardioembolic from atrial fibrillation, so therapeutic anticoagulation—typically a DOAC such as apixaban—is the indicated secondary prevention, with the start time individualized to infarct size and hemorrhagic transformation risk (often guided by the '1-3-6-12 day' framework). Dual antiplatelet therapy is for certain non-cardioembolic mechanisms and is inferior to anticoagulation for AF. Carotid endarterectomy addresses anterior-circulation carotid stenosis, irrelevant to a cardioembolic basilar apex stroke. Withholding antithrombotic therapy leaves her at very high recurrence risk. This event likely occurred precisely because anticoagulation was interrupted and not restarted."
+     "explanation": "Her stroke is cardioembolic from atrial fibrillation, so therapeutic anticoagulation—typically a DOAC such as apixaban—is the indicated secondary prevention, with the start time individualized to infarct size and hemorrhagic transformation risk. Trials now support starting a DOAC within about 4 days in many patients, so the older fixed 1-3-6-12 day rule is no longer followed; very large infarcts or any hemorrhage still call for an individualized delay. Dual antiplatelet therapy is for certain non-cardioembolic mechanisms and is inferior to anticoagulation for AF. Carotid endarterectomy addresses anterior-circulation carotid stenosis, irrelevant to a cardioembolic basilar apex stroke. Withholding antithrombotic therapy leaves her at very high recurrence risk. This event likely occurred precisely because anticoagulation was interrupted and not restarted."
     }
    ],
    "diagnosis": "Top of the basilar (basilar apex) syndrome from cardioembolism due to interrupted anticoagulation for atrial fibrillation",
@@ -2375,7 +2375,7 @@
       "Bilateral carotid endarterectomy"
      ],
      "answer": 1,
-     "explanation": "Her stroke is cardioembolic from atrial fibrillation, so therapeutic anticoagulation—typically a DOAC like apixaban—is the indicated secondary prevention, with the resumption time individualized to infarct size and hemorrhagic transformation risk (the '1-3-6-12 day' framework). Aspirin monotherapy is inferior to anticoagulation for AF-related stroke prevention. Dual antiplatelet therapy is used for certain non-cardioembolic mechanisms and is not appropriate (and is inferior) for AF here, while adding bleeding risk. Carotid endarterectomy addresses anterior-circulation carotid stenosis and is irrelevant to a cardioembolic posterior-circulation (occipital) stroke. The lapse in her anticoagulation is the modifiable factor that most likely precipitated this event."
+     "explanation": "Her stroke is cardioembolic from atrial fibrillation, so therapeutic anticoagulation—typically a DOAC like apixaban—is the indicated secondary prevention, with the resumption time individualized to infarct size and hemorrhagic transformation risk. Trials now support starting a DOAC within about 4 days in many patients, so the older fixed 1-3-6-12 day rule is no longer followed; very large infarcts or any hemorrhage still call for an individualized delay. Aspirin monotherapy is inferior to anticoagulation for AF-related stroke prevention. Dual antiplatelet therapy is used for certain non-cardioembolic mechanisms and is not appropriate (and is inferior) for AF here, while adding bleeding risk. Carotid endarterectomy addresses anterior-circulation carotid stenosis and is irrelevant to a cardioembolic posterior-circulation (occipital) stroke. The lapse in her anticoagulation is the modifiable factor that most likely precipitated this event."
     },
     {
      "type": "question",
@@ -8301,12 +8301,12 @@
      "question": "Imaging shows multiple moderate-sized infarcts; she has atrial fibrillation. What is the most appropriate antithrombotic strategy?",
      "options": [
       "Start full-dose anticoagulation immediately on day 1 of the strokes",
-      "Initiate anticoagulation for atrial fibrillation but time it based on infarct size/hemorrhagic risk (often delayed several days for larger strokes)",
+      "Initiate anticoagulation for atrial fibrillation but time it based on infarct size/hemorrhagic risk (often within several days, later for very large strokes)",
       "Treat with aspirin alone indefinitely and never anticoagulate",
       "Give intravenous thrombolysis now, two days after onset"
      ],
      "answer": 1,
-     "explanation": "Atrial fibrillation with cardioembolic stroke warrants anticoagulation for secondary prevention, but timing must balance recurrent embolism against hemorrhagic transformation. For larger or multiple infarcts, anticoagulation is typically delayed several days to ~2 weeks (the '1-3-6-12 day' style guidance) after confirming no significant hemorrhage, whereas very small strokes may be started earlier. Starting full anticoagulation on day 1 of sizable acute infarcts increases hemorrhagic transformation risk. Aspirin alone is inferior to anticoagulation for AF-related stroke prevention. IV thrombolysis is only for the hyperacute window (within 4.5 hours) and is contraindicated two days out and with completed infarcts. Risk-stratified, appropriately timed anticoagulation is correct."
+     "explanation": "Atrial fibrillation with cardioembolic stroke warrants anticoagulation for secondary prevention, but timing must balance recurrent embolism against hemorrhagic transformation. Once imaging confirms no significant hemorrhage, starting a DOAC within about 4 days is supported for many patients, including those with moderate infarcts; very large infarcts or any hemorrhage call for a longer, individualized delay. Starting full anticoagulation on day 1 of sizable acute infarcts increases hemorrhagic transformation risk. Aspirin alone is inferior to anticoagulation for AF-related stroke prevention. IV thrombolysis is only for the hyperacute window (within 4.5 hours) and is contraindicated two days out and with completed infarcts. Risk-stratified, appropriately timed anticoagulation is correct."
     },
     {
      "type": "question",

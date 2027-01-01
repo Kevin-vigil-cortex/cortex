@@ -5410,7 +5410,7 @@
             "Outpatient dental follow-up in one week"
           ],
           "answer": 1,
-          "explanation": "Definitive care is ICU admission for airway monitoring plus urgent surgical consultation (oral/maxillofacial or ENT) for incision and drainage of any drainable collection and source control of the offending tooth, alongside IV antibiotics and glycemic control. The CT shows a drainable collection and soft-tissue gas, mandating operative drainage rather than antibiotics alone. Discharge (A, E) is unsafe with a secured airway and deep-space infection. Medical therapy alone with delayed imaging ignores the drainable collection and source. Hyperbaric oxygen is not standard for Ludwig angina and would not address the airway or the drainable abscess; surgical source control is the priority."
+          "explanation": "Definitive care is ICU admission for airway monitoring plus urgent surgical consultation (oral/maxillofacial or ENT) for incision and drainage of any drainable collection and source control of the offending tooth, alongside IV antibiotics and glycemic control. The CT shows a drainable collection and soft-tissue gas, mandating operative drainage rather than antibiotics alone. Discharge is unsafe with a secured airway and deep-space infection. Medical therapy alone with delayed imaging ignores the drainable collection and source. Hyperbaric oxygen is not standard for Ludwig angina and would not address the airway or the drainable abscess; surgical source control is the priority."
         },
         {
           "type": "question",
@@ -6206,7 +6206,7 @@
             "Positive Dix-Hallpike with fatigable nystagmus"
           ],
           "answer": 1,
-          "explanation": "The central (dangerous) HINTS pattern is the opposite of what reassures: a NORMAL/negative head impulse test, DIRECTION-CHANGING (gaze-evoked) nystagmus, and a PRESENT skew deviation — remembered by INFARCT (Impulse Normal, Fast-phase Alternating, Refixation on Cover Test). Any one of these three suggests a central lesion. In contrast, a peripheral vestibular neuritis gives an ABNORMAL head impulse (corrective saccade), unidirectional horizontal nystagmus that suppresses with fixation, and no skew (A, C). No nystagmus at all does not fit the acute vestibular syndrome and warrants other workup. A positive Dix-Hallpike with fatigable nystagmus indicates BPPV, a peripheral positional disorder."
+          "explanation": "The central (dangerous) HINTS pattern is the opposite of what reassures: a NORMAL/negative head impulse test, DIRECTION-CHANGING (gaze-evoked) nystagmus, and a PRESENT skew deviation — remembered by INFARCT (Impulse Normal, Fast-phase Alternating, Refixation on Cover Test). Any one of these three suggests a central lesion. In contrast, a peripheral vestibular neuritis gives an ABNORMAL head impulse (corrective saccade), unidirectional horizontal nystagmus that suppresses with fixation, and no skew. No nystagmus at all does not fit the acute vestibular syndrome and warrants other workup. A positive Dix-Hallpike with fatigable nystagmus indicates BPPV, a peripheral positional disorder."
         },
         {
           "type": "result",
@@ -7841,7 +7841,7 @@
             "Guillain-Barré syndrome"
           ],
           "answer": 1,
-          "explanation": "The temporal link to a dive with rapid ascent and a skipped safety stop, plus the classic features—'the bends' (deep joint pain), cutis marmorata (skin marbling), and a spinal-cord syndrome (sensory level, leg weakness, bladder dysfunction)—is decompression sickness (Type II, neurologic). Inert gas (nitrogen) comes out of solution as bubbles in tissues and blood. Septic arthritis shows hot, swollen joints and systemic infection, absent here. Stroke would not produce a discrete spinal sensory level with bilateral leg involvement in this dive context. Guillain-Barré (C/D) is areflexic, ascending, and subacute over days—not minutes after diving. Recognizing DCS triggers time-critical treatment."
+          "explanation": "The temporal link to a dive with rapid ascent and a skipped safety stop, plus the classic features—'the bends' (deep joint pain), cutis marmorata (skin marbling), and a spinal-cord syndrome (sensory level, leg weakness, bladder dysfunction)—is decompression sickness (Type II, neurologic). Inert gas (nitrogen) comes out of solution as bubbles in tissues and blood. Septic arthritis shows hot, swollen joints and systemic infection, absent here. Stroke would not produce a discrete spinal sensory level with bilateral leg involvement in this dive context. Guillain-Barré is areflexic, ascending, and subacute over days—not minutes after diving. Recognizing DCS triggers time-critical treatment."
         },
         {
           "type": "question",
@@ -7937,7 +7937,7 @@
             "Broad-spectrum antibiotics"
           ],
           "answer": 1,
-          "explanation": "Descent is the single most important and definitive treatment for HAPE; even a few hundred to ~1,000 meters often produces rapid improvement, ideally combined with supplemental oxygen. If descent is impossible, oxygen, a portable hyperbaric (Gamow) bag, and pharmacologic therapy bridge the patient. Intubation is reserved for respiratory failure refractory to oxygen and is not first-line. Furosemide is not recommended—HAPE is noncardiogenic and patients are often intravascularly dry; diuresis risks hypotension. Antibiotics (B/D) treat pneumonia, not HAPE, though the two can be hard to distinguish and antibiotics may be added if infection is suspected. Descend and oxygenate first."
+          "explanation": "Descent is the single most important and definitive treatment for HAPE; even a few hundred to ~1,000 meters often produces rapid improvement, ideally combined with supplemental oxygen. If descent is impossible, oxygen, a portable hyperbaric (Gamow) bag, and pharmacologic therapy bridge the patient. Intubation is reserved for respiratory failure refractory to oxygen and is not first-line. Furosemide is not recommended—HAPE is noncardiogenic and patients are often intravascularly dry; diuresis risks hypotension. Antibiotics treat pneumonia, not HAPE, though the two can be hard to distinguish and antibiotics may be added if infection is suspected. Descend and oxygenate first."
         },
         {
           "type": "result",

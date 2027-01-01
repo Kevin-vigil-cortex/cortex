@@ -379,20 +379,20 @@
     {
      "type": "question",
      "label": "MANAGEMENT",
-     "question": "He has no compelling indications (no diabetes, CKD, or heart failure). Which is the most appropriate first-line antihypertensive choice?",
+     "question": "He has no compelling indications (no diabetes, CKD, or heart failure). His average is in the stage 2 range. Which is the most appropriate initial drug treatment?",
      "options": [
-      "A thiazide-type diuretic such as chlorthalidone (or another first-line agent: ACE inhibitor/ARB or dihydropyridine CCB)",
+      "Two first-line drugs from different classes, ideally in one pill, such as chlorthalidone with an ACE inhibitor or ARB",
       "An alpha-blocker such as doxazosin",
       "A beta-blocker such as atenolol",
       "Hydralazine plus isosorbide dinitrate"
      ],
      "answer": 0,
-     "explanation": "For primary (essential) hypertension without compelling indications, first-line agents are a thiazide-type diuretic (chlorthalidone or hydrochlorothiazide), an ACE inhibitor or ARB, or a dihydropyridine calcium channel blocker; chlorthalidone is a well-supported thiazide-type choice, matching this case's angle, so this is the answer. Alpha-blockers are not first-line and increased heart-failure events in trials. Beta-blockers are reserved for compelling indications like coronary disease or heart failure, not initial monotherapy for uncomplicated hypertension. Hydralazine/isosorbide dinitrate is used in specific heart-failure populations, not as initial therapy for essential hypertension."
+     "explanation": "For primary (essential) hypertension without compelling indications, first-line agents are a thiazide-type diuretic (chlorthalidone or hydrochlorothiazide), an ACE inhibitor or ARB, or a dihydropyridine calcium channel blocker. For stage 2 readings (140/90 mmHg or higher), the 2025 AHA/ACC guideline recommends starting two of these from different classes, ideally in a single pill; an ACE inhibitor and an ARB are not combined with each other. Alpha-blockers are not first-line and increased heart-failure events in trials. Beta-blockers are reserved for compelling indications like coronary disease or heart failure, not initial monotherapy for uncomplicated hypertension. Hydralazine/isosorbide dinitrate is used in specific heart-failure populations, not as initial therapy for essential hypertension."
     },
     {
      "type": "question",
      "label": "FOLLOW-UP",
-     "question": "After initiating a thiazide and lifestyle changes, what is the most appropriate monitoring and follow-up plan?",
+     "question": "After initiating a regimen that includes a thiazide, plus lifestyle changes, what is the most appropriate monitoring and follow-up plan?",
      "options": [
       "No follow-up needed unless he develops symptoms",
       "Recheck blood pressure in about one month and obtain basic metabolic panel to assess potassium and renal function",
@@ -407,7 +407,7 @@
    "pearls": [
     "Confirm hypertension with repeated, properly measured readings and out-of-office monitoring to exclude white-coat effect.",
     "Lifestyle change—DASH diet, sodium restriction, weight loss, alcohol moderation, exercise—is foundational and lowers BP substantially.",
-    "First-line agents without compelling indications are thiazide-type diuretics, ACE inhibitors/ARBs, or dihydropyridine CCBs.",
+    "First-line agents without compelling indications are thiazide-type diuretics, ACE inhibitors/ARBs, or dihydropyridine CCBs; start two of them together for stage 2 hypertension.",
     "After starting a thiazide, recheck BP and a metabolic panel in ~1 month to monitor potassium and renal function."
    ],
    "id": "fm-005"
@@ -4137,11 +4137,11 @@
      "options": [
       "Immediately on the day of the stroke at full dose",
       "Never, because he had a stroke",
-      "Delayed for several days to weeks depending on infarct size and bleeding risk, after repeat imaging excludes hemorrhagic transformation",
+      "Once repeat imaging excludes hemorrhagic transformation, often within several days, with a longer delay for very large infarcts",
       "Only if he develops a second stroke"
      ],
      "answer": 2,
-     "explanation": "After a cardioembolic ischemic stroke from atrial fibrillation, anticoagulation is generally delayed—often several days to a few weeks depending on infarct size (larger infarcts wait longer) and bleeding risk—after repeat imaging confirms no hemorrhagic transformation, balancing recurrent embolism against hemorrhage risk. Starting full-dose anticoagulation immediately on the day of the stroke markedly increases the risk of hemorrhagic transformation and is avoided. \"Never\" is wrong: his atrial fibrillation is a strong indication for long-term anticoagulation to prevent recurrence, and his prior nonadherence is exactly the gap to address. Waiting for a second stroke would forgo proven secondary prevention. A risk-stratified delay before initiating anticoagulation is the standard approach."
+     "explanation": "After a cardioembolic ischemic stroke from atrial fibrillation, anticoagulation starts after repeat imaging confirms no hemorrhagic transformation. Trials support starting a DOAC within about 4 days in many patients, while very large infarcts or any hemorrhage call for a longer, individualized delay, balancing recurrent embolism against hemorrhage risk. Starting full-dose anticoagulation immediately on the day of the stroke markedly increases the risk of hemorrhagic transformation and is avoided. \"Never\" is wrong: his atrial fibrillation is a strong indication for long-term anticoagulation to prevent recurrence, and his prior nonadherence is exactly the gap to address. Waiting for a second stroke would forgo proven secondary prevention. Individualized timing after imaging is the standard approach."
     }
    ],
    "diagnosis": "Acute ischemic stroke (left MCA, cardioembolic from atrial fibrillation)",
@@ -4149,7 +4149,7 @@
     "Emergent non-contrast head CT first to exclude hemorrhage; check glucose and nail down the last-known-well time.",
     "Before tPA, lower BP below 185/110 and screen for contraindications (recent hemorrhage/surgery, coagulopathy, active bleeding).",
     "Large-vessel occlusion (e.g., M1) warrants mechanical thrombectomy in addition to IV thrombolysis in eligible patients.",
-    "Delay anticoagulation for AF-related stroke days-to-weeks based on infarct size after excluding hemorrhagic transformation."
+    "Start a DOAC for AF-related stroke once imaging excludes hemorrhagic transformation: often within about 4 days, later for very large infarcts."
    ],
    "id": "fm-050"
   },
@@ -5106,11 +5106,11 @@
      "options": [
       "Immediate broad-spectrum IV antibiotics",
       "Urgent ERCP within 24 hours",
-      "Aggressive goal-directed IV crystalloid fluid resuscitation",
+      "Early goal-directed IV crystalloid fluid resuscitation",
       "Keep NPO for 7 days with total parenteral nutrition"
      ],
      "answer": 2,
-     "explanation": "Early, goal-directed IV crystalloid resuscitation (e.g., lactated Ringer's) is the cornerstone of management and reduces complications; this patient has tachycardia, hemoconcentration (Hct 49%), and an elevated BUN signaling volume depletion. Prophylactic antibiotics are not indicated in acute pancreatitis without evidence of infected necrosis or cholangitis. Urgent ERCP is reserved for gallstone pancreatitis with cholangitis or biliary obstruction—his picture is alcoholic with normal bilirubin and near-normal alkaline phosphatase. Prolonged NPO with TPN is outdated; early enteral feeding once tolerated is preferred and TPN increases infection risk. Fluid resuscitation with close monitoring of urine output and hematocrit is the priority.",
+     "explanation": "Early, goal-directed IV crystalloid resuscitation (e.g., lactated Ringer's) is the cornerstone of management and reduces complications; this patient has tachycardia, hemoconcentration (Hct 49%), and an elevated BUN signaling volume depletion, so a bolus followed by a moderate maintenance rate is appropriate. Very aggressive fluid rates cause overload without better outcomes. Prophylactic antibiotics are not indicated in acute pancreatitis without evidence of infected necrosis or cholangitis. Urgent ERCP is reserved for gallstone pancreatitis with cholangitis or biliary obstruction—his picture is alcoholic with normal bilirubin and near-normal alkaline phosphatase. Prolonged NPO with TPN is outdated; early enteral feeding once tolerated is preferred and TPN increases infection risk. Fluid resuscitation with close monitoring of urine output and hematocrit is the priority.",
      "key": 2
     },
     {
@@ -7651,7 +7651,7 @@
       "Her maternal history of osteoporosis"
      ],
      "answer": 1,
-     "explanation": "The 'timing hypothesis' is central: women under 60 and within 10 years of menopause onset, without contraindications, have the most favorable benefit-risk profile for systemic hormone therapy, with low absolute risk of cardiovascular and thromboembolic events. Her age and recent menopause (correct answer) make her a reasonable candidate. Migraine without aura is not a contraindication to systemic estrogen (aura raises stroke concern, especially with oral combined contraceptives, but is less relevant here). Occasional alcohol is not a deciding factor. Maternal osteoporosis is relevant to bone health and may even favor therapy but is not the primary determinant of HT safety. Contraindications to exclude include prior VTE, breast cancer, coronary disease, and unexplained bleeding — none of which she has."
+     "explanation": "The 'timing hypothesis' is central: women under 60 and within 10 years of menopause onset, without contraindications, have the most favorable benefit-risk profile for systemic hormone therapy, with low absolute risk of cardiovascular and thromboembolic events. Her age and recent menopause make her a reasonable candidate. Migraine without aura is not a contraindication to systemic estrogen (aura raises stroke concern, especially with oral combined contraceptives, but is less relevant here). Occasional alcohol is not a deciding factor. Maternal osteoporosis is relevant to bone health and may even favor therapy but is not the primary determinant of HT safety. Contraindications to exclude include prior VTE, breast cancer, coronary disease, and unexplained bleeding — none of which she has."
     },
     {
      "type": "question",
@@ -7664,12 +7664,12 @@
       "Combined oral contraceptive pill"
      ],
      "answer": 1,
-     "explanation": "Systemic estrogen is the most effective treatment for vasomotor symptoms, but unopposed estrogen in a woman with an intact uterus causes endometrial hyperplasia and cancer. She therefore needs estrogen PLUS a progestogen (correct answer) for endometrial protection. Estrogen alone is appropriate only after hysterectomy. Low-dose vaginal estrogen treats genitourinary atrophy but does not adequately control systemic hot flashes. A combined oral contraceptive delivers supraphysiologic estrogen doses inappropriate for a 51-year-old seeking symptom relief and carries higher thrombotic risk than low-dose menopausal HT. Transdermal estrogen may be preferred to minimize VTE risk, but it must still be combined with a progestogen."
+     "explanation": "Systemic estrogen is the most effective treatment for vasomotor symptoms, but unopposed estrogen in a woman with an intact uterus causes endometrial hyperplasia and cancer. She therefore needs estrogen PLUS a progestogen for endometrial protection. Estrogen alone is appropriate only after hysterectomy. Low-dose vaginal estrogen treats genitourinary atrophy but does not adequately control systemic hot flashes. A combined oral contraceptive delivers supraphysiologic estrogen doses inappropriate for a 51-year-old seeking symptom relief and carries higher thrombotic risk than low-dose menopausal HT. Transdermal estrogen may be preferred to minimize VTE risk, but it must still be combined with a progestogen."
     },
     {
      "type": "question",
      "label": "ALTERNATIVE THERAPY",
-     "question": "If she declined hormone therapy, which nonhormonal agent has the best evidence for reducing vasomotor symptoms?",
+     "question": "If she declined hormone therapy, which of these nonhormonal options has the best evidence for reducing vasomotor symptoms?",
      "options": [
       "Oral gabapentin at bedtime",
       "A low-dose SSRI or SNRI such as paroxetine or venlafaxine",
@@ -7677,7 +7677,7 @@
       "Clonidine transdermal patch"
      ],
      "answer": 1,
-     "explanation": "Low-dose SSRIs/SNRIs (e.g., paroxetine — the only FDA-approved nonhormonal agent for hot flashes — or venlafaxine) have the strongest evidence among nonhormonal options and are first-line when HT is contraindicated or declined (correct answer). Gabapentin can help, particularly nighttime symptoms, but is generally second-line with more sedation. Black cohosh and other botanicals have not shown consistent benefit over placebo in controlled trials. Clonidine has modest efficacy but limiting side effects (hypotension, dry mouth, rebound hypertension) and is less preferred. Newer NK3-receptor antagonists (fezolinetant) are also effective options. Importantly, paroxetine should be avoided in women taking tamoxifen due to CYP2D6 inhibition."
+     "explanation": "Low-dose SSRIs/SNRIs (e.g., paroxetine, which is FDA-approved for hot flashes, or venlafaxine) have the strongest evidence among the options listed and are a standard choice when HT is contraindicated or declined. Gabapentin can help, particularly nighttime symptoms, but is generally second-line with more sedation. Black cohosh and other botanicals have not shown consistent benefit over placebo in controlled trials. Clonidine has modest efficacy but limiting side effects (hypotension, dry mouth, rebound hypertension) and is less preferred. Newer drugs that block neurokinin receptors, fezolinetant (approved 2023) and elinzanetant (approved October 2025), are also effective FDA-approved options. Importantly, paroxetine should be avoided in women taking tamoxifen due to CYP2D6 inhibition."
     }
    ],
    "diagnosis": "Menopausal vasomotor symptoms (natural menopause)",
@@ -7685,7 +7685,7 @@
     "Menopause is a clinical diagnosis after 12 months of amenorrhea in women over 45; FSH testing is unnecessary and unreliable due to fluctuation.",
     "Women under 60 and within 10 years of menopause have the most favorable benefit-risk balance for systemic hormone therapy (the timing hypothesis).",
     "A woman with an intact uterus requires a progestogen alongside estrogen to prevent endometrial hyperplasia and carcinoma.",
-    "When HT is declined or contraindicated, low-dose SSRIs/SNRIs (paroxetine, venlafaxine) are first-line nonhormonal therapy."
+    "When HT is declined or contraindicated, low-dose SSRIs/SNRIs (paroxetine, venlafaxine) and the neurokinin-receptor blockers fezolinetant and elinzanetant are effective nonhormonal options."
    ],
    "id": "fm-091"
   },
@@ -7721,7 +7721,7 @@
       "Secondary osteoporosis pending confirmatory bone biopsy"
      ],
      "answer": 1,
-     "explanation": "A T-score of -2.5 or below at the spine, femoral neck, or total hip defines osteoporosis; her lumbar T-score of -2.6 meets this threshold. Independently, a low-trauma (fragility) fracture from a fall from standing height clinically establishes osteoporosis regardless of T-score. Both criteria are met (correct answer). Osteopenia is defined as a T-score between -1.0 and -2.5, which does not apply here. Her fall from standing height is low-energy, so this is not merely a traumatic fracture in normal bone. Bone biopsy is not required to diagnose osteoporosis; it is reserved for rare cases suspicious for osteomalacia or other metabolic bone disease."
+     "explanation": "A T-score of -2.5 or below at the spine, femoral neck, or total hip defines osteoporosis; her lumbar T-score of -2.6 meets this threshold. Independently, a low-trauma (fragility) fracture from a fall from standing height clinically establishes osteoporosis regardless of T-score. Both criteria are met. Osteopenia is defined as a T-score between -1.0 and -2.5, which does not apply here. Her fall from standing height is low-energy, so this is not merely a traumatic fracture in normal bone. Bone biopsy is not required to diagnose osteoporosis; it is reserved for rare cases suspicious for osteomalacia or other metabolic bone disease."
     },
     {
      "type": "question",
@@ -7734,7 +7734,7 @@
       "No labs are needed; begin treatment immediately"
      ],
      "answer": 1,
-     "explanation": "Even with a clear diagnosis, a basic secondary workup is standard to detect treatable contributors and ensure safe therapy. A reasonable panel includes CBC, serum calcium, phosphate, creatinine (renal function affects drug choice), 25-hydroxyvitamin D, and TSH; many add PTH and 24-hour urinary calcium (correct answer). Her chronic PPI use, low sun exposure, and lack of supplementation make vitamin D deficiency likely. SPEP/bone marrow biopsy is excessive without features of myeloma. Celiac serology and cortisol are sent selectively when history suggests malabsorption or Cushing syndrome, not as the initial routine panel. Skipping labs risks missing hypovitaminosis D or hypocalcemia, which must be corrected before bisphosphonate therapy to avoid worsening hypocalcemia."
+     "explanation": "Even with a clear diagnosis, a basic secondary workup is standard to detect treatable contributors and ensure safe therapy. A reasonable panel includes CBC, serum calcium, phosphate, creatinine (renal function affects drug choice), 25-hydroxyvitamin D, and TSH; many add PTH and 24-hour urinary calcium. Her chronic PPI use, low sun exposure, and lack of supplementation make vitamin D deficiency likely. SPEP/bone marrow biopsy is excessive without features of myeloma. Celiac serology and cortisol are sent selectively when history suggests malabsorption or Cushing syndrome, not as the initial routine panel. Skipping labs risks missing hypovitaminosis D or hypocalcemia, which must be corrected before bisphosphonate therapy to avoid worsening hypocalcemia."
     },
     {
      "type": "result",
@@ -7752,7 +7752,7 @@
       "Start denosumab and stop all calcium intake"
      ],
      "answer": 1,
-     "explanation": "Oral bisphosphonates (e.g., alendronate, risedronate) are first-line therapy for postmenopausal osteoporosis given proven fracture reduction, low cost, and safety. However, her vitamin D is deficient (18 ng/mL); starting a bisphosphonate without correcting this risks hypocalcemia and reduces efficacy. The correct approach is to replete vitamin D and ensure adequate calcium intake, then begin alendronate (correct answer). Starting a bisphosphonate without vitamin D correction is unsafe. Teriparatide (an anabolic) is reserved for very high-risk patients or those failing/intolerant of bisphosphonates, not routine first-line. Denosumab is a second-line option, and stopping calcium would precipitate hypocalcemia — calcium and vitamin D adequacy is essential with denosumab."
+     "explanation": "Oral bisphosphonates (e.g., alendronate, risedronate) are first-line therapy for postmenopausal osteoporosis given proven fracture reduction, low cost, and safety. However, her vitamin D is deficient (18 ng/mL); starting a bisphosphonate without correcting this risks hypocalcemia and reduces efficacy. The correct approach is to replete vitamin D and ensure adequate calcium intake, then begin alendronate. Starting a bisphosphonate without vitamin D correction is unsafe. Teriparatide (an anabolic) is reserved for very high-risk patients or those failing/intolerant of bisphosphonates, not routine first-line. Denosumab is a second-line option, and stopping calcium would precipitate hypocalcemia — calcium and vitamin D adequacy is essential with denosumab."
     },
     {
      "type": "question",
@@ -7765,7 +7765,7 @@
       "Annual repeat DEXA scanning every 12 months"
      ],
      "answer": 1,
-     "explanation": "Fracture prevention requires reducing both bone fragility and fall risk. A multifactorial intervention — removing home hazards (e.g., the rug she tripped on), prescribing balance and strengthening exercise, reviewing medications for those that increase fall risk, correcting vision, and supplementing vitamin D — is the evidence-based strategy (correct answer). Bed rest accelerates bone loss and muscle deconditioning, paradoxically increasing fracture risk. A wheelchair is unnecessary and promotes deconditioning in an ambulatory patient. Repeat DEXA is typically performed at 1-2 year intervals to monitor therapy, not annually, and monitoring density does not itself prevent falls. Addressing modifiable fall risks complements antiresorptive therapy."
+     "explanation": "Fracture prevention requires reducing both bone fragility and fall risk. A multifactorial intervention — removing home hazards (e.g., the rug she tripped on), prescribing balance and strengthening exercise, reviewing medications for those that increase fall risk, correcting vision, and supplementing vitamin D — is the evidence-based strategy. Bed rest accelerates bone loss and muscle deconditioning, paradoxically increasing fracture risk. A wheelchair is unnecessary and promotes deconditioning in an ambulatory patient. Repeat DEXA is typically performed at 1-2 year intervals to monitor therapy, not annually, and monitoring density does not itself prevent falls. Addressing modifiable fall risks complements antiresorptive therapy."
     }
    ],
    "diagnosis": "Postmenopausal osteoporosis with fragility fracture and vitamin D deficiency",
@@ -7804,7 +7804,7 @@
       "Begin a cholinesterase inhibitor empirically and observe response"
      ],
      "answer": 1,
-     "explanation": "The first step in evaluating suspected dementia is to objectively quantify cognition with a validated bedside instrument such as the Montreal Cognitive Assessment (MoCA) or Mini-Mental State Exam (MMSE) (correct answer). This establishes severity, guides the workup, and provides a baseline for tracking. Neuroimaging is part of the evaluation but follows confirmation of impairment and helps exclude structural and vascular causes — it is not the very first step. Amyloid PET is a specialized, costly test reserved for diagnostic uncertainty, not initial screening. Empiric cholinesterase inhibitors should not be started before establishing the diagnosis and excluding reversible causes; doing so risks treating the wrong condition."
+     "explanation": "The first step in evaluating suspected dementia is to objectively quantify cognition with a validated bedside instrument such as the Montreal Cognitive Assessment (MoCA) or Mini-Mental State Exam (MMSE). This establishes severity, guides the workup, and provides a baseline for tracking. Neuroimaging is part of the evaluation but follows confirmation of impairment and helps exclude structural and vascular causes — it is not the very first step. Amyloid PET is a specialized, costly test reserved for diagnostic uncertainty, not initial screening. Empiric cholinesterase inhibitors should not be started before establishing the diagnosis and excluding reversible causes; doing so risks treating the wrong condition."
     },
     {
      "type": "result",
@@ -7822,7 +7822,7 @@
       "Markedly improved cognition after a trial of an antidepressant"
      ],
      "answer": 1,
-     "explanation": "Alzheimer disease typically presents with an insidious, gradually progressive amnestic syndrome — impaired episodic memory and learning — with medial temporal (hippocampal) atrophy on MRI and a negative reversible-cause workup (correct answer). Stepwise decline with cortical infarcts suggests vascular dementia. Early prominent visual hallucinations with parkinsonism and fluctuating cognition point to dementia with Lewy bodies. Cognition that improves markedly with antidepressants suggests pseudodementia from depression, but her PHQ-9 is low and her course is progressive. Her normal TSH, B12, and nonreactive RPR exclude common reversible mimics, and the imaging is classic for a neurodegenerative amnestic dementia, making Alzheimer disease the leading diagnosis."
+     "explanation": "Alzheimer disease typically presents with an insidious, gradually progressive amnestic syndrome — impaired episodic memory and learning — with medial temporal (hippocampal) atrophy on MRI and a negative reversible-cause workup. Stepwise decline with cortical infarcts suggests vascular dementia. Early prominent visual hallucinations with parkinsonism and fluctuating cognition point to dementia with Lewy bodies. Cognition that improves markedly with antidepressants suggests pseudodementia from depression, but her PHQ-9 is low and her course is progressive. Her normal TSH, B12, and nonreactive RPR exclude common reversible mimics, and the imaging is classic for a neurodegenerative amnestic dementia, making Alzheimer disease the leading diagnosis."
     },
     {
      "type": "question",
@@ -7835,7 +7835,7 @@
       "A high-dose anticholinergic to reduce agitation"
      ],
      "answer": 0,
-     "explanation": "Cholinesterase inhibitors (donepezil, rivastigmine, galantamine) are first-line for mild-to-moderate Alzheimer disease and provide modest symptomatic benefit; memantine can be added in moderate-to-severe disease (correct answer is index 0). Antipsychotics like risperidone are not cognitive therapies and carry a black-box warning for increased mortality in dementia; they are reserved for severe, dangerous behavioral symptoms after nonpharmacologic measures fail. Benzodiazepines worsen cognition, increase fall and delirium risk, and have no role in treating memory. Anticholinergics are directly harmful in Alzheimer disease because they oppose the cholinergic deficit and worsen confusion. Counseling, caregiver support, and safety planning are equally important alongside medication."
+     "explanation": "Cholinesterase inhibitors (donepezil, rivastigmine, galantamine) are first-line for mild-to-moderate Alzheimer disease and provide modest symptomatic benefit; memantine can be added in moderate-to-severe disease. Antipsychotics like risperidone are not cognitive therapies and carry a black-box warning for increased mortality in dementia; they are reserved for severe, dangerous behavioral symptoms after nonpharmacologic measures fail. Benzodiazepines worsen cognition, increase fall and delirium risk, and have no role in treating memory. Anticholinergics are directly harmful in Alzheimer disease because they oppose the cholinergic deficit and worsen confusion. Counseling, caregiver support, and safety planning are equally important alongside medication."
     },
     {
      "type": "question",
@@ -7848,7 +7848,7 @@
       "Prescribe a sedative to keep her calm at home"
      ],
      "answer": 1,
-     "explanation": "Safety is paramount once dementia impairs daily function. Getting lost while driving and leaving the stove on signal real danger; the clinician should formally assess driving fitness (and often recommend cessation or a driving evaluation), mitigate home hazards (e.g., stove safety devices), and initiate advance care planning while she still has decision-making capacity (correct answer). Calling these normal aging is inaccurate and unsafe. Immediate nursing home placement is premature and not the least-restrictive option for someone with a supportive spouse at home. Sedatives increase fall and delirium risk and do not address the underlying safety problems. Caregiver education and connection to support resources are essential components."
+     "explanation": "Safety is paramount once dementia impairs daily function. Getting lost while driving and leaving the stove on signal real danger; the clinician should formally assess driving fitness (and often recommend cessation or a driving evaluation), mitigate home hazards (e.g., stove safety devices), and initiate advance care planning while she still has decision-making capacity. Calling these normal aging is inaccurate and unsafe. Immediate nursing home placement is premature and not the least-restrictive option for someone with a supportive spouse at home. Sedatives increase fall and delirium risk and do not address the underlying safety problems. Caregiver education and connection to support resources are essential components."
     }
    ],
    "diagnosis": "Dementia, Alzheimer type",
@@ -7887,7 +7887,7 @@
       "His disorientation to time"
      ],
      "answer": 1,
-     "explanation": "Delirium is defined by an acute onset, a fluctuating course, and inattention, typically with altered level of consciousness and an identifiable medical trigger (correct answer). His symptoms developed over hours, wax and wane, worsen in the evening (sundowning pattern), and he cannot sustain attention — hallmarks of delirium. Age and pre-existing cognitive impairment are risk factors for delirium but do not by themselves distinguish it from dementia. Memory loss and disorientation occur in both conditions and are nonspecific. The Confusion Assessment Method (CAM) operationalizes this: acute onset/fluctuating course AND inattention, plus either disorganized thinking or altered consciousness. Dementia alone progresses gradually without this acute attentional disturbance."
+     "explanation": "Delirium is defined by an acute onset, a fluctuating course, and inattention, typically with altered level of consciousness and an identifiable medical trigger. His symptoms developed over hours, wax and wane, worsen in the evening (sundowning pattern), and he cannot sustain attention — hallmarks of delirium. Age and pre-existing cognitive impairment are risk factors for delirium but do not by themselves distinguish it from dementia. Memory loss and disorientation occur in both conditions and are nonspecific. The Confusion Assessment Method (CAM) operationalizes this: acute onset/fluctuating course AND inattention, plus either disorganized thinking or altered consciousness. Dementia alone progresses gradually without this acute attentional disturbance."
     },
     {
      "type": "question",
@@ -7900,7 +7900,7 @@
       "Order a stat CT head and lumbar puncture as the priority"
      ],
      "answer": 1,
-     "explanation": "The cornerstone of delirium management is identifying and reversing precipitants (correct answer). This patient has multiple correctable contributors: opioids, diphenhydramine (a strongly anticholinergic deliriogenic drug), likely urinary retention/infection, constipation, dehydration with hypotension and tachycardia, hypoxemia, and poor sleep. Addressing these resolves most delirium. Antipsychotics treat only symptoms, do not shorten delirium, and carry risk — reserved for severe agitation endangering safety. Physical restraints worsen agitation, injury, and delirium and should be avoided. CT head and LP are low-yield without focal deficits, trauma, or meningeal signs; pursuing them first delays correction of the obvious metabolic/iatrogenic causes that explain his picture."
+     "explanation": "The cornerstone of delirium management is identifying and reversing precipitants. This patient has multiple correctable contributors: opioids, diphenhydramine (a strongly anticholinergic deliriogenic drug), likely urinary retention/infection, constipation, dehydration with hypotension and tachycardia, hypoxemia, and poor sleep. Addressing these resolves most delirium. Antipsychotics treat only symptoms, do not shorten delirium, and carry risk — reserved for severe agitation endangering safety. Physical restraints worsen agitation, injury, and delirium and should be avoided. CT head and LP are low-yield without focal deficits, trauma, or meningeal signs; pursuing them first delays correction of the obvious metabolic/iatrogenic causes that explain his picture."
     },
     {
      "type": "result",
@@ -7918,7 +7918,7 @@
       "Begin broad-spectrum antibiotics and otherwise observe without changing medications"
      ],
      "answer": 1,
-     "explanation": "Effective management targets every identified precipitant simultaneously (correct answer): treat the UTI, relieve the 480 mL retention (recatheterize/ensure drainage) and constipation, rehydrate to correct the prerenal state and hypotension, discontinue deliriogenic agents (diphenhydramine, minimize opioids), optimize oxygenation, and provide scheduled acetaminophen with as-needed low-dose opioid only if needed. Increasing oxycodone and continuing diphenhydramine would deepen delirium. A benzodiazepine drip worsens delirium except in alcohol/sedative withdrawal, which he does not have. Antibiotics alone, while necessary for the UTI, ignore retention, constipation, dehydration, and offending drugs — partial treatment leaves him delirious. Multicomponent correction plus nonpharmacologic measures (reorientation, sleep hygiene, early mobilization) is the standard."
+     "explanation": "Effective management targets every identified precipitant simultaneously: treat the UTI, relieve the 480 mL retention (recatheterize/ensure drainage) and constipation, rehydrate to correct the prerenal state and hypotension, discontinue deliriogenic agents (diphenhydramine, minimize opioids), optimize oxygenation, and provide scheduled acetaminophen with as-needed low-dose opioid only if needed. Increasing oxycodone and continuing diphenhydramine would deepen delirium. A benzodiazepine drip worsens delirium except in alcohol/sedative withdrawal, which he does not have. Antibiotics alone, while necessary for the UTI, ignore retention, constipation, dehydration, and offending drugs — partial treatment leaves him delirious. Multicomponent correction plus nonpharmacologic measures (reorientation, sleep hygiene, early mobilization) is the standard."
     },
     {
      "type": "question",
@@ -7931,7 +7931,7 @@
       "A high-dose antipsychotic to ensure deep sedation"
      ],
      "answer": 0,
-     "explanation": "When agitation threatens safety and nonpharmacologic measures fail, a low-dose antipsychotic (low-dose haloperidol or an atypical such as quetiapine/olanzapine) used at the lowest effective dose for the shortest time is preferred (correct answer). Benzodiazepines generally worsen delirium and are reserved for alcohol or sedative-hypnotic withdrawal or seizures. Diphenhydramine is anticholinergic and is itself a likely cause of his delirium — using it would worsen the problem. High-dose antipsychotics increase risks of QT prolongation, oversedation, falls, and extrapyramidal effects without benefit. Antipsychotics do not treat or shorten delirium; they only manage dangerous agitation while the underlying precipitants are corrected, and should be tapered off promptly."
+     "explanation": "When agitation threatens safety and nonpharmacologic measures fail, a low-dose antipsychotic (low-dose haloperidol or an atypical such as quetiapine/olanzapine) used at the lowest effective dose for the shortest time is preferred. Benzodiazepines generally worsen delirium and are reserved for alcohol or sedative-hypnotic withdrawal or seizures. Diphenhydramine is anticholinergic and is itself a likely cause of his delirium — using it would worsen the problem. High-dose antipsychotics increase risks of QT prolongation, oversedation, falls, and extrapyramidal effects without benefit. Antipsychotics do not treat or shorten delirium; they only manage dangerous agitation while the underlying precipitants are corrected, and should be tapered off promptly."
     },
     {
      "type": "question",
@@ -7944,7 +7944,7 @@
       "Keeping the room dark and quiet at all hours to maximize rest"
      ],
      "answer": 1,
-     "explanation": "Multicomponent nonpharmacologic protocols (modeled on the Hospital Elder Life Program) are the best-proven strategy to prevent delirium: repeated reorientation, early mobilization, normalized sleep-wake cycles, ensuring glasses and hearing aids are used, maintaining hydration and nutrition, minimizing tethers (lines, catheters), and avoiding deliriogenic medications (correct answer). Prophylactic antipsychotics do not prevent delirium and carry harm, so routine use is not recommended. Physical restraints increase agitation, injury, and delirium and should be avoided. Keeping the room dark at all hours disrupts circadian cues; the goal is daytime light and stimulation with a quiet, dark environment only at night to preserve normal sleep-wake rhythm."
+     "explanation": "Multicomponent nonpharmacologic protocols (modeled on the Hospital Elder Life Program) are the best-proven strategy to prevent delirium: repeated reorientation, early mobilization, normalized sleep-wake cycles, ensuring glasses and hearing aids are used, maintaining hydration and nutrition, minimizing tethers (lines, catheters), and avoiding deliriogenic medications. Prophylactic antipsychotics do not prevent delirium and carry harm, so routine use is not recommended. Physical restraints increase agitation, injury, and delirium and should be avoided. Keeping the room dark at all hours disrupts circadian cues; the goal is daytime light and stimulation with a quiet, dark environment only at night to preserve normal sleep-wake rhythm."
     }
    ],
    "diagnosis": "Delirium (multifactorial) in a hospitalized elder",
@@ -7983,7 +7983,7 @@
       "The head-thrust (head-impulse) test alone"
      ],
      "answer": 1,
-     "explanation": "The Dix-Hallpike maneuver is the diagnostic test for posterior-canal benign paroxysmal positional vertigo (BPPV) (correct answer). Rapidly moving the patient from sitting to a head-hanging position with the head turned 45 degrees provokes characteristic upbeating-torsional nystagmus and vertigo after a brief latency, fatiguing within a minute. Romberg assesses proprioception/balance and does not localize positional vertigo. Caloric testing evaluates horizontal canal function and is a specialized vestibular lab test, not a first-line office maneuver for suspected BPPV. The head-impulse test helps distinguish peripheral from central causes in acute continuous vestibular syndrome (HINTS exam), but it is not the confirmatory test for episodic positional vertigo like BPPV."
+     "explanation": "The Dix-Hallpike maneuver is the diagnostic test for posterior-canal benign paroxysmal positional vertigo (BPPV). Rapidly moving the patient from sitting to a head-hanging position with the head turned 45 degrees provokes characteristic upbeating-torsional nystagmus and vertigo after a brief latency, fatiguing within a minute. Romberg assesses proprioception/balance and does not localize positional vertigo. Caloric testing evaluates horizontal canal function and is a specialized vestibular lab test, not a first-line office maneuver for suspected BPPV. The head-impulse test helps distinguish peripheral from central causes in acute continuous vestibular syndrome (HINTS exam), but it is not the confirmatory test for episodic positional vertigo like BPPV."
     },
     {
      "type": "result",
@@ -8001,7 +8001,7 @@
       "Cerebellar stroke"
      ],
      "answer": 1,
-     "explanation": "Brief, position-triggered vertigo with latency, fatigability, and upbeating-torsional nystagmus on Dix-Hallpike is classic for posterior-canal BPPV, caused by displaced otoconia (correct answer). Vestibular neuritis produces acute, continuous (not positional) vertigo lasting days with persistent spontaneous nystagmus, often after a viral illness. Meniere disease features episodic vertigo lasting minutes to hours with hearing loss, tinnitus, and aural fullness — absent here. Cerebellar stroke would suggest a central cause: direction-changing or purely vertical nystagmus, gait ataxia, dysmetria, or other neurologic signs, none of which she has. Her reassuring neurologic exam and the textbook positional nystagmus pattern strongly favor a benign peripheral process."
+     "explanation": "Brief, position-triggered vertigo with latency, fatigability, and upbeating-torsional nystagmus on Dix-Hallpike is classic for posterior-canal BPPV, caused by displaced otoconia. Vestibular neuritis produces acute, continuous (not positional) vertigo lasting days with persistent spontaneous nystagmus, often after a viral illness. Meniere disease features episodic vertigo lasting minutes to hours with hearing loss, tinnitus, and aural fullness — absent here. Cerebellar stroke would suggest a central cause: direction-changing or purely vertical nystagmus, gait ataxia, dysmetria, or other neurologic signs, none of which she has. Her reassuring neurologic exam and the textbook positional nystagmus pattern strongly favor a benign peripheral process."
     },
     {
      "type": "question",
@@ -8014,7 +8014,7 @@
       "Referral for surgical canal occlusion"
      ],
      "answer": 1,
-     "explanation": "The Epley canalith repositioning maneuver is first-line treatment for posterior-canal BPPV and resolves symptoms in the majority after one or a few sessions by relocating otoconia out of the canal (correct answer). Vestibular suppressants like meclizine provide only brief symptomatic relief, can impair central compensation, and are not curative — they should be limited to short-term use. Urgent MRI is unnecessary when the history and Dix-Hallpike are classic and the neurologic exam is normal; imaging is reserved for atypical features or central signs. Surgical canal occlusion is a last resort for rare refractory cases, never first-line. Patients can also be taught home exercises (e.g., self-Epley/Brandt-Daroff) for recurrences."
+     "explanation": "The Epley canalith repositioning maneuver is first-line treatment for posterior-canal BPPV and resolves symptoms in the majority after one or a few sessions by relocating otoconia out of the canal. Vestibular suppressants like meclizine provide only brief symptomatic relief, can impair central compensation, and are not curative — they should be limited to short-term use. Urgent MRI is unnecessary when the history and Dix-Hallpike are classic and the neurologic exam is normal; imaging is reserved for atypical features or central signs. Surgical canal occlusion is a last resort for rare refractory cases, never first-line. Patients can also be taught home exercises (e.g., self-Epley/Brandt-Daroff) for recurrences."
     },
     {
      "type": "question",
@@ -8027,7 +8027,7 @@
       "A brief latency before the nystagmus begins"
      ],
      "answer": 1,
-     "explanation": "Central positional vertigo (e.g., cerebellar or brainstem lesion) is suggested by nystagmus that is purely vertical or direction-changing, does not fatigue, lacks latency, and is accompanied by gait ataxia or other neurologic signs (correct answer). These features should prompt urgent imaging. The other options describe classic benign peripheral BPPV features: short-duration vertigo that fatigues with repetition, symptoms provoked only by positional change, and a brief latency before nystagmus onset — all reassuring for a peripheral otoconial cause. Recognizing the central red flags helps avoid mislabeling a posterior-circulation stroke as benign vertigo, which can be catastrophic if missed."
+     "explanation": "Central positional vertigo (e.g., cerebellar or brainstem lesion) is suggested by nystagmus that is purely vertical or direction-changing, does not fatigue, lacks latency, and is accompanied by gait ataxia or other neurologic signs. These features should prompt urgent imaging. The other options describe classic benign peripheral BPPV features: short-duration vertigo that fatigues with repetition, symptoms provoked only by positional change, and a brief latency before nystagmus onset — all reassuring for a peripheral otoconial cause. Recognizing the central red flags helps avoid mislabeling a posterior-circulation stroke as benign vertigo, which can be catastrophic if missed."
     }
    ],
    "diagnosis": "Benign paroxysmal positional vertigo (posterior canal)",
@@ -8066,7 +8066,7 @@
       "Order a CT abdomen/pelvis as the first diagnostic step"
      ],
      "answer": 1,
-     "explanation": "Pelvic inflammatory disease (PID) is a clinical diagnosis treated empirically because delays risk infertility, ectopic pregnancy, and chronic pain. In a sexually active young woman with pelvic pain plus cervical motion tenderness, uterine, or adnexal tenderness, the threshold to diagnose and treat is intentionally low (correct answer). Her mucopurulent discharge, friable cervix, and bilateral adnexal/cervical motion tenderness fit PID, not a simple UTI; treating only for cystitis would miss the diagnosis. Waiting for cultures before treating is unsafe given the complication risk. CT is not the first-line test — pelvic ultrasound is preferred if imaging is needed (e.g., to assess for tubo-ovarian abscess), but it should not delay empiric therapy."
+     "explanation": "Pelvic inflammatory disease (PID) is a clinical diagnosis treated empirically because delays risk infertility, ectopic pregnancy, and chronic pain. In a sexually active young woman with pelvic pain plus cervical motion tenderness, uterine, or adnexal tenderness, the threshold to diagnose and treat is intentionally low. Her mucopurulent discharge, friable cervix, and bilateral adnexal/cervical motion tenderness fit PID, not a simple UTI; treating only for cystitis would miss the diagnosis. Waiting for cultures before treating is unsafe given the complication risk. CT is not the first-line test — pelvic ultrasound is preferred if imaging is needed (e.g., to assess for tubo-ovarian abscess), but it should not delay empiric therapy."
     },
     {
      "type": "result",
@@ -8084,7 +8084,7 @@
       "Inpatient IV antibiotics for all cases of PID"
      ],
      "answer": 1,
-     "explanation": "Outpatient PID treatment must cover gonorrhea, chlamydia, and anaerobes. The recommended regimen is a single IM dose of ceftriaxone plus oral doxycycline for 14 days plus oral metronidazole (correct answer). Azithromycin monotherapy does not adequately cover gonorrhea or provide the anaerobic and sustained chlamydial coverage needed. Fluoroquinolone monotherapy is no longer recommended because of widespread gonococcal resistance. Hospitalization with IV antibiotics is reserved for specific indications — pregnancy, severe illness, inability to tolerate oral therapy, tubo-ovarian abscess, failed outpatient treatment, or surgical emergencies — none of which apply to this stable patient with a normal ultrasound, so outpatient management is appropriate."
+     "explanation": "Outpatient PID treatment must cover gonorrhea, chlamydia, and anaerobes. The recommended regimen is a single IM dose of ceftriaxone plus oral doxycycline for 14 days plus oral metronidazole. Azithromycin monotherapy does not adequately cover gonorrhea or provide the anaerobic and sustained chlamydial coverage needed. Fluoroquinolone monotherapy is no longer recommended because of widespread gonococcal resistance. Hospitalization with IV antibiotics is reserved for specific indications — pregnancy, severe illness, inability to tolerate oral therapy, tubo-ovarian abscess, failed outpatient treatment, or surgical emergencies — none of which apply to this stable patient with a normal ultrasound, so outpatient management is appropriate."
     },
     {
      "type": "question",
@@ -8097,7 +8097,7 @@
       "Repeat full antibiotic course monthly for prophylaxis"
      ],
      "answer": 1,
-     "explanation": "PID is sexually transmitted, so partner management is essential: sexual partners from the prior 60 days should be evaluated and treated (often via expedited partner therapy where permitted) to prevent reinfection, and she should be counseled on consistent condom use and screened for other STIs including HIV and syphilis (correct answer). Waiting for complications before notifying partners perpetuates transmission and reinfection. She does not have an IUD, so removal is irrelevant; even when an IUD is present, it is usually left in place during PID treatment unless there is no clinical improvement. Monthly prophylactic antibiotics are not indicated and promote resistance. Reexamination within 72 hours confirms clinical improvement."
+     "explanation": "PID is sexually transmitted, so partner management is essential: sexual partners from the prior 60 days should be evaluated and treated (often via expedited partner therapy where permitted) to prevent reinfection, and she should be counseled on consistent condom use and screened for other STIs including HIV and syphilis. Waiting for complications before notifying partners perpetuates transmission and reinfection. She does not have an IUD, so removal is irrelevant; even when an IUD is present, it is usually left in place during PID treatment unless there is no clinical improvement. Monthly prophylactic antibiotics are not indicated and promote resistance. Reexamination within 72 hours confirms clinical improvement."
     },
     {
      "type": "question",
@@ -8110,7 +8110,7 @@
       "Cervical incompetence"
      ],
      "answer": 1,
-     "explanation": "PID damages the fallopian tubes through inflammation and scarring, markedly increasing the risk of tubal-factor infertility and ectopic pregnancy; the risk rises with each subsequent episode, and chronic pelvic pain is also common (correct answer). Fitz-Hugh-Curtis syndrome (perihepatitis) is another recognized complication. Endometrial carcinoma is unrelated to PID. Ovarian torsion is associated with adnexal masses/cysts, not with PID-related tubal scarring. Cervical incompetence is related to cervical trauma or congenital factors and obstetric history, not to ascending pelvic infection. Emphasizing these reproductive consequences underscores why prompt empiric treatment and partner management are so important in young women."
+     "explanation": "PID damages the fallopian tubes through inflammation and scarring, markedly increasing the risk of tubal-factor infertility and ectopic pregnancy; the risk rises with each subsequent episode, and chronic pelvic pain is also common. Fitz-Hugh-Curtis syndrome (perihepatitis) is another recognized complication. Endometrial carcinoma is unrelated to PID. Ovarian torsion is associated with adnexal masses/cysts, not with PID-related tubal scarring. Cervical incompetence is related to cervical trauma or congenital factors and obstetric history, not to ascending pelvic infection. Emphasizing these reproductive consequences underscores why prompt empiric treatment and partner management are so important in young women."
     }
    ],
    "diagnosis": "Pelvic inflammatory disease",
@@ -8149,7 +8149,7 @@
       "Order a CT of the abdomen and pelvis as the first test"
      ],
      "answer": 0,
-     "explanation": "Any pregnant woman with abdominal pain and bleeding has an ectopic pregnancy until proven otherwise. The essential first steps are a quantitative serum beta-hCG and transvaginal ultrasound to localize the pregnancy (correct answer is index 0). Her risk factors — prior PID/chlamydia, an IUD, and a uterus smaller than dates — heighten concern. Assuming a threatened miscarriage and discharging her could be fatal if she has a tubal ectopic that ruptures. Dilation and curettage is inappropriate before confirming an intrauterine pregnancy is absent and would not be the immediate diagnostic move. CT exposes the pregnancy to radiation and is not the imaging test of choice; transvaginal ultrasound is far more useful for locating an early pregnancy."
+     "explanation": "Any pregnant woman with abdominal pain and bleeding has an ectopic pregnancy until proven otherwise. The essential first steps are a quantitative serum beta-hCG and transvaginal ultrasound to localize the pregnancy. Her risk factors — prior PID/chlamydia, an IUD, and a uterus smaller than dates — heighten concern. Assuming a threatened miscarriage and discharging her could be fatal if she has a tubal ectopic that ruptures. Dilation and curettage is inappropriate before confirming an intrauterine pregnancy is absent and would not be the immediate diagnostic move. CT exposes the pregnancy to radiation and is not the imaging test of choice; transvaginal ultrasound is far more useful for locating an early pregnancy."
     },
     {
      "type": "result",
@@ -8167,7 +8167,7 @@
       "The findings are diagnostic of a molar pregnancy"
      ],
      "answer": 1,
-     "explanation": "The discriminatory zone is the beta-hCG level (commonly ~1,500-2,000 mIU/mL transvaginally, with many centers using ~3,500 to be conservative) above which an intrauterine pregnancy should be visible. With a beta-hCG of 2,400 mIU/mL, an empty uterus, an adnexal mass, and free fluid, an ectopic pregnancy is strongly suggested (correct answer). A normal pregnancy this large should usually be seen, so 'too small to visualize' is not reassuring at this level. There is no evidence of completed miscarriage (closed os, no tissue passed, persistent adnexal findings). A molar pregnancy classically shows a markedly elevated beta-hCG with a 'snowstorm' uterine pattern, not an adnexal mass with an empty uterus."
+     "explanation": "The discriminatory zone is the beta-hCG level (commonly ~1,500-2,000 mIU/mL transvaginally, with many centers using ~3,500 to be conservative) above which an intrauterine pregnancy should be visible. With a beta-hCG of 2,400 mIU/mL, an empty uterus, an adnexal mass, and free fluid, an ectopic pregnancy is strongly suggested. A normal pregnancy this large should usually be seen, so 'too small to visualize' is not reassuring at this level. There is no evidence of completed miscarriage (closed os, no tissue passed, persistent adnexal findings). A molar pregnancy classically shows a markedly elevated beta-hCG with a 'snowstorm' uterine pattern, not an adnexal mass with an empty uterus."
     },
     {
      "type": "question",
@@ -8180,7 +8180,7 @@
       "The presence of a prior chlamydial infection"
      ],
      "answer": 1,
-     "explanation": "Methotrexate is appropriate for a hemodynamically stable patient with a small, unruptured ectopic, a relatively low and not rapidly rising beta-hCG, no fetal cardiac activity, ability to follow up, and no contraindications (e.g., hepatic/renal/hematologic disease, breastfeeding, immunodeficiency) (correct answer). Rh status matters for giving anti-D immunoglobulin (she is O negative and should receive it), but it does not determine methotrexate candidacy. Age and a remote chlamydial infection do not govern the medical-versus-surgical decision. If she had hemodynamic instability, rupture, significant free fluid with peritoneal signs, or a high beta-hCG, surgical management (laparoscopic salpingostomy or salpingectomy) would be required instead."
+     "explanation": "Methotrexate is appropriate for a hemodynamically stable patient with a small, unruptured ectopic, a relatively low and not rapidly rising beta-hCG, no fetal cardiac activity, ability to follow up, and no contraindications (e.g., hepatic/renal/hematologic disease, breastfeeding, immunodeficiency). Rh status matters for giving anti-D immunoglobulin (she is O negative and should receive it), but it does not determine methotrexate candidacy. Age and a remote chlamydial infection do not govern the medical-versus-surgical decision. If she had hemodynamic instability, rupture, significant free fluid with peritoneal signs, or a high beta-hCG, surgical management (laparoscopic salpingostomy or salpingectomy) would be required instead."
     },
     {
      "type": "result",
@@ -8198,7 +8198,7 @@
       "Discharge with strict return precautions"
      ],
      "answer": 1,
-     "explanation": "Her hypotension, tachycardia, peritoneal signs, shoulder-tip pain (referred from diaphragmatic irritation by hemoperitoneum), falling hemoglobin, and increasing free fluid indicate a ruptured ectopic pregnancy with hemorrhage. She requires immediate resuscitation with IV fluids and blood products and emergent surgery — laparoscopy or laparotomy with salpingectomy (correct answer). Methotrexate is contraindicated now because she is unstable and ruptured. Waiting 48 hours for a repeat beta-hCG would be fatal in active intra-abdominal hemorrhage. Discharge is obviously unsafe. She should also receive anti-D immunoglobulin given her Rh-negative status. Ruptured ectopic pregnancy is a surgical emergency and the leading cause of first-trimester maternal death."
+     "explanation": "Her hypotension, tachycardia, peritoneal signs, shoulder-tip pain (referred from diaphragmatic irritation by hemoperitoneum), falling hemoglobin, and increasing free fluid indicate a ruptured ectopic pregnancy with hemorrhage. She requires immediate resuscitation with IV fluids and blood products and emergent surgery — laparoscopy or laparotomy with salpingectomy. Methotrexate is contraindicated now because she is unstable and ruptured. Waiting 48 hours for a repeat beta-hCG would be fatal in active intra-abdominal hemorrhage. Discharge is obviously unsafe. She should also receive anti-D immunoglobulin given her Rh-negative status. Ruptured ectopic pregnancy is a surgical emergency and the leading cause of first-trimester maternal death."
     },
     {
      "type": "question",
@@ -8211,7 +8211,7 @@
       "She should avoid pregnancy permanently because recurrence is certain"
      ],
      "answer": 1,
-     "explanation": "A prior ectopic pregnancy is the strongest risk factor for a recurrent ectopic, so she should be counseled that in any future pregnancy she needs early evaluation with beta-hCG and transvaginal ultrasound to confirm an intrauterine location (correct answer). Removal of one tube (salpingectomy) does not render her infertile — the contralateral tube and ovary remain, and many women conceive normally afterward, so 'never conceive again' is false. The claim of no increased risk ignores that tubal damage and her prior PID/chlamydia history elevate recurrence risk even with the affected tube removed. Permanently avoiding pregnancy is unwarranted; recurrence is increased but far from certain. She should also receive contraceptive counseling and, given her Rh-negative status, anti-D prophylaxis in future at-risk pregnancies."
+     "explanation": "A prior ectopic pregnancy is the strongest risk factor for a recurrent ectopic, so she should be counseled that in any future pregnancy she needs early evaluation with beta-hCG and transvaginal ultrasound to confirm an intrauterine location. Removal of one tube (salpingectomy) does not render her infertile — the contralateral tube and ovary remain, and many women conceive normally afterward, so 'never conceive again' is false. The claim of no increased risk ignores that tubal damage and her prior PID/chlamydia history elevate recurrence risk even with the affected tube removed. Permanently avoiding pregnancy is unwarranted; recurrence is increased but far from certain. She should also receive contraceptive counseling and, given her Rh-negative status, anti-D prophylaxis in future at-risk pregnancies."
     }
    ],
    "diagnosis": "Ruptured ectopic (tubal) pregnancy",
@@ -8250,7 +8250,7 @@
       "Call the police immediately based on the injury pattern"
      ],
      "answer": 1,
-     "explanation": "Safe screening requires interviewing the patient alone, in a private and confidential setting, with the partner out of the room (correct answer). Asking about abuse in front of a potential perpetrator can escalate danger and prevents honest disclosure. Avoiding the question entirely fails the patient; the USPSTF recommends screening women of reproductive age for intimate partner violence and connecting those who screen positive to support services. Calling police without the patient's consent removes her autonomy, can increase her risk, and is generally not the clinician's first action unless there is an imminent, mandatory-reporting situation. Use a professional interpreter rather than the partner if a language barrier exists, and frame questions nonjudgmentally and universally."
+     "explanation": "Safe screening requires interviewing the patient alone, in a private and confidential setting, with the partner out of the room. Asking about abuse in front of a potential perpetrator can escalate danger and prevents honest disclosure. Avoiding the question entirely fails the patient; the USPSTF recommends screening women of reproductive age for intimate partner violence and connecting those who screen positive to support services. Calling police without the patient's consent removes her autonomy, can increase her risk, and is generally not the clinician's first action unless there is an imminent, mandatory-reporting situation. Use a professional interpreter rather than the partner if a language barrier exists, and frame questions nonjudgmentally and universally."
     },
     {
      "type": "result",
@@ -8268,7 +8268,7 @@
       "Confront the partner about the abuse directly"
      ],
      "answer": 1,
-     "explanation": "After disclosure, the clinician should respond with empathy: validate her courage, affirm that the abuse is not her fault, express concern for her safety, and assess immediate danger (correct answer). Pressuring her to leave 'today' ignores that leaving is often the most dangerous time and that she must make her own decisions on her own timeline. Receiving care is never contingent on pressing charges; that would be coercive and harmful. Confronting the partner can dramatically escalate violence and breaches her confidentiality and safety. The clinician's role is to support, inform, assess risk, and connect her to resources — empowering her autonomy rather than directing her choices."
+     "explanation": "After disclosure, the clinician should respond with empathy: validate her courage, affirm that the abuse is not her fault, express concern for her safety, and assess immediate danger. Pressuring her to leave 'today' ignores that leaving is often the most dangerous time and that she must make her own decisions on her own timeline. Receiving care is never contingent on pressing charges; that would be coercive and harmful. Confronting the partner can dramatically escalate violence and breaches her confidentiality and safety. The clinician's role is to support, inform, assess risk, and connect her to resources — empowering her autonomy rather than directing her choices."
     },
     {
      "type": "question",
@@ -8281,7 +8281,7 @@
       "Schedule a routine follow-up in three months and send her home"
      ],
      "answer": 0,
-     "explanation": "When a patient discloses abuse and fears for her safety, the clinician should help develop a safety plan and connect her to specialized resources such as a domestic violence advocate or the national hotline (correct answer is index 0). Safety planning covers escape routes, a packed bag, important documents, a code word, where to go, and emergency contacts; the presence of firearms and escalating threats raise lethality risk. Involuntary admission is not appropriate — she has capacity and admitting her against her will is not the solution to an unsafe home. Giving the partner materials could escalate danger and breaches confidentiality. A routine three-month follow-up dangerously ignores her stated fear. Documentation should be careful and confidential."
+     "explanation": "When a patient discloses abuse and fears for her safety, the clinician should help develop a safety plan and connect her to specialized resources such as a domestic violence advocate or the national hotline. Safety planning covers escape routes, a packed bag, important documents, a code word, where to go, and emergency contacts; the presence of firearms and escalating threats raise lethality risk. Involuntary admission is not appropriate — she has capacity and admitting her against her will is not the solution to an unsafe home. Giving the partner materials could escalate danger and breaches confidentiality. A routine three-month follow-up dangerously ignores her stated fear. Documentation should be careful and confidential."
     },
     {
      "type": "question",
@@ -8294,7 +8294,7 @@
       "Photograph injuries and share them with her partner for accountability"
      ],
      "answer": 1,
-     "explanation": "Documentation should be objective and detailed (injuries, the patient's own words in quotation marks, body diagrams or consented photographs) while maintaining confidentiality and respecting her autonomy; reporting to authorities is generally done with her consent unless local law mandates reporting (mandatory reporting for competent adult IPV varies by jurisdiction, and many places do not require it) (correct answer). Reporting in all cases without consent overrides autonomy and can endanger her. Failing to document is poor practice and undermines future legal protection she may seek. Sharing injury photos with the partner is a gross breach of confidentiality and safety. Knowing local mandatory-reporting requirements (e.g., for certain weapon injuries) is essential while keeping the patient's wishes central."
+     "explanation": "Documentation should be objective and detailed (injuries, the patient's own words in quotation marks, body diagrams or consented photographs) while maintaining confidentiality and respecting her autonomy; reporting to authorities is generally done with her consent unless local law mandates reporting (mandatory reporting for competent adult IPV varies by jurisdiction, and many places do not require it). Reporting in all cases without consent overrides autonomy and can endanger her. Failing to document is poor practice and undermines future legal protection she may seek. Sharing injury photos with the partner is a gross breach of confidentiality and safety. Knowing local mandatory-reporting requirements (e.g., for certain weapon injuries) is essential while keeping the patient's wishes central."
     }
    ],
    "diagnosis": "Intimate partner violence (identified through domestic violence screening)",
@@ -8333,7 +8333,7 @@
       "Defer any action until he develops a smoking-related illness"
      ],
      "answer": 0,
-     "explanation": "The 5 A's are Ask, Advise, Assess, Assist, and Arrange. He has already been asked and advised and states he is ready, so the next steps are to Assess his readiness/dependence and to Assist — set a quit date, offer pharmacotherapy plus behavioral support, and then Arrange follow-up to reinforce success (correct answer is index 0). Merely documenting his status without acting misses a prime intervention opportunity in a motivated patient. Recommending cold turkey again ignores that his prior unaided attempts failed and that combining counseling with pharmacotherapy roughly doubles or triples quit rates. Waiting for a smoking-related illness abandons effective prevention; every clinical encounter is an opportunity to support cessation."
+     "explanation": "The 5 A's are Ask, Advise, Assess, Assist, and Arrange. He has already been asked and advised and states he is ready, so the next steps are to Assess his readiness/dependence and to Assist — set a quit date, offer pharmacotherapy plus behavioral support, and then Arrange follow-up to reinforce success. Merely documenting his status without acting misses a prime intervention opportunity in a motivated patient. Recommending cold turkey again ignores that his prior unaided attempts failed and that combining counseling with pharmacotherapy roughly doubles or triples quit rates. Waiting for a smoking-related illness abandons effective prevention; every clinical encounter is an opportunity to support cessation."
     },
     {
      "type": "question",
@@ -8346,7 +8346,7 @@
       "He should reduce gradually over several years rather than set a quit date"
      ],
      "answer": 1,
-     "explanation": "Smoking within 30 minutes of waking is a classic marker of significant nicotine dependence (a core item of the Fagerström test), and his withdrawal symptoms (cravings, irritability) on prior attempts confirm physiologic dependence. This makes pharmacotherapy especially beneficial (correct answer). Minimal dependence is incorrect given the early-morning smoking and withdrawal. His readiness and stated motivation are clear, so questioning his motivation is unwarranted. Indefinite gradual reduction is less effective than setting a firm quit date combined with pharmacotherapy and counseling; abrupt cessation with medication support generally yields better outcomes than prolonged tapering without a target date."
+     "explanation": "Smoking within 30 minutes of waking is a classic marker of significant nicotine dependence (a core item of the Fagerström test), and his withdrawal symptoms (cravings, irritability) on prior attempts confirm physiologic dependence. This makes pharmacotherapy especially beneficial. Minimal dependence is incorrect given the early-morning smoking and withdrawal. His readiness and stated motivation are clear, so questioning his motivation is unwarranted. Indefinite gradual reduction is less effective than setting a firm quit date combined with pharmacotherapy and counseling; abrupt cessation with medication support generally yields better outcomes than prolonged tapering without a target date."
     },
     {
      "type": "result",
@@ -8364,7 +8364,7 @@
       "As-needed nicotine lozenge alone"
      ],
      "answer": 1,
-     "explanation": "Varenicline, a partial nicotinic receptor agonist, has the strongest evidence as a single agent and is appropriate for this patient without contraindications (correct answer). It is typically started one week before the quit date and titrated up; common side effects include nausea and vivid dreams. Single-modality nicotine replacement (patch alone or lozenge alone) is effective but less so than varenicline; combination NRT (patch plus a short-acting form) closes some of that gap and is a reasonable alternative for patients who prefer NRT. Clonidine is only a second-line agent with more side effects. Bupropion is another first-line option but is contraindicated with seizure history; he has none, making it acceptable, though varenicline edges it on efficacy."
+     "explanation": "Varenicline, a partial nicotinic receptor agonist, has the strongest evidence as a single agent and is appropriate for this patient without contraindications. It is typically started one week before the quit date and titrated up; common side effects include nausea and vivid dreams. Single-modality nicotine replacement (patch alone or lozenge alone) is effective but less so than varenicline; combination NRT (patch plus a short-acting form) closes some of that gap and is a reasonable alternative for patients who prefer NRT. Clonidine is only a second-line agent with more side effects. Bupropion is another first-line option but is contraindicated with seizure history; he has none, making it acceptable, though varenicline edges it on efficacy."
     },
     {
      "type": "question",
@@ -8377,7 +8377,7 @@
       "A single visit with no scheduled follow-up"
      ],
      "answer": 1,
-     "explanation": "Combining behavioral counseling (individual, group, or quitline support such as 1-800-QUIT-NOW) with pharmacotherapy produces higher quit rates than either alone, and arranging follow-up to address relapse and adjust treatment is essential (correct answer). Pharmacotherapy alone is helpful but less effective than the combination. E-cigarettes are not an FDA-approved cessation aid and the goal is abstinence from nicotine, not indefinite vaping; while some evidence suggests they may aid quitting, they are not first-line and long-term use is discouraged. A single visit without follow-up squanders the opportunity to reinforce success, manage withdrawal, and intervene early if relapse occurs. Praising progress and normalizing slips improve persistence."
+     "explanation": "Combining behavioral counseling (individual, group, or quitline support such as 1-800-QUIT-NOW) with pharmacotherapy produces higher quit rates than either alone, and arranging follow-up to address relapse and adjust treatment is essential. Pharmacotherapy alone is helpful but less effective than the combination. E-cigarettes are not an FDA-approved cessation aid and the goal is abstinence from nicotine, not indefinite vaping; while some evidence suggests they may aid quitting, they are not first-line and long-term use is discouraged. A single visit without follow-up squanders the opportunity to reinforce success, manage withdrawal, and intervene early if relapse occurs. Praising progress and normalizing slips improve persistence."
     }
    ],
    "diagnosis": "Tobacco use disorder",
@@ -8416,7 +8416,7 @@
       "Class III obesity; start an appetite suppressant without lifestyle changes"
      ],
      "answer": 1,
-     "explanation": "A BMI of 37.8 kg/m² is class II obesity (35-39.9), and she has obesity-related comorbidities (hypertension, dyslipidemia, prediabetes, likely obstructive sleep apnea, osteoarthritis). The foundation of all obesity care is comprehensive lifestyle intervention — a reduced-calorie diet, increased physical activity, and behavioral support — which underpins any added pharmacotherapy or surgery (correct answer). Class I is 30-34.9, so calling it class I is inaccurate. She is well beyond overweight (25-29.9), so 'no intervention' is wrong and ignores her risk. Class III is 40 or greater. Pharmacotherapy should be added to, not substituted for, lifestyle changes, and is considered for BMI 30 or greater (or 27+ with comorbidities), not used in isolation."
+     "explanation": "A BMI of 37.8 kg/m² is class II obesity (35-39.9), and she has obesity-related comorbidities (hypertension, dyslipidemia, prediabetes, likely obstructive sleep apnea, osteoarthritis). The foundation of all obesity care is comprehensive lifestyle intervention — a reduced-calorie diet, increased physical activity, and behavioral support — which underpins any added pharmacotherapy or surgery. Class I is 30-34.9, so calling it class I is inaccurate. She is well beyond overweight (25-29.9), so 'no intervention' is wrong and ignores her risk. Class III is 40 or greater. Pharmacotherapy should be added to, not substituted for, lifestyle changes, and is considered for BMI 30 or greater (or 27+ with comorbidities), not used in isolation."
     },
     {
      "type": "result",
@@ -8434,7 +8434,7 @@
       "No medication is ever appropriate below BMI 40"
      ],
      "answer": 1,
-     "explanation": "A GLP-1 receptor agonist (e.g., semaglutide, liraglutide; or the dual GIP/GLP-1 agonist tirzepatide) is an excellent choice: these drugs produce substantial weight loss, improve glycemia in prediabetes/diabetes, and benefit her cardiometabolic profile (correct answer). She has no personal or family history of medullary thyroid carcinoma or MEN2, which are the key contraindications. A sympathomimetic stimulant alone while ignoring her hypertension and cardiovascular risk is unsafe. Orlistat is an option but is generally less effective and limited by GI side effects, so calling it the 'only acceptable' choice is wrong. Pharmacotherapy is appropriate at BMI 30 or greater (or 27+ with comorbidities), so the claim that no medication is appropriate below BMI 40 is incorrect."
+     "explanation": "A GLP-1 receptor agonist (e.g., semaglutide, liraglutide; or the dual GIP/GLP-1 agonist tirzepatide) is an excellent choice: these drugs produce substantial weight loss, improve glycemia in prediabetes/diabetes, and benefit her cardiometabolic profile. She has no personal or family history of medullary thyroid carcinoma or MEN2, which are the key contraindications. A sympathomimetic stimulant alone while ignoring her hypertension and cardiovascular risk is unsafe. Orlistat is an option but is generally less effective and limited by GI side effects, so calling it the 'only acceptable' choice is wrong. Pharmacotherapy is appropriate at BMI 30 or greater (or 27+ with comorbidities), so the claim that no medication is appropriate below BMI 40 is incorrect."
     },
     {
      "type": "question",
@@ -8447,7 +8447,7 @@
       "Surgery should be offered before any attempt at lifestyle or medical therapy"
      ],
      "answer": 1,
-     "explanation": "Traditional criteria support bariatric surgery for a BMI of 40 or greater, or a BMI of 35 or greater with obesity-related comorbidities such as hypertension, dyslipidemia, obstructive sleep apnea, or type 2 diabetes (newer guidelines even suggest considering surgery at BMI 35+ regardless of comorbidity, and 30-34.9 with refractory metabolic disease). With a BMI of 37.8 plus multiple comorbidities, she meets eligibility (correct answer). She does qualify even without overt diabetes, given her other comorbidities, so that option is wrong. A BMI threshold of 50 is far too high. Surgery is considered after, or alongside, structured lifestyle and often medical therapy and a multidisciplinary evaluation — not before any attempt at conservative management."
+     "explanation": "Traditional criteria support bariatric surgery for a BMI of 40 or greater, or a BMI of 35 or greater with obesity-related comorbidities such as hypertension, dyslipidemia, obstructive sleep apnea, or type 2 diabetes (newer guidelines even suggest considering surgery at BMI 35+ regardless of comorbidity, and 30-34.9 with refractory metabolic disease). With a BMI of 37.8 plus multiple comorbidities, she meets eligibility. She does qualify even without overt diabetes, given her other comorbidities, so that option is wrong. A BMI threshold of 50 is far too high. Surgery is considered after, or alongside, structured lifestyle and often medical therapy and a multidisciplinary evaluation — not before any attempt at conservative management."
     },
     {
      "type": "question",
@@ -8460,7 +8460,7 @@
       "Her normal thyroid function"
      ],
      "answer": 1,
-     "explanation": "Her snoring with witnessed apneic pauses, daytime fatigue, elevated Epworth score, and crowded oropharynx strongly suggest obstructive sleep apnea, which warrants prompt evaluation with a sleep study and treatment (e.g., CPAP) because untreated OSA worsens hypertension, cardiovascular risk, and quality of life (correct answer). Treating OSA also supports weight-loss efforts. There is no mention of problematic reflux requiring urgent workup. Her IUD is appropriate contraception and not a condition needing evaluation. Her thyroid function is normal, excluding hypothyroidism as a contributor. Recognizing and addressing comorbidities such as OSA and hepatic steatosis is integral to comprehensive obesity care alongside weight management."
+     "explanation": "Her snoring with witnessed apneic pauses, daytime fatigue, elevated Epworth score, and crowded oropharynx strongly suggest obstructive sleep apnea, which warrants prompt evaluation with a sleep study and treatment (e.g., CPAP) because untreated OSA worsens hypertension, cardiovascular risk, and quality of life. Treating OSA also supports weight-loss efforts. There is no mention of problematic reflux requiring urgent workup. Her IUD is appropriate contraception and not a condition needing evaluation. Her thyroid function is normal, excluding hypothyroidism as a contributor. Recognizing and addressing comorbidities such as OSA and hepatic steatosis is integral to comprehensive obesity care alongside weight management."
     }
    ],
    "diagnosis": "Obesity (class II) with metabolic comorbidities",

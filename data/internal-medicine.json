@@ -527,7 +527,7 @@
       "D-dimer"
      ],
      "answer": 2,
-     "explanation": "Serial high-sensitivity cardiac troponin measurements are the most important laboratory test for detecting myocardial injury and diagnosing NSTEMI. A rising and/or falling troponin pattern (a dynamic change) on serial draws, in the right clinical context, defines acute myocardial infarction. CK-MB is far less sensitive and specific than troponin and a single value cannot establish a dynamic pattern. BNP reflects ventricular wall stress and aids heart-failure assessment but does not diagnose acute coronary syndrome. D-dimer is used to risk-stratify for venous thromboembolism, not myocardial injury, and would be a distractor here. Her atypical anginal-equivalent symptoms in a woman with diabetes make serial troponins essential, since patients with diabetes and women frequently present without classic chest pain."
+     "explanation": "Serial high-sensitivity cardiac troponin measurements are the most important laboratory test for detecting myocardial injury and diagnosing NSTEMI. A rising and/or falling troponin pattern (a dynamic change) on serial draws, in the right clinical context, defines acute myocardial infarction. CK-MB is far less sensitive and specific than troponin and a single value cannot establish a dynamic pattern. BNP reflects ventricular wall stress and aids heart-failure assessment but does not diagnose acute coronary syndrome. D-dimer is used to risk-stratify for venous thromboembolism, not myocardial injury, and would not answer the question here. Her atypical anginal-equivalent symptoms in a woman with diabetes make serial troponins essential, since patients with diabetes and women frequently present without classic chest pain."
     },
     {
      "type": "result",
@@ -2896,7 +2896,7 @@
       "Syndrome of inappropriate antidiuretic hormone (SIADH)"
      ],
      "answer": 0,
-     "explanation": "A low cortisol with an inappropriately HIGH ACTH localizes the lesion to the adrenal gland itself—primary adrenal insufficiency (Addison disease). The hyperkalemia and salt-wasting hyponatremia reflect loss of aldosterone (mineralocorticoid), which occurs only in primary disease, and high ACTH (with its melanocortin activity) causes the hyperpigmentation. Secondary (B, pituitary) and tertiary (C, hypothalamic) insufficiency feature LOW or inappropriately normal ACTH, preserved aldosterone (so no hyperkalemia), and no hyperpigmentation. SIADH causes euvolemic hyponatremia with normal potassium and would not explain hyperkalemia, hypotension, hyperpigmentation, or the cortisol/ACTH findings. The autoimmune background (vitiligo, hypothyroidism, family pernicious anemia) supports autoimmune polyglandular adrenalitis.",
+     "explanation": "A low cortisol with an inappropriately HIGH ACTH localizes the lesion to the adrenal gland itself—primary adrenal insufficiency (Addison disease). The hyperkalemia and salt-wasting hyponatremia reflect loss of aldosterone (mineralocorticoid), which occurs only in primary disease, and high ACTH (with its melanocortin activity) causes the hyperpigmentation. Secondary (pituitary) and tertiary (hypothalamic) insufficiency feature LOW or inappropriately normal ACTH, preserved aldosterone (so no hyperkalemia), and no hyperpigmentation. SIADH causes euvolemic hyponatremia with normal potassium and would not explain hyperkalemia, hypotension, hyperpigmentation, or the cortisol/ACTH findings. The autoimmune background (vitiligo, hypothyroidism, family pernicious anemia) supports autoimmune polyglandular adrenalitis.",
      "diagnosis": ""
     },
     {
@@ -3345,7 +3345,7 @@
       "Pancreatic exocrine insufficiency"
      ],
      "answer": 1,
-     "explanation": "A positive anti-intrinsic factor antibody is highly specific for pernicious anemia—autoimmune destruction of gastric parietal cells leads to loss of intrinsic factor, which is required for B12 absorption in the terminal ileum. This fits her autoimmune cluster (hypothyroidism, family history) perfectly. While her vegetarian diet, omeprazole, and metformin (A and contributing factors) genuinely impair B12 status, the specific antibody identifies an autoimmune mechanism that requires lifelong parenteral or high-dose oral repletion regardless of diet. Bacterial overgrowth consumes B12 but is not associated with intrinsic-factor antibodies. Pancreatic insufficiency impairs release of B12 from R-binder but again does not produce intrinsic-factor antibodies. Pernicious anemia also warrants awareness of increased gastric cancer risk.",
+     "explanation": "A positive anti-intrinsic factor antibody is highly specific for pernicious anemia—autoimmune destruction of gastric parietal cells leads to loss of intrinsic factor, which is required for B12 absorption in the terminal ileum. This fits her autoimmune cluster (hypothyroidism, family history) perfectly. While her vegetarian diet, omeprazole, and metformin genuinely impair B12 status, the specific antibody identifies an autoimmune mechanism that requires lifelong parenteral or high-dose oral repletion regardless of diet. Bacterial overgrowth consumes B12 but is not associated with intrinsic-factor antibodies. Pancreatic insufficiency impairs release of B12 from R-binder but again does not produce intrinsic-factor antibodies. Pernicious anemia also warrants awareness of increased gastric cancer risk.",
      "diagnosis": ""
     },
     {
@@ -3441,12 +3441,12 @@
      "question": "Considering his atrial fibrillation as the likely embolic source, what is the appropriate approach to long-term secondary prevention?",
      "options": [
       "Start full-dose anticoagulation immediately within the first hour",
-      "Plan to (re)initiate oral anticoagulation for the atrial fibrillation after an appropriate delay based on infarct size, with fall-risk mitigation",
+      "Plan to (re)initiate oral anticoagulation for the atrial fibrillation once repeat imaging excludes hemorrhage, with timing individualized to infarct size, with fall-risk mitigation",
       "Use aspirin alone indefinitely, as anticoagulation is never appropriate after stroke",
       "No secondary prevention is needed once he is discharged"
      ],
      "answer": 1,
-     "explanation": "His atrial fibrillation is the probable cardioembolic source, so oral anticoagulation is the cornerstone of secondary prevention—but it is started after a delay (timed to infarct size to avoid hemorrhagic transformation, often a few days to ~2 weeks for larger strokes) and not within the acute hyperacute period, especially right after thrombolysis. Starting full-dose anticoagulation in the first hour markedly increases hemorrhage risk. Aspirin alone indefinitely is inferior to anticoagulation for AF-related cardioembolic stroke and the absolute statement is wrong. No prevention leaves him at very high recurrence risk. His prior fall is a manageable risk factor (addressing it, considering left atrial appendage closure if truly unable to anticoagulate)—not a permanent reason to withhold therapy.",
+     "explanation": "His atrial fibrillation is the probable cardioembolic source, so oral anticoagulation is the cornerstone of secondary prevention—but not in the hyperacute period, especially right after thrombolysis. Once imaging excludes hemorrhagic transformation, starting a DOAC within about 4 days is reasonable in many patients, with a longer individualized delay for very large infarcts. Starting full-dose anticoagulation in the first hour markedly increases hemorrhage risk. Aspirin alone indefinitely is inferior to anticoagulation for AF-related cardioembolic stroke and the absolute statement is wrong. No prevention leaves him at very high recurrence risk. His prior fall is a manageable risk factor (addressing it, considering left atrial appendage closure if truly unable to anticoagulate)—not a permanent reason to withhold therapy.",
      "diagnosis": ""
     }
    ],
@@ -3455,7 +3455,7 @@
     "Non-contrast head CT is the first imaging in acute stroke—its job is to exclude hemorrhage before thrombolysis; check glucose to rule out a mimic.",
     "IV thrombolysis is indicated within 3-4.5 hours of established onset when there is no hemorrhage and no contraindication; treat as fast as possible.",
     "For tPA candidates, lower BP below 185/110 before and keep under 180/105 for 24 hours; a proximal large-vessel occlusion warrants thrombectomy evaluation.",
-    "Anticoagulate AF-related cardioembolic stroke for secondary prevention, but delay initiation based on infarct size to avoid hemorrhagic transformation."
+    "Anticoagulate AF-related cardioembolic stroke for secondary prevention, starting once imaging excludes hemorrhage: often within about 4 days, later for very large infarcts."
    ],
    "id": "im-040"
   },
@@ -3582,7 +3582,7 @@
       "Give dexamethasone alone and await culture results before antibiotics"
      ],
      "answer": 1,
-     "explanation": "When LP will be delayed (e.g., for CT), do not withhold treatment: draw blood cultures, then immediately give dexamethasone and empiric antibiotics, and obtain imaging/LP afterward. Dexamethasone should be given just before or with the first antibiotic dose because it reduces neurologic complications, particularly in pneumococcal meningitis. Delaying antibiotics for CT/LP (A, C) increases mortality. Steroids alone without antibiotics is dangerous—bacterial meningitis is rapidly fatal untreated. A short delay before LP does not meaningfully reduce CSF culture yield if the LP is done promptly, and the clinical priority is timely antimicrobial therapy."
+     "explanation": "When LP will be delayed (e.g., for CT), do not withhold treatment: draw blood cultures, then immediately give dexamethasone and empiric antibiotics, and obtain imaging/LP afterward. Dexamethasone should be given just before or with the first antibiotic dose because it reduces neurologic complications, particularly in pneumococcal meningitis. Delaying antibiotics for CT/LP increases mortality. Steroids alone without antibiotics is dangerous—bacterial meningitis is rapidly fatal untreated. A short delay before LP does not meaningfully reduce CSF culture yield if the LP is done promptly, and the clinical priority is timely antimicrobial therapy."
     },
     {
      "type": "question",
@@ -3867,7 +3867,7 @@
       "Pyrazinamide and ethambutol for 6 months"
      ],
      "answer": 2,
-     "explanation": "Standard treatment for drug-susceptible active TB is the 2-month intensive phase with four drugs—isoniazid, rifampin, pyrazinamide, and ethambutol (RIPE)—followed by a continuation phase of isoniazid and rifampin for 4 more months (total 6 months). Isoniazid monotherapy is used for latent TB, not active disease, and monotherapy for active TB breeds resistance. Two-drug regimens (B, D) are inadequate as initial therapy for active TB and risk resistance. Pyridoxine (vitamin B6) is added to prevent isoniazid-induced neuropathy, and TB is a reportable disease requiring public-health notification and directly observed therapy."
+     "explanation": "Standard treatment for drug-susceptible active TB is the 2-month intensive phase with four drugs—isoniazid, rifampin, pyrazinamide, and ethambutol (RIPE)—followed by a continuation phase of isoniazid and rifampin for 4 more months (total 6 months). Isoniazid monotherapy is used for latent TB, not active disease, and monotherapy for active TB breeds resistance. Two-drug regimens are inadequate as initial therapy for active TB and risk resistance. Pyridoxine (vitamin B6) is added to prevent isoniazid-induced neuropathy, and TB is a reportable disease requiring public-health notification and directly observed therapy."
     },
     {
      "type": "question",
@@ -6252,7 +6252,7 @@
     {
      "type": "question",
      "label": "DIAGNOSIS",
-     "question": "Using the 2017 ACC/AHA thresholds and his confirmed average of 146/93 mmHg, how is his blood pressure classified?",
+     "question": "Using the ACC/AHA thresholds and his confirmed average of 146/93 mmHg, how is his blood pressure classified?",
      "options": [
       "Elevated blood pressure",
       "Stage 1 hypertension",
@@ -6260,7 +6260,7 @@
       "Normal blood pressure"
      ],
      "answer": 2,
-     "explanation": "Under the 2017 ACC/AHA guideline, a systolic ≥140 or diastolic ≥90 mmHg defines stage 2 hypertension; his 146/93 mmHg falls in that range. Elevated blood pressure is systolic 120–129 with diastolic <80 mmHg. Stage 1 is systolic 130–139 or diastolic 80–89 mmHg, which his readings exceed. Normal is <120/<80 mmHg, clearly not the case here. Correct staging matters because stage 2 hypertension warrants both lifestyle modification and pharmacologic therapy at diagnosis, whereas elevated or stage 1 categories without high ASCVD risk may begin with lifestyle measures alone. Accurate classification at the first visit guides whether to start one drug or two and sets the blood-pressure goal he and his clinician will work toward over time."
+     "explanation": "Under the ACC/AHA guideline (2017, unchanged in 2025), a systolic ≥140 or diastolic ≥90 mmHg defines stage 2 hypertension; his 146/93 mmHg falls in that range. Elevated blood pressure is systolic 120–129 with diastolic <80 mmHg. Stage 1 is systolic 130–139 or diastolic 80–89 mmHg, which his readings exceed. Normal is <120/<80 mmHg, clearly not the case here. Correct staging matters because stage 2 hypertension warrants both lifestyle modification and pharmacologic therapy at diagnosis, whereas elevated or stage 1 categories without high ASCVD risk may begin with lifestyle measures alone. Accurate classification at the first visit guides whether to start one drug or two and sets the blood-pressure goal he and his clinician will work toward over time."
     },
     {
      "type": "question",
@@ -6278,21 +6278,21 @@
     {
      "type": "question",
      "label": "NEXT STEP",
-     "question": "He has no diabetes, chronic kidney disease, or evidence of heart failure. Which first-line antihypertensive is most appropriate to initiate?",
+     "question": "He has no diabetes, chronic kidney disease, or evidence of heart failure. Which initial drug treatment is most appropriate for his stage 2 hypertension?",
      "options": [
-      "Atenolol",
-      "Clonidine",
-      "Chlorthalidone (a thiazide-type diuretic)",
-      "Hydralazine"
+      "Atenolol alone",
+      "Clonidine alone",
+      "Two first-line drugs from different classes, ideally in one pill (such as an ACE inhibitor or ARB with a calcium channel blocker)",
+      "Hydralazine alone"
      ],
      "answer": 2,
-     "explanation": "First-line agents for uncomplicated hypertension are a thiazide-type diuretic (e.g., chlorthalidone), a calcium channel blocker, or an ACE inhibitor/ARB; chlorthalidone is an excellent, evidence-supported choice with proven cardiovascular outcome benefit and a long duration of action. Beta-blockers like atenolol are no longer first-line for uncomplicated hypertension without a compelling indication such as coronary disease, prior myocardial infarction, or heart failure with reduced ejection fraction. Clonidine, a central alpha-2 agonist, causes rebound hypertension and sedation and is reserved for resistant cases. Hydralazine, a direct vasodilator, requires multiple daily doses and causes reflex tachycardia and fluid retention, making it unsuitable as monotherapy here."
+     "explanation": "For stage 2 hypertension (140/90 mmHg or higher), the 2025 AHA/ACC guideline recommends starting two first-line drugs of different classes, ideally as a single-pill combination, to reach goal faster and make the pills easier to take. The first-line classes are thiazide-type diuretics (e.g., chlorthalidone), calcium channel blockers, and ACE inhibitors or ARBs; an ACE inhibitor and an ARB are not combined with each other. Beta-blockers like atenolol are no longer first-line for uncomplicated hypertension without a compelling indication such as coronary disease, prior myocardial infarction, or heart failure with reduced ejection fraction. Clonidine, a central alpha-2 agonist, causes rebound hypertension and sedation and is reserved for resistant cases. Hydralazine, a direct vasodilator, requires multiple daily doses and causes reflex tachycardia and fluid retention, making it unsuitable as monotherapy here."
     }
    ],
    "diagnosis": "Stage 2 essential (primary) hypertension",
    "pearls": [
     "Confirm hypertension with out-of-office (home or ambulatory) readings before committing to lifelong therapy, to exclude white-coat effect.",
-    "2017 ACC/AHA: stage 1 is 130–139/80–89 mmHg; stage 2 is ≥140/≥90 mmHg.",
+    "ACC/AHA: stage 1 is 130–139/80–89 mmHg; stage 2 is ≥140/≥90 mmHg.",
     "First-line agents for uncomplicated hypertension are thiazide-type diuretics, CCBs, or ACEi/ARBs—beta-blockers are not first-line without a compelling indication.",
     "The DASH diet plus sodium restriction, weight loss, alcohol moderation, and aerobic exercise can each meaningfully lower systolic pressure."
    ],
@@ -6434,12 +6434,12 @@
      "question": "Beyond starting medical therapy, which counseling point is most critical for this patient at his next steps?",
      "options": [
       "He may continue competitive sprinting sports as long as he stays hydrated",
-      "He should avoid intense competitive athletics and undergo risk stratification for sudden cardiac death",
+      "He should stay out of competitive athletics for now and undergo expert risk stratification for sudden cardiac death",
       "He should begin a high-dose diuretic to reduce the outflow gradient",
       "He should start digoxin to improve symptoms"
      ],
      "answer": 1,
-     "explanation": "HCM is a leading cause of sudden cardiac death in young athletes; he must avoid intense competitive athletics and undergo SCD risk stratification (prior syncope, family history of sudden death, septal thickness, nonsustained VT, and abnormal exercise BP response). Allowing continued competitive sprinting ignores his exertional syncope and high-risk family history. Diuretics reduce preload and can worsen dynamic LVOT obstruction, so high-dose diuresis is harmful. Digoxin is a positive inotrope that increases contractility and the outflow gradient, also worsening obstruction; negative inotropes such as beta-blockers are preferred instead. Family screening with echocardiography and an EKG is also warranted given the autosomal dominant inheritance and his uncle's sudden death, since first-degree relatives may harbor the same condition."
+     "explanation": "HCM is a leading cause of sudden cardiac death in young athletes; with exertional syncope and a family history of sudden death he should stop competitive athletics until an HCM specialist has completed SCD risk stratification (prior syncope, family history of sudden death, septal thickness, nonsustained VT, and abnormal exercise BP response). The 2024 AHA/ACC guideline no longer bans sport for everyone with HCM: light to moderate exercise is encouraged, and some patients return to vigorous or competitive sport after expert evaluation and shared decision-making. Allowing continued competitive sprinting ignores his exertional syncope and high-risk family history. Diuretics reduce preload and can worsen dynamic LVOT obstruction, so high-dose diuresis is harmful. Digoxin is a positive inotrope that increases contractility and the outflow gradient, also worsening obstruction; negative inotropes such as beta-blockers are preferred instead. Family screening with echocardiography and an EKG is also warranted given the autosomal dominant inheritance and his uncle's sudden death, since first-degree relatives may harbor the same condition."
     },
     {
      "type": "question",
@@ -6473,7 +6473,7 @@
     "An LVOT murmur that increases with Valsalva/standing and decreases with squatting/handgrip is classic for HCM (opposite of aortic stenosis and mitral regurgitation).",
     "Systolic anterior motion of the mitral valve with a dynamic gradient is the characteristic obstructive mechanism on echo.",
     "Avoid preload/afterload reducers (nitrates, diuretics, ACEi, dihydropyridine CCBs) and inotropes (digoxin); use negative inotropes such as beta-blockers or verapamil.",
-    "HCM is a top cause of sudden cardiac death in young athletes—stratify risk and place an ICD for high-risk patients; restrict intense competitive sports."
+    "HCM is a top cause of sudden cardiac death in young athletes—stratify risk and place an ICD for high-risk patients; decide on competitive sport with an HCM specialist after risk assessment, not by a blanket ban."
    ],
    "id": "im-073"
   },
@@ -8153,12 +8153,12 @@
     {
      "type": "result",
      "label": "SCREENING LABS",
-     "content": "Plasma aldosterone 32 ng/dL (elevated)\nPlasma renin activity 0.3 ng/mL/hr (suppressed)\nAldosterone-to-renin ratio 107 (elevated, >20-30 abnormal)\nSerum potassium 3.1 mEq/L\nSodium 144 mEq/L\nBicarbonate 30 mEq/L\neGFR 88 mL/min/1.73 m²"
+     "content": "Plasma aldosterone 14 ng/dL (modestly elevated)\nPlasma renin activity 0.3 ng/mL/hr (suppressed)\nAldosterone-to-renin ratio 47 (elevated, >20-30 abnormal)\nSerum potassium 3.1 mEq/L\nSodium 144 mEq/L\nBicarbonate 30 mEq/L\neGFR 88 mL/min/1.73 m²"
     },
     {
      "type": "question",
      "label": "CONFIRMATION",
-     "question": "The ARR is markedly elevated with an elevated aldosterone and suppressed renin. What is the most appropriate next step?",
+     "question": "The ARR is elevated, with a modestly elevated aldosterone and suppressed renin, and her low potassium has only been measured on a thiazide. She would consider surgery. What is the most appropriate next step?",
      "options": [
       "Proceed directly to unilateral adrenalectomy",
       "Start spironolactone empirically without further testing",
@@ -8167,7 +8167,7 @@
       "Repeat the ARR while continuing the ACE inhibitor unchanged"
      ],
      "answer": 2,
-     "explanation": "A positive ARR is a screen, not a diagnosis. Aldosterone autonomy must be confirmed by demonstrating failure of aldosterone to suppress with sodium/volume loading (oral salt loading with 24-hour urine aldosterone, IV saline infusion, fludrocortisone suppression, or captopril challenge). Adrenalectomy is premature before confirmation and before subtype localization. Empiric spironolactone treats the disease but skips establishing the diagnosis and subtype, and it would confound later testing. Adrenal vein sampling is for lateralization AFTER the diagnosis is confirmed, not before confirmation. Repeating the ARR on an ACE inhibitor is problematic because that and several other agents (especially MR antagonists and high-dose diuretics) alter renin/aldosterone and can produce false results; hypokalemia should also be corrected before interpreting aldosterone."
+     "explanation": "A positive ARR is a screen, not a diagnosis. When the picture is not clear-cut, as here (modest aldosterone elevation, hypokalemia on a thiazide), autonomy is confirmed by demonstrating failure of aldosterone to suppress with sodium/volume loading (oral salt loading with 24-hour urine aldosterone, IV saline infusion, fludrocortisone suppression, or captopril challenge). The 2025 Endocrine Society guideline lets clinicians skip this test when primary aldosteronism is already very likely, for example spontaneous hypokalemia with suppressed renin and clearly elevated aldosterone. Adrenalectomy is premature before confirmation and before subtype localization. Empiric spironolactone treats the disease but skips establishing the diagnosis and subtype, and it would confound later testing. Adrenal vein sampling is for lateralization after the diagnosis is established. Repeating the ARR on an ACE inhibitor is problematic because that and several other agents (especially MR antagonists and high-dose diuretics) alter renin/aldosterone and can produce false results; hypokalemia should also be corrected before interpreting aldosterone."
     },
     {
      "type": "result",
@@ -8206,7 +8206,7 @@
    "diagnosis": "Primary aldosteronism due to a unilateral (left) aldosterone-producing adenoma",
    "pearls": [
     "Suspect primary aldosteronism in resistant hypertension, hypertension with spontaneous or thiazide-disproportionate hypokalemia, or an adrenal incidentaloma.",
-    "Screen with the aldosterone-to-renin ratio (high aldosterone, suppressed renin), then confirm autonomy with a suppression test.",
+    "Screen with the aldosterone-to-renin ratio (high aldosterone, suppressed renin), then confirm autonomy with a suppression test unless the picture is already clear-cut (spontaneous hypokalemia, suppressed renin, clearly elevated aldosterone).",
     "Adrenal vein sampling distinguishes unilateral (surgical) from bilateral (medical) disease—CT alone is unreliable.",
     "Aldosterone causes cardiovascular and renal damage beyond its effect on blood pressure, so targeted treatment matters."
    ],

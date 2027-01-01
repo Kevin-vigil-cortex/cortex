@@ -5197,7 +5197,7 @@
       "Long-term anticoagulation alone will allow the tendon to heal"
      ],
      "answer": 0,
-     "explanation": "Modern functional (accelerated) nonoperative protocols using early protected motion and progressive weight-bearing in equinus, then gradual neutralization, yield functional outcomes comparable to surgery for many patients; surgery modestly lowers rerupture rate but adds risks of wound infection and sural nerve injury. Shared decision-making is appropriate. Nonoperative care can heal the tendon (A is false). Casting must place the foot in plantarflexion/equinus, not dorsiflexion, to approximate ends. Immediate unprotected weight-bearing without immobilization risks rerupture. Anticoagulation does not heal tendons; VTE prophylaxis may be considered separately."
+     "explanation": "Modern functional (accelerated) nonoperative protocols using early protected motion and progressive weight-bearing in equinus, then gradual neutralization, yield functional outcomes comparable to surgery for many patients; surgery modestly lowers rerupture rate but adds risks of wound infection and sural nerve injury. Shared decision-making is appropriate. Nonoperative care can heal the tendon. Casting must place the foot in plantarflexion/equinus, not dorsiflexion, to approximate ends. Immediate unprotected weight-bearing without immobilization risks rerupture. Anticoagulation does not heal tendons; VTE prophylaxis may be considered separately."
     },
     {
      "type": "question",
@@ -5674,7 +5674,7 @@
       "Prescribe a second opioid for breakthrough pain"
      ],
      "answer": 3,
-     "explanation": "Duloxetine, a serotonin-norepinephrine reuptake inhibitor, has evidence for chronic musculoskeletal/low-back pain and concurrently treats depression, making it an efficient multimodal choice as opioids are tapered (his sertraline could be transitioned with appropriate cross-taper and monitoring). Adding or escalating opioids (A, E) opposes the goal of the taper and increases risk. Chronic systemic corticosteroids have no role in mechanical low-back pain and cause serious harms. Carisoprodol is sedating, has abuse potential, and dangerously compounds CNS/respiratory depression alongside his opioid and benzodiazepine. Non-opioid, dual-benefit agents like duloxetine fit a multimodal strategy best."
+     "explanation": "Duloxetine, a serotonin-norepinephrine reuptake inhibitor, has evidence for chronic musculoskeletal/low-back pain and concurrently treats depression, making it an efficient multimodal choice as opioids are tapered (his sertraline could be transitioned with appropriate cross-taper and monitoring). Adding or escalating opioids opposes the goal of the taper and increases risk. Chronic systemic corticosteroids have no role in mechanical low-back pain and cause serious harms. Carisoprodol is sedating, has abuse potential, and dangerously compounds CNS/respiratory depression alongside his opioid and benzodiazepine. Non-opioid, dual-benefit agents like duloxetine fit a multimodal strategy best."
     }
    ],
    "diagnosis": "Chronic non-cancer pain on long-term opioids, with tolerance/opioid-induced hyperalgesia and high-risk benzodiazepine co-use",

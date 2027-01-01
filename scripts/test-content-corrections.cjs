@@ -31,3 +31,14 @@ test('case explanations do not cite option numbers, which shuffling makes wrong'
       for (const stage of c.stages)
         assert.doesNotMatch(stage.explanation || '', /\bchoices? \d/i, c.id + ' ' + stage.label);
 });
+
+test('case explanations do not cite bare option letters, which the site cannot remap', () => {
+  for (const key of Object.keys(read('data/manifest.json')))
+    for (const c of read('data/' + key + '.json').cases)
+      for (const stage of c.stages)
+        assert.doesNotMatch(
+          stage.explanation || '',
+          /\([A-F] (?:wrong|is false)|(?<!option )\b[A-F] is wrong:|\(correct answer/i,
+          c.id + ' ' + stage.label
+        );
+});

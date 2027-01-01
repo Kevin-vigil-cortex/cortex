@@ -3,9 +3,9 @@
  "checkedOn": "2027-01-01",
  "checkedBy": "AI check against the listed sources",
  "independentReview": "pending",
- "scope": "Targeted corrections of outdated guidance and drug availability, and removal of option numbers that did not match the shuffled options on screen. Not a complete review of the bank and not a clinician review.",
+ "scope": "Targeted corrections of outdated guidance, drug availability and internal contradictions in all 26 specialties, and removal of option numbers and letters that did not match the shuffled options on screen. Not a complete review of every explanation and not a clinician review.",
  "notes": [
-  "PREVENT risk figures in cd-003, im-072 and fm-030 were calculated from the vignettes (kidney function assumed normal where not stated) and should be confirmed in the AHA PREVENT calculator."
+  "PREVENT risk figures in cd-003, im-072 and fm-030 were calculated from the vignettes with the published base equations for 10-year ASCVD risk (kidney function assumed normal where not stated)."
  ],
  "changes": [
   {
@@ -15,7 +15,8 @@
    "before": "Calculate her 10-year ASCVD risk using the pooled cohort equations",
    "after": "Calculate her 10-year ASCVD risk using the PREVENT equations",
    "sources": [
-    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/"
+    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/",
+    "https://mdcalc.scholasticahq.com/article/164331-review-of-predicting-risk-of-cardiovascular-disease-events-prevent"
    ]
   },
   {
@@ -25,7 +26,8 @@
    "before": "For primary prevention in adults aged 40–75 with LDL-C between 70 and 189 mg/dL and no diabetes, the statin decision is anchored to the estimated 10-year ASCVD risk from the pooled cohort equations, which integrate age, sex, blood pressure, cholesterol, smoking, and diabetes. Secondary causes (hypothyroidism, diabetes, liver disease) should be excluded at the same time. High-intensity statin without risk calculation is reserved for clinical ASCVD or LDL-C ≥190 mg/dL; her LDL of 158 mg/dL does not automatically qualify. Repeating the panel in 5 years ignores an actionable result in a smoker with hypertension. Ezetimibe is an add-on agent, not initial monotherapy. Invasive angiography has no role in an asymptomatic patient.",
    "after": "For primary prevention in adults aged 30–79 with LDL-C between 70 and 189 mg/dL and no diabetes, the statin decision is anchored to the estimated 10-year ASCVD risk from the PREVENT equations, which integrate age, sex, blood pressure, cholesterol, smoking, diabetes, and kidney function and have replaced the older pooled cohort equations. Secondary causes (hypothyroidism, diabetes, liver disease) should be excluded at the same time. High-intensity statin without risk calculation is reserved for clinical ASCVD or LDL-C ≥190 mg/dL; her LDL of 158 mg/dL does not automatically qualify. Repeating the panel in 5 years ignores an actionable result in a smoker with hypertension. Ezetimibe is an add-on agent, not initial monotherapy. Invasive angiography has no role in an asymptomatic patient.",
    "sources": [
-    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/"
+    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/",
+    "https://mdcalc.scholasticahq.com/article/164331-review-of-predicting-risk-of-cardiovascular-disease-events-prevent"
    ]
   },
   {
@@ -35,7 +37,8 @@
    "before": "10-year ASCVD risk (pooled cohort equations): 12.4% — intermediate risk (7.5–19.9%)\nHbA1c 5.5%\nTSH 1.6 µIU/mL\nAST 22 U/L, ALT 25 U/L\nCreatinine 0.8 mg/dL\nConfirmed fasting lipid panel: LDL-C 158 mg/dL, HDL-C 46 mg/dL, triglycerides 170 mg/dL",
    "after": "10-year ASCVD risk (PREVENT equations): 4.8% — borderline risk (3 to <5%)\nHbA1c 5.5%\nTSH 1.6 µIU/mL\nAST 22 U/L, ALT 25 U/L\nCreatinine 0.8 mg/dL\nConfirmed fasting lipid panel: LDL-C 158 mg/dL, HDL-C 46 mg/dL, triglycerides 170 mg/dL",
    "sources": [
-    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/"
+    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/",
+    "https://mdcalc.scholasticahq.com/article/164331-review-of-predicting-risk-of-cardiovascular-disease-events-prevent"
    ]
   },
   {
@@ -45,7 +48,8 @@
    "before": "Based on her 10-year ASCVD risk of 12.4%, which of the following is the most appropriate management?",
    "after": "Based on her 10-year ASCVD risk of 4.8%, her LDL-C of 158 mg/dL, and her ongoing smoking, which of the following is the most appropriate management to offer?",
    "sources": [
-    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/"
+    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/",
+    "https://mdcalc.scholasticahq.com/article/164331-review-of-predicting-risk-of-cardiovascular-disease-events-prevent"
    ]
   },
   {
@@ -55,7 +59,8 @@
    "before": "Her risk of 12.4% places her in the intermediate-risk category (7.5–19.9%), for which guidelines recommend a moderate-intensity statin — such as atorvastatin 20 mg or rosuvastatin 10 mg — targeting a 30–49% LDL-C reduction, alongside lifestyle change and aggressive smoking-cessation support. Her active smoking and hypertension are risk enhancers that strengthen the case for treatment. Lifestyle alone is insufficient at this risk level and delays proven event reduction. PCSK9 inhibitors are reserved for clinical ASCVD or familial hypercholesterolemia inadequately controlled on maximal statin therapy. Fenofibrate is used mainly for triglycerides ≥500 mg/dL to prevent pancreatitis, not for LDL lowering. Ezetimibe is an adjunct when statins are not tolerated or LDL goals are unmet, not first-line monotherapy.",
    "after": "Her risk of 4.8% places her at the top of the borderline category (3 to <5%), where the decision is individualized and, if a statin is chosen, moderate intensity is used — such as atorvastatin 20 mg or rosuvastatin 10 mg — targeting a 30–49% LDL-C reduction, alongside lifestyle change and aggressive smoking-cessation support. Her LDL-C close to 160 mg/dL, active smoking, and hypertension favor offering treatment. Waiting 5 years to look again leaves those risks unaddressed. PCSK9 inhibitors are reserved for clinical ASCVD or familial hypercholesterolemia inadequately controlled on maximal statin therapy. Fenofibrate is used mainly for triglycerides ≥500 mg/dL to prevent pancreatitis, not for LDL lowering. Ezetimibe is an adjunct when statins are not tolerated or LDL goals are unmet, not first-line monotherapy.",
    "sources": [
-    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/"
+    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/",
+    "https://mdcalc.scholasticahq.com/article/164331-review-of-predicting-risk-of-cardiovascular-disease-events-prevent"
    ]
   },
   {
@@ -65,7 +70,8 @@
    "before": "When the statin decision is uncertain in intermediate-risk patients, guidelines endorse coronary artery calcium scoring as the best tiebreaker. A CAC score of 100 or more, or at or above the 75th percentile for age and sex, favors starting a statin, while a score of zero generally supports deferral — with the important caveat that deferral does not apply to active smokers, patients with diabetes, or those with a strong family history, so her smoking already tempers a zero result. Stress echocardiography detects flow-limiting ischemia, not subclinical atherosclerosis, and is inappropriate in an asymptomatic patient. Carotid intima-media thickness is no longer recommended for routine risk refinement. High-sensitivity troponin is not a guideline tool for statin decisions. A resting echocardiogram evaluates structure and function, not atherosclerotic burden.",
    "after": "When the statin decision is uncertain in borderline- or intermediate-risk patients, guidelines endorse coronary artery calcium scoring as the best tiebreaker. A CAC score of 100 or more, or at or above the 75th percentile for age and sex, favors starting a statin, while a score of zero generally supports deferral — with the important caveat that deferral does not apply to active smokers, patients with diabetes, or those with a strong family history, so her smoking already tempers a zero result. Stress echocardiography detects flow-limiting ischemia, not subclinical atherosclerosis, and is inappropriate in an asymptomatic patient. Carotid intima-media thickness is no longer recommended for routine risk refinement. High-sensitivity troponin is not a guideline tool for statin decisions. A resting echocardiogram evaluates structure and function, not atherosclerotic burden.",
    "sources": [
-    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/"
+    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/",
+    "https://mdcalc.scholasticahq.com/article/164331-review-of-predicting-risk-of-cardiovascular-disease-events-prevent"
    ]
   },
   {
@@ -75,7 +81,8 @@
    "before": "Primary hyperlipidemia warranting moderate-intensity statin therapy for intermediate 10-year ASCVD risk",
    "after": "Primary hyperlipidemia warranting moderate-intensity statin therapy for borderline 10-year ASCVD risk with a high coronary calcium score",
    "sources": [
-    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/"
+    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/",
+    "https://mdcalc.scholasticahq.com/article/164331-review-of-predicting-risk-of-cardiovascular-disease-events-prevent"
    ]
   },
   {
@@ -85,7 +92,8 @@
    "before": "For primary prevention (age 40–75, LDL 70–189, no diabetes), the statin decision is driven by the pooled cohort equations: intermediate risk (7.5–19.9%) merits a moderate-intensity statin.",
    "after": "For primary prevention (LDL 70–189, no diabetes), the statin decision is driven by the PREVENT equations: low <3%, borderline 3 to <5%, intermediate 5 to <10%, high ≥10%. A moderate-intensity statin is the choice when borderline risk is treated.",
    "sources": [
-    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/"
+    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/",
+    "https://mdcalc.scholasticahq.com/article/164331-review-of-predicting-risk-of-cardiovascular-disease-events-prevent"
    ]
   },
   {
@@ -95,7 +103,8 @@
    "before": "Calculate his 10-year ASCVD risk using the pooled cohort equations",
    "after": "Calculate his 10-year ASCVD risk using the PREVENT equations",
    "sources": [
-    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/"
+    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/",
+    "https://mdcalc.scholasticahq.com/article/164331-review-of-predicting-risk-of-cardiovascular-disease-events-prevent"
    ]
   },
   {
@@ -105,7 +114,8 @@
    "before": "For primary prevention in adults 40–75 without diabetes and with LDL 70–189 mg/dL, the 10-year ASCVD risk (pooled cohort equations) drives the statin decision. His LDL of 172 mg/dL is below the 190 mg/dL threshold that would mandate a statin automatically, so risk calculation is needed. Starting a high-intensity statin without assessment skips the step that determines intensity and indication. A coronary angiogram is invasive and not a screening tool in an asymptomatic patient. Deferring action a year ignores a clearly atherogenic profile and his risk factors, missing an opportunity for prevention.",
    "after": "For primary prevention in adults 30–79 without diabetes and with LDL 70–189 mg/dL, the 10-year ASCVD risk (PREVENT equations, which have replaced the pooled cohort equations) drives the statin decision. His LDL of 172 mg/dL is below the 190 mg/dL threshold that would mandate a statin automatically, so risk calculation is needed. Starting a high-intensity statin without assessment skips the step that determines intensity and indication. A coronary angiogram is invasive and not a screening tool in an asymptomatic patient. Deferring action a year ignores a clearly atherogenic profile and his risk factors, missing an opportunity for prevention.",
    "sources": [
-    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/"
+    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/",
+    "https://mdcalc.scholasticahq.com/article/164331-review-of-predicting-risk-of-cardiovascular-disease-events-prevent"
    ]
   },
   {
@@ -115,7 +125,8 @@
    "before": "His calculated 10-year ASCVD risk is 14.5%. How is his risk category classified under the ACC/AHA cholesterol guideline?",
    "after": "His calculated 10-year ASCVD risk with the PREVENT equations is 6.6%. How is his risk category classified under the 2026 ACC/AHA dyslipidemia guideline?",
    "sources": [
-    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/"
+    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/",
+    "https://mdcalc.scholasticahq.com/article/164331-review-of-predicting-risk-of-cardiovascular-disease-events-prevent"
    ]
   },
   {
@@ -125,7 +136,8 @@
    "before": "Low risk (<5%)",
    "after": "Low risk (<3%)",
    "sources": [
-    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/"
+    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/",
+    "https://mdcalc.scholasticahq.com/article/164331-review-of-predicting-risk-of-cardiovascular-disease-events-prevent"
    ]
   },
   {
@@ -135,7 +147,8 @@
    "before": "Borderline risk (5–7.4%)",
    "after": "Borderline risk (3 to <5%)",
    "sources": [
-    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/"
+    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/",
+    "https://mdcalc.scholasticahq.com/article/164331-review-of-predicting-risk-of-cardiovascular-disease-events-prevent"
    ]
   },
   {
@@ -145,7 +158,8 @@
    "before": "Intermediate risk (7.5–19.9%)",
    "after": "Intermediate risk (5 to <10%)",
    "sources": [
-    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/"
+    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/",
+    "https://mdcalc.scholasticahq.com/article/164331-review-of-predicting-risk-of-cardiovascular-disease-events-prevent"
    ]
   },
   {
@@ -155,7 +169,8 @@
    "before": "High risk (≥20%)",
    "after": "High risk (≥10%)",
    "sources": [
-    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/"
+    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/",
+    "https://mdcalc.scholasticahq.com/article/164331-review-of-predicting-risk-of-cardiovascular-disease-events-prevent"
    ]
   },
   {
@@ -165,7 +180,8 @@
    "before": "A 10-year ASCVD risk of 7.5% to 19.9% is the intermediate-risk category, where moderate- to high-intensity statin therapy is recommended, especially in the presence of risk-enhancing factors. Low risk is <5% and borderline is 5–7.4%, both below his 14.5% value. High risk is ≥20%, which his score does not reach. Categorizing him as intermediate is important because it favors statin initiation after a clinician–patient discussion, and his risk enhancers (current smoking, family history of premature coronary disease, low HDL, metabolic features) strengthen the case for treatment. Documenting the category also frames the shared decision-making conversation and clarifies how aggressively to lower his LDL and address his other modifiable risk factors going forward.",
    "after": "A PREVENT 10-year ASCVD risk of 5% to <10% is the intermediate-risk category, where moderate- to high-intensity statin therapy is recommended, especially in the presence of risk-enhancing factors. Low risk is <3% and borderline is 3 to <5%, both below his 6.6% value. High risk is ≥10%, which his score does not reach. These cut points are lower than the older ones because PREVENT gives lower estimates for similar patients. Categorizing him as intermediate is important because it favors statin initiation after a clinician–patient discussion, and his risk enhancers (current smoking, family history of premature coronary disease, low HDL, metabolic features) strengthen the case for treatment. Documenting the category also frames the shared decision-making conversation and clarifies how aggressively to lower his LDL and address his other modifiable risk factors going forward.",
    "sources": [
-    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/"
+    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/",
+    "https://mdcalc.scholasticahq.com/article/164331-review-of-predicting-risk-of-cardiovascular-disease-events-prevent"
    ]
   },
   {
@@ -175,7 +191,8 @@
    "before": "LDL ≥190 mg/dL mandates high-intensity statin regardless of calculated risk; below that, use the pooled cohort equations in adults aged 40–75 without diabetes.",
    "after": "LDL ≥190 mg/dL mandates high-intensity statin regardless of calculated risk; below that, use the PREVENT equations in adults aged 30–79 without diabetes.",
    "sources": [
-    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/"
+    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/",
+    "https://mdcalc.scholasticahq.com/article/164331-review-of-predicting-risk-of-cardiovascular-disease-events-prevent"
    ]
   },
   {
@@ -185,7 +202,8 @@
    "before": "Calculate his 10-year ASCVD risk using the pooled cohort risk estimator",
    "after": "Calculate his 10-year ASCVD risk using the PREVENT equations",
    "sources": [
-    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/"
+    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/",
+    "https://mdcalc.scholasticahq.com/article/164331-review-of-predicting-risk-of-cardiovascular-disease-events-prevent"
    ]
   },
   {
@@ -195,7 +213,8 @@
    "before": "In primary prevention (no established ASCVD or diabetes) for an adult aged 40-75 with LDL between 70 and 189 mg/dL, the next step is to estimate the 10-year ASCVD risk with the pooled cohort equations; this risk category drives the decision and intensity of statin therapy along with shared decision-making. Starting a statin without risk stratification skips the guideline-recommended step (though his risk factors make treatment likely). Coronary angiography is invasive and not indicated in an asymptomatic patient. Withholding treatment simply because he is asymptomatic ignores his substantial modifiable risk and family history; risk must be quantified first.",
    "after": "In primary prevention (no established ASCVD or diabetes) for an adult aged 30-79 with LDL between 70 and 189 mg/dL, the next step is to estimate the 10-year ASCVD risk with the PREVENT equations, which have replaced the pooled cohort equations; this risk category drives the decision and intensity of statin therapy along with shared decision-making. Starting a statin without risk stratification skips the guideline-recommended step (though his risk factors make treatment likely). Coronary angiography is invasive and not indicated in an asymptomatic patient. Withholding treatment simply because he is asymptomatic ignores his substantial modifiable risk and family history; risk must be quantified first.",
    "sources": [
-    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/"
+    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/",
+    "https://mdcalc.scholasticahq.com/article/164331-review-of-predicting-risk-of-cardiovascular-disease-events-prevent"
    ]
   },
   {
@@ -205,7 +224,8 @@
    "before": "Fasting lipid panel:\nTotal cholesterol 248 mg/dL\nLDL-C 168 mg/dL\nHDL-C 38 mg/dL\nTriglycerides 190 mg/dL\nHemoglobin A1c 5.6%\nCalculated 10-year ASCVD risk: 22% (high risk)",
    "after": "Fasting lipid panel:\nTotal cholesterol 248 mg/dL\nLDL-C 168 mg/dL\nHDL-C 38 mg/dL\nTriglycerides 190 mg/dL\nHemoglobin A1c 5.6%\nCalculated 10-year ASCVD risk (PREVENT equations): 9.6% (intermediate risk, 5 to <10%)",
    "sources": [
-    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/"
+    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/",
+    "https://mdcalc.scholasticahq.com/article/164331-review-of-predicting-risk-of-cardiovascular-disease-events-prevent"
    ]
   },
   {
@@ -215,7 +235,8 @@
    "before": "Based on a 10-year ASCVD risk of 22%, what statin intensity is most appropriate?",
    "after": "His 10-year ASCVD risk of 9.6% is just below the high-risk cutoff of 10%, and his LDL-C is 168 mg/dL. Which treatment is most appropriate?",
    "sources": [
-    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/"
+    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/",
+    "https://mdcalc.scholasticahq.com/article/164331-review-of-predicting-risk-of-cardiovascular-disease-events-prevent"
    ]
   },
   {
@@ -225,7 +246,8 @@
    "before": "A 10-year ASCVD risk of 22% places him in the high-risk category (≥20% is high risk), so a high-intensity statin to lower LDL by >=50% is appropriate, alongside intensive lifestyle change. Lifestyle alone is insufficient given his elevated calculated risk and LDL. Low-intensity statins are reserved for those who cannot tolerate higher doses. Fibrates primarily lower triglycerides and are not first-line for LDL-driven ASCVD risk reduction; statins are the cornerstone. Smoking cessation should also be strongly addressed.",
    "after": "A PREVENT 10-year ASCVD risk of 9.6% is at the top of the intermediate category (5 to <10%), where a moderate- to high-intensity statin is recommended. With an LDL-C of 168 mg/dL, active smoking, and risk so close to the high-risk cutoff (≥10%), a high-intensity statin to lower LDL by >=50% is the best of these choices, alongside intensive lifestyle change. Lifestyle alone is insufficient given his elevated calculated risk and LDL. Low-intensity statins are reserved for those who cannot tolerate higher doses. Fibrates primarily lower triglycerides and are not first-line for LDL-driven ASCVD risk reduction; statins are the cornerstone. Smoking cessation should also be strongly addressed.",
    "sources": [
-    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/"
+    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/",
+    "https://mdcalc.scholasticahq.com/article/164331-review-of-predicting-risk-of-cardiovascular-disease-events-prevent"
    ]
   },
   {
@@ -235,7 +257,8 @@
    "before": "Lifestyle modification (diet, exercise, smoking cessation) is essential and complementary, but at his high risk a statin is recommended in addition, not instead",
    "after": "Lifestyle modification (diet, exercise, smoking cessation) is essential and complementary, but at his level of risk a statin is recommended in addition, not instead",
    "sources": [
-    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/"
+    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/",
+    "https://mdcalc.scholasticahq.com/article/164331-review-of-predicting-risk-of-cardiovascular-disease-events-prevent"
    ]
   },
   {
@@ -245,7 +268,8 @@
    "before": "Lifestyle modification, a heart-healthy diet, regular exercise, weight loss, and especially smoking cessation, is foundational and complements pharmacotherapy, but at a calculated high ASCVD risk it does not replace a statin; the strongest evidence for risk reduction at this level supports adding a statin. Claiming lifestyle alone suffices at high risk underestimates his danger. Saying diet has no effect is false; diet meaningfully influences lipids and risk. Delaying a statin for a year of diet alone is inappropriate for a high-risk patient and forgoes proven benefit. Smoking cessation here offers among the greatest absolute risk reductions available.",
    "after": "Lifestyle modification, a heart-healthy diet, regular exercise, weight loss, and especially smoking cessation, is foundational and complements pharmacotherapy, but at his calculated ASCVD risk and LDL it does not replace a statin; the strongest evidence for risk reduction at this level supports adding a statin. Claiming lifestyle alone suffices underestimates his danger. Saying diet has no effect is false; diet meaningfully influences lipids and risk. Delaying a statin for a year of diet alone is inappropriate for a patient at this level of risk and forgoes proven benefit. Smoking cessation here offers among the greatest absolute risk reductions available.",
    "sources": [
-    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/"
+    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/",
+    "https://mdcalc.scholasticahq.com/article/164331-review-of-predicting-risk-of-cardiovascular-disease-events-prevent"
    ]
   },
   {
@@ -255,7 +279,8 @@
    "before": "Hyperlipidemia (elevated LDL, high ASCVD risk)",
    "after": "Hyperlipidemia (elevated LDL, intermediate ASCVD risk)",
    "sources": [
-    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/"
+    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/",
+    "https://mdcalc.scholasticahq.com/article/164331-review-of-predicting-risk-of-cardiovascular-disease-events-prevent"
    ]
   },
   {
@@ -265,7 +290,8 @@
    "before": "In primary prevention for adults 40-75 with LDL 70-189, calculate the 10-year ASCVD risk to guide statin decisions.",
    "after": "In primary prevention for adults 30-79 with LDL 70-189, calculate the 10-year ASCVD risk with the PREVENT equations to guide statin decisions.",
    "sources": [
-    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/"
+    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/",
+    "https://mdcalc.scholasticahq.com/article/164331-review-of-predicting-risk-of-cardiovascular-disease-events-prevent"
    ]
   },
   {
@@ -275,7 +301,8 @@
    "before": "High ASCVD risk warrants a high-intensity statin aiming for >=50% LDL reduction, plus aggressive lifestyle change.",
    "after": "PREVENT risk of 5 to <10% calls for a moderate- to high-intensity statin; risk of 10% or more warrants a high-intensity statin aiming for >=50% LDL reduction, plus aggressive lifestyle change.",
    "sources": [
-    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/"
+    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/",
+    "https://mdcalc.scholasticahq.com/article/164331-review-of-predicting-risk-of-cardiovascular-disease-events-prevent"
    ]
   },
   {
@@ -285,7 +312,8 @@
    "before": "Lifestyle modification and smoking cessation complement but do not replace statins in high-risk patients.",
    "after": "Lifestyle modification and smoking cessation complement but do not replace statins when a statin is indicated.",
    "sources": [
-    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/"
+    "https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/",
+    "https://mdcalc.scholasticahq.com/article/164331-review-of-predicting-risk-of-cardiovascular-disease-events-prevent"
    ]
   },
   {
@@ -1117,6 +1145,1047 @@
    "sources": [
     "https://www.cdc.gov/rsv/hcp/vaccine-clinical-guidance/infants-young-children.html"
    ]
+  },
+  {
+   "file": "data/dermatology.json",
+   "id": "dm-028",
+   "path": "/stages/2/options/1",
+   "before": "Field-directed therapy such as topical 5-fluorouorouracil, imiquimod, or photodynamic therapy",
+   "after": "Field-directed therapy such as topical 5-fluorouracil, imiquimod, or photodynamic therapy",
+   "sources": [
+    "Spelling correction"
+   ]
+  },
+  {
+   "file": "data/orthopedics.json",
+   "id": "orth-075",
+   "path": "/stages/3/question",
+   "before": "His pain worsens, the compartment becomes rock-hard, and passive toe extension is exquisitely painful. Measured anterior compartment pressure is 45 mmHg with a diastolic BP of 90 (delta pressure 45). What is the most appropriate next step?",
+   "after": "His pain worsens, the compartment becomes rock-hard, and passive toe extension is exquisitely painful. Measured anterior compartment pressure is 65 mmHg with a diastolic BP of 90 (delta pressure 25). What is the most appropriate next step?",
+   "sources": [
+    "Internal consistency: the case gave a pressure gap of 45 mmHg, above its own 30 mmHg cutoff for fasciotomy"
+   ]
+  },
+  {
+   "file": "data/orthopedics.json",
+   "id": "orth-075",
+   "path": "/stages/3/explanation",
+   "before": "Wait—reassess the numbers: a delta pressure (diastolic minus compartment) at or below 30 mmHg, or unequivocal clinical compartment syndrome, mandates emergent fasciotomy. Here the clinical picture (rock-hard compartment, severe passive-stretch pain) is diagnostic regardless of the exact delta, and limb viability depends on prompt decompression. Elevating the leg lowers the perfusion gradient and worsens ischemia—the limb should be kept at heart level, not raised, and certainly not just observed. A compressive dressing further raises compartment pressure and is contraindicated. Anticoagulation treats DVT, not compartment syndrome, and adds bleeding risk. Emergent fasciotomy is the answer.",
+   "after": "A delta pressure (diastolic minus compartment) at or below 30 mmHg, or unequivocal clinical compartment syndrome, mandates emergent fasciotomy. Here the delta pressure is 25 mmHg and the clinical picture (rock-hard compartment, severe passive-stretch pain) agrees, and limb viability depends on prompt decompression. Elevating the leg lowers the perfusion gradient and worsens ischemia—the limb should be kept at heart level, not raised, and certainly not just observed. A compressive dressing further raises compartment pressure and is contraindicated. Anticoagulation treats DVT, not compartment syndrome, and adds bleeding risk. Emergent fasciotomy is the answer.",
+   "sources": [
+    "Internal consistency: the case gave a pressure gap of 45 mmHg, above its own 30 mmHg cutoff for fasciotomy"
+   ]
+  },
+  {
+   "file": "data/orthopedics.json",
+   "id": "orth-017",
+   "path": "/stages/5/options/0",
+   "before": "Neurogenic shock with hypotension and bradycardia",
+   "after": "Acute urinary retention from a neurogenic bladder",
+   "sources": [
+    "Internal consistency: the injury is at L1, below the sympathetic outflow to the heart and most vessels, and the history already reports trouble starting urination"
+   ]
+  },
+  {
+   "file": "data/orthopedics.json",
+   "id": "orth-017",
+   "path": "/stages/5/explanation",
+   "before": "Significant spinal cord injury, particularly at higher thoracic levels but possible with severe injuries, can produce neurogenic shock from loss of sympathetic tone, characterized by hypotension with paradoxical bradycardia, which requires vigilant monitoring and supportive management (fluids and vasopressors as needed). A hypertensive emergency (autonomic dysreflexia) is a chronic phenomenon seen later in patients with injuries at or above T6, not an acute concern in this immediate phase. Hyperkalemic arrest is a specific risk with succinylcholine in the subacute/chronic phase of denervation, not an immediate single-dose certainty now. Acute pancreatitis is unrelated to this spinal injury.",
+   "after": "An L1 burst fracture with conus compression threatens the sacral segments that empty the bladder, and he has already had trouble starting urination since the fall. Check a post-void residual or bladder scan, place a catheter if he is retaining, and follow perianal sensation and rectal tone, because an overdistended bladder can be injured without much pain. Neurogenic shock (hypotension with bradycardia) comes from loss of sympathetic tone in cervical and upper thoracic cord injuries, typically at or above T6, so hypotension in this patient should prompt a search for bleeding first. A hypertensive emergency (autonomic dysreflexia) is a later problem in injuries at or above T6. Hyperkalemic arrest is a risk with succinylcholine once denervation has developed, not from a single dose of any medication now. Acute pancreatitis is unrelated to this spinal injury.",
+   "sources": [
+    "Internal consistency: the injury is at L1, below the sympathetic outflow to the heart and most vessels, and the history already reports trouble starting urination"
+   ]
+  },
+  {
+   "file": "data/orthopedics.json",
+   "id": "orth-017",
+   "path": "/pearls/3",
+   "before": "Unstable burst fractures with neurologic deficit and cord compression warrant surgical decompression and stabilization; watch for neurogenic shock (hypotension with bradycardia).",
+   "after": "Unstable burst fractures with neurologic deficit and cord compression warrant surgical decompression and stabilization; watch for urinary retention from conus or cauda equina injury. Neurogenic shock belongs to cervical and upper thoracic injuries.",
+   "sources": [
+    "Internal consistency: the injury is at L1, below the sympathetic outflow to the heart and most vessels, and the history already reports trouble starting urination"
+   ]
+  },
+  {
+   "file": "data/general-surgery.json",
+   "id": "gs-029",
+   "path": "/stages/0/options/2",
+   "before": "Hinchey IV (free perforation with feculent/generalized purulent peritonitis)",
+   "after": "Hinchey IV (free perforation with generalized feculent peritonitis)",
+   "sources": [
+    "Internal consistency: the explanation and diagnosis of the same case define Hinchey IV as feculent peritonitis; purulent peritonitis is Hinchey III"
+   ]
+  },
+  {
+   "file": "data/general-surgery.json",
+   "id": "gs-029",
+   "path": "/stages/0/explanation",
+   "before": "Free intraperitoneal air, generalized board-like peritonitis, and septic shock from a perforated diverticulum spilling stool into the peritoneum represent Hinchey IV (free perforation with feculent peritonitis). Hinchey I is a small confined pericolic abscess/phlegmon without generalized peritonitis (A wrong). Hinchey II is a distant/pelvic abscess, also contained, without diffuse contamination and shock (B wrong). This is clearly complicated, not uncomplicated, diverticulitis (D wrong). The combination of pneumoperitoneum, diffuse peritonitis, and hemodynamic collapse defines the most severe Hinchey stage and mandates emergent operation.",
+   "after": "Free intraperitoneal air, generalized board-like peritonitis, and septic shock from a perforated diverticulum spilling stool into the peritoneum represent Hinchey IV (free perforation with feculent peritonitis). Hinchey I is a small confined pericolic abscess/phlegmon without generalized peritonitis. Hinchey II is a distant/pelvic abscess, also contained, without diffuse contamination and shock. Hinchey III is generalized purulent peritonitis without stool spillage. This is clearly complicated, not uncomplicated, diverticulitis. The combination of pneumoperitoneum, diffuse peritonitis, and hemodynamic collapse defines the most severe Hinchey stage and mandates emergent operation.",
+   "sources": [
+    "Internal consistency: the explanation and diagnosis of the same case define Hinchey IV as feculent peritonitis; purulent peritonitis is Hinchey III"
+   ]
+  },
+  {
+   "file": "data/general-surgery.json",
+   "id": "gs-031",
+   "path": "/stages/3/options/2",
+   "before": "Neoadjuvant chemoradiation, then total mesorectal excision, then adjuvant chemotherapy",
+   "after": "Total neoadjuvant therapy (radiation and chemotherapy before surgery), then total mesorectal excision",
+   "sources": [
+    "https://ascopost.com/articles/2024/09-september/asco-issues-first-guideline-specific-to-locally-advanced-rectal-cancer/"
+   ]
+  },
+  {
+   "file": "data/general-surgery.json",
+   "id": "gs-031",
+   "path": "/stages/3/explanation",
+   "before": "For locally advanced (T3-4 or node-positive) rectal cancer, neoadjuvant therapy followed by total mesorectal excision (TME) and adjuvant chemotherapy is standard; modern practice increasingly uses total neoadjuvant therapy. Neoadjuvant chemoradiation downstages the tumor, improves resectability, and reduces local recurrence. Upfront APR skips downstaging and risks positive margins. Chemotherapy alone or radiation alone does not cure locally advanced disease. Local transanal excision is reserved for early, low-risk T1 tumors and would be inadequate for a T3N1 lesion.",
+   "after": "For locally advanced (T3-4 or node-positive) rectal cancer, total neoadjuvant therapy is offered first, especially for low tumors or higher-risk disease: radiation and systemic chemotherapy are both given before total mesorectal excision (TME). The older sequence of chemoradiation, TME, and then adjuvant chemotherapy is still used in selected patients, and some patients with a complete clinical response can be watched closely instead of having surgery. Neoadjuvant treatment downstages the tumor, improves resectability, and reduces local recurrence. Upfront APR skips downstaging and risks positive margins. Chemotherapy alone or radiation alone does not cure locally advanced disease. Local transanal excision is reserved for early, low-risk T1 tumors and would be inadequate for a T3N1 lesion.",
+   "sources": [
+    "https://ascopost.com/articles/2024/09-september/asco-issues-first-guideline-specific-to-locally-advanced-rectal-cancer/"
+   ]
+  },
+  {
+   "file": "data/general-surgery.json",
+   "id": "gs-031",
+   "path": "/pearls/2",
+   "before": "Locally advanced rectal cancer (T3-4 or node-positive) is treated with neoadjuvant chemoradiation, total mesorectal excision, and adjuvant chemotherapy.",
+   "after": "Locally advanced rectal cancer (T3-4 or node-positive) is treated with total neoadjuvant therapy (radiation and chemotherapy) followed by total mesorectal excision.",
+   "sources": [
+    "https://ascopost.com/articles/2024/09-september/asco-issues-first-guideline-specific-to-locally-advanced-rectal-cancer/"
+   ]
+  },
+  {
+   "file": "data/general-surgery.json",
+   "id": "gs-076",
+   "path": "/stages/4/question",
+   "before": "For this locally advanced cT3 N1 distal esophageal adenocarcinoma, what is the preferred treatment approach?",
+   "after": "For this locally advanced cT3 N1 distal esophageal adenocarcinoma, what is the preferred treatment approach in a fit patient?",
+   "sources": [
+    "https://www.cancer.gov/news-events/cancer-currents-blog/2024/esophageal-cancer-flot-perioperative-chemotherapy",
+    "https://oncodaily.com/gastrointestinal-oncology/gastric-cr-esmo-26-guide"
+   ]
+  },
+  {
+   "file": "data/general-surgery.json",
+   "id": "gs-076",
+   "path": "/stages/4/options/2",
+   "before": "Neoadjuvant chemoradiation followed by esophagectomy (trimodality therapy)",
+   "after": "Perioperative FLOT chemotherapy before and after esophagectomy",
+   "sources": [
+    "https://www.cancer.gov/news-events/cancer-currents-blog/2024/esophageal-cancer-flot-perioperative-chemotherapy",
+    "https://oncodaily.com/gastrointestinal-oncology/gastric-cr-esmo-26-guide"
+   ]
+  },
+  {
+   "file": "data/general-surgery.json",
+   "id": "gs-076",
+   "path": "/stages/4/explanation",
+   "before": "Locally advanced resectable esophageal adenocarcinoma is best treated with trimodality therapy: neoadjuvant chemoradiation (per the CROSS regimen, carboplatin/paclitaxel with radiation) followed by esophagectomy, which improves R0 resection rates and survival over surgery alone. Upfront esophagectomy alone (wrong) yields inferior outcomes for T3/node-positive disease. Definitive chemoradiation without surgery in all cases (wrong) is reserved for cervical tumors or patients who are unfit or decline surgery, not the default for a resectable distal adenocarcinoma. Endoscopic mucosal resection (wrong) is only appropriate for early, mucosa-confined (T1a) lesions, not a T3 node-positive tumor. Neoadjuvant chemoradiation then surgery is the standard multimodal strategy here.",
+   "after": "Locally advanced resectable esophageal adenocarcinoma is best treated in fit patients with perioperative FLOT chemotherapy (fluorouracil, leucovorin, oxaliplatin, docetaxel) before and after esophagectomy. In the ESOPEC trial median survival was 66 months with FLOT versus 37 months with preoperative chemoradiation, and durvalumab is now added to FLOT where it is available. Preoperative chemoradiation (the CROSS regimen) followed by surgery remains the option for patients who cannot have FLOT. Upfront esophagectomy alone (wrong) yields inferior outcomes for T3/node-positive disease. Definitive chemoradiation without surgery in all cases (wrong) is reserved for cervical tumors or patients who are unfit or decline surgery, not the default for a resectable distal adenocarcinoma. Endoscopic mucosal resection (wrong) is only appropriate for early, mucosa-confined (T1a) lesions, not a T3 node-positive tumor. Perioperative chemotherapy with surgery is the preferred strategy here.",
+   "sources": [
+    "https://oncodaily.com/gastrointestinal-oncology/gastric-cr-esmo-26-guide",
+    "https://www.cancer.gov/news-events/cancer-currents-blog/2024/esophageal-cancer-flot-perioperative-chemotherapy"
+   ]
+  },
+  {
+   "file": "data/general-surgery.json",
+   "id": "gs-076",
+   "path": "/pearls/2",
+   "before": "Locally advanced resectable disease is treated with trimodality therapy: neoadjuvant chemoradiation (CROSS regimen) followed by esophagectomy.",
+   "after": "Locally advanced resectable esophageal adenocarcinoma is treated with perioperative FLOT and esophagectomy in fit patients; chemoradiation (CROSS regimen) then surgery is for those who cannot have FLOT.",
+   "sources": [
+    "https://www.cancer.gov/news-events/cancer-currents-blog/2024/esophageal-cancer-flot-perioperative-chemotherapy",
+    "https://oncodaily.com/gastrointestinal-oncology/gastric-cr-esmo-26-guide"
+   ]
+  },
+  {
+   "file": "data/general-surgery.json",
+   "id": "gs-007",
+   "path": "/stages/3/options/0",
+   "before": "Aggressive (goal-directed) IV fluid resuscitation, analgesia, and early enteral nutrition as tolerated",
+   "after": "Moderate, goal-directed IV fluid resuscitation, analgesia, and early enteral nutrition as tolerated",
+   "sources": [
+    "https://www.mdcalc.com/guidelines/10120/acg/management-acute-pancreatitis"
+   ]
+  },
+  {
+   "file": "data/general-surgery.json",
+   "id": "gs-007",
+   "path": "/stages/3/explanation",
+   "before": "Initial management of acute pancreatitis centers on goal-directed IV fluid resuscitation (commonly lactated Ringer's), adequate analgesia, antiemetics, and early enteral nutrition once nausea and pain allow, which improves outcomes versus prolonged fasting. Immediate ERCP for all gallstone pancreatitis is not indicated; urgent ERCP is reserved for concurrent cholangitis or persistent biliary obstruction, and this patient has neither (normal CBD caliber, no cholangitis). Prophylactic antibiotics are not recommended in acute pancreatitis without proven infection. Prolonged bowel rest with TPN is outdated; early enteral feeding is preferred and reduces infectious complications. Supportive care with fluids, pain control, and early feeding is the foundation of treatment.",
+   "after": "Initial management of acute pancreatitis centers on goal-directed IV fluid resuscitation (preferably lactated Ringer's at a moderate rate, with boluses if the patient is hypovolemic; very aggressive rates cause fluid overload without better outcomes), adequate analgesia, antiemetics, and early enteral nutrition once nausea and pain allow, which improves outcomes versus prolonged fasting. Immediate ERCP for all gallstone pancreatitis is not indicated; urgent ERCP is reserved for concurrent cholangitis or persistent biliary obstruction, and this patient has neither (normal CBD caliber, no cholangitis). Prophylactic antibiotics are not recommended in acute pancreatitis without proven infection. Prolonged bowel rest with TPN is outdated; early enteral feeding is preferred and reduces infectious complications. Supportive care with fluids, pain control, and early feeding is the foundation of treatment.",
+   "sources": [
+    "https://www.mdcalc.com/guidelines/10120/acg/management-acute-pancreatitis"
+   ]
+  },
+  {
+   "file": "data/family-medicine.json",
+   "id": "fm-061",
+   "path": "/stages/2/options/2",
+   "before": "Aggressive goal-directed IV crystalloid fluid resuscitation",
+   "after": "Early goal-directed IV crystalloid fluid resuscitation",
+   "sources": [
+    "https://www.mdcalc.com/guidelines/10120/acg/management-acute-pancreatitis"
+   ]
+  },
+  {
+   "file": "data/family-medicine.json",
+   "id": "fm-061",
+   "path": "/stages/2/explanation",
+   "before": "Early, goal-directed IV crystalloid resuscitation (e.g., lactated Ringer's) is the cornerstone of management and reduces complications; this patient has tachycardia, hemoconcentration (Hct 49%), and an elevated BUN signaling volume depletion. Prophylactic antibiotics are not indicated in acute pancreatitis without evidence of infected necrosis or cholangitis. Urgent ERCP is reserved for gallstone pancreatitis with cholangitis or biliary obstruction—his picture is alcoholic with normal bilirubin and near-normal alkaline phosphatase. Prolonged NPO with TPN is outdated; early enteral feeding once tolerated is preferred and TPN increases infection risk. Fluid resuscitation with close monitoring of urine output and hematocrit is the priority.",
+   "after": "Early, goal-directed IV crystalloid resuscitation (e.g., lactated Ringer's) is the cornerstone of management and reduces complications; this patient has tachycardia, hemoconcentration (Hct 49%), and an elevated BUN signaling volume depletion, so a bolus followed by a moderate maintenance rate is appropriate. Very aggressive fluid rates cause overload without better outcomes. Prophylactic antibiotics are not indicated in acute pancreatitis without evidence of infected necrosis or cholangitis. Urgent ERCP is reserved for gallstone pancreatitis with cholangitis or biliary obstruction—his picture is alcoholic with normal bilirubin and near-normal alkaline phosphatase. Prolonged NPO with TPN is outdated; early enteral feeding once tolerated is preferred and TPN increases infection risk. Fluid resuscitation with close monitoring of urine output and hematocrit is the priority.",
+   "sources": [
+    "https://www.mdcalc.com/guidelines/10120/acg/management-acute-pancreatitis"
+   ]
+  },
+  {
+   "file": "data/internal-medicine.json",
+   "id": "im-071",
+   "path": "/stages/2/question",
+   "before": "Using the 2017 ACC/AHA thresholds and his confirmed average of 146/93 mmHg, how is his blood pressure classified?",
+   "after": "Using the ACC/AHA thresholds and his confirmed average of 146/93 mmHg, how is his blood pressure classified?",
+   "sources": [
+    "https://professional.heart.org/en/science-news/2025-high-blood-pressure-guideline%5Ctop-things-to-know"
+   ]
+  },
+  {
+   "file": "data/internal-medicine.json",
+   "id": "im-071",
+   "path": "/stages/2/explanation",
+   "before": "Under the 2017 ACC/AHA guideline, a systolic ≥140 or diastolic ≥90 mmHg defines stage 2 hypertension; his 146/93 mmHg falls in that range. Elevated blood pressure is systolic 120–129 with diastolic <80 mmHg. Stage 1 is systolic 130–139 or diastolic 80–89 mmHg, which his readings exceed. Normal is <120/<80 mmHg, clearly not the case here. Correct staging matters because stage 2 hypertension warrants both lifestyle modification and pharmacologic therapy at diagnosis, whereas elevated or stage 1 categories without high ASCVD risk may begin with lifestyle measures alone. Accurate classification at the first visit guides whether to start one drug or two and sets the blood-pressure goal he and his clinician will work toward over time.",
+   "after": "Under the ACC/AHA guideline (2017, unchanged in 2025), a systolic ≥140 or diastolic ≥90 mmHg defines stage 2 hypertension; his 146/93 mmHg falls in that range. Elevated blood pressure is systolic 120–129 with diastolic <80 mmHg. Stage 1 is systolic 130–139 or diastolic 80–89 mmHg, which his readings exceed. Normal is <120/<80 mmHg, clearly not the case here. Correct staging matters because stage 2 hypertension warrants both lifestyle modification and pharmacologic therapy at diagnosis, whereas elevated or stage 1 categories without high ASCVD risk may begin with lifestyle measures alone. Accurate classification at the first visit guides whether to start one drug or two and sets the blood-pressure goal he and his clinician will work toward over time.",
+   "sources": [
+    "https://professional.heart.org/en/science-news/2025-high-blood-pressure-guideline%5Ctop-things-to-know"
+   ]
+  },
+  {
+   "file": "data/internal-medicine.json",
+   "id": "im-071",
+   "path": "/pearls/1",
+   "before": "2017 ACC/AHA: stage 1 is 130–139/80–89 mmHg; stage 2 is ≥140/≥90 mmHg.",
+   "after": "ACC/AHA: stage 1 is 130–139/80–89 mmHg; stage 2 is ≥140/≥90 mmHg.",
+   "sources": [
+    "https://professional.heart.org/en/science-news/2025-high-blood-pressure-guideline%5Ctop-things-to-know"
+   ]
+  },
+  {
+   "file": "data/internal-medicine.json",
+   "id": "im-071",
+   "path": "/stages/4/question",
+   "before": "He has no diabetes, chronic kidney disease, or evidence of heart failure. Which first-line antihypertensive is most appropriate to initiate?",
+   "after": "He has no diabetes, chronic kidney disease, or evidence of heart failure. Which initial drug treatment is most appropriate for his stage 2 hypertension?",
+   "sources": [
+    "https://professional.heart.org/en/science-news/2025-high-blood-pressure-guideline%5Ctop-things-to-know"
+   ]
+  },
+  {
+   "file": "data/internal-medicine.json",
+   "id": "im-071",
+   "path": "/stages/4/options/0",
+   "before": "Atenolol",
+   "after": "Atenolol alone",
+   "sources": [
+    "https://professional.heart.org/en/science-news/2025-high-blood-pressure-guideline%5Ctop-things-to-know"
+   ]
+  },
+  {
+   "file": "data/internal-medicine.json",
+   "id": "im-071",
+   "path": "/stages/4/options/1",
+   "before": "Clonidine",
+   "after": "Clonidine alone",
+   "sources": [
+    "https://professional.heart.org/en/science-news/2025-high-blood-pressure-guideline%5Ctop-things-to-know"
+   ]
+  },
+  {
+   "file": "data/internal-medicine.json",
+   "id": "im-071",
+   "path": "/stages/4/options/3",
+   "before": "Hydralazine",
+   "after": "Hydralazine alone",
+   "sources": [
+    "https://professional.heart.org/en/science-news/2025-high-blood-pressure-guideline%5Ctop-things-to-know"
+   ]
+  },
+  {
+   "file": "data/internal-medicine.json",
+   "id": "im-071",
+   "path": "/stages/4/options/2",
+   "before": "Chlorthalidone (a thiazide-type diuretic)",
+   "after": "Two first-line drugs from different classes, ideally in one pill (such as an ACE inhibitor or ARB with a calcium channel blocker)",
+   "sources": [
+    "https://professional.heart.org/en/science-news/2025-high-blood-pressure-guideline%5Ctop-things-to-know"
+   ]
+  },
+  {
+   "file": "data/internal-medicine.json",
+   "id": "im-071",
+   "path": "/stages/4/explanation",
+   "before": "First-line agents for uncomplicated hypertension are a thiazide-type diuretic (e.g., chlorthalidone), a calcium channel blocker, or an ACE inhibitor/ARB; chlorthalidone is an excellent, evidence-supported choice with proven cardiovascular outcome benefit and a long duration of action. Beta-blockers like atenolol are no longer first-line for uncomplicated hypertension without a compelling indication such as coronary disease, prior myocardial infarction, or heart failure with reduced ejection fraction. Clonidine, a central alpha-2 agonist, causes rebound hypertension and sedation and is reserved for resistant cases. Hydralazine, a direct vasodilator, requires multiple daily doses and causes reflex tachycardia and fluid retention, making it unsuitable as monotherapy here.",
+   "after": "For stage 2 hypertension (140/90 mmHg or higher), the 2025 AHA/ACC guideline recommends starting two first-line drugs of different classes, ideally as a single-pill combination, to reach goal faster and make the pills easier to take. The first-line classes are thiazide-type diuretics (e.g., chlorthalidone), calcium channel blockers, and ACE inhibitors or ARBs; an ACE inhibitor and an ARB are not combined with each other. Beta-blockers like atenolol are no longer first-line for uncomplicated hypertension without a compelling indication such as coronary disease, prior myocardial infarction, or heart failure with reduced ejection fraction. Clonidine, a central alpha-2 agonist, causes rebound hypertension and sedation and is reserved for resistant cases. Hydralazine, a direct vasodilator, requires multiple daily doses and causes reflex tachycardia and fluid retention, making it unsuitable as monotherapy here.",
+   "sources": [
+    "https://professional.heart.org/en/science-news/2025-high-blood-pressure-guideline%5Ctop-things-to-know"
+   ]
+  },
+  {
+   "file": "data/family-medicine.json",
+   "id": "fm-005",
+   "path": "/stages/3/question",
+   "before": "He has no compelling indications (no diabetes, CKD, or heart failure). Which is the most appropriate first-line antihypertensive choice?",
+   "after": "He has no compelling indications (no diabetes, CKD, or heart failure). His average is in the stage 2 range. Which is the most appropriate initial drug treatment?",
+   "sources": [
+    "https://professional.heart.org/en/science-news/2025-high-blood-pressure-guideline%5Ctop-things-to-know"
+   ]
+  },
+  {
+   "file": "data/family-medicine.json",
+   "id": "fm-005",
+   "path": "/stages/3/options/0",
+   "before": "A thiazide-type diuretic such as chlorthalidone (or another first-line agent: ACE inhibitor/ARB or dihydropyridine CCB)",
+   "after": "Two first-line drugs from different classes, ideally in one pill, such as chlorthalidone with an ACE inhibitor or ARB",
+   "sources": [
+    "https://professional.heart.org/en/science-news/2025-high-blood-pressure-guideline%5Ctop-things-to-know"
+   ]
+  },
+  {
+   "file": "data/family-medicine.json",
+   "id": "fm-005",
+   "path": "/stages/3/explanation",
+   "before": "For primary (essential) hypertension without compelling indications, first-line agents are a thiazide-type diuretic (chlorthalidone or hydrochlorothiazide), an ACE inhibitor or ARB, or a dihydropyridine calcium channel blocker; chlorthalidone is a well-supported thiazide-type choice, matching this case's angle, so this is the answer. Alpha-blockers are not first-line and increased heart-failure events in trials. Beta-blockers are reserved for compelling indications like coronary disease or heart failure, not initial monotherapy for uncomplicated hypertension. Hydralazine/isosorbide dinitrate is used in specific heart-failure populations, not as initial therapy for essential hypertension.",
+   "after": "For primary (essential) hypertension without compelling indications, first-line agents are a thiazide-type diuretic (chlorthalidone or hydrochlorothiazide), an ACE inhibitor or ARB, or a dihydropyridine calcium channel blocker. For stage 2 readings (140/90 mmHg or higher), the 2025 AHA/ACC guideline recommends starting two of these from different classes, ideally in a single pill; an ACE inhibitor and an ARB are not combined with each other. Alpha-blockers are not first-line and increased heart-failure events in trials. Beta-blockers are reserved for compelling indications like coronary disease or heart failure, not initial monotherapy for uncomplicated hypertension. Hydralazine/isosorbide dinitrate is used in specific heart-failure populations, not as initial therapy for essential hypertension.",
+   "sources": [
+    "https://professional.heart.org/en/science-news/2025-high-blood-pressure-guideline%5Ctop-things-to-know"
+   ]
+  },
+  {
+   "file": "data/family-medicine.json",
+   "id": "fm-005",
+   "path": "/stages/4/question",
+   "before": "After initiating a thiazide and lifestyle changes, what is the most appropriate monitoring and follow-up plan?",
+   "after": "After initiating a regimen that includes a thiazide, plus lifestyle changes, what is the most appropriate monitoring and follow-up plan?",
+   "sources": [
+    "https://professional.heart.org/en/science-news/2025-high-blood-pressure-guideline%5Ctop-things-to-know"
+   ]
+  },
+  {
+   "file": "data/family-medicine.json",
+   "id": "fm-005",
+   "path": "/pearls/2",
+   "before": "First-line agents without compelling indications are thiazide-type diuretics, ACE inhibitors/ARBs, or dihydropyridine CCBs.",
+   "after": "First-line agents without compelling indications are thiazide-type diuretics, ACE inhibitors/ARBs, or dihydropyridine CCBs; start two of them together for stage 2 hypertension.",
+   "sources": [
+    "https://professional.heart.org/en/science-news/2025-high-blood-pressure-guideline%5Ctop-things-to-know"
+   ]
+  },
+  {
+   "file": "data/internal-medicine.json",
+   "id": "im-073",
+   "path": "/stages/3/options/1",
+   "before": "He should avoid intense competitive athletics and undergo risk stratification for sudden cardiac death",
+   "after": "He should stay out of competitive athletics for now and undergo expert risk stratification for sudden cardiac death",
+   "sources": [
+    "https://newsroom.heart.org/news/exercise-new-drug-class-recommended-for-management-of-hypertrophic-cardiomyopathy"
+   ]
+  },
+  {
+   "file": "data/internal-medicine.json",
+   "id": "im-073",
+   "path": "/stages/3/explanation",
+   "before": "HCM is a leading cause of sudden cardiac death in young athletes; he must avoid intense competitive athletics and undergo SCD risk stratification (prior syncope, family history of sudden death, septal thickness, nonsustained VT, and abnormal exercise BP response). Allowing continued competitive sprinting ignores his exertional syncope and high-risk family history. Diuretics reduce preload and can worsen dynamic LVOT obstruction, so high-dose diuresis is harmful. Digoxin is a positive inotrope that increases contractility and the outflow gradient, also worsening obstruction; negative inotropes such as beta-blockers are preferred instead. Family screening with echocardiography and an EKG is also warranted given the autosomal dominant inheritance and his uncle's sudden death, since first-degree relatives may harbor the same condition.",
+   "after": "HCM is a leading cause of sudden cardiac death in young athletes; with exertional syncope and a family history of sudden death he should stop competitive athletics until an HCM specialist has completed SCD risk stratification (prior syncope, family history of sudden death, septal thickness, nonsustained VT, and abnormal exercise BP response). The 2024 AHA/ACC guideline no longer bans sport for everyone with HCM: light to moderate exercise is encouraged, and some patients return to vigorous or competitive sport after expert evaluation and shared decision-making. Allowing continued competitive sprinting ignores his exertional syncope and high-risk family history. Diuretics reduce preload and can worsen dynamic LVOT obstruction, so high-dose diuresis is harmful. Digoxin is a positive inotrope that increases contractility and the outflow gradient, also worsening obstruction; negative inotropes such as beta-blockers are preferred instead. Family screening with echocardiography and an EKG is also warranted given the autosomal dominant inheritance and his uncle's sudden death, since first-degree relatives may harbor the same condition.",
+   "sources": [
+    "https://newsroom.heart.org/news/exercise-new-drug-class-recommended-for-management-of-hypertrophic-cardiomyopathy"
+   ]
+  },
+  {
+   "file": "data/internal-medicine.json",
+   "id": "im-073",
+   "path": "/pearls/3",
+   "before": "HCM is a top cause of sudden cardiac death in young athletes—stratify risk and place an ICD for high-risk patients; restrict intense competitive sports.",
+   "after": "HCM is a top cause of sudden cardiac death in young athletes—stratify risk and place an ICD for high-risk patients; decide on competitive sport with an HCM specialist after risk assessment, not by a blanket ban.",
+   "sources": [
+    "https://newsroom.heart.org/news/exercise-new-drug-class-recommended-for-management-of-hypertrophic-cardiomyopathy"
+   ]
+  },
+  {
+   "file": "data/internal-medicine.json",
+   "id": "im-092",
+   "path": "/stages/1/content",
+   "before": "Plasma aldosterone 32 ng/dL (elevated)\nPlasma renin activity 0.3 ng/mL/hr (suppressed)\nAldosterone-to-renin ratio 107 (elevated, >20-30 abnormal)\nSerum potassium 3.1 mEq/L\nSodium 144 mEq/L\nBicarbonate 30 mEq/L\neGFR 88 mL/min/1.73 m²",
+   "after": "Plasma aldosterone 14 ng/dL (modestly elevated)\nPlasma renin activity 0.3 ng/mL/hr (suppressed)\nAldosterone-to-renin ratio 47 (elevated, >20-30 abnormal)\nSerum potassium 3.1 mEq/L\nSodium 144 mEq/L\nBicarbonate 30 mEq/L\neGFR 88 mL/min/1.73 m²",
+   "sources": [
+    "https://pubmed.ncbi.nlm.nih.gov/40658480/",
+    "https://www.ccjm.org/content/93/9/515"
+   ]
+  },
+  {
+   "file": "data/internal-medicine.json",
+   "id": "im-092",
+   "path": "/stages/2/question",
+   "before": "The ARR is markedly elevated with an elevated aldosterone and suppressed renin. What is the most appropriate next step?",
+   "after": "The ARR is elevated, with a modestly elevated aldosterone and suppressed renin, and her low potassium has only been measured on a thiazide. She would consider surgery. What is the most appropriate next step?",
+   "sources": [
+    "https://www.ccjm.org/content/93/9/515",
+    "https://pubmed.ncbi.nlm.nih.gov/40658480/"
+   ]
+  },
+  {
+   "file": "data/internal-medicine.json",
+   "id": "im-092",
+   "path": "/stages/2/explanation",
+   "before": "A positive ARR is a screen, not a diagnosis. Aldosterone autonomy must be confirmed by demonstrating failure of aldosterone to suppress with sodium/volume loading (oral salt loading with 24-hour urine aldosterone, IV saline infusion, fludrocortisone suppression, or captopril challenge). Adrenalectomy is premature before confirmation and before subtype localization. Empiric spironolactone treats the disease but skips establishing the diagnosis and subtype, and it would confound later testing. Adrenal vein sampling is for lateralization AFTER the diagnosis is confirmed, not before confirmation. Repeating the ARR on an ACE inhibitor is problematic because that and several other agents (especially MR antagonists and high-dose diuretics) alter renin/aldosterone and can produce false results; hypokalemia should also be corrected before interpreting aldosterone.",
+   "after": "A positive ARR is a screen, not a diagnosis. When the picture is not clear-cut, as here (modest aldosterone elevation, hypokalemia on a thiazide), autonomy is confirmed by demonstrating failure of aldosterone to suppress with sodium/volume loading (oral salt loading with 24-hour urine aldosterone, IV saline infusion, fludrocortisone suppression, or captopril challenge). The 2025 Endocrine Society guideline lets clinicians skip this test when primary aldosteronism is already very likely, for example spontaneous hypokalemia with suppressed renin and clearly elevated aldosterone. Adrenalectomy is premature before confirmation and before subtype localization. Empiric spironolactone treats the disease but skips establishing the diagnosis and subtype, and it would confound later testing. Adrenal vein sampling is for lateralization after the diagnosis is established. Repeating the ARR on an ACE inhibitor is problematic because that and several other agents (especially MR antagonists and high-dose diuretics) alter renin/aldosterone and can produce false results; hypokalemia should also be corrected before interpreting aldosterone.",
+   "sources": [
+    "https://pubmed.ncbi.nlm.nih.gov/40658480/",
+    "https://www.ccjm.org/content/93/9/515"
+   ]
+  },
+  {
+   "file": "data/internal-medicine.json",
+   "id": "im-092",
+   "path": "/pearls/1",
+   "before": "Screen with the aldosterone-to-renin ratio (high aldosterone, suppressed renin), then confirm autonomy with a suppression test.",
+   "after": "Screen with the aldosterone-to-renin ratio (high aldosterone, suppressed renin), then confirm autonomy with a suppression test unless the picture is already clear-cut (spontaneous hypokalemia, suppressed renin, clearly elevated aldosterone).",
+   "sources": [
+    "https://www.ccjm.org/content/93/9/515",
+    "https://pubmed.ncbi.nlm.nih.gov/40658480/"
+   ]
+  },
+  {
+   "file": "data/urology.json",
+   "id": "ur-074",
+   "path": "/stages/2/question",
+   "before": "The aldosterone-to-renin ratio is markedly elevated. What is the appropriate next step before deciding on treatment?",
+   "after": "The aldosterone-to-renin ratio is markedly elevated, her renin is suppressed, and her potassium stayed low off the thiazide. She is interested in surgery. What is the appropriate next step?",
+   "sources": [
+    "https://www.ccjm.org/content/93/9/515",
+    "https://pubmed.ncbi.nlm.nih.gov/40658480/"
+   ]
+  },
+  {
+   "file": "data/urology.json",
+   "id": "ur-074",
+   "path": "/stages/2/options/1",
+   "before": "Perform a confirmatory test (e.g., saline infusion or oral salt-loading) to demonstrate non-suppressible aldosterone",
+   "after": "Accept the diagnosis and move on to adrenal CT and subtype testing; a suppression test can be skipped",
+   "sources": [
+    "https://www.ccjm.org/content/93/9/515",
+    "https://pubmed.ncbi.nlm.nih.gov/40658480/"
+   ]
+  },
+  {
+   "file": "data/urology.json",
+   "id": "ur-074",
+   "path": "/stages/2/explanation",
+   "before": "A positive ARR is a screening result and should be confirmed with a test demonstrating that aldosterone fails to suppress with sodium loading (saline infusion test or oral salt-loading with 24-hour urinary aldosterone), establishing autonomous aldosterone secretion. Proceeding directly to adrenalectomy is premature without confirmation and without adrenal vein sampling to lateralize the source. Starting spironolactone and stopping the workup forgoes the chance to identify a surgically curable unilateral adenoma and interferes with subsequent testing. A whole-body PET scan is not part of the standard aldosteronism algorithm. Biochemical confirmation is the correct next step.",
+   "after": "Spontaneous hypokalemia with suppressed renin and clearly elevated aldosterone makes primary aldosteronism very likely. The 2025 Endocrine Society guideline lets clinicians skip the aldosterone suppression test (saline infusion or oral salt loading) in this situation and go on to adrenal CT and, for surgical candidates, adrenal vein sampling. The suppression test is still useful when the picture is less clear. Proceeding directly to adrenalectomy is premature without locating the source. Starting spironolactone and stopping the workup forgoes the chance to find a surgically curable unilateral adenoma and interferes with later testing. A whole-body PET scan is not part of the standard aldosteronism algorithm.",
+   "sources": [
+    "https://www.ccjm.org/content/93/9/515",
+    "https://pubmed.ncbi.nlm.nih.gov/40658480/"
+   ]
+  },
+  {
+   "file": "data/urology.json",
+   "id": "ur-074",
+   "path": "/stages/3/question",
+   "before": "After confirmation, CT shows a 1.4 cm left adrenal nodule. The patient is 48 and would consider surgery. What is the next step to guide treatment?",
+   "after": "CT shows a 1.4 cm left adrenal nodule. The patient is 48 and would consider surgery. What is the next step to guide treatment?",
+   "sources": [
+    "https://www.ccjm.org/content/93/9/515",
+    "https://pubmed.ncbi.nlm.nih.gov/40658480/"
+   ]
+  },
+  {
+   "file": "data/urology.json",
+   "id": "ur-074",
+   "path": "/pearls/1",
+   "before": "Confirm a positive ARR with a sodium-loading/saline suppression test before treatment decisions.",
+   "after": "Confirm a positive ARR with a sodium-loading or saline suppression test when the picture is unclear; it can be skipped with spontaneous hypokalemia, suppressed renin, and clearly elevated aldosterone.",
+   "sources": [
+    "https://www.ccjm.org/content/93/9/515",
+    "https://pubmed.ncbi.nlm.nih.gov/40658480/"
+   ]
+  },
+  {
+   "file": "data/internal-medicine.json",
+   "id": "im-040",
+   "path": "/stages/4/options/1",
+   "before": "Plan to (re)initiate oral anticoagulation for the atrial fibrillation after an appropriate delay based on infarct size, with fall-risk mitigation",
+   "after": "Plan to (re)initiate oral anticoagulation for the atrial fibrillation once repeat imaging excludes hemorrhage, with timing individualized to infarct size, with fall-risk mitigation",
+   "sources": [
+    "https://pubmed.ncbi.nlm.nih.gov/41582814/",
+    "https://www.ucl.ac.uk/news/2025/jun/early-blood-thinning-treatment-safe-and-effective-stroke-patients"
+   ]
+  },
+  {
+   "file": "data/internal-medicine.json",
+   "id": "im-040",
+   "path": "/stages/4/explanation",
+   "before": "His atrial fibrillation is the probable cardioembolic source, so oral anticoagulation is the cornerstone of secondary prevention—but it is started after a delay (timed to infarct size to avoid hemorrhagic transformation, often a few days to ~2 weeks for larger strokes) and not within the acute hyperacute period, especially right after thrombolysis. Starting full-dose anticoagulation in the first hour markedly increases hemorrhage risk. Aspirin alone indefinitely is inferior to anticoagulation for AF-related cardioembolic stroke and the absolute statement is wrong. No prevention leaves him at very high recurrence risk. His prior fall is a manageable risk factor (addressing it, considering left atrial appendage closure if truly unable to anticoagulate)—not a permanent reason to withhold therapy.",
+   "after": "His atrial fibrillation is the probable cardioembolic source, so oral anticoagulation is the cornerstone of secondary prevention—but not in the hyperacute period, especially right after thrombolysis. Once imaging excludes hemorrhagic transformation, starting a DOAC within about 4 days is reasonable in many patients, with a longer individualized delay for very large infarcts. Starting full-dose anticoagulation in the first hour markedly increases hemorrhage risk. Aspirin alone indefinitely is inferior to anticoagulation for AF-related cardioembolic stroke and the absolute statement is wrong. No prevention leaves him at very high recurrence risk. His prior fall is a manageable risk factor (addressing it, considering left atrial appendage closure if truly unable to anticoagulate)—not a permanent reason to withhold therapy.",
+   "sources": [
+    "https://pubmed.ncbi.nlm.nih.gov/41582814/",
+    "https://www.ucl.ac.uk/news/2025/jun/early-blood-thinning-treatment-safe-and-effective-stroke-patients"
+   ]
+  },
+  {
+   "file": "data/internal-medicine.json",
+   "id": "im-040",
+   "path": "/pearls/3",
+   "before": "Anticoagulate AF-related cardioembolic stroke for secondary prevention, but delay initiation based on infarct size to avoid hemorrhagic transformation.",
+   "after": "Anticoagulate AF-related cardioembolic stroke for secondary prevention, starting once imaging excludes hemorrhage: often within about 4 days, later for very large infarcts.",
+   "sources": [
+    "https://pubmed.ncbi.nlm.nih.gov/41582814/",
+    "https://www.ucl.ac.uk/news/2025/jun/early-blood-thinning-treatment-safe-and-effective-stroke-patients"
+   ]
+  },
+  {
+   "file": "data/family-medicine.json",
+   "id": "fm-050",
+   "path": "/stages/5/options/2",
+   "before": "Delayed for several days to weeks depending on infarct size and bleeding risk, after repeat imaging excludes hemorrhagic transformation",
+   "after": "Once repeat imaging excludes hemorrhagic transformation, often within several days, with a longer delay for very large infarcts",
+   "sources": [
+    "https://pubmed.ncbi.nlm.nih.gov/41582814/",
+    "https://www.ucl.ac.uk/news/2025/jun/early-blood-thinning-treatment-safe-and-effective-stroke-patients"
+   ]
+  },
+  {
+   "file": "data/family-medicine.json",
+   "id": "fm-050",
+   "path": "/stages/5/explanation",
+   "before": "After a cardioembolic ischemic stroke from atrial fibrillation, anticoagulation is generally delayed—often several days to a few weeks depending on infarct size (larger infarcts wait longer) and bleeding risk—after repeat imaging confirms no hemorrhagic transformation, balancing recurrent embolism against hemorrhage risk. Starting full-dose anticoagulation immediately on the day of the stroke markedly increases the risk of hemorrhagic transformation and is avoided. \"Never\" is wrong: his atrial fibrillation is a strong indication for long-term anticoagulation to prevent recurrence, and his prior nonadherence is exactly the gap to address. Waiting for a second stroke would forgo proven secondary prevention. A risk-stratified delay before initiating anticoagulation is the standard approach.",
+   "after": "After a cardioembolic ischemic stroke from atrial fibrillation, anticoagulation starts after repeat imaging confirms no hemorrhagic transformation. Trials support starting a DOAC within about 4 days in many patients, while very large infarcts or any hemorrhage call for a longer, individualized delay, balancing recurrent embolism against hemorrhage risk. Starting full-dose anticoagulation immediately on the day of the stroke markedly increases the risk of hemorrhagic transformation and is avoided. \"Never\" is wrong: his atrial fibrillation is a strong indication for long-term anticoagulation to prevent recurrence, and his prior nonadherence is exactly the gap to address. Waiting for a second stroke would forgo proven secondary prevention. Individualized timing after imaging is the standard approach.",
+   "sources": [
+    "https://pubmed.ncbi.nlm.nih.gov/41582814/",
+    "https://www.ucl.ac.uk/news/2025/jun/early-blood-thinning-treatment-safe-and-effective-stroke-patients"
+   ]
+  },
+  {
+   "file": "data/family-medicine.json",
+   "id": "fm-050",
+   "path": "/pearls/3",
+   "before": "Delay anticoagulation for AF-related stroke days-to-weeks based on infarct size after excluding hemorrhagic transformation.",
+   "after": "Start a DOAC for AF-related stroke once imaging excludes hemorrhagic transformation: often within about 4 days, later for very large infarcts.",
+   "sources": [
+    "https://pubmed.ncbi.nlm.nih.gov/41582814/",
+    "https://www.ucl.ac.uk/news/2025/jun/early-blood-thinning-treatment-safe-and-effective-stroke-patients"
+   ]
+  },
+  {
+   "file": "data/vascular-neurology.json",
+   "id": "vn-012",
+   "path": "/stages/4/explanation",
+   "before": "Post-thrombectomy patients require close neuro-ICU monitoring for reperfusion hemorrhage and hemodynamic management. Although she has cardioembolic AF requiring long-term anticoagulation, restarting it is timed to infarct size and bleeding risk (the '1-3-6-12 day' principle), guided by follow-up imaging, rather than started immediately. Resuming apixaban in the suite or starting a heparin drip immediately after a large reperfused infarct risks hemorrhagic transformation. Same-day discharge on aspirin alone is unsafe after a large stroke with an LVO and does not address her need for anticoagulation and monitoring.",
+   "after": "Post-thrombectomy patients require close neuro-ICU monitoring for reperfusion hemorrhage and hemodynamic management. Although she has cardioembolic AF requiring long-term anticoagulation, restarting it is timed to infarct size and bleeding risk, guided by follow-up imaging, rather than started immediately. Trials now support starting a DOAC within about 4 days in many patients, so the older fixed 1-3-6-12 day rule is no longer followed; very large infarcts or any hemorrhage still call for an individualized delay. Resuming apixaban in the suite or starting a heparin drip immediately after a large reperfused infarct risks hemorrhagic transformation. Same-day discharge on aspirin alone is unsafe after a large stroke with an LVO and does not address her need for anticoagulation and monitoring.",
+   "sources": [
+    "https://pubmed.ncbi.nlm.nih.gov/41582814/",
+    "https://www.ucl.ac.uk/news/2025/jun/early-blood-thinning-treatment-safe-and-effective-stroke-patients"
+   ]
+  },
+  {
+   "file": "data/vascular-neurology.json",
+   "id": "vn-024",
+   "path": "/stages/5/explanation",
+   "before": "Her stroke is cardioembolic from atrial fibrillation, so therapeutic anticoagulation—typically a DOAC such as apixaban—is the indicated secondary prevention, with the start time individualized to infarct size and hemorrhagic transformation risk (often guided by the '1-3-6-12 day' framework). Dual antiplatelet therapy is for certain non-cardioembolic mechanisms and is inferior to anticoagulation for AF. Carotid endarterectomy addresses anterior-circulation carotid stenosis, irrelevant to a cardioembolic basilar apex stroke. Withholding antithrombotic therapy leaves her at very high recurrence risk. This event likely occurred precisely because anticoagulation was interrupted and not restarted.",
+   "after": "Her stroke is cardioembolic from atrial fibrillation, so therapeutic anticoagulation—typically a DOAC such as apixaban—is the indicated secondary prevention, with the start time individualized to infarct size and hemorrhagic transformation risk. Trials now support starting a DOAC within about 4 days in many patients, so the older fixed 1-3-6-12 day rule is no longer followed; very large infarcts or any hemorrhage still call for an individualized delay. Dual antiplatelet therapy is for certain non-cardioembolic mechanisms and is inferior to anticoagulation for AF. Carotid endarterectomy addresses anterior-circulation carotid stenosis, irrelevant to a cardioembolic basilar apex stroke. Withholding antithrombotic therapy leaves her at very high recurrence risk. This event likely occurred precisely because anticoagulation was interrupted and not restarted.",
+   "sources": [
+    "https://pubmed.ncbi.nlm.nih.gov/41582814/",
+    "https://www.ucl.ac.uk/news/2025/jun/early-blood-thinning-treatment-safe-and-effective-stroke-patients"
+   ]
+  },
+  {
+   "file": "data/vascular-neurology.json",
+   "id": "vn-027",
+   "path": "/stages/4/explanation",
+   "before": "Her stroke is cardioembolic from atrial fibrillation, so therapeutic anticoagulation—typically a DOAC like apixaban—is the indicated secondary prevention, with the resumption time individualized to infarct size and hemorrhagic transformation risk (the '1-3-6-12 day' framework). Aspirin monotherapy is inferior to anticoagulation for AF-related stroke prevention. Dual antiplatelet therapy is used for certain non-cardioembolic mechanisms and is not appropriate (and is inferior) for AF here, while adding bleeding risk. Carotid endarterectomy addresses anterior-circulation carotid stenosis and is irrelevant to a cardioembolic posterior-circulation (occipital) stroke. The lapse in her anticoagulation is the modifiable factor that most likely precipitated this event.",
+   "after": "Her stroke is cardioembolic from atrial fibrillation, so therapeutic anticoagulation—typically a DOAC like apixaban—is the indicated secondary prevention, with the resumption time individualized to infarct size and hemorrhagic transformation risk. Trials now support starting a DOAC within about 4 days in many patients, so the older fixed 1-3-6-12 day rule is no longer followed; very large infarcts or any hemorrhage still call for an individualized delay. Aspirin monotherapy is inferior to anticoagulation for AF-related stroke prevention. Dual antiplatelet therapy is used for certain non-cardioembolic mechanisms and is not appropriate (and is inferior) for AF here, while adding bleeding risk. Carotid endarterectomy addresses anterior-circulation carotid stenosis and is irrelevant to a cardioembolic posterior-circulation (occipital) stroke. The lapse in her anticoagulation is the modifiable factor that most likely precipitated this event.",
+   "sources": [
+    "https://pubmed.ncbi.nlm.nih.gov/41582814/",
+    "https://www.ucl.ac.uk/news/2025/jun/early-blood-thinning-treatment-safe-and-effective-stroke-patients"
+   ]
+  },
+  {
+   "file": "data/vascular-neurology.json",
+   "id": "vn-096",
+   "path": "/stages/3/options/1",
+   "before": "Initiate anticoagulation for atrial fibrillation but time it based on infarct size/hemorrhagic risk (often delayed several days for larger strokes)",
+   "after": "Initiate anticoagulation for atrial fibrillation but time it based on infarct size/hemorrhagic risk (often within several days, later for very large strokes)",
+   "sources": [
+    "https://pubmed.ncbi.nlm.nih.gov/41582814/",
+    "https://www.ucl.ac.uk/news/2025/jun/early-blood-thinning-treatment-safe-and-effective-stroke-patients"
+   ]
+  },
+  {
+   "file": "data/vascular-neurology.json",
+   "id": "vn-096",
+   "path": "/stages/3/explanation",
+   "before": "Atrial fibrillation with cardioembolic stroke warrants anticoagulation for secondary prevention, but timing must balance recurrent embolism against hemorrhagic transformation. For larger or multiple infarcts, anticoagulation is typically delayed several days to ~2 weeks (the '1-3-6-12 day' style guidance) after confirming no significant hemorrhage, whereas very small strokes may be started earlier. Starting full anticoagulation on day 1 of sizable acute infarcts increases hemorrhagic transformation risk. Aspirin alone is inferior to anticoagulation for AF-related stroke prevention. IV thrombolysis is only for the hyperacute window (within 4.5 hours) and is contraindicated two days out and with completed infarcts. Risk-stratified, appropriately timed anticoagulation is correct.",
+   "after": "Atrial fibrillation with cardioembolic stroke warrants anticoagulation for secondary prevention, but timing must balance recurrent embolism against hemorrhagic transformation. Once imaging confirms no significant hemorrhage, starting a DOAC within about 4 days is supported for many patients, including those with moderate infarcts; very large infarcts or any hemorrhage call for a longer, individualized delay. Starting full anticoagulation on day 1 of sizable acute infarcts increases hemorrhagic transformation risk. Aspirin alone is inferior to anticoagulation for AF-related stroke prevention. IV thrombolysis is only for the hyperacute window (within 4.5 hours) and is contraindicated two days out and with completed infarcts. Risk-stratified, appropriately timed anticoagulation is correct.",
+   "sources": [
+    "https://pubmed.ncbi.nlm.nih.gov/41582814/",
+    "https://www.ucl.ac.uk/news/2025/jun/early-blood-thinning-treatment-safe-and-effective-stroke-patients"
+   ]
+  },
+  {
+   "file": "data/family-medicine.json",
+   "id": "fm-091",
+   "path": "/stages/4/question",
+   "before": "If she declined hormone therapy, which nonhormonal agent has the best evidence for reducing vasomotor symptoms?",
+   "after": "If she declined hormone therapy, which of these nonhormonal options has the best evidence for reducing vasomotor symptoms?",
+   "sources": [
+    "https://clinician.nejm.org/novel-nonhormonal-option-vasomotor-symptoms-menopause-CLINdwNA59407",
+    "https://abc7news.com/post/new-menopause-drug-target-hot-flashes-hormones-gets-fda-approval/18076762/"
+   ]
+  },
+  {
+   "file": "data/family-medicine.json",
+   "id": "fm-091",
+   "path": "/stages/4/explanation",
+   "before": "Low-dose SSRIs/SNRIs (e.g., paroxetine — the only FDA-approved nonhormonal agent for hot flashes — or venlafaxine) have the strongest evidence among nonhormonal options and are first-line when HT is contraindicated or declined (correct answer). Gabapentin can help, particularly nighttime symptoms, but is generally second-line with more sedation. Black cohosh and other botanicals have not shown consistent benefit over placebo in controlled trials. Clonidine has modest efficacy but limiting side effects (hypotension, dry mouth, rebound hypertension) and is less preferred. Newer NK3-receptor antagonists (fezolinetant) are also effective options. Importantly, paroxetine should be avoided in women taking tamoxifen due to CYP2D6 inhibition.",
+   "after": "Low-dose SSRIs/SNRIs (e.g., paroxetine, which is FDA-approved for hot flashes, or venlafaxine) have the strongest evidence among the options listed and are a standard choice when HT is contraindicated or declined. Gabapentin can help, particularly nighttime symptoms, but is generally second-line with more sedation. Black cohosh and other botanicals have not shown consistent benefit over placebo in controlled trials. Clonidine has modest efficacy but limiting side effects (hypotension, dry mouth, rebound hypertension) and is less preferred. Newer drugs that block neurokinin receptors, fezolinetant (approved 2023) and elinzanetant (approved October 2025), are also effective FDA-approved options. Importantly, paroxetine should be avoided in women taking tamoxifen due to CYP2D6 inhibition.",
+   "sources": [
+    "https://abc7news.com/post/new-menopause-drug-target-hot-flashes-hormones-gets-fda-approval/18076762/",
+    "https://clinician.nejm.org/novel-nonhormonal-option-vasomotor-symptoms-menopause-CLINdwNA59407"
+   ]
+  },
+  {
+   "file": "data/family-medicine.json",
+   "id": "fm-091",
+   "path": "/pearls/3",
+   "before": "When HT is declined or contraindicated, low-dose SSRIs/SNRIs (paroxetine, venlafaxine) are first-line nonhormonal therapy.",
+   "after": "When HT is declined or contraindicated, low-dose SSRIs/SNRIs (paroxetine, venlafaxine) and the neurokinin-receptor blockers fezolinetant and elinzanetant are effective nonhormonal options.",
+   "sources": [
+    "https://clinician.nejm.org/novel-nonhormonal-option-vasomotor-symptoms-menopause-CLINdwNA59407",
+    "https://abc7news.com/post/new-menopause-drug-target-hot-flashes-hormones-gets-fda-approval/18076762/"
+   ]
+  },
+  {
+   "file": "data/pediatric-neurology.json",
+   "id": "pn-022",
+   "path": "/stages/4/options/3",
+   "before": "Breastfeeding is encouraged if she is stable on treatment and abstinent from illicit drugs and not HIV-positive",
+   "after": "Breastfeeding is encouraged if she is stable on treatment and abstinent from illicit drugs",
+   "sources": [
+    "https://clinicalinfo.hiv.gov/en/guidelines/perinatal/infant-feeding-individuals-hiv-united-states"
+   ]
+  },
+  {
+   "file": "data/pediatric-neurology.json",
+   "id": "pn-022",
+   "path": "/stages/4/explanation",
+   "before": "Breastfeeding is encouraged for mothers stable on buprenorphine or methadone maintenance who are abstinent from illicit drugs and not HIV-positive, because minimal drug transfers into milk and breastfeeding reduces NAS severity, improves bonding, and shortens treatment. It is not contraindicated simply because trace drug enters milk. Hepatitis C is not a contraindication to breastfeeding unless nipples are cracked or bleeding. Delaying breastfeeding until withdrawal resolves is counterproductive, since breastfeeding itself helps soothe and may lessen withdrawal—however, this mother's admitted ongoing illicit opioid use must be addressed, and continued illicit use would change the recommendation.",
+   "after": "Breastfeeding is encouraged for mothers stable on buprenorphine or methadone maintenance who are abstinent from illicit drugs, because minimal drug transfers into milk and breastfeeding reduces NAS severity, improves bonding, and shortens treatment. It is not contraindicated simply because trace drug enters milk. HIV is no longer an absolute bar in the United States: with antiretroviral therapy and a sustained undetectable viral load the risk of transmission is under 1% but not zero, so feeding is a shared decision. Hepatitis C is not a contraindication to breastfeeding unless nipples are cracked or bleeding. Delaying breastfeeding until withdrawal resolves is counterproductive, since breastfeeding itself helps soothe and may lessen withdrawal—however, this mother's admitted ongoing illicit opioid use must be addressed, and continued illicit use would change the recommendation.",
+   "sources": [
+    "https://clinicalinfo.hiv.gov/en/guidelines/perinatal/infant-feeding-individuals-hiv-united-states"
+   ]
+  },
+  {
+   "file": "data/pediatric-neurology.json",
+   "id": "pn-063",
+   "path": "/stages/5/question",
+   "before": "Which disease-specific therapy is used to slow neurologic progression in Niemann-Pick type C?",
+   "after": "Which of these disease-specific therapies is used to slow neurologic progression in Niemann-Pick type C?",
+   "sources": [
+    "https://www.fda.gov/news-events/press-announcements/fda-approves-first-treatment-niemann-pick-disease-type-c",
+    "https://www.healio.com/news/neurology/20240925/fda-approves-second-niemannpick-disease-type-c-treatment"
+   ]
+  },
+  {
+   "file": "data/pediatric-neurology.json",
+   "id": "pn-063",
+   "path": "/stages/5/explanation",
+   "before": "Miglustat, an inhibitor of glucosylceramide synthase (substrate reduction therapy), is used to slow neurologic progression in NPC and is approved for neurologic manifestations in many countries; supportive/multidisciplinary care addresses dystonia, seizures, and cataplexy (the latter often responsive to anticholinergics/protriptyline). Penicillamine and low-copper diet/zinc treat Wilson disease. Imiglucerase ERT treats Gaucher disease but does not address the CNS lipid-trafficking defect of NPC. There is no curative therapy for NPC; miglustat plus comprehensive symptom management is the current standard.",
+   "after": "Miglustat, an inhibitor of glucosylceramide synthase (substrate reduction therapy), is used to slow neurologic progression in NPC and is approved for neurologic manifestations in many countries; supportive/multidisciplinary care addresses dystonia, seizures, and cataplexy (the latter often responsive to anticholinergics/protriptyline). Penicillamine and low-copper diet/zinc treat Wilson disease. Imiglucerase ERT treats Gaucher disease but does not address the CNS lipid-trafficking defect of NPC. In September 2024 the FDA approved two drugs for neurologic NPC: arimoclomol, taken with miglustat (age 2 years and older), and levacetylleucine (15 kg and heavier). There is no curative therapy, so comprehensive symptom management continues alongside them.",
+   "sources": [
+    "https://www.fda.gov/news-events/press-announcements/fda-approves-first-treatment-niemann-pick-disease-type-c",
+    "https://www.healio.com/news/neurology/20240925/fda-approves-second-niemannpick-disease-type-c-treatment"
+   ]
+  },
+  {
+   "file": "data/pediatric-neurology.json",
+   "id": "pn-063",
+   "path": "/pearls/3",
+   "before": "Miglustat (substrate reduction) can slow neurologic decline; always exclude Wilson disease (KF rings, low ceruloplasmin) in a child with movement disorder plus liver findings.",
+   "after": "Miglustat (substrate reduction) can slow neurologic decline, and arimoclomol (with miglustat) and levacetylleucine were FDA-approved in 2024; always exclude Wilson disease (KF rings, low ceruloplasmin) in a child with movement disorder plus liver findings.",
+   "sources": [
+    "https://www.fda.gov/news-events/press-announcements/fda-approves-first-treatment-niemann-pick-disease-type-c",
+    "https://www.healio.com/news/neurology/20240925/fda-approves-second-niemannpick-disease-type-c-treatment"
+   ]
+  },
+  {
+   "file": "data/pediatric-neurology.json",
+   "id": "pn-031",
+   "path": "/stages/3/explanation",
+   "before": "Early oral corticosteroids (e.g., prednisolone ~1 mg/kg/day for 7-10 days), started within 72 hours of onset, improve the likelihood of complete recovery and are the mainstay of Bell palsy therapy; meticulous eye protection (artificial tears, lubricating ointment, taping the lid at night) is critical because the eye cannot fully close. Observation alone misses the benefit of timely steroids. Doxycycline treats Lyme, which was ruled out here. Surgical decompression is not indicated for typical Bell palsy and carries significant risk. Antivirals add little for most cases and are not first-line monotherapy.",
+   "after": "Early oral corticosteroids (e.g., prednisolone ~1 mg/kg/day for 7-10 days), started within 72 hours of onset, improve recovery in adults and are commonly given to children as well, although the evidence in children is weaker: the BellPIC trial found no clear benefit at 1 month (49% recovered with prednisolone versus 57% with placebo), and most children recover either way; meticulous eye protection (artificial tears, lubricating ointment, taping the lid at night) is critical because the eye cannot fully close. Observation with no treatment at all leaves the eye unprotected. Doxycycline treats Lyme, which was ruled out here. Surgical decompression is not indicated for typical Bell palsy and carries significant risk. Antivirals add little for most cases and are not first-line monotherapy.",
+   "sources": [
+    "https://pubmed.ncbi.nlm.nih.gov/36008143"
+   ]
+  },
+  {
+   "file": "data/pediatric-neurology.json",
+   "id": "pn-031",
+   "path": "/pearls/2",
+   "before": "Start oral corticosteroids within 72 hours and protect the cornea relentlessly, since incomplete eye closure risks exposure keratopathy.",
+   "after": "Corticosteroids are usually offered within 72 hours, though benefit in children is unproven; always protect the cornea relentlessly, since incomplete eye closure risks exposure keratopathy.",
+   "sources": [
+    "https://pubmed.ncbi.nlm.nih.gov/36008143"
+   ]
+  },
+  {
+   "file": "data/neurosurgery.json",
+   "id": "ns-013",
+   "path": "/stages/4/explanation",
+   "before": "IDH mutation is a favorable prognostic marker in diffuse gliomas, associated with markedly longer survival than IDH-wildtype tumors. However, even after maximal safe resection low-grade gliomas are not cured; they can recur and transform to higher grade, so patients require long-term serial MRI surveillance and risk-adapted adjuvant therapy (for example, radiation with PCV or temozolomide) determined by age, extent of resection, and other risk features. Stating that IDH-mutant disease is worse is backwards. Abandoning imaging ignores the real recurrence risk. Reflexive whole-brain radiation is not standard and adds cognitive toxicity without indication. Favorable biology still demands vigilant follow-up.",
+   "after": "IDH mutation is a favorable prognostic marker in diffuse gliomas, associated with markedly longer survival than IDH-wildtype tumors. However, even after maximal safe resection low-grade gliomas are not cured; they can recur and transform to higher grade, so patients require long-term serial MRI surveillance and risk-adapted adjuvant therapy (for example, radiation with PCV or temozolomide) determined by age, extent of resection, and other risk features. Stating that IDH-mutant disease is worse is backwards. Abandoning imaging ignores the real recurrence risk. Reflexive whole-brain radiation is not standard and adds cognitive toxicity without indication. Favorable biology still demands vigilant follow-up. Vorasidenib, an IDH1/2 inhibitor, has been FDA-approved since August 2024 for grade 2 IDH-mutant astrocytoma or oligodendroglioma after surgery (age 12 and older) and can delay radiation and chemotherapy.",
+   "sources": [
+    "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-vorasidenib-grade-2-astrocytoma-or-oligodendroglioma-susceptible-idh1-or-idh2-mutation"
+   ]
+  },
+  {
+   "file": "data/neuro-oncology.json",
+   "id": "no-022",
+   "path": "/stages/3/explanation",
+   "before": "Modern evidence favors early maximal safe resection in low-grade glioma: greater extent of resection is associated with longer progression-free and overall survival and delays malignant transformation, while also providing definitive tissue. Pure indefinite observation and a fixed 10-year delay are outdated 'wait-and-watch' strategies now reserved at most for small, asymptomatic, surgically inaccessible lesions with close surveillance. Whole-brain radiotherapy is excessively toxic and not first-line for a focal low-grade glioma. Temozolomide alone without surgery forgoes the survival benefit of resection and is not the standard initial approach for an accessible tumor.",
+   "after": "Modern evidence favors early maximal safe resection in low-grade glioma: greater extent of resection is associated with longer progression-free and overall survival and delays malignant transformation, while also providing definitive tissue. Pure indefinite observation and a fixed 10-year delay are outdated 'wait-and-watch' strategies now reserved at most for small, asymptomatic, surgically inaccessible lesions with close surveillance. Whole-brain radiotherapy is excessively toxic and not first-line for a focal low-grade glioma. Temozolomide alone without surgery forgoes the survival benefit of resection and is not the standard initial approach for an accessible tumor. Vorasidenib, an IDH1/2 inhibitor, has been FDA-approved since August 2024 for grade 2 IDH-mutant astrocytoma or oligodendroglioma after surgery (age 12 and older) and can delay radiation and chemotherapy.",
+   "sources": [
+    "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-vorasidenib-grade-2-astrocytoma-or-oligodendroglioma-susceptible-idh1-or-idh2-mutation"
+   ]
+  },
+  {
+   "file": "data/neurosurgery.json",
+   "id": "ns-013",
+   "path": "/pearls/3",
+   "before": "Extent of resection is the strongest modifiable prognostic factor in low-grade glioma.",
+   "after": "Extent of resection is the strongest modifiable prognostic factor in low-grade glioma; vorasidenib is an option after surgery for grade 2 IDH-mutant tumors.",
+   "sources": [
+    "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-vorasidenib-grade-2-astrocytoma-or-oligodendroglioma-susceptible-idh1-or-idh2-mutation"
+   ]
+  },
+  {
+   "file": "data/neuro-oncology.json",
+   "id": "no-021",
+   "path": "/pearls/3",
+   "before": "Maximal safe resection improves seizure control and survival and supplies tissue for essential molecular classification.",
+   "after": "Maximal safe resection improves seizure control and survival and supplies tissue for essential molecular classification. Vorasidenib is an option after surgery for grade 2 IDH-mutant tumors.",
+   "sources": [
+    "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-vorasidenib-grade-2-astrocytoma-or-oligodendroglioma-susceptible-idh1-or-idh2-mutation"
+   ]
+  },
+  {
+   "file": "data/neuro-oncology.json",
+   "id": "no-038",
+   "path": "/stages/5/explanation",
+   "before": "Small, asymptomatic CNS hemangioblastomas in VHL are managed with serial imaging surveillance, intervening (microsurgical resection or stereotactic radiosurgery) only when lesions enlarge, become symptomatic, or develop associated cysts, because patients harbor multiple lesions over a lifetime and prophylactic removal of all of them carries unacceptable cumulative morbidity. Resecting everything immediately is excessive and harmful. Whole-CNS radiation is inappropriate for benign, multifocal lesions. Systemic TKIs such as belzutifan (an HIF-2alpha inhibitor) are emerging for VHL-associated tumors, but a TKI is not standard for small asymptomatic brain hemangioblastomas. Surveillance with selective treatment is the standard.",
+   "after": "Small, asymptomatic CNS hemangioblastomas in VHL are managed with serial imaging surveillance, intervening (microsurgical resection or stereotactic radiosurgery) only when lesions enlarge, become symptomatic, or develop associated cysts, because patients harbor multiple lesions over a lifetime and prophylactic removal of all of them carries unacceptable cumulative morbidity. Resecting everything immediately is excessive and harmful. Whole-CNS radiation is inappropriate for benign, multifocal lesions. Tyrosine kinase inhibitors are not standard for small asymptomatic brain hemangioblastomas. Belzutifan, an HIF-2alpha inhibitor rather than a tyrosine kinase inhibitor, has been FDA-approved since 2021 for VHL-associated CNS hemangioblastomas that need treatment but not immediate surgery. Surveillance with selective treatment is the standard.",
+   "sources": [
+    "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-belzutifan-cancers-associated-von-hippel-lindau-disease"
+   ]
+  },
+  {
+   "file": "data/neurosurgery.json",
+   "id": "ns-002",
+   "path": "/stages/4/explanation",
+   "before": "Chronic subdural membranes are fed by fragile neovessels arising from the middle meningeal artery; endovascular MMA embolization devascularizes these membranes and lowers recurrence, used adjunctively or for poor surgical candidates. Carotid endarterectomy treats carotid stenosis for ischemic stroke prevention and is irrelevant here. Ventriculoperitoneal shunting treats hydrocephalus, not a subdural membrane. Decompressive craniectomy is a large operation for refractory raised ICP or massive acute hemorrhage, not a routine measure to prevent chronic subdural recurrence. Standard care remains surgical drainage, with MMA embolization as the emerging adjunct.",
+   "after": "Chronic subdural membranes are fed by fragile neovessels arising from the middle meningeal artery; endovascular MMA embolization devascularizes these membranes and lowers recurrence, used adjunctively or for poor surgical candidates. Carotid endarterectomy treats carotid stenosis for ischemic stroke prevention and is irrelevant here. Ventriculoperitoneal shunting treats hydrocephalus, not a subdural membrane. Decompressive craniectomy is a large operation for refractory raised ICP or massive acute hemorrhage, not a routine measure to prevent chronic subdural recurrence. Standard care remains surgical drainage, with MMA embolization as an adjunct supported by 2024 randomized trials: in EMBOLISE, recurrence needing reoperation fell from 11.3% to 4.1%.",
+   "sources": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC11977622",
+    "https://pubmed.ncbi.nlm.nih.gov/39565988/"
+   ]
+  },
+  {
+   "file": "data/neurosurgery.json",
+   "id": "ns-002",
+   "path": "/pearls/3",
+   "before": "Middle meningeal artery embolization is an emerging adjunct to reduce chronic subdural recurrence.",
+   "after": "Middle meningeal artery embolization is an adjunct that reduced chronic subdural recurrence in 2024 randomized trials.",
+   "sources": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC11977622",
+    "https://pubmed.ncbi.nlm.nih.gov/39565988/"
+   ]
+  },
+  {
+   "file": "data/neuro-oncology.json",
+   "id": "no-045",
+   "path": "/stages/4/explanation",
+   "before": "Because DIPG diffusely infiltrates the pons and encases vital structures, it is unresectable; focal radiation therapy is the standard treatment and provides temporary symptom relief and disease control but is not curative. Gross total resection is impossible without devastating brainstem injury and is not attempted. No chemotherapy regimen has demonstrated cure or durable benefit, though clinical trials are encouraged. Observation is inappropriate for a rapidly progressive grade 4 tumor with neurologic decline. Median survival remains under one year despite radiation, so early integration of palliative care and honest prognostic counseling with the family is essential.",
+   "after": "Because DIPG diffusely infiltrates the pons and encases vital structures, it is unresectable; focal radiation therapy is the standard treatment and provides temporary symptom relief and disease control but is not curative. Gross total resection is impossible without devastating brainstem injury and is not attempted. No chemotherapy regimen has demonstrated cure or durable benefit, though clinical trials are encouraged. Observation is inappropriate for a rapidly progressive grade 4 tumor with neurologic decline. Median survival remains under one year despite radiation, so early integration of palliative care and honest prognostic counseling with the family is essential. If an H3 K27M-mutant tumor progresses after earlier therapy, dordaviprone is an option from age 1 year (FDA accelerated approval, August 2025); it is not curative.",
+   "sources": [
+    "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-grants-accelerated-approval-dordaviprone-diffuse-midline-glioma"
+   ]
+  },
+  {
+   "file": "data/neurosurgery.json",
+   "id": "ns-055",
+   "path": "/stages/4/explanation",
+   "before": "DIPG is not surgically resectable because it diffusely infiltrates the pons, which houses cranial nerve nuclei and cardiorespiratory centers; any attempt at resection would be devastating. The only intervention that reliably, if temporarily, improves symptoms is focal radiotherapy, which is palliative rather than curative. Maximal surgical resection is contraindicated for the reasons above. Curative chemoradiation overstates reality, as no regimen cures DIPG. An immediate VP shunt is unnecessary because DIPG usually does not cause early hydrocephalus, since the fourth ventricle is effaced only late. Radiotherapy buys time and symptom relief while the family is counseled.",
+   "after": "DIPG is not surgically resectable because it diffusely infiltrates the pons, which houses cranial nerve nuclei and cardiorespiratory centers; any attempt at resection would be devastating. The only intervention that reliably, if temporarily, improves symptoms is focal radiotherapy, which is palliative rather than curative. Maximal surgical resection is contraindicated for the reasons above. Curative chemoradiation overstates reality, as no regimen cures DIPG. An immediate VP shunt is unnecessary because DIPG usually does not cause early hydrocephalus, since the fourth ventricle is effaced only late. Radiotherapy buys time and symptom relief while the family is counseled. If an H3 K27M-mutant tumor progresses after earlier therapy, dordaviprone is an option from age 1 year (FDA accelerated approval, August 2025); it is not curative.",
+   "sources": [
+    "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-grants-accelerated-approval-dordaviprone-diffuse-midline-glioma"
+   ]
+  },
+  {
+   "file": "data/pediatric-neurology.json",
+   "id": "pn-051",
+   "path": "/stages/4/explanation",
+   "before": "Fractionated focal radiation therapy is the standard of care and the only intervention reliably shown to provide transient clinical improvement and modest survival benefit in DIPG; conventional chemotherapy has not improved outcomes, and the prognosis remains poor (median survival under one year). Surgical resection is not feasible: the tumor diffusely infiltrates eloquent brainstem and cannot be safely removed; biopsy is now done for molecular profiling and trials but is not therapeutic. Whole-brain radiation with intrathecal chemotherapy is the paradigm for leukemic CNS disease/medulloblastoma staging, not DIPG. Bevacizumab is not standard first-line therapy. A VP shunt addresses hydrocephalus only and does not treat the tumor; this patient has no overt hydrocephalus.",
+   "after": "Fractionated focal radiation therapy is the standard of care and the only intervention reliably shown to provide transient clinical improvement and modest survival benefit in DIPG; conventional chemotherapy has not improved outcomes, and the prognosis remains poor (median survival under one year). Surgical resection is not feasible: the tumor diffusely infiltrates eloquent brainstem and cannot be safely removed; biopsy is now done for molecular profiling and trials but is not therapeutic. Whole-brain radiation with intrathecal chemotherapy is the paradigm for leukemic CNS disease/medulloblastoma staging, not DIPG. Bevacizumab is not standard first-line therapy. A VP shunt addresses hydrocephalus only and does not treat the tumor; this patient has no overt hydrocephalus. If an H3 K27M-mutant tumor progresses after earlier therapy, dordaviprone is an option from age 1 year (FDA accelerated approval, August 2025); it is not curative.",
+   "sources": [
+    "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-grants-accelerated-approval-dordaviprone-diffuse-midline-glioma"
+   ]
+  },
+  {
+   "file": "data/neuro-oncology.json",
+   "id": "no-045",
+   "path": "/pearls/2",
+   "before": "DIPG is unresectable; focal radiation is palliative standard of care with median survival under one year.",
+   "after": "DIPG is unresectable; focal radiation is palliative standard of care with median survival under one year. Dordaviprone is an option for H3 K27M-mutant tumors that progress.",
+   "sources": [
+    "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-grants-accelerated-approval-dordaviprone-diffuse-midline-glioma"
+   ]
+  },
+  {
+   "file": "data/neurosurgery.json",
+   "id": "ns-060",
+   "path": "/stages/3/explanation",
+   "before": "The standard approach to presumed CNS toxoplasmosis in AIDS is empiric therapy with pyrimethamine, sulfadiazine, and leucovorin, with reassessment of clinical and radiographic response in about two weeks; the majority improve, confirming the diagnosis without biopsy. Immediate stereotactic biopsy is reserved for nonresponders or atypical cases because empiric treatment is effective and biopsy is invasive. Whole-brain radiation is a treatment for lymphoma, not first-line here. Empiric antituberculous therapy is not indicated without evidence of tuberculosis. Treating empirically and observing the response is both diagnostic and therapeutic in this classic scenario.",
+   "after": "The standard approach to presumed CNS toxoplasmosis in AIDS is empiric therapy with pyrimethamine, sulfadiazine, and leucovorin, with reassessment of clinical and radiographic response in about two weeks; the majority improve, confirming the diagnosis without biopsy. Immediate stereotactic biopsy is reserved for nonresponders or atypical cases because empiric treatment is effective and biopsy is invasive. Whole-brain radiation is a treatment for lymphoma, not first-line here. Empiric antituberculous therapy is not indicated without evidence of tuberculosis. Treating empirically and observing the response is both diagnostic and therapeutic in this classic scenario. Trimethoprim-sulfamethoxazole is also a recommended regimen, used when pyrimethamine is unavailable or delayed.",
+   "sources": [
+    "https://clinicalinfo.hiv.gov/en/node/9241"
+   ]
+  },
+  {
+   "file": "data/neuro-oncology.json",
+   "id": "no-027",
+   "path": "/stages/3/explanation",
+   "before": "Standard practice in AIDS with positive Toxoplasma serology and compatible multiple ring-enhancing lesions is empiric anti-toxoplasmosis therapy (pyrimethamine, sulfadiazine, leucovorin) with clinical and radiographic reassessment at about two weeks; clear improvement supports toxoplasmosis, whereas failure to respond prompts biopsy to evaluate for lymphoma. Immediate biopsy is reserved for atypical cases, negative serology, single lesions with lymphoma features, or treatment failure. Empiric high-dose methotrexate or whole-brain radiation without confirming lymphoma is inappropriate. Observation off therapy risks rapid deterioration from untreated toxoplasmosis. Restarting ART is also essential.",
+   "after": "Standard practice in AIDS with positive Toxoplasma serology and compatible multiple ring-enhancing lesions is empiric anti-toxoplasmosis therapy (pyrimethamine, sulfadiazine, leucovorin) with clinical and radiographic reassessment at about two weeks; clear improvement supports toxoplasmosis, whereas failure to respond prompts biopsy to evaluate for lymphoma. Immediate biopsy is reserved for atypical cases, negative serology, single lesions with lymphoma features, or treatment failure. Empiric high-dose methotrexate or whole-brain radiation without confirming lymphoma is inappropriate. Observation off therapy risks rapid deterioration from untreated toxoplasmosis. Restarting ART is also essential. Trimethoprim-sulfamethoxazole is also a recommended regimen, used when pyrimethamine is unavailable or delayed.",
+   "sources": [
+    "https://clinicalinfo.hiv.gov/en/node/9241"
+   ]
+  },
+  {
+   "file": "data/neurosurgery.json",
+   "id": "ns-042",
+   "path": "/stages/3/options/2",
+   "before": "MAP 85-90 mmHg for the first 5-7 days",
+   "after": "MAP at least 75-80 mmHg, and not above 90-95 mmHg, for 3-7 days",
+   "sources": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC10964888"
+   ]
+  },
+  {
+   "file": "data/neurosurgery.json",
+   "id": "ns-042",
+   "path": "/stages/3/explanation",
+   "before": "Guidelines recommend maintaining MAP at 85-90 mmHg for the first 5-7 days after acute spinal cord injury to optimize cord perfusion and limit secondary ischemic injury, achieved with fluids first and then vasopressors. Permissive hypotension is appropriate for uncontrolled hemorrhage but harmful to an injured cord that needs perfusion. A MAP below 65 mmHg risks cord ischemia and is below even general resuscitation targets. Driving systolic pressure above 180 mmHg offers no added benefit and increases cardiovascular complications; the goal is a defined MAP range, not extreme hypertension, balanced against the patient's overall trauma status.",
+   "after": "The 2024 guideline suggests keeping MAP at 75-80 mmHg or higher, and not above 90-95 mmHg, for the first 3-7 days after acute spinal cord injury to support cord perfusion and limit secondary ischemic injury (a weak recommendation that widened the older target of 85-90 mmHg for 5-7 days), achieved with fluids first and then vasopressors. Permissive hypotension is appropriate for uncontrolled hemorrhage but harmful to an injured cord that needs perfusion. A MAP below 65 mmHg risks cord ischemia and is below even general resuscitation targets. Driving systolic pressure above 180 mmHg offers no added benefit and increases cardiovascular complications; the goal is a defined MAP range, not extreme hypertension, balanced against the patient's overall trauma status.",
+   "sources": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC10964888"
+   ]
+  },
+  {
+   "file": "data/neurosurgery.json",
+   "id": "ns-042",
+   "path": "/pearls/2",
+   "before": "Target MAP 85-90 mmHg for 5-7 days to perfuse the injured cord.",
+   "after": "Keep MAP at least 75-80 mmHg (not above 90-95) for 3-7 days to perfuse the injured cord; the older target was 85-90 mmHg for 5-7 days.",
+   "sources": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC10964888"
+   ]
+  },
+  {
+   "file": "data/rheumatology.json",
+   "id": "rh-095",
+   "path": "/stages/5/options/1",
+   "before": "Maintain remission with a steroid-sparing agent (e.g., rituximab) and monitor for relapse, including organ function and IgG4 levels",
+   "after": "Maintain remission with a steroid-sparing agent (e.g., inebilizumab or rituximab) and monitor for relapse, including organ function and IgG4 levels",
+   "sources": [
+    "https://www.ajmc.com/view/inebilizumab-fda-approved-as-first-treatment-for-igg4-rd"
+   ]
+  },
+  {
+   "file": "data/rheumatology.json",
+   "id": "rh-095",
+   "path": "/stages/5/explanation",
+   "before": "IgG4-related disease is frequently relapsing, so after induction the priority is sustaining remission—often with a steroid-sparing agent such as rituximab (especially in relapsing disease)—while monitoring clinically, with serial imaging, organ-function labs (e.g., renal function, liver tests), and trends in serum IgG4, because untreated relapses cause progressive, irreversible organ fibrosis. Stopping therapy and follow-up entirely ignores the high relapse rate, as already demonstrated in this patient. Indefinite high-dose prednisone carries unacceptable cumulative toxicity and is not the maintenance strategy. Repeat stenting alone treats mechanical obstruction but leaves the underlying inflammatory disease untreated, allowing continued damage.",
+   "after": "IgG4-related disease is frequently relapsing, so after induction the priority is sustaining remission—often with a steroid-sparing agent such as inebilizumab (the first FDA-approved drug for this disease, April 2025) or rituximab, especially in relapsing disease—while monitoring clinically, with serial imaging, organ-function labs (e.g., renal function, liver tests), and trends in serum IgG4, because untreated relapses cause progressive, irreversible organ fibrosis. Stopping therapy and follow-up entirely ignores the high relapse rate, as already demonstrated in this patient. Indefinite high-dose prednisone carries unacceptable cumulative toxicity and is not the maintenance strategy. Repeat stenting alone treats mechanical obstruction but leaves the underlying inflammatory disease untreated, allowing continued damage.",
+   "sources": [
+    "https://www.ajmc.com/view/inebilizumab-fda-approved-as-first-treatment-for-igg4-rd"
+   ]
+  },
+  {
+   "file": "data/ophthalmology.json",
+   "id": "oph-023",
+   "path": "/stages/3/options/2",
+   "before": "Intravenous thrombolysis (tPA) given within an early time window (generally up to ~4.5 hours) is the most promising acute therapy and is the subject of current evidence and stroke-center protocols",
+   "after": "Intravenous thrombolysis within about 4.5 hours is the treatment most studied, but benefit is unproven, so it is decided case by case through a stroke center",
+   "sources": [
+    "https://pubmed.ncbi.nlm.nih.gov/41604638/"
+   ]
+  },
+  {
+   "file": "data/ophthalmology.json",
+   "id": "oph-023",
+   "path": "/stages/3/explanation",
+   "before": "Because CRAO is a retinal infarct, the most promising acute intervention is IV thrombolysis delivered within an early window (commonly cited as up to roughly 4.5 hours from onset), administered through stroke-center pathways-this is the central time-window dilemma and why rapid recognition matters. Conservative maneuvers (ocular massage, paracentesis, breathing into a bag, IOP-lowering drops) are commonly attempted but have weak, unproven efficacy; they are not guideline-mandated cures. Hyperbaric oxygen is actually an adjunct used at some centers, not universally contraindicated. Anti-VEGF treats later neovascularization (e.g., in ischemic vein occlusion or diabetic disease), not the acute arterial blockage. Time is retina.",
+   "after": "Because CRAO is a retinal infarct, IV thrombolysis within about 4.5 hours of onset has been studied most, but benefit is unproven. In the TenCRAOS trial, tenecteplase did not improve vision recovery over aspirin (20% versus 24%), and one patient had a fatal brain bleed. Any decision belongs in a stroke-center pathway, and rapid recognition still matters because these patients need an urgent stroke workup. Conservative maneuvers (ocular massage, paracentesis, breathing into a bag, IOP-lowering drops) are commonly attempted but have weak, unproven efficacy; they are not guideline-mandated cures. Hyperbaric oxygen is actually an adjunct used at some centers, not universally contraindicated. Anti-VEGF treats later neovascularization (e.g., in ischemic vein occlusion or diabetic disease), not the acute arterial blockage. Time is retina.",
+   "sources": [
+    "https://pubmed.ncbi.nlm.nih.gov/41604638/"
+   ]
+  },
+  {
+   "file": "data/ophthalmology.json",
+   "id": "oph-078",
+   "path": "/stages/3/options/1",
+   "before": "Surgical excision with wide margins using a 'no-touch' technique plus cryotherapy to the margins, and/or topical chemotherapy (interferon alfa-2b, 5-FU, or mitomycin C)",
+   "after": "Surgical excision with wide margins using a 'no-touch' technique plus cryotherapy to the margins, and/or topical chemotherapy (5-FU or mitomycin C)",
+   "sources": [
+    "https://www.nature.com/articles/s41433-023-02434-x.pdf"
+   ]
+  },
+  {
+   "file": "data/ophthalmology.json",
+   "id": "oph-078",
+   "path": "/stages/3/explanation",
+   "before": "Localized OSSN is treated by complete excision with wide margins using a 'no-touch' technique to avoid seeding, combined with cryotherapy to the conjunctival margins; topical chemotherapy (interferon alfa-2b, 5-fluorouracil, or mitomycin C) is used alone for diffuse disease or as adjuvant therapy to reduce recurrence, and alcohol epitheliectomy clears corneal involvement. Observation alone risks progression to invasive carcinoma. Orbital exenteration is reserved for extensive intraocular/orbital invasion, not in-situ disease without scleral invasion. Topical antibiotics do not treat neoplasia. Crucially, managing the systemic disease—restarting effective antiretroviral therapy to improve immune function—reduces recurrence and complements local therapy.",
+   "after": "Localized OSSN is treated by complete excision with wide margins using a 'no-touch' technique to avoid seeding, combined with cryotherapy to the conjunctival margins; topical chemotherapy (5-fluorouracil or mitomycin C; interferon alfa-2b was widely used but its production has stopped) is used alone for diffuse disease or as adjuvant therapy to reduce recurrence, and alcohol epitheliectomy clears corneal involvement. Observation alone risks progression to invasive carcinoma. Orbital exenteration is reserved for extensive intraocular/orbital invasion, not in-situ disease without scleral invasion. Topical antibiotics do not treat neoplasia. Crucially, managing the systemic disease—restarting effective antiretroviral therapy to improve immune function—reduces recurrence and complements local therapy.",
+   "sources": [
+    "https://www.nature.com/articles/s41433-023-02434-x.pdf"
+   ]
+  },
+  {
+   "file": "data/ophthalmology.json",
+   "id": "oph-078",
+   "path": "/pearls/2",
+   "before": "Treat with wide 'no-touch' excision plus margin cryotherapy and/or topical chemotherapy (interferon, 5-FU, mitomycin C); alcohol epitheliectomy clears the cornea.",
+   "after": "Treat with wide 'no-touch' excision plus margin cryotherapy and/or topical chemotherapy (5-FU or mitomycin C; interferon alfa-2b is largely unavailable); alcohol epitheliectomy clears the cornea.",
+   "sources": [
+    "https://www.nature.com/articles/s41433-023-02434-x.pdf"
+   ]
+  },
+  {
+   "file": "data/otolaryngology.json",
+   "id": "ent-072",
+   "path": "/history",
+   "before": "A 50-year-old woman presents with about six months of constant throat clearing, a persistent sensation of a lump in her throat that does not interfere with swallowing, and intermittent hoarseness that is worst in the mornings. She also describes a chronic nonproductive cough and the feeling of postnasal drainage. She denies true heartburn or regurgitation, which is why she initially thought the problem was sinus-related; two courses of antibiotics and a nasal steroid gave no relief. She denies dysphagia, odynophagia, weight loss, or hemoptysis. She is a never-smoker and drinks wine a few nights weekly, often late in the evening with a large dinner. She is overweight (BMI 31) and reports the symptoms worsen after eating spicy food and when lying down. PMH: well-controlled asthma and seasonal allergies. Medications: fluticasone-salmeterol inhaler, loratadine 10 mg daily. No known drug allergies. She works as a schoolteacher and uses her voice heavily. Family history is unremarkable.",
+   "after": "A 50-year-old woman presents with about six months of constant throat clearing, a persistent sensation of a lump in her throat that does not interfere with swallowing, and intermittent hoarseness that is worst in the mornings. She also describes a chronic nonproductive cough and the feeling of postnasal drainage. She has mild heartburn about twice a week after late dinners but had not connected it with her throat, so she initially thought the problem was sinus-related; two courses of antibiotics and a nasal steroid gave no relief. She denies dysphagia, odynophagia, weight loss, or hemoptysis. She is a never-smoker and drinks wine a few nights weekly, often late in the evening with a large dinner. She is overweight (BMI 31) and reports the symptoms worsen after eating spicy food and when lying down. PMH: well-controlled asthma and seasonal allergies. Medications: fluticasone-salmeterol inhaler, loratadine 10 mg daily. No known drug allergies. She works as a schoolteacher and uses her voice heavily. Family history is unremarkable.",
+   "sources": [
+    "https://pubmed.ncbi.nlm.nih.gov/34807007/",
+    "https://med.emory.edu/departments/medicine/_documents/hans-acg-clinical-guideline-gerd-va"
+   ]
+  },
+  {
+   "file": "data/otolaryngology.json",
+   "id": "ent-072",
+   "path": "/stages/0/explanation",
+   "before": "The constellation of throat clearing, globus, morning hoarseness, chronic cough, and posterior laryngeal erythema/edema (interarytenoid and posterior commissure changes) is classic for laryngopharyngeal reflux (LPR). Notably, most LPR patients lack classic heartburn because reflux events are brief, upright, and proximal. Early glottic carcinoma would show a cord lesion on laryngoscopy and is far less likely in a never-smoker with bilaterally symmetric inflammatory findings. Chronic rhinosinusitis was already treated without benefit and would not explain posterior laryngeal inflammation. Vocal cord nodules cause hoarseness from voice overuse but produce discrete midcord lesions, not diffuse posterior laryngitis.",
+   "after": "The constellation of throat clearing, globus, morning hoarseness, chronic cough, and posterior laryngeal erythema/edema (interarytenoid and posterior commissure changes) is classic for laryngopharyngeal reflux (LPR). Her heartburn supports it, although many LPR patients have none because reflux events are brief, upright, and proximal. Early glottic carcinoma would show a cord lesion on laryngoscopy and is far less likely in a never-smoker with bilaterally symmetric inflammatory findings. Chronic rhinosinusitis was already treated without benefit and would not explain posterior laryngeal inflammation. Vocal cord nodules cause hoarseness from voice overuse but produce discrete midcord lesions, not diffuse posterior laryngitis.",
+   "sources": [
+    "https://pubmed.ncbi.nlm.nih.gov/34807007/",
+    "https://med.emory.edu/departments/medicine/_documents/hans-acg-clinical-guideline-gerd-va"
+   ]
+  },
+  {
+   "file": "data/otolaryngology.json",
+   "id": "ent-072",
+   "path": "/stages/1/explanation",
+   "before": "For suspected LPR with characteristic symptoms and laryngeal findings, the standard initial strategy is aggressive lifestyle/dietary modification (weight loss, avoiding late meals, alcohol, caffeine, spicy/acidic foods, elevating the head of bed) combined with an empiric PPI trial, typically twice daily for 2-3 months. pH/impedance testing is reserved for refractory or diagnostically uncertain cases, not the first step. Fundoplication is a last resort for proven, medication-refractory reflux. H2 blockers alone are less effective than PPIs for acid suppression in LPR and are generally adjuncts (e.g., bedtime dosing), not first-line monotherapy. Empiric treatment is both diagnostic and therapeutic here.",
+   "after": "When throat symptoms come with typical reflux symptoms such as her heartburn, the initial strategy is aggressive lifestyle/dietary modification (weight loss, avoiding late meals, alcohol, caffeine, spicy/acidic foods, elevating the head of bed) combined with an empiric PPI trial, typically twice daily for 2-3 months. pH/impedance testing comes first when throat symptoms occur without heartburn or regurgitation, because laryngoscopy findings alone do not prove reflux (ACG 2022), and it is also used when treatment fails. Fundoplication is a last resort for proven, medication-refractory reflux. H2 blockers alone are less effective than PPIs for acid suppression in LPR and are generally adjuncts (e.g., bedtime dosing), not first-line monotherapy. Response to an empiric trial is then judged at 8-12 weeks.",
+   "sources": [
+    "https://med.emory.edu/departments/medicine/_documents/hans-acg-clinical-guideline-gerd-va",
+    "https://pubmed.ncbi.nlm.nih.gov/34807007/"
+   ]
+  },
+  {
+   "file": "data/otolaryngology.json",
+   "id": "ent-072",
+   "path": "/stages/2/question",
+   "before": "The patient asks why she needs to take the medication twice daily for so long when she has no heartburn. What is the best explanation?",
+   "after": "The patient asks why she needs to take the medication twice daily for so long when her heartburn is only mild. What is the best explanation?",
+   "sources": [
+    "https://pubmed.ncbi.nlm.nih.gov/34807007/",
+    "https://med.emory.edu/departments/medicine/_documents/hans-acg-clinical-guideline-gerd-va"
+   ]
+  },
+  {
+   "file": "data/otolaryngology.json",
+   "id": "ent-072",
+   "path": "/pearls/3",
+   "before": "Objective pH/impedance testing is for refractory or uncertain cases and is mandatory before considering surgery.",
+   "after": "Extraesophageal symptoms without heartburn or regurgitation call for reflux testing before a PPI trial; testing is also needed when treatment fails and before any surgery.",
+   "sources": [
+    "https://pubmed.ncbi.nlm.nih.gov/34807007/",
+    "https://med.emory.edu/departments/medicine/_documents/hans-acg-clinical-guideline-gerd-va"
+   ]
+  },
+  {
+   "file": "data/urology.json",
+   "id": "ur-080",
+   "path": "/stages/4/options/1",
+   "before": "Neoadjuvant cisplatin-based chemotherapy followed by radical cystectomy (or bladder-preserving chemoradiation in selected patients)",
+   "after": "Perioperative systemic therapy (such as enfortumab vedotin with pembrolizumab) with radical cystectomy, or bladder-preserving chemoradiation in selected patients",
+   "sources": [
+    "https://www.ajmc.com/view/fda-expands-perioperative-pembrolizumab-enfortumab-vedotin-regimen-to-all-patients-with-muscle-invasive-bladder-cancer",
+    "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-durvalumab-muscle-invasive-bladder-cancer"
+   ]
+  },
+  {
+   "file": "data/urology.json",
+   "id": "ur-080",
+   "path": "/stages/4/explanation",
+   "before": "Muscle-invasive bladder cancer (≥T2) without metastases is treated with neoadjuvant cisplatin-based chemotherapy followed by radical cystectomy with urinary diversion, which improves survival; selected patients may pursue bladder-preserving trimodal therapy (maximal TURBT plus chemoradiation). Intravesical BCG is for non-muscle-invasive (high-risk Ta/T1/CIS) disease and is inadequate for muscle invasion. Active surveillance is not appropriate for invasive high-grade cancer. Topical/intravesical chemotherapy does not penetrate or treat muscle-invasive disease. Note that cisplatin eligibility depends on adequate renal function, underscoring why the obstruction was first relieved. Neoadjuvant chemotherapy with radical cystectomy is the standard.",
+   "after": "Muscle-invasive bladder cancer (≥T2) without metastases is treated with systemic therapy before and after radical cystectomy with urinary diversion. In 2026 the FDA extended perioperative enfortumab vedotin plus pembrolizumab to all patients with muscle-invasive disease after it improved event-free and overall survival over neoadjuvant gemcitabine-cisplatin. Cisplatin-based chemotherapy, now often with durvalumab, remains an alternative; selected patients may pursue bladder-preserving trimodal therapy (maximal TURBT plus chemoradiation). Intravesical BCG is for non-muscle-invasive (high-risk Ta/T1/CIS) disease and is inadequate for muscle invasion. Active surveillance is not appropriate for invasive high-grade cancer. Topical/intravesical chemotherapy does not penetrate or treat muscle-invasive disease. Cisplatin needs adequate renal function, another reason the obstruction was relieved first. Perioperative systemic therapy with radical cystectomy is the standard.",
+   "sources": [
+    "https://www.ajmc.com/view/fda-expands-perioperative-pembrolizumab-enfortumab-vedotin-regimen-to-all-patients-with-muscle-invasive-bladder-cancer",
+    "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-durvalumab-muscle-invasive-bladder-cancer"
+   ]
+  },
+  {
+   "file": "data/urology.json",
+   "id": "ur-080",
+   "path": "/pearls/3",
+   "before": "Muscle-invasive disease is treated with neoadjuvant cisplatin-based chemotherapy plus radical cystectomy (or chemoradiation in select cases).",
+   "after": "Muscle-invasive disease is treated with perioperative systemic therapy (enfortumab vedotin plus pembrolizumab, or cisplatin-based chemotherapy) and radical cystectomy, or chemoradiation in select cases.",
+   "sources": [
+    "https://www.ajmc.com/view/fda-expands-perioperative-pembrolizumab-enfortumab-vedotin-regimen-to-all-patients-with-muscle-invasive-bladder-cancer",
+    "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-durvalumab-muscle-invasive-bladder-cancer"
+   ]
+  },
+  {
+   "file": "data/urology.json",
+   "id": "ur-009",
+   "path": "/pearls/3",
+   "before": "Non-muscle-invasive high-grade tumors are treated with intravesical BCG; muscle-invasive disease warrants neoadjuvant chemotherapy and radical cystectomy.",
+   "after": "Non-muscle-invasive high-grade tumors are treated with intravesical BCG; muscle-invasive disease warrants perioperative systemic therapy and radical cystectomy.",
+   "sources": [
+    "https://www.ajmc.com/view/fda-expands-perioperative-pembrolizumab-enfortumab-vedotin-regimen-to-all-patients-with-muscle-invasive-bladder-cancer",
+    "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-durvalumab-muscle-invasive-bladder-cancer"
+   ]
+  },
+  {
+   "file": "data/pediatric-neurology.json",
+   "id": "pn-015",
+   "path": "/pearls/2",
+   "before": "Hypertrophic cardiomyopathy is the leading cause of death—obtain ECG/echocardiogram and follow with cardiology; screen for diabetes.",
+   "after": "Hypertrophic cardiomyopathy is the leading cause of death—obtain ECG/echocardiogram and follow with cardiology; screen for diabetes. Omaveloxolone is FDA-approved for Friedreich ataxia from age 16.",
+   "sources": [
+    "https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-first-treatment-friedreichs-ataxia"
+   ]
+  },
+  {
+   "file": "data/general-surgery.json",
+   "id": "gs-031",
+   "path": "/diagnosis",
+   "before": "Locally advanced low rectal adenocarcinoma (T3N1) managed with neoadjuvant chemoradiation and total mesorectal excision",
+   "after": "Locally advanced low rectal adenocarcinoma (T3N1) managed with total neoadjuvant therapy and total mesorectal excision",
+   "sources": [
+    "https://ascopost.com/articles/2024/09-september/asco-issues-first-guideline-specific-to-locally-advanced-rectal-cancer/"
+   ]
   }
  ],
  "optionNumbersRemoved": [
@@ -1170,5 +2239,72 @@
   "rh-097",
   "rh-098",
   "rh-099"
+ ],
+ "optionLettersRemoved": [
+  "dm-071",
+  "dm-072",
+  "dm-073",
+  "dm-074",
+  "dm-075",
+  "dm-076",
+  "dm-077",
+  "dm-078",
+  "dm-079",
+  "dm-080",
+  "em-061",
+  "em-070",
+  "em-089",
+  "em-090",
+  "fm-091",
+  "fm-092",
+  "fm-093",
+  "fm-094",
+  "fm-095",
+  "fm-096",
+  "fm-097",
+  "fm-098",
+  "fm-099",
+  "fm-100",
+  "gs-021",
+  "gs-022",
+  "gs-023",
+  "gs-024",
+  "gs-025",
+  "gs-026",
+  "gs-027",
+  "gs-028",
+  "gs-029",
+  "gs-030",
+  "ho-017",
+  "ho-024",
+  "ho-025",
+  "ho-092",
+  "ho-093",
+  "ho-094",
+  "ho-095",
+  "ho-097",
+  "ho-098",
+  "ho-099",
+  "ho-100",
+  "im-007",
+  "im-034",
+  "im-039",
+  "im-042",
+  "im-045",
+  "no-030",
+  "no-068",
+  "ob-043",
+  "ob-045",
+  "oph-052",
+  "oph-089",
+  "pd-004",
+  "pd-076",
+  "pmr-062",
+  "pmr-067",
+  "py-035",
+  "py-038",
+  "py-042",
+  "py-094",
+  "rh-030"
  ]
 }

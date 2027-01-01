@@ -578,13 +578,13 @@
      "label": "MANAGEMENT",
      "question": "What is the cornerstone of initial management for this patient with acute pancreatitis?",
      "options": [
-      "Aggressive (goal-directed) IV fluid resuscitation, analgesia, and early enteral nutrition as tolerated",
+      "Moderate, goal-directed IV fluid resuscitation, analgesia, and early enteral nutrition as tolerated",
       "Immediate ERCP for all patients with gallstone pancreatitis",
       "Prophylactic broad-spectrum antibiotics",
       "Strict prolonged bowel rest with total parenteral nutrition for one week"
      ],
      "answer": 0,
-     "explanation": "Initial management of acute pancreatitis centers on goal-directed IV fluid resuscitation (commonly lactated Ringer's), adequate analgesia, antiemetics, and early enteral nutrition once nausea and pain allow, which improves outcomes versus prolonged fasting. Immediate ERCP for all gallstone pancreatitis is not indicated; urgent ERCP is reserved for concurrent cholangitis or persistent biliary obstruction, and this patient has neither (normal CBD caliber, no cholangitis). Prophylactic antibiotics are not recommended in acute pancreatitis without proven infection. Prolonged bowel rest with TPN is outdated; early enteral feeding is preferred and reduces infectious complications. Supportive care with fluids, pain control, and early feeding is the foundation of treatment."
+     "explanation": "Initial management of acute pancreatitis centers on goal-directed IV fluid resuscitation (preferably lactated Ringer's at a moderate rate, with boluses if the patient is hypovolemic; very aggressive rates cause fluid overload without better outcomes), adequate analgesia, antiemetics, and early enteral nutrition once nausea and pain allow, which improves outcomes versus prolonged fasting. Immediate ERCP for all gallstone pancreatitis is not indicated; urgent ERCP is reserved for concurrent cholangitis or persistent biliary obstruction, and this patient has neither (normal CBD caliber, no cholangitis). Prophylactic antibiotics are not recommended in acute pancreatitis without proven infection. Prolonged bowel rest with TPN is outdated; early enteral feeding is preferred and reduces infectious complications. Supportive care with fluids, pain control, and early feeding is the foundation of treatment."
     },
     {
      "type": "question",
@@ -1806,7 +1806,7 @@
       "Administer a beta-blocker to control the heart rate"
      ],
      "answer": 1,
-     "explanation": "In acute UGIB with shock, hemodynamic resuscitation comes first: restore intravascular volume with crystalloid and transfuse blood products (targeting Hgb ~7 g/dL in most patients) to stabilize perfusion before endoscopy. Endoscopy is essential but should follow initial resuscitation in an unstable patient, not precede it (A wrong). CT angiography may localize bleeding but does not address the immediate need for resuscitation and delays definitive care (C wrong). A beta-blocker would worsen the compensatory tachycardia driving cardiac output and precipitate cardiovascular collapse (D wrong). Resuscitation, IV proton pump inhibitor, and preparation for urgent endoscopy proceed in parallel."
+     "explanation": "In acute UGIB with shock, hemodynamic resuscitation comes first: restore intravascular volume with crystalloid and transfuse blood products (targeting Hgb ~7 g/dL in most patients) to stabilize perfusion before endoscopy. Endoscopy is essential but should follow initial resuscitation in an unstable patient, not precede it. CT angiography may localize bleeding but does not address the immediate need for resuscitation and delays definitive care. A beta-blocker would worsen the compensatory tachycardia driving cardiac output and precipitate cardiovascular collapse. Resuscitation, IV proton pump inhibitor, and preparation for urgent endoscopy proceed in parallel."
     },
     {
      "type": "result",
@@ -1824,7 +1824,7 @@
       "Transfer to the floor for observation and serial hemoglobins"
      ],
      "answer": 0,
-     "explanation": "Once resuscitated, urgent EGD (ideally within 24 hours, expedited for ongoing bleeding) is both diagnostic and therapeutic, allowing identification of the ulcer and endoscopic hemostasis. Laparotomy is reserved for failure of endoscopic control or exsanguinating hemorrhage, not as the first intervention (B wrong). The clinical picture, NSAID/aspirin use, and absence of any stigmata of liver disease point to peptic ulcer disease, not varices, so octreotide and banding are inappropriate (C wrong). The patient bled to Hgb 6.8 with shock and ongoing melena—floor observation is unsafe (D wrong)."
+     "explanation": "Once resuscitated, urgent EGD (ideally within 24 hours, expedited for ongoing bleeding) is both diagnostic and therapeutic, allowing identification of the ulcer and endoscopic hemostasis. Laparotomy is reserved for failure of endoscopic control or exsanguinating hemorrhage, not as the first intervention. The clinical picture, NSAID/aspirin use, and absence of any stigmata of liver disease point to peptic ulcer disease, not varices, so octreotide and banding are inappropriate. The patient bled to Hgb 6.8 with shock and ongoing melena—floor observation is unsafe."
     },
     {
      "type": "result",
@@ -1842,7 +1842,7 @@
       "Place a Sengstaken-Blakemore tube"
      ],
      "answer": 1,
-     "explanation": "A posterior duodenal bulb ulcer erodes into the gastroduodenal artery, causing brisk arterial hemorrhage. After failed endoscopic therapy in an unstable patient, definitive control is required—either angiographic embolization (preferred if available and patient can be stabilized) or surgery (oversewing/ligation of the GDA via duodenotomy). A third endoscopic attempt after two failures and recurrent instability is futile and dangerous (A wrong). PPI optimizes clot stability but cannot stop active arterial bleeding (C wrong). A Sengstaken-Blakemore tube tamponades esophageal/gastric varices, irrelevant to a bleeding duodenal artery (D wrong)."
+     "explanation": "A posterior duodenal bulb ulcer erodes into the gastroduodenal artery, causing brisk arterial hemorrhage. After failed endoscopic therapy in an unstable patient, definitive control is required—either angiographic embolization (preferred if available and patient can be stabilized) or surgery (oversewing/ligation of the GDA via duodenotomy). A third endoscopic attempt after two failures and recurrent instability is futile and dangerous. PPI optimizes clot stability but cannot stop active arterial bleeding. A Sengstaken-Blakemore tube tamponades esophageal/gastric varices, irrelevant to a bleeding duodenal artery."
     },
     {
      "type": "question",
@@ -1855,7 +1855,7 @@
       "Simple oversew of the anterior duodenal wall"
      ],
      "answer": 1,
-     "explanation": "Posterior duodenal ulcers bleed from the GDA. The operation of choice is a longitudinal duodenotomy with three-point (U-stitch) ligation: suture-ligate the GDA superiorly and inferiorly and place a third stitch to occlude the transverse pancreatic branch, controlling all collateral inflow. Distal gastrectomy is excessively morbid as a first maneuver for hemorrhage control in an unstable patient (A wrong). Vagotomy addresses acid secretion to reduce recurrence but does not stop active bleeding and is secondary (C wrong). The ulcer is posterior, not anterior, so oversewing the anterior wall misses the source entirely (D wrong)."
+     "explanation": "Posterior duodenal ulcers bleed from the GDA. The operation of choice is a longitudinal duodenotomy with three-point (U-stitch) ligation: suture-ligate the GDA superiorly and inferiorly and place a third stitch to occlude the transverse pancreatic branch, controlling all collateral inflow. Distal gastrectomy is excessively morbid as a first maneuver for hemorrhage control in an unstable patient. Vagotomy addresses acid secretion to reduce recurrence but does not stop active bleeding and is secondary. The ulcer is posterior, not anterior, so oversewing the anterior wall misses the source entirely."
     }
    ],
    "diagnosis": "Massive upper GI hemorrhage from a posterior duodenal bulb ulcer eroding into the gastroduodenal artery (Forrest Ia)",
@@ -1894,7 +1894,7 @@
       "A normal colonoscopy 3 years ago"
      ],
      "answer": 1,
-     "explanation": "Adhesions from prior abdominal or pelvic surgery are the most common cause of small bowel obstruction in adults and are the leading risk factor in this patient with two prior operations. The crampy pain, bilious/feculent vomiting, distension, obstipation, and tinkling bowel sounds form the classic SBO picture. Age alone is a weak, nonspecific factor (A wrong). Occasional alcohol use is unrelated to mechanical obstruction (C wrong). A normal recent colonoscopy actually argues against an obstructing colorectal cancer and is reassuring rather than a risk factor (D wrong)."
+     "explanation": "Adhesions from prior abdominal or pelvic surgery are the most common cause of small bowel obstruction in adults and are the leading risk factor in this patient with two prior operations. The crampy pain, bilious/feculent vomiting, distension, obstipation, and tinkling bowel sounds form the classic SBO picture. Age alone is a weak, nonspecific factor. Occasional alcohol use is unrelated to mechanical obstruction. A normal recent colonoscopy actually argues against an obstructing colorectal cancer and is reassuring rather than a risk factor."
     },
     {
      "type": "result",
@@ -1912,7 +1912,7 @@
       "Colonoscopic decompression"
      ],
      "answer": 1,
-     "explanation": "An uncomplicated adhesive SBO without ischemia, peritonitis, or a closed loop is managed nonoperatively first: NG tube to decompress the stomach, IV fluids, correction of her hypokalemic hypochloremic metabolic alkalosis, and serial abdominal exams. Many adhesive obstructions resolve without surgery. Immediate laparotomy is reserved for strangulation or failure of conservative management (A wrong). Oral laxatives and discharge are unsafe with active obstruction and vomiting (C wrong). Colonoscopic decompression treats colonic processes such as sigmoid volvulus or pseudo-obstruction, not a small bowel obstruction (D wrong)."
+     "explanation": "An uncomplicated adhesive SBO without ischemia, peritonitis, or a closed loop is managed nonoperatively first: NG tube to decompress the stomach, IV fluids, correction of her hypokalemic hypochloremic metabolic alkalosis, and serial abdominal exams. Many adhesive obstructions resolve without surgery. Immediate laparotomy is reserved for strangulation or failure of conservative management. Oral laxatives and discharge are unsafe with active obstruction and vomiting. Colonoscopic decompression treats colonic processes such as sigmoid volvulus or pseudo-obstruction, not a small bowel obstruction."
     },
     {
      "type": "question",
@@ -1925,7 +1925,7 @@
       "It should be avoided because it causes bowel perforation"
      ],
      "answer": 1,
-     "explanation": "A water-soluble contrast challenge has a dual role in adhesive SBO: its hyperosmolar effect can help draw fluid into the lumen and promote transit, and—more importantly—contrast reaching the colon on follow-up imaging within ~24 hours strongly predicts that the obstruction will resolve nonoperatively, while failure to progress predicts need for surgery. It is not a guaranteed cure (A wrong). It evaluates small bowel transit, not colonic mucosa for cancer (C wrong). Water-soluble contrast is safe in this setting and preferred over barium, which can cause peritonitis if perforation occurs (D wrong)."
+     "explanation": "A water-soluble contrast challenge has a dual role in adhesive SBO: its hyperosmolar effect can help draw fluid into the lumen and promote transit, and—more importantly—contrast reaching the colon on follow-up imaging within ~24 hours strongly predicts that the obstruction will resolve nonoperatively, while failure to progress predicts need for surgery. It is not a guaranteed cure. It evaluates small bowel transit, not colonic mucosa for cancer. Water-soluble contrast is safe in this setting and preferred over barium, which can cause peritonitis if perforation occurs."
     },
     {
      "type": "question",
@@ -1938,7 +1938,7 @@
       "Repeat the contrast study daily until it passes"
      ],
      "answer": 1,
-     "explanation": "Failure of nonoperative management (no contrast progression at 24 hours) combined with worsening focal tenderness, fever, and leukocytosis signals failed conservative therapy and possible developing ischemia—indications to proceed to operative adhesiolysis. Prolonging nonoperative care for days in the face of clinical deterioration risks strangulation and bowel loss (A wrong). Antibiotics do not relieve a mechanical obstruction, and discharge is unsafe (C wrong). Repeating contrast studies daily delays needed surgery and offers no benefit once the trial has clearly failed (D wrong)."
+     "explanation": "Failure of nonoperative management (no contrast progression at 24 hours) combined with worsening focal tenderness, fever, and leukocytosis signals failed conservative therapy and possible developing ischemia—indications to proceed to operative adhesiolysis. Prolonging nonoperative care for days in the face of clinical deterioration risks strangulation and bowel loss. Antibiotics do not relieve a mechanical obstruction, and discharge is unsafe. Repeating contrast studies daily delays needed surgery and offers no benefit once the trial has clearly failed."
     }
    ],
    "diagnosis": "Adhesive small bowel obstruction (from prior abdominal/pelvic surgery), failing nonoperative management",
@@ -1977,7 +1977,7 @@
       "The absence of flatus for several hours"
      ],
      "answer": 1,
-     "explanation": "Simple SBO produces intermittent, crampy pain that waxes and wanes. A shift to constant, severe pain out of proportion to findings, with fever, tachycardia, leukocytosis, and peritoneal signs, signals strangulation/ischemia—the hallmark of a closed-loop obstruction. Bilious vomiting occurs in both simple and complicated obstruction and is nonspecific (A wrong). Prior surgery is a risk factor for both simple and closed-loop adhesive obstruction and does not distinguish severity (C wrong). Obstipation likewise occurs in any complete obstruction (D wrong). The constellation of systemic toxicity plus disproportionate pain is what flags impending bowel death."
+     "explanation": "Simple SBO produces intermittent, crampy pain that waxes and wanes. A shift to constant, severe pain out of proportion to findings, with fever, tachycardia, leukocytosis, and peritoneal signs, signals strangulation/ischemia—the hallmark of a closed-loop obstruction. Bilious vomiting occurs in both simple and complicated obstruction and is nonspecific. Prior surgery is a risk factor for both simple and closed-loop adhesive obstruction and does not distinguish severity. Obstipation likewise occurs in any complete obstruction. The constellation of systemic toxicity plus disproportionate pain is what flags impending bowel death."
     },
     {
      "type": "result",
@@ -1995,7 +1995,7 @@
       "Uncomplicated paralytic ileus"
      ],
      "answer": 1,
-     "explanation": "A closed-loop obstruction occurs when a bowel segment is occluded at two adjacent points (often by an adhesive band), trapping a loop that twists on its mesentery. The CT whirl sign (swirled mesenteric vessels), a C- or U-shaped dilated loop, mesenteric edema, and—critically—diminished bowel wall enhancement indicate strangulation with compromised perfusion. A simple partial obstruction would show preserved enhancement and a normal mesentery (A wrong). Ogilvie syndrome is massive colonic dilation without a mechanical lesion (C wrong). Ileus shows diffusely dilated bowel without a transition point or whirl, and without ischemic features (D wrong)."
+     "explanation": "A closed-loop obstruction occurs when a bowel segment is occluded at two adjacent points (often by an adhesive band), trapping a loop that twists on its mesentery. The CT whirl sign (swirled mesenteric vessels), a C- or U-shaped dilated loop, mesenteric edema, and—critically—diminished bowel wall enhancement indicate strangulation with compromised perfusion. A simple partial obstruction would show preserved enhancement and a normal mesentery. Ogilvie syndrome is massive colonic dilation without a mechanical lesion. Ileus shows diffusely dilated bowel without a transition point or whirl, and without ischemic features."
     },
     {
      "type": "question",
@@ -2008,7 +2008,7 @@
       "Admit for serial abdominal exams and repeat lactate in 12 hours"
      ],
      "answer": 1,
-     "explanation": "A strangulated closed-loop obstruction is a surgical emergency: the trapped loop is ischemic and will progress to necrosis and perforation. After rapid resuscitation and broad-spectrum antibiotics, the patient needs immediate laparotomy to relieve the obstruction and resect nonviable bowel. A nonoperative trial is contraindicated once strangulation is evident—it wastes time while bowel dies (A wrong). A contrast challenge is for uncomplicated SBO and is dangerous here (C wrong). Serial exams and delayed labs squander the narrow window before transmural infarction and perforation (D wrong)."
+     "explanation": "A strangulated closed-loop obstruction is a surgical emergency: the trapped loop is ischemic and will progress to necrosis and perforation. After rapid resuscitation and broad-spectrum antibiotics, the patient needs immediate laparotomy to relieve the obstruction and resect nonviable bowel. A nonoperative trial is contraindicated once strangulation is evident—it wastes time while bowel dies. A contrast challenge is for uncomplicated SBO and is dangerous here. Serial exams and delayed labs squander the narrow window before transmural infarction and perforation."
     },
     {
      "type": "question",
@@ -2021,7 +2021,7 @@
       "Perform a bypass around the affected loop without resection"
      ],
      "answer": 1,
-     "explanation": "After releasing the band, viable bowel regains pink color, sheen, peristalsis, and mesenteric arterial pulsation; bowel that stays dusky and non-peristaltic is nonviable and must be resected. In a stable patient, primary anastomosis after resection is appropriate; if viability is borderline or the patient is unstable, a damage-control approach with a planned second-look laparotomy is reasonable. Returning frankly necrotic bowel to the abdomen leads to perforation and sepsis (A wrong). Indefinite warming without reassessment risks closing over dead bowel (C wrong). Bypassing necrotic bowel leaves a septic focus and is not standard (D wrong)."
+     "explanation": "After releasing the band, viable bowel regains pink color, sheen, peristalsis, and mesenteric arterial pulsation; bowel that stays dusky and non-peristaltic is nonviable and must be resected. In a stable patient, primary anastomosis after resection is appropriate; if viability is borderline or the patient is unstable, a damage-control approach with a planned second-look laparotomy is reasonable. Returning frankly necrotic bowel to the abdomen leads to perforation and sepsis. Indefinite warming without reassessment risks closing over dead bowel. Bypassing necrotic bowel leaves a septic focus and is not standard."
     }
    ],
    "diagnosis": "Closed-loop small bowel obstruction with strangulation/ischemia from an adhesive band (whirl sign on CT)",
@@ -2060,7 +2060,7 @@
       "Irritable bowel syndrome"
      ],
      "answer": 1,
-     "explanation": "Progressive narrowing of stool caliber, weight loss, intermittent rectal bleeding, a family history of colon cancer, and now a large bowel obstruction point strongly to an obstructing colorectal carcinoma. He has no prior surgery, making adhesions unlikely (A wrong). Uncomplicated diverticulitis causes localized LLQ pain and fever, not chronic caliber change, weight loss, and mechanical obstruction (C wrong). IBS does not cause weight loss, rectal bleeding, or obstruction and is a diagnosis of exclusion (D wrong). The constellation of alarm features makes malignancy the leading diagnosis until proven otherwise."
+     "explanation": "Progressive narrowing of stool caliber, weight loss, intermittent rectal bleeding, a family history of colon cancer, and now a large bowel obstruction point strongly to an obstructing colorectal carcinoma. He has no prior surgery, making adhesions unlikely. Uncomplicated diverticulitis causes localized LLQ pain and fever, not chronic caliber change, weight loss, and mechanical obstruction. IBS does not cause weight loss, rectal bleeding, or obstruction and is a diagnosis of exclusion. The constellation of alarm features makes malignancy the leading diagnosis until proven otherwise."
     },
     {
      "type": "result",
@@ -2078,7 +2078,7 @@
       "Cecal dilation to 11 cm is normal and reassuring"
      ],
      "answer": 1,
-     "explanation": "When the ileocecal valve is competent, the obstructed colon cannot decompress retrograde into the small bowel, producing a closed-loop between the valve and the tumor. By Laplace's law (wall tension proportional to radius), the cecum—the colon's widest segment with the thinnest wall—bears the greatest tension and is at highest risk of ischemia and perforation, especially as it approaches 12 cm. A competent valve traps rather than relieves pressure (A wrong). The apple-core sigmoid lesion confirms a colonic, not small bowel, source (C wrong). An 11 cm cecum is markedly abnormal and ominous, not reassuring (D wrong)."
+     "explanation": "When the ileocecal valve is competent, the obstructed colon cannot decompress retrograde into the small bowel, producing a closed-loop between the valve and the tumor. By Laplace's law (wall tension proportional to radius), the cecum—the colon's widest segment with the thinnest wall—bears the greatest tension and is at highest risk of ischemia and perforation, especially as it approaches 12 cm. A competent valve traps rather than relieves pressure. The apple-core sigmoid lesion confirms a colonic, not small bowel, source. An 11 cm cecum is markedly abnormal and ominous, not reassuring."
     },
     {
      "type": "question",
@@ -2091,7 +2091,7 @@
       "Nasogastric tube and prolonged bowel rest alone"
      ],
      "answer": 1,
-     "explanation": "An obstructing left-sided colon cancer with a tense cecum at 11 cm requires urgent intervention to relieve the closed loop before the cecum perforates—typically surgical resection (e.g., segmental colectomy, sometimes with diversion) or, in selected stable patients, an endoscopic self-expanding metal stent as a bridge to elective surgery. Outpatient management with laxatives is dangerous given impending cecal perforation (A wrong). Neoadjuvant chemoradiation is used for rectal cancer and never takes priority over relieving an acute obstruction (C wrong). NG suction does not decompress the colon distal to a competent valve and will not prevent cecal blowout (D wrong)."
+     "explanation": "An obstructing left-sided colon cancer with a tense cecum at 11 cm requires urgent intervention to relieve the closed loop before the cecum perforates—typically surgical resection (e.g., segmental colectomy, sometimes with diversion) or, in selected stable patients, an endoscopic self-expanding metal stent as a bridge to elective surgery. Outpatient management with laxatives is dangerous given impending cecal perforation. Neoadjuvant chemoradiation is used for rectal cancer and never takes priority over relieving an acute obstruction. NG suction does not decompress the colon distal to a competent valve and will not prevent cecal blowout."
     },
     {
      "type": "question",
@@ -2104,7 +2104,7 @@
       "Annual abdominal ultrasound only"
      ],
      "answer": 1,
-     "explanation": "Colorectal cancer requires full colonic evaluation (colonoscopy once safe, since up to ~5% have a synchronous second cancer) and complete staging with CT of the chest, abdomen, and pelvis, plus a baseline CEA to trend after resection. If the obstruction precluded preoperative colonoscopy, it must be completed within a few months postoperatively. No-further-evaluation ignores synchronous lesions, staging, and surveillance (A wrong). Routine re-operation at a fixed interval is not how colorectal cancer is followed (C wrong). Ultrasound alone is inadequate for staging or surveillance of CRC (D wrong)."
+     "explanation": "Colorectal cancer requires full colonic evaluation (colonoscopy once safe, since up to ~5% have a synchronous second cancer) and complete staging with CT of the chest, abdomen, and pelvis, plus a baseline CEA to trend after resection. If the obstruction precluded preoperative colonoscopy, it must be completed within a few months postoperatively. No-further-evaluation ignores synchronous lesions, staging, and surveillance. Routine re-operation at a fixed interval is not how colorectal cancer is followed. Ultrasound alone is inadequate for staging or surveillance of CRC."
     }
    ],
    "diagnosis": "Large bowel obstruction from an obstructing sigmoid (left-sided) colon cancer with closed-loop cecal distension (competent ileocecal valve)",
@@ -2143,7 +2143,7 @@
       "Small bowel obstruction from adhesions"
      ],
      "answer": 1,
-     "explanation": "Sigmoid volvulus classically affects elderly, debilitated, chronically constipated, institutionalized patients—often with neurologic or psychiatric disease and laxative use—who develop a long, redundant sigmoid colon on an elongated mesentery that twists. The presentation is gradual massive distension with obstipation but often a soft, nontender abdomen early. Cecal volvulus typically occurs in younger patients and points the dilated loop toward the LUQ (A less likely here). Appendicitis causes RLQ pain and peritoneal signs, not massive distension (C wrong). He has no prior surgery, making adhesive SBO unlikely (D wrong)."
+     "explanation": "Sigmoid volvulus classically affects elderly, debilitated, chronically constipated, institutionalized patients—often with neurologic or psychiatric disease and laxative use—who develop a long, redundant sigmoid colon on an elongated mesentery that twists. The presentation is gradual massive distension with obstipation but often a soft, nontender abdomen early. Cecal volvulus typically occurs in younger patients and points the dilated loop toward the LUQ (less likely here). Appendicitis causes RLQ pain and peritoneal signs, not massive distension. He has no prior surgery, making adhesive SBO unlikely."
     },
     {
      "type": "result",
@@ -2161,7 +2161,7 @@
       "Barium enema reduction under fluoroscopy"
      ],
      "answer": 1,
-     "explanation": "For sigmoid volvulus without signs of ischemia, perforation, or peritonitis, the first-line treatment is endoscopic detorsion via flexible sigmoidoscopy, which untwists the loop, allows decompression, and lets the mucosa be inspected for ischemia; a rectal tube is left to maintain decompression. Emergent colectomy is reserved for failed endoscopic reduction or signs of ischemia/peritonitis (A wrong). Manual disimpaction does not address the twist and discharge is unsafe (C wrong). Contrast enema may show the bird-beak but is diagnostic, not the therapy of choice, and risks perforation (D wrong)."
+     "explanation": "For sigmoid volvulus without signs of ischemia, perforation, or peritonitis, the first-line treatment is endoscopic detorsion via flexible sigmoidoscopy, which untwists the loop, allows decompression, and lets the mucosa be inspected for ischemia; a rectal tube is left to maintain decompression. Emergent colectomy is reserved for failed endoscopic reduction or signs of ischemia/peritonitis. Manual disimpaction does not address the twist and discharge is unsafe. Contrast enema may show the bird-beak but is diagnostic, not the therapy of choice, and risks perforation."
     },
     {
      "type": "result",
@@ -2179,7 +2179,7 @@
       "Immediate emergency colectomy now despite successful decompression"
      ],
      "answer": 1,
-     "explanation": "Endoscopic detorsion is temporizing—recurrence rates after decompression alone are very high (commonly cited around 50-90%). Therefore, definitive treatment is elective sigmoid colectomy, ideally during the same hospitalization once the patient is optimized and the bowel is prepped, in an acceptable surgical candidate. Discharge without resection invites near-certain recurrence (A wrong). Chronic enemas do not prevent re-torsion of a redundant sigmoid (C wrong). Emergency colectomy is unnecessary now that decompression succeeded and the bowel is viable; elective resection has lower morbidity than emergent surgery (D wrong). Surgical candidacy must be weighed against his frailty."
+     "explanation": "Endoscopic detorsion is temporizing—recurrence rates after decompression alone are very high (commonly cited around 50-90%). Therefore, definitive treatment is elective sigmoid colectomy, ideally during the same hospitalization once the patient is optimized and the bowel is prepped, in an acceptable surgical candidate. Discharge without resection invites near-certain recurrence. Chronic enemas do not prevent re-torsion of a redundant sigmoid. Emergency colectomy is unnecessary now that decompression succeeded and the bowel is viable; elective resection has lower morbidity than emergent surgery. Surgical candidacy must be weighed against his frailty."
     }
    ],
    "diagnosis": "Sigmoid volvulus (elderly, institutionalized, chronically constipated patient) reduced by endoscopic detorsion",
@@ -2218,7 +2218,7 @@
       "Acute pancreatitis"
      ],
      "answer": 1,
-     "explanation": "Cecal volvulus, unlike sigmoid volvulus, characteristically occurs in younger and middle-aged adults (often 30-60, more common in women) and is associated with a congenitally mobile cecum (incomplete right colon fixation), pregnancy/postpartum state, and prior abdominal surgery. The acute colicky pain, vomiting, and distension fit a proximal colonic/cecal volvulus. Sigmoid volvulus typically affects elderly, debilitated, constipated patients (A less likely). Diverticulitis causes localized LLQ pain and fever, not acute obstruction with this picture (C wrong). Pancreatitis presents with epigastric pain radiating to the back and elevated lipase, not a mechanical obstruction pattern (D wrong)."
+     "explanation": "Cecal volvulus, unlike sigmoid volvulus, characteristically occurs in younger and middle-aged adults (often 30-60, more common in women) and is associated with a congenitally mobile cecum (incomplete right colon fixation), pregnancy/postpartum state, and prior abdominal surgery. The acute colicky pain, vomiting, and distension fit a proximal colonic/cecal volvulus. Sigmoid volvulus typically affects elderly, debilitated, constipated patients (less likely). Diverticulitis causes localized LLQ pain and fever, not acute obstruction with this picture. Pancreatitis presents with epigastric pain radiating to the back and elevated lipase, not a mechanical obstruction pattern."
     },
     {
      "type": "result",
@@ -2236,7 +2236,7 @@
       "An LUQ-pointing loop indicates gastric volvulus"
      ],
      "answer": 1,
-     "explanation": "The direction of the coffee-bean apex helps localize the volvulus: in cecal volvulus, the abnormally mobile cecum rotates and is displaced into the left upper quadrant, so the dilated loop's convexity/apex points toward the LUQ. In sigmoid volvulus the loop arises from the pelvis and points toward the RUQ—the reverse. Thus is wrong because sigmoid volvulus points to the RUQ, not LUQ. The orientation is diagnostically meaningful, not random (C wrong). Gastric volvulus presents with the Borchardt triad and a distended stomach, not this colonic coffee-bean pattern (D wrong)."
+     "explanation": "The direction of the coffee-bean apex helps localize the volvulus: in cecal volvulus, the abnormally mobile cecum rotates and is displaced into the left upper quadrant, so the dilated loop's convexity/apex points toward the LUQ. In sigmoid volvulus the loop arises from the pelvis and points toward the RUQ—the reverse. Thus is wrong because sigmoid volvulus points to the RUQ, not LUQ. The orientation is diagnostically meaningful, not random. Gastric volvulus presents with the Borchardt triad and a distended stomach, not this colonic coffee-bean pattern."
     },
     {
      "type": "question",
@@ -2249,7 +2249,7 @@
       "Barium enema reduction followed by discharge"
      ],
      "answer": 1,
-     "explanation": "Unlike sigmoid volvulus (where colonoscopic detorsion is first-line), endoscopic reduction of cecal volvulus is frequently unsuccessful and not durable, so surgery is the definitive treatment. The standard operation is a right hemicolectomy (resecting the mobile cecum/right colon), with ileocolic anastomosis if the bowel is viable and the patient stable; cecopexy or cecostomy are alternatives in selected/high-risk patients. Endoscopic detorsion as definitive therapy applies to sigmoid, not cecal, volvulus (A wrong). Observation/laxatives ignore the closed-loop obstruction and ischemia risk (C wrong). Barium enema reduction is unreliable and risky and is not definitive (D wrong)."
+     "explanation": "Unlike sigmoid volvulus (where colonoscopic detorsion is first-line), endoscopic reduction of cecal volvulus is frequently unsuccessful and not durable, so surgery is the definitive treatment. The standard operation is a right hemicolectomy (resecting the mobile cecum/right colon), with ileocolic anastomosis if the bowel is viable and the patient stable; cecopexy or cecostomy are alternatives in selected/high-risk patients. Endoscopic detorsion as definitive therapy applies to sigmoid, not cecal, volvulus. Observation/laxatives ignore the closed-loop obstruction and ischemia risk. Barium enema reduction is unreliable and risky and is not definitive."
     },
     {
      "type": "question",
@@ -2262,7 +2262,7 @@
       "Sigmoid colectomy"
      ],
      "answer": 1,
-     "explanation": "Even when the cecum is viable, detorsion alone has an unacceptably high recurrence rate, so right hemicolectomy is the definitive procedure; in a stable patient with viable, non-perforated bowel a primary ileocolic anastomosis is appropriate. Detorsion alone leaves the mobile cecum to re-twist (A wrong). A loop ileostomy without resection neither removes the abnormally mobile segment nor reliably prevents recurrence (C wrong). Sigmoid colectomy is the wrong operation—this is a right-sided (cecal) problem (D wrong). If the bowel were necrotic or the patient unstable, resection with an end ileostomy/stoma would be chosen instead of primary anastomosis."
+     "explanation": "Even when the cecum is viable, detorsion alone has an unacceptably high recurrence rate, so right hemicolectomy is the definitive procedure; in a stable patient with viable, non-perforated bowel a primary ileocolic anastomosis is appropriate. Detorsion alone leaves the mobile cecum to re-twist. A loop ileostomy without resection neither removes the abnormally mobile segment nor reliably prevents recurrence. Sigmoid colectomy is the wrong operation—this is a right-sided (cecal) problem. If the bowel were necrotic or the patient unstable, resection with an end ileostomy/stoma would be chosen instead of primary anastomosis."
     }
    ],
    "diagnosis": "Cecal volvulus (mobile cecum) in a younger postpartum woman, treated with right hemicolectomy",
@@ -2301,7 +2301,7 @@
       "Renal colic"
      ],
      "answer": 1,
-     "explanation": "Localized LLQ pain, low-grade fever, mild bowel habit change, and a prior similar self-limited episode in a middle-aged patient with a low-fiber diet are classic for acute diverticulitis, which most often involves the sigmoid colon (LLQ). Appendicitis causes right lower quadrant pain (the appendix is on the right), making it unlikely here (A wrong). An IBD flare is possible but less likely without a prior IBD diagnosis, chronic diarrhea, or bleeding (C wrong). Renal colic causes severe colicky flank pain radiating to the groin with hematuria, not localized LLQ tenderness with fever (D wrong)."
+     "explanation": "Localized LLQ pain, low-grade fever, mild bowel habit change, and a prior similar self-limited episode in a middle-aged patient with a low-fiber diet are classic for acute diverticulitis, which most often involves the sigmoid colon (LLQ). Appendicitis causes right lower quadrant pain (the appendix is on the right), making it unlikely here. An IBD flare is possible but less likely without a prior IBD diagnosis, chronic diarrhea, or bleeding. Renal colic causes severe colicky flank pain radiating to the groin with hematuria, not localized LLQ tenderness with fever."
     },
     {
      "type": "result",
@@ -2319,7 +2319,7 @@
       "Immediate colonoscopy during the acute episode"
      ],
      "answer": 1,
-     "explanation": "Immunocompetent patients with mild, uncomplicated diverticulitis who are well-appearing and tolerating oral intake can be managed as outpatients with hydration, diet modification, analgesia, and close follow-up; modern guidelines support selective rather than routine antibiotics in well-selected uncomplicated cases. Emergency colectomy is reserved for complicated or refractory disease, not a first uncomplicated episode (A wrong). Corticosteroids are not a treatment for diverticulitis and can mask perforation (C wrong). Colonoscopy is contraindicated during acute diverticulitis because of perforation risk; it is performed later (D wrong)."
+     "explanation": "Immunocompetent patients with mild, uncomplicated diverticulitis who are well-appearing and tolerating oral intake can be managed as outpatients with hydration, diet modification, analgesia, and close follow-up; modern guidelines support selective rather than routine antibiotics in well-selected uncomplicated cases. Emergency colectomy is reserved for complicated or refractory disease, not a first uncomplicated episode. Corticosteroids are not a treatment for diverticulitis and can mask perforation. Colonoscopy is contraindicated during acute diverticulitis because of perforation risk; it is performed later."
     },
     {
      "type": "question",
@@ -2332,7 +2332,7 @@
       "Immediate colonoscopy now while still symptomatic"
      ],
      "answer": 1,
-     "explanation": "After an episode of acute diverticulitis (especially a first episode, complicated disease, or no recent colonoscopy), an interval colonoscopy is recommended roughly 6-8 weeks after the acute episode resolves to exclude an underlying colorectal cancer that can mimic or coexist with diverticulitis and to confirm the diagnosis. Saying colonoscopy is never needed misses occult malignancy (A wrong). Monthly CT scans deliver unnecessary radiation without benefit (C wrong). Colonoscopy during the acute inflammatory phase risks perforation and is deferred until the colon has healed (D wrong)."
+     "explanation": "After an episode of acute diverticulitis (especially a first episode, complicated disease, or no recent colonoscopy), an interval colonoscopy is recommended roughly 6-8 weeks after the acute episode resolves to exclude an underlying colorectal cancer that can mimic or coexist with diverticulitis and to confirm the diagnosis. Saying colonoscopy is never needed misses occult malignancy. Monthly CT scans deliver unnecessary radiation without benefit. Colonoscopy during the acute inflammatory phase risks perforation and is deferred until the colon has healed."
     },
     {
      "type": "question",
@@ -2345,7 +2345,7 @@
       "Undergo elective sigmoid colectomy after this single uncomplicated episode"
      ],
      "answer": 1,
-     "explanation": "Lifestyle measures—a high-fiber diet, weight management, regular physical activity, and limiting red meat—are associated with reduced diverticulitis risk; the long-held advice to avoid nuts, seeds, and popcorn has been debunked and is no longer recommended. Indefinite prophylactic antibiotics are not indicated and promote resistance (C wrong). Elective colectomy is not recommended after a single uncomplicated episode and is individualized for recurrent or complicated disease (D wrong). Strict lifelong avoidance of nuts/seeds is an outdated myth (A wrong)."
+     "explanation": "Lifestyle measures—a high-fiber diet, weight management, regular physical activity, and limiting red meat—are associated with reduced diverticulitis risk; the long-held advice to avoid nuts, seeds, and popcorn has been debunked and is no longer recommended. Indefinite prophylactic antibiotics are not indicated and promote resistance. Elective colectomy is not recommended after a single uncomplicated episode and is individualized for recurrent or complicated disease. Strict lifelong avoidance of nuts/seeds is an outdated myth."
     }
    ],
    "diagnosis": "Acute uncomplicated sigmoid diverticulitis (managed as an outpatient)",
@@ -2384,7 +2384,7 @@
       "Start corticosteroids for presumed inflammatory bowel disease"
      ],
      "answer": 1,
-     "explanation": "Clinical deterioration—worsening pain, persistent spiking fevers, and a new palpable mass despite appropriate IV antibiotics—signals a complication of diverticulitis (most commonly an abscess). The correct step is repeat cross-sectional imaging (CT abdomen/pelvis) to identify and characterize the complication and guide intervention. Simply continuing the same antibiotics ignores treatment failure (A wrong). Discharging a febrile, deteriorating patient is unsafe (C wrong). Steroids are not indicated and would worsen an infectious/perforative process (D wrong). A new tender mass strongly suggests an abscess that may need drainage."
+     "explanation": "Clinical deterioration—worsening pain, persistent spiking fevers, and a new palpable mass despite appropriate IV antibiotics—signals a complication of diverticulitis (most commonly an abscess). The correct step is repeat cross-sectional imaging (CT abdomen/pelvis) to identify and characterize the complication and guide intervention. Simply continuing the same antibiotics ignores treatment failure. Discharging a febrile, deteriorating patient is unsafe. Steroids are not indicated and would worsen an infectious/perforative process. A new tender mass strongly suggests an abscess that may need drainage."
     },
     {
      "type": "result",
@@ -2402,7 +2402,7 @@
       "Immediate colonoscopy to drain the abscess endoscopically"
      ],
      "answer": 1,
-     "explanation": "A diverticular abscess that is large (generally >3-4 cm) and accessible in a stable patient is best treated with CT- or ultrasound-guided percutaneous drainage combined with IV antibiotics; this controls sepsis and often avoids emergency surgery. Emergency Hartmann resection is reserved for diffuse peritonitis (Hinchey III/IV) or failure of drainage, not stable contained abscess (A wrong). Antibiotics alone may suffice for small abscesses but a 5.5 cm collection warrants drainage (C wrong, and the absolutist 'never drain' is false). Colonoscopy does not drain a pericolic abscess and risks perforation during acute disease (D wrong)."
+     "explanation": "A diverticular abscess that is large (generally >3-4 cm) and accessible in a stable patient is best treated with CT- or ultrasound-guided percutaneous drainage combined with IV antibiotics; this controls sepsis and often avoids emergency surgery. Emergency Hartmann resection is reserved for diffuse peritonitis (Hinchey III/IV) or failure of drainage, not stable contained abscess. Antibiotics alone may suffice for small abscesses but a 5.5 cm collection warrants drainage (the absolutist 'never drain' is false). Colonoscopy does not drain a pericolic abscess and risks perforation during acute disease."
     },
     {
      "type": "result",
@@ -2420,7 +2420,7 @@
       "Repeat percutaneous drainage every month indefinitely"
      ],
      "answer": 1,
-     "explanation": "After a complicated diverticulitis episode managed with percutaneous drainage (Hinchey II), elective interval sigmoid colectomy is commonly recommended once the patient recovers (typically several weeks later), because complicated disease carries a higher risk of recurrence and further complications—though the decision is individualized. An interval colonoscopy should first exclude an underlying malignancy. Lifelong antibiotics without addressing the diseased segment is inadequate (A wrong). Emergency colectomy is unnecessary after full recovery and carries higher morbidity than elective resection (C wrong). Indefinite repeat drainage is not a definitive strategy (D wrong)."
+     "explanation": "After a complicated diverticulitis episode managed with percutaneous drainage (Hinchey II), elective interval sigmoid colectomy is commonly recommended once the patient recovers (typically several weeks later), because complicated disease carries a higher risk of recurrence and further complications—though the decision is individualized. An interval colonoscopy should first exclude an underlying malignancy. Lifelong antibiotics without addressing the diseased segment is inadequate. Emergency colectomy is unnecessary after full recovery and carries higher morbidity than elective resection. Indefinite repeat drainage is not a definitive strategy."
     }
    ],
    "diagnosis": "Perforated sigmoid diverticulitis with a pelvic abscess (Hinchey II) treated by percutaneous drainage with planned interval resection",
@@ -2455,11 +2455,11 @@
      "options": [
       "Hinchey I (pericolic abscess)",
       "Hinchey II (pelvic abscess)",
-      "Hinchey IV (free perforation with feculent/generalized purulent peritonitis)",
+      "Hinchey IV (free perforation with generalized feculent peritonitis)",
       "Uncomplicated diverticulitis"
      ],
      "answer": 2,
-     "explanation": "Free intraperitoneal air, generalized board-like peritonitis, and septic shock from a perforated diverticulum spilling stool into the peritoneum represent Hinchey IV (free perforation with feculent peritonitis). Hinchey I is a small confined pericolic abscess/phlegmon without generalized peritonitis (A wrong). Hinchey II is a distant/pelvic abscess, also contained, without diffuse contamination and shock (B wrong). This is clearly complicated, not uncomplicated, diverticulitis (D wrong). The combination of pneumoperitoneum, diffuse peritonitis, and hemodynamic collapse defines the most severe Hinchey stage and mandates emergent operation."
+     "explanation": "Free intraperitoneal air, generalized board-like peritonitis, and septic shock from a perforated diverticulum spilling stool into the peritoneum represent Hinchey IV (free perforation with feculent peritonitis). Hinchey I is a small confined pericolic abscess/phlegmon without generalized peritonitis. Hinchey II is a distant/pelvic abscess, also contained, without diffuse contamination and shock. Hinchey III is generalized purulent peritonitis without stool spillage. This is clearly complicated, not uncomplicated, diverticulitis. The combination of pneumoperitoneum, diffuse peritonitis, and hemodynamic collapse defines the most severe Hinchey stage and mandates emergent operation."
     },
     {
      "type": "result",
@@ -2477,7 +2477,7 @@
       "Diverting loop colostomy alone without resecting the perforated segment"
      ],
      "answer": 1,
-     "explanation": "For Hinchey IV feculent peritonitis in a hemodynamically unstable, septic patient, the Hartmann procedure—resection of the diseased sigmoid with an end colostomy and oversewing/stapling of the rectal stump (no anastomosis)—is the safest choice because it removes the source and avoids a high-risk anastomosis in a contaminated, poorly perfused field. Primary anastomosis without diversion in an unstable, contaminated, vasopressor-dependent patient risks catastrophic leak (A wrong). Simply oversewing a perforation in friable diseased colon with gross feculent soilage leaves the source and fails (C wrong). Diversion alone without resecting the perforated segment leaves an ongoing septic focus (D wrong)."
+     "explanation": "For Hinchey IV feculent peritonitis in a hemodynamically unstable, septic patient, the Hartmann procedure—resection of the diseased sigmoid with an end colostomy and oversewing/stapling of the rectal stump (no anastomosis)—is the safest choice because it removes the source and avoids a high-risk anastomosis in a contaminated, poorly perfused field. Primary anastomosis without diversion in an unstable, contaminated, vasopressor-dependent patient risks catastrophic leak. Simply oversewing a perforation in friable diseased colon with gross feculent soilage leaves the source and fails. Diversion alone without resecting the perforated segment leaves an ongoing septic focus."
     },
     {
      "type": "question",
@@ -2490,7 +2490,7 @@
       "He has no diverticular disease, so resection is unnecessary"
      ],
      "answer": 1,
-     "explanation": "Anastomotic healing requires adequate perfusion, a relatively clean field, and a physiologically stable patient. This patient is in septic shock on vasopressors with gross feculent peritonitis and the lethal triad (acidosis, hypothermia, coagulopathy)—conditions in which an anastomosis is likely to leak, so a Hartmann (resection + end colostomy, no anastomosis) is safer. He is neither young/healthy nor minimally contaminated (A wrong). Primary anastomosis (± proximal diversion) is reasonable in selected STABLE patients, so Hartmann is not universally mandatory (C wrong). He clearly has perforated diverticular disease requiring resection (D wrong)."
+     "explanation": "Anastomotic healing requires adequate perfusion, a relatively clean field, and a physiologically stable patient. This patient is in septic shock on vasopressors with gross feculent peritonitis and the lethal triad (acidosis, hypothermia, coagulopathy)—conditions in which an anastomosis is likely to leak, so a Hartmann (resection + end colostomy, no anastomosis) is safer. He is neither young/healthy nor minimally contaminated. Primary anastomosis (± proximal diversion) is reasonable in selected STABLE patients, so Hartmann is not universally mandatory. He clearly has perforated diverticular disease requiring resection."
     },
     {
      "type": "question",
@@ -2503,7 +2503,7 @@
       "No antibiotics are needed after surgery"
      ],
      "answer": 1,
-     "explanation": "After a Hartmann procedure for feculent peritonitis, the patient needs ICU-level resuscitation, ongoing source control, and continued broad-spectrum antibiotics. The end colostomy is typically temporary: reversal (reconnecting the colon to the rectal stump) can be considered electively—often several months later—once the patient has fully recovered and is fit for another operation, though a substantial minority are never reversed. The stoma is not invariably permanent (A wrong). Immediate next-day reversal in a septic, unstable patient is dangerous and premature (C wrong). Postoperative antibiotics are essential for ongoing intra-abdominal sepsis (D wrong)."
+     "explanation": "After a Hartmann procedure for feculent peritonitis, the patient needs ICU-level resuscitation, ongoing source control, and continued broad-spectrum antibiotics. The end colostomy is typically temporary: reversal (reconnecting the colon to the rectal stump) can be considered electively—often several months later—once the patient has fully recovered and is fit for another operation, though a substantial minority are never reversed. The stoma is not invariably permanent. Immediate next-day reversal in a septic, unstable patient is dangerous and premature. Postoperative antibiotics are essential for ongoing intra-abdominal sepsis."
     }
    ],
    "diagnosis": "Perforated sigmoid diverticulitis with feculent peritonitis and septic shock (Hinchey IV), treated by Hartmann procedure",
@@ -2542,7 +2542,7 @@
       "Dietary iron deficiency alone fully explains it and needs only supplements"
      ],
      "answer": 1,
-     "explanation": "Iron-deficiency anemia in a postmenopausal woman (or any adult man) is a red flag for occult GI blood loss and must prompt evaluation for a GI source—particularly right-sided colon cancer, which often bleeds occultly and presents with anemia and fatigue rather than obstruction or visible bleeding. Menstrual loss is impossible in a postmenopausal woman (A wrong). IDA is never a 'normal' part of aging and always warrants a source search (C wrong). Attributing it to diet and giving only iron, without excluding a bleeding lesion, risks missing a curable cancer (D wrong)."
+     "explanation": "Iron-deficiency anemia in a postmenopausal woman (or any adult man) is a red flag for occult GI blood loss and must prompt evaluation for a GI source—particularly right-sided colon cancer, which often bleeds occultly and presents with anemia and fatigue rather than obstruction or visible bleeding. Menstrual loss is impossible in a postmenopausal woman. IDA is never a 'normal' part of aging and always warrants a source search. Attributing it to diet and giving only iron, without excluding a bleeding lesion, risks missing a curable cancer."
     },
     {
      "type": "result",
@@ -2560,7 +2560,7 @@
       "Empiric iron supplementation and recheck in 6 months with no imaging"
      ],
      "answer": 1,
-     "explanation": "Colonoscopy is the test of choice to evaluate iron-deficiency anemia with occult GI bleeding, as it can directly visualize and biopsy a right-sided colon cancer and remove polyps; it should be the first study (often with EGD if colonoscopy is unrevealing). Capsule endoscopy is reserved for obscure bleeding after both colonoscopy and EGD are negative (A wrong). Abdominal ultrasound is insensitive for colonic mucosal lesions (C wrong). Empirically treating with iron while deferring evaluation for 6 months delays the diagnosis of a potentially curable malignancy and is unacceptable in this high-risk patient (D wrong)."
+     "explanation": "Colonoscopy is the test of choice to evaluate iron-deficiency anemia with occult GI bleeding, as it can directly visualize and biopsy a right-sided colon cancer and remove polyps; it should be the first study (often with EGD if colonoscopy is unrevealing). Capsule endoscopy is reserved for obscure bleeding after both colonoscopy and EGD are negative. Abdominal ultrasound is insensitive for colonic mucosal lesions. Empirically treating with iron while deferring evaluation for 6 months delays the diagnosis of a potentially curable malignancy and is unacceptable in this high-risk patient."
     },
     {
      "type": "result",
@@ -2578,7 +2578,7 @@
       "Local endoscopic resection of the mass only"
      ],
      "answer": 1,
-     "explanation": "A right-sided (cecal/ascending) colon cancer is treated with a right hemicolectomy, removing the right colon along with its regional lymph nodes (for staging and oncologic clearance) and reconstructing with an ileocolic anastomosis. A left hemicolectomy is for left-sided tumors (A wrong). APR—removing the rectum and anus with a permanent colostomy—is for low rectal cancers, not the right colon (C wrong). Local endoscopic resection cannot achieve an oncologic resection with adequate margins and lymph node clearance for an invasive cancer and is inappropriate (D wrong). Adjuvant chemotherapy is added based on final pathologic stage (e.g., node-positive disease)."
+     "explanation": "A right-sided (cecal/ascending) colon cancer is treated with a right hemicolectomy, removing the right colon along with its regional lymph nodes (for staging and oncologic clearance) and reconstructing with an ileocolic anastomosis. A left hemicolectomy is for left-sided tumors. APR—removing the rectum and anus with a permanent colostomy—is for low rectal cancers, not the right colon. Local endoscopic resection cannot achieve an oncologic resection with adequate margins and lymph node clearance for an invasive cancer and is inappropriate. Adjuvant chemotherapy is added based on final pathologic stage (e.g., node-positive disease)."
     }
    ],
    "diagnosis": "Right (ascending) colon adenocarcinoma presenting as iron-deficiency anemia from chronic occult bleeding",
@@ -2646,12 +2646,12 @@
      "options": [
       "Immediate abdominoperineal resection followed by chemotherapy",
       "Chemotherapy alone with no surgery",
-      "Neoadjuvant chemoradiation, then total mesorectal excision, then adjuvant chemotherapy",
+      "Total neoadjuvant therapy (radiation and chemotherapy before surgery), then total mesorectal excision",
       "Radiation alone followed by observation",
       "Local transanal excision of the mass only"
      ],
      "answer": 2,
-     "explanation": "For locally advanced (T3-4 or node-positive) rectal cancer, neoadjuvant therapy followed by total mesorectal excision (TME) and adjuvant chemotherapy is standard; modern practice increasingly uses total neoadjuvant therapy. Neoadjuvant chemoradiation downstages the tumor, improves resectability, and reduces local recurrence. Upfront APR skips downstaging and risks positive margins. Chemotherapy alone or radiation alone does not cure locally advanced disease. Local transanal excision is reserved for early, low-risk T1 tumors and would be inadequate for a T3N1 lesion."
+     "explanation": "For locally advanced (T3-4 or node-positive) rectal cancer, total neoadjuvant therapy is offered first, especially for low tumors or higher-risk disease: radiation and systemic chemotherapy are both given before total mesorectal excision (TME). The older sequence of chemoradiation, TME, and then adjuvant chemotherapy is still used in selected patients, and some patients with a complete clinical response can be watched closely instead of having surgery. Neoadjuvant treatment downstages the tumor, improves resectability, and reduces local recurrence. Upfront APR skips downstaging and risks positive margins. Chemotherapy alone or radiation alone does not cure locally advanced disease. Local transanal excision is reserved for early, low-risk T1 tumors and would be inadequate for a T3N1 lesion."
     },
     {
      "type": "question",
@@ -2668,11 +2668,11 @@
      "explanation": "TME involves sharp dissection along the mesorectal fascial plane to remove the rectum together with its surrounding mesorectum, which contains the lymphovascular and nodal drainage. Complete excision of this envelope with a clear circumferential resection margin dramatically lowers local recurrence rates. It does not shorten operative time and is technically demanding. It does not replace neoadjuvant therapy, does not guarantee sphincter preservation since very low tumors may still require APR, and does not eliminate the need for ongoing surveillance, which continues with CEA, imaging, and colonoscopy."
     }
    ],
-   "diagnosis": "Locally advanced low rectal adenocarcinoma (T3N1) managed with neoadjuvant chemoradiation and total mesorectal excision",
+   "diagnosis": "Locally advanced low rectal adenocarcinoma (T3N1) managed with total neoadjuvant therapy and total mesorectal excision",
    "pearls": [
     "Any palpable rectal mass on DRE requires colonoscopy with biopsy, not empiric hemorrhoid treatment.",
     "Pelvic MRI is the gold standard for local T/N staging and assessing the circumferential resection margin in rectal cancer.",
-    "Locally advanced rectal cancer (T3-4 or node-positive) is treated with neoadjuvant chemoradiation, total mesorectal excision, and adjuvant chemotherapy.",
+    "Locally advanced rectal cancer (T3-4 or node-positive) is treated with total neoadjuvant therapy (radiation and chemotherapy) followed by total mesorectal excision.",
     "Iron-deficiency anemia in an older adult should prompt evaluation for a colorectal malignancy."
    ],
    "id": "gs-031"
@@ -6704,15 +6704,15 @@
     {
      "type": "question",
      "label": "MANAGEMENT",
-     "question": "For this locally advanced cT3 N1 distal esophageal adenocarcinoma, what is the preferred treatment approach?",
+     "question": "For this locally advanced cT3 N1 distal esophageal adenocarcinoma, what is the preferred treatment approach in a fit patient?",
      "options": [
       "Upfront esophagectomy alone",
       "Definitive chemoradiation with no surgery in all cases",
-      "Neoadjuvant chemoradiation followed by esophagectomy (trimodality therapy)",
+      "Perioperative FLOT chemotherapy before and after esophagectomy",
       "Endoscopic mucosal resection"
      ],
      "answer": 2,
-     "explanation": "Locally advanced resectable esophageal adenocarcinoma is best treated with trimodality therapy: neoadjuvant chemoradiation (per the CROSS regimen, carboplatin/paclitaxel with radiation) followed by esophagectomy, which improves R0 resection rates and survival over surgery alone. Upfront esophagectomy alone (wrong) yields inferior outcomes for T3/node-positive disease. Definitive chemoradiation without surgery in all cases (wrong) is reserved for cervical tumors or patients who are unfit or decline surgery, not the default for a resectable distal adenocarcinoma. Endoscopic mucosal resection (wrong) is only appropriate for early, mucosa-confined (T1a) lesions, not a T3 node-positive tumor. Neoadjuvant chemoradiation then surgery is the standard multimodal strategy here."
+     "explanation": "Locally advanced resectable esophageal adenocarcinoma is best treated in fit patients with perioperative FLOT chemotherapy (fluorouracil, leucovorin, oxaliplatin, docetaxel) before and after esophagectomy. In the ESOPEC trial median survival was 66 months with FLOT versus 37 months with preoperative chemoradiation, and durvalumab is now added to FLOT where it is available. Preoperative chemoradiation (the CROSS regimen) followed by surgery remains the option for patients who cannot have FLOT. Upfront esophagectomy alone (wrong) yields inferior outcomes for T3/node-positive disease. Definitive chemoradiation without surgery in all cases (wrong) is reserved for cervical tumors or patients who are unfit or decline surgery, not the default for a resectable distal adenocarcinoma. Endoscopic mucosal resection (wrong) is only appropriate for early, mucosa-confined (T1a) lesions, not a T3 node-positive tumor. Perioperative chemotherapy with surgery is the preferred strategy here."
     },
     {
      "type": "question",
@@ -6732,7 +6732,7 @@
    "pearls": [
     "Esophageal adenocarcinoma arises in the distal esophagus from Barrett metaplasia driven by chronic GERD, obesity, and smoking; it is now the most common type in Western countries.",
     "Progressive solid-food dysphagia with weight loss is an alarm symptom mandating EGD with biopsy; EUS and PET-CT complete staging.",
-    "Locally advanced resectable disease is treated with trimodality therapy: neoadjuvant chemoradiation (CROSS regimen) followed by esophagectomy.",
+    "Locally advanced resectable esophageal adenocarcinoma is treated with perioperative FLOT and esophagectomy in fit patients; chemoradiation (CROSS regimen) then surgery is for those who cannot have FLOT.",
     "Anastomotic leak (POD 5-10, fever, tachycardia, turbid drainage) is the most dangerous early post-esophagectomy complication."
    ],
    "id": "gs-076"

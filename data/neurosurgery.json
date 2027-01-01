@@ -156,7 +156,7 @@
       "Middle meningeal artery embolization"
      ],
      "answer": 3,
-     "explanation": "Chronic subdural membranes are fed by fragile neovessels arising from the middle meningeal artery; endovascular MMA embolization devascularizes these membranes and lowers recurrence, used adjunctively or for poor surgical candidates. Carotid endarterectomy treats carotid stenosis for ischemic stroke prevention and is irrelevant here. Ventriculoperitoneal shunting treats hydrocephalus, not a subdural membrane. Decompressive craniectomy is a large operation for refractory raised ICP or massive acute hemorrhage, not a routine measure to prevent chronic subdural recurrence. Standard care remains surgical drainage, with MMA embolization as the emerging adjunct."
+     "explanation": "Chronic subdural membranes are fed by fragile neovessels arising from the middle meningeal artery; endovascular MMA embolization devascularizes these membranes and lowers recurrence, used adjunctively or for poor surgical candidates. Carotid endarterectomy treats carotid stenosis for ischemic stroke prevention and is irrelevant here. Ventriculoperitoneal shunting treats hydrocephalus, not a subdural membrane. Decompressive craniectomy is a large operation for refractory raised ICP or massive acute hemorrhage, not a routine measure to prevent chronic subdural recurrence. Standard care remains surgical drainage, with MMA embolization as an adjunct supported by 2024 randomized trials: in EMBOLISE, recurrence needing reoperation fell from 11.3% to 4.1%."
     }
    ],
    "diagnosis": "Acute-on-chronic subdural hematoma in an anticoagulated patient",
@@ -164,7 +164,7 @@
     "Suspect chronic subdural in elderly or anticoagulated patients with fluctuating confusion and gait decline — the trauma is often trivial or forgotten.",
     "Subdural hematomas are crescentic and cross suture lines; CT density reflects age (hyperdense acute, hypodense chronic, mixed acute-on-chronic).",
     "Reverse warfarin promptly with vitamin K plus 4-factor PCC; PCC works faster than fresh frozen plasma.",
-    "Middle meningeal artery embolization is an emerging adjunct to reduce chronic subdural recurrence."
+    "Middle meningeal artery embolization is an adjunct that reduced chronic subdural recurrence in 2024 randomized trials."
    ],
    "id": "ns-002"
   },
@@ -1074,7 +1074,7 @@
       "He should receive immediate whole-brain radiation regardless of resection"
      ],
      "answer": 1,
-     "explanation": "IDH mutation is a favorable prognostic marker in diffuse gliomas, associated with markedly longer survival than IDH-wildtype tumors. However, even after maximal safe resection low-grade gliomas are not cured; they can recur and transform to higher grade, so patients require long-term serial MRI surveillance and risk-adapted adjuvant therapy (for example, radiation with PCV or temozolomide) determined by age, extent of resection, and other risk features. Stating that IDH-mutant disease is worse is backwards. Abandoning imaging ignores the real recurrence risk. Reflexive whole-brain radiation is not standard and adds cognitive toxicity without indication. Favorable biology still demands vigilant follow-up."
+     "explanation": "IDH mutation is a favorable prognostic marker in diffuse gliomas, associated with markedly longer survival than IDH-wildtype tumors. However, even after maximal safe resection low-grade gliomas are not cured; they can recur and transform to higher grade, so patients require long-term serial MRI surveillance and risk-adapted adjuvant therapy (for example, radiation with PCV or temozolomide) determined by age, extent of resection, and other risk features. Stating that IDH-mutant disease is worse is backwards. Abandoning imaging ignores the real recurrence risk. Reflexive whole-brain radiation is not standard and adds cognitive toxicity without indication. Favorable biology still demands vigilant follow-up. Vorasidenib, an IDH1/2 inhibitor, has been FDA-approved since August 2024 for grade 2 IDH-mutant astrocytoma or oligodendroglioma after surgery (age 12 and older) and can delay radiation and chemotherapy."
     }
    ],
    "diagnosis": "Diffuse low-grade (IDH-mutant) glioma of the left insula presenting with a first seizure.",
@@ -1082,7 +1082,7 @@
     "A first unprovoked seizure plus a structural lesion requires MRI with and without contrast, not reassurance.",
     "Non-enhancing, T2/FLAIR-bright, low-perfusion lesions in young adults are typically IDH-mutant low-grade gliomas, a favorable marker.",
     "Early maximal safe resection delays malignant transformation and improves survival versus watchful waiting.",
-    "Extent of resection is the strongest modifiable prognostic factor in low-grade glioma."
+    "Extent of resection is the strongest modifiable prognostic factor in low-grade glioma; vorasidenib is an option after surgery for grade 2 IDH-mutant tumors."
    ],
    "id": "ns-013"
   },
@@ -3474,11 +3474,11 @@
      "options": [
       "Permissive hypotension with systolic BP 80-90 mmHg",
       "MAP < 65 mmHg to limit cord edema",
-      "MAP 85-90 mmHg for the first 5-7 days",
+      "MAP at least 75-80 mmHg, and not above 90-95 mmHg, for 3-7 days",
       "Systolic BP > 180 mmHg to maximize perfusion"
      ],
      "answer": 2,
-     "explanation": "Guidelines recommend maintaining MAP at 85-90 mmHg for the first 5-7 days after acute spinal cord injury to optimize cord perfusion and limit secondary ischemic injury, achieved with fluids first and then vasopressors. Permissive hypotension is appropriate for uncontrolled hemorrhage but harmful to an injured cord that needs perfusion. A MAP below 65 mmHg risks cord ischemia and is below even general resuscitation targets. Driving systolic pressure above 180 mmHg offers no added benefit and increases cardiovascular complications; the goal is a defined MAP range, not extreme hypertension, balanced against the patient's overall trauma status."
+     "explanation": "The 2024 guideline suggests keeping MAP at 75-80 mmHg or higher, and not above 90-95 mmHg, for the first 3-7 days after acute spinal cord injury to support cord perfusion and limit secondary ischemic injury (a weak recommendation that widened the older target of 85-90 mmHg for 5-7 days), achieved with fluids first and then vasopressors. Permissive hypotension is appropriate for uncontrolled hemorrhage but harmful to an injured cord that needs perfusion. A MAP below 65 mmHg risks cord ischemia and is below even general resuscitation targets. Driving systolic pressure above 180 mmHg offers no added benefit and increases cardiovascular complications; the goal is a defined MAP range, not extreme hypertension, balanced against the patient's overall trauma status."
     },
     {
      "type": "question",
@@ -3498,7 +3498,7 @@
    "pearls": [
     "Neurogenic shock = hypotension + bradycardia + warm, well-perfused skin from loss of sympathetic tone in high cord injuries; hemorrhagic shock causes tachycardia and cool skin.",
     "Always exclude hemorrhage before attributing trauma hypotension to neurogenic shock.",
-    "Target MAP 85-90 mmHg for 5-7 days to perfuse the injured cord.",
+    "Keep MAP at least 75-80 mmHg (not above 90-95) for 3-7 days to perfuse the injured cord; the older target was 85-90 mmHg for 5-7 days.",
     "Choose a vasopressor with chronotropy (norepinephrine or dopamine); avoid pure alpha-agonists that worsen bradycardia."
    ],
    "id": "ns-042"
@@ -4583,7 +4583,7 @@
       "Immediate ventriculoperitoneal shunt"
      ],
      "answer": 1,
-     "explanation": "DIPG is not surgically resectable because it diffusely infiltrates the pons, which houses cranial nerve nuclei and cardiorespiratory centers; any attempt at resection would be devastating. The only intervention that reliably, if temporarily, improves symptoms is focal radiotherapy, which is palliative rather than curative. Maximal surgical resection is contraindicated for the reasons above. Curative chemoradiation overstates reality, as no regimen cures DIPG. An immediate VP shunt is unnecessary because DIPG usually does not cause early hydrocephalus, since the fourth ventricle is effaced only late. Radiotherapy buys time and symptom relief while the family is counseled."
+     "explanation": "DIPG is not surgically resectable because it diffusely infiltrates the pons, which houses cranial nerve nuclei and cardiorespiratory centers; any attempt at resection would be devastating. The only intervention that reliably, if temporarily, improves symptoms is focal radiotherapy, which is palliative rather than curative. Maximal surgical resection is contraindicated for the reasons above. Curative chemoradiation overstates reality, as no regimen cures DIPG. An immediate VP shunt is unnecessary because DIPG usually does not cause early hydrocephalus, since the fourth ventricle is effaced only late. Radiotherapy buys time and symptom relief while the family is counseled. If an H3 K27M-mutant tumor progresses after earlier therapy, dordaviprone is an option from age 1 year (FDA accelerated approval, August 2025); it is not curative."
     },
     {
      "type": "question",
@@ -5011,7 +5011,7 @@
       "Start empiric antituberculous therapy"
      ],
      "answer": 1,
-     "explanation": "The standard approach to presumed CNS toxoplasmosis in AIDS is empiric therapy with pyrimethamine, sulfadiazine, and leucovorin, with reassessment of clinical and radiographic response in about two weeks; the majority improve, confirming the diagnosis without biopsy. Immediate stereotactic biopsy is reserved for nonresponders or atypical cases because empiric treatment is effective and biopsy is invasive. Whole-brain radiation is a treatment for lymphoma, not first-line here. Empiric antituberculous therapy is not indicated without evidence of tuberculosis. Treating empirically and observing the response is both diagnostic and therapeutic in this classic scenario."
+     "explanation": "The standard approach to presumed CNS toxoplasmosis in AIDS is empiric therapy with pyrimethamine, sulfadiazine, and leucovorin, with reassessment of clinical and radiographic response in about two weeks; the majority improve, confirming the diagnosis without biopsy. Immediate stereotactic biopsy is reserved for nonresponders or atypical cases because empiric treatment is effective and biopsy is invasive. Whole-brain radiation is a treatment for lymphoma, not first-line here. Empiric antituberculous therapy is not indicated without evidence of tuberculosis. Treating empirically and observing the response is both diagnostic and therapeutic in this classic scenario. Trimethoprim-sulfamethoxazole is also a recommended regimen, used when pyrimethamine is unavailable or delayed."
     },
     {
      "type": "question",

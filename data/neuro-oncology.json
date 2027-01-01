@@ -1875,7 +1875,7 @@
     "A focal seizure with an epigastric/olfactory aura in an adult should prompt brain imaging to exclude a structural lesion.",
     "A cortically based, calcified frontal lobe mass in a young-to-middle-aged adult is classic for oligodendroglioma.",
     "Oligodendroglioma requires BOTH IDH mutation and 1p/19q codeletion—this molecular pair defines the tumor and predicts strong chemoradiation sensitivity.",
-    "Maximal safe resection improves seizure control and survival and supplies tissue for essential molecular classification."
+    "Maximal safe resection improves seizure control and survival and supplies tissue for essential molecular classification. Vorasidenib is an option after surgery for grade 2 IDH-mutant tumors."
    ],
    "id": "no-021"
   },
@@ -1940,7 +1940,7 @@
       "Chemotherapy alone with temozolomide, avoiding surgery entirely"
      ],
      "answer": 1,
-     "explanation": "Modern evidence favors early maximal safe resection in low-grade glioma: greater extent of resection is associated with longer progression-free and overall survival and delays malignant transformation, while also providing definitive tissue. Pure indefinite observation and a fixed 10-year delay are outdated 'wait-and-watch' strategies now reserved at most for small, asymptomatic, surgically inaccessible lesions with close surveillance. Whole-brain radiotherapy is excessively toxic and not first-line for a focal low-grade glioma. Temozolomide alone without surgery forgoes the survival benefit of resection and is not the standard initial approach for an accessible tumor."
+     "explanation": "Modern evidence favors early maximal safe resection in low-grade glioma: greater extent of resection is associated with longer progression-free and overall survival and delays malignant transformation, while also providing definitive tissue. Pure indefinite observation and a fixed 10-year delay are outdated 'wait-and-watch' strategies now reserved at most for small, asymptomatic, surgically inaccessible lesions with close surveillance. Whole-brain radiotherapy is excessively toxic and not first-line for a focal low-grade glioma. Temozolomide alone without surgery forgoes the survival benefit of resection and is not the standard initial approach for an accessible tumor. Vorasidenib, an IDH1/2 inhibitor, has been FDA-approved since August 2024 for grade 2 IDH-mutant astrocytoma or oligodendroglioma after surgery (age 12 and older) and can delay radiation and chemotherapy."
     },
     {
      "type": "question",
@@ -2380,7 +2380,7 @@
       "Observation off all therapy"
      ],
      "answer": 1,
-     "explanation": "Standard practice in AIDS with positive Toxoplasma serology and compatible multiple ring-enhancing lesions is empiric anti-toxoplasmosis therapy (pyrimethamine, sulfadiazine, leucovorin) with clinical and radiographic reassessment at about two weeks; clear improvement supports toxoplasmosis, whereas failure to respond prompts biopsy to evaluate for lymphoma. Immediate biopsy is reserved for atypical cases, negative serology, single lesions with lymphoma features, or treatment failure. Empiric high-dose methotrexate or whole-brain radiation without confirming lymphoma is inappropriate. Observation off therapy risks rapid deterioration from untreated toxoplasmosis. Restarting ART is also essential."
+     "explanation": "Standard practice in AIDS with positive Toxoplasma serology and compatible multiple ring-enhancing lesions is empiric anti-toxoplasmosis therapy (pyrimethamine, sulfadiazine, leucovorin) with clinical and radiographic reassessment at about two weeks; clear improvement supports toxoplasmosis, whereas failure to respond prompts biopsy to evaluate for lymphoma. Immediate biopsy is reserved for atypical cases, negative serology, single lesions with lymphoma features, or treatment failure. Empiric high-dose methotrexate or whole-brain radiation without confirming lymphoma is inappropriate. Observation off therapy risks rapid deterioration from untreated toxoplasmosis. Restarting ART is also essential. Trimethoprim-sulfamethoxazole is also a recommended regimen, used when pyrimethamine is unavailable or delayed."
     },
     {
      "type": "result",
@@ -2627,7 +2627,7 @@
       "Visual evoked potentials alone"
      ],
      "answer": 1,
-     "explanation": "MRI of the brain with dedicated pituitary/sellar imaging and contrast is the best test to evaluate a chiasmal compressive lesion, defining a sellar mass such as a pituitary macroadenoma and its relationship to the chiasm and cavernous sinuses. Orbital CT targets the orbits and poorly characterizes the sella and parasellar soft tissue. Carotid duplex (B/C) evaluates extracranial carotid stenosis, irrelevant here. Lumbar puncture does not localize or characterize a compressive sellar mass and could be hazardous with a mass. Visual evoked potentials assess conduction but do not reveal the structural cause; formal perimetry plus MRI are the priorities."
+     "explanation": "MRI of the brain with dedicated pituitary/sellar imaging and contrast is the best test to evaluate a chiasmal compressive lesion, defining a sellar mass such as a pituitary macroadenoma and its relationship to the chiasm and cavernous sinuses. Orbital CT targets the orbits and poorly characterizes the sella and parasellar soft tissue. Carotid duplex evaluates extracranial carotid stenosis, irrelevant here. Lumbar puncture does not localize or characterize a compressive sellar mass and could be hazardous with a mass. Visual evoked potentials assess conduction but do not reveal the structural cause; formal perimetry plus MRI are the priorities."
     },
     {
      "type": "result",
@@ -2646,7 +2646,7 @@
       "This confirms Cushing disease"
      ],
      "answer": 1,
-     "explanation": "A large sellar mass with only a mildly elevated prolactin indicates the 'stalk effect': the tumor disrupts the pituitary stalk, reducing dopaminergic inhibition and modestly raising prolactin—consistent with a non-functioning macroadenoma rather than a true prolactinoma (which usually produces markedly higher prolactin, often >200 ng/mL with a macroadenoma). Thus a dopamine agonist as definitive therapy is not appropriate here. The prolactin is mildly elevated, not normal, and a tumor is clearly present. It does not indicate a GH-secreting tumor (D; IGF-1 normal, no acromegaly) or Cushing disease. The low free T4 and low-normal cortisol also suggest hypopituitarism from compression."
+     "explanation": "A large sellar mass with only a mildly elevated prolactin indicates the 'stalk effect': the tumor disrupts the pituitary stalk, reducing dopaminergic inhibition and modestly raising prolactin—consistent with a non-functioning macroadenoma rather than a true prolactinoma (which usually produces markedly higher prolactin, often >200 ng/mL with a macroadenoma). Thus a dopamine agonist as definitive therapy is not appropriate here. The prolactin is mildly elevated, not normal, and a tumor is clearly present. It does not indicate a GH-secreting tumor (IGF-1 normal, no acromegaly) or Cushing disease. The low free T4 and low-normal cortisol also suggest hypopituitarism from compression."
     },
     {
      "type": "question",
@@ -3413,7 +3413,7 @@
       "Start a tyrosine kinase inhibitor for the brain lesions"
      ],
      "answer": 0,
-     "explanation": "Small, asymptomatic CNS hemangioblastomas in VHL are managed with serial imaging surveillance, intervening (microsurgical resection or stereotactic radiosurgery) only when lesions enlarge, become symptomatic, or develop associated cysts, because patients harbor multiple lesions over a lifetime and prophylactic removal of all of them carries unacceptable cumulative morbidity. Resecting everything immediately is excessive and harmful. Whole-CNS radiation is inappropriate for benign, multifocal lesions. Systemic TKIs such as belzutifan (an HIF-2alpha inhibitor) are emerging for VHL-associated tumors, but a TKI is not standard for small asymptomatic brain hemangioblastomas. Surveillance with selective treatment is the standard.",
+     "explanation": "Small, asymptomatic CNS hemangioblastomas in VHL are managed with serial imaging surveillance, intervening (microsurgical resection or stereotactic radiosurgery) only when lesions enlarge, become symptomatic, or develop associated cysts, because patients harbor multiple lesions over a lifetime and prophylactic removal of all of them carries unacceptable cumulative morbidity. Resecting everything immediately is excessive and harmful. Whole-CNS radiation is inappropriate for benign, multifocal lesions. Tyrosine kinase inhibitors are not standard for small asymptomatic brain hemangioblastomas. Belzutifan, an HIF-2alpha inhibitor rather than a tyrosine kinase inhibitor, has been FDA-approved since 2021 for VHL-associated CNS hemangioblastomas that need treatment but not immediate surgery. Surveillance with selective treatment is the standard.",
      "feedback": ""
     }
    ],
@@ -4016,7 +4016,7 @@
       "Observation with serial imaging"
      ],
      "answer": 1,
-     "explanation": "Because DIPG diffusely infiltrates the pons and encases vital structures, it is unresectable; focal radiation therapy is the standard treatment and provides temporary symptom relief and disease control but is not curative. Gross total resection is impossible without devastating brainstem injury and is not attempted. No chemotherapy regimen has demonstrated cure or durable benefit, though clinical trials are encouraged. Observation is inappropriate for a rapidly progressive grade 4 tumor with neurologic decline. Median survival remains under one year despite radiation, so early integration of palliative care and honest prognostic counseling with the family is essential."
+     "explanation": "Because DIPG diffusely infiltrates the pons and encases vital structures, it is unresectable; focal radiation therapy is the standard treatment and provides temporary symptom relief and disease control but is not curative. Gross total resection is impossible without devastating brainstem injury and is not attempted. No chemotherapy regimen has demonstrated cure or durable benefit, though clinical trials are encouraged. Observation is inappropriate for a rapidly progressive grade 4 tumor with neurologic decline. Median survival remains under one year despite radiation, so early integration of palliative care and honest prognostic counseling with the family is essential. If an H3 K27M-mutant tumor progresses after earlier therapy, dordaviprone is an option from age 1 year (FDA accelerated approval, August 2025); it is not curative."
     },
     {
      "type": "question",
@@ -4036,7 +4036,7 @@
    "pearls": [
     "Multiple cranial neuropathies with long-tract signs and ataxia localize to the pons.",
     "A diffusely infiltrative pontine mass engulfing the basilar artery in a child is classic DIPG (diffuse midline glioma, H3 K27M-mutant, WHO grade 4).",
-    "DIPG is unresectable; focal radiation is palliative standard of care with median survival under one year.",
+    "DIPG is unresectable; focal radiation is palliative standard of care with median survival under one year. Dordaviprone is an option for H3 K27M-mutant tumors that progress.",
     "Contrast this with pilocytic astrocytoma — well-circumscribed, cystic, enhancing, and curable by resection."
    ],
    "id": "no-045"
@@ -6120,7 +6120,7 @@
       "Phenobarbital long-term"
      ],
      "answer": 1,
-     "explanation": "Levetiracetam is preferred in brain tumor patients because it is a non-enzyme-inducing antiseizure medication, avoiding interactions with chemotherapy, corticosteroids, and other drugs, and is well tolerated. Enzyme-inducing agents, carbamazepine, phenytoin, and phenobarbital, induce hepatic cytochrome P450, accelerating metabolism of many chemotherapeutic and supportive medications and reducing their efficacy, which is undesirable when systemic therapy is planned. Phenytoin additionally has erratic kinetics and a rash risk (notably with cranial radiation). Phenobarbital is sedating and strongly inducing. Choosing a non-inducing agent like levetiracetam (or lacosamide/valproate considerations aside) minimizes drug-drug interactions during the patient's oncologic treatment, which is the angle this case emphasizes."
+     "explanation": "Levetiracetam is preferred in brain tumor patients because it is a non-enzyme-inducing antiseizure medication, avoiding interactions with chemotherapy, corticosteroids, and other drugs, and is well tolerated. Enzyme-inducing agents, carbamazepine, phenytoin, and phenobarbital, induce hepatic cytochrome P450, accelerating metabolism of many chemotherapeutic and supportive medications and reducing their efficacy, which is undesirable when systemic therapy is planned. Phenytoin additionally has erratic kinetics and a rash risk (notably with cranial radiation). Phenobarbital is sedating and strongly inducing. Choosing a non-inducing agent like levetiracetam (or lacosamide/valproate considerations aside) minimizes drug-drug interactions during the patient's oncologic treatment."
     }
    ],
    "diagnosis": "Tumor-associated epilepsy from a low-grade glioma (presenting as status epilepticus)",
