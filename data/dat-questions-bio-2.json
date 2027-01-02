@@ -3,10 +3,10 @@
   "version": 1,
   "section": "bio",
   "layer": 2,
-  "authoredOn": "2026-09-16",
+  "authoredOn": "2027-01-02",
   "author": "coding agent (Claude), original text",
   "reviewStatus": "Local authored-content check only; independent subject review pending.",
-  "sourceCheckedOn": "2026-09-16",
+  "sourceCheckedOn": "2027-01-02",
   "contentNote": "Original Cortex discrete items written to first-year depth. The ADA DAT outline is the alignment target only; no ADA, prep-company or forum material is reproduced.",
   "sources": [
     {
@@ -15,5 +15,2732 @@
     }
   ],
   "lexicalExceptions": [],
-  "items": []
+  "items": [
+    {
+      "id": "bio-1-x1",
+      "section": "bio",
+      "category": "BIO-1",
+      "topic": "Cell metabolism (including photosynthesis, enzymology)",
+      "skill": "skill-1",
+      "difficulty": "easy",
+      "format": "standard",
+      "stem": "Where in a eukaryotic cell does glycolysis take place?",
+      "options": [
+        "Inner mitochondrial membrane",
+        "Mitochondrial matrix",
+        "Nucleus",
+        "Smooth endoplasmic reticulum",
+        "Cytosol"
+      ],
+      "answer": 4,
+      "explanation": "The ten enzymes of glycolysis are dissolved in the cytosol, which is why cells without mitochondria can still run it. The matrix is the usual trap, because the later stages happen there.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This holds the electron transport chain, not the enzymes of glycolysis."
+        },
+        {
+          "i": 1,
+          "why": "The citric acid cycle runs here, after glycolysis has finished."
+        },
+        {
+          "i": 2,
+          "why": "The nucleus stores DNA and does not break down glucose.",
+          "weakest": true
+        },
+        {
+          "i": 3,
+          "why": "This membrane system makes lipids."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · The Light-Dependent Reactions of Photosynthesis",
+          "url": "https://openstax.org/books/biology-2e/pages/8-2-the-light-dependent-reactions-of-photosynthesis"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-1-x2",
+      "section": "bio",
+      "category": "BIO-1",
+      "topic": "Cell metabolism (including photosynthesis, enzymology)",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "A muscle cell runs short of oxygen. Why does it turn pyruvate into lactate?",
+      "options": [
+        "To release carbon dioxide",
+        "To feed the citric acid cycle",
+        "To regenerate NAD⁺ for glycolysis",
+        "To make extra ATP from lactate",
+        "To store the leftover glucose as glycogen"
+      ],
+      "answer": 2,
+      "explanation": "Glycolysis needs NAD⁺ and turns it into NADH. Without oxygen the electron transport chain cannot recycle NADH, so reducing pyruvate to lactate restores the NAD⁺ and lets glycolysis go on.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "Lactate keeps all three carbons, so no carbon dioxide is released."
+        },
+        {
+          "i": 1,
+          "why": "The cycle slows down without oxygen and does not take in lactate."
+        },
+        {
+          "i": 3,
+          "why": "Making lactate gives no ATP by itself."
+        },
+        {
+          "i": 4,
+          "why": "Glycogen is made from glucose, not by this step.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · The Light-Dependent Reactions of Photosynthesis",
+          "url": "https://openstax.org/books/biology-2e/pages/8-2-the-light-dependent-reactions-of-photosynthesis"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-1-x3",
+      "section": "bio",
+      "category": "BIO-1",
+      "topic": "Cell metabolism (including photosynthesis, enzymology)",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "A noncompetitive inhibitor is added to an enzyme. How do Vmax and Km change?",
+      "options": [
+        "Vmax and Km both fall",
+        "Vmax rises, Km falls",
+        "Neither one changes",
+        "Vmax falls, Km is unchanged",
+        "Vmax is unchanged, Km rises"
+      ],
+      "answer": 3,
+      "explanation": "A pure noncompetitive inhibitor lowers the number of working enzymes, so the top speed falls. It does not affect how the remaining enzymes bind substrate, so Km stays the same.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This is the pattern of an uncompetitive inhibitor."
+        },
+        {
+          "i": 1,
+          "why": "An inhibitor does not raise the top speed."
+        },
+        {
+          "i": 2,
+          "why": "Then the compound would not be an inhibitor.",
+          "weakest": true
+        },
+        {
+          "i": 4,
+          "why": "This is the pattern of a competitive inhibitor."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · The Light-Dependent Reactions of Photosynthesis",
+          "url": "https://openstax.org/books/biology-2e/pages/8-2-the-light-dependent-reactions-of-photosynthesis"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-1-x4",
+      "section": "bio",
+      "category": "BIO-1",
+      "topic": "Cell metabolism (including photosynthesis, enzymology)",
+      "skill": "skill-1",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Which product of the light reactions is used in the Calvin cycle to reduce fixed carbon?",
+      "options": [
+        "Water",
+        "NADPH",
+        "Glucose",
+        "Oxygen",
+        "NAD⁺"
+      ],
+      "answer": 1,
+      "explanation": "The Calvin cycle needs ATP for energy and NADPH for electrons. Both are made by the light reactions in the thylakoid and then used in the stroma.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "Water is a starting material of the light reactions.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "Glucose is made from what the Calvin cycle produces."
+        },
+        {
+          "i": 3,
+          "why": "Oxygen is released from split water and is not used in the Calvin cycle."
+        },
+        {
+          "i": 4,
+          "why": "This is an electron acceptor used mainly in respiration."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · The Light-Dependent Reactions of Photosynthesis",
+          "url": "https://openstax.org/books/biology-2e/pages/8-2-the-light-dependent-reactions-of-photosynthesis"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-1-x6",
+      "section": "bio",
+      "category": "BIO-1",
+      "topic": "Cellular processes (including membrane transport, signal transduction)",
+      "skill": "skill-1",
+      "difficulty": "easy",
+      "format": "standard",
+      "stem": "Which kind of transport moves sodium out of a cell and potassium into it, against both gradients?",
+      "options": [
+        "Simple diffusion",
+        "Osmosis",
+        "Primary active transport",
+        "Facilitated diffusion",
+        "Phagocytosis"
+      ],
+      "answer": 2,
+      "explanation": "The sodium-potassium pump uses ATP directly to move three sodium ions out and two potassium ions in. Moving anything up its gradient takes energy.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "Diffusion only moves substances down their gradients."
+        },
+        {
+          "i": 1,
+          "why": "Osmosis is the movement of water."
+        },
+        {
+          "i": 3,
+          "why": "This uses proteins but still goes down a gradient."
+        },
+        {
+          "i": 4,
+          "why": "This takes in large particles by folding the membrane around them.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Passive Transport",
+          "url": "https://openstax.org/books/biology-2e/pages/5-2-passive-transport"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-1-x7",
+      "section": "bio",
+      "category": "BIO-1",
+      "topic": "Cellular processes (including membrane transport, signal transduction)",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "In gut cells, glucose enters together with sodium, which flows down its gradient. What is this called?",
+      "options": [
+        "Endocytosis",
+        "Simple diffusion",
+        "Primary active transport",
+        "Facilitated diffusion",
+        "Secondary active transport"
+      ],
+      "answer": 4,
+      "explanation": "The sodium gradient, built earlier by the sodium-potassium pump, supplies the energy. Glucose is carried up its gradient by a protein that lets sodium flow down.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "No vesicle forms."
+        },
+        {
+          "i": 1,
+          "why": "Glucose is too polar to cross the lipid layer alone.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "The protein does not use ATP directly."
+        },
+        {
+          "i": 3,
+          "why": "Glucose here moves up its gradient."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Passive Transport",
+          "url": "https://openstax.org/books/biology-2e/pages/5-2-passive-transport"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-1-x9",
+      "section": "bio",
+      "category": "BIO-1",
+      "topic": "Cellular processes (including membrane transport, signal transduction)",
+      "skill": "skill-3",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "A cell signal acts only on the cell that released it. Which term describes this?",
+      "options": [
+        "Exocrine",
+        "Paracrine",
+        "Synaptic",
+        "Autocrine",
+        "Endocrine"
+      ],
+      "answer": 3,
+      "explanation": "In autocrine signaling the cell has receptors for its own signal. Paracrine is the closest wrong choice, because it also acts over a short distance, but on other cells.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "Exocrine glands release products through ducts.",
+          "weakest": true
+        },
+        {
+          "i": 1,
+          "why": "Paracrine signals act on neighboring cells."
+        },
+        {
+          "i": 2,
+          "why": "Synaptic signals pass from a neuron to its target."
+        },
+        {
+          "i": 4,
+          "why": "Endocrine signals travel in the blood to distant cells."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Passive Transport",
+          "url": "https://openstax.org/books/biology-2e/pages/5-2-passive-transport"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-1-x13",
+      "section": "bio",
+      "category": "BIO-1",
+      "topic": "Mitosis/meiosis",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "In which stage does crossing over happen?",
+      "options": [
+        "Prophase I",
+        "Prophase of mitosis",
+        "Metaphase I",
+        "Anaphase II",
+        "Prophase II"
+      ],
+      "answer": 0,
+      "explanation": "Homologous chromosomes pair closely in prophase I and trade matching pieces. This gives chromatids with new combinations of alleles.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "Homologous chromosomes do not normally pair in mitosis.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "Paired chromosomes line up here after crossing over is finished."
+        },
+        {
+          "i": 3,
+          "why": "Sister chromatids separate here."
+        },
+        {
+          "i": 4,
+          "why": "Homologous chromosomes are already in separate cells by then."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · The Cell Cycle",
+          "url": "https://openstax.org/books/biology-2e/pages/10-2-the-cell-cycle"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-1-x14",
+      "section": "bio",
+      "category": "BIO-1",
+      "topic": "Mitosis/meiosis",
+      "skill": "skill-3",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "A drug stops microtubules from forming. At which stage do dividing cells pile up?",
+      "options": [
+        "G1",
+        "Cytokinesis",
+        "Telophase",
+        "Interphase, S phase",
+        "Metaphase"
+      ],
+      "answer": 4,
+      "explanation": "Without spindle fibers, chromosomes are not attached correctly. The spindle checkpoint keeps the cell from entering anaphase, so cells collect at or just before metaphase.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "Cells in G1 have not started to divide.",
+          "weakest": true
+        },
+        {
+          "i": 1,
+          "why": "This comes after the chromosomes separate."
+        },
+        {
+          "i": 2,
+          "why": "Cells cannot reach telophase if the chromosomes were never pulled apart."
+        },
+        {
+          "i": 3,
+          "why": "DNA copying does not need the spindle."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · The Cell Cycle",
+          "url": "https://openstax.org/books/biology-2e/pages/10-2-the-cell-cycle"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-1-x15",
+      "section": "bio",
+      "category": "BIO-1",
+      "topic": "Cell structure and function",
+      "skill": "skill-1",
+      "difficulty": "easy",
+      "format": "standard",
+      "stem": "Which structure modifies proteins from the rough endoplasmic reticulum and sorts them for delivery?",
+      "options": [
+        "Smooth endoplasmic reticulum",
+        "Golgi apparatus",
+        "Peroxisome",
+        "Nucleolus",
+        "Centriole"
+      ],
+      "answer": 1,
+      "explanation": "Proteins arrive at the Golgi in vesicles, are changed by adding or trimming sugars, and are then sent to the surface, to lysosomes or out of the cell.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This makes lipids and breaks down toxins."
+        },
+        {
+          "i": 2,
+          "why": "This breaks down fatty acids and hydrogen peroxide."
+        },
+        {
+          "i": 3,
+          "why": "This makes ribosome parts."
+        },
+        {
+          "i": 4,
+          "why": "This helps organize microtubules.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · The Endomembrane System and Proteins",
+          "url": "https://openstax.org/books/biology-2e/pages/4-4-the-endomembrane-system-and-proteins"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-1-x17",
+      "section": "bio",
+      "category": "BIO-1",
+      "topic": "Cell structure and function",
+      "skill": "skill-1",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Which junction lets ions and small molecules pass directly between neighboring animal cells?",
+      "options": [
+        "Desmosome",
+        "Plasmodesma",
+        "Gap junction",
+        "Tight junction",
+        "Basal lamina"
+      ],
+      "answer": 2,
+      "explanation": "Gap junctions are channels made of connexin proteins. In the heart they let an electrical signal spread quickly from cell to cell.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This holds cells together like a rivet."
+        },
+        {
+          "i": 1,
+          "why": "This does the same job, but in plant cells."
+        },
+        {
+          "i": 3,
+          "why": "This seals the space between cells so nothing leaks through."
+        },
+        {
+          "i": 4,
+          "why": "This is a layer under cells, not a junction.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · The Endomembrane System and Proteins",
+          "url": "https://openstax.org/books/biology-2e/pages/4-4-the-endomembrane-system-and-proteins"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-1-x20",
+      "section": "bio",
+      "category": "BIO-1",
+      "topic": "Biomolecules",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "A membrane stays fluid at low temperature. Which change in its fatty acids would explain this?",
+      "options": [
+        "Fewer bends",
+        "More double bonds",
+        "More saturated chains",
+        "Loss of phosphate heads",
+        "Longer chains"
+      ],
+      "answer": 1,
+      "explanation": "Cis double bonds put bends in the tails, so they cannot pack closely. Many cold-water fish have more unsaturated fatty acids for this reason.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "Bends keep chains apart, so fewer bends make it stiffer."
+        },
+        {
+          "i": 2,
+          "why": "Straight chains pack tightly and make it stiffer."
+        },
+        {
+          "i": 3,
+          "why": "The heads face water and do not set how the tails pack.",
+          "weakest": true
+        },
+        {
+          "i": 4,
+          "why": "Longer chains attract each other more and make the membrane stiffer."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Carbohydrates",
+          "url": "https://openstax.org/books/biology-2e/pages/3-2-carbohydrates"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-1-x21",
+      "section": "bio",
+      "category": "BIO-1",
+      "topic": "Integrated relationships",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "A poison blocks ATP synthase in an animal cell. Which process would be slowed first because of a lack of ATP?",
+      "options": [
+        "Diffusion of oxygen into the cell",
+        "Facilitated diffusion of glucose",
+        "The sodium-potassium pump",
+        "Osmosis across the membrane",
+        "Binding of a hormone to its receptor"
+      ],
+      "answer": 2,
+      "explanation": "The pump uses a large share of a resting animal cell’s ATP. The other processes run down a gradient or depend on binding, so they do not need ATP directly.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "Diffusion needs no ATP."
+        },
+        {
+          "i": 1,
+          "why": "The carrier works without ATP."
+        },
+        {
+          "i": 3,
+          "why": "Water moves down its own gradient."
+        },
+        {
+          "i": 4,
+          "why": "Binding needs no ATP.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Oxidative Phosphorylation",
+          "url": "https://openstax.org/books/biology-2e/pages/7-4-oxidative-phosphorylation"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-2-x1",
+      "section": "bio",
+      "category": "BIO-2",
+      "topic": "Viruses",
+      "skill": "skill-1",
+      "difficulty": "easy",
+      "format": "standard",
+      "stem": "What is the protein shell around the genetic material of a virus called?",
+      "options": [
+        "Cell wall",
+        "Capsule",
+        "Envelope",
+        "Capsid",
+        "Nucleus"
+      ],
+      "answer": 3,
+      "explanation": "All viruses have a capsid around DNA or RNA. Some also have an envelope taken from the host membrane, which is the usual source of confusion.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "Viruses are not cells and have no wall."
+        },
+        {
+          "i": 1,
+          "why": "A capsule is a sugary coat around some bacteria."
+        },
+        {
+          "i": 2,
+          "why": "This is a lipid membrane that only some viruses have outside the shell."
+        },
+        {
+          "i": 4,
+          "why": "Viruses have no nucleus.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Virus Infections and Hosts",
+          "url": "https://openstax.org/books/biology-2e/pages/21-2-virus-infections-and-hosts"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-2-x2",
+      "section": "bio",
+      "category": "BIO-2",
+      "topic": "Viruses",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Why do antibiotics that block bacterial cell wall synthesis have no effect on influenza?",
+      "options": [
+        "Viruses have no cell wall",
+        "The drug cannot enter the blood",
+        "The virus breaks down the drug",
+        "The virus copies itself too slowly",
+        "The virus lives only in the gut"
+      ],
+      "answer": 0,
+      "explanation": "Influenza is RNA and protein inside an envelope, and it uses the host cell’s machinery. It offers no target to a drug that attacks a bacterial wall.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "Many of these drugs reach the blood.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "The virus has no enzyme for this, and the drug has nothing to act on."
+        },
+        {
+          "i": 3,
+          "why": "It copies itself quickly."
+        },
+        {
+          "i": 4,
+          "why": "Influenza infects the airways."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Virus Infections and Hosts",
+          "url": "https://openstax.org/books/biology-2e/pages/21-2-virus-infections-and-hosts"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-2-x3",
+      "section": "bio",
+      "category": "BIO-2",
+      "topic": "Archaebacteria",
+      "skill": "skill-1",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "An organism lives in a hot spring at pH 2, has no nucleus, and has no peptidoglycan. What is it most likely to be?",
+      "options": [
+        "A cyanobacterium",
+        "A protist",
+        "A yeast",
+        "A virus",
+        "An archaeon"
+      ],
+      "answer": 4,
+      "explanation": "Having no nucleus leaves bacteria and archaea, and having no peptidoglycan points to archaea. Many archaea live in extreme heat, acid or salt.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "Cyanobacteria have peptidoglycan."
+        },
+        {
+          "i": 1,
+          "why": "Protists have a nucleus."
+        },
+        {
+          "i": 2,
+          "why": "Yeasts have a nucleus."
+        },
+        {
+          "i": 3,
+          "why": "Viruses are not cells.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Structure of Prokaryotes: Bacteria and Archaea",
+          "url": "https://openstax.org/books/biology-2e/pages/22-2-structure-of-prokaryotes-bacteria-and-archaea"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-2-x4",
+      "section": "bio",
+      "category": "BIO-2",
+      "topic": "Archaebacteria",
+      "skill": "skill-1",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Which trait do archaea share with eukaryotes but not with bacteria?",
+      "options": [
+        "Peptidoglycan walls",
+        "Linear chromosomes inside an envelope",
+        "Histone-like proteins bound to DNA",
+        "A nucleus",
+        "Mitochondria"
+      ],
+      "answer": 2,
+      "explanation": "Many archaea wrap DNA around histones, and their way of reading genes also resembles that of eukaryotes. This is one reason they are seen as the closer relatives.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "These are found in bacteria only."
+        },
+        {
+          "i": 1,
+          "why": "Archaea usually have a circular chromosome and no envelope around it.",
+          "weakest": true
+        },
+        {
+          "i": 3,
+          "why": "Archaea have no nucleus."
+        },
+        {
+          "i": 4,
+          "why": "Archaea have no organelles enclosed by membranes."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Structure of Prokaryotes: Bacteria and Archaea",
+          "url": "https://openstax.org/books/biology-2e/pages/22-2-structure-of-prokaryotes-bacteria-and-archaea"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-2-x6",
+      "section": "bio",
+      "category": "BIO-2",
+      "topic": "Eubacteria",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Two bacterial cells join through a pilus, and a plasmid passes from one to the other. What is this called?",
+      "options": [
+        "Transduction",
+        "Conjugation",
+        "Binary fission",
+        "Budding",
+        "Transformation"
+      ],
+      "answer": 1,
+      "explanation": "Direct contact through a pilus is the sign of conjugation. It is a common way for antibiotic resistance to spread between bacteria.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This is the transfer of DNA by a virus."
+        },
+        {
+          "i": 2,
+          "why": "This is how bacteria divide."
+        },
+        {
+          "i": 3,
+          "why": "This is a way some cells divide and moves no plasmid between cells.",
+          "weakest": true
+        },
+        {
+          "i": 4,
+          "why": "This is the uptake of loose DNA from the surroundings."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Structure of Prokaryotes: Bacteria and Archaea",
+          "url": "https://openstax.org/books/biology-2e/pages/22-2-structure-of-prokaryotes-bacteria-and-archaea"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-2-x7",
+      "section": "bio",
+      "category": "BIO-2",
+      "topic": "Eubacteria",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "After Gram staining, a bacterium appears pink. Which structure does it have that purple-staining bacteria lack?",
+      "options": [
+        "Teichoic acids",
+        "A nucleus",
+        "Ribosomes",
+        "An outer membrane",
+        "A thick peptidoglycan layer"
+      ],
+      "answer": 3,
+      "explanation": "Pink means Gram-negative: a thin wall with an outer membrane that contains lipopolysaccharide. The alcohol wash removes the purple dye, and the pink counterstain shows.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "These are found in the walls of Gram-positive cells."
+        },
+        {
+          "i": 1,
+          "why": "No bacterium has one."
+        },
+        {
+          "i": 2,
+          "why": "All bacteria have ribosomes.",
+          "weakest": true
+        },
+        {
+          "i": 4,
+          "why": "This is what holds the purple dye."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Structure of Prokaryotes: Bacteria and Archaea",
+          "url": "https://openstax.org/books/biology-2e/pages/22-2-structure-of-prokaryotes-bacteria-and-archaea"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-2-x9",
+      "section": "bio",
+      "category": "BIO-2",
+      "topic": "Fungi",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "What relationship do mycorrhizal fungi have with plant roots?",
+      "options": [
+        "The fungus kills the root",
+        "The plant digests the fungus",
+        "Neither partner is affected",
+        "The fungus benefits and the plant is not affected",
+        "Both partners benefit"
+      ],
+      "answer": 4,
+      "explanation": "The fungus spreads through the soil and brings phosphate and water to the root. The plant gives sugars in return, so this is mutualism.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "Some fungi do this, but not mycorrhizae."
+        },
+        {
+          "i": 1,
+          "why": "The plant supplies sugar to it."
+        },
+        {
+          "i": 2,
+          "why": "Both gain from the exchange.",
+          "weakest": true
+        },
+        {
+          "i": 3,
+          "why": "The plant gains water and minerals."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Characteristics of Fungi",
+          "url": "https://openstax.org/books/biology-2e/pages/24-1-characteristics-of-fungi"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-2-x13",
+      "section": "bio",
+      "category": "BIO-2",
+      "topic": "Plantae",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "On a hot, dry day, a plant closes its stomata. What is the main cost to the plant?",
+      "options": [
+        "Less carbon dioxide enters",
+        "Less light reaches the leaf",
+        "Chlorophyll is released",
+        "More water is lost",
+        "Roots take up more salt"
+      ],
+      "answer": 0,
+      "explanation": "Stomata let carbon dioxide in and water out. Closing them saves water but starves the Calvin cycle of carbon dioxide, and photorespiration rises.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "Light passes through the leaf surface, not through the stomata."
+        },
+        {
+          "i": 2,
+          "why": "Chlorophyll stays in the chloroplasts.",
+          "weakest": true
+        },
+        {
+          "i": 3,
+          "why": "Closing them saves water."
+        },
+        {
+          "i": 4,
+          "why": "Uptake slows when water flow slows."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Bryophytes",
+          "url": "https://openstax.org/books/biology-2e/pages/25-3-bryophytes"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-2-x14",
+      "section": "bio",
+      "category": "BIO-2",
+      "topic": "Plantae",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "Seedlings bend toward light from one side. What does the plant hormone auxin do to cause this?",
+      "options": [
+        "It breaks down chlorophyll on the lit side",
+        "It collects on the lit side and speeds up cell division there",
+        "It collects on the lit side and makes cells longer",
+        "It collects on the shaded side and makes cells longer",
+        "It opens stomata on the shaded side"
+      ],
+      "answer": 3,
+      "explanation": "Auxin moves to the shaded side of the shoot, where it loosens cell walls. Cells there grow longer, and the shoot bends toward the light.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This is not what auxin does.",
+          "weakest": true
+        },
+        {
+          "i": 1,
+          "why": "The bend comes from cells getting longer, not from division on that side."
+        },
+        {
+          "i": 2,
+          "why": "This would bend the plant away from light."
+        },
+        {
+          "i": 4,
+          "why": "This does not bend the stem."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Bryophytes",
+          "url": "https://openstax.org/books/biology-2e/pages/25-3-bryophytes"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-2-x16",
+      "section": "bio",
+      "category": "BIO-2",
+      "topic": "Animalia",
+      "skill": "skill-1",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Which animal has radial symmetry and two tissue layers?",
+      "options": [
+        "Snail",
+        "Frog",
+        "Earthworm",
+        "Flatworm",
+        "Jellyfish"
+      ],
+      "answer": 4,
+      "explanation": "Jellyfish are cnidarians, built from ectoderm and endoderm with jelly between them. Nearly all other animals have three layers and bilateral symmetry.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "It has three layers and is a mollusk."
+        },
+        {
+          "i": 1,
+          "why": "It is a vertebrate with three layers.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "It has bilateral symmetry and three layers."
+        },
+        {
+          "i": 3,
+          "why": "It has bilateral symmetry and three layers."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Chordates",
+          "url": "https://openstax.org/books/biology-2e/pages/29-1-chordates"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-2-x17",
+      "section": "bio",
+      "category": "BIO-2",
+      "topic": "Animalia",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Which trait first allowed vertebrates to reproduce away from water?",
+      "options": [
+        "Feathers",
+        "The amniotic egg",
+        "A backbone",
+        "Four limbs",
+        "Lungs"
+      ],
+      "answer": 1,
+      "explanation": "The amniotic egg surrounds the embryo with its own fluid and membranes. Amphibians lack it, and most must lay their eggs in water.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "These appeared much later.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "Fish have backbones and live in water."
+        },
+        {
+          "i": 3,
+          "why": "Amphibians have limbs and still need water to breed."
+        },
+        {
+          "i": 4,
+          "why": "Lungs help with breathing but do not keep an embryo moist."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Chordates",
+          "url": "https://openstax.org/books/biology-2e/pages/29-1-chordates"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-3-x2",
+      "section": "bio",
+      "category": "BIO-3",
+      "topic": "Integumentary",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "A person exercises in the heat. Which skin response helps the body lose heat?",
+      "options": [
+        "Blood vessels in the skin widen",
+        "The epidermis thickens",
+        "Blood vessels in the skin narrow",
+        "Hairs stand up",
+        "Sweat glands shut down"
+      ],
+      "answer": 0,
+      "explanation": "Wider vessels bring warm blood to the surface, and sweat takes heat away as it evaporates. Narrow vessels are the response to cold.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "This takes weeks and does not cool the body.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "This keeps heat in."
+        },
+        {
+          "i": 3,
+          "why": "This is a response to cold."
+        },
+        {
+          "i": 4,
+          "why": "Evaporating sweat is the main way to cool."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Anatomy and Physiology 2e · Layers of the Skin",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-3-x4",
+      "section": "bio",
+      "category": "BIO-3",
+      "topic": "Skeletal",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "A child’s long bones grow longer at which place?",
+      "options": [
+        "The ligaments",
+        "The joint surface",
+        "The growth plate",
+        "The outer surface of the shaft",
+        "The marrow cavity"
+      ],
+      "answer": 2,
+      "explanation": "Cartilage cells in the growth plate divide and are replaced by bone. When the plate closes after puberty, growth in length stops.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "These connect bones and do not form bone.",
+          "weakest": true
+        },
+        {
+          "i": 1,
+          "why": "This is covered with cartilage for smooth movement."
+        },
+        {
+          "i": 3,
+          "why": "Growth here makes the bone thicker, not longer."
+        },
+        {
+          "i": 4,
+          "why": "This holds marrow and fat."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Bone",
+          "url": "https://openstax.org/books/biology-2e/pages/38-2-bone"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-3-x6",
+      "section": "bio",
+      "category": "BIO-3",
+      "topic": "Muscular",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Which feature do cardiac and skeletal muscle share?",
+      "options": [
+        "Many nuclei at the edge of each cell",
+        "Striations",
+        "Control by choice",
+        "Self-generated rhythm",
+        "Intercalated discs"
+      ],
+      "answer": 1,
+      "explanation": "Both have actin and myosin in orderly sarcomeres, which look like stripes. Smooth muscle has the same proteins but no such order.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This is true of skeletal muscle only."
+        },
+        {
+          "i": 2,
+          "why": "Only skeletal muscle is under voluntary control."
+        },
+        {
+          "i": 3,
+          "why": "This is true of the heart only.",
+          "weakest": true
+        },
+        {
+          "i": 4,
+          "why": "These are found only in cardiac muscle."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Muscle Contraction and Locomotion",
+          "url": "https://openstax.org/books/biology-2e/pages/38-4-muscle-contraction-and-locomotion"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-3-x7",
+      "section": "bio",
+      "category": "BIO-3",
+      "topic": "Circulatory",
+      "skill": "skill-1",
+      "difficulty": "easy",
+      "format": "standard",
+      "stem": "Which blood vessels have walls one cell thick, where gases and nutrients are exchanged?",
+      "options": [
+        "Arterioles",
+        "Arteries",
+        "Capillaries",
+        "Veins",
+        "Venules"
+      ],
+      "answer": 2,
+      "explanation": "A single layer of flat cells gives a short distance for diffusion, and the huge number of capillaries makes blood flow slow enough for exchange.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "They control flow with a muscle layer."
+        },
+        {
+          "i": 1,
+          "why": "They have thick, muscular walls."
+        },
+        {
+          "i": 3,
+          "why": "They have thinner walls than arteries, but still several layers."
+        },
+        {
+          "i": 4,
+          "why": "They collect blood after the exchange is done.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Mammalian Heart and Blood Vessels",
+          "url": "https://openstax.org/books/biology-2e/pages/40-3-mammalian-heart-and-blood-vessels"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-3-x9",
+      "section": "bio",
+      "category": "BIO-3",
+      "topic": "Circulatory",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "A person moves to a high mountain for several weeks. How does the body raise the oxygen its blood can carry?",
+      "options": [
+        "The liver breaks down many more old red cells",
+        "Plasma volume doubles",
+        "The spleen stores more iron",
+        "The kidneys release more erythropoietin",
+        "The lungs grow new lobes"
+      ],
+      "answer": 3,
+      "explanation": "Low oxygen makes the kidneys release erythropoietin. This hormone tells bone marrow to make more red blood cells over days to weeks.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This would lower the oxygen carried."
+        },
+        {
+          "i": 1,
+          "why": "More plasma would dilute the red cells.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "Storing iron does not add red cells."
+        },
+        {
+          "i": 4,
+          "why": "Lungs do not do this."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Mammalian Heart and Blood Vessels",
+          "url": "https://openstax.org/books/biology-2e/pages/40-3-mammalian-heart-and-blood-vessels"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-3-x10",
+      "section": "bio",
+      "category": "BIO-3",
+      "topic": "Lymphatic/immune",
+      "skill": "skill-1",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Which cells directly kill body cells infected with a virus?",
+      "options": [
+        "Helper T cells",
+        "Platelets",
+        "Red blood cells",
+        "Plasma cells",
+        "Cytotoxic T cells"
+      ],
+      "answer": 4,
+      "explanation": "Cytotoxic T cells recognize viral pieces shown on MHC class I and make the infected cell destroy itself.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "They direct other immune cells through chemical signals."
+        },
+        {
+          "i": 1,
+          "why": "They help blood to clot.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "They carry oxygen."
+        },
+        {
+          "i": 3,
+          "why": "They release antibodies."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Adaptive Immune Response",
+          "url": "https://openstax.org/books/biology-2e/pages/42-2-adaptive-immune-response"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-3-x11",
+      "section": "bio",
+      "category": "BIO-3",
+      "topic": "Lymphatic/immune",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "A newborn is protected by antibodies that crossed the placenta. What type of immunity is this?",
+      "options": [
+        "Passive and natural",
+        "Active and artificial",
+        "Active and natural",
+        "Innate",
+        "Passive and artificial"
+      ],
+      "answer": 0,
+      "explanation": "Passive means ready-made antibodies were received, and natural means no medical treatment was involved. The protection fades over months because no memory cells form.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "This is what a vaccine gives."
+        },
+        {
+          "i": 2,
+          "why": "The baby did not make the antibodies."
+        },
+        {
+          "i": 3,
+          "why": "Antibodies belong to the adaptive system.",
+          "weakest": true
+        },
+        {
+          "i": 4,
+          "why": "This is what an injection of antibodies gives."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Adaptive Immune Response",
+          "url": "https://openstax.org/books/biology-2e/pages/42-2-adaptive-immune-response"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-3-x13",
+      "section": "bio",
+      "category": "BIO-3",
+      "topic": "Digestive",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Which enzyme begins the digestion of protein, and where?",
+      "options": [
+        "Amylase in the mouth",
+        "Lactase in the colon",
+        "Trypsin in the stomach",
+        "Lipase in the mouth",
+        "Pepsin in the stomach"
+      ],
+      "answer": 4,
+      "explanation": "Stomach acid turns pepsinogen into pepsin, which works best near pH 2. Trypsin from the pancreas continues the job at a higher pH.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "Amylase breaks down starch."
+        },
+        {
+          "i": 1,
+          "why": "Lactase breaks down milk sugar in the small intestine.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "Trypsin works in the small intestine."
+        },
+        {
+          "i": 3,
+          "why": "Lipase breaks down fat."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Digestive Systems",
+          "url": "https://openstax.org/books/biology-2e/pages/34-1-digestive-systems"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-3-x14",
+      "section": "bio",
+      "category": "BIO-3",
+      "topic": "Respiratory",
+      "skill": "skill-1",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "What happens to the diaphragm when a person breathes in at rest?",
+      "options": [
+        "It contracts and moves up",
+        "It relaxes and moves down",
+        "It contracts and moves down",
+        "It relaxes and moves up",
+        "It does not move"
+      ],
+      "answer": 2,
+      "explanation": "The diaphragm flattens and makes the chest larger. Pressure in the lungs falls below the outside pressure, and air flows in.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "Contraction flattens the dome downward."
+        },
+        {
+          "i": 1,
+          "why": "The muscle must contract to move down."
+        },
+        {
+          "i": 3,
+          "why": "This happens when breathing out."
+        },
+        {
+          "i": 4,
+          "why": "It does most of the work of quiet breathing.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Transport of Gases in Human Bodily Fluids",
+          "url": "https://openstax.org/books/biology-2e/pages/39-4-transport-of-gases-in-human-bodily-fluids"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-3-x15",
+      "section": "bio",
+      "category": "BIO-3",
+      "topic": "Respiratory",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "During exercise, blood in working muscle becomes warmer and more acidic. What does this do to hemoglobin?",
+      "options": [
+        "It turns into myoglobin",
+        "It releases more oxygen",
+        "It loses its iron",
+        "It binds more carbon monoxide",
+        "It holds oxygen more tightly"
+      ],
+      "answer": 1,
+      "explanation": "The Bohr effect: lower pH, higher temperature and more carbon dioxide shift the curve to the right. Oxygen leaves more easily just where it is needed.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "These are two different proteins.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "The iron stays bound."
+        },
+        {
+          "i": 3,
+          "why": "This needs carbon monoxide to be present."
+        },
+        {
+          "i": 4,
+          "why": "This happens in cooler, less acidic blood."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Transport of Gases in Human Bodily Fluids",
+          "url": "https://openstax.org/books/biology-2e/pages/39-4-transport-of-gases-in-human-bodily-fluids"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-3-x17",
+      "section": "bio",
+      "category": "BIO-3",
+      "topic": "Urinary",
+      "skill": "skill-3",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Glucose appears in the urine of a person whose blood glucose is very high. What best explains this?",
+      "options": [
+        "Red cells break down in the kidney",
+        "The bladder releases stored glucose",
+        "The loop of Henle secretes glucose into the filtrate",
+        "The transporters in the proximal tubule are saturated",
+        "The glomerulus makes glucose"
+      ],
+      "answer": 3,
+      "explanation": "Glucose is filtered freely and then carried back by proteins with a limited capacity. Above about 180 mg/dL they cannot keep up, and the rest stays in the urine.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This would give hemoglobin, not glucose.",
+          "weakest": true
+        },
+        {
+          "i": 1,
+          "why": "The bladder stores urine and not glucose."
+        },
+        {
+          "i": 2,
+          "why": "It moves salt and water."
+        },
+        {
+          "i": 4,
+          "why": "It only filters blood."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Hormonal Control of Osmoregulatory Functions",
+          "url": "https://openstax.org/books/biology-2e/pages/41-5-hormonal-control-of-osmoregulatory-functions"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-3-x20",
+      "section": "bio",
+      "category": "BIO-3",
+      "topic": "Endocrine",
+      "skill": "skill-1",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Which gland releases cortisol?",
+      "options": [
+        "Adrenal cortex",
+        "Adrenal medulla",
+        "Pineal gland",
+        "Pancreas",
+        "Thyroid"
+      ],
+      "answer": 0,
+      "explanation": "The pituitary releases ACTH, which makes the adrenal cortex release cortisol during stress. Cortisol raises blood glucose and dampens inflammation.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "It releases epinephrine."
+        },
+        {
+          "i": 2,
+          "why": "It releases melatonin.",
+          "weakest": true
+        },
+        {
+          "i": 3,
+          "why": "It releases insulin and glucagon."
+        },
+        {
+          "i": 4,
+          "why": "It releases thyroxine and calcitonin."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Regulation of Body Processes",
+          "url": "https://openstax.org/books/biology-2e/pages/37-3-regulation-of-body-processes"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-3-x22",
+      "section": "bio",
+      "category": "BIO-3",
+      "topic": "Reproductive",
+      "skill": "skill-1",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Where does fertilization usually take place in humans?",
+      "options": [
+        "Uterine tube",
+        "Ovary",
+        "Uterus",
+        "Vagina",
+        "Cervix"
+      ],
+      "answer": 0,
+      "explanation": "The egg is caught by the uterine tube after ovulation, and sperm usually meet it in the widest part, the ampulla. It starts dividing on its way to the uterus.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "The egg is released from here before it is fertilized."
+        },
+        {
+          "i": 2,
+          "why": "The embryo implants here about a week later."
+        },
+        {
+          "i": 3,
+          "why": "Sperm are deposited here.",
+          "weakest": true
+        },
+        {
+          "i": 4,
+          "why": "Sperm pass through here."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Hormonal Control of Human Reproduction",
+          "url": "https://openstax.org/books/biology-2e/pages/43-4-hormonal-control-of-human-reproduction"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-3-x24",
+      "section": "bio",
+      "category": "BIO-3",
+      "topic": "Integrated relationships",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "After heavy bleeding, blood pressure drops. Which combined response helps restore it?",
+      "options": [
+        "Lower antidiuretic hormone and thirst",
+        "Slower heart rate and wider vessels",
+        "More digestion and blood flow to the gut",
+        "Less aldosterone and more urine",
+        "Faster heart rate and more renin release"
+      ],
+      "answer": 4,
+      "explanation": "Nerves speed up the heart and narrow vessels within seconds. Renin starts a chain that makes angiotensin II and aldosterone, which hold on to salt and water.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "Both would reduce fluid."
+        },
+        {
+          "i": 1,
+          "why": "Both would lower the pressure further."
+        },
+        {
+          "i": 2,
+          "why": "Blood is moved away from the gut.",
+          "weakest": true
+        },
+        {
+          "i": 3,
+          "why": "This would lose more fluid."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Blood Flow and Blood Pressure Regulation",
+          "url": "https://openstax.org/books/biology-2e/pages/40-4-blood-flow-and-blood-pressure-regulation"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-4-x1",
+      "section": "bio",
+      "category": "BIO-4",
+      "topic": "Molecular genetics",
+      "skill": "skill-1",
+      "difficulty": "easy",
+      "format": "standard",
+      "stem": "Which enzyme unwinds the DNA double helix at the replication fork?",
+      "options": [
+        "RNA polymerase",
+        "Primase",
+        "Helicase",
+        "Ligase",
+        "DNA polymerase III"
+      ],
+      "answer": 2,
+      "explanation": "Helicase breaks the hydrogen bonds between base pairs, using ATP. Topoisomerase works ahead of it to relieve the twisting this causes.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "It makes RNA during transcription.",
+          "weakest": true
+        },
+        {
+          "i": 1,
+          "why": "It lays down short RNA primers."
+        },
+        {
+          "i": 3,
+          "why": "It seals gaps between pieces."
+        },
+        {
+          "i": 4,
+          "why": "It adds nucleotides to a strand that is already open."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · DNA Replication in Prokaryotes",
+          "url": "https://openstax.org/books/biology-2e/pages/14-4-dna-replication-in-prokaryotes"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-4-x2",
+      "section": "bio",
+      "category": "BIO-4",
+      "topic": "Molecular genetics",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "A DNA sample contains 30% adenine. What percent is guanine?",
+      "options": [
+        "20%",
+        "30%",
+        "40%",
+        "60%",
+        "70%"
+      ],
+      "answer": 0,
+      "explanation": "Adenine pairs with thymine, so together they make 60%. The remaining 40% is split equally between guanine and cytosine, giving 20% each.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "This is the share of thymine."
+        },
+        {
+          "i": 2,
+          "why": "This is guanine and cytosine together."
+        },
+        {
+          "i": 3,
+          "why": "This is adenine and thymine together."
+        },
+        {
+          "i": 4,
+          "why": "This is everything except adenine.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · DNA Replication in Prokaryotes",
+          "url": "https://openstax.org/books/biology-2e/pages/14-4-dna-replication-in-prokaryotes"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-4-x3",
+      "section": "bio",
+      "category": "BIO-4",
+      "topic": "Molecular genetics",
+      "skill": "skill-3",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "After one round of copying in light nitrogen, DNA from cells grown in heavy nitrogen forms one band of medium density. What does this rule out?",
+      "options": [
+        "Base pairing between strands",
+        "The use of DNA polymerase",
+        "Semiconservative replication",
+        "Conservative replication",
+        "Replication in the S phase"
+      ],
+      "answer": 3,
+      "explanation": "If the old double strand stayed together, there would be one heavy and one light band. A second round was needed to rule out dispersive copying as well.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "The result does not test this."
+        },
+        {
+          "i": 1,
+          "why": "The result does not test this."
+        },
+        {
+          "i": 2,
+          "why": "This predicts exactly one medium band."
+        },
+        {
+          "i": 4,
+          "why": "Density says nothing about timing.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · DNA Replication in Prokaryotes",
+          "url": "https://openstax.org/books/biology-2e/pages/14-4-dna-replication-in-prokaryotes"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-4-x4",
+      "section": "bio",
+      "category": "BIO-4",
+      "topic": "Human genetics",
+      "skill": "skill-1",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "A trait appears in every generation, affects both sexes equally, and passes from father to son. Which pattern fits best?",
+      "options": [
+        "Mitochondrial",
+        "Autosomal dominant",
+        "X-linked recessive",
+        "Autosomal recessive",
+        "X-linked dominant"
+      ],
+      "answer": 1,
+      "explanation": "Father-to-son passage rules out the X chromosome, and no skipped generations points to a dominant allele. Mitochondrial traits come only through the mother.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "Only mothers pass on mitochondria.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "A father gives his son a Y, not an X."
+        },
+        {
+          "i": 3,
+          "why": "This often skips generations."
+        },
+        {
+          "i": 4,
+          "why": "Passing from father to son is not possible."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Characteristics and Traits",
+          "url": "https://openstax.org/books/biology-2e/pages/12-2-characteristics-and-traits"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-4-x6",
+      "section": "bio",
+      "category": "BIO-4",
+      "topic": "Human genetics",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "One in 2,500 people in a population has a recessive condition. About what fraction are carriers?",
+      "options": [
+        "1 in 100",
+        "1 in 50",
+        "1 in 2,500",
+        "1 in 25",
+        "1 in 1,250"
+      ],
+      "answer": 3,
+      "explanation": "Affected people are q² = 1/2,500, so q is 1/50. Carriers are 2pq, which is about 2 × 1/50, or 1 in 25, since p is close to 1.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This halves the allele frequency instead of doubling it."
+        },
+        {
+          "i": 1,
+          "why": "This is the frequency of the allele itself."
+        },
+        {
+          "i": 2,
+          "why": "This is the frequency of the condition.",
+          "weakest": true
+        },
+        {
+          "i": 4,
+          "why": "This doubles the number of affected people."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Characteristics and Traits",
+          "url": "https://openstax.org/books/biology-2e/pages/12-2-characteristics-and-traits"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-4-x7",
+      "section": "bio",
+      "category": "BIO-4",
+      "topic": "Classical genetics",
+      "skill": "skill-1",
+      "difficulty": "easy",
+      "format": "standard",
+      "stem": "In a cross between a heterozygous tall plant (Tt) and a short plant (tt), what fraction of offspring are short?",
+      "options": [
+        "0",
+        "1/4",
+        "1/3",
+        "1/2",
+        "3/4"
+      ],
+      "answer": 3,
+      "explanation": "The tall parent gives T half of the time and t half of the time, and the short parent always gives t. Half of the offspring are tt. This is a test cross.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This is the result when the tall parent is TT."
+        },
+        {
+          "i": 1,
+          "why": "This is the result of Tt × Tt."
+        },
+        {
+          "i": 2,
+          "why": "No simple cross of this kind gives thirds.",
+          "weakest": true
+        },
+        {
+          "i": 4,
+          "why": "This is the share of tall plants from Tt × Tt."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Characteristics and Traits",
+          "url": "https://openstax.org/books/biology-2e/pages/12-2-characteristics-and-traits"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-4-x9",
+      "section": "bio",
+      "category": "BIO-4",
+      "topic": "Classical genetics",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "Mice with genotype ee are yellow no matter which alleles they have at a second color gene. What is this called?",
+      "options": [
+        "Pleiotropy",
+        "Incomplete dominance",
+        "Codominance",
+        "Linkage",
+        "Epistasis"
+      ],
+      "answer": 4,
+      "explanation": "One gene hides the effect of another gene. Here ee blocks dark pigment in the hair, so the second gene has nothing to change.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This is when one gene affects many traits."
+        },
+        {
+          "i": 1,
+          "why": "This is a blend between two alleles of one gene.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "This is when both alleles of one gene show."
+        },
+        {
+          "i": 3,
+          "why": "This is when genes lie close together."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Characteristics and Traits",
+          "url": "https://openstax.org/books/biology-2e/pages/12-2-characteristics-and-traits"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-4-x13",
+      "section": "bio",
+      "category": "BIO-4",
+      "topic": "Genetic technology",
+      "skill": "skill-3",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "In gel electrophoresis of DNA, which fragments travel farthest?",
+      "options": [
+        "Single genes only",
+        "The smallest",
+        "The largest",
+        "Those with the most guanine",
+        "The positively charged ones"
+      ],
+      "answer": 1,
+      "explanation": "DNA moves toward the positive end, and short fragments pass through the pores of the gel more easily. A ladder of known sizes is used for comparison.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "Size matters, not what the DNA codes for.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "The gel slows large fragments more."
+        },
+        {
+          "i": 3,
+          "why": "Base content has little effect here."
+        },
+        {
+          "i": 4,
+          "why": "DNA is always negative because of its phosphates."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Biotechnology",
+          "url": "https://openstax.org/books/biology-2e/pages/17-1-biotechnology"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-4-x14",
+      "section": "bio",
+      "category": "BIO-4",
+      "topic": "Genetic technology",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "In CRISPR-Cas9 editing, what leads the enzyme to the correct place in the genome?",
+      "options": [
+        "A histone",
+        "A DNA polymerase",
+        "A guide RNA",
+        "An antibody",
+        "A restriction site"
+      ],
+      "answer": 2,
+      "explanation": "The guide RNA pairs with the matching DNA, and Cas9 cuts beside it. Changing the guide changes the target, which makes the method easy to adapt.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "Histones package DNA."
+        },
+        {
+          "i": 1,
+          "why": "This repairs or copies DNA."
+        },
+        {
+          "i": 3,
+          "why": "Antibodies bind antigens and are not used here.",
+          "weakest": true
+        },
+        {
+          "i": 4,
+          "why": "Cas9 does not depend on a fixed site like this."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Biotechnology",
+          "url": "https://openstax.org/books/biology-2e/pages/17-1-biotechnology"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-4-x15",
+      "section": "bio",
+      "category": "BIO-4",
+      "topic": "Developmental mechanisms",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Two cells in an embryo have the same DNA, yet one becomes nerve and the other muscle. Why?",
+      "options": [
+        "They express different genes",
+        "One of them stopped making RNA",
+        "They came from different fertilized eggs",
+        "They lost different genes",
+        "They have different genetic codes"
+      ],
+      "answer": 0,
+      "explanation": "Signals and transcription factors turn different sets of genes on. Chemical marks on DNA and histones help keep that pattern after the cell divides.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "Both make RNA."
+        },
+        {
+          "i": 2,
+          "why": "They come from the same one.",
+          "weakest": true
+        },
+        {
+          "i": 3,
+          "why": "Almost all cells keep the whole genome."
+        },
+        {
+          "i": 4,
+          "why": "The code is the same in both."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Organogenesis and Vertebrate Formation",
+          "url": "https://openstax.org/books/biology-2e/pages/43-7-organogenesis-and-vertebrate-formation"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-4-x17",
+      "section": "bio",
+      "category": "BIO-4",
+      "topic": "Genomics",
+      "skill": "skill-1",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "About what share of the human genome codes for protein?",
+      "options": [
+        "1 to 2%",
+        "10 to 20%",
+        "50%",
+        "75%",
+        "Nearly 100%"
+      ],
+      "answer": 0,
+      "explanation": "Exons that code for protein make up only a small part. The rest includes introns, control regions, genes for RNA and repeated sequences.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "This is far above the measured value."
+        },
+        {
+          "i": 2,
+          "why": "About this much is repeated sequence, not coding."
+        },
+        {
+          "i": 3,
+          "why": "Much of the genome is transcribed, but little of it becomes protein."
+        },
+        {
+          "i": 4,
+          "why": "Most of the genome does not code for protein.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Applying Genomics",
+          "url": "https://openstax.org/books/biology-2e/pages/17-4-applying-genomics"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-4-x20",
+      "section": "bio",
+      "category": "BIO-4",
+      "topic": "Epigenetics",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "In a female mammal, one X chromosome in each cell is mostly silent. What is the silent chromosome called?",
+      "options": [
+        "A telomere",
+        "A plasmid",
+        "A Barr body",
+        "A nucleosome",
+        "A centromere"
+      ],
+      "answer": 2,
+      "explanation": "One X is packed tightly early in development, at random in each cell. All cells that come from it keep the same X silent, which gives calico cats their patches.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This is the end of a chromosome."
+        },
+        {
+          "i": 1,
+          "why": "This is a small circle of DNA in bacteria."
+        },
+        {
+          "i": 3,
+          "why": "This is DNA wrapped around histones.",
+          "weakest": true
+        },
+        {
+          "i": 4,
+          "why": "This is where sister chromatids join."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Eukaryotic Epigenetic Gene Regulation",
+          "url": "https://openstax.org/books/biology-2e/pages/16-3-eukaryotic-epigenetic-gene-regulation"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-4-x21",
+      "section": "bio",
+      "category": "BIO-4",
+      "topic": "Integrated relationships",
+      "skill": "skill-3",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "A mutation destroys the repressor gene of the lac operon. What happens to the lac genes when neither lactose nor glucose is present?",
+      "options": [
+        "They are expressed",
+        "They are expressed only when glucose is high",
+        "They are translated but not transcribed",
+        "They are silent until lactose is added",
+        "They are deleted"
+      ],
+      "answer": 0,
+      "explanation": "With no working repressor, nothing blocks RNA polymerase, so lactose is no longer needed. Low glucose makes expression stronger through cyclic AMP and CAP.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "High glucose lowers their expression."
+        },
+        {
+          "i": 2,
+          "why": "Translation needs mRNA first.",
+          "weakest": true
+        },
+        {
+          "i": 3,
+          "why": "This needs a working repressor."
+        },
+        {
+          "i": 4,
+          "why": "The mutation is in another gene."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Prokaryotic Gene Regulation",
+          "url": "https://openstax.org/books/biology-2e/pages/16-2-prokaryotic-gene-regulation"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-5-x1",
+      "section": "bio",
+      "category": "BIO-5",
+      "topic": "Natural selection",
+      "skill": "skill-1",
+      "difficulty": "easy",
+      "format": "standard",
+      "stem": "Which condition is required for natural selection to change a population?",
+      "options": [
+        "Traits gained by use during life",
+        "Equal survival of all individuals",
+        "Random mating",
+        "Heritable variation in a trait",
+        "A stable environment"
+      ],
+      "answer": 3,
+      "explanation": "Individuals must differ, the difference must be inherited, and it must affect reproduction. Without heritable variation, the next generation would look the same.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "These are not passed on.",
+          "weakest": true
+        },
+        {
+          "i": 1,
+          "why": "Then no trait would be favored."
+        },
+        {
+          "i": 2,
+          "why": "This alone causes no change."
+        },
+        {
+          "i": 4,
+          "why": "Selection can happen in any environment."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Understanding Evolution",
+          "url": "https://openstax.org/books/biology-2e/pages/18-1-understanding-evolution"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-5-x2",
+      "section": "bio",
+      "category": "BIO-5",
+      "topic": "Natural selection",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Babies of very low and very high birth weight survive less often than those of average weight. What type of selection is this?",
+      "options": [
+        "Sexual",
+        "Stabilizing",
+        "Disruptive",
+        "Directional",
+        "Artificial"
+      ],
+      "answer": 1,
+      "explanation": "Stabilizing selection favors the middle and reduces variation. The average stays the same while the curve becomes narrower.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This depends on success in mating."
+        },
+        {
+          "i": 2,
+          "why": "This favors both extremes."
+        },
+        {
+          "i": 3,
+          "why": "This favors one extreme."
+        },
+        {
+          "i": 4,
+          "why": "This is breeding by humans.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Understanding Evolution",
+          "url": "https://openstax.org/books/biology-2e/pages/18-1-understanding-evolution"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-5-x5",
+      "section": "bio",
+      "category": "BIO-5",
+      "topic": "Population genetics/speciation",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "In a population, 64 of 100 plants show the dominant trait. If the population is at Hardy-Weinberg equilibrium, what is the frequency of the dominant allele?",
+      "options": [
+        "0.36",
+        "0.40",
+        "0.60",
+        "0.64",
+        "0.80"
+      ],
+      "answer": 1,
+      "explanation": "The recessive trait appears in 36 of 100, so q² is 0.36 and q is 0.60. Then p is 1 minus 0.60, which is 0.40. Always start from the recessive group.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This is q², the share with the recessive trait."
+        },
+        {
+          "i": 2,
+          "why": "This is q, the frequency of the recessive allele."
+        },
+        {
+          "i": 3,
+          "why": "This is the share with the dominant trait, not the allele."
+        },
+        {
+          "i": 4,
+          "why": "This takes the square root of 0.64, which includes heterozygotes.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Population Genetics",
+          "url": "https://openstax.org/books/biology-2e/pages/19-2-population-genetics"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-5-x7",
+      "section": "bio",
+      "category": "BIO-5",
+      "topic": "Animal behavior",
+      "skill": "skill-1",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "A dog hears a bell before each meal and later drools at the bell alone. What type of learning is this?",
+      "options": [
+        "Operant conditioning",
+        "Imprinting",
+        "Habituation",
+        "Insight",
+        "Classical conditioning"
+      ],
+      "answer": 4,
+      "explanation": "A neutral signal, the bell, becomes linked with one that already causes a response, the food. In operant conditioning the animal’s own action matters.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This links a behavior with a reward or punishment."
+        },
+        {
+          "i": 1,
+          "why": "This happens in a short period early in life."
+        },
+        {
+          "i": 2,
+          "why": "This is a smaller response to a repeated, harmless stimulus."
+        },
+        {
+          "i": 3,
+          "why": "This is solving a problem without trial and error.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Behavioral Biology: Proximate and Ultimate Causes of Behavior",
+          "url": "https://openstax.org/books/biology-2e/pages/45-7-behavioral-biology-proximate-and-ultimate-causes-of-behavior"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-5-x8",
+      "section": "bio",
+      "category": "BIO-5",
+      "topic": "Animal behavior",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Prairie dogs stop running from hikers who pass every day and never harm them. What is this called?",
+      "options": [
+        "Sensitization",
+        "Operant conditioning",
+        "Habituation",
+        "Altruism",
+        "Imprinting"
+      ],
+      "answer": 2,
+      "explanation": "Ignoring a repeated, harmless signal saves energy. The animals can still respond to other dangers, so they have not simply become tired.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This is a stronger response after repeated stimulation."
+        },
+        {
+          "i": 1,
+          "why": "No reward follows an action here."
+        },
+        {
+          "i": 3,
+          "why": "This is helping others at a cost.",
+          "weakest": true
+        },
+        {
+          "i": 4,
+          "why": "This is early bonding."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Behavioral Biology: Proximate and Ultimate Causes of Behavior",
+          "url": "https://openstax.org/books/biology-2e/pages/45-7-behavioral-biology-proximate-and-ultimate-causes-of-behavior"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-5-x11",
+      "section": "bio",
+      "category": "BIO-5",
+      "topic": "Ecology (population, community, and ecosystem ecology)",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Which process moves nitrogen from the air into a form that plants can use?",
+      "options": [
+        "Transpiration",
+        "Nitrification",
+        "Denitrification",
+        "Nitrogen fixation",
+        "Respiration"
+      ],
+      "answer": 3,
+      "explanation": "Bacteria, some of them in root nodules of legumes, turn N2 into ammonia. Plants cannot break the strong triple bond in N2 by themselves.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This is loss of water from leaves."
+        },
+        {
+          "i": 1,
+          "why": "This turns ammonium into nitrate and starts from nitrogen already fixed."
+        },
+        {
+          "i": 2,
+          "why": "This returns nitrogen to the air."
+        },
+        {
+          "i": 4,
+          "why": "This breaks down sugars.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Energy Flow through Ecosystems",
+          "url": "https://openstax.org/books/biology-2e/pages/46-2-energy-flow-through-ecosystems"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-5-x12",
+      "section": "bio",
+      "category": "BIO-5",
+      "topic": "Integrated relationships",
+      "skill": "skill-3",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "On an island, finches with large beaks survive a drought because only hard seeds remain. Their chicks also have large beaks. What does this show?",
+      "options": [
+        "Directional selection on a heritable trait",
+        "Birds grew larger beaks because they needed them",
+        "Gene flow from another island",
+        "Stabilizing selection",
+        "Genetic drift"
+      ],
+      "answer": 0,
+      "explanation": "Beak size affected survival, and the chicks inherited it, so the average moved in one direction. Each bird’s beak stayed the same; the population changed.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "Need does not cause inherited change."
+        },
+        {
+          "i": 2,
+          "why": "No birds arrived.",
+          "weakest": true
+        },
+        {
+          "i": 3,
+          "why": "The average beak size moved."
+        },
+        {
+          "i": 4,
+          "why": "Survival depended on beak size, not chance."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Understanding Evolution",
+          "url": "https://openstax.org/books/biology-2e/pages/18-1-understanding-evolution"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    }
+  ]
 }

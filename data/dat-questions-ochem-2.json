@@ -3,10 +3,10 @@
   "version": 1,
   "section": "ochem",
   "layer": 2,
-  "authoredOn": "2026-09-16",
+  "authoredOn": "2027-01-02",
   "author": "coding agent (Claude), original text",
   "reviewStatus": "Local authored-content check only; independent subject review pending.",
-  "sourceCheckedOn": "2026-09-16",
+  "sourceCheckedOn": "2027-01-02",
   "contentNote": "Original Cortex discrete items written to first-year depth. The ADA DAT outline is the alignment target only; no ADA, prep-company or forum material is reproduced.",
   "sources": [
     {
@@ -15,5 +15,2215 @@
     }
   ],
   "lexicalExceptions": [],
-  "items": []
+  "items": [
+    {
+      "id": "oc-1-x1",
+      "section": "ochem",
+      "category": "OC-1",
+      "topic": "Curved arrows: resonance",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "In phenoxide ion, a lone pair on oxygen is pushed toward the ring. Where does the negative charge appear in the other resonance forms?",
+      "options": [
+        "On oxygen only",
+        "On the ortho and para carbons",
+        "On the meta carbons",
+        "On the ring hydrogens",
+        "On every ring carbon"
+      ],
+      "answer": 1,
+      "explanation": "The lone pair forms C=O and pushes a pi bond onto the ortho carbon. Repeating the move places the charge on the para carbon and the other ortho carbon.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "The lone pair spreads into the ring."
+        },
+        {
+          "i": 2,
+          "why": "Arrows never place the charge there."
+        },
+        {
+          "i": 3,
+          "why": "Hydrogen cannot take part in this sharing.",
+          "weakest": true
+        },
+        {
+          "i": 4,
+          "why": "Only three of the six carbons carry it."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Resonance",
+          "url": "https://openstax.org/books/organic-chemistry/pages/2-4-resonance"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-1-x2",
+      "section": "ochem",
+      "category": "OC-1",
+      "topic": "Curved arrows: resonance",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Which pair of drawings shows resonance forms of one species?",
+      "options": [
+        "CH3OCH3 and CH3CH2OH",
+        "cis- and trans-2-butene",
+        "CH2=CH–O⁻ and ⁻CH2–CH=O",
+        "CH3–CH=O and CH2=CH–OH",
+        "CH3CH2⁺ and CH3CH3"
+      ],
+      "answer": 2,
+      "explanation": "Only a lone pair and a pi bond move between the first two drawings, and every atom stays in place. Both describe the enolate ion.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "These are isomers with different bonds."
+        },
+        {
+          "i": 1,
+          "why": "Atoms sit in different places in space."
+        },
+        {
+          "i": 3,
+          "why": "A hydrogen has moved, so these are tautomers."
+        },
+        {
+          "i": 4,
+          "why": "These have different numbers of hydrogens.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Resonance",
+          "url": "https://openstax.org/books/organic-chemistry/pages/2-4-resonance"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-1-x3",
+      "section": "ochem",
+      "category": "OC-1",
+      "topic": "Curved arrows: free radical",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "In the propagation step CH3• + Cl2 → CH3Cl + Cl•, how many fishhook arrows are needed?",
+      "options": [
+        "Two",
+        "Four",
+        "Six",
+        "One",
+        "Three"
+      ],
+      "answer": 4,
+      "explanation": "One arrow starts at the methyl radical. Two more start at the Cl–Cl bond: one electron pairs with the methyl electron and the other stays on the leaving chlorine.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "The methyl electron, and both electrons of the Cl–Cl bond, must all be shown."
+        },
+        {
+          "i": 1,
+          "why": "No fourth electron moves."
+        },
+        {
+          "i": 2,
+          "why": "Only three electrons change place.",
+          "weakest": true
+        },
+        {
+          "i": 3,
+          "why": "One arrow cannot both form and break a bond."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Preparing Alkyl Halides from Alkanes: Radical Halogenation",
+          "url": "https://openstax.org/books/organic-chemistry/pages/10-2-preparing-alkyl-halides-from-alkanes-radical-halogenation"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-1-x4",
+      "section": "ochem",
+      "category": "OC-1",
+      "topic": "Curved arrows: free radical",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Which step ends a radical chain?",
+      "options": [
+        "CH3• + Cl• → CH3Cl",
+        "Br• + C2H6 → HBr + C2H5•",
+        "CH3• + Cl2 → CH3Cl + Cl•",
+        "Cl2 → 2 Cl•",
+        "Cl• + CH4 → HCl + CH3•"
+      ],
+      "answer": 0,
+      "explanation": "Termination joins two radicals into one molecule with no radical left. A propagation step always makes a new radical for each one it uses.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "This is propagation.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "This is propagation."
+        },
+        {
+          "i": 3,
+          "why": "This is initiation."
+        },
+        {
+          "i": 4,
+          "why": "This is propagation."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Preparing Alkyl Halides from Alkanes: Radical Halogenation",
+          "url": "https://openstax.org/books/organic-chemistry/pages/10-2-preparing-alkyl-halides-from-alkanes-radical-halogenation"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-1-x6",
+      "section": "ochem",
+      "category": "OC-1",
+      "topic": "Curved arrows: addition",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Water adds to propene in acid. Which step comes right after the carbocation forms?",
+      "options": [
+        "Water loses a proton",
+        "Hydroxide attacks the cation",
+        "The C=C bond attacks water",
+        "A lone pair on water attacks the cation",
+        "A hydride leaves the chain"
+      ],
+      "answer": 3,
+      "explanation": "Water is the nucleophile. Its lone pair makes a C–O bond to give a positively charged oxygen, which then loses a proton to form 2-propanol.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This happens after water has joined."
+        },
+        {
+          "i": 1,
+          "why": "Hydroxide is scarce in acid."
+        },
+        {
+          "i": 2,
+          "why": "The pi bond has already been used."
+        },
+        {
+          "i": 4,
+          "why": "Nothing takes away a hydride here.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Orientation of Electrophilic Additions: Markovnikov’s Rule",
+          "url": "https://openstax.org/books/organic-chemistry/pages/7-8-orientation-of-electrophilic-additions-markovnikovs-rule"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-1-x7",
+      "section": "ochem",
+      "category": "OC-1",
+      "topic": "Curved arrows: addition",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "Cyclopentene reacts with Br2 in water. Which arrow forms the C–O bond?",
+      "options": [
+        "From a water lone pair to bromine",
+        "From the C–H bond to oxygen",
+        "From a water lone pair to a carbon of the bromonium ion",
+        "From bromide to a carbon of the bromonium ion",
+        "From the C=C bond to water"
+      ],
+      "answer": 2,
+      "explanation": "The alkene and Br2 first form a three-membered bromonium ion. Water is present in large excess and attacks from the back, so OH and Br end up trans.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This does not join oxygen to carbon."
+        },
+        {
+          "i": 1,
+          "why": "No C–H bond breaks here.",
+          "weakest": true
+        },
+        {
+          "i": 3,
+          "why": "This would give the dibromide."
+        },
+        {
+          "i": 4,
+          "why": "Water is not an electrophile here."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Orientation of Electrophilic Additions: Markovnikov’s Rule",
+          "url": "https://openstax.org/books/organic-chemistry/pages/7-8-orientation-of-electrophilic-additions-markovnikovs-rule"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-1-x9",
+      "section": "ochem",
+      "category": "OC-1",
+      "topic": "Curved arrows: elimination",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Which statement describes E1 but not E2?",
+      "options": [
+        "A carbocation forms first",
+        "An alkene is the product",
+        "The rate depends on the base",
+        "The H and leaving group must be anti",
+        "The C–H bond breaks in the slow step"
+      ],
+      "answer": 0,
+      "explanation": "In E1 the leaving group departs first and a weak base then removes a proton. Because the base comes in after the slow step, it does not affect the rate.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "This is true of both.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "This is true of E2."
+        },
+        {
+          "i": 3,
+          "why": "This is true of E2."
+        },
+        {
+          "i": 4,
+          "why": "This is true of E2."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · The E2 Reaction and the Deuterium Isotope Effect",
+          "url": "https://openstax.org/books/organic-chemistry/pages/11-8-the-e2-reaction-and-the-deuterium-isotope-effect"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-1-x13",
+      "section": "ochem",
+      "category": "OC-1",
+      "topic": "Curved arrows: rearrangements",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "3-Methyl-2-butanol is heated in strong acid. Which carbocation leads to the major alkene?",
+      "options": [
+        "No carbocation forms",
+        "Tertiary, after a hydride shift",
+        "Primary, after a methyl shift",
+        "Tertiary, after a methyl shift",
+        "Secondary, with no shift"
+      ],
+      "answer": 1,
+      "explanation": "Losing water gives a secondary cation next to a carbon with one hydrogen. That hydride moves over and gives a tertiary cation, which loses a proton to form 2-methyl-2-butene.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "A secondary alcohol in strong acid loses water by E1.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "This would be less stable."
+        },
+        {
+          "i": 3,
+          "why": "Moving a methyl gives another secondary cation here."
+        },
+        {
+          "i": 4,
+          "why": "It forms first but soon rearranges."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Evidence for the Mechanism of Electrophilic Additions: Carbocation Rearrangements",
+          "url": "https://openstax.org/books/organic-chemistry/pages/7-11-evidence-for-the-mechanism-of-electrophilic-additions-carbocation-rearrangements"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-1-x14",
+      "section": "ochem",
+      "category": "OC-1",
+      "topic": "Curved arrows: other (e.g., Diels-Alder)",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Which feature must a diene have to take part in a Diels-Alder reaction?",
+      "options": [
+        "It has isolated double bonds",
+        "It carries a positive charge",
+        "It is aromatic",
+        "It has a leaving group",
+        "It can reach the s-cis shape"
+      ],
+      "answer": 4,
+      "explanation": "The two ends of the diene must reach both carbons of the dienophile at once. Dienes locked in the s-trans shape cannot react.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "The bonds must be conjugated.",
+          "weakest": true
+        },
+        {
+          "i": 1,
+          "why": "The reaction has no ions."
+        },
+        {
+          "i": 2,
+          "why": "Aromatic rings react poorly this way."
+        },
+        {
+          "i": 3,
+          "why": "Nothing leaves in this reaction."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · The Diels–Alder Cycloaddition Reaction",
+          "url": "https://openstax.org/books/organic-chemistry/pages/14-4-the-diels-alder-cycloaddition-reaction"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-1-x15",
+      "section": "ochem",
+      "category": "OC-1",
+      "topic": "Curved arrows: other (e.g., Diels-Alder)",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "Maleic anhydride (cis) reacts with 1,3-butadiene. How are the two carbonyl groups placed in the product?",
+      "options": [
+        "Trans to each other",
+        "Cis to each other",
+        "One is lost as CO2",
+        "On the same carbon",
+        "At random"
+      ],
+      "answer": 1,
+      "explanation": "All new bonds form in a single step, so groups that are cis on the dienophile stay cis on the new six-membered ring.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "The reaction keeps the geometry of the dienophile."
+        },
+        {
+          "i": 2,
+          "why": "Nothing is lost."
+        },
+        {
+          "i": 3,
+          "why": "They start on two different carbons."
+        },
+        {
+          "i": 4,
+          "why": "One step leaves no time for rotation.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · The Diels–Alder Cycloaddition Reaction",
+          "url": "https://openstax.org/books/organic-chemistry/pages/14-4-the-diels-alder-cycloaddition-reaction"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-1-x17",
+      "section": "ochem",
+      "category": "OC-1",
+      "topic": "Curved arrows: combined mechanisms",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "In the acid-catalyzed formation of an ester from an acid and an alcohol, what is the first step?",
+      "options": [
+        "Water leaves",
+        "The alcohol loses its OH group",
+        "The alcohol attacks the unprotonated carbonyl",
+        "The carbonyl oxygen takes a proton",
+        "The acid loses its O–H proton"
+      ],
+      "answer": 3,
+      "explanation": "Protonation makes the carbonyl carbon more electron-poor, so a weak nucleophile such as an alcohol can attack. Water leaves from the tetrahedral intermediate later.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This comes late in the sequence."
+        },
+        {
+          "i": 1,
+          "why": "The oxygen of the alcohol stays in the ester."
+        },
+        {
+          "i": 2,
+          "why": "This is slow without activation."
+        },
+        {
+          "i": 4,
+          "why": "A carboxylate is less reactive toward nucleophiles.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Nucleophilic Addition of Hydride and Grignard Reagents: Alcohol Formation",
+          "url": "https://openstax.org/books/organic-chemistry/pages/19-7-nucleophilic-addition-of-hydride-and-grignard-reagents-alcohol-formation"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-1-x20",
+      "section": "ochem",
+      "category": "OC-1",
+      "topic": "General",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Which species is best described as an electrophile?",
+      "options": [
+        "CH3O⁻",
+        "CN⁻",
+        "BF3",
+        "H2O",
+        "NH3"
+      ],
+      "answer": 2,
+      "explanation": "Boron has only six valence electrons and an empty orbital, so it accepts an electron pair. Species with lone pairs or negative charge give electrons.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "It is an electron-rich ion."
+        },
+        {
+          "i": 1,
+          "why": "It is an electron-rich ion."
+        },
+        {
+          "i": 3,
+          "why": "Its lone pairs make it a nucleophile.",
+          "weakest": true
+        },
+        {
+          "i": 4,
+          "why": "Its lone pair makes it a nucleophile."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Polar reactions",
+          "url": "https://openstax.org/books/organic-chemistry/pages/6-3-polar-reactions"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-1-x21",
+      "section": "ochem",
+      "category": "OC-1",
+      "topic": "General",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "In which solvent is fluoride the better nucleophile compared with the same ion in water?",
+      "options": [
+        "DMSO",
+        "Methanol",
+        "Acetic acid",
+        "Ethanol",
+        "Formic acid"
+      ],
+      "answer": 0,
+      "explanation": "Water and alcohols surround a small ion with hydrogen bonds and hold it back. DMSO has no O–H or N–H, so the ion is bare and reactive.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "It hydrogen bonds to fluoride, as water does."
+        },
+        {
+          "i": 2,
+          "why": "It hydrogen bonds to fluoride and can protonate it."
+        },
+        {
+          "i": 3,
+          "why": "It hydrogen bonds to fluoride."
+        },
+        {
+          "i": 4,
+          "why": "It hydrogen bonds to fluoride and can protonate it.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Polar reactions",
+          "url": "https://openstax.org/books/organic-chemistry/pages/6-3-polar-reactions"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-2-x1",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "One-step: substitution (SN1, SN2)",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Bromoethane is heated with sodium methoxide, NaOCH3. What is the major product?",
+      "options": [
+        "Ethanol",
+        "Ethene",
+        "Dimethyl ether",
+        "Ethyl acetate",
+        "Methoxyethane"
+      ],
+      "answer": 4,
+      "explanation": "Methoxide is a good nucleophile, and the carbon is primary and open, so SN2 gives CH3OCH2CH3. This is the Williamson ether synthesis.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This would need hydroxide."
+        },
+        {
+          "i": 1,
+          "why": "Elimination is minor for an unhindered primary halide."
+        },
+        {
+          "i": 2,
+          "why": "This would need bromomethane."
+        },
+        {
+          "i": 3,
+          "why": "This would need acetate.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Characteristics of the SN2 Reaction",
+          "url": "https://openstax.org/books/organic-chemistry/pages/11-3-characteristics-of-the-sn2-reaction"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-2-x2",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "One-step: substitution (SN1, SN2)",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "(R)-3-Bromo-3-methylhexane is warmed in water. What is found for the alcohol that forms?",
+      "options": [
+        "No stereocenter",
+        "A nearly equal mix of R and S",
+        "Only the S form",
+        "A meso compound",
+        "Only the R form"
+      ],
+      "answer": 1,
+      "explanation": "The tertiary carbon reacts by SN1. Its flat carbocation can be attacked from either face, so both forms appear in similar amounts.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "The carbon still has four different groups.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "This would follow SN2, which a tertiary carbon does not do."
+        },
+        {
+          "i": 3,
+          "why": "The product has one stereocenter."
+        },
+        {
+          "i": 4,
+          "why": "This would need attack from one side only."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Characteristics of the SN2 Reaction",
+          "url": "https://openstax.org/books/organic-chemistry/pages/11-3-characteristics-of-the-sn2-reaction"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-2-x3",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "One-step: elimination (E1, E2)",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "2-Bromobutane reacts with potassium tert-butoxide. Which alkene is the major product?",
+      "options": [
+        "1-Butene",
+        "trans-2-Butene",
+        "2-Methylpropene",
+        "cis-2-Butene",
+        "1,3-Butadiene"
+      ],
+      "answer": 0,
+      "explanation": "The bulky base reaches the hydrogens on the end carbon more easily than those inside the chain. This gives the less substituted alkene.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "This is favored with a small base such as ethoxide."
+        },
+        {
+          "i": 2,
+          "why": "The carbon chain does not change."
+        },
+        {
+          "i": 3,
+          "why": "This is less stable and less favored."
+        },
+        {
+          "i": 4,
+          "why": "Only one pair of atoms is lost.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Elimination Reactions: Zaitsev’s Rule",
+          "url": "https://openstax.org/books/organic-chemistry/pages/11-7-elimination-reactions-zaitsevs-rule"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-2-x4",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "One-step: elimination (E1, E2)",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "trans-1-Bromo-2-methylcyclohexane reacts with sodium ethoxide by E2. Which alkene forms?",
+      "options": [
+        "4-Methylcyclohexene",
+        "Cyclohexene",
+        "3-Methylcyclohexene",
+        "1-Methylcyclohexene",
+        "Methylenecyclohexane"
+      ],
+      "answer": 2,
+      "explanation": "E2 on a ring needs H and Br both axial and on opposite faces. Here only the hydrogen on C6 fits, so the double bond forms away from the methyl group.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "The double bond must include the carbon that held bromine."
+        },
+        {
+          "i": 1,
+          "why": "The methyl group is not lost.",
+          "weakest": true
+        },
+        {
+          "i": 3,
+          "why": "The hydrogen on C2 is cis to bromine, so it cannot be anti."
+        },
+        {
+          "i": 4,
+          "why": "The methyl group is not on the carbon with bromine."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Elimination Reactions: Zaitsev’s Rule",
+          "url": "https://openstax.org/books/organic-chemistry/pages/11-7-elimination-reactions-zaitsevs-rule"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-2-x6",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "One-step: reactions of alkenes/alkynes",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "2-Methyl-2-butene is treated with ozone and then with zinc in acid. Which products form?",
+      "options": [
+        "Two molecules of acetaldehyde",
+        "Formaldehyde and 2-butanone",
+        "2-Methylbutanoic acid",
+        "Acetone and acetaldehyde",
+        "Two molecules of acetone"
+      ],
+      "answer": 3,
+      "explanation": "Cut the C=C and put an oxygen on each end. The side with two methyl groups becomes acetone, and the side with one methyl and one H becomes acetaldehyde.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This comes from 2-butene."
+        },
+        {
+          "i": 1,
+          "why": "This comes from 2-methyl-1-butene."
+        },
+        {
+          "i": 2,
+          "why": "The chain is cut and not kept.",
+          "weakest": true
+        },
+        {
+          "i": 4,
+          "why": "This comes from 2,3-dimethyl-2-butene."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Hydration of Alkenes: Addition of H2O by Hydroboration",
+          "url": "https://openstax.org/books/organic-chemistry/pages/8-5-hydration-of-alkenes-addition-of-h2o-by-hydroboration"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-2-x7",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "One-step: reactions of alcohols",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Which reagent converts 1-butanol to 1-bromobutane in one step without rearrangement?",
+      "options": [
+        "PCC",
+        "Br2 in the dark",
+        "NaOH",
+        "NaBr in water",
+        "PBr3"
+      ],
+      "answer": 4,
+      "explanation": "PBr3 turns the OH into a good leaving group, and bromide then attacks by SN2. No carbocation forms, so nothing can rearrange.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This gives an aldehyde."
+        },
+        {
+          "i": 1,
+          "why": "This adds to alkenes and does not react with alcohols."
+        },
+        {
+          "i": 2,
+          "why": "This only removes a little of the proton.",
+          "weakest": true
+        },
+        {
+          "i": 3,
+          "why": "Hydroxide is too poor a leaving group."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Oxidation of Alcohols",
+          "url": "https://openstax.org/books/organic-chemistry/pages/17-7-oxidation-of-alcohols"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-2-x9",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "One-step: radical reactions",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Cyclohexene is treated with NBS and light. Where does bromine go?",
+      "options": [
+        "On both carbons of the double bond",
+        "On the carbon of the double bond only",
+        "On nitrogen",
+        "On the carbon next to the double bond",
+        "On the carbon farthest from the double bond"
+      ],
+      "answer": 3,
+      "explanation": "NBS keeps the amount of Br2 low, so a radical chain replaces an allylic hydrogen. The radical is stabilized by sharing with the double bond.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This is what Br2 does in the dark."
+        },
+        {
+          "i": 1,
+          "why": "The C–H bonds there are stronger."
+        },
+        {
+          "i": 2,
+          "why": "NBS supplies bromine and keeps the nitrogen.",
+          "weakest": true
+        },
+        {
+          "i": 4,
+          "why": "A radical there gets no resonance."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Preparing Alkyl Halides from Alkanes: Radical Halogenation",
+          "url": "https://openstax.org/books/organic-chemistry/pages/10-2-preparing-alkyl-halides-from-alkanes-radical-halogenation"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-2-x13",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "One-step: reactions of carboxylic acids/derivatives",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "Which change works simply by mixing the two reagents, with no extra activation?",
+      "options": [
+        "Acid chloride plus amine → amide",
+        "Carboxylate plus chloride ion → acid chloride",
+        "Amide plus alcohol → ester at 25 °C",
+        "Amide plus chloride ion → acid chloride",
+        "Ester plus chloride ion → acid chloride"
+      ],
+      "answer": 0,
+      "explanation": "Reactions of acid derivatives run from more reactive to less reactive. Acid chlorides are at the top and amides near the bottom.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "Oxide is a very poor leaving group."
+        },
+        {
+          "i": 2,
+          "why": "Nitrogen is a poor leaving group.",
+          "weakest": true
+        },
+        {
+          "i": 3,
+          "why": "This goes toward the more reactive compound."
+        },
+        {
+          "i": 4,
+          "why": "Chloride is the better leaving group, so it does not stay."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Chemistry of Acid Halides",
+          "url": "https://openstax.org/books/organic-chemistry/pages/21-4-chemistry-of-acid-halides"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-2-x14",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "One-step: reactions of ketones and aldehydes",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Acetone reacts with excess methanol and a trace of acid while water is removed. What forms?",
+      "options": [
+        "An alkene",
+        "An acetal, 2,2-dimethoxypropane",
+        "An imine",
+        "An ester, methyl acetate",
+        "A tertiary alcohol"
+      ],
+      "answer": 1,
+      "explanation": "Two molecules of alcohol replace the C=O oxygen, which leaves as water. Removing water drives the reaction forward, and adding acid and water reverses it.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This needs a Wittig reagent.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "This needs a primary amine."
+        },
+        {
+          "i": 3,
+          "why": "Ketones do not turn into esters this way."
+        },
+        {
+          "i": 4,
+          "why": "This needs a Grignard reagent."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Nucleophilic Addition of Hydride and Grignard Reagents: Alcohol Formation",
+          "url": "https://openstax.org/books/organic-chemistry/pages/19-7-nucleophilic-addition-of-hydride-and-grignard-reagents-alcohol-formation"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-2-x15",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "One-step: reactions of alpha-carbonyl compounds",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Two molecules of acetaldehyde react in dilute NaOH at low temperature. What forms?",
+      "options": [
+        "Acetic acid and ethanol",
+        "4-Hydroxybutanal",
+        "Ethyl acetate",
+        "Butane-2,3-dione",
+        "3-Hydroxybutanal"
+      ],
+      "answer": 4,
+      "explanation": "The enolate of one molecule attacks the carbonyl of the other. This aldol product has OH on carbon 3, and heating it removes water.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This happens with aldehydes that have no alpha hydrogen."
+        },
+        {
+          "i": 1,
+          "why": "The OH is on the carbon next to the alpha carbon.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "This would need a different reaction type."
+        },
+        {
+          "i": 3,
+          "why": "The new bond does not join the two carbonyl carbons."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Alkylation of Enolate Ions",
+          "url": "https://openstax.org/books/organic-chemistry/pages/22-7-alkylation-of-enolate-ions"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-2-x17",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "Two-step",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Which two steps turn 1-butene into 2-butanone?",
+      "options": [
+        "H2 and Pd, then PCC",
+        "Ozone, then zinc",
+        "H2O with H⁺, then chromic acid",
+        "HBr, then NaCN",
+        "BH3 then H2O2, then PCC"
+      ],
+      "answer": 2,
+      "explanation": "Markovnikov addition of water gives 2-butanol. Oxidation of this secondary alcohol gives the ketone.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "An alkane does not react with PCC.",
+          "weakest": true
+        },
+        {
+          "i": 1,
+          "why": "This cuts the chain into two aldehydes."
+        },
+        {
+          "i": 3,
+          "why": "This adds a carbon."
+        },
+        {
+          "i": 4,
+          "why": "This gives butanal."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Reduction of Alkenes: Hydrogenation",
+          "url": "https://openstax.org/books/organic-chemistry/pages/8-6-reduction-of-alkenes-hydrogenation"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-2-x20",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "Reactivity across multiple functional groups",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "A molecule has an alkene and an aldehyde. Which reagent reduces only the aldehyde?",
+      "options": [
+        "NaBH4",
+        "mCPBA",
+        "H2 with Pd",
+        "Br2",
+        "O3 then zinc"
+      ],
+      "answer": 0,
+      "explanation": "Hydride attacks the electron-poor carbon of C=O and ignores an ordinary C=C. Hydrogen with a metal catalyst does the opposite.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "This adds oxygen to the alkene.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "This reduces the alkene readily."
+        },
+        {
+          "i": 3,
+          "why": "This adds to the alkene."
+        },
+        {
+          "i": 4,
+          "why": "This cuts the alkene."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Alcohols from Carbonyl Compounds: Reduction",
+          "url": "https://openstax.org/books/organic-chemistry/pages/17-4-alcohols-from-carbonyl-compounds-reduction"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-2-x21",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "One-step: other reactions",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Which product forms when 1-hexyne is treated with NaNH2 and then with bromoethane?",
+      "options": [
+        "3-Hexyne",
+        "1-Hexene",
+        "3-Octyne",
+        "2-Octyne",
+        "1-Octyne"
+      ],
+      "answer": 2,
+      "explanation": "NaNH2 removes the terminal hydrogen, and the anion attacks bromoethane by SN2. This joins C2H5 to C≡C–C4H9 and makes an eight-carbon chain with the triple bond at carbon 3.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "The product must gain two carbons.",
+          "weakest": true
+        },
+        {
+          "i": 1,
+          "why": "NaNH2 is a base here and adds no hydrogen."
+        },
+        {
+          "i": 3,
+          "why": "The triple bond would have to move."
+        },
+        {
+          "i": 4,
+          "why": "The new carbons join at the end with the triple bond, so the bond is no longer terminal."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Alkyne Acidity: Formation of Acetylide Anions",
+          "url": "https://openstax.org/books/organic-chemistry/pages/9-7-alkyne-acidity-formation-of-acetylide-anions"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-3-x1",
+      "section": "ochem",
+      "category": "OC-3",
+      "topic": "Ranking acidity/basicity across functional groups",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Which of these is the strongest base?",
+      "options": [
+        "HC≡C⁻",
+        "CH3CH2⁻",
+        "CH3O⁻",
+        "F⁻",
+        "NH2⁻"
+      ],
+      "answer": 1,
+      "explanation": "The strongest base comes from the weakest acid. Ethane has a pKa of about 50, higher than any of the others.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "Its conjugate acid has a pKa of about 25."
+        },
+        {
+          "i": 2,
+          "why": "Its conjugate acid has a pKa of about 16."
+        },
+        {
+          "i": 3,
+          "why": "Its conjugate acid has a pKa of about 3.",
+          "weakest": true
+        },
+        {
+          "i": 4,
+          "why": "Its conjugate acid has a pKa of about 36."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Organic Acids and Organic Bases",
+          "url": "https://openstax.org/books/organic-chemistry/pages/2-10-organic-acids-and-organic-bases"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-3-x2",
+      "section": "ochem",
+      "category": "OC-3",
+      "topic": "Ranking acidity/basicity across functional groups",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Which compound is acidic enough to react with NaHCO3 and release CO2?",
+      "options": [
+        "CH3COCH3",
+        "C6H5OH",
+        "CH3CH2OH",
+        "HC≡CH",
+        "CH3CH2COOH"
+      ],
+      "answer": 4,
+      "explanation": "Carbonic acid has a pKa near 6.4. Only an acid stronger than that gives CO2 with bicarbonate, and carboxylic acids have a pKa of about 5.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "Its pKa is about 19."
+        },
+        {
+          "i": 1,
+          "why": "Its pKa is about 10, too high for bicarbonate."
+        },
+        {
+          "i": 2,
+          "why": "Its pKa is about 16."
+        },
+        {
+          "i": 3,
+          "why": "Its pKa is about 25.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Organic Acids and Organic Bases",
+          "url": "https://openstax.org/books/organic-chemistry/pages/2-10-organic-acids-and-organic-bases"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-3-x5",
+      "section": "ochem",
+      "category": "OC-3",
+      "topic": "Structure analysis within functional groups: electronegativity",
+      "skill": "skill-1",
+      "difficulty": "easy",
+      "format": "standard",
+      "stem": "Which hydrogen in CH3CH2CH2OH is most acidic?",
+      "options": [
+        "One on the carbon next to oxygen",
+        "All are equal",
+        "One on the end carbon",
+        "The one on oxygen",
+        "One on the middle carbon"
+      ],
+      "answer": 3,
+      "explanation": "Oxygen is more electronegative than carbon, so it holds the negative charge better after the proton leaves. O–H has a pKa of about 16 and C–H about 50.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "Carbon holds negative charge poorly."
+        },
+        {
+          "i": 1,
+          "why": "The atom that bears the charge differs.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "Carbon holds negative charge poorly."
+        },
+        {
+          "i": 4,
+          "why": "Carbon holds negative charge poorly."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Organic Acids and Organic Bases",
+          "url": "https://openstax.org/books/organic-chemistry/pages/2-10-organic-acids-and-organic-bases"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-3-x7",
+      "section": "ochem",
+      "category": "OC-3",
+      "topic": "Structure analysis within functional groups: resonance",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "Which phenol is the most acidic?",
+      "options": [
+        "4-Methylphenol",
+        "3-Methylphenol",
+        "4-Methoxyphenol",
+        "Phenol",
+        "4-Nitrophenol"
+      ],
+      "answer": 4,
+      "explanation": "A nitro group in the para position shares the negative charge of the phenoxide through resonance. The pKa falls from 10 to about 7.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "The methyl group gives electrons and weakens the acid."
+        },
+        {
+          "i": 1,
+          "why": "The methyl group gives electrons slightly.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "The methoxy group gives electrons by resonance."
+        },
+        {
+          "i": 3,
+          "why": "It has no extra group to pull electrons."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Acidity of Alpha Hydrogen Atoms: Enolate Ion Formation",
+          "url": "https://openstax.org/books/organic-chemistry/pages/22-5-acidity-of-alpha-hydrogen-atoms-enolate-ion-formation"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-3-x8",
+      "section": "ochem",
+      "category": "OC-3",
+      "topic": "Structure analysis within functional groups: inductive effect",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Which acid is strongest?",
+      "options": [
+        "2-Chloropropanoic acid",
+        "3-Fluoropropanoic acid",
+        "Propanoic acid",
+        "2-Fluoropropanoic acid",
+        "2-Bromopropanoic acid"
+      ],
+      "answer": 3,
+      "explanation": "The inductive effect is strongest when the group is very electronegative and close to the acid. Fluorine on carbon 2 meets both conditions.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "Chlorine is less electronegative than fluorine."
+        },
+        {
+          "i": 1,
+          "why": "The fluorine is farther from COOH."
+        },
+        {
+          "i": 2,
+          "why": "It has no group that pulls electrons.",
+          "weakest": true
+        },
+        {
+          "i": 4,
+          "why": "Bromine is less electronegative than fluorine."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Substituent Effects on Acidity",
+          "url": "https://openstax.org/books/organic-chemistry/pages/20-4-substituent-effects-on-acidity"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-3-x11",
+      "section": "ochem",
+      "category": "OC-3",
+      "topic": "Prediction of products & equilibria",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Which base can fully remove a proton from ethanol (pKa 16)?",
+      "options": [
+        "NaCl",
+        "NaH",
+        "NH3",
+        "CH3COONa",
+        "NaHCO3"
+      ],
+      "answer": 1,
+      "explanation": "The conjugate acid of hydride is H2, with a pKa of about 35. The large gap drives the reaction to completion, and H2 gas also escapes.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "Chloride is a very weak base."
+        },
+        {
+          "i": 2,
+          "why": "Its conjugate acid has a pKa of about 9.",
+          "weakest": true
+        },
+        {
+          "i": 3,
+          "why": "Its conjugate acid has a pKa of about 5."
+        },
+        {
+          "i": 4,
+          "why": "Its conjugate acid has a pKa of about 6."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Predicting Acid–Base Reactions from pKa Values",
+          "url": "https://openstax.org/books/organic-chemistry/pages/2-9-predicting-acid-base-reactions-from-pka-values"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-3-x12",
+      "section": "ochem",
+      "category": "OC-3",
+      "topic": "Prediction of products & equilibria",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "HA (pKa 9) reacts with B⁻, whose conjugate acid HB has pKa 11. What is K for HA + B⁻ ⇌ A⁻ + HB?",
+      "options": [
+        "2",
+        "10⁹",
+        "10²",
+        "10⁻²",
+        "10²⁰"
+      ],
+      "answer": 2,
+      "explanation": "The reaction goes from the stronger acid to the weaker one, so K is greater than 1. Its size is ten to the power of the gap: 11 − 9 = 2.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This is the difference in pKa, not ten to that power."
+        },
+        {
+          "i": 1,
+          "why": "This uses only the pKa of HA."
+        },
+        {
+          "i": 3,
+          "why": "This is K for the reverse reaction."
+        },
+        {
+          "i": 4,
+          "why": "This adds the two values instead of subtracting.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Predicting Acid–Base Reactions from pKa Values",
+          "url": "https://openstax.org/books/organic-chemistry/pages/2-9-predicting-acid-base-reactions-from-pka-values"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-4-x1",
+      "section": "ochem",
+      "category": "OC-4",
+      "topic": "Structure: polarity",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Which molecule has the largest dipole moment?",
+      "options": [
+        "cis-1,2-Dichloroethene",
+        "1,4-Dichlorobenzene",
+        "Ethene",
+        "Tetrachloromethane",
+        "trans-1,2-Dichloroethene"
+      ],
+      "answer": 0,
+      "explanation": "In the cis isomer both C–Cl dipoles point to the same side and add up. This also gives it a higher boiling point than the trans isomer.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "The two C–Cl dipoles point in opposite directions and cancel.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "It has no polar bonds to speak of."
+        },
+        {
+          "i": 3,
+          "why": "The four dipoles cancel."
+        },
+        {
+          "i": 4,
+          "why": "The two C–Cl dipoles cancel."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Noncovalent Interactions between Molecules",
+          "url": "https://openstax.org/books/organic-chemistry/pages/2-12-noncovalent-interactions-between-molecules"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-4-x2",
+      "section": "ochem",
+      "category": "OC-4",
+      "topic": "Structure: intermolecular forces",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Why does trimethylamine boil lower than propylamine, which has the same formula?",
+      "options": [
+        "It is more polar",
+        "It has no N–H bond",
+        "It is ionic",
+        "It has more carbon atoms",
+        "It is heavier"
+      ],
+      "answer": 1,
+      "explanation": "Without an N–H bond, trimethylamine molecules cannot hydrogen bond with one another. Propylamine can, so it takes more energy to boil.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "Polarity does not explain a lower boiling point.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "Neither compound is ionic."
+        },
+        {
+          "i": 3,
+          "why": "Both have three."
+        },
+        {
+          "i": 4,
+          "why": "They have the same mass."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Noncovalent Interactions between Molecules",
+          "url": "https://openstax.org/books/organic-chemistry/pages/2-12-noncovalent-interactions-between-molecules"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-4-x5",
+      "section": "ochem",
+      "category": "OC-4",
+      "topic": "Laboratory theory & techniques: chromatography",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "On a silica plate with hexane and ethyl acetate, which compound has the lowest Rf?",
+      "options": [
+        "Naphthalene",
+        "Toluene",
+        "Anisole",
+        "Benzoic acid",
+        "Ethyl benzoate"
+      ],
+      "answer": 3,
+      "explanation": "Silica is polar and holds polar compounds. The COOH group hydrogen bonds strongly to the surface, so benzoic acid stays near the starting line.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "It is nonpolar and moves far."
+        },
+        {
+          "i": 1,
+          "why": "It is nonpolar and moves far.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "It is only slightly polar."
+        },
+        {
+          "i": 4,
+          "why": "It is only moderately polar."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Noncovalent Interactions between Molecules",
+          "url": "https://openstax.org/books/organic-chemistry/pages/2-12-noncovalent-interactions-between-molecules"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-4-x7",
+      "section": "ochem",
+      "category": "OC-4",
+      "topic": "Laboratory theory & techniques: distillation",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "A compound boils at 250 °C at 1 atm but breaks down at 200 °C. How can it be distilled?",
+      "options": [
+        "Under reduced pressure",
+        "By heating faster",
+        "By simple distillation at 1 atm",
+        "In a longer condenser",
+        "By adding salt"
+      ],
+      "answer": 0,
+      "explanation": "A liquid boils when its vapor pressure equals the pressure above it. Lowering that pressure lets it boil at a safe temperature.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "It would still reach 200 °C."
+        },
+        {
+          "i": 2,
+          "why": "It would break down before it boils."
+        },
+        {
+          "i": 3,
+          "why": "This cools vapor but does not lower the boiling point.",
+          "weakest": true
+        },
+        {
+          "i": 4,
+          "why": "This raises the boiling point."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Noncovalent Interactions between Molecules",
+          "url": "https://openstax.org/books/organic-chemistry/pages/2-12-noncovalent-interactions-between-molecules"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-4-x8",
+      "section": "ochem",
+      "category": "OC-4",
+      "topic": "Laboratory theory & techniques: general",
+      "skill": "skill-3",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "An unknown melts at 121–122 °C. Mixed with pure benzoic acid, it still melts at 121–122 °C. What does this show?",
+      "options": [
+        "The two reacted",
+        "The unknown is impure",
+        "Nothing at all",
+        "The unknown is a different compound",
+        "The unknown is benzoic acid"
+      ],
+      "answer": 4,
+      "explanation": "Two different solids lower each other’s melting point even when they melt at the same temperature alone. No change means they are the same substance.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "A reaction would change the melting point."
+        },
+        {
+          "i": 1,
+          "why": "A narrow range shows that it is pure."
+        },
+        {
+          "i": 2,
+          "why": "The mixed melting point is a good test.",
+          "weakest": true
+        },
+        {
+          "i": 3,
+          "why": "A mixture would then melt lower and over a wider range."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Noncovalent Interactions between Molecules",
+          "url": "https://openstax.org/books/organic-chemistry/pages/2-12-noncovalent-interactions-between-molecules"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-4-x11",
+      "section": "ochem",
+      "category": "OC-4",
+      "topic": "Spectroscopy: infrared",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "An IR spectrum shows a sharp band at 2250 cm⁻¹ and no band near 1700 or 3300 cm⁻¹. Which compound fits?",
+      "options": [
+        "1-Propyne",
+        "1-Propanol",
+        "Propanenitrile",
+        "Propanoic acid",
+        "Propanone"
+      ],
+      "answer": 2,
+      "explanation": "A band near 2250 is a triple bond. A nitrile shows no band near 3300, while a terminal alkyne does.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "Its C–H on the triple bond absorbs near 3300.",
+          "weakest": true
+        },
+        {
+          "i": 1,
+          "why": "It has a broad O–H near 3300."
+        },
+        {
+          "i": 3,
+          "why": "It has C=O near 1710 and a very broad O–H."
+        },
+        {
+          "i": 4,
+          "why": "It has C=O near 1715."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Infrared Spectra of Some Common Functional Groups",
+          "url": "https://openstax.org/books/organic-chemistry/pages/12-8-infrared-spectra-of-some-common-functional-groups"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-4-x12",
+      "section": "ochem",
+      "category": "OC-4",
+      "topic": "Spectroscopy: multi-spectra",
+      "skill": "skill-3",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "C4H8O shows a strong IR band at 1715 cm⁻¹. Its proton NMR has a singlet (3H), a quartet (2H) and a triplet (3H). What is it?",
+      "options": [
+        "2-Methylpropanal",
+        "Tetrahydrofuran",
+        "2-Butanone",
+        "Butanal",
+        "1-Buten-3-ol"
+      ],
+      "answer": 2,
+      "explanation": "The quartet and triplet are an ethyl group, and the singlet is a CH3 on C=O. This gives CH3COCH2CH3.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This would show a doublet for six hydrogens."
+        },
+        {
+          "i": 1,
+          "why": "This has no C=O band."
+        },
+        {
+          "i": 3,
+          "why": "This would show an aldehyde hydrogen near 9.8 ppm."
+        },
+        {
+          "i": 4,
+          "why": "This would show O–H and alkene signals.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Uses of 1H NMR Spectroscopy",
+          "url": "https://openstax.org/books/organic-chemistry/pages/13-9-uses-of-1h-nmr-spectroscopy"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-5-x1",
+      "section": "ochem",
+      "category": "OC-5",
+      "topic": "Nomenclature: functional groups",
+      "skill": "skill-1",
+      "difficulty": "easy",
+      "format": "standard",
+      "stem": "Which functional group is found in CH3CH2OCH2CH3?",
+      "options": [
+        "Ether",
+        "Aldehyde",
+        "Alcohol",
+        "Ester",
+        "Ketone"
+      ],
+      "answer": 0,
+      "explanation": "An oxygen between two carbon groups, with no C=O next to it, is an ether. This one is diethyl ether.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "This needs a C=O with a hydrogen on it.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "This needs an O–H bond."
+        },
+        {
+          "i": 3,
+          "why": "This needs a C=O beside the oxygen."
+        },
+        {
+          "i": 4,
+          "why": "This needs a C=O group."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Functional Groups",
+          "url": "https://openstax.org/books/organic-chemistry/pages/3-1-functional-groups"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-5-x2",
+      "section": "ochem",
+      "category": "OC-5",
+      "topic": "Nomenclature: IUPAC rules",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "What is the IUPAC name of CH3CH=CHCH2CH(CH3)2?",
+      "options": [
+        "5-Methyl-3-hexene",
+        "2-Methyl-4-hexene",
+        "4-Methyl-2-pentene",
+        "5-Methyl-2-hexene",
+        "2-Methyl-2-hexene"
+      ],
+      "answer": 3,
+      "explanation": "Number so the double bond gets the lowest number, starting from the left. The double bond starts at carbon 2, and the methyl group is on carbon 5.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "The double bond starts at carbon 2."
+        },
+        {
+          "i": 1,
+          "why": "This numbers from the wrong end, so the double bond has a higher number."
+        },
+        {
+          "i": 2,
+          "why": "The main chain has six carbons.",
+          "weakest": true
+        },
+        {
+          "i": 4,
+          "why": "The methyl is not on the double bond."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Naming Alcohols and Phenols",
+          "url": "https://openstax.org/books/organic-chemistry/pages/17-1-naming-alcohols-and-phenols"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-5-x5",
+      "section": "ochem",
+      "category": "OC-5",
+      "topic": "Stereochemistry: isomer relationships",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "What is the relationship between 1-propanol and 2-propanol?",
+      "options": [
+        "Diastereomers",
+        "Resonance forms",
+        "Enantiomers",
+        "Conformers",
+        "Constitutional isomers"
+      ],
+      "answer": 4,
+      "explanation": "Both are C3H8O, but the OH is on a different carbon. Different connections mean constitutional isomers.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "These have the same connections."
+        },
+        {
+          "i": 1,
+          "why": "These differ only in electrons.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "These have the same connections and are mirror images."
+        },
+        {
+          "i": 3,
+          "why": "These change into each other by turning bonds."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Meso Compounds",
+          "url": "https://openstax.org/books/organic-chemistry/pages/5-7-meso-compounds"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-5-x7",
+      "section": "ochem",
+      "category": "OC-5",
+      "topic": "Stereochemistry: chirality",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "What is the configuration of a stereocenter whose groups rank OH > COOH > CH3 > H, with H pointing toward you and OH → COOH → CH3 running clockwise?",
+      "options": [
+        "Meso",
+        "S",
+        "R",
+        "E",
+        "Z"
+      ],
+      "answer": 1,
+      "explanation": "Clockwise normally means R, but the lowest group must point away. Here it points toward you, so the answer is reversed.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This needs at least two stereocenters.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "This would be right if H pointed away."
+        },
+        {
+          "i": 3,
+          "why": "This label is for double bonds."
+        },
+        {
+          "i": 4,
+          "why": "This label is for double bonds."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · The Reason for Handedness in Molecules: Chirality",
+          "url": "https://openstax.org/books/organic-chemistry/pages/5-2-the-reason-for-handedness-in-molecules-chirality"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-5-x8",
+      "section": "ochem",
+      "category": "OC-5",
+      "topic": "Structure & bonding: aromaticity",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "How many pi electrons does naphthalene (two fused benzene rings) have, and is it aromatic?",
+      "options": [
+        "10, antiaromatic",
+        "8, antiaromatic",
+        "6, aromatic",
+        "12, aromatic",
+        "10, aromatic"
+      ],
+      "answer": 4,
+      "explanation": "It has five double bonds, which give 10 pi electrons. With n = 2, the 4n + 2 rule gives 10, and the molecule is flat and fully conjugated.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "10 fits the 4n + 2 rule."
+        },
+        {
+          "i": 1,
+          "why": "Naphthalene has five double bonds, not four."
+        },
+        {
+          "i": 2,
+          "why": "This is a single benzene ring.",
+          "weakest": true
+        },
+        {
+          "i": 3,
+          "why": "This counts two separate benzene rings."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Aromatic Ions",
+          "url": "https://openstax.org/books/organic-chemistry/pages/15-4-aromatic-ions"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-5-x11",
+      "section": "ochem",
+      "category": "OC-5",
+      "topic": "Structure & bonding: bond angles/lengths",
+      "skill": "skill-2",
+      "difficulty": "easy",
+      "format": "standard",
+      "stem": "What is the approximate C–C–C bond angle around the middle carbon of propene?",
+      "options": [
+        "90°",
+        "104.5°",
+        "109.5°",
+        "120°",
+        "180°"
+      ],
+      "answer": 3,
+      "explanation": "The middle carbon has three groups around it and is sp². Three groups spread out in a plane at about 120°.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "No normal carbon bonds have this angle."
+        },
+        {
+          "i": 1,
+          "why": "This is the angle in water."
+        },
+        {
+          "i": 2,
+          "why": "This is for an sp³ carbon."
+        },
+        {
+          "i": 4,
+          "why": "This is for an sp carbon.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · sp Hybrid Orbitals and the Structure of Acetylene",
+          "url": "https://openstax.org/books/organic-chemistry/pages/1-9-sp-hybrid-orbitals-and-the-structure-of-acetylene"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-5-x12",
+      "section": "ochem",
+      "category": "OC-5",
+      "topic": "Structure & bonding: relative stability/reactivity",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Which radical is the most stable?",
+      "options": [
+        "Isopropyl, (CH3)2CH•",
+        "Benzyl, C6H5CH2•",
+        "Phenyl, C6H5•",
+        "Methyl, CH3•",
+        "Ethyl, CH3CH2•"
+      ],
+      "answer": 1,
+      "explanation": "The unpaired electron spreads over the ortho and para carbons of the ring. This sharing makes a benzyl radical more stable than even a tertiary one.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "It is secondary, with no resonance."
+        },
+        {
+          "i": 2,
+          "why": "Its electron sits in an sp² orbital outside the pi system.",
+          "weakest": true
+        },
+        {
+          "i": 3,
+          "why": "It has no neighbors to share electrons."
+        },
+        {
+          "i": 4,
+          "why": "It is primary, with little help."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Stability of Alkenes",
+          "url": "https://openstax.org/books/organic-chemistry/pages/7-6-stability-of-alkenes"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    }
+  ]
 }

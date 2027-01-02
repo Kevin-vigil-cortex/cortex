@@ -5,7 +5,7 @@
   "authoredOn": "2026-09-16",
   "author": "coding agent (Claude), original text",
   "reviewStatus": "Local authored-content check only; independent subject review pending.",
-  "sourceCheckedOn": "2026-09-16",
+  "sourceCheckedOn": "2027-01-02",
   "contentNote": "Original Cortex flashcard text. The ADA DAT outline is the alignment target only; no ADA, prep-company or forum material is reproduced.",
   "sources": [
     {
@@ -30,6 +30,38 @@
       "section": "pat",
       "category": "PAT-ANG",
       "topic": "Pairwise comparison"
+    },
+    {
+      "id": "p2d-paper-folding-method-1",
+      "front": "Order for opening folds",
+      "back": "Last fold first. Mirror each hole across the fold line.",
+      "section": "pat",
+      "category": "PAT-HOLE",
+      "topic": "Reverse unfolding"
+    },
+    {
+      "id": "p2d-paper-folding-method-2",
+      "front": "How many holes does one punch make?",
+      "back": "One for every layer under it.",
+      "section": "pat",
+      "category": "PAT-HOLE",
+      "topic": "Layer counting"
+    },
+    {
+      "id": "p2d-paper-folding-method-3",
+      "front": "Fold on the top-left to bottom-right diagonal",
+      "back": "Swap row and column: (1, 3) pairs with (3, 1).",
+      "section": "pat",
+      "category": "PAT-HOLE",
+      "topic": "Diagonal folds"
+    },
+    {
+      "id": "p2d-paper-folding-method-4",
+      "front": "Distance rule",
+      "back": "A hole and its partner are the same distance from the fold line, on opposite sides.",
+      "section": "pat",
+      "category": "PAT-HOLE",
+      "topic": "Reflection across a fold"
     }
   ]
 }

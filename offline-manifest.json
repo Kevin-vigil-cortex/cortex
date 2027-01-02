@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "build": "3c7c9c6d37370dd16999",
+  "build": "916cdf3b196f6293ab51",
   "packs": [
     {
       "id": "mcat",
@@ -51,13 +51,13 @@
         },
         {
           "url": "/academy.js",
-          "bytes": 11158,
-          "sha256": "21436247a0ae2c5710d220efb6e49a93ee5ff00b18c818c899d6d62e074d89be"
+          "bytes": 11176,
+          "sha256": "213330731bdb65a54b2cdb6a6ec76d548259511b3f839421a6c5345eb262aad1"
         },
         {
           "url": "/app.js",
           "bytes": 125882,
-          "sha256": "a9583e4cfcda75f65d1df138c98ad69438d4298b035c3d0c8e091b9a047f8ebe"
+          "sha256": "f4fcc3391984bd774cf2039809edb3bf8572e646eb16f12c0f473760f126b2ca"
         },
         {
           "url": "/assets/fonts/cormorant-garamond-latin-wght-italic.woff2",
@@ -96,8 +96,8 @@
         },
         {
           "url": "/changelog.js",
-          "bytes": 49882,
-          "sha256": "ff9db948f0d03dbcec559f89fb1b39f6129a6ba8e0a233c0bec00085552303f5"
+          "bytes": 50702,
+          "sha256": "1cd67f756e44d2f7be5cd971ca2346dd83e00fb3af2dc4a1c27e5e26c12eaf07"
         },
         {
           "url": "/clinical-shift.css",
@@ -111,8 +111,8 @@
         },
         {
           "url": "/data/academy-curriculum.json",
-          "bytes": 292676,
-          "sha256": "9c25051a6df2d16852dd36a3b47431d023a0ddd18979136a8ead299a4945ce2d"
+          "bytes": 310829,
+          "sha256": "bf388296ee76d5a5bdc33b0a2f90148245d78f6795d0e2a7eca266101b0da9da"
         },
         {
           "url": "/data/index.json",
@@ -197,7 +197,7 @@
         {
           "url": "/index.html",
           "bytes": 9614,
-          "sha256": "c57db528523aff126e5400cee748e677c447d2c3e971f26709e0cf727ba540af"
+          "sha256": "e00bef1093883f3705e2abc0127d57df423a13f1b9392f34193bb5f5ee096fcf"
         },
         {
           "url": "/lab-cps-atlas.css",
@@ -385,13 +385,13 @@
         },
         {
           "url": "/academy.js",
-          "bytes": 11158,
-          "sha256": "21436247a0ae2c5710d220efb6e49a93ee5ff00b18c818c899d6d62e074d89be"
+          "bytes": 11176,
+          "sha256": "213330731bdb65a54b2cdb6a6ec76d548259511b3f839421a6c5345eb262aad1"
         },
         {
           "url": "/app.js",
           "bytes": 125882,
-          "sha256": "a9583e4cfcda75f65d1df138c98ad69438d4298b035c3d0c8e091b9a047f8ebe"
+          "sha256": "f4fcc3391984bd774cf2039809edb3bf8572e646eb16f12c0f473760f126b2ca"
         },
         {
           "url": "/assets/fonts/cormorant-garamond-latin-wght-italic.woff2",
@@ -430,8 +430,8 @@
         },
         {
           "url": "/changelog.js",
-          "bytes": 49882,
-          "sha256": "ff9db948f0d03dbcec559f89fb1b39f6129a6ba8e0a233c0bec00085552303f5"
+          "bytes": 50702,
+          "sha256": "1cd67f756e44d2f7be5cd971ca2346dd83e00fb3af2dc4a1c27e5e26c12eaf07"
         },
         {
           "url": "/clinical-shift.css",
@@ -511,12 +511,12 @@
         {
           "url": "/dat.js",
           "bytes": 19800,
-          "sha256": "cb48ca89309d463a8748d1ae9d91592b3e768c9a28ccb866c9292c0a499f7663"
+          "sha256": "44f9b8cee096532250d5b0fd06bd1d027759156e0be637f754ef9f0341656fef"
         },
         {
           "url": "/data/academy-curriculum.json",
-          "bytes": 292676,
-          "sha256": "9c25051a6df2d16852dd36a3b47431d023a0ddd18979136a8ead299a4945ce2d"
+          "bytes": 310829,
+          "sha256": "bf388296ee76d5a5bdc33b0a2f90148245d78f6795d0e2a7eca266101b0da9da"
         },
         {
           "url": "/data/dat-cards-bio-cell.json",
@@ -540,63 +540,63 @@
         },
         {
           "url": "/data/dat-cards-gc-matter.json",
-          "bytes": 1369,
-          "sha256": "174270e11ae1e6e790ef73559b9148c7e07ab789e42f84daa516024a8903cf17"
+          "bytes": 7984,
+          "sha256": "2b68bde0b4931403933195f0234e3da780cf62473b6b07854805877de692f187"
         },
         {
           "url": "/data/dat-cards-gc-reactions.json",
-          "bytes": 580,
-          "sha256": "e0577817b65db556296fbeb938e2e93a2276aca418682ad73b44a8544c44305f"
+          "bytes": 10901,
+          "sha256": "6ee596c2cb3d646ea0ef4351839758545362142f0cf2aebe0a4a3a20344bddc1"
         },
         {
           "url": "/data/dat-cards-gc-structure.json",
-          "bytes": 580,
-          "sha256": "0f32d9091d16d62c98e1a035d4f81ada3990204f2657c19a5125f41ceb6fc84a"
+          "bytes": 11027,
+          "sha256": "03e1251504a781127037bd139186ac0e18d8566da1b5a3f0f4b3e9ec569c0383"
         },
         {
           "url": "/data/dat-cards-oc-acidbase.json",
-          "bytes": 589,
-          "sha256": "6cd0177826a95c3160ca71ea17795b70c8941f817794aed33af8631de026b9e9"
+          "bytes": 9253,
+          "sha256": "5ce53dce860b7d2e3f60cb9479fb2bd763797f472656cb27049cc1acfcf1a4b7"
         },
         {
           "url": "/data/dat-cards-oc-mechanisms.json",
-          "bytes": 1634,
-          "sha256": "4de356e0980a5d2d7bd4fcce58b76f118968cb862eee6709b1929c8bab99362d"
+          "bytes": 4578,
+          "sha256": "d560f54241768b26755fce5bd5190597c2281ddb01efcb0c3a7ccb0b67ae49f7"
         },
         {
           "url": "/data/dat-cards-oc-structure.json",
-          "bytes": 590,
-          "sha256": "123f563bebc4aaff7e49eba2fe03bf481b3ad86d06c0154fcb4bc46d9f3f19b6"
+          "bytes": 9831,
+          "sha256": "1ed81fe6049d8d751e55bc7a28a96372b6baad38d68d3446926a9a1335a52b63"
         },
         {
           "url": "/data/dat-cards-oc-synthesis.json",
-          "bytes": 590,
-          "sha256": "5a683e6625afb26661b45d1f92f1d271fb62c1b8b4f8f347965887849c97c183"
+          "bytes": 11589,
+          "sha256": "2647f403084b0841c9c0f7ffa4a303b768026012810fd3743f672b6d99acebc1"
         },
         {
           "url": "/data/dat-cards-pat-2d.json",
-          "bytes": 1344,
-          "sha256": "43f2ac3e97138878727fecbec1bd48eea9d000707106e68b11c37072daadec93"
+          "bytes": 2398,
+          "sha256": "cdab239d374fc9caebac3e1574fd5fcfa7443dda3a63ede8c075e015017553f3"
         },
         {
           "url": "/data/dat-cards-pat-3d.json",
-          "bytes": 576,
-          "sha256": "ddb1ec65a3dfd6e0803a556de7d514285304549e11a85c9d2ed641633627d383"
+          "bytes": 4931,
+          "sha256": "6b5fad6ed62869876c32373db940559b5fa178099c836a2f5db67996ff6caba7"
         },
         {
           "url": "/data/dat-cards-qr-applied.json",
-          "bytes": 590,
-          "sha256": "689f251cc223235ab7b3b098363bb24c91426eee3199feda4af1940b4838075d"
+          "bytes": 3263,
+          "sha256": "671b96e8bbd2499705e20a9187d9c8d362002b3b205078baf2ab8e135b1d4108"
         },
         {
           "url": "/data/dat-cards-qr-math.json",
-          "bytes": 1454,
-          "sha256": "828beb7924e308785c78885b5c73d50954b1ca8eb0f1ab40b8f795b97bb1807d"
+          "bytes": 5494,
+          "sha256": "ad4455ed65126c202dc64213f10624f40a1cb4e761e3bbed9146621597845e92"
         },
         {
           "url": "/data/dat-cards-rc.json",
-          "bytes": 1379,
-          "sha256": "93e19a1ed4793ec1ac7892b126fd9f6a1c86b8ae21b941570d9213dce344725f"
+          "bytes": 2453,
+          "sha256": "a2c6acf3b1450c781770afe2abb6ef78a87846869b7ffd47888690b1ea75607a"
         },
         {
           "url": "/data/dat-course-bio-cell.json",
@@ -620,63 +620,63 @@
         },
         {
           "url": "/data/dat-course-gc-matter.json",
-          "bytes": 9344,
-          "sha256": "3a66f3f18ff1f9d2209a33a6247e6d9225c16c684890f37d3deaff8cc4ce7cb3"
+          "bytes": 30723,
+          "sha256": "92c4946b4c9f13431377782f4caeb210d812f2b9aef057ba0482bfc5fd8df09a"
         },
         {
           "url": "/data/dat-course-gc-reactions.json",
-          "bytes": 942,
-          "sha256": "7c47a5c3a2548717b8ecc340c72efbcac4fe7d037d5429e4c20f1289b5ccd0d1"
+          "bytes": 34390,
+          "sha256": "d28e6abdf350381964cd1d0a8fc4c7feb4ea2f24c851fa8b486e41da5c02065f"
         },
         {
           "url": "/data/dat-course-gc-structure.json",
-          "bytes": 962,
-          "sha256": "ceea607c96ecfeb6ac33ff95db1d6aae796ff82dff0bd592a033115c01caa3eb"
+          "bytes": 34526,
+          "sha256": "8b3b8d14d5f2e586c13759005565be5d1361780531e8cd3e70a3e126e6544108"
         },
         {
           "url": "/data/dat-course-oc-acidbase.json",
-          "bytes": 959,
-          "sha256": "dd60f7fe08d52edf3ae17f23a7f8bfd4c197ae88db0d5f5ac665c675d375e905"
+          "bytes": 23099,
+          "sha256": "a82626d5ac871aad35d4f1cdb0c555c9cd8d6905190e5452ba4a2dbed2a66e7f"
         },
         {
           "url": "/data/dat-course-oc-mechanisms.json",
-          "bytes": 10639,
-          "sha256": "4ea6e0ce0ac3bc52659c2df02a0b1dcee3c6e0af4651f784422074d0161349ca"
+          "bytes": 18088,
+          "sha256": "a99d5565bd091ebc6144674da8c2f4ab47a3e6ad1ff2a38754884193251fe421"
         },
         {
           "url": "/data/dat-course-oc-structure.json",
-          "bytes": 920,
-          "sha256": "aa34ebbb1a91329dba49ce238e981e688f455f920b4ad5fb4c0b384ced8a65ac"
+          "bytes": 28943,
+          "sha256": "d62f7749e7612882aa6e256359dde26e4ef4eff1e50d42d919a31d90b85e5fa8"
         },
         {
           "url": "/data/dat-course-oc-synthesis.json",
-          "bytes": 946,
-          "sha256": "814fcdfc5144b350fcb4539f36fc25fb65efe6d6f10e26b7f8d7a22ebf4a7e5b"
+          "bytes": 30223,
+          "sha256": "9fca14e7b30669f6db8dbc0edf9c1a05470c52e9f11d678813b0d7146c0a2c57"
         },
         {
           "url": "/data/dat-course-pat-2d.json",
-          "bytes": 12108,
-          "sha256": "1f8c594505bb2a47fd906c163578753717c09dd5776c3b568dd621e1965cc39d"
+          "bytes": 20891,
+          "sha256": "6e5d329ac3d69802863630b264eaf75b58f6643095d2d014a408aa3874364c6c"
         },
         {
           "url": "/data/dat-course-pat-3d.json",
-          "bytes": 926,
-          "sha256": "6683352c57bb3b0b926494f37b18496e1072b705df67e5636368b5f99a905479"
+          "bytes": 33556,
+          "sha256": "d9f8ada0536a3367f50525c5b8f8c7268fb918a91a081b7a401bbdb7aba96b73"
         },
         {
           "url": "/data/dat-course-qr-applied.json",
-          "bytes": 934,
-          "sha256": "2c22afe9de68bb0e5cd3856314712f8a99180e68a7f4db954e2fc95f8b5b9265"
+          "bytes": 14095,
+          "sha256": "b9197f7af74d73a25b7f86600ee81380929bdf65ceb2ef3798d4f51411020315"
         },
         {
           "url": "/data/dat-course-qr-math.json",
-          "bytes": 10073,
-          "sha256": "637ae8ddbf7050c24a81c1c88cd99bd68a06578ad3ec1451c999a0ca516de834"
+          "bytes": 29767,
+          "sha256": "b08f0858b530822e0212c34db5d0b27106c8d944f02d97bcc5b95a8263f03335"
         },
         {
           "url": "/data/dat-course-rc.json",
-          "bytes": 10061,
-          "sha256": "b505585aea5a6939cb38a7c0b0a7fce90063019594eea09800fa86c8e7b1c09a"
+          "bytes": 17394,
+          "sha256": "d0c5219208759115a8b178ce5bf031944425803ae895cc56de1a0d44a92c6a17"
         },
         {
           "url": "/data/dat-outline.json",
@@ -695,13 +695,13 @@
         },
         {
           "url": "/data/dat-questions-bio-2.json",
-          "bytes": 635,
-          "sha256": "f2a7f46eb873c1acbd06291655959f73ce315099e0a12085f3aaec6f68c0b471"
+          "bytes": 86288,
+          "sha256": "f4b53d573535a505c06365af65469f7b109967954f5509319bab2bff3b810b38"
         },
         {
           "url": "/data/dat-questions-bio-3.json",
-          "bytes": 635,
-          "sha256": "aa64c951b37acf37c60dc62a1a866d3426f61e7decfdef456ae66b5609e1dcd9"
+          "bytes": 55907,
+          "sha256": "35f9e152c4245b3171cf1776b92544fa1e5926de7ec0fe73f77a04db25cab123"
         },
         {
           "url": "/data/dat-questions-gchem-1.json",
@@ -710,13 +710,13 @@
         },
         {
           "url": "/data/dat-questions-gchem-2.json",
-          "bytes": 641,
-          "sha256": "8af4f8a6f1ca27a0d6371da0eb36b1b93946672f2715b5178b9d87ffdc77a29c"
+          "bytes": 74683,
+          "sha256": "779653098fd2f08d615cd932dc10df386f02bfe1f64f1ff0d6176e1ac68cdd11"
         },
         {
           "url": "/data/dat-questions-gchem-3.json",
-          "bytes": 641,
-          "sha256": "e7e964cbe5ad7d1b0fcf9f99d2070393fc700a7e6aca7cc28c503c8f4d0c97aa"
+          "bytes": 41245,
+          "sha256": "a82cb314b495204ca45a23c1200f2caeeebbf4315a2ad3cbbd743d1816384cfe"
         },
         {
           "url": "/data/dat-questions-ochem-1.json",
@@ -725,13 +725,13 @@
         },
         {
           "url": "/data/dat-questions-ochem-2.json",
-          "bytes": 651,
-          "sha256": "b78271e6eba17d93688b032f15d3cf0811abc0682779a1a5b3d68ba123e020f6"
+          "bytes": 70357,
+          "sha256": "c7190f0cc29e254877addc0f3f5af67bd9788027ee4556fb7f37776cfdc925fb"
         },
         {
           "url": "/data/dat-questions-ochem-3.json",
-          "bytes": 651,
-          "sha256": "738c9e098e0acd2b29720b42df769bee86c08db6221d141ae4a3ba204a261336"
+          "bytes": 47371,
+          "sha256": "efea0db4c8110e4ac930a9b533ca51465cece6dc7c6da52cf4b7519591487f27"
         },
         {
           "url": "/data/dat-questions-qr-1.json",
@@ -740,13 +740,13 @@
         },
         {
           "url": "/data/dat-questions-qr-2.json",
-          "bytes": 786,
-          "sha256": "7d248e7913b1f2958be0c18a83d45a79871bdfba30253b3789a6a489c3450d36"
+          "bytes": 78783,
+          "sha256": "40ca87c90044370c63dc885a70f47eed435b61f26b3b65c25370709662df3dc8"
         },
         {
           "url": "/data/dat-questions-qr-3.json",
-          "bytes": 786,
-          "sha256": "b0b458c6ad05d7c70fd90cb60b10633040cf1c9534e8db0acacdfb1ab0e54b80"
+          "bytes": 43611,
+          "sha256": "d60273fd3debb98ae5f894d248641c8726979def87e0472fe844035a5bfdc49e"
         },
         {
           "url": "/data/dat-rc.json",
@@ -781,7 +781,7 @@
         {
           "url": "/index.html",
           "bytes": 9614,
-          "sha256": "c57db528523aff126e5400cee748e677c447d2c3e971f26709e0cf727ba540af"
+          "sha256": "e00bef1093883f3705e2abc0127d57df423a13f1b9392f34193bb5f5ee096fcf"
         },
         {
           "url": "/lab-cps-atlas.css",
@@ -914,13 +914,13 @@
         },
         {
           "url": "/academy.js",
-          "bytes": 11158,
-          "sha256": "21436247a0ae2c5710d220efb6e49a93ee5ff00b18c818c899d6d62e074d89be"
+          "bytes": 11176,
+          "sha256": "213330731bdb65a54b2cdb6a6ec76d548259511b3f839421a6c5345eb262aad1"
         },
         {
           "url": "/app.js",
           "bytes": 125882,
-          "sha256": "a9583e4cfcda75f65d1df138c98ad69438d4298b035c3d0c8e091b9a047f8ebe"
+          "sha256": "f4fcc3391984bd774cf2039809edb3bf8572e646eb16f12c0f473760f126b2ca"
         },
         {
           "url": "/assets/fonts/cormorant-garamond-latin-wght-italic.woff2",
@@ -959,8 +959,8 @@
         },
         {
           "url": "/changelog.js",
-          "bytes": 49882,
-          "sha256": "ff9db948f0d03dbcec559f89fb1b39f6129a6ba8e0a233c0bec00085552303f5"
+          "bytes": 50702,
+          "sha256": "1cd67f756e44d2f7be5cd971ca2346dd83e00fb3af2dc4a1c27e5e26c12eaf07"
         },
         {
           "url": "/clinical-shift.css",
@@ -974,8 +974,8 @@
         },
         {
           "url": "/data/academy-curriculum.json",
-          "bytes": 292676,
-          "sha256": "9c25051a6df2d16852dd36a3b47431d023a0ddd18979136a8ead299a4945ce2d"
+          "bytes": 310829,
+          "sha256": "bf388296ee76d5a5bdc33b0a2f90148245d78f6795d0e2a7eca266101b0da9da"
         },
         {
           "url": "/data/index.json",
@@ -1000,7 +1000,7 @@
         {
           "url": "/index.html",
           "bytes": 9614,
-          "sha256": "c57db528523aff126e5400cee748e677c447d2c3e971f26709e0cf727ba540af"
+          "sha256": "e00bef1093883f3705e2abc0127d57df423a13f1b9392f34193bb5f5ee096fcf"
         },
         {
           "url": "/lab-cps-atlas.css",
@@ -1128,13 +1128,13 @@
         },
         {
           "url": "/academy.js",
-          "bytes": 11158,
-          "sha256": "21436247a0ae2c5710d220efb6e49a93ee5ff00b18c818c899d6d62e074d89be"
+          "bytes": 11176,
+          "sha256": "213330731bdb65a54b2cdb6a6ec76d548259511b3f839421a6c5345eb262aad1"
         },
         {
           "url": "/app.js",
           "bytes": 125882,
-          "sha256": "a9583e4cfcda75f65d1df138c98ad69438d4298b035c3d0c8e091b9a047f8ebe"
+          "sha256": "f4fcc3391984bd774cf2039809edb3bf8572e646eb16f12c0f473760f126b2ca"
         },
         {
           "url": "/assets/fonts/cormorant-garamond-latin-wght-italic.woff2",
@@ -1173,8 +1173,8 @@
         },
         {
           "url": "/changelog.js",
-          "bytes": 49882,
-          "sha256": "ff9db948f0d03dbcec559f89fb1b39f6129a6ba8e0a233c0bec00085552303f5"
+          "bytes": 50702,
+          "sha256": "1cd67f756e44d2f7be5cd971ca2346dd83e00fb3af2dc4a1c27e5e26c12eaf07"
         },
         {
           "url": "/clinical-longitudinal-engine.js",
@@ -1203,8 +1203,8 @@
         },
         {
           "url": "/data/academy-curriculum.json",
-          "bytes": 292676,
-          "sha256": "9c25051a6df2d16852dd36a3b47431d023a0ddd18979136a8ead299a4945ce2d"
+          "bytes": 310829,
+          "sha256": "bf388296ee76d5a5bdc33b0a2f90148245d78f6795d0e2a7eca266101b0da9da"
         },
         {
           "url": "/data/cardiology.json",
@@ -1364,7 +1364,7 @@
         {
           "url": "/index.html",
           "bytes": 9614,
-          "sha256": "c57db528523aff126e5400cee748e677c447d2c3e971f26709e0cf727ba540af"
+          "sha256": "e00bef1093883f3705e2abc0127d57df423a13f1b9392f34193bb5f5ee096fcf"
         },
         {
           "url": "/lab-cps-atlas.css",
@@ -1492,8 +1492,8 @@
         },
         {
           "url": "/academy.js",
-          "bytes": 11158,
-          "sha256": "21436247a0ae2c5710d220efb6e49a93ee5ff00b18c818c899d6d62e074d89be"
+          "bytes": 11176,
+          "sha256": "213330731bdb65a54b2cdb6a6ec76d548259511b3f839421a6c5345eb262aad1"
         },
         {
           "url": "/anatomy-game.js",
@@ -1508,7 +1508,7 @@
         {
           "url": "/app.js",
           "bytes": 125882,
-          "sha256": "a9583e4cfcda75f65d1df138c98ad69438d4298b035c3d0c8e091b9a047f8ebe"
+          "sha256": "f4fcc3391984bd774cf2039809edb3bf8572e646eb16f12c0f473760f126b2ca"
         },
         {
           "url": "/assets/brain-lateral.svg",
@@ -1627,8 +1627,8 @@
         },
         {
           "url": "/changelog.js",
-          "bytes": 49882,
-          "sha256": "ff9db948f0d03dbcec559f89fb1b39f6129a6ba8e0a233c0bec00085552303f5"
+          "bytes": 50702,
+          "sha256": "1cd67f756e44d2f7be5cd971ca2346dd83e00fb3af2dc4a1c27e5e26c12eaf07"
         },
         {
           "url": "/clinical-shift.css",
@@ -1642,8 +1642,8 @@
         },
         {
           "url": "/data/academy-curriculum.json",
-          "bytes": 292676,
-          "sha256": "9c25051a6df2d16852dd36a3b47431d023a0ddd18979136a8ead299a4945ce2d"
+          "bytes": 310829,
+          "sha256": "bf388296ee76d5a5bdc33b0a2f90148245d78f6795d0e2a7eca266101b0da9da"
         },
         {
           "url": "/data/anatomy-foundations.json",
@@ -1683,7 +1683,7 @@
         {
           "url": "/index.html",
           "bytes": 9614,
-          "sha256": "c57db528523aff126e5400cee748e677c447d2c3e971f26709e0cf727ba540af"
+          "sha256": "e00bef1093883f3705e2abc0127d57df423a13f1b9392f34193bb5f5ee096fcf"
         },
         {
           "url": "/lab-cps-atlas.css",
@@ -1811,13 +1811,13 @@
         },
         {
           "url": "/academy.js",
-          "bytes": 11158,
-          "sha256": "21436247a0ae2c5710d220efb6e49a93ee5ff00b18c818c899d6d62e074d89be"
+          "bytes": 11176,
+          "sha256": "213330731bdb65a54b2cdb6a6ec76d548259511b3f839421a6c5345eb262aad1"
         },
         {
           "url": "/app.js",
           "bytes": 125882,
-          "sha256": "a9583e4cfcda75f65d1df138c98ad69438d4298b035c3d0c8e091b9a047f8ebe"
+          "sha256": "f4fcc3391984bd774cf2039809edb3bf8572e646eb16f12c0f473760f126b2ca"
         },
         {
           "url": "/assets/fonts/cormorant-garamond-latin-wght-italic.woff2",
@@ -1856,8 +1856,8 @@
         },
         {
           "url": "/changelog.js",
-          "bytes": 49882,
-          "sha256": "ff9db948f0d03dbcec559f89fb1b39f6129a6ba8e0a233c0bec00085552303f5"
+          "bytes": 50702,
+          "sha256": "1cd67f756e44d2f7be5cd971ca2346dd83e00fb3af2dc4a1c27e5e26c12eaf07"
         },
         {
           "url": "/clinical-shift.css",
@@ -1871,8 +1871,8 @@
         },
         {
           "url": "/data/academy-curriculum.json",
-          "bytes": 292676,
-          "sha256": "9c25051a6df2d16852dd36a3b47431d023a0ddd18979136a8ead299a4945ce2d"
+          "bytes": 310829,
+          "sha256": "bf388296ee76d5a5bdc33b0a2f90148245d78f6795d0e2a7eca266101b0da9da"
         },
         {
           "url": "/data/ecg-patterns.json",
@@ -1932,7 +1932,7 @@
         {
           "url": "/index.html",
           "bytes": 9614,
-          "sha256": "c57db528523aff126e5400cee748e677c447d2c3e971f26709e0cf727ba540af"
+          "sha256": "e00bef1093883f3705e2abc0127d57df423a13f1b9392f34193bb5f5ee096fcf"
         },
         {
           "url": "/lab-cps-atlas.css",
@@ -2065,13 +2065,13 @@
         },
         {
           "url": "/academy.js",
-          "bytes": 11158,
-          "sha256": "21436247a0ae2c5710d220efb6e49a93ee5ff00b18c818c899d6d62e074d89be"
+          "bytes": 11176,
+          "sha256": "213330731bdb65a54b2cdb6a6ec76d548259511b3f839421a6c5345eb262aad1"
         },
         {
           "url": "/app.js",
           "bytes": 125882,
-          "sha256": "a9583e4cfcda75f65d1df138c98ad69438d4298b035c3d0c8e091b9a047f8ebe"
+          "sha256": "f4fcc3391984bd774cf2039809edb3bf8572e646eb16f12c0f473760f126b2ca"
         },
         {
           "url": "/assets/brain-lateral.svg",
@@ -2120,8 +2120,8 @@
         },
         {
           "url": "/changelog.js",
-          "bytes": 49882,
-          "sha256": "ff9db948f0d03dbcec559f89fb1b39f6129a6ba8e0a233c0bec00085552303f5"
+          "bytes": 50702,
+          "sha256": "1cd67f756e44d2f7be5cd971ca2346dd83e00fb3af2dc4a1c27e5e26c12eaf07"
         },
         {
           "url": "/clinical-shift.css",
@@ -2140,8 +2140,8 @@
         },
         {
           "url": "/data/academy-curriculum.json",
-          "bytes": 292676,
-          "sha256": "9c25051a6df2d16852dd36a3b47431d023a0ddd18979136a8ead299a4945ce2d"
+          "bytes": 310829,
+          "sha256": "bf388296ee76d5a5bdc33b0a2f90148245d78f6795d0e2a7eca266101b0da9da"
         },
         {
           "url": "/data/index.json",
@@ -2181,7 +2181,7 @@
         {
           "url": "/index.html",
           "bytes": 9614,
-          "sha256": "c57db528523aff126e5400cee748e677c447d2c3e971f26709e0cf727ba540af"
+          "sha256": "e00bef1093883f3705e2abc0127d57df423a13f1b9392f34193bb5f5ee096fcf"
         },
         {
           "url": "/lab-cps-atlas.css",

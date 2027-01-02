@@ -12,15 +12,620 @@
   },
   "authoredOn": "2026-09-16",
   "author": "coding agent (Claude), original text",
-  "status": "Empty fragment: chapter metadata only; units arrive with content session C7.",
+  "status": "Complete: 4 lessons.",
   "reviewStatus": "Local authored-content check only; independent subject review pending.",
-  "sourceCheckedOn": "2026-09-16",
+  "sourceCheckedOn": "2027-01-02",
   "contentNote": "Original Cortex lesson text and questions. The ADA DAT outline is the alignment target only; no ADA, prep-company or forum material is reproduced.",
   "sources": [
     {
       "title": "OpenStax Prealgebra 2e",
       "url": "https://openstax.org/books/prealgebra-2e"
+    },
+    {
+      "title": "OpenStax Prealgebra 2e · Solve Geometry Applications: Volume and Surface Area",
+      "url": "https://openstax.org/books/prealgebra-2e/pages/9-6-solve-geometry-applications-volume-and-surface-area"
     }
   ],
-  "units": []
+  "units": [
+    {
+      "id": "aperture-method",
+      "section": "pat",
+      "chapter": "pat-3d",
+      "categories": [
+        "PAT-KEY"
+      ],
+      "title": "Apertures: three outlines",
+      "subtitle": "Work out the top, front and side outlines, then look for a match.",
+      "minutes": 14,
+      "prerequisites": [],
+      "blocks": [
+        {
+          "title": "The rules of the opening",
+          "text": "You see a solid object and five openings. The object must pass all the way through one of them, going straight in without turning or twisting once it starts. The opening has the exact shape and size of the object’s outline from that direction. You may turn the object first in any way, so an outline may appear rotated on the page. Objects have no hidden irregular parts: if you cannot see something odd on the far side, assume there is nothing there."
+        },
+        {
+          "title": "Find three outlines",
+          "text": "Look at the object from the front, from the top and from the side, and sketch the outline each time. An outline is the shape of the shadow. Lines inside it do not count. A hole that goes straight through does not let the edge change, and a dent that is not on the edge from that direction disappears. Parts at different depths blend into a single shadow. Start with the outline that has the most unusual feature, because fewer openings can match it."
+        },
+        {
+          "title": "Why the wrong choices are wrong",
+          "text": "Most wrong openings use the right idea with one change. Check four things. Proportion: a notch may be too deep or the whole shape too long. Placement: a bump may be centered when it should be off to one side. Number: one step too many or too few. Mirror image: an outline seen from behind is the mirror of the one seen from the front, and since the object can go in either way, both are allowed. But a shape with one feature moved is not a mirror image. Compare with edges, not with a feeling."
+        }
+      ],
+      "example": {
+        "prompt": "A solid is an L-shaped block that is 3 units wide, 2 deep and 2 high, with a step cut from the upper right. Which openings could work?",
+        "reasoning": "From the front the outline is an L, 3 wide and 2 high. From the top it is a 3 by 2 rectangle, because the step is hidden in the shadow. From the side it is a 2 by 2 square. Any opening with one of these exact shapes and sizes works. An L that is 4 wide does not."
+      },
+      "prediction": "Predict the outline of a cylinder seen from the side, and then from the end.",
+      "lab": null,
+      "questions": [
+        {
+          "id": "aperture-method-0",
+          "kind": "diagnostic",
+          "stem": "What is the outline of a cone seen from directly above?",
+          "options": [
+            "A triangle",
+            "A circle",
+            "A circle with a dot",
+            "A half circle"
+          ],
+          "answer": 1,
+          "explanation": "From above, the shadow is the round base. The point sits inside the outline, and inside details do not count. From the side it is a triangle."
+        },
+        {
+          "id": "aperture-method-1",
+          "kind": "check",
+          "stem": "Which action is not allowed?",
+          "options": [
+            "Turning the object before it goes in",
+            "Choosing the side view as the opening",
+            "Twisting the object while it passes through",
+            "Putting the object in from its back end"
+          ],
+          "answer": 2,
+          "explanation": "Once it starts, the object moves straight. Any turning has to happen first."
+        },
+        {
+          "id": "aperture-method-2",
+          "kind": "check",
+          "stem": "A cube has a round dent in the middle of its front face. What is the outline from the front?",
+          "options": [
+            "A square with a circle inside",
+            "A circle",
+            "A square with a notch",
+            "A plain square"
+          ],
+          "answer": 3,
+          "explanation": "The dent lies inside the edges of the square, so it does not change the shadow."
+        },
+        {
+          "id": "aperture-method-later-1",
+          "kind": "delayed",
+          "stem": "Two openings have the same shape, but one is slightly narrower than the object. What should you choose?",
+          "options": [
+            "The narrower one, because it is tighter",
+            "The one that matches the exact size",
+            "Either one",
+            "Neither one"
+          ],
+          "answer": 1,
+          "explanation": "The opening must be the exact size of the outline. Size differences are one of the usual traps."
+        },
+        {
+          "id": "aperture-method-later-2",
+          "kind": "delayed",
+          "stem": "Which outline should you work out first?",
+          "options": [
+            "Always the top",
+            "Always the front",
+            "The simplest one",
+            "The one with the most unusual feature"
+          ],
+          "answer": 3,
+          "explanation": "A plain square may match several shapes, while an odd notch or step can be checked against the choices quickly."
+        },
+        {
+          "id": "aperture-method-later-3",
+          "kind": "delayed",
+          "stem": "A solid has a small peg sticking out of its right side near the top. In the front outline, where does the peg appear?",
+          "options": [
+            "On the right edge near the top",
+            "In the center",
+            "On the right edge near the bottom",
+            "It does not appear"
+          ],
+          "answer": 0,
+          "explanation": "The peg extends past the right edge, so it changes the shadow. Its height must match, which is a common place for a wrong choice to differ."
+        }
+      ],
+      "cards": [
+        "p3d-aperture-method-1",
+        "p3d-aperture-method-2",
+        "p3d-aperture-method-3",
+        "p3d-aperture-method-4"
+      ],
+      "questionIds": [],
+      "passages": [],
+      "repairs": [],
+      "source": {
+        "title": "OpenStax Prealgebra 2e · Solve Geometry Applications: Volume and Surface Area",
+        "url": "https://openstax.org/books/prealgebra-2e/pages/9-6-solve-geometry-applications-volume-and-surface-area"
+      },
+      "placementEligible": true,
+      "skills": [
+        "skill-1",
+        "skill-2",
+        "skill-3"
+      ],
+      "topics": [
+        "Silhouette derivation",
+        "Scale and proportion",
+        "Mirror-image discrimination",
+        "Feature placement"
+      ],
+      "provenance": {
+        "origin": "new",
+        "mcatUnit": null,
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      },
+      "figures": [
+        {
+          "id": "aperture-three-outlines",
+          "svg": "<svg viewBox=\"0 0 340 112\" role=\"img\" aria-label=\"A stepped block beside its front outline, an L shape, its top outline, a rectangle, and its side outline, a square\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M8 88 L68 88 L68 68 L28 68 L28 48 L8 48 Z M8 48 L28 48 L48 32 L28 32 Z M28 68 L48 52 L48 32 L28 48 Z M28 68 L68 68 L88 52 L48 52 Z M68 88 L88 72 L88 52 L68 68 Z\"/><path d=\"M112 88 V48 H132 V68 H172 V88 Z\"/><rect x=\"196\" y=\"48\" width=\"60\" height=\"40\"/><rect x=\"284\" y=\"48\" width=\"40\" height=\"40\"/><text x=\"50\" y=\"106\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">object</text><text x=\"142\" y=\"106\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">front</text><text x=\"226\" y=\"106\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">top</text><text x=\"304\" y=\"106\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">side</text></svg>",
+          "caption": "A stepped block and its three outlines. The step shows only from the front. From the top and the side it disappears into the shadow."
+        }
+      ]
+    },
+    {
+      "id": "view-recognition-method",
+      "section": "pat",
+      "chapter": "pat-3d",
+      "categories": [
+        "PAT-TFE"
+      ],
+      "title": "View recognition: top, front and end",
+      "subtitle": "Every edge in one view must line up with something in the others.",
+      "minutes": 15,
+      "prerequisites": [],
+      "blocks": [
+        {
+          "title": "How the three views fit",
+          "text": "The top view is at the upper left, the front view is below it, and the end view is to the right of the front view. The end view is what you see from the right side. Views share measurements. Top and front share width, so their vertical lines must line up. Front and end share height, so their horizontal lines must line up. Top and end share depth. You are given two views and asked for the third."
+        },
+        {
+          "title": "Solid and dashed lines",
+          "text": "A solid line is an edge you can see from that direction. A dashed line is an edge that exists but is hidden behind something. If a solid and a dashed line fall in the same place, only the solid one is drawn. Flat surfaces have no lines inside them, and a line always means a change in height or depth. A round hole shows as a circle from one direction and as two dashed lines from the others. A curved side has no line at the place where it turns away from you."
+        },
+        {
+          "title": "Solve by counting lines",
+          "text": "To find a missing end view, take every horizontal edge in the front view and carry it to the right. Each one must appear at that height in the end view, solid or dashed, unless it is at the same place as another line. Then use the top view for depth. The bottom of the top view is the front of the object. The front of the object is on the left side of the end view. Cross out choices with a missing line, an extra line, or a solid line where it should be dashed."
+        }
+      ],
+      "example": {
+        "prompt": "A block is 3 wide, 2 deep and 2 high, with the upper right part cut down to a height of 1. What does the end view look like?",
+        "reasoning": "From the right, the outline is a square, 2 deep and 2 high. The step is an edge at height 1 that faces you, so a solid line runs across the middle. Nothing is hidden. If the step were cut from the left side, the same line would be dashed."
+      },
+      "prediction": "Predict how a hole drilled straight down through a block appears in the front view.",
+      "lab": null,
+      "questions": [
+        {
+          "id": "view-recognition-method-0",
+          "kind": "diagnostic",
+          "stem": "The front view has a horizontal line halfway up. What must the end view have?",
+          "options": [
+            "A vertical line in the middle",
+            "A circle",
+            "A line at the same height, solid or dashed",
+            "Nothing in particular"
+          ],
+          "answer": 2,
+          "explanation": "Front and end views share height, so the edge has to appear at that height, unless it falls on the outline or another line."
+        },
+        {
+          "id": "view-recognition-method-1",
+          "kind": "check",
+          "stem": "A hole goes straight down from top to bottom through a block. How does it look in the top view and the front view?",
+          "options": [
+            "A circle in both",
+            "A circle, and two dashed lines",
+            "Two dashed lines, and a circle",
+            "A circle, and two solid lines"
+          ],
+          "answer": 1,
+          "explanation": "From above you see the opening. From the front the sides of the hole are hidden inside the block, so they are dashed."
+        },
+        {
+          "id": "view-recognition-method-2",
+          "kind": "check",
+          "stem": "What happens when a visible edge and a hidden edge fall in the same place?",
+          "options": [
+            "Both are drawn side by side",
+            "Only the dashed line is drawn",
+            "Neither is drawn",
+            "Only the solid line is drawn"
+          ],
+          "answer": 3,
+          "explanation": "The visible edge covers the hidden one. This means a hidden feature may leave no mark in one of the views."
+        },
+        {
+          "id": "view-recognition-method-later-1",
+          "kind": "delayed",
+          "stem": "Which two views share the same width?",
+          "options": [
+            "Top and front",
+            "Front and end",
+            "Top and end",
+            "All three"
+          ],
+          "answer": 0,
+          "explanation": "Width runs left to right in both top and front. Front and end share height, and top and end share depth."
+        },
+        {
+          "id": "view-recognition-method-later-2",
+          "kind": "delayed",
+          "stem": "In the end view, which side shows the front of the object?",
+          "options": [
+            "The right side",
+            "The top",
+            "The left side",
+            "The bottom"
+          ],
+          "answer": 2,
+          "explanation": "The end view is seen from the right and sits beside the front view, so the front of the object is on its left."
+        },
+        {
+          "id": "view-recognition-method-later-3",
+          "kind": "delayed",
+          "stem": "A line appears in the middle of a face in one view. What does it tell you?",
+          "options": [
+            "The surface is painted",
+            "There is a change in height or depth there",
+            "The object is cut in two pieces",
+            "The surface is curved"
+          ],
+          "answer": 1,
+          "explanation": "Flat surfaces are drawn blank. A line marks an edge where one surface ends and another begins."
+        }
+      ],
+      "cards": [
+        "p3d-view-recognition-method-1",
+        "p3d-view-recognition-method-2",
+        "p3d-view-recognition-method-3",
+        "p3d-view-recognition-method-4"
+      ],
+      "questionIds": [],
+      "passages": [],
+      "repairs": [],
+      "source": {
+        "title": "OpenStax Prealgebra 2e · Solve Geometry Applications: Volume and Surface Area",
+        "url": "https://openstax.org/books/prealgebra-2e/pages/9-6-solve-geometry-applications-volume-and-surface-area"
+      },
+      "placementEligible": false,
+      "skills": [
+        "skill-1",
+        "skill-2",
+        "skill-3"
+      ],
+      "topics": [
+        "Orthographic alignment",
+        "Hidden versus visible edges",
+        "Solid-over-dashed rule",
+        "Depth direction"
+      ],
+      "provenance": {
+        "origin": "new",
+        "mcatUnit": null,
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      },
+      "figures": [
+        {
+          "id": "views-three-aligned",
+          "svg": "<svg viewBox=\"0 0 330 150\" role=\"img\" aria-label=\"A stepped block with its top view above its front view and its end view to the right of the front view\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M8 110 L68 110 L68 90 L28 90 L28 70 L8 70 Z M8 70 L28 70 L48 54 L28 54 Z M28 90 L48 74 L48 54 L28 70 Z M28 90 L68 90 L88 74 L48 74 Z M68 110 L88 94 L88 74 L68 90 Z\"/><rect x=\"130\" y=\"22\" width=\"60\" height=\"40\"/><path d=\"M150 22 V62\"/><path d=\"M130 124 V84 H150 V104 H190 V124 Z\"/><rect x=\"230\" y=\"84\" width=\"40\" height=\"40\"/><path d=\"M230 104 H270\"/><path stroke-dasharray=\"1 4\" stroke-width=\".8\" d=\"M150 62 V84 M130 62 V84 M190 62 V104 M150 84 H230 M190 104 H230 M190 124 H230\"/><text x=\"50\" y=\"128\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">object</text><text x=\"160\" y=\"14\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">top</text><text x=\"160\" y=\"140\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">front</text><text x=\"250\" y=\"140\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">end</text></svg>",
+          "caption": "The same stepped block in top, front and end views. Dotted guide lines show the shared width and height. The step is a solid line in both the top view and the end view."
+        }
+      ]
+    },
+    {
+      "id": "cube-counting-method",
+      "section": "pat",
+      "chapter": "pat-3d",
+      "categories": [
+        "PAT-CUBE"
+      ],
+      "title": "Cube counting: one table, every question",
+      "subtitle": "Count all the cubes, fill a tally, then read off the answers.",
+      "minutes": 13,
+      "prerequisites": [],
+      "blocks": [
+        {
+          "title": "The rules",
+          "text": "Cubes of equal size are glued together and then painted on every exposed side except the bottom that rests on the table. Sides that touch another cube are not painted. Hidden cubes exist only where they are needed to hold up something you can see. So every cube above the ground has a full column under it. Questions ask how many cubes have exactly 0, 1, 2, 3, 4 or 5 painted sides. Several questions share one figure, so a single careful count answers them all."
+        },
+        {
+          "title": "Make a tally",
+          "text": "Write the numbers 0 to 5 in a column. First count the cubes in the figure, one column at a time. Then go through them in a fixed order, such as left to right and front to back, and put one mark for each cube beside its number of painted sides. At the end, the marks must add up to the total. If they do not, you missed one, which is usually a hidden cube at the bottom of a tall column. This takes about a minute and then each question takes seconds."
+        },
+        {
+          "title": "Count by subtraction",
+          "text": "For each cube, start from 5, because the bottom never counts for a cube on the table. Subtract one for each side that touches another cube, including one on top. A cube that sits on another cube also starts at 5, since its bottom is glued. So every cube begins at 5: five sides that could be painted, minus the neighbors on its four sides and its top. A cube standing alone has 5. A cube in the middle of a flat 3 by 3 layer has only its top painted, so it has 1."
+        }
+      ],
+      "example": {
+        "prompt": "In the figure, the front row has 3 cubes. The back row has 3 cubes, with one more on top of its left cube. How many cubes have exactly 3 painted sides?",
+        "reasoning": "There are 7 cubes. Front left touches 2 others, so 5 − 2 = 3. Front middle touches 3, so 2. Front right touches 2, so 3. Back left, under the top cube, touches 3, so 2. Back middle touches 3, so 2. Back right touches 2, so 3. The top cube touches none on its sides or top, so 5. Three cubes have exactly 3, and 3 + 3 + 1 adds up to 7."
+      },
+      "prediction": "Predict how many painted sides each cube has in a single row of four cubes on the table.",
+      "lab": null,
+      "questions": [
+        {
+          "id": "cube-counting-method-0",
+          "kind": "diagnostic",
+          "stem": "A single cube rests alone on the table. How many of its sides are painted?",
+          "options": [
+            "4",
+            "5",
+            "6",
+            "1"
+          ],
+          "answer": 1,
+          "explanation": "All sides are exposed except the bottom, which is never painted."
+        },
+        {
+          "id": "cube-counting-method-1",
+          "kind": "check",
+          "stem": "In a flat layer 3 cubes by 3 cubes, how many painted sides does the center cube have?",
+          "options": [
+            "0",
+            "2",
+            "1",
+            "5"
+          ],
+          "answer": 2,
+          "explanation": "It touches four neighbors, so 5 − 4 = 1. Only its top is painted."
+        },
+        {
+          "id": "cube-counting-method-2",
+          "kind": "check",
+          "stem": "Two cubes are stacked, one on the other, with nothing beside them. How many painted sides does the lower one have?",
+          "options": [
+            "5",
+            "3",
+            "2",
+            "4"
+          ],
+          "answer": 3,
+          "explanation": "Its four sides are open, its top touches the upper cube, and its bottom is never painted."
+        },
+        {
+          "id": "cube-counting-method-later-1",
+          "kind": "delayed",
+          "stem": "How many cubes are in a stack where the visible cubes show a 2 by 2 base with one more cube on the back left?",
+          "options": [
+            "5",
+            "4",
+            "6",
+            "8"
+          ],
+          "answer": 0,
+          "explanation": "The base has 4, and the raised cube adds 1. The one that holds it up is already part of the base."
+        },
+        {
+          "id": "cube-counting-method-later-2",
+          "kind": "delayed",
+          "stem": "Your tally marks add up to 11, but you counted 12 cubes. What is the most likely reason?",
+          "options": [
+            "The bottom was painted",
+            "A cube was counted twice",
+            "A hidden cube was left out of the tally",
+            "The figure is wrong"
+          ],
+          "answer": 2,
+          "explanation": "Cubes that hold up others are easy to forget because you cannot see them, and some have very few painted sides."
+        },
+        {
+          "id": "cube-counting-method-later-3",
+          "kind": "delayed",
+          "stem": "Four cubes stand in one straight row. How many have exactly 3 painted sides?",
+          "options": [
+            "0",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": 1,
+          "explanation": "The two middle cubes touch two neighbors, so 5 − 2 = 3. The two end cubes touch one, so they have 4."
+        }
+      ],
+      "cards": [
+        "p3d-cube-counting-method-1",
+        "p3d-cube-counting-method-2",
+        "p3d-cube-counting-method-3",
+        "p3d-cube-counting-method-4"
+      ],
+      "questionIds": [],
+      "passages": [],
+      "repairs": [],
+      "source": {
+        "title": "OpenStax Prealgebra 2e · Solve Geometry Applications: Volume and Surface Area",
+        "url": "https://openstax.org/books/prealgebra-2e/pages/9-6-solve-geometry-applications-volume-and-surface-area"
+      },
+      "placementEligible": false,
+      "skills": [
+        "skill-1",
+        "skill-2",
+        "skill-3"
+      ],
+      "topics": [
+        "Hidden support cubes",
+        "Painted-face tally",
+        "Unpainted bottom",
+        "Symmetric rows"
+      ],
+      "provenance": {
+        "origin": "new",
+        "mcatUnit": null,
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      },
+      "figures": [
+        {
+          "id": "cubes-seven",
+          "svg": "<svg viewBox=\"0 0 200 124\" role=\"img\" aria-label=\"A stack of seven cubes: three in the front row, three in the back row and one more on top of the back left cube\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M20 112 L54 112 L54 78 L20 78 Z M20 78 L54 78 L71 64.4 L37 64.4 Z M54 112 L88 112 L88 78 L54 78 Z M54 78 L88 78 L105 64.4 L71 64.4 Z M88 112 L122 112 L122 78 L88 78 Z M122 112 L139 98.4 L139 64.4 L122 78 Z M88 78 L122 78 L139 64.4 L105 64.4 Z M37 64.4 L71 64.4 L71 30.4 L37 30.4 Z M71 64.4 L88 50.8 L88 16.8 L71 30.4 Z M37 30.4 L71 30.4 L88 16.8 L54 16.8 Z M71 64.4 L105 64.4 L122 50.8 L88 50.8 Z M139 98.4 L156 84.8 L156 50.8 L139 64.4 Z M105 64.4 L139 64.4 L156 50.8 L122 50.8 Z\"/></svg>",
+          "caption": "Seven cubes. The one at the back left, under the raised cube, is hidden. Its left and back sides are painted, so it counts as 2."
+        }
+      ]
+    },
+    {
+      "id": "form-development-method",
+      "section": "pat",
+      "chapter": "pat-3d",
+      "categories": [
+        "PAT-FOLD"
+      ],
+      "title": "3D form development: fold it in your head",
+      "subtitle": "Cross out by shape, then by opposite faces, then by direction.",
+      "minutes": 14,
+      "prerequisites": [],
+      "blocks": [
+        {
+          "title": "What you are given",
+          "text": "You see a flat pattern and four solids. The pattern is folded to make one of them, and the markings you see end up on the outside. Folds go away from you, so the side you see stays outside. Do not try to picture the whole solid at once. Instead, use facts that can be checked one at a time and cross out choices. Two or three quick checks are usually enough."
+        },
+        {
+          "title": "Shapes and opposite faces",
+          "text": "Start with the faces. Count them, and compare their shapes and sizes with each solid. A solid that shows a face not in the pattern is wrong. Next, find opposite faces. In a straight strip of four squares, the first and third are opposite, and so are the second and fourth. The squares attached above and below the strip are opposite each other. Opposite faces can never be seen together at one corner, so any choice that shows both is wrong."
+        },
+        {
+          "title": "Shading and direction",
+          "text": "Two faces that share an edge in the pattern still share that edge when folded. Look at which marking touches that edge. Then check direction around a corner. Choose three faces that meet at one corner of the solid and go around them clockwise. The order in the pattern must be the same, because folding away from you does not reverse it. If the order is reversed, the choice is a mirror image. For an arrow or a stripe, note which neighbor it points to in the pattern and see whether that is still true."
+        }
+      ],
+      "example": {
+        "prompt": "A pattern has a strip of squares 1, 2, 3, 4 from left to right, with square 5 above 2 and square 6 below 2. Which faces can meet at one corner of the cube?",
+        "reasoning": "Opposite pairs are 1 and 3, 2 and 4, and 5 and 6. A corner needs one face from each pair. So 1, 2 and 5 can meet, but 1, 2 and 3 cannot, because 1 and 3 are opposite. Any picture that shows both of those is wrong."
+      },
+      "prediction": "Predict which face lies opposite square 4 in the same pattern.",
+      "lab": null,
+      "questions": [
+        {
+          "id": "form-development-method-0",
+          "kind": "diagnostic",
+          "stem": "In a strip of four squares that folds into a cube, which face is opposite the first?",
+          "options": [
+            "The second",
+            "The third",
+            "The fourth",
+            "None of them"
+          ],
+          "answer": 1,
+          "explanation": "The strip wraps around the cube, so faces two steps apart end up opposite. The second and fourth both touch the first."
+        },
+        {
+          "id": "form-development-method-1",
+          "kind": "check",
+          "stem": "Two faces are opposite each other in the folded cube. What can a picture of the cube show?",
+          "options": [
+            "Both, if they share a corner",
+            "Both, if it is turned",
+            "Neither",
+            "At most one of them"
+          ],
+          "answer": 3,
+          "explanation": "A picture shows three faces that meet at a corner, and opposite faces never share a corner."
+        },
+        {
+          "id": "form-development-method-2",
+          "kind": "check",
+          "stem": "Which way do the folds go?",
+          "options": [
+            "Away from you, so the side you see is outside",
+            "Toward you, so the side you see is inside",
+            "Either way",
+            "Half each way"
+          ],
+          "answer": 0,
+          "explanation": "The markings shown on the pattern are on the outside of the finished solid. Folding the wrong way gives a mirror image."
+        },
+        {
+          "id": "form-development-method-later-1",
+          "kind": "delayed",
+          "stem": "What should you check first?",
+          "options": [
+            "The direction of small markings",
+            "The shading on one face",
+            "The number and shape of the faces",
+            "The position of the top face"
+          ],
+          "answer": 2,
+          "explanation": "Shape takes a few seconds and can rule out a choice at once. Directions take longer, so save them for the choices that remain."
+        },
+        {
+          "id": "form-development-method-later-2",
+          "kind": "delayed",
+          "stem": "Three faces meet at a corner. In the pattern they run A, B, C clockwise. In a choice they run A, C, B clockwise. What does this show?",
+          "options": [
+            "The solid was turned",
+            "The choice is a mirror image, so it is wrong",
+            "The choice is right",
+            "The pattern cannot fold"
+          ],
+          "answer": 1,
+          "explanation": "Turning a solid never changes the clockwise order around a corner. Only a mirror image reverses it."
+        },
+        {
+          "id": "form-development-method-later-3",
+          "kind": "delayed",
+          "stem": "Two faces share an edge in the pattern. What is true after folding?",
+          "options": [
+            "They are opposite",
+            "They may be separated",
+            "They lie in one plane",
+            "They still share that edge"
+          ],
+          "answer": 3,
+          "explanation": "A fold line in the pattern becomes an edge of the solid. Faces that do not touch in the pattern can also come together."
+        }
+      ],
+      "cards": [
+        "p3d-form-development-method-1",
+        "p3d-form-development-method-2",
+        "p3d-form-development-method-3",
+        "p3d-form-development-method-4"
+      ],
+      "questionIds": [],
+      "passages": [],
+      "repairs": [],
+      "source": {
+        "title": "OpenStax Prealgebra 2e · Solve Geometry Applications: Volume and Surface Area",
+        "url": "https://openstax.org/books/prealgebra-2e/pages/9-6-solve-geometry-applications-volume-and-surface-area"
+      },
+      "placementEligible": false,
+      "skills": [
+        "skill-1",
+        "skill-2",
+        "skill-3"
+      ],
+      "topics": [
+        "Face-shape elimination",
+        "Shading adjacency",
+        "Fold direction",
+        "Orientation after folding"
+      ],
+      "provenance": {
+        "origin": "new",
+        "mcatUnit": null,
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      },
+      "figures": [
+        {
+          "id": "net-cross",
+          "svg": "<svg viewBox=\"0 0 300 130\" role=\"img\" aria-label=\"A cross-shaped cube pattern with a strip numbered 1 to 4, square 5 above 2 and square 6 below 2, beside the folded cube showing faces 1, 2 and 5\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"10\" y=\"46\" width=\"36\" height=\"36\"/><text x=\"28\" y=\"68\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">1</text><rect x=\"46\" y=\"46\" width=\"36\" height=\"36\"/><text x=\"64\" y=\"68\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">2</text><rect x=\"82\" y=\"46\" width=\"36\" height=\"36\"/><text x=\"100\" y=\"68\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">3</text><rect x=\"118\" y=\"46\" width=\"36\" height=\"36\"/><text x=\"136\" y=\"68\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">4</text><rect x=\"46\" y=\"10\" width=\"36\" height=\"36\"/><text x=\"64\" y=\"32\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">5</text><rect x=\"46\" y=\"82\" width=\"36\" height=\"36\"/><text x=\"64\" y=\"104\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">6</text><path d=\"M222 48 H262 V88 H222 Z M222 48 L206 34 H246 L262 48 M222 88 L206 74 V34\"/><text x=\"242\" y=\"72\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">2</text><text x=\"234\" y=\"45\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">5</text><text x=\"214\" y=\"66\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">1</text></svg>",
+          "caption": "A cube pattern. Faces 1 and 3 are opposite, 2 and 4 are opposite, and 5 and 6 are opposite. Folded away from you, faces 1, 2 and 5 meet at one corner."
+        }
+      ]
+    }
+  ]
 }

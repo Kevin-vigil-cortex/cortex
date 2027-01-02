@@ -492,7 +492,7 @@ export const CARDS = [
   },
   {
     id: 'dat',
-    rev: 2,
+    rev: 3,
     build: dat,
     alt: f =>
       `Cortex Medical Academy, DAT preparation: ${count(f.dat.items)} practice items across ${f.dat.sections} test sections.`,

@@ -10,9 +10,9 @@
   },
   "authoredOn": "2026-09-16",
   "author": "coding agent (Claude), original text",
-  "status": "Seed fragment: chapter metadata plus one complete seed unit (rc-question-types); the remaining units arrive with content session C6.",
+  "status": "Complete: 2 lessons.",
   "reviewStatus": "Local authored-content check only; independent subject review pending.",
-  "sourceCheckedOn": "2026-09-16",
+  "sourceCheckedOn": "2027-01-02",
   "contentNote": "Original Cortex lesson text and questions. The ADA DAT outline is the alignment target only; no ADA, prep-company or forum material is reproduced.",
   "sources": [
     {
@@ -164,6 +164,149 @@
         "mcatUnit": null,
         "reviewStatus": "author-checked",
         "sourceCheckedOn": "2026-09-16"
+      }
+    },
+    {
+      "id": "main-idea-and-purpose",
+      "section": "rc",
+      "chapter": "rc",
+      "categories": [
+        "RC-2"
+      ],
+      "title": "Main idea, purpose and tone",
+      "subtitle": "Ask what the author did, not only what the author said.",
+      "minutes": 14,
+      "prerequisites": [],
+      "blocks": [
+        {
+          "title": "Build a map while you read",
+          "text": "After each paragraph, note in three or four words what it does: introduces a problem, describes a method, gives evidence, raises a limit, or compares views. Watch the words that signal a turn, such as however, although and yet. What follows them is often the point. The main idea is the claim that the whole passage supports. In science passages it usually appears at the end of the first paragraph or in the last one. Your map also tells you where to look for details later."
+        },
+        {
+          "title": "Main idea and best title",
+          "text": "A right answer covers the whole passage without adding anything. Wrong answers fail in three ways. Some are too narrow: true, but only from one paragraph. Some are too broad: they cover a whole field when the passage discusses one part. Some go past the text by claiming proof, cause or a recommendation the author never made. Test a title by asking whether every paragraph would fit under it. If one paragraph has no place, the title is too narrow."
+        },
+        {
+          "title": "Paragraph function and tone",
+          "text": "A function question asks why a part is there. Answer with a verb: to illustrate, to contrast, to qualify, to explain. Look at the sentence just before, because an example supports the claim next to it. Tone comes from word choice. “Promising but untested” is cautious optimism, and “widely but wrongly assumed” is critical. Science writing is mostly neutral, so extreme words such as furious, mocking or awed are seldom right. Separate the author’s view from the views of people the author describes."
+        }
+      ],
+      "example": {
+        "prompt": "“Enamel cannot regrow, because the cells that make it are lost when a tooth erupts. Minerals in saliva can, however, repair very early damage before a cavity forms.” What is the main idea?",
+        "reasoning": "The word however marks the turn. The first sentence gives a limit, and the second gives the exception. A good answer holds both: enamel cannot be replaced, but early mineral loss can be repaired. “Enamel cells are lost at eruption” is true but too narrow. “Saliva prevents all cavities” goes past the text."
+      },
+      "prediction": "Predict what kind of answer choice uses a true detail from a single paragraph to answer a main idea question.",
+      "lab": null,
+      "questions": [
+        {
+          "id": "main-idea-and-purpose-0",
+          "kind": "diagnostic",
+          "stem": "A passage describes three ways to measure bone loss and the weakness of each. Which title fits best?",
+          "options": [
+            "The Causes of Bone Loss",
+            "Why X-rays Miss Early Bone Loss",
+            "Measuring Bone Loss: Three Imperfect Methods",
+            "A History of Dental Medicine"
+          ],
+          "answer": 2,
+          "explanation": "It covers all three methods and the point about weaknesses. The X-ray title fits one part only, and the others describe passages the author did not write."
+        },
+        {
+          "id": "main-idea-and-purpose-1",
+          "kind": "check",
+          "stem": "“Many believe sugar alone causes decay. In fact, without acid-producing bacteria, sugar does little harm.” What is the job of the first sentence?",
+          "options": [
+            "To state the author’s main claim",
+            "To present a view the author will correct",
+            "To give evidence for the second sentence",
+            "To define a technical term"
+          ],
+          "answer": 1,
+          "explanation": "“Many believe” followed by “in fact” shows that the author is about to disagree. The claim comes in the second sentence."
+        },
+        {
+          "id": "main-idea-and-purpose-2",
+          "kind": "check",
+          "stem": "“Early results are encouraging, though larger trials are needed before the gel can be recommended.” What is the author’s tone?",
+          "options": [
+            "Dismissive",
+            "Excited and certain",
+            "Indifferent",
+            "Cautiously hopeful"
+          ],
+          "answer": 3,
+          "explanation": "Encouraging shows hope, and the need for larger trials shows caution. Certainty is ruled out by the second half."
+        },
+        {
+          "id": "main-idea-and-purpose-later-1",
+          "kind": "delayed",
+          "stem": "Which answer to a main idea question is too broad for a passage about fluoride in one town’s water supply?",
+          "options": [
+            "The role of chemistry in public health",
+            "How one town’s water affected tooth decay",
+            "The results of the town’s ten-year study",
+            "Why the town began adding fluoride"
+          ],
+          "answer": 0,
+          "explanation": "It names a whole field, and the passage covers one example. The other choices stay close to the town, although some may be too narrow."
+        },
+        {
+          "id": "main-idea-and-purpose-later-2",
+          "kind": "delayed",
+          "stem": "A paragraph ends with “For example, patients who chewed sugar-free gum produced twice as much saliva.” What is its most likely purpose?",
+          "options": [
+            "To introduce a new topic",
+            "To question an earlier claim",
+            "To support the claim just before it",
+            "To sum up the passage"
+          ],
+          "answer": 2,
+          "explanation": "An example backs up the statement next to it. Words such as however would signal a challenge instead."
+        },
+        {
+          "id": "main-idea-and-purpose-later-3",
+          "kind": "delayed",
+          "stem": "Where is the main idea of a science passage most often found?",
+          "options": [
+            "In the middle of a detailed method",
+            "In a list of numbers",
+            "In a quotation from another researcher",
+            "At the end of the first paragraph or in the last one"
+          ],
+          "answer": 3,
+          "explanation": "Authors usually state their point after a short introduction or in the conclusion. Methods, numbers and quotations support it."
+        }
+      ],
+      "cards": [
+        "rcs-main-idea-and-purpose-1",
+        "rcs-main-idea-and-purpose-2",
+        "rcs-main-idea-and-purpose-3",
+        "rcs-main-idea-and-purpose-4"
+      ],
+      "questionIds": [],
+      "passages": [],
+      "repairs": [],
+      "source": {
+        "title": "OpenStax College Success · Effective Reading Strategies",
+        "url": "https://openstax.org/books/college-success/pages/5-2-effective-reading-strategies"
+      },
+      "placementEligible": false,
+      "skills": [
+        "skill-1",
+        "skill-2",
+        "skill-3"
+      ],
+      "topics": [
+        "Main idea",
+        "Paragraph function",
+        "Best title",
+        "Author tone"
+      ],
+      "provenance": {
+        "origin": "new",
+        "mcatUnit": null,
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
       }
     }
   ]

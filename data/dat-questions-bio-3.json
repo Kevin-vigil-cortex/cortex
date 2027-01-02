@@ -3,10 +3,10 @@
   "version": 1,
   "section": "bio",
   "layer": 3,
-  "authoredOn": "2026-09-16",
+  "authoredOn": "2027-01-02",
   "author": "coding agent (Claude), original text",
   "reviewStatus": "Local authored-content check only; independent subject review pending.",
-  "sourceCheckedOn": "2026-09-16",
+  "sourceCheckedOn": "2027-01-02",
   "contentNote": "Original Cortex discrete items written to first-year depth. The ADA DAT outline is the alignment target only; no ADA, prep-company or forum material is reproduced.",
   "sources": [
     {
@@ -15,5 +15,1792 @@
     }
   ],
   "lexicalExceptions": [],
-  "items": []
+  "items": [
+    {
+      "id": "bio-1-x5",
+      "section": "bio",
+      "category": "BIO-1",
+      "topic": "Cell metabolism (including photosynthesis, enzymology)",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "A chemical makes the inner mitochondrial membrane leaky to protons. What happens to oxygen use and ATP production?",
+      "options": [
+        "Both rise",
+        "Both fall",
+        "Neither changes",
+        "Oxygen use rises, ATP falls",
+        "Oxygen use falls, ATP rises"
+      ],
+      "answer": 3,
+      "explanation": "Electron transport keeps running, even faster, because it no longer pushes against a steep gradient. The protons flow back without passing through ATP synthase, so the energy is lost as heat.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "ATP cannot rise when the proton gradient is being lost."
+        },
+        {
+          "i": 1,
+          "why": "Electron transport speeds up, because the gradient no longer holds it back."
+        },
+        {
+          "i": 2,
+          "why": "The gradient drives ATP synthase, so losing it must matter.",
+          "weakest": true
+        },
+        {
+          "i": 4,
+          "why": "This reverses both effects."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · The Light-Dependent Reactions of Photosynthesis",
+          "url": "https://openstax.org/books/biology-2e/pages/8-2-the-light-dependent-reactions-of-photosynthesis"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-1-x8",
+      "section": "bio",
+      "category": "BIO-1",
+      "topic": "Cellular processes (including membrane transport, signal transduction)",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "A steroid hormone and a protein hormone reach the same cell. Why can the steroid bind a receptor inside the cell?",
+      "options": [
+        "It is smaller than water",
+        "It carries a charge and enters through ion channels",
+        "It is carried in by cyclic AMP",
+        "It is taken in by ribosomes",
+        "It is lipid-soluble and crosses the membrane"
+      ],
+      "answer": 4,
+      "explanation": "Steroids are made from cholesterol and pass through the lipid layer. Protein hormones are large and polar, so they bind receptors on the surface and act through second messengers.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "Steroids are far larger than water."
+        },
+        {
+          "i": 1,
+          "why": "Steroids are not ions."
+        },
+        {
+          "i": 2,
+          "why": "Cyclic AMP is made inside the cell and carries nothing across the membrane."
+        },
+        {
+          "i": 3,
+          "why": "Ribosomes build proteins.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Passive Transport",
+          "url": "https://openstax.org/books/biology-2e/pages/5-2-passive-transport"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-1-x10",
+      "section": "bio",
+      "category": "BIO-1",
+      "topic": "Thermodynamics",
+      "skill": "skill-1",
+      "difficulty": "easy",
+      "format": "standard",
+      "stem": "What does the second law of thermodynamics say about a living cell that builds ordered structures?",
+      "options": [
+        "It is an isolated system",
+        "It creates new energy to stay ordered",
+        "It must release heat and disorder to its surroundings",
+        "It has no change in entropy",
+        "It breaks the law, because its own order keeps increasing"
+      ],
+      "answer": 2,
+      "explanation": "Total entropy must rise. The cell lowers its own entropy, and it pays for this by giving off heat and small molecules that raise the entropy of the surroundings by more.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "Cells exchange matter and energy all the time."
+        },
+        {
+          "i": 1,
+          "why": "Energy cannot be created."
+        },
+        {
+          "i": 3,
+          "why": "Building order lowers the entropy of the cell.",
+          "weakest": true
+        },
+        {
+          "i": 4,
+          "why": "The law covers the cell plus its surroundings."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Potential, Kinetic, Free, and Activation Energy",
+          "url": "https://openstax.org/books/biology-2e/pages/6-2-potential-kinetic-free-and-activation-energy"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-1-x11",
+      "section": "bio",
+      "category": "BIO-1",
+      "topic": "Thermodynamics",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "An enzyme is added to a reaction that is at equilibrium. What happens to the amounts of reactants and products?",
+      "options": [
+        "More product forms",
+        "They do not change",
+        "The reaction stops in both directions",
+        "All reactant is used up",
+        "More reactant forms"
+      ],
+      "answer": 1,
+      "explanation": "An enzyme lowers the activation energy for both directions. It changes how fast equilibrium is reached, but not its position or the free energy change.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "An enzyme speeds both directions equally."
+        },
+        {
+          "i": 2,
+          "why": "At equilibrium both directions go on.",
+          "weakest": true
+        },
+        {
+          "i": 3,
+          "why": "Equilibrium does not mean the reaction is complete."
+        },
+        {
+          "i": 4,
+          "why": "The reverse reaction gets no special advantage."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Potential, Kinetic, Free, and Activation Energy",
+          "url": "https://openstax.org/books/biology-2e/pages/6-2-potential-kinetic-free-and-activation-energy"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-1-x12",
+      "section": "bio",
+      "category": "BIO-1",
+      "topic": "Mitosis/meiosis",
+      "skill": "skill-1",
+      "difficulty": "easy",
+      "format": "standard",
+      "stem": "In which phase of the cell cycle is DNA copied?",
+      "options": [
+        "S",
+        "M",
+        "G0",
+        "G1",
+        "G2"
+      ],
+      "answer": 0,
+      "explanation": "S stands for synthesis. Each chromosome leaves S phase as two sister chromatids joined at the centromere, ready for mitosis.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "The copied DNA is separated in M phase."
+        },
+        {
+          "i": 2,
+          "why": "Cells in G0 have left the cycle.",
+          "weakest": true
+        },
+        {
+          "i": 3,
+          "why": "The cell grows in G1, before copying starts."
+        },
+        {
+          "i": 4,
+          "why": "In G2 the DNA is already copied and the cell prepares to divide."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · The Cell Cycle",
+          "url": "https://openstax.org/books/biology-2e/pages/10-2-the-cell-cycle"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-1-x16",
+      "section": "bio",
+      "category": "BIO-1",
+      "topic": "Cell structure and function",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Which cell type would you expect to have the most rough endoplasmic reticulum?",
+      "options": [
+        "A fat storage cell",
+        "A sperm cell",
+        "An antibody-releasing plasma cell",
+        "A dead skin cell filled with keratin",
+        "A mature red blood cell"
+      ],
+      "answer": 2,
+      "explanation": "Rough endoplasmic reticulum makes proteins for export. A plasma cell releases thousands of antibody molecules each second, so it is packed with it.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "It is filled mostly by a lipid droplet."
+        },
+        {
+          "i": 1,
+          "why": "It carries little beyond DNA, mitochondria and a tail.",
+          "weakest": true
+        },
+        {
+          "i": 3,
+          "why": "It has no working organelles."
+        },
+        {
+          "i": 4,
+          "why": "It has lost its organelles."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · The Endomembrane System and Proteins",
+          "url": "https://openstax.org/books/biology-2e/pages/4-4-the-endomembrane-system-and-proteins"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-1-x18",
+      "section": "bio",
+      "category": "BIO-1",
+      "topic": "Experimental cell biology",
+      "skill": "skill-3",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Cells are given radioactive amino acids for five minutes and then ordinary ones. Where does the radioactivity appear first?",
+      "options": [
+        "Secretory vesicles",
+        "Rough endoplasmic reticulum",
+        "Golgi apparatus",
+        "Outside the cell",
+        "Lysosomes only"
+      ],
+      "answer": 1,
+      "explanation": "In this pulse-chase design, labeled proteins mark the path of export. Ribosomes on the rough endoplasmic reticulum join the amino acids first, followed by the Golgi and then vesicles.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "These form late, after the Golgi."
+        },
+        {
+          "i": 2,
+          "why": "Proteins reach the Golgi after they are made."
+        },
+        {
+          "i": 3,
+          "why": "This is the last stop."
+        },
+        {
+          "i": 4,
+          "why": "Most exported proteins never go there.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Studying Cells",
+          "url": "https://openstax.org/books/biology-2e/pages/4-1-studying-cells"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-1-x19",
+      "section": "bio",
+      "category": "BIO-1",
+      "topic": "Biomolecules",
+      "skill": "skill-1",
+      "difficulty": "easy",
+      "format": "standard",
+      "stem": "Which bond joins two amino acids in a protein chain?",
+      "options": [
+        "Phosphodiester bond",
+        "Hydrogen bond",
+        "Ester bond",
+        "Glycosidic bond",
+        "Peptide bond"
+      ],
+      "answer": 4,
+      "explanation": "A peptide bond forms between the carboxyl group of one amino acid and the amino group of the next, with the loss of one water molecule.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This joins nucleotides."
+        },
+        {
+          "i": 1,
+          "why": "This helps fold the chain but does not link the amino acids in order.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "This joins fatty acids to glycerol."
+        },
+        {
+          "i": 3,
+          "why": "This joins sugars."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Carbohydrates",
+          "url": "https://openstax.org/books/biology-2e/pages/3-2-carbohydrates"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-2-x5",
+      "section": "bio",
+      "category": "BIO-2",
+      "topic": "Eubacteria",
+      "skill": "skill-1",
+      "difficulty": "easy",
+      "format": "standard",
+      "stem": "What is the role of a bacterial endospore?",
+      "options": [
+        "To move toward food",
+        "To carry out photosynthesis",
+        "To exchange DNA",
+        "To survive harsh conditions",
+        "To multiply quickly"
+      ],
+      "answer": 3,
+      "explanation": "A few groups, such as Bacillus and Clostridium, form tough, dormant spores when food runs out. Spores resist heat, drying and many disinfectants.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "Flagella do this."
+        },
+        {
+          "i": 1,
+          "why": "Spores have almost no metabolism.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "Conjugation uses a pilus for this."
+        },
+        {
+          "i": 4,
+          "why": "One cell makes one spore, so the number does not rise."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Structure of Prokaryotes: Bacteria and Archaea",
+          "url": "https://openstax.org/books/biology-2e/pages/22-2-structure-of-prokaryotes-bacteria-and-archaea"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-2-x8",
+      "section": "bio",
+      "category": "BIO-2",
+      "topic": "Fungi",
+      "skill": "skill-1",
+      "difficulty": "easy",
+      "format": "standard",
+      "stem": "How do fungi get their food?",
+      "options": [
+        "They release enzymes and absorb the products",
+        "By swallowing prey whole",
+        "By splitting water with light",
+        "By photosynthesis",
+        "By drawing energy from hydrogen sulfide in the soil"
+      ],
+      "answer": 0,
+      "explanation": "Fungi digest food outside their bodies and take in the small molecules. This makes them important decomposers in most ecosystems.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "Their stiff walls prevent this."
+        },
+        {
+          "i": 2,
+          "why": "This is part of photosynthesis.",
+          "weakest": true
+        },
+        {
+          "i": 3,
+          "why": "Fungi have no chloroplasts."
+        },
+        {
+          "i": 4,
+          "why": "Some bacteria and archaea do this."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Characteristics of Fungi",
+          "url": "https://openstax.org/books/biology-2e/pages/24-1-characteristics-of-fungi"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-2-x10",
+      "section": "bio",
+      "category": "BIO-2",
+      "topic": "Protista",
+      "skill": "skill-1",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "What is the main structure used for movement by an amoeba?",
+      "options": [
+        "Pseudopods",
+        "Pili",
+        "Tube feet",
+        "Cilia",
+        "Flagella"
+      ],
+      "answer": 0,
+      "explanation": "An amoeba pushes out parts of its cell by moving actin and cytoplasm. It uses the same extensions to surround its food.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "These are found on bacteria."
+        },
+        {
+          "i": 2,
+          "why": "These are found in sea stars.",
+          "weakest": true
+        },
+        {
+          "i": 3,
+          "why": "These are used by Paramecium and its relatives."
+        },
+        {
+          "i": 4,
+          "why": "These are used by Euglena and trypanosomes."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Groups of Protists",
+          "url": "https://openstax.org/books/biology-2e/pages/23-3-groups-of-protists"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-2-x11",
+      "section": "bio",
+      "category": "BIO-2",
+      "topic": "Protista",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Malaria is caused by Plasmodium. Which statement about this organism is correct?",
+      "options": [
+        "It is a bacterium spread by mosquitoes",
+        "It is a eukaryotic protist",
+        "It is a virus that infects red blood cells",
+        "It is the mosquito itself",
+        "It is a fungus"
+      ],
+      "answer": 1,
+      "explanation": "Plasmodium has a nucleus and a complex life cycle in two hosts: a mosquito and a human. It grows in liver cells and then in red blood cells.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "The mosquito spreads it, but it has a nucleus."
+        },
+        {
+          "i": 2,
+          "why": "It does infect red blood cells, but it is a cell."
+        },
+        {
+          "i": 3,
+          "why": "The mosquito only carries the parasite.",
+          "weakest": true
+        },
+        {
+          "i": 4,
+          "why": "It has no chitin wall."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Groups of Protists",
+          "url": "https://openstax.org/books/biology-2e/pages/23-3-groups-of-protists"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-2-x12",
+      "section": "bio",
+      "category": "BIO-2",
+      "topic": "Plantae",
+      "skill": "skill-1",
+      "difficulty": "easy",
+      "format": "standard",
+      "stem": "Which plant tissue carries sugars from the leaves to the roots?",
+      "options": [
+        "Epidermis",
+        "Cortex",
+        "Phloem",
+        "Cambium",
+        "Xylem"
+      ],
+      "answer": 2,
+      "explanation": "Phloem moves sugar from where it is made to where it is used or stored, in either direction. Xylem moves water in one direction only, from the roots up.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This is the outer covering."
+        },
+        {
+          "i": 1,
+          "why": "This stores food and fills space.",
+          "weakest": true
+        },
+        {
+          "i": 3,
+          "why": "This makes new tissue and does not carry sap."
+        },
+        {
+          "i": 4,
+          "why": "Xylem carries water and minerals upward."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Bryophytes",
+          "url": "https://openstax.org/books/biology-2e/pages/25-3-bryophytes"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-2-x15",
+      "section": "bio",
+      "category": "BIO-2",
+      "topic": "Animalia",
+      "skill": "skill-1",
+      "difficulty": "easy",
+      "format": "standard",
+      "stem": "Which animal group has a hard outer skeleton made of chitin and jointed legs?",
+      "options": [
+        "Annelids",
+        "Echinoderms",
+        "Mollusks",
+        "Cnidarians",
+        "Arthropods"
+      ],
+      "answer": 4,
+      "explanation": "Insects, spiders and crabs are arthropods. Their skeleton does not grow, so they must shed it from time to time.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "These are soft, segmented worms."
+        },
+        {
+          "i": 1,
+          "why": "They have an internal skeleton and spiny skin."
+        },
+        {
+          "i": 2,
+          "why": "Most have soft bodies, often with a shell of calcium carbonate."
+        },
+        {
+          "i": 3,
+          "why": "They have no skeleton of chitin and no legs.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Chordates",
+          "url": "https://openstax.org/books/biology-2e/pages/29-1-chordates"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-2-x18",
+      "section": "bio",
+      "category": "BIO-2",
+      "topic": "Integrated relationships",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "A newly found cell has 70S ribosomes, a circular chromosome and a wall with peptidoglycan. It makes oxygen in light. To what is it most closely related?",
+      "options": [
+        "Fungi",
+        "Archaea",
+        "Mitochondria",
+        "Chloroplasts",
+        "Green algae"
+      ],
+      "answer": 3,
+      "explanation": "The description fits a cyanobacterium. Chloroplasts came from an ancient cyanobacterium living inside another cell, which is why they have circular DNA and 70S ribosomes too.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "They have a nucleus and do not use light.",
+          "weakest": true
+        },
+        {
+          "i": 1,
+          "why": "They have no peptidoglycan."
+        },
+        {
+          "i": 2,
+          "why": "These come from a different bacterial group and use oxygen."
+        },
+        {
+          "i": 4,
+          "why": "These have a nucleus, although their chloroplasts are related to this cell."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Structure of Prokaryotes: Bacteria and Archaea",
+          "url": "https://openstax.org/books/biology-2e/pages/22-2-structure-of-prokaryotes-bacteria-and-archaea"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-3-x1",
+      "section": "bio",
+      "category": "BIO-3",
+      "topic": "Integumentary",
+      "skill": "skill-1",
+      "difficulty": "easy",
+      "format": "standard",
+      "stem": "Which skin cells make the pigment that protects against ultraviolet light?",
+      "options": [
+        "Keratinocytes",
+        "Fibroblasts",
+        "Merkel cells",
+        "Fat cells",
+        "Melanocytes"
+      ],
+      "answer": 4,
+      "explanation": "Melanocytes sit at the base of the epidermis and pass melanin to nearby keratinocytes, where it covers the nucleus and shields the DNA.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "They receive the pigment but do not make it."
+        },
+        {
+          "i": 1,
+          "why": "They make collagen in the dermis."
+        },
+        {
+          "i": 2,
+          "why": "They sense light touch."
+        },
+        {
+          "i": 3,
+          "why": "They store energy below the skin.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Anatomy and Physiology 2e · Layers of the Skin",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-3-x3",
+      "section": "bio",
+      "category": "BIO-3",
+      "topic": "Skeletal",
+      "skill": "skill-1",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Which cells break down bone and release calcium into the blood?",
+      "options": [
+        "Fibroblasts",
+        "Osteocytes",
+        "Osteoblasts",
+        "Osteoclasts",
+        "Chondrocytes"
+      ],
+      "answer": 3,
+      "explanation": "Osteoclasts dissolve bone with acid and enzymes. Parathyroid hormone raises their activity when blood calcium is low.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "They make fibers in connective tissue.",
+          "weakest": true
+        },
+        {
+          "i": 1,
+          "why": "They maintain bone that is already formed."
+        },
+        {
+          "i": 2,
+          "why": "They build bone."
+        },
+        {
+          "i": 4,
+          "why": "They maintain cartilage."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Bone",
+          "url": "https://openstax.org/books/biology-2e/pages/38-2-bone"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-3-x5",
+      "section": "bio",
+      "category": "BIO-3",
+      "topic": "Muscular",
+      "skill": "skill-1",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Which ion is released from the sarcoplasmic reticulum to start a muscle contraction?",
+      "options": [
+        "Sodium",
+        "Iron",
+        "Calcium",
+        "Potassium",
+        "Chloride"
+      ],
+      "answer": 2,
+      "explanation": "The action potential travels down the T tubules and opens calcium channels. Calcium then binds troponin, which uncovers the binding sites on actin.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "Sodium enters during the action potential, before this step."
+        },
+        {
+          "i": 1,
+          "why": "Iron is part of myoglobin and does not trigger contraction.",
+          "weakest": true
+        },
+        {
+          "i": 3,
+          "why": "Potassium leaves the cell as it recovers."
+        },
+        {
+          "i": 4,
+          "why": "Chloride helps steady the membrane."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Muscle Contraction and Locomotion",
+          "url": "https://openstax.org/books/biology-2e/pages/38-4-muscle-contraction-and-locomotion"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-3-x8",
+      "section": "bio",
+      "category": "BIO-3",
+      "topic": "Circulatory",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "What sets the normal rhythm of the heart?",
+      "options": [
+        "The sinoatrial node",
+        "The mitral valve",
+        "The Purkinje fibers",
+        "The atrioventricular node",
+        "The vagus nerve"
+      ],
+      "answer": 0,
+      "explanation": "Cells of the sinoatrial node, in the right atrium, fire on their own faster than any others, so they set the pace for the rest of the heart.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "Valves open and close with pressure.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "They spread the signal through the ventricles."
+        },
+        {
+          "i": 3,
+          "why": "It delays the signal so the ventricles can fill."
+        },
+        {
+          "i": 4,
+          "why": "It slows the rhythm but does not create it."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Mammalian Heart and Blood Vessels",
+          "url": "https://openstax.org/books/biology-2e/pages/40-3-mammalian-heart-and-blood-vessels"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-3-x12",
+      "section": "bio",
+      "category": "BIO-3",
+      "topic": "Digestive",
+      "skill": "skill-1",
+      "difficulty": "easy",
+      "format": "standard",
+      "stem": "In which organ are most nutrients absorbed?",
+      "options": [
+        "Stomach",
+        "Small intestine",
+        "Pancreas",
+        "Large intestine",
+        "Esophagus"
+      ],
+      "answer": 1,
+      "explanation": "Folds, villi and microvilli give the small intestine a very large surface. Most sugars, amino acids and fats enter the body here.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "It mixes food and starts protein digestion but absorbs little."
+        },
+        {
+          "i": 2,
+          "why": "It makes enzymes, and food does not pass through it.",
+          "weakest": true
+        },
+        {
+          "i": 3,
+          "why": "It absorbs mainly water and salts."
+        },
+        {
+          "i": 4,
+          "why": "It only moves food."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Digestive Systems",
+          "url": "https://openstax.org/books/biology-2e/pages/34-1-digestive-systems"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-3-x16",
+      "section": "bio",
+      "category": "BIO-3",
+      "topic": "Urinary",
+      "skill": "skill-1",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Which hormone makes the collecting duct more permeable to water?",
+      "options": [
+        "Antidiuretic hormone",
+        "Insulin",
+        "Aldosterone",
+        "Calcitonin",
+        "Thyroxine"
+      ],
+      "answer": 0,
+      "explanation": "Antidiuretic hormone puts water channels into the cells of the collecting duct. More water returns to the blood, and the urine becomes concentrated.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "It lowers blood glucose."
+        },
+        {
+          "i": 2,
+          "why": "It raises sodium reabsorption, and water follows."
+        },
+        {
+          "i": 3,
+          "why": "It lowers blood calcium."
+        },
+        {
+          "i": 4,
+          "why": "It sets the metabolic rate.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Hormonal Control of Osmoregulatory Functions",
+          "url": "https://openstax.org/books/biology-2e/pages/41-5-hormonal-control-of-osmoregulatory-functions"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-3-x18",
+      "section": "bio",
+      "category": "BIO-3",
+      "topic": "Nervous/sensory",
+      "skill": "skill-1",
+      "difficulty": "easy",
+      "format": "standard",
+      "stem": "Which part of the brain coordinates balance and smooth movement?",
+      "options": [
+        "Hippocampus",
+        "Cerebellum",
+        "Hypothalamus",
+        "Medulla",
+        "Occipital lobe"
+      ],
+      "answer": 1,
+      "explanation": "The cerebellum compares the movement you planned with the one you made and corrects it. Damage gives clumsy, unsteady movement.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "It forms new memories.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "It controls temperature, hunger and hormones."
+        },
+        {
+          "i": 3,
+          "why": "It controls breathing and heart rate."
+        },
+        {
+          "i": 4,
+          "why": "It handles vision."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · How Neurons Communicate",
+          "url": "https://openstax.org/books/biology-2e/pages/35-2-how-neurons-communicate"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-3-x19",
+      "section": "bio",
+      "category": "BIO-3",
+      "topic": "Nervous/sensory",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "How does myelin speed up a nerve signal?",
+      "options": [
+        "It makes the axon longer",
+        "It adds sodium channels along the whole axon",
+        "The signal jumps between gaps in the myelin",
+        "It lowers the resting potential to zero",
+        "It makes more neurotransmitter"
+      ],
+      "answer": 2,
+      "explanation": "Myelin insulates the axon, so the action potential forms again only at the nodes of Ranvier. This is called saltatory conduction.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "Length does not raise speed."
+        },
+        {
+          "i": 1,
+          "why": "The channels are mostly in the gaps."
+        },
+        {
+          "i": 3,
+          "why": "This would stop signals.",
+          "weakest": true
+        },
+        {
+          "i": 4,
+          "why": "Transmitter is made by the neuron."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · How Neurons Communicate",
+          "url": "https://openstax.org/books/biology-2e/pages/35-2-how-neurons-communicate"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-3-x21",
+      "section": "bio",
+      "category": "BIO-3",
+      "topic": "Endocrine",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "A patient’s thyroid gland is removed, and no replacement is given. What happens to the level of thyroid-stimulating hormone (TSH)?",
+      "options": [
+        "It turns into thyroxine",
+        "It drops to zero",
+        "It falls",
+        "It stays the same",
+        "It rises"
+      ],
+      "answer": 4,
+      "explanation": "Thyroid hormone normally holds back TSH. Without it, the pituitary is free from this negative feedback and releases more TSH.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "TSH is a separate hormone made by the pituitary.",
+          "weakest": true
+        },
+        {
+          "i": 1,
+          "why": "The pituitary still works."
+        },
+        {
+          "i": 2,
+          "why": "A fall would follow too much thyroid hormone."
+        },
+        {
+          "i": 3,
+          "why": "The feedback signal has been lost."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Regulation of Body Processes",
+          "url": "https://openstax.org/books/biology-2e/pages/37-3-regulation-of-body-processes"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-3-x23",
+      "section": "bio",
+      "category": "BIO-3",
+      "topic": "Reproductive",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Which hormone, detected by pregnancy tests, keeps the corpus luteum active in early pregnancy?",
+      "options": [
+        "Oxytocin",
+        "FSH",
+        "Prolactin",
+        "hCG",
+        "Testosterone"
+      ],
+      "answer": 3,
+      "explanation": "Human chorionic gonadotropin comes from the early embryo’s outer cells. It keeps the corpus luteum making progesterone until the placenta takes over.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "It causes contractions and milk release."
+        },
+        {
+          "i": 1,
+          "why": "It helps follicles grow."
+        },
+        {
+          "i": 2,
+          "why": "It drives milk production."
+        },
+        {
+          "i": 4,
+          "why": "It drives male traits and sperm production.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Hormonal Control of Human Reproduction",
+          "url": "https://openstax.org/books/biology-2e/pages/43-4-hormonal-control-of-human-reproduction"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-4-x5",
+      "section": "bio",
+      "category": "BIO-4",
+      "topic": "Human genetics",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "A man has type AB blood and a woman has type O. Which blood types can their children have?",
+      "options": [
+        "O only",
+        "AB or O only",
+        "A or B only",
+        "A, B, AB or O",
+        "AB only"
+      ],
+      "answer": 2,
+      "explanation": "The mother gives an O allele each time, and the father gives A or B. The children are AO or BO, which show as type A or type B.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "The father has no O allele to give.",
+          "weakest": true
+        },
+        {
+          "i": 1,
+          "why": "Each child gets one O allele, so AB is not possible."
+        },
+        {
+          "i": 3,
+          "why": "This needs parents such as AO and BO."
+        },
+        {
+          "i": 4,
+          "why": "The mother has no A or B allele to give."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Characteristics and Traits",
+          "url": "https://openstax.org/books/biology-2e/pages/12-2-characteristics-and-traits"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-4-x8",
+      "section": "bio",
+      "category": "BIO-4",
+      "topic": "Classical genetics",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Red and white flowers are crossed, and all offspring are pink. When pink plants are crossed with each other, what ratio is expected?",
+      "options": [
+        "3 red : 1 white",
+        "1 red : 1 white",
+        "All pink",
+        "1 red : 2 pink : 1 white",
+        "9 : 3 : 3 : 1"
+      ],
+      "answer": 3,
+      "explanation": "This is incomplete dominance: the heterozygote looks in between. The genotype ratio 1 : 2 : 1 can then be seen directly in the flower colors.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This is the ratio for complete dominance."
+        },
+        {
+          "i": 1,
+          "why": "This leaves out the heterozygotes."
+        },
+        {
+          "i": 2,
+          "why": "The pink plants are heterozygous, so their offspring vary."
+        },
+        {
+          "i": 4,
+          "why": "This is for two genes.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Characteristics and Traits",
+          "url": "https://openstax.org/books/biology-2e/pages/12-2-characteristics-and-traits"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-4-x10",
+      "section": "bio",
+      "category": "BIO-4",
+      "topic": "Chromosomal genetics",
+      "skill": "skill-1",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "A person has 45 chromosomes, with a single X and no second sex chromosome. What is this condition?",
+      "options": [
+        "Triple X",
+        "Turner syndrome",
+        "Edwards syndrome",
+        "Klinefelter syndrome",
+        "Down syndrome"
+      ],
+      "answer": 1,
+      "explanation": "Turner syndrome is the only condition in which a whole chromosome can be missing and the person survives. It comes from nondisjunction or early loss of a sex chromosome.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This is XXX, with 47 chromosomes."
+        },
+        {
+          "i": 2,
+          "why": "This is three copies of chromosome 18.",
+          "weakest": true
+        },
+        {
+          "i": 3,
+          "why": "This is XXY, with 47 chromosomes."
+        },
+        {
+          "i": 4,
+          "why": "This is three copies of chromosome 21."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Chromosomal Basis of Inherited Disorders",
+          "url": "https://openstax.org/books/biology-2e/pages/13-2-chromosomal-basis-of-inherited-disorders"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-4-x11",
+      "section": "bio",
+      "category": "BIO-4",
+      "topic": "Chromosomal genetics",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Part of chromosome 9 trades places with part of chromosome 22. What type of change is this?",
+      "options": [
+        "Deletion",
+        "Duplication",
+        "Aneuploidy",
+        "Inversion",
+        "Translocation"
+      ],
+      "answer": 4,
+      "explanation": "Exchange between two different chromosomes is a translocation. This one makes the Philadelphia chromosome, found in chronic myeloid leukemia.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "A piece is lost."
+        },
+        {
+          "i": 1,
+          "why": "A piece is repeated."
+        },
+        {
+          "i": 2,
+          "why": "This is a wrong number of whole chromosomes.",
+          "weakest": true
+        },
+        {
+          "i": 3,
+          "why": "A piece turns around within one chromosome."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Chromosomal Basis of Inherited Disorders",
+          "url": "https://openstax.org/books/biology-2e/pages/13-2-chromosomal-basis-of-inherited-disorders"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-4-x12",
+      "section": "bio",
+      "category": "BIO-4",
+      "topic": "Genetic technology",
+      "skill": "skill-1",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "What do restriction enzymes do?",
+      "options": [
+        "Cut DNA at specific sequences",
+        "Pull DNA fragments through a gel",
+        "Add primers to DNA",
+        "Copy RNA into DNA",
+        "Join pieces of DNA"
+      ],
+      "answer": 0,
+      "explanation": "Each restriction enzyme recognizes a short sequence, often the same on both strands. Bacteria use them to cut up the DNA of invading viruses.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "An electric field does this.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "Primase does this in cells."
+        },
+        {
+          "i": 3,
+          "why": "This is the job of reverse transcriptase."
+        },
+        {
+          "i": 4,
+          "why": "This is the job of ligase."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Biotechnology",
+          "url": "https://openstax.org/books/biology-2e/pages/17-1-biotechnology"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-4-x16",
+      "section": "bio",
+      "category": "BIO-4",
+      "topic": "Developmental mechanisms",
+      "skill": "skill-1",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "What is the role of Hox genes?",
+      "options": [
+        "To copy the ends of chromosomes",
+        "To start meiosis",
+        "To set the identity of body regions",
+        "To code for the enzymes of digestion",
+        "To repair damaged DNA"
+      ],
+      "answer": 2,
+      "explanation": "Hox genes code for transcription factors that tell cells where they are along the head-to-tail axis. A mutation in one can put legs where antennae belong in a fly.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "Telomerase does this.",
+          "weakest": true
+        },
+        {
+          "i": 1,
+          "why": "Other genes do this."
+        },
+        {
+          "i": 3,
+          "why": "These are ordinary structural genes."
+        },
+        {
+          "i": 4,
+          "why": "Other genes do this."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Organogenesis and Vertebrate Formation",
+          "url": "https://openstax.org/books/biology-2e/pages/43-7-organogenesis-and-vertebrate-formation"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-4-x18",
+      "section": "bio",
+      "category": "BIO-4",
+      "topic": "Gene expression",
+      "skill": "skill-1",
+      "difficulty": "easy",
+      "format": "standard",
+      "stem": "What is added to the 3′ end of most eukaryotic mRNA before it leaves the nucleus?",
+      "options": [
+        "A poly-A tail",
+        "A ribosome",
+        "A promoter",
+        "An anticodon",
+        "A 5′ cap"
+      ],
+      "answer": 0,
+      "explanation": "The tail, about 200 adenines long, protects the mRNA from breakdown and helps with export and translation. The cap does a similar job at the 5′ end.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "Ribosomes bind in the cytoplasm.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "This is a DNA sequence."
+        },
+        {
+          "i": 3,
+          "why": "This is part of tRNA."
+        },
+        {
+          "i": 4,
+          "why": "The cap goes on the other end."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Prokaryotic Gene Regulation",
+          "url": "https://openstax.org/books/biology-2e/pages/16-2-prokaryotic-gene-regulation"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-4-x19",
+      "section": "bio",
+      "category": "BIO-4",
+      "topic": "Gene expression",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "A single base is deleted near the start of a coding sequence. What is the most likely result?",
+      "options": [
+        "One missing amino acid, with all the others unchanged",
+        "No change at all",
+        "An extra chromosome",
+        "A frameshift that changes most amino acids after it",
+        "One changed amino acid"
+      ],
+      "answer": 3,
+      "explanation": "Codons are read in threes, so losing one base moves the reading frame. Every codon after it changes, and an early stop codon often appears.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This comes from deleting three bases."
+        },
+        {
+          "i": 1,
+          "why": "This comes from a silent substitution."
+        },
+        {
+          "i": 2,
+          "why": "This comes from nondisjunction.",
+          "weakest": true
+        },
+        {
+          "i": 4,
+          "why": "This comes from a substitution."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Prokaryotic Gene Regulation",
+          "url": "https://openstax.org/books/biology-2e/pages/16-2-prokaryotic-gene-regulation"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-5-x3",
+      "section": "bio",
+      "category": "BIO-5",
+      "topic": "Natural selection",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Which pair of structures is homologous?",
+      "options": [
+        "An octopus eye and a human eye",
+        "A whale’s flipper and a human arm",
+        "A shark’s fin and a dolphin’s fin",
+        "A cactus spine and a porcupine quill",
+        "A bird’s wing and an insect’s wing"
+      ],
+      "answer": 1,
+      "explanation": "Homologous structures come from a common ancestor even if their use differs. The flipper and the arm have the same bones in the same order.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "These evolved separately.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "These came from similar conditions, not a shared fin."
+        },
+        {
+          "i": 3,
+          "why": "These belong to a plant and an animal."
+        },
+        {
+          "i": 4,
+          "why": "These do the same job but evolved separately."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Understanding Evolution",
+          "url": "https://openstax.org/books/biology-2e/pages/18-1-understanding-evolution"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-5-x4",
+      "section": "bio",
+      "category": "BIO-5",
+      "topic": "Population genetics/speciation",
+      "skill": "skill-1",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "A storm kills most of a small island population at random. The survivors have different allele frequencies. What is this an example of?",
+      "options": [
+        "Nonrandom mating",
+        "Gene flow",
+        "Mutation",
+        "Natural selection",
+        "A bottleneck"
+      ],
+      "answer": 4,
+      "explanation": "A bottleneck is a form of genetic drift. Chance decides which alleles remain, and the effect is largest in small populations.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "The change came from survival.",
+          "weakest": true
+        },
+        {
+          "i": 1,
+          "why": "This is movement of alleles between populations."
+        },
+        {
+          "i": 2,
+          "why": "No new alleles were made."
+        },
+        {
+          "i": 3,
+          "why": "The deaths did not depend on traits."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Population Genetics",
+          "url": "https://openstax.org/books/biology-2e/pages/19-2-population-genetics"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-5-x6",
+      "section": "bio",
+      "category": "BIO-5",
+      "topic": "Population genetics/speciation",
+      "skill": "skill-1",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "A river changes course and divides a population of beetles for thousands of years. They can no longer interbreed. What type of speciation is this?",
+      "options": [
+        "Allopatric",
+        "Polyploid",
+        "Convergent",
+        "Sympatric",
+        "Artificial"
+      ],
+      "answer": 0,
+      "explanation": "Allopatric speciation begins with a physical barrier that stops gene flow. The two groups then change separately until they cannot breed with each other.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "This comes from extra chromosome sets, often in plants."
+        },
+        {
+          "i": 2,
+          "why": "This describes unrelated groups that become alike."
+        },
+        {
+          "i": 3,
+          "why": "This happens without a physical barrier."
+        },
+        {
+          "i": 4,
+          "why": "This needs human breeding.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Population Genetics",
+          "url": "https://openstax.org/books/biology-2e/pages/19-2-population-genetics"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-5-x9",
+      "section": "bio",
+      "category": "BIO-5",
+      "topic": "Ecology (population, community, and ecosystem ecology)",
+      "skill": "skill-1",
+      "difficulty": "easy",
+      "format": "standard",
+      "stem": "Two species use the same limited food in the same place. What does the competitive exclusion principle predict?",
+      "options": [
+        "Both will share it equally for good",
+        "Both will die out",
+        "One will displace the other",
+        "They will merge into one species",
+        "Each will become a predator of the other"
+      ],
+      "answer": 2,
+      "explanation": "Two species cannot keep the exact same niche. One outcompetes the other, or one shifts to different resources, which is called resource partitioning.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "Small differences give one an advantage."
+        },
+        {
+          "i": 1,
+          "why": "The better competitor remains."
+        },
+        {
+          "i": 3,
+          "why": "Competition does not cause this."
+        },
+        {
+          "i": 4,
+          "why": "Competition does not change their feeding role.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Energy Flow through Ecosystems",
+          "url": "https://openstax.org/books/biology-2e/pages/46-2-energy-flow-through-ecosystems"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bio-5-x10",
+      "section": "bio",
+      "category": "BIO-5",
+      "topic": "Ecology (population, community, and ecosystem ecology)",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "A starfish is removed from a tide pool. Mussels spread and most other species vanish. What was the starfish?",
+      "options": [
+        "A parasite",
+        "A pioneer species",
+        "An invasive species",
+        "A producer",
+        "A keystone species"
+      ],
+      "answer": 4,
+      "explanation": "A keystone species has a much greater effect than its numbers suggest. By eating the strongest competitor, it left room for many others.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "It ate the mussels and did not live on them."
+        },
+        {
+          "i": 1,
+          "why": "These are the first to settle bare ground."
+        },
+        {
+          "i": 2,
+          "why": "It was a natural part of the community.",
+          "weakest": true
+        },
+        {
+          "i": 3,
+          "why": "Starfish are predators."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Biology 2e · Energy Flow through Ecosystems",
+          "url": "https://openstax.org/books/biology-2e/pages/46-2-energy-flow-through-ecosystems"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    }
+  ]
 }

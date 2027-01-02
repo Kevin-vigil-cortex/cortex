@@ -10,15 +10,617 @@
   },
   "authoredOn": "2026-09-16",
   "author": "coding agent (Claude), original text",
-  "status": "Empty fragment: chapter metadata only; units arrive with content session C4.",
+  "status": "Complete: 4 lessons.",
   "reviewStatus": "Local authored-content check only; independent subject review pending.",
-  "sourceCheckedOn": "2026-09-16",
+  "sourceCheckedOn": "2027-01-02",
   "contentNote": "Original Cortex lesson text and questions. The ADA DAT outline is the alignment target only; no ADA, prep-company or forum material is reproduced.",
   "sources": [
     {
       "title": "OpenStax Organic Chemistry",
       "url": "https://openstax.org/books/organic-chemistry"
+    },
+    {
+      "title": "OpenStax Organic Chemistry · Rules for Resonance Forms",
+      "url": "https://openstax.org/books/organic-chemistry/pages/2-5-rules-for-resonance-forms"
+    },
+    {
+      "title": "OpenStax Organic Chemistry · Functional Groups",
+      "url": "https://openstax.org/books/organic-chemistry/pages/3-1-functional-groups"
+    },
+    {
+      "title": "OpenStax Organic Chemistry · Meso Compounds",
+      "url": "https://openstax.org/books/organic-chemistry/pages/5-7-meso-compounds"
+    },
+    {
+      "title": "OpenStax Organic Chemistry · Conformations of Disubstituted Cyclohexanes",
+      "url": "https://openstax.org/books/organic-chemistry/pages/4-8-conformations-of-disubstituted-cyclohexanes"
     }
   ],
-  "units": []
+  "units": [
+    {
+      "id": "bonding-and-resonance",
+      "section": "ochem",
+      "chapter": "oc-structure",
+      "categories": [
+        "OC-5"
+      ],
+      "title": "Bonding, hybridization and resonance",
+      "subtitle": "Count the groups around each atom, then look for electrons that can spread out.",
+      "minutes": 15,
+      "prerequisites": [],
+      "blocks": [
+        {
+          "title": "Hybridization from groups",
+          "text": "For each atom, count the atoms attached plus the lone pairs. Four groups mean sp³ with angles near 109.5°. Three mean sp², flat, with angles near 120°. Two mean sp, straight, at 180°. One important exception is a lone pair next to a pi bond. In an amide, nitrogen looks like it has four groups, but its lone pair spreads into the C=O, so the nitrogen is sp² and flat. More s character holds electrons closer to the nucleus, so bonds made with sp orbitals are shorter and stronger than bonds made with sp³ orbitals."
+        },
+        {
+          "title": "Orbitals and bond length",
+          "text": "A sigma bond forms when orbitals overlap end to end. A pi bond forms when p orbitals overlap side by side, above and below the sigma bond. Single bonds turn freely, and double bonds do not, because turning would break the pi bond. Triple bonds are shorter than double bonds, and double bonds are shorter than single bonds. Two atomic orbitals combine to make two molecular orbitals: a lower-energy bonding one and a higher-energy antibonding one. Electrons in the antibonding orbital weaken the bond."
+        },
+        {
+          "title": "Judging resonance structures",
+          "text": "Resonance structures differ only in the position of pi electrons and lone pairs. The real molecule is a blend, and the best structures count most. Rank them in this order: full octets first, then the fewest formal charges, then negative charge on the more electronegative atom. Spreading charge or pi electrons over more atoms lowers energy. That is why a carboxylate ion is more stable than an alkoxide, and why both of its C–O bonds have the same length. Carbocations also gain stability from alkyl groups: tertiary, then secondary, then primary, then methyl. Allylic and benzylic cations are helped by resonance."
+        }
+      ],
+      "example": {
+        "prompt": "What is the hybridization of each carbon in CH3–CH=C=O, reading left to right?",
+        "reasoning": "Count groups. The CH3 carbon has four, so it is sp³. The CH carbon has three (carbon, hydrogen, carbon), so it is sp². The next carbon is attached to only two atoms and has no lone pairs, so it is sp and straight. The number of double bonds did not need separate treatment."
+      },
+      "prediction": "Predict the hybridization of nitrogen in acetamide, CH3CONH2, before you count its lone pair.",
+      "lab": null,
+      "questions": [
+        {
+          "id": "bonding-and-resonance-0",
+          "kind": "diagnostic",
+          "stem": "What is the hybridization of each carbon in acetonitrile, CH3–C≡N, from left to right?",
+          "options": [
+            "sp³, then sp²",
+            "sp², then sp",
+            "sp³, then sp³",
+            "sp³, then sp"
+          ],
+          "answer": 3,
+          "explanation": "The methyl carbon has four groups and is sp³. The nitrile carbon is attached to two atoms with no lone pair, so it is sp."
+        },
+        {
+          "id": "bonding-and-resonance-1",
+          "kind": "check",
+          "stem": "Which carbocation is the most stable?",
+          "options": [
+            "Methyl",
+            "Primary",
+            "Secondary",
+            "Tertiary"
+          ],
+          "answer": 3,
+          "explanation": "Alkyl groups share electron density with the empty p orbital, so more of them means more stability. Tertiary has three."
+        },
+        {
+          "id": "bonding-and-resonance-2",
+          "kind": "check",
+          "stem": "Why are the two C–O bonds in acetate the same length?",
+          "options": [
+            "The ion switches quickly between two forms",
+            "The charge and pi electrons are spread over both oxygens",
+            "Both oxygens are sp³",
+            "Carbon has five bonds"
+          ],
+          "answer": 1,
+          "explanation": "Acetate is one structure that blends both resonance drawings, so each C–O bond is halfway between single and double. Nothing switches back and forth."
+        },
+        {
+          "id": "bonding-and-resonance-later-1",
+          "kind": "delayed",
+          "stem": "Which C–H bond is the shortest?",
+          "options": [
+            "The one on the sp carbon of ethyne",
+            "The one on the sp² carbon of ethene",
+            "The one on the sp³ carbon of ethane",
+            "They are all equal"
+          ],
+          "answer": 0,
+          "explanation": "An sp orbital has the most s character, 50%, and sits closest to the nucleus, which makes the bond shorter and stronger."
+        },
+        {
+          "id": "bonding-and-resonance-later-2",
+          "kind": "delayed",
+          "stem": "Which resonance structure contributes most to the real molecule?",
+          "options": [
+            "One with two separated charges",
+            "One with an incomplete octet on carbon",
+            "One with full octets and no charges",
+            "One with negative charge on carbon"
+          ],
+          "answer": 2,
+          "explanation": "Full octets come first, then the fewest charges. The other drawings are allowed but count for less."
+        },
+        {
+          "id": "bonding-and-resonance-later-3",
+          "kind": "delayed",
+          "stem": "Why can’t the two ends of a C=C bond turn freely?",
+          "options": [
+            "The sigma bond would stretch",
+            "The carbons are sp³",
+            "Electrons repel the hydrogens",
+            "Turning would break the pi overlap"
+          ],
+          "answer": 3,
+          "explanation": "The pi bond needs its two p orbitals lined up side by side. Turning by 90° removes that overlap, which costs about 60 kcal/mol."
+        }
+      ],
+      "cards": [
+        "ocs-bonding-and-resonance-1",
+        "ocs-bonding-and-resonance-2",
+        "ocs-bonding-and-resonance-3",
+        "ocs-bonding-and-resonance-4",
+        "ocs-bonding-and-resonance-5",
+        "ocs-bonding-and-resonance-6",
+        "ocs-bonding-and-resonance-7",
+        "ocs-bonding-and-resonance-8"
+      ],
+      "questionIds": [],
+      "passages": [],
+      "repairs": [],
+      "source": {
+        "title": "OpenStax Organic Chemistry · Rules for Resonance Forms",
+        "url": "https://openstax.org/books/organic-chemistry/pages/2-5-rules-for-resonance-forms"
+      },
+      "placementEligible": true,
+      "skills": [
+        "skill-1",
+        "skill-2",
+        "skill-3"
+      ],
+      "topics": [
+        "Structure & bonding: hybridization",
+        "Structure & bonding: resonance",
+        "Structure & bonding: atomic/molecular orbitals",
+        "Structure & bonding: bond angles/lengths",
+        "Structure & bonding: relative stability/reactivity"
+      ],
+      "provenance": {
+        "origin": "new",
+        "mcatUnit": null,
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "naming-and-groups",
+      "section": "ochem",
+      "chapter": "oc-structure",
+      "categories": [
+        "OC-5"
+      ],
+      "title": "Functional groups and naming",
+      "subtitle": "Find the top-priority group first. It decides the ending and the numbering.",
+      "minutes": 15,
+      "prerequisites": [],
+      "blocks": [
+        {
+          "title": "Groups to know on sight",
+          "text": "Learn to spot these quickly. Alcohol is C–OH, ether is C–O–C, and amine is C–N. An aldehyde has a C=O at the end of a chain, and a ketone has one in the middle. A carboxylic acid is COOH. Its relatives replace the OH: an ester has OR, an amide has N, an acid chloride has Cl, and an anhydride has two C=O groups sharing an oxygen. A nitrile is C≡N, a thiol is C–SH and a sulfide is C–S–C. An imine is C=N. Phenol has the OH directly on a benzene ring."
+        },
+        {
+          "title": "Five steps to a name",
+          "text": "First, find the top-priority functional group, because it sets the ending. Second, pick the longest chain that contains it. Third, number so that group gets the lowest number. Fourth, name the substituents with their numbers, in alphabetical order, ignoring di- and tri-. Fifth, add E or Z, or R and S, at the front. When there is no priority group, number to give double and triple bonds the lowest number, and then substituents the lowest set."
+        },
+        {
+          "title": "Priority and endings",
+          "text": "Priority runs: carboxylic acid (-oic acid), ester (-oate), amide (-amide), nitrile (-nitrile), aldehyde (-al), ketone (-one), alcohol (-ol), amine (-amine), then alkenes and alkynes. Halogens, ethers and nitro groups are always prefixes. A lower-priority alcohol is named hydroxy, and a lower ketone is named oxo. Common names still appear: formaldehyde, acetone, acetic acid, toluene, aniline. On a benzene ring, ortho is 1,2, meta is 1,3 and para is 1,4. Isopropyl, sec-butyl, isobutyl and tert-butyl are worth memorizing."
+        }
+      ],
+      "example": {
+        "prompt": "Name CH3–CH(OH)–CH2–CH2–CHO.",
+        "reasoning": "Aldehyde beats alcohol, so the ending is -al and the CHO carbon is number 1. Counting from it gives five carbons: pentanal. The OH sits on carbon 4 and becomes a prefix. The name is 4-hydroxypentanal. Numbering from the other end, or calling it an -ol, are the two usual errors."
+      },
+      "prediction": "Predict the ending of a molecule that has both a ketone and a carboxylic acid.",
+      "lab": null,
+      "questions": [
+        {
+          "id": "naming-and-groups-0",
+          "kind": "diagnostic",
+          "stem": "Which functional group is in CH3COOCH2CH3?",
+          "options": [
+            "Ether",
+            "Ketone",
+            "Carboxylic acid",
+            "Ester"
+          ],
+          "answer": 3,
+          "explanation": "The carbonyl carbon is bonded to an oxygen that carries a carbon group, which makes it an ester, ethyl acetate. An ether has no carbonyl next to the oxygen."
+        },
+        {
+          "id": "naming-and-groups-1",
+          "kind": "check",
+          "stem": "What is the name of CH3CH2CH(CH3)CH2OH?",
+          "options": [
+            "2-methylbutan-1-ol",
+            "3-methylbutan-4-ol",
+            "2-ethylpropan-1-ol",
+            "2-methylbutan-4-ol"
+          ],
+          "answer": 0,
+          "explanation": "The chain with the OH has four carbons, and numbering starts at the end nearest the OH. The methyl is then on carbon 2."
+        },
+        {
+          "id": "naming-and-groups-2",
+          "kind": "check",
+          "stem": "Which group gets the highest priority for the ending of a name?",
+          "options": [
+            "Ketone",
+            "Alcohol",
+            "Carboxylic acid",
+            "Alkene"
+          ],
+          "answer": 2,
+          "explanation": "Carboxylic acids are at the top of the list. The others become prefixes, or a middle part of the name, when an acid is present."
+        },
+        {
+          "id": "naming-and-groups-later-1",
+          "kind": "delayed",
+          "stem": "What is a 1,3-disubstituted benzene called?",
+          "options": [
+            "Ortho",
+            "Meta",
+            "Para",
+            "Geminal"
+          ],
+          "answer": 1,
+          "explanation": "Ortho is 1,2, meta is 1,3 and para is 1,4. Geminal describes two groups on the same carbon."
+        },
+        {
+          "id": "naming-and-groups-later-2",
+          "kind": "delayed",
+          "stem": "Which group is always named as a prefix?",
+          "options": [
+            "Aldehyde",
+            "Amide",
+            "Ketone",
+            "Bromine"
+          ],
+          "answer": 3,
+          "explanation": "Halogens never set the ending of a name. The other three have their own endings: -al, -amide and -one."
+        },
+        {
+          "id": "naming-and-groups-later-3",
+          "kind": "delayed",
+          "stem": "In what order do ethyl, methyl and dimethyl groups appear in a name?",
+          "options": [
+            "Smallest group first",
+            "Lowest number first",
+            "Dimethyl before ethyl",
+            "Ethyl before methyl or dimethyl"
+          ],
+          "answer": 3,
+          "explanation": "Substituents are listed alphabetically, and di- is ignored, so dimethyl counts under m. Ethyl therefore comes first."
+        }
+      ],
+      "cards": [
+        "ocs-naming-and-groups-1",
+        "ocs-naming-and-groups-2",
+        "ocs-naming-and-groups-3",
+        "ocs-naming-and-groups-4",
+        "ocs-naming-and-groups-5",
+        "ocs-naming-and-groups-6",
+        "ocs-naming-and-groups-7",
+        "ocs-naming-and-groups-8"
+      ],
+      "questionIds": [],
+      "passages": [],
+      "repairs": [],
+      "source": {
+        "title": "OpenStax Organic Chemistry · Functional Groups",
+        "url": "https://openstax.org/books/organic-chemistry/pages/3-1-functional-groups"
+      },
+      "placementEligible": false,
+      "skills": [
+        "skill-1",
+        "skill-2",
+        "skill-3"
+      ],
+      "topics": [
+        "Nomenclature: functional groups",
+        "Nomenclature: IUPAC rules",
+        "General"
+      ],
+      "provenance": {
+        "origin": "new",
+        "mcatUnit": null,
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "stereochemistry",
+      "section": "ochem",
+      "chapter": "oc-structure",
+      "categories": [
+        "OC-5"
+      ],
+      "title": "Stereochemistry: same atoms, different in space",
+      "subtitle": "Assign R and S, then compare center by center.",
+      "minutes": 16,
+      "prerequisites": [],
+      "blocks": [
+        {
+          "title": "Chirality and R or S",
+          "text": "A carbon with four different groups is a stereocenter. A molecule is chiral when it cannot be placed on top of its mirror image. To assign R or S, rank the four groups by atomic number at the first atom, and move outward at ties. A double bond counts as two single bonds to the same atom. Point the lowest-priority group away from you and trace 1 to 2 to 3. Clockwise is R and counterclockwise is S. If the lowest group points toward you, trace anyway and reverse the answer."
+        },
+        {
+          "title": "Types of isomer",
+          "text": "Constitutional isomers have the same formula but different connections. Stereoisomers have the same connections but a different arrangement in space. Enantiomers are mirror images, so every stereocenter is reversed: R,R becomes S,S. Diastereomers are stereoisomers that are not mirror images, so some centers match and some do not. Cis and trans alkenes are diastereomers too. With n stereocenters there are at most 2ⁿ stereoisomers. A meso compound has stereocenters but also an internal mirror plane, so it is not chiral and lowers that count."
+        },
+        {
+          "title": "What can be measured",
+          "text": "Enantiomers have the same melting point, boiling point and solubility. They differ in the direction they rotate plane-polarized light and in how they react with other chiral things, such as enzymes. Equal amounts of both is a racemic mixture, which shows no rotation. R and S do not tell you the direction of rotation; that must be measured. Diastereomers have different physical properties, so ordinary methods can separate them. For alkenes, use Z when the higher-priority groups are on the same side and E when they are on opposite sides."
+        }
+      ],
+      "example": {
+        "prompt": "Tartaric acid is HOOC–CH(OH)–CH(OH)–COOH. How many stereoisomers exist?",
+        "reasoning": "There are two stereocenters, so the maximum is four: R,R, S,S, R,S and S,R. Both centers carry the same set of groups, so R,S and S,R are the same molecule, and it has an internal mirror plane. That is the meso form. The total is three: one pair of enantiomers and one meso compound."
+      },
+      "prediction": "Predict the relationship between (2R,3S) and (2R,3R) forms of 2,3-dichloropentane.",
+      "lab": null,
+      "questions": [
+        {
+          "id": "stereochemistry-0",
+          "kind": "diagnostic",
+          "stem": "What is the relationship between the (2R,3R) and (2S,3S) forms of a molecule?",
+          "options": [
+            "Diastereomers",
+            "Enantiomers",
+            "Constitutional isomers",
+            "The same molecule"
+          ],
+          "answer": 1,
+          "explanation": "Every center is reversed, which makes them mirror images. Reversing only one would make diastereomers."
+        },
+        {
+          "id": "stereochemistry-1",
+          "kind": "check",
+          "stem": "Which molecule has a stereocenter?",
+          "options": [
+            "Propan-2-ol",
+            "Butan-1-ol",
+            "Butan-2-ol",
+            "2-methylpropan-2-ol"
+          ],
+          "answer": 2,
+          "explanation": "Carbon 2 of butan-2-ol carries H, OH, CH3 and CH2CH3, four different groups. In propan-2-ol two of the groups are both methyl."
+        },
+        {
+          "id": "stereochemistry-2",
+          "kind": "check",
+          "stem": "What is the maximum number of stereoisomers for a molecule with three stereocenters?",
+          "options": [
+            "3",
+            "6",
+            "9",
+            "8"
+          ],
+          "answer": 3,
+          "explanation": "Each center can be R or S, so the maximum is 2³ = 8. A meso form would lower the number."
+        },
+        {
+          "id": "stereochemistry-later-1",
+          "kind": "delayed",
+          "stem": "A sample contains equal amounts of two enantiomers. What rotation does it show?",
+          "options": [
+            "None",
+            "Twice that of one enantiomer",
+            "Half that of one enantiomer",
+            "Clockwise only"
+          ],
+          "answer": 0,
+          "explanation": "One enantiomer rotates light one way and the other rotates it the same amount the other way, so the effects cancel. This is a racemic mixture."
+        },
+        {
+          "id": "stereochemistry-later-2",
+          "kind": "delayed",
+          "stem": "Why is a meso compound not chiral?",
+          "options": [
+            "It has no stereocenters",
+            "It is always flat",
+            "It contains a double bond",
+            "It has an internal mirror plane"
+          ],
+          "answer": 3,
+          "explanation": "Its stereocenters are mirror images of each other inside one molecule, so the molecule matches its own mirror image."
+        },
+        {
+          "id": "stereochemistry-later-3",
+          "kind": "delayed",
+          "stem": "On a stereocenter, which group has the highest priority?",
+          "options": [
+            "–CH2CH3",
+            "–CH=O",
+            "–OCH3",
+            "–CH2OH"
+          ],
+          "answer": 2,
+          "explanation": "Compare the first atom. Oxygen has a higher atomic number than carbon, so –OCH3 wins whatever follows in the other groups."
+        }
+      ],
+      "cards": [
+        "ocs-stereochemistry-1",
+        "ocs-stereochemistry-2",
+        "ocs-stereochemistry-3",
+        "ocs-stereochemistry-4",
+        "ocs-stereochemistry-5",
+        "ocs-stereochemistry-6",
+        "ocs-stereochemistry-7",
+        "ocs-stereochemistry-8"
+      ],
+      "questionIds": [],
+      "passages": [],
+      "repairs": [],
+      "source": {
+        "title": "OpenStax Organic Chemistry · Meso Compounds",
+        "url": "https://openstax.org/books/organic-chemistry/pages/5-7-meso-compounds"
+      },
+      "placementEligible": false,
+      "skills": [
+        "skill-1",
+        "skill-2",
+        "skill-3"
+      ],
+      "topics": [
+        "Stereochemistry: isomer relationships",
+        "Stereochemistry: chirality"
+      ],
+      "provenance": {
+        "origin": "new",
+        "mcatUnit": null,
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "shapes-and-aromaticity",
+      "section": "ochem",
+      "chapter": "oc-structure",
+      "categories": [
+        "OC-5"
+      ],
+      "title": "Conformations, rings and aromaticity",
+      "subtitle": "Low strain and 4n + 2 pi electrons explain most stability questions.",
+      "minutes": 14,
+      "prerequisites": [],
+      "blocks": [
+        {
+          "title": "Turning around single bonds",
+          "text": "Conformations are shapes of the same molecule made by turning single bonds. A Newman projection looks straight down one bond. Staggered shapes are lower in energy than eclipsed ones, because electron pairs in neighboring bonds stay farther apart. In butane, the most stable staggered shape is anti, with the methyl groups 180° apart. The gauche shape, at 60°, is a little higher because the methyls crowd each other. The highest point is fully eclipsed, with methyl over methyl."
+        },
+        {
+          "title": "Cyclohexane chairs",
+          "text": "Small rings are strained: cyclopropane most, then cyclobutane. Cyclohexane avoids strain by folding into a chair. Each carbon has one axial position, straight up or down, and one equatorial position, pointing outward. A ring flip swaps every axial group with equatorial, but up stays up and down stays down. Large groups prefer equatorial, because an axial group bumps into the two axial hydrogens on the same side. For 1,2- and 1,4-disubstituted rings, trans can place both groups equatorial. For 1,3, cis can. A tert-butyl group nearly always sits equatorial."
+        },
+        {
+          "title": "Aromatic or not",
+          "text": "A molecule is aromatic when it is a ring, flat, has a p orbital on every ring atom, and holds 4n + 2 pi electrons (2, 6, 10 and so on). If it meets the first three rules but has 4n pi electrons, it is antiaromatic and especially unstable. If it fails any of the first three, it is nonaromatic. Benzene has 6. In pyridine the nitrogen lone pair is not part of the pi system, so it can act as a base. In pyrrole the lone pair is part of the 6, so pyrrole is a very weak base."
+        }
+      ],
+      "example": {
+        "prompt": "Is the cyclopentadienyl anion, C5H5−, aromatic?",
+        "reasoning": "Check the rules. It is a flat ring of five carbons. Two double bonds give 4 pi electrons, and the lone pair on the charged carbon adds 2, for 6 in total. Every carbon has a p orbital. Six fits 4n + 2 with n = 1, so it is aromatic. This is why cyclopentadiene is unusually acidic for a hydrocarbon."
+      },
+      "prediction": "Predict whether cis- or trans-1,4-dimethylcyclohexane is more stable.",
+      "lab": null,
+      "questions": [
+        {
+          "id": "shapes-and-aromaticity-0",
+          "kind": "diagnostic",
+          "stem": "Which butane conformation has the lowest energy?",
+          "options": [
+            "Gauche",
+            "Eclipsed",
+            "Anti",
+            "Fully eclipsed"
+          ],
+          "answer": 2,
+          "explanation": "In the anti shape the methyl groups are 180° apart and all bonds are staggered. Gauche is staggered too, but the methyls are only 60° apart."
+        },
+        {
+          "id": "shapes-and-aromaticity-1",
+          "kind": "check",
+          "stem": "What does a ring flip do to an axial group that points up?",
+          "options": [
+            "It becomes axial and points down",
+            "It becomes equatorial and points up",
+            "It becomes equatorial and points down",
+            "It stays axial and points up"
+          ],
+          "answer": 1,
+          "explanation": "The flip changes axial to equatorial but does not change which face of the ring the group is on."
+        },
+        {
+          "id": "shapes-and-aromaticity-2",
+          "kind": "check",
+          "stem": "How many pi electrons does an aromatic ring have?",
+          "options": [
+            "Any even number",
+            "4n",
+            "2n",
+            "4n + 2"
+          ],
+          "answer": 3,
+          "explanation": "The allowed counts are 2, 6, 10, 14 and so on. Counts of 4n in a flat, fully conjugated ring give an antiaromatic system."
+        },
+        {
+          "id": "shapes-and-aromaticity-later-1",
+          "kind": "delayed",
+          "stem": "Which isomer can place both methyl groups equatorial?",
+          "options": [
+            "cis-1,3-dimethylcyclohexane",
+            "cis-1,2-dimethylcyclohexane",
+            "trans-1,3-dimethylcyclohexane",
+            "cis-1,4-dimethylcyclohexane"
+          ],
+          "answer": 0,
+          "explanation": "In the 1,3 pattern, cis groups are both axial or both equatorial. In the other three, one group must be axial whenever the other is equatorial."
+        },
+        {
+          "id": "shapes-and-aromaticity-later-2",
+          "kind": "delayed",
+          "stem": "Why is pyridine a stronger base than pyrrole?",
+          "options": [
+            "Pyridine is not aromatic",
+            "Pyrrole has no lone pair",
+            "Pyridine has two nitrogens",
+            "Pyridine’s lone pair is outside the pi system"
+          ],
+          "answer": 3,
+          "explanation": "Using pyrrole’s lone pair to hold a proton would break its aromatic count of 6. Pyridine’s lone pair lies in the plane of the ring and is free to react."
+        },
+        {
+          "id": "shapes-and-aromaticity-later-3",
+          "kind": "delayed",
+          "stem": "Which ring has the most angle strain?",
+          "options": [
+            "Cyclohexane",
+            "Cyclopentane",
+            "Cyclobutane",
+            "Cyclopropane"
+          ],
+          "answer": 3,
+          "explanation": "Its bond angles are forced to 60°, far from the preferred 109.5°. Cyclohexane in a chair has almost no strain."
+        }
+      ],
+      "cards": [
+        "ocs-shapes-and-aromaticity-1",
+        "ocs-shapes-and-aromaticity-2",
+        "ocs-shapes-and-aromaticity-3",
+        "ocs-shapes-and-aromaticity-4",
+        "ocs-shapes-and-aromaticity-5",
+        "ocs-shapes-and-aromaticity-6",
+        "ocs-shapes-and-aromaticity-7",
+        "ocs-shapes-and-aromaticity-8"
+      ],
+      "questionIds": [],
+      "passages": [],
+      "repairs": [],
+      "source": {
+        "title": "OpenStax Organic Chemistry · Conformations of Disubstituted Cyclohexanes",
+        "url": "https://openstax.org/books/organic-chemistry/pages/4-8-conformations-of-disubstituted-cyclohexanes"
+      },
+      "placementEligible": false,
+      "skills": [
+        "skill-1",
+        "skill-2",
+        "skill-3"
+      ],
+      "topics": [
+        "Stereochemistry: conformations",
+        "Structure & bonding: aromaticity",
+        "Structure & bonding: relative stability/reactivity"
+      ],
+      "provenance": {
+        "origin": "new",
+        "mcatUnit": null,
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    }
+  ]
 }

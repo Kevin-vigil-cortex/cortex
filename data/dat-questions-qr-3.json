@@ -3,10 +3,10 @@
   "version": 1,
   "section": "qr",
   "layer": 3,
-  "authoredOn": "2026-09-16",
+  "authoredOn": "2027-01-02",
   "author": "coding agent (Claude), original text",
   "reviewStatus": "Local authored-content check only; independent subject review pending.",
-  "sourceCheckedOn": "2026-09-16",
+  "sourceCheckedOn": "2027-01-02",
   "contentNote": "Original Cortex discrete items written to first-year depth. The ADA DAT outline is the alignment target only; no ADA, prep-company or forum material is reproduced.",
   "sources": [
     {
@@ -19,5 +19,1428 @@
     }
   ],
   "lexicalExceptions": [],
-  "items": []
+  "items": [
+    {
+      "id": "qr-1-x5",
+      "section": "qr",
+      "category": "QR-1",
+      "topic": "Inequalities",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Which inequality is the same as 4 − 3x ≥ 10?",
+      "options": [
+        "x ≤ 2",
+        "x ≥ 2",
+        "x ≥ −2",
+        "x ≤ −2",
+        "x ≤ −14/3"
+      ],
+      "answer": 3,
+      "explanation": "Subtract 4 to get −3x ≥ 6. Dividing by −3 flips the sign, so x is at most −2.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This loses the minus sign."
+        },
+        {
+          "i": 1,
+          "why": "This makes both errors."
+        },
+        {
+          "i": 2,
+          "why": "This forgets to flip the sign when dividing by −3."
+        },
+        {
+          "i": 4,
+          "why": "This adds 4 instead of subtracting it.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax College Algebra 2e · Linear Inequalities and Absolute Value Inequalities",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/2-7-linear-inequalities-and-absolute-value-inequalities"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-1-x8",
+      "section": "qr",
+      "category": "QR-1",
+      "topic": "Exponential notation",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Which number equals 0.00045 × 10³ written in scientific notation?",
+      "options": [
+        "4.5 × 10⁻⁷",
+        "4.5 × 10⁻⁴",
+        "4.5 × 10⁻¹",
+        "45 × 10⁻¹",
+        "4.5 × 10¹"
+      ],
+      "answer": 2,
+      "explanation": "0.00045 is 4.5 × 10⁻⁴. Multiplying by 10³ adds 3 to the exponent and gives an exponent of −1.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This moves the point in the wrong direction."
+        },
+        {
+          "i": 1,
+          "why": "This is 0.00045 before multiplying."
+        },
+        {
+          "i": 3,
+          "why": "The first number must be less than 10, and the value is ten times too large.",
+          "weakest": true
+        },
+        {
+          "i": 4,
+          "why": "This is off by a factor of 100."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax College Algebra 2e · Exponents and Scientific Notation",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/1-2-exponents-and-scientific-notation"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-1-x10",
+      "section": "qr",
+      "category": "QR-1",
+      "topic": "Absolute value",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "How many integers satisfy |x| < 4?",
+      "options": [
+        "3",
+        "4",
+        "7",
+        "8",
+        "9"
+      ],
+      "answer": 2,
+      "explanation": "The integers run from −3 to 3. That is three negatives, zero and three positives, 3 + 1 + 3 = 7.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This counts only the positive ones."
+        },
+        {
+          "i": 1,
+          "why": "This counts 0, 1, 2 and 3."
+        },
+        {
+          "i": 3,
+          "why": "This adds one of the end points."
+        },
+        {
+          "i": 4,
+          "why": "This counts −4 and 4, which are not allowed.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax College Algebra 2e · Linear Inequalities and Absolute Value Inequalities",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/2-7-linear-inequalities-and-absolute-value-inequalities"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-1-x11",
+      "section": "qr",
+      "category": "QR-1",
+      "topic": "Absolute value",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "What is the product of the two solutions of |x − 3| = 7?",
+      "options": [
+        "−40",
+        "−21",
+        "6",
+        "21",
+        "40"
+      ],
+      "answer": 0,
+      "explanation": "The solutions are 7 away from 3, at 10 and −4. Their product is −40.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "This multiplies 3 by −7."
+        },
+        {
+          "i": 2,
+          "why": "This is the sum of the solutions."
+        },
+        {
+          "i": 3,
+          "why": "This multiplies 3 by 7."
+        },
+        {
+          "i": 4,
+          "why": "This misses the sign of the negative solution.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax College Algebra 2e · Linear Inequalities and Absolute Value Inequalities",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/2-7-linear-inequalities-and-absolute-value-inequalities"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-1-x12",
+      "section": "qr",
+      "category": "QR-1",
+      "topic": "Ratios and proportions",
+      "skill": "skill-2",
+      "difficulty": "easy",
+      "format": "standard",
+      "stem": "If 3 pens cost $4.50, how much do 8 pens cost at the same price?",
+      "options": [
+        "$9.50",
+        "$10.50",
+        "$12.00",
+        "$13.50",
+        "$36.00"
+      ],
+      "answer": 2,
+      "explanation": "One pen costs 4.50 ÷ 3 = 1.50 dollars. Eight pens cost 8 × 1.50 = 12.00 dollars.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This adds $5 for the 5 extra pens."
+        },
+        {
+          "i": 1,
+          "why": "This is the price of 7 pens."
+        },
+        {
+          "i": 3,
+          "why": "This is the price of 9 pens."
+        },
+        {
+          "i": 4,
+          "why": "This multiplies $4.50 by 8 without finding the price of one pen.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Prealgebra 2e · Solve Proportions and their Applications",
+          "url": "https://openstax.org/books/prealgebra-2e/pages/6-5-solve-proportions-and-their-applications"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-1-x15",
+      "section": "qr",
+      "category": "QR-1",
+      "topic": "Graphical analysis",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "A line has slope 3 and passes through (2, 1). What is its y-intercept?",
+      "options": [
+        "−5",
+        "−1",
+        "1",
+        "5",
+        "7"
+      ],
+      "answer": 0,
+      "explanation": "In y = 3x + b, put in the point: 1 = 6 + b. So b is −5, and the line crosses the y-axis below zero.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "This switches the two coordinates: 2 − 3 × 1."
+        },
+        {
+          "i": 2,
+          "why": "This is the y-value of the given point."
+        },
+        {
+          "i": 3,
+          "why": "This has the wrong sign."
+        },
+        {
+          "i": 4,
+          "why": "This adds 6 instead of subtracting it.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax College Algebra 2e · Linear Functions",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/4-1-linear-functions"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-1-x18",
+      "section": "qr",
+      "category": "QR-1",
+      "topic": "Graphical analysis",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "The graph of y = x² − 4x + 3 crosses the x-axis at two points. What is the x-coordinate of its lowest point?",
+      "options": [
+        "−1",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 2,
+      "explanation": "The crossings are at 1 and 3, from (x − 1)(x − 3) = 0. The lowest point lies halfway between them, at x = 2.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This is the y-value at the lowest point."
+        },
+        {
+          "i": 1,
+          "why": "This is one of the crossing points."
+        },
+        {
+          "i": 3,
+          "why": "This is the other crossing point."
+        },
+        {
+          "i": 4,
+          "why": "This forgets to divide by 2.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax College Algebra 2e · Linear Functions",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/4-1-linear-functions"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-2-x10",
+      "section": "qr",
+      "category": "QR-2",
+      "topic": "Data sufficiency",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "ds",
+      "stem": "What is the value of x + y?",
+      "statements": [
+        "3x + 3y = 21.",
+        "x = 2y."
+      ],
+      "options": [
+        "Statement 1 alone is sufficient, but statement 2 alone is not",
+        "Statement 2 alone is sufficient, but statement 1 alone is not",
+        "Both statements together are sufficient, but neither alone is",
+        "Each statement alone is sufficient",
+        "Statements 1 and 2 together are not sufficient"
+      ],
+      "answer": 0,
+      "explanation": "Dividing statement 1 by 3 gives x + y = 7 at once. Statement 2 gives only a relationship between x and y. You do not need x and y separately.",
+      "worked": {
+        "values": {
+          "sum": 7
+        },
+        "workedCheckedOn": "2027-01-02"
+      },
+      "distractors": [
+        {
+          "i": 1,
+          "why": "This equation alone gives many pairs, such as 2 and 1 or 4 and 2."
+        },
+        {
+          "i": 2,
+          "why": "One statement is enough, so they do not need each other."
+        },
+        {
+          "i": 3,
+          "why": "Statement 2 alone does not fix the sum."
+        },
+        {
+          "i": 4,
+          "why": "Statement 1 is enough."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax College Algebra 2e · Models and Applications",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/2-3-models-and-applications"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-2-x11",
+      "section": "qr",
+      "category": "QR-2",
+      "topic": "Data sufficiency",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "ds",
+      "stem": "Is the positive integer n a multiple of 6?",
+      "statements": [
+        "n is a multiple of 3.",
+        "n is a multiple of 4."
+      ],
+      "options": [
+        "Statement 1 alone is sufficient, but statement 2 alone is not",
+        "Statement 2 alone is sufficient, but statement 1 alone is not",
+        "Both statements together are sufficient, but neither alone is",
+        "Each statement alone is sufficient",
+        "Statements 1 and 2 together are not sufficient"
+      ],
+      "answer": 2,
+      "explanation": "A multiple of 3 and 4 is a multiple of 12, and every multiple of 12 is a multiple of 6. Each statement alone allows both yes and no.",
+      "worked": {
+        "values": {
+          "examples": [
+            9,
+            8,
+            12
+          ]
+        },
+        "workedCheckedOn": "2027-01-02"
+      },
+      "distractors": [
+        {
+          "i": 0,
+          "why": "9 and 12 are both multiples of 3, and only 12 is a multiple of 6."
+        },
+        {
+          "i": 1,
+          "why": "8 and 12 are both multiples of 4, and only 12 is a multiple of 6."
+        },
+        {
+          "i": 3,
+          "why": "Neither one is enough alone."
+        },
+        {
+          "i": 4,
+          "why": "Together they do settle the question."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax College Algebra 2e · Models and Applications",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/2-3-models-and-applications"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-2-x12",
+      "section": "qr",
+      "category": "QR-2",
+      "topic": "Sufficiency of a single statement",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "ds",
+      "stem": "Is the number k less than 10?",
+      "statements": [
+        "2k + 1 < 15.",
+        "k > 4."
+      ],
+      "options": [
+        "Statement 1 alone is sufficient, but statement 2 alone is not",
+        "Statement 2 alone is sufficient, but statement 1 alone is not",
+        "Both statements together are sufficient, but neither alone is",
+        "Each statement alone is sufficient",
+        "Statements 1 and 2 together are not sufficient"
+      ],
+      "answer": 0,
+      "explanation": "Statement 1 gives k < 7, so k is always less than 10 and the answer is a certain yes. Statement 2 leaves k open at the top.",
+      "worked": {
+        "values": {
+          "limit": 7
+        },
+        "workedCheckedOn": "2027-01-02"
+      },
+      "distractors": [
+        {
+          "i": 1,
+          "why": "k could be 5 or 50, which give different answers."
+        },
+        {
+          "i": 2,
+          "why": "Statement 1 is enough by itself."
+        },
+        {
+          "i": 3,
+          "why": "Statement 2 alone is not enough."
+        },
+        {
+          "i": 4,
+          "why": "Statement 1 is enough by itself."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Prealgebra 2e · Introduction to the Language of Algebra",
+          "url": "https://openstax.org/books/prealgebra-2e/pages/2-1-use-the-language-of-algebra"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-3-x5",
+      "section": "qr",
+      "category": "QR-3",
+      "topic": "Comparison under a shared condition",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "qc",
+      "common": "x = 5",
+      "quantityA": "2x²",
+      "quantityB": "(2x)²",
+      "stem": "Compare the two expressions at the given value of x.",
+      "options": [
+        "Quantity A is greater",
+        "Quantity B is greater",
+        "The two quantities are equal",
+        "The relationship cannot be determined from the information given"
+      ],
+      "answer": 1,
+      "explanation": "In 2x² only x is squared, giving 2 × 25 = 50. In (2x)² the 2 is squared as well, giving 100.",
+      "worked": {
+        "values": {
+          "x": 5
+        },
+        "workedCheckedOn": "2027-01-02"
+      },
+      "distractors": [
+        {
+          "i": 0,
+          "why": "2x² is 50, which is smaller than 100."
+        },
+        {
+          "i": 2,
+          "why": "The square applies to different parts."
+        },
+        {
+          "i": 3,
+          "why": "x is given, so both have fixed values."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax College Algebra 2e · Exponents and Scientific Notation",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/1-2-exponents-and-scientific-notation"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-3-x8",
+      "section": "qr",
+      "category": "QR-3",
+      "topic": "Comparison under a shared condition",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "qc",
+      "common": "The mean of p, q and 9 is 9.",
+      "quantityA": "p + q",
+      "quantityB": "18",
+      "stem": "Compare the sum with the number shown.",
+      "options": [
+        "Quantity A is greater",
+        "Quantity B is greater",
+        "The two quantities are equal",
+        "The relationship cannot be determined from the information given"
+      ],
+      "answer": 2,
+      "explanation": "The three numbers add up to 3 × 9 = 27. Taking away 9 leaves 18 for p + q.",
+      "worked": {
+        "values": {
+          "total": 27
+        },
+        "workedCheckedOn": "2027-01-02"
+      },
+      "distractors": [
+        {
+          "i": 0,
+          "why": "The sum is exactly 18."
+        },
+        {
+          "i": 1,
+          "why": "The sum is exactly 18."
+        },
+        {
+          "i": 3,
+          "why": "The sum is fixed even though p and q are not."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax College Algebra 2e · Exponents and Scientific Notation",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/1-2-exponents-and-scientific-notation"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-3-x10",
+      "section": "qr",
+      "category": "QR-3",
+      "topic": "Comparison under a shared condition",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "qc",
+      "common": "A jacket costs $100. Its price rises by 20% and then falls by 20%.",
+      "quantityA": "The final price in dollars",
+      "quantityB": "100",
+      "stem": "Compare the final price with the starting price.",
+      "options": [
+        "Quantity A is greater",
+        "Quantity B is greater",
+        "The two quantities are equal",
+        "The relationship cannot be determined from the information given"
+      ],
+      "answer": 1,
+      "explanation": "100 × 1.2 × 0.8 = 96, which is less than 100. Equal percents up and down do not cancel.",
+      "worked": {
+        "values": {
+          "final": 96
+        },
+        "workedCheckedOn": "2027-01-02"
+      },
+      "distractors": [
+        {
+          "i": 0,
+          "why": "The final price is $96."
+        },
+        {
+          "i": 2,
+          "why": "The fall is taken from a larger amount than the rise."
+        },
+        {
+          "i": 3,
+          "why": "The steps give one fixed price."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax College Algebra 2e · Exponents and Scientific Notation",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/1-2-exponents-and-scientific-notation"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-3-x11",
+      "section": "qr",
+      "category": "QR-3",
+      "topic": "Comparison with unknown sign or range",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "qc",
+      "quantityA": "x²",
+      "quantityB": "x",
+      "stem": "Compare a number with its square for every real x.",
+      "options": [
+        "Quantity A is greater",
+        "Quantity B is greater",
+        "The two quantities are equal",
+        "The relationship cannot be determined from the information given"
+      ],
+      "answer": 3,
+      "explanation": "At x = 2 the square is greater, at x = 1 they are equal, and at x = 1/2 the square is smaller. Test a whole number and a fraction.",
+      "worked": {
+        "values": {
+          "x": [
+            2,
+            1,
+            0.5
+          ]
+        },
+        "workedCheckedOn": "2027-01-02"
+      },
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This fails for x = 1/2, where the square is smaller."
+        },
+        {
+          "i": 1,
+          "why": "This fails for x = 2, where the square is larger."
+        },
+        {
+          "i": 2,
+          "why": "This fails for both 2 and 1/2."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax College Algebra 2e · Linear Inequalities and Absolute Value Inequalities",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/2-7-linear-inequalities-and-absolute-value-inequalities"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-3-x12",
+      "section": "qr",
+      "category": "QR-3",
+      "topic": "Comparison with unknown sign or range",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "qc",
+      "common": "x < 0",
+      "quantityA": "x³",
+      "quantityB": "x²",
+      "stem": "Compare the cube and the square of a negative number.",
+      "options": [
+        "Quantity A is greater",
+        "Quantity B is greater",
+        "The two quantities are equal",
+        "The relationship cannot be determined from the information given"
+      ],
+      "answer": 1,
+      "explanation": "The cube of a negative number is negative, and the square is positive. Quantity B is always greater.",
+      "worked": {
+        "values": {
+          "x": [
+            -0.5,
+            -1,
+            -3
+          ]
+        },
+        "workedCheckedOn": "2027-01-02"
+      },
+      "distractors": [
+        {
+          "i": 0,
+          "why": "A negative number cubed is negative."
+        },
+        {
+          "i": 2,
+          "why": "They would be equal only at 0 or 1."
+        },
+        {
+          "i": 3,
+          "why": "The signs settle the question for every allowed x."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax College Algebra 2e · Linear Inequalities and Absolute Value Inequalities",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/2-7-linear-inequalities-and-absolute-value-inequalities"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-3-x15",
+      "section": "qr",
+      "category": "QR-3",
+      "topic": "Comparison with unknown sign or range",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "qc",
+      "common": "n is an integer and 2 < n < 4",
+      "quantityA": "n",
+      "quantityB": "3",
+      "stem": "Compare the integer with the number shown.",
+      "options": [
+        "Quantity A is greater",
+        "Quantity B is greater",
+        "The two quantities are equal",
+        "The relationship cannot be determined from the information given"
+      ],
+      "answer": 2,
+      "explanation": "The only integer between 2 and 4 is 3. Without the word integer, the answer could not be determined.",
+      "worked": {
+        "values": {
+          "n": 3
+        },
+        "workedCheckedOn": "2027-01-02"
+      },
+      "distractors": [
+        {
+          "i": 0,
+          "why": "n cannot be greater than 3."
+        },
+        {
+          "i": 1,
+          "why": "n cannot be less than 3."
+        },
+        {
+          "i": 3,
+          "why": "Only one integer fits the condition."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax College Algebra 2e · Linear Inequalities and Absolute Value Inequalities",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/2-7-linear-inequalities-and-absolute-value-inequalities"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-3-x18",
+      "section": "qr",
+      "category": "QR-3",
+      "topic": "Two-quantity comparison",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "qc",
+      "quantityA": "The mean of 1, 2, 3, 4 and 90",
+      "quantityB": "The median of 1, 2, 3, 4 and 90",
+      "stem": "Compare the mean and median of the list.",
+      "options": [
+        "Quantity A is greater",
+        "Quantity B is greater",
+        "The two quantities are equal",
+        "The relationship cannot be determined from the information given"
+      ],
+      "answer": 0,
+      "explanation": "The mean is 100 ÷ 5 = 20 and the median is 3. One very large value raises the mean but not the median.",
+      "worked": {
+        "values": {
+          "mean": 20,
+          "median": 3
+        },
+        "workedCheckedOn": "2027-01-02"
+      },
+      "distractors": [
+        {
+          "i": 1,
+          "why": "The median is 3, much smaller than the mean."
+        },
+        {
+          "i": 2,
+          "why": "The large value pulls the mean away from the median."
+        },
+        {
+          "i": 3,
+          "why": "The list is complete, so both are fixed."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax College Algebra 2e · Linear Inequalities and Absolute Value Inequalities",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/2-7-linear-inequalities-and-absolute-value-inequalities"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-4-x3",
+      "section": "qr",
+      "category": "QR-4",
+      "topic": "Mean, median and mode",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "What is the median of 9, 3, 12, 5, 7 and 4?",
+      "options": [
+        "5",
+        "6",
+        "6.7",
+        "7",
+        "8.5"
+      ],
+      "answer": 1,
+      "explanation": "Sort first: 3, 4, 5, 7, 9, 12. There are two middle values, 5 and 7, and their mean is 6.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This is only the lower of the two middle values."
+        },
+        {
+          "i": 2,
+          "why": "This is close to the mean: 40 ÷ 6 ≈ 6.7."
+        },
+        {
+          "i": 3,
+          "why": "This is only the upper of the two middle values."
+        },
+        {
+          "i": 4,
+          "why": "This takes the two middle values before sorting: (12 + 5) ÷ 2 = 8.5.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Introductory Statistics 2e · Measures of the Center of the Data",
+          "url": "https://openstax.org/books/introductory-statistics-2e/pages/2-5-measures-of-the-center-of-the-data"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-4-x4",
+      "section": "qr",
+      "category": "QR-4",
+      "topic": "Range and standard deviation",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Which list has the smallest standard deviation?",
+      "options": [
+        "48, 49, 50, 51, 52",
+        "40, 45, 50, 55, 60",
+        "0, 25, 50, 75, 100",
+        "46, 48, 50, 52, 54",
+        "10, 30, 50, 70, 90"
+      ],
+      "answer": 0,
+      "explanation": "All the lists have a mean of 50, so compare how far the values sit from it. Here none is more than 2 away.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "The values are up to 10 from the mean."
+        },
+        {
+          "i": 2,
+          "why": "This has the widest spread of these lists."
+        },
+        {
+          "i": 3,
+          "why": "The values are up to 4 from the mean.",
+          "weakest": true
+        },
+        {
+          "i": 4,
+          "why": "The values lie far from the mean."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Introductory Statistics 2e · Measures of the Spread of the Data",
+          "url": "https://openstax.org/books/introductory-statistics-2e/pages/2-7-measures-of-the-spread-of-the-data"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-4-x6",
+      "section": "qr",
+      "category": "QR-4",
+      "topic": "Counting and combinations",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "In how many ways can 5 people line up for a photo?",
+      "options": [
+        "10",
+        "15",
+        "25",
+        "120",
+        "3,125"
+      ],
+      "answer": 3,
+      "explanation": "There are 5 choices for the first place, 4 for the next, and so on: 5 × 4 × 3 × 2 × 1 = 120.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This is the number of pairs from 5 people."
+        },
+        {
+          "i": 1,
+          "why": "This adds 5 + 4 + 3 + 2 + 1 = 15."
+        },
+        {
+          "i": 2,
+          "why": "This is 5 × 5 = 25."
+        },
+        {
+          "i": 4,
+          "why": "This lets the same person stand in more than one place.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax College Algebra 2e · Counting Principles",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/9-5-counting-principles"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-4-x9",
+      "section": "qr",
+      "category": "QR-4",
+      "topic": "Compound and conditional probability",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "The chance of rain is 0.3 on Saturday and 0.4 on Sunday, and the days are independent. What is the chance of rain on at least one day?",
+      "options": [
+        "0.12",
+        "0.42",
+        "0.58",
+        "0.70",
+        "0.88"
+      ],
+      "answer": 2,
+      "explanation": "The chance of no rain on either day is 0.7 × 0.6 = 0.42. Subtract from one: 1 − 0.42 = 0.58.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This is the chance of rain on both days: 0.3 × 0.4 = 0.12."
+        },
+        {
+          "i": 1,
+          "why": "This is the chance of no rain at all: 0.7 × 0.6 = 0.42."
+        },
+        {
+          "i": 3,
+          "why": "This adds the two and counts the overlap twice: 0.3 + 0.4 = 0.7."
+        },
+        {
+          "i": 4,
+          "why": "This is the chance that it does not rain on both days: 1 − 0.12 = 0.88.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Introductory Statistics 2e · Independent and Mutually Exclusive Events",
+          "url": "https://openstax.org/books/introductory-statistics-2e/pages/3-2-independent-and-mutually-exclusive-events"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-4-x10",
+      "section": "qr",
+      "category": "QR-4",
+      "topic": "Compound and conditional probability",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "A box holds 4 red and 6 blue pens. Two are taken without replacement. What is the chance that both are blue?",
+      "options": [
+        "2/15",
+        "9/25",
+        "3/10",
+        "3/5",
+        "1/3"
+      ],
+      "answer": 4,
+      "explanation": "The first is blue with probability 6/10, and then 5 of the 9 left are blue. Multiply: 6/10 × 5/9 = 1/3.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This is the chance that both are red: 4/10 × 3/9 = 2/15."
+        },
+        {
+          "i": 1,
+          "why": "This puts the first pen back: 6/10 × 6/10 = 9/25."
+        },
+        {
+          "i": 2,
+          "why": "This is 6/10 × 1/2, which reduces the pens too far."
+        },
+        {
+          "i": 3,
+          "why": "This is the chance for the first pen only.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Introductory Statistics 2e · Independent and Mutually Exclusive Events",
+          "url": "https://openstax.org/books/introductory-statistics-2e/pages/3-2-independent-and-mutually-exclusive-events"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-5-x5",
+      "section": "qr",
+      "category": "QR-5",
+      "topic": "Mixtures and concentration",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "200 g of a 12% salt solution loses 50 g of water by evaporation. What is the new strength?",
+      "options": [
+        "3%",
+        "9%",
+        "12%",
+        "15%",
+        "16%"
+      ],
+      "answer": 4,
+      "explanation": "The salt stays: 200 × 0.12 = 24 g. The solution is now 150 g, and 24 ÷ 150 = 0.16, or 16%.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This multiplies by the fraction lost."
+        },
+        {
+          "i": 1,
+          "why": "This lowers the strength, but removing water must raise it."
+        },
+        {
+          "i": 2,
+          "why": "This ignores the lost water."
+        },
+        {
+          "i": 3,
+          "why": "This adds the change in the wrong way.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax College Algebra 2e · Models and Applications",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/2-3-models-and-applications"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-5-x8",
+      "section": "qr",
+      "category": "QR-5",
+      "topic": "Percent, interest and discount",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "A store raises a price by 25% and then offers 20% off. Compared with the original price, the final price is:",
+      "options": [
+        "5% lower",
+        "The same",
+        "5% higher",
+        "10% higher",
+        "4% lower"
+      ],
+      "answer": 1,
+      "explanation": "Multiply the two factors: 1.25 × 0.80 = 1. The price ends where it began.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This subtracts in the other direction."
+        },
+        {
+          "i": 2,
+          "why": "This subtracts the percents, but they apply to different amounts."
+        },
+        {
+          "i": 3,
+          "why": "This is not what the two steps give."
+        },
+        {
+          "i": 4,
+          "why": "This would follow a rise of 20% and a fall of 20%.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Prealgebra 2e · Solve Sales Tax, Commission, and Discount Applications",
+          "url": "https://openstax.org/books/prealgebra-2e/pages/6-3-solve-sales-tax-commission-and-discount-applications"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-5-x10",
+      "section": "qr",
+      "category": "QR-5",
+      "topic": "Percent, interest and discount",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "30 students are 40% of a class. How many students are in the class?",
+      "options": [
+        "12",
+        "42",
+        "50",
+        "70",
+        "75"
+      ],
+      "answer": 4,
+      "explanation": "The class times 0.40 is 30. Divide: 30 ÷ 0.40 = 75. Check that 40% of 75 is 30.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This takes 40% of 30: 0.40 × 30 = 12."
+        },
+        {
+          "i": 1,
+          "why": "This raises 30 by 40 percent."
+        },
+        {
+          "i": 2,
+          "why": "This divides by 0.60 instead of 0.40: 30 ÷ 0.60 = 50."
+        },
+        {
+          "i": 3,
+          "why": "This adds 30 and 40.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Prealgebra 2e · Solve Sales Tax, Commission, and Discount Applications",
+          "url": "https://openstax.org/books/prealgebra-2e/pages/6-3-solve-sales-tax-commission-and-discount-applications"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-5-x11",
+      "section": "qr",
+      "category": "QR-5",
+      "topic": "Distance and travel",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Two trains 300 miles apart travel toward each other at 70 mph and 80 mph. After how many hours do they meet?",
+      "options": [
+        "1.5",
+        "2",
+        "3.75",
+        "4",
+        "30"
+      ],
+      "answer": 1,
+      "explanation": "The gap closes at 70 + 80 = 150 mph. The time is 300 ÷ 150 = 2 hours.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This would need a distance of 225 miles."
+        },
+        {
+          "i": 2,
+          "why": "This uses only the faster train: 300 ÷ 80 = 3.75."
+        },
+        {
+          "i": 3,
+          "why": "This uses the average of the two speeds: 300 ÷ 75 = 4."
+        },
+        {
+          "i": 4,
+          "why": "This uses the difference in speed: 300 ÷ 10 = 30.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax College Algebra 2e · Models and Applications",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/2-3-models-and-applications"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-5-x12",
+      "section": "qr",
+      "category": "QR-5",
+      "topic": "Distance and travel",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "A runner covers 400 meters in 50 seconds. What is this speed in kilometers per hour?",
+      "options": [
+        "2.2",
+        "8",
+        "20",
+        "28.8",
+        "80"
+      ],
+      "answer": 3,
+      "explanation": "The speed is 400 ÷ 50 = 8 meters per second. Multiply by 3.6 to change units: 8 × 3.6 = 28.8.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This divides by 3.6 instead of multiplying: 8 ÷ 3.6 ≈ 2.2."
+        },
+        {
+          "i": 1,
+          "why": "This is the speed in meters per second."
+        },
+        {
+          "i": 2,
+          "why": "This multiplies 400 by 50 and drops zeros."
+        },
+        {
+          "i": 4,
+          "why": "This multiplies 8 by 10.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax College Algebra 2e · Models and Applications",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/2-3-models-and-applications"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-5-x15",
+      "section": "qr",
+      "category": "QR-5",
+      "topic": "Proportional scaling",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "A model is built at a scale of 1 to 10. The model needs 5 mL of paint. How much paint would the full-size object need at the same thickness?",
+      "options": [
+        "500 mL",
+        "5,000 mL",
+        "50 mL",
+        "1,000 mL",
+        "100 mL"
+      ],
+      "answer": 0,
+      "explanation": "Area grows with the square of length, so it is 10 × 10 = 100 times larger. The paint needed is 100 × 5 = 500 mL.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "This uses the volume scale of 1,000.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "This uses the length scale, but paint covers area."
+        },
+        {
+          "i": 3,
+          "why": "This doubles the correct amount."
+        },
+        {
+          "i": 4,
+          "why": "This is the area scale without the 5 mL."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Prealgebra 2e · Solve Proportions and their Applications",
+          "url": "https://openstax.org/books/prealgebra-2e/pages/6-5-solve-proportions-and-their-applications"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-5-x18",
+      "section": "qr",
+      "category": "QR-5",
+      "topic": "Formula-level geometry in context (area, volume, Pythagorean)",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "A cone and a cylinder have the same radius and height. The cylinder holds 90 mL. How much does the cone hold?",
+      "options": [
+        "22.5 mL",
+        "30 mL",
+        "45 mL",
+        "60 mL",
+        "90 mL"
+      ],
+      "answer": 1,
+      "explanation": "A cone holds one third of the cylinder that surrounds it. So it holds 90 ÷ 3 = 30 mL.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This takes one quarter."
+        },
+        {
+          "i": 2,
+          "why": "This takes one half, as with a triangle and a rectangle."
+        },
+        {
+          "i": 3,
+          "why": "This is what remains of the cylinder outside the cone."
+        },
+        {
+          "i": 4,
+          "why": "This would be the same shape.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Prealgebra 2e · Solve Geometry Applications: Volume and Surface Area",
+          "url": "https://openstax.org/books/prealgebra-2e/pages/9-6-solve-geometry-applications-volume-and-surface-area"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    }
+  ]
 }

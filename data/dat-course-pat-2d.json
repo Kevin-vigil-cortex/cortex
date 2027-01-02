@@ -10,9 +10,9 @@
   },
   "authoredOn": "2026-09-16",
   "author": "coding agent (Claude), original text",
-  "status": "Seed fragment: chapter metadata plus one complete seed unit (angle-ranking-method); the remaining units arrive with content session C7.",
+  "status": "Complete: 2 lessons.",
   "reviewStatus": "Local authored-content check only; independent subject review pending.",
-  "sourceCheckedOn": "2026-09-16",
+  "sourceCheckedOn": "2027-01-02",
   "contentNote": "Original Cortex lesson text and questions. The ADA DAT outline is the alignment target only; no ADA, prep-company or forum material is reproduced.",
   "sources": [
     {
@@ -22,6 +22,10 @@
     {
       "title": "OpenStax Prealgebra 2e · Use Properties of Angles, Triangles, and the Pythagorean Theorem",
       "url": "https://openstax.org/books/prealgebra-2e/pages/9-3-use-properties-of-angles-triangles-and-the-pythagorean-theorem"
+    },
+    {
+      "title": "OpenStax Prealgebra 2e · Use Properties of Rectangles, Triangles, and Trapezoids",
+      "url": "https://openstax.org/books/prealgebra-2e/pages/9-4-use-properties-of-rectangles-triangles-and-trapezoids"
     }
   ],
   "units": [
@@ -176,6 +180,156 @@
         "reviewStatus": "author-checked",
         "sourceCheckedOn": "2026-09-16"
       }
+    },
+    {
+      "id": "paper-folding-method",
+      "section": "pat",
+      "chapter": "pat-2d",
+      "categories": [
+        "PAT-HOLE"
+      ],
+      "title": "Paper folding: unfold in reverse",
+      "subtitle": "Draw a 4 by 4 grid and mirror the holes across each fold, last fold first.",
+      "minutes": 14,
+      "prerequisites": [],
+      "blocks": [
+        {
+          "title": "Work backward",
+          "text": "The square sheet is folded one to three times, never turned, and then punched. To find the holes, undo the folds in reverse order. Sketch a 4 by 4 grid and mark where the punch went. Then unfold the last fold: every hole on the paper that was folded over gets a mirror image the same distance on the other side of the fold line. Do the same for the fold before it. Each hole is always at the center of one of the 16 squares."
+        },
+        {
+          "title": "Count the layers",
+          "text": "Each punch makes one hole for every layer it passes through. Folding the whole sheet in half gives two layers, and in half again gives four. Partial folds are where errors happen, because some areas have two layers and some have one. If the punch goes through a single-layer area, that hole has no partner. Count the layers under each punch first, add them up, and cross out every choice with a different number of holes. This often leaves only one or two."
+        },
+        {
+          "title": "Diagonal folds",
+          "text": "A diagonal fold swaps the direction. For a fold along the diagonal from top left to bottom right, a hole in row 1, column 3 has its partner in row 3, column 1: swap the two numbers. For the other diagonal, measure from the opposite corner in the same way. If a small corner is folded in, only the squares near that corner change. Also check whether a punch lies where there is no paper after the fold. A hole half on the fold line opens into one full hole on that line."
+        }
+      ],
+      "example": {
+        "prompt": "A sheet is folded in half with the right side over the left, and then the top half is folded down over the bottom. It is punched once in the bottom-left corner. Where are the holes?",
+        "reasoning": "Every part has four layers, so expect four holes. Undo the last fold: bottom left mirrors to top left. Undo the first: both mirror across to the right. The holes are in all four corners. Any choice with two holes can be crossed out at once."
+      },
+      "prediction": "Predict how many holes appear when a sheet folded in half once is punched twice through both layers.",
+      "lab": null,
+      "questions": [
+        {
+          "id": "paper-folding-method-0",
+          "kind": "diagnostic",
+          "stem": "A sheet is folded in half twice, so every part has four layers, and is punched once. How many holes appear when it is opened?",
+          "options": [
+            "2",
+            "4",
+            "6",
+            "8"
+          ],
+          "answer": 1,
+          "explanation": "One hole is made for each layer. Four layers and one punch give four holes."
+        },
+        {
+          "id": "paper-folding-method-1",
+          "kind": "check",
+          "stem": "In what order should you undo the folds?",
+          "options": [
+            "First fold first",
+            "Largest fold first",
+            "Last fold first",
+            "Any order"
+          ],
+          "answer": 2,
+          "explanation": "The last fold is on the outside, so it must be opened first. Mirroring across the folds in the wrong order can put holes in the wrong places."
+        },
+        {
+          "id": "paper-folding-method-2",
+          "kind": "check",
+          "stem": "The left half is folded over the right. A hole is punched in row 2, column 4 of the 4 by 4 grid. Where is the second hole?",
+          "options": [
+            "Row 2, column 3",
+            "Row 3, column 4",
+            "Row 2, column 2",
+            "Row 2, column 1"
+          ],
+          "answer": 3,
+          "explanation": "The fold line runs down the middle. Column 4 is the farthest from it on the right, so its mirror image is the farthest on the left, column 1. The row does not change."
+        },
+        {
+          "id": "paper-folding-method-later-1",
+          "kind": "delayed",
+          "stem": "A sheet is folded along the diagonal from top left to bottom right. A hole is punched in row 4, column 2. Where is its partner?",
+          "options": [
+            "Row 2, column 4",
+            "Row 4, column 3",
+            "Row 1, column 3",
+            "Row 2, column 2"
+          ],
+          "answer": 0,
+          "explanation": "Across that diagonal, rows and columns swap. Row 4, column 2 becomes row 2, column 4."
+        },
+        {
+          "id": "paper-folding-method-later-2",
+          "kind": "delayed",
+          "stem": "The bottom quarter of a sheet is folded up, covering row 3. A punch goes through row 1. How many holes does this punch make?",
+          "options": [
+            "None",
+            "One",
+            "Two",
+            "Four"
+          ],
+          "answer": 1,
+          "explanation": "Row 1 is not covered by the fold, so there is a single layer there. Only row 3 has two layers."
+        },
+        {
+          "id": "paper-folding-method-later-3",
+          "kind": "delayed",
+          "stem": "What is the fastest first check on the answer choices?",
+          "options": [
+            "The shape of the outline",
+            "The size of the holes",
+            "The total number of holes",
+            "The side the paper was folded from"
+          ],
+          "answer": 2,
+          "explanation": "Counting layers gives the total in a few seconds and often removes half the choices before you work out positions."
+        }
+      ],
+      "cards": [
+        "p2d-paper-folding-method-1",
+        "p2d-paper-folding-method-2",
+        "p2d-paper-folding-method-3",
+        "p2d-paper-folding-method-4"
+      ],
+      "questionIds": [],
+      "passages": [],
+      "repairs": [],
+      "source": {
+        "title": "OpenStax Prealgebra 2e · Use Properties of Rectangles, Triangles, and Trapezoids",
+        "url": "https://openstax.org/books/prealgebra-2e/pages/9-4-use-properties-of-rectangles-triangles-and-trapezoids"
+      },
+      "placementEligible": false,
+      "skills": [
+        "skill-1",
+        "skill-2",
+        "skill-3"
+      ],
+      "topics": [
+        "Reverse unfolding",
+        "Reflection across a fold",
+        "Layer counting",
+        "Diagonal folds"
+      ],
+      "provenance": {
+        "origin": "new",
+        "mcatUnit": null,
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      },
+      "figures": [
+        {
+          "id": "unfold-two-folds",
+          "svg": "<svg viewBox=\"0 0 330 104\" role=\"img\" aria-label=\"Four steps: a square sheet, the sheet folded in half, folded again and punched once, and the opened sheet with a hole in each corner\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"10\" y=\"14\" width=\"64\" height=\"64\"/><path stroke-dasharray=\"3 3\" d=\"M42 14 V78\"/><rect x=\"100\" y=\"14\" width=\"32\" height=\"64\"/><path stroke-dasharray=\"3 3\" d=\"M100 46 H132\"/><path stroke-dasharray=\"2 4\" stroke-width=\".8\" d=\"M132 14 H164 V78 H132\"/><rect x=\"184\" y=\"46\" width=\"32\" height=\"32\"/><path stroke-dasharray=\"2 4\" stroke-width=\".8\" d=\"M184 46 V14 H248 V78 H216\"/><circle cx=\"192\" cy=\"70\" r=\"4\" fill=\"currentColor\"/><rect x=\"260\" y=\"14\" width=\"64\" height=\"64\"/><path stroke-width=\".6\" d=\"M276 14 V78 M260 30 H324 M292 14 V78 M260 46 H324 M308 14 V78 M260 62 H324\"/><circle cx=\"268\" cy=\"22\" r=\"4\" fill=\"currentColor\"/><circle cx=\"316\" cy=\"22\" r=\"4\" fill=\"currentColor\"/><circle cx=\"268\" cy=\"70\" r=\"4\" fill=\"currentColor\"/><circle cx=\"316\" cy=\"70\" r=\"4\" fill=\"currentColor\"/><text x=\"42\" y=\"96\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">sheet</text><text x=\"132\" y=\"96\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">fold 1</text><text x=\"216\" y=\"96\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">fold 2, punch</text><text x=\"292\" y=\"96\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">opened</text></svg>",
+          "caption": "A sheet folded right over left, then top over bottom, punched once at the bottom left. Unfolding mirrors the hole across each fold, so it appears in all four corners."
+        }
+      ]
     }
   ]
 }

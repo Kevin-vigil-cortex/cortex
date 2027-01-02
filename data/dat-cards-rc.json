@@ -5,7 +5,7 @@
   "authoredOn": "2026-09-16",
   "author": "coding agent (Claude), original text",
   "reviewStatus": "Local authored-content check only; independent subject review pending.",
-  "sourceCheckedOn": "2026-09-16",
+  "sourceCheckedOn": "2027-01-02",
   "contentNote": "Original Cortex flashcard text. The ADA DAT outline is the alignment target only; no ADA, prep-company or forum material is reproduced.",
   "sources": [
     {
@@ -30,6 +30,38 @@
       "section": "rc",
       "category": "RC-3",
       "topic": "Inference"
+    },
+    {
+      "id": "rcs-main-idea-and-purpose-1",
+      "front": "Three ways a main idea choice is wrong",
+      "back": "Too narrow, too broad, or goes past the text.",
+      "section": "rc",
+      "category": "RC-2",
+      "topic": "Main idea"
+    },
+    {
+      "id": "rcs-main-idea-and-purpose-2",
+      "front": "How to answer “why is this here?”",
+      "back": "Use a verb: illustrate, contrast, qualify, explain. Check the sentence just before.",
+      "section": "rc",
+      "category": "RC-2",
+      "topic": "Paragraph function"
+    },
+    {
+      "id": "rcs-main-idea-and-purpose-3",
+      "front": "Test for a title",
+      "back": "Every paragraph should fit under it.",
+      "section": "rc",
+      "category": "RC-2",
+      "topic": "Best title"
+    },
+    {
+      "id": "rcs-main-idea-and-purpose-4",
+      "front": "Tones that are seldom right in science passages",
+      "back": "Extreme ones: furious, mocking, awed. Look for neutral, cautious or mildly critical.",
+      "section": "rc",
+      "category": "RC-2",
+      "topic": "Author tone"
     }
   ]
 }

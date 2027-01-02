@@ -12,15 +12,772 @@
   },
   "authoredOn": "2026-09-16",
   "author": "coding agent (Claude), original text",
-  "status": "Empty fragment: chapter metadata only; units arrive with content session C3.",
+  "status": "Complete: 5 lessons.",
   "reviewStatus": "Local authored-content check only; independent subject review pending.",
-  "sourceCheckedOn": "2026-09-16",
+  "sourceCheckedOn": "2027-01-02",
   "contentNote": "Original Cortex lesson text and questions. The ADA DAT outline is the alignment target only; no ADA, prep-company or forum material is reproduced.",
   "sources": [
     {
       "title": "OpenStax Chemistry 2e",
       "url": "https://openstax.org/books/chemistry-2e"
+    },
+    {
+      "title": "OpenStax Chemistry 2e · Shifting Equilibria: Le Châtelier's Principle",
+      "url": "https://openstax.org/books/chemistry-2e/pages/13-3-shifting-equilibria-le-chateliers-principle"
+    },
+    {
+      "title": "OpenStax Chemistry 2e · pH and pOH",
+      "url": "https://openstax.org/books/chemistry-2e/pages/14-2-ph-and-poh"
+    },
+    {
+      "title": "OpenStax Chemistry 2e · Free Energy",
+      "url": "https://openstax.org/books/chemistry-2e/pages/16-4-free-energy"
+    },
+    {
+      "title": "OpenStax Chemistry 2e · Rate Laws",
+      "url": "https://openstax.org/books/chemistry-2e/pages/12-3-rate-laws"
+    },
+    {
+      "title": "OpenStax Chemistry 2e · Electrode and Cell Potentials",
+      "url": "https://openstax.org/books/chemistry-2e/pages/17-3-electrode-and-cell-potentials"
     }
   ],
-  "units": []
+  "units": [
+    {
+      "id": "equilibrium",
+      "section": "gchem",
+      "chapter": "gc-reactions",
+      "categories": [
+        "GC-6"
+      ],
+      "title": "Equilibrium: how far a reaction goes",
+      "subtitle": "Write K, compare Q with K, then predict the shift.",
+      "minutes": 16,
+      "prerequisites": [],
+      "blocks": [
+        {
+          "title": "What K tells you",
+          "text": "At equilibrium the forward and reverse rates are equal, so concentrations stop changing even though both reactions continue. For aA + bB ⇌ cC + dD, K is [C]^c[D]^d divided by [A]^a[B]^b. Leave out pure solids and pure liquids. A K much larger than 1 favors products, and a K much smaller than 1 favors reactants. Reversing the reaction gives 1/K. Doubling every coefficient squares K. Adding two reactions multiplies their K values. Only temperature changes the value of K."
+        },
+        {
+          "title": "Comparing Q with K",
+          "text": "Q has the same form as K but uses the concentrations you have right now. If Q is less than K, there is too little product and the reaction runs forward. If Q is greater than K, it runs in reverse. If they are equal, it is already at equilibrium. For a slightly soluble salt, K is called Ksp. For AgCl, Ksp is [Ag+][Cl−], and if s moles per liter dissolve, Ksp = s². For PbCl2, Ksp is [Pb2+][Cl−]² = 4s³. A solid forms when Q is greater than Ksp. An ion already in the solution lowers solubility, which is the common ion effect."
+        },
+        {
+          "title": "Le Chatelier’s principle",
+          "text": "Disturb an equilibrium and it shifts to partly undo the change. Adding a reactant shifts it toward products. Removing a product does the same. Shrinking the container shifts a gas reaction toward the side with fewer moles of gas. Treat heat as a reactant in an endothermic reaction and as a product in an exothermic one: heating an exothermic reaction shifts it toward reactants and lowers K. A catalyst, or an unreactive gas added at constant volume, causes no shift. A catalyst only gets you to equilibrium sooner."
+        }
+      ],
+      "example": {
+        "prompt": "For N2(g) + 3H2(g) ⇌ 2NH3(g), the forward reaction is exothermic. Name two changes that raise the yield of ammonia.",
+        "reasoning": "Count gas moles: 4 on the left and 2 on the right. Raising the pressure by shrinking the volume shifts toward fewer moles, which is ammonia. Lowering the temperature favors the exothermic direction, which is also ammonia. Removing ammonia as it forms would work too. A catalyst would not change the yield."
+      },
+      "prediction": "Predict which way CaCO3(s) ⇌ CaO(s) + CO2(g) shifts when more solid CaCO3 is added.",
+      "lab": null,
+      "questions": [
+        {
+          "id": "equilibrium-0",
+          "kind": "diagnostic",
+          "stem": "For 2SO2(g) + O2(g) ⇌ 2SO3(g), which expression is K?",
+          "options": [
+            "[SO3]² ÷ ([SO2]²[O2])",
+            "[SO2]²[O2] ÷ [SO3]²",
+            "[SO3] ÷ ([SO2][O2])",
+            "2[SO3] ÷ (2[SO2][O2])"
+          ],
+          "answer": 0,
+          "explanation": "Products go on top, reactants below, and each coefficient becomes an exponent, not a multiplier."
+        },
+        {
+          "id": "equilibrium-1",
+          "kind": "check",
+          "stem": "A reaction has K = 50. At one moment Q = 200. What happens next?",
+          "options": [
+            "It runs forward",
+            "It runs in reverse",
+            "It is at equilibrium",
+            "K rises to 200"
+          ],
+          "answer": 1,
+          "explanation": "Q is greater than K, so there is too much product and the reaction runs in reverse until Q falls to 50. K does not change unless the temperature does."
+        },
+        {
+          "id": "equilibrium-2",
+          "kind": "check",
+          "stem": "Which change increases the value of K for an endothermic reaction?",
+          "options": [
+            "Adding a catalyst",
+            "Adding more reactant",
+            "Shrinking the container",
+            "Raising the temperature"
+          ],
+          "answer": 3,
+          "explanation": "Heat acts as a reactant here, so heating shifts the reaction toward products and raises K. The other changes can move the position or the speed, but not K."
+        },
+        {
+          "id": "equilibrium-later-1",
+          "kind": "delayed",
+          "stem": "The Ksp of AgCl is 1.8 × 10^−10. What is its approximate molar solubility in pure water?",
+          "options": [
+            "9.0 × 10^−11 M",
+            "1.8 × 10^−10 M",
+            "1.3 × 10^−5 M",
+            "5.6 × 10^−4 M"
+          ],
+          "answer": 2,
+          "explanation": "Each mole that dissolves gives one of each ion, so Ksp = s², and the square root of 1.8 × 10^−10 is about 1.3 × 10^−5."
+        },
+        {
+          "id": "equilibrium-later-2",
+          "kind": "delayed",
+          "stem": "What does adding NaCl do to a saturated solution of AgCl with solid present?",
+          "options": [
+            "Dissolves more AgCl",
+            "Makes more AgCl solid form",
+            "Raises the Ksp",
+            "Changes nothing"
+          ],
+          "answer": 1,
+          "explanation": "Extra chloride makes Q greater than Ksp, so silver chloride comes out of solution until Q equals Ksp again. This is the common ion effect."
+        },
+        {
+          "id": "equilibrium-later-3",
+          "kind": "delayed",
+          "stem": "For H2(g) + I2(g) ⇌ 2HI(g), what does halving the container volume do?",
+          "options": [
+            "Shifts toward HI",
+            "Shifts toward H2 and I2",
+            "Doubles K",
+            "Causes no shift"
+          ],
+          "answer": 3,
+          "explanation": "There are two moles of gas on each side, so a change in volume affects both sides equally. Concentrations rise, but the position does not move."
+        }
+      ],
+      "cards": [
+        "gcr-equilibrium-1",
+        "gcr-equilibrium-2",
+        "gcr-equilibrium-3",
+        "gcr-equilibrium-4",
+        "gcr-equilibrium-5",
+        "gcr-equilibrium-6",
+        "gcr-equilibrium-7",
+        "gcr-equilibrium-8"
+      ],
+      "questionIds": [],
+      "passages": [],
+      "repairs": [],
+      "source": {
+        "title": "OpenStax Chemistry 2e · Shifting Equilibria: Le Châtelier's Principle",
+        "url": "https://openstax.org/books/chemistry-2e/pages/13-3-shifting-equilibria-le-chateliers-principle"
+      },
+      "placementEligible": true,
+      "skills": [
+        "skill-1",
+        "skill-2",
+        "skill-3"
+      ],
+      "topics": [
+        "Molecular",
+        "Acid/base",
+        "Precipitation",
+        "Calculations",
+        "Le Chatelier's principle"
+      ],
+      "provenance": {
+        "origin": "new",
+        "mcatUnit": null,
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "acids-bases",
+      "section": "gchem",
+      "chapter": "gc-reactions",
+      "categories": [
+        "GC-5"
+      ],
+      "title": "Acids and bases: pH without a calculator",
+      "subtitle": "Decide strong or weak first, then reach for powers of ten.",
+      "minutes": 16,
+      "prerequisites": [],
+      "blocks": [
+        {
+          "title": "Pairs that trade a proton",
+          "text": "A Brønsted-Lowry acid gives a proton and a base takes one. What is left after an acid gives its proton is its conjugate base. The stronger the acid, the weaker its conjugate base. Reactions favor the side with the weaker acid and weaker base. Learn the strong acids: HCl, HBr, HI, HNO3, H2SO4 (first proton) and HClO4. Strong bases are the hydroxides of group 1, plus those of calcium, strontium and barium. Treat other common acids as weak. A Lewis acid accepts an electron pair, and a Lewis base donates one."
+        },
+        {
+          "title": "pH and pOH",
+          "text": "pH is the negative log of [H+], so each step of 1 is a tenfold change. At 25 °C, pH + pOH = 14 and [H+][OH−] = 1.0 × 10^−14. A strong acid separates fully, so 0.001 M HCl has [H+] of 10^−3 and a pH of 3. For 0.01 M NaOH, pOH is 2 and pH is 12. When the number in front is not 1, estimate: [H+] of 3 × 10^−4 lies between 10^−4 and 10^−3, so the pH is between 3 and 4, at about 3.5."
+        },
+        {
+          "title": "Weak acids, buffers and titrations",
+          "text": "A weak acid separates only slightly. For a weak acid of concentration C, [H+] is about the square root of Ka × C. A buffer is a weak acid with its conjugate base in similar amounts. Its pH is pKa + log([base]/[acid]), so equal amounts give pH = pKa. In a titration, pH equals pKa halfway to the equivalence point. A strong acid with a strong base gives pH 7 at equivalence. A weak acid with a strong base gives a pH above 7, because the conjugate base is left. Choose an indicator that changes color near the equivalence pH."
+        }
+      ],
+      "example": {
+        "prompt": "What is the pH of 0.10 M acetic acid, with Ka about 1 × 10^−5?",
+        "reasoning": "It is weak, so do not use 0.10 as [H+]. Multiply Ka by C to get 1 × 10^−6. The square root is 1 × 10^−3, so the pH is about 3. A strong acid at the same concentration would have a pH of 1, so 3 is a sensible result."
+      },
+      "prediction": "Predict whether a solution of sodium acetate in water is acidic, basic or neutral.",
+      "lab": null,
+      "questions": [
+        {
+          "id": "acids-bases-0",
+          "kind": "diagnostic",
+          "stem": "What is the pH of 0.01 M HNO3?",
+          "options": [
+            "1",
+            "2",
+            "7",
+            "12"
+          ],
+          "answer": 1,
+          "explanation": "Nitric acid is strong, so [H+] is 0.01, or 10^−2, and the pH is 2. A pH of 12 would be the answer for 0.01 M of a strong base."
+        },
+        {
+          "id": "acids-bases-1",
+          "kind": "check",
+          "stem": "What is the conjugate base of H2PO4−?",
+          "options": [
+            "H3PO4",
+            "PO4 3−",
+            "HPO4 2−",
+            "H2O"
+          ],
+          "answer": 2,
+          "explanation": "Take away one proton and the charge drops by one. H3PO4 is the conjugate acid, which has one more proton."
+        },
+        {
+          "id": "acids-bases-2",
+          "kind": "check",
+          "stem": "A buffer has equal amounts of a weak acid (pKa 4.7) and its conjugate base. What is its pH?",
+          "options": [
+            "2.35",
+            "4.7",
+            "7.0",
+            "9.3"
+          ],
+          "answer": 1,
+          "explanation": "The log of 1 is 0, so pH equals pKa. Equal amounts do not mean neutral."
+        },
+        {
+          "id": "acids-bases-later-1",
+          "kind": "delayed",
+          "stem": "Solution X has pH 3 and solution Y has pH 6. How do their [H+] values compare?",
+          "options": [
+            "X has 2 times as much",
+            "X has 3 times as much",
+            "Y has 1,000 times as much",
+            "X has 1,000 times as much"
+          ],
+          "answer": 3,
+          "explanation": "Each pH unit is a factor of ten, so three units is 10 × 10 × 10 = 1,000. The lower pH has more H+."
+        },
+        {
+          "id": "acids-bases-later-2",
+          "kind": "delayed",
+          "stem": "Which salt makes a basic solution in water?",
+          "options": [
+            "NaCl",
+            "NH4Cl",
+            "KNO3",
+            "NaF"
+          ],
+          "answer": 3,
+          "explanation": "Fluoride is the conjugate base of HF, a weak acid, so it takes some protons from water. Chloride and nitrate come from strong acids and do nothing, and ammonium is acidic."
+        },
+        {
+          "id": "acids-bases-later-3",
+          "kind": "delayed",
+          "stem": "A weak acid is titrated with NaOH. Where does pH equal pKa?",
+          "options": [
+            "At the start",
+            "Halfway to the equivalence point",
+            "At the equivalence point",
+            "Well past the equivalence point"
+          ],
+          "answer": 1,
+          "explanation": "Halfway there, half the acid has become its conjugate base, so the amounts are equal and the log term is zero."
+        }
+      ],
+      "cards": [
+        "gcr-acids-bases-1",
+        "gcr-acids-bases-2",
+        "gcr-acids-bases-3",
+        "gcr-acids-bases-4",
+        "gcr-acids-bases-5",
+        "gcr-acids-bases-6",
+        "gcr-acids-bases-7",
+        "gcr-acids-bases-8"
+      ],
+      "questionIds": [],
+      "passages": [],
+      "repairs": [],
+      "source": {
+        "title": "OpenStax Chemistry 2e · pH and pOH",
+        "url": "https://openstax.org/books/chemistry-2e/pages/14-2-ph-and-poh"
+      },
+      "placementEligible": false,
+      "skills": [
+        "skill-1",
+        "skill-2",
+        "skill-3"
+      ],
+      "topics": [
+        "pH",
+        "Strength",
+        "Bronsted-Lowry reactions",
+        "Calculations"
+      ],
+      "provenance": {
+        "origin": "new",
+        "mcatUnit": null,
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "thermochemistry",
+      "section": "gchem",
+      "chapter": "gc-reactions",
+      "categories": [
+        "GC-7"
+      ],
+      "title": "Energy: heat, disorder and whether it goes",
+      "subtitle": "Follow the signs of ΔH and ΔS before any arithmetic.",
+      "minutes": 15,
+      "prerequisites": [],
+      "blocks": [
+        {
+          "title": "Heat and enthalpy",
+          "text": "Heat moves from hot to cold until the temperatures match. The heat needed to warm a sample is q = mcΔT, with c for water of 4.18 J/(g·°C). During a phase change the temperature is constant, so use the mass or moles times the heat of fusion or vaporization. ΔH is the heat of reaction at constant pressure. Negative means heat is released (exothermic) and positive means heat is absorbed (endothermic). Breaking bonds always costs energy and forming bonds always releases it, so ΔH is about bonds broken minus bonds formed."
+        },
+        {
+          "title": "Hess’s law",
+          "text": "Enthalpy depends only on the start and end, not the path. That gives two tools. First, ΔH of reaction equals the formation enthalpies of products minus those of reactants, each multiplied by its coefficient. An element in its standard form has a value of zero. Second, you can add reactions. Flip a reaction and the sign of ΔH flips. Double a reaction and ΔH doubles. Cancel whatever appears on both sides and check that what remains is the target equation."
+        },
+        {
+          "title": "Entropy and free energy",
+          "text": "Entropy, S, measures how spread out energy and matter are. Gas has far more than liquid, and liquid more than solid, so a reaction that makes more moles of gas usually has a positive ΔS. The second law says total entropy of the universe rises in any spontaneous change. Free energy combines both: ΔG = ΔH − TΔS, with T in kelvin. Negative ΔG means spontaneous. Spontaneous does not mean fast. If ΔH and ΔS have the same sign, temperature decides: both negative favors low temperature, and both positive favors high temperature."
+        }
+      ],
+      "example": {
+        "prompt": "A reaction has ΔH = +30 kJ and ΔS = +100 J/K. Above what temperature is it spontaneous?",
+        "reasoning": "Match units first: 100 J/K is 0.100 kJ/K. ΔG is zero when T = ΔH ÷ ΔS, which is 30 ÷ 0.100 = 300 K. Both signs are positive, so the reaction is spontaneous above 300 K. Forgetting the unit change would give 0.3 K, which should look wrong."
+      },
+      "prediction": "Predict the signs of ΔH and ΔS when water vapor condenses on a cold window.",
+      "lab": null,
+      "questions": [
+        {
+          "id": "thermochemistry-0",
+          "kind": "diagnostic",
+          "stem": "How much heat warms 50 g of water by 10 °C? Use c = 4.18 J/(g·°C).",
+          "options": [
+            "209 J",
+            "418 J",
+            "2,090 J",
+            "20,900 J"
+          ],
+          "answer": 2,
+          "explanation": "q = mcΔT = 50 × 4.18 × 10 = 2,090 J. Leaving out the temperature change gives 209 J."
+        },
+        {
+          "id": "thermochemistry-1",
+          "kind": "check",
+          "stem": "A reaction has negative ΔH and positive ΔS. When is it spontaneous?",
+          "options": [
+            "At every temperature",
+            "Only at high temperature",
+            "Only at low temperature",
+            "Never"
+          ],
+          "answer": 0,
+          "explanation": "Both terms make ΔG negative, so no temperature can change the sign."
+        },
+        {
+          "id": "thermochemistry-2",
+          "kind": "check",
+          "stem": "Given A → B with ΔH = +40 kJ and C → B with ΔH = −10 kJ, what is ΔH for A → C?",
+          "options": [
+            "+30 kJ",
+            "+50 kJ",
+            "−30 kJ",
+            "−50 kJ"
+          ],
+          "answer": 1,
+          "explanation": "Flip the second reaction to get B → C with ΔH = +10 kJ, then add: 40 + 10 = 50 kJ. Adding without flipping gives +30."
+        },
+        {
+          "id": "thermochemistry-later-1",
+          "kind": "delayed",
+          "stem": "Which change has the largest increase in entropy?",
+          "options": [
+            "Water freezing",
+            "Salt forming from ions",
+            "N2(g) + 3H2(g) → 2NH3(g)",
+            "Dry ice turning to gas"
+          ],
+          "answer": 3,
+          "explanation": "A solid becoming a gas spreads out the most. Freezing and forming a crystal lower entropy, and the ammonia reaction cuts the moles of gas in half."
+        },
+        {
+          "id": "thermochemistry-later-2",
+          "kind": "delayed",
+          "stem": "What is the standard enthalpy of formation of O2(g)?",
+          "options": [
+            "0 kJ/mol",
+            "−286 kJ/mol",
+            "+498 kJ/mol",
+            "It cannot be defined"
+          ],
+          "answer": 0,
+          "explanation": "Oxygen gas is the element in its standard form, so forming it from itself takes no energy change. The value 498 kJ/mol is about the strength of the O=O bond."
+        },
+        {
+          "id": "thermochemistry-later-3",
+          "kind": "delayed",
+          "stem": "What does a negative ΔG tell you about a reaction?",
+          "options": [
+            "It is fast",
+            "It must release heat",
+            "It needs a catalyst",
+            "It can proceed without added energy input"
+          ],
+          "answer": 3,
+          "explanation": "ΔG gives direction, not speed. An endothermic reaction can have a negative ΔG when its entropy gain is large enough."
+        }
+      ],
+      "cards": [
+        "gcr-thermochemistry-1",
+        "gcr-thermochemistry-2",
+        "gcr-thermochemistry-3",
+        "gcr-thermochemistry-4",
+        "gcr-thermochemistry-5",
+        "gcr-thermochemistry-6",
+        "gcr-thermochemistry-7",
+        "gcr-thermochemistry-8"
+      ],
+      "questionIds": [],
+      "passages": [],
+      "repairs": [],
+      "source": {
+        "title": "OpenStax Chemistry 2e · Free Energy",
+        "url": "https://openstax.org/books/chemistry-2e/pages/16-4-free-energy"
+      },
+      "placementEligible": false,
+      "skills": [
+        "skill-1",
+        "skill-2",
+        "skill-3"
+      ],
+      "topics": [
+        "Laws of thermodynamics",
+        "Hess's law",
+        "Spontaneity",
+        "Enthalpies and entropies",
+        "Heat transfer"
+      ],
+      "provenance": {
+        "origin": "new",
+        "mcatUnit": null,
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "kinetics",
+      "section": "gchem",
+      "chapter": "gc-reactions",
+      "categories": [
+        "GC-8"
+      ],
+      "title": "Kinetics: how fast, and what controls it",
+      "subtitle": "Read the order from data, never from the overall equation.",
+      "minutes": 14,
+      "prerequisites": [],
+      "blocks": [
+        {
+          "title": "Rate laws come from experiments",
+          "text": "A rate law has the form rate = k[A]^x[B]^y. The exponents are found by experiment. Compare two trials where only one concentration changes. If doubling A doubles the rate, the order in A is 1. If the rate goes up four times, the order is 2. If nothing changes, the order is 0. The overall order is the sum. Coefficients give the exponents only when the equation is a single elementary step. In a mechanism with several steps, the slowest step sets the rate."
+        },
+        {
+          "title": "Half-life and order",
+          "text": "Half-life is the time for half of a reactant to be used. For a first-order reaction it is 0.693/k and does not depend on how much you start with. After 1, 2, 3 and 4 half-lives, 1/2, 1/4, 1/8 and 1/16 remain. Radioactive decay is first order. Graphs also show order: a straight line for [A] against time means zero order, for ln[A] against time means first order, and for 1/[A] against time means second order."
+        },
+        {
+          "title": "Activation energy and catalysts",
+          "text": "Molecules react when they collide with enough energy and the right orientation. The minimum energy is the activation energy, the climb from reactants to the transition state. Heating raises the fraction of molecules with enough energy, so k rises. A catalyst gives a different path with a lower activation energy. It speeds up forward and reverse reactions alike, is not used up, and does not change ΔH, ΔG or K. An intermediate is made in one step and used in a later one. A catalyst is used first and made again later."
+        }
+      ],
+      "example": {
+        "prompt": "Doubling [A] with [B] fixed raises the rate four times. Doubling [B] with [A] fixed doubles the rate. What is the rate law?",
+        "reasoning": "For A, 2 to what power is 4? The order is 2. For B, 2 to what power is 2? The order is 1. So rate = k[A]²[B], third order overall. Doubling both at once would raise the rate 4 × 2 = 8 times, which is a good check."
+      },
+      "prediction": "Predict how the half-life of a first-order drug changes when the dose is doubled.",
+      "lab": null,
+      "questions": [
+        {
+          "id": "kinetics-0",
+          "kind": "diagnostic",
+          "stem": "If rate = k[A]²[B], what happens to the rate when [A] is tripled and [B] stays the same?",
+          "options": [
+            "It triples",
+            "It rises 6 times",
+            "It rises 9 times",
+            "It rises 27 times"
+          ],
+          "answer": 2,
+          "explanation": "The order in A is 2, and 3² = 9. Multiplying 3 by 2 gives 6, which treats the exponent as a multiplier."
+        },
+        {
+          "id": "kinetics-1",
+          "kind": "check",
+          "stem": "A first-order reaction has a half-life of 10 minutes. What fraction of the reactant remains after 30 minutes?",
+          "options": [
+            "1/3",
+            "1/4",
+            "1/6",
+            "1/8"
+          ],
+          "answer": 3,
+          "explanation": "Thirty minutes is three half-lives: 1/2, then 1/4, then 1/8. Dividing by 3 treats the loss as steady, which is not how first-order reactions work."
+        },
+        {
+          "id": "kinetics-2",
+          "kind": "check",
+          "stem": "What does a catalyst change?",
+          "options": [
+            "The activation energy",
+            "The equilibrium constant",
+            "The enthalpy of reaction",
+            "The energy of the products"
+          ],
+          "answer": 0,
+          "explanation": "A catalyst opens a path with a lower energy barrier. The start and end points stay where they were, so ΔH and K do not change."
+        },
+        {
+          "id": "kinetics-later-1",
+          "kind": "delayed",
+          "stem": "In a mechanism, step 1 is slow and step 2 is fast. Which step decides the rate law?",
+          "options": [
+            "Step 1",
+            "Step 2",
+            "Both equally",
+            "Neither"
+          ],
+          "answer": 0,
+          "explanation": "The reaction cannot run faster than its slowest step, so the rate law follows that step."
+        },
+        {
+          "id": "kinetics-later-2",
+          "kind": "delayed",
+          "stem": "Which graph is a straight line for a first-order reaction?",
+          "options": [
+            "[A] against time",
+            "1/[A] against time",
+            "ln[A] against time",
+            "[A]² against time"
+          ],
+          "answer": 2,
+          "explanation": "First-order decay is exponential, and taking the natural log turns an exponential into a line with slope −k."
+        },
+        {
+          "id": "kinetics-later-3",
+          "kind": "delayed",
+          "stem": "Why does heating speed up most reactions?",
+          "options": [
+            "It lowers the activation energy",
+            "It raises the order of the reaction",
+            "It makes every collision work",
+            "More molecules have enough energy to react"
+          ],
+          "answer": 3,
+          "explanation": "Heating moves more molecules past the energy barrier. The barrier itself stays the same height; only a catalyst provides a lower one."
+        }
+      ],
+      "cards": [
+        "gcr-kinetics-1",
+        "gcr-kinetics-2",
+        "gcr-kinetics-3",
+        "gcr-kinetics-4",
+        "gcr-kinetics-5",
+        "gcr-kinetics-6",
+        "gcr-kinetics-7",
+        "gcr-kinetics-8"
+      ],
+      "questionIds": [],
+      "passages": [],
+      "repairs": [],
+      "source": {
+        "title": "OpenStax Chemistry 2e · Rate Laws",
+        "url": "https://openstax.org/books/chemistry-2e/pages/12-3-rate-laws"
+      },
+      "placementEligible": false,
+      "skills": [
+        "skill-1",
+        "skill-2",
+        "skill-3"
+      ],
+      "topics": [
+        "Rate laws",
+        "Activation energy",
+        "Half-life"
+      ],
+      "provenance": {
+        "origin": "new",
+        "mcatUnit": null,
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "redox",
+      "section": "gchem",
+      "chapter": "gc-reactions",
+      "categories": [
+        "GC-9"
+      ],
+      "title": "Redox and electrochemistry",
+      "subtitle": "Assign oxidation numbers, then follow the electrons.",
+      "minutes": 16,
+      "prerequisites": [],
+      "blocks": [
+        {
+          "title": "Oxidation numbers",
+          "text": "Oxidation is loss of electrons and reduction is gain. An element on its own has oxidation number 0. A simple ion has its charge. Oxygen is usually −2 (−1 in peroxides), hydrogen is +1 with nonmetals, and fluorine is always −1. The numbers add up to the overall charge. In MnO4−, four oxygens give −8, so manganese is +7. The species that is oxidized is the reducing agent, because it hands electrons to something else."
+        },
+        {
+          "title": "Balancing by half-reactions",
+          "text": "Split the reaction into an oxidation and a reduction. In acid, balance the other atoms first, add H2O for oxygen, H+ for hydrogen, and electrons for charge. Multiply so the electrons cancel, then add the halves. For MnO4− → Mn2+, add 4 H2O on the right, 8 H+ on the left, then 5 electrons on the left. Check both atoms and charge. In base, balance as if in acid, then add OH− to both sides to turn H+ into water."
+        },
+        {
+          "title": "Cells and potentials",
+          "text": "Oxidation happens at the anode and reduction at the cathode in every cell. Electrons travel through the wire from anode to cathode, and the salt bridge keeps charge balanced. Cell potential is E° of the cathode minus E° of the anode, using reduction potentials from the table. Never multiply E° by coefficients. A galvanic cell runs by itself: E° is positive and ΔG is negative, because ΔG° = −nFE°. An electrolytic cell needs outside power. One mole of electrons carries about 96,500 coulombs, and current times time gives coulombs."
+        }
+      ],
+      "example": {
+        "prompt": "A cell uses Zn2+/Zn (E° = −0.76 V) and Cu2+/Cu (E° = +0.34 V). Find the cell potential and the anode.",
+        "reasoning": "Copper has the higher reduction potential, so copper ion is reduced at the cathode. Zinc is oxidized at the anode. E° = 0.34 − (−0.76) = 1.10 V. The value is positive, so the cell runs by itself."
+      },
+      "prediction": "Predict which electrode gains mass as a zinc and copper cell runs.",
+      "lab": null,
+      "questions": [
+        {
+          "id": "redox-0",
+          "kind": "diagnostic",
+          "stem": "What is the oxidation number of chromium in Cr2O7 2−?",
+          "options": [
+            "+3",
+            "+5",
+            "+6",
+            "+12"
+          ],
+          "answer": 2,
+          "explanation": "Seven oxygens give −14. The ion is −2, so two chromiums total +12 and each is +6."
+        },
+        {
+          "id": "redox-1",
+          "kind": "check",
+          "stem": "In Zn + 2H+ → Zn2+ + H2, what is the reducing agent?",
+          "options": [
+            "Zn",
+            "H+",
+            "Zn2+",
+            "H2"
+          ],
+          "answer": 0,
+          "explanation": "Zinc goes from 0 to +2, losing electrons. It gives them to H+, so zinc reduces something else and is the reducing agent."
+        },
+        {
+          "id": "redox-2",
+          "kind": "check",
+          "stem": "In any electrochemical cell, where does reduction take place?",
+          "options": [
+            "At the anode",
+            "At the cathode",
+            "In the salt bridge",
+            "At the positive electrode"
+          ],
+          "answer": 1,
+          "explanation": "Reduction is always at the cathode. The sign of the electrode changes between galvanic and electrolytic cells, so it is not a safe rule."
+        },
+        {
+          "id": "redox-later-1",
+          "kind": "delayed",
+          "stem": "A cell has a cathode with E° = +0.80 V and an anode with E° = −0.25 V. What is the cell potential?",
+          "options": [
+            "0.55 V",
+            "0.20 V",
+            "−1.05 V",
+            "1.05 V"
+          ],
+          "answer": 3,
+          "explanation": "Subtract the anode from the cathode: 0.80 − (−0.25) = 1.05 V. Adding the signed values gives 0.55."
+        },
+        {
+          "id": "redox-later-2",
+          "kind": "delayed",
+          "stem": "How many electrons are needed to balance Cr2O7 2− + 14H+ → 2Cr3+ + 7H2O?",
+          "options": [
+            "2",
+            "3",
+            "6",
+            "12"
+          ],
+          "answer": 2,
+          "explanation": "The left side has a charge of −2 + 14 = +12 and the right has +6, so 6 electrons go on the left. Each chromium gains 3 electrons, and there are two."
+        },
+        {
+          "id": "redox-later-3",
+          "kind": "delayed",
+          "stem": "Which pair describes a galvanic cell?",
+          "options": [
+            "E° negative and ΔG° negative",
+            "E° positive and ΔG° negative",
+            "E° positive and ΔG° positive",
+            "E° negative and ΔG° positive"
+          ],
+          "answer": 1,
+          "explanation": "ΔG° = −nFE°, so the two always have opposite signs. A galvanic cell is spontaneous, so ΔG° is negative."
+        }
+      ],
+      "cards": [
+        "gcr-redox-1",
+        "gcr-redox-2",
+        "gcr-redox-3",
+        "gcr-redox-4",
+        "gcr-redox-5",
+        "gcr-redox-6",
+        "gcr-redox-7",
+        "gcr-redox-8"
+      ],
+      "questionIds": [],
+      "passages": [],
+      "repairs": [],
+      "source": {
+        "title": "OpenStax Chemistry 2e · Electrode and Cell Potentials",
+        "url": "https://openstax.org/books/chemistry-2e/pages/17-3-electrode-and-cell-potentials"
+      },
+      "placementEligible": false,
+      "skills": [
+        "skill-1",
+        "skill-2",
+        "skill-3"
+      ],
+      "topics": [
+        "Balancing equations",
+        "Determination of oxidation numbers",
+        "Electrochemical calculations",
+        "Electrochemical concepts and terminology"
+      ],
+      "provenance": {
+        "origin": "new",
+        "mcatUnit": null,
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    }
+  ]
 }

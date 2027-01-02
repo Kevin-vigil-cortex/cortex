@@ -3,10 +3,10 @@
   "version": 1,
   "section": "gchem",
   "layer": 2,
-  "authoredOn": "2026-09-16",
+  "authoredOn": "2027-01-02",
   "author": "coding agent (Claude), original text",
   "reviewStatus": "Local authored-content check only; independent subject review pending.",
-  "sourceCheckedOn": "2026-09-16",
+  "sourceCheckedOn": "2027-01-02",
   "contentNote": "Original Cortex discrete items written to first-year depth. The ADA DAT outline is the alignment target only; no ADA, prep-company or forum material is reproduced.",
   "sources": [
     {
@@ -15,5 +15,2497 @@
     }
   ],
   "lexicalExceptions": [],
-  "items": []
+  "items": [
+    {
+      "id": "gc-1-x1",
+      "section": "gchem",
+      "category": "GC-1",
+      "topic": "Percent composition",
+      "skill": "skill-2",
+      "difficulty": "easy",
+      "format": "standard",
+      "stem": "What is the percent by mass of hydrogen in water, H2O (molar mass 18 g/mol)?",
+      "options": [
+        "2%",
+        "11%",
+        "33%",
+        "67%",
+        "89%"
+      ],
+      "answer": 1,
+      "explanation": "Hydrogen contributes 2 g of every 18 g, and 2 ÷ 18 is about 0.11. Percent composition compares masses, not numbers of atoms.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This reads the number of hydrogen atoms as a percent."
+        },
+        {
+          "i": 2,
+          "why": "This is one third, a count that ignores mass."
+        },
+        {
+          "i": 3,
+          "why": "This is the share of atoms that are hydrogen, not the share of mass."
+        },
+        {
+          "i": 4,
+          "why": "This is the percent of oxygen.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Formula Mass and the Mole Concept",
+          "url": "https://openstax.org/books/chemistry-2e/pages/3-1-formula-mass-and-the-mole-concept"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-1-x2",
+      "section": "gchem",
+      "category": "GC-1",
+      "topic": "Empirical formulae",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "A 10.0 g sample of an oxide contains 7.0 g of iron and 3.0 g of oxygen. What is its empirical formula? (Fe = 56, O = 16)",
+      "options": [
+        "Fe3O4",
+        "FeO",
+        "Fe7O3",
+        "FeO2",
+        "Fe2O3"
+      ],
+      "answer": 4,
+      "explanation": "Iron is 7.0 ÷ 56 = 0.125 mol and oxygen is 3.0 ÷ 16 = 0.1875 mol. The ratio is 1 to 1.5, so doubling gives 2 to 3.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This needs a mole ratio of 1 to 1.33."
+        },
+        {
+          "i": 1,
+          "why": "This needs equal moles of iron and oxygen."
+        },
+        {
+          "i": 2,
+          "why": "This uses the masses as if they were moles.",
+          "weakest": true
+        },
+        {
+          "i": 3,
+          "why": "This needs twice as many moles of oxygen."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Determining Empirical and Molecular Formulas",
+          "url": "https://openstax.org/books/chemistry-2e/pages/3-2-determining-empirical-and-molecular-formulas"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-1-x3",
+      "section": "gchem",
+      "category": "GC-1",
+      "topic": "Balancing equations",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "What is the coefficient of O2 when C4H10 + O2 → CO2 + H2O is balanced with the smallest whole numbers?",
+      "options": [
+        "2",
+        "6.5",
+        "8",
+        "10",
+        "13"
+      ],
+      "answer": 4,
+      "explanation": "The balanced equation is 2 C4H10 + 13 O2 → 8 CO2 + 10 H2O. Balance carbon and hydrogen first, then count 26 oxygen atoms on the right.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This is the coefficient of C4H10."
+        },
+        {
+          "i": 1,
+          "why": "This balances the equation with one C4H10 but is not a whole number."
+        },
+        {
+          "i": 2,
+          "why": "This is the coefficient of CO2."
+        },
+        {
+          "i": 3,
+          "why": "This is the coefficient of H2O.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Writing and Balancing Chemical Equations",
+          "url": "https://openstax.org/books/chemistry-2e/pages/4-1-writing-and-balancing-chemical-equations"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-1-x6",
+      "section": "gchem",
+      "category": "GC-1",
+      "topic": "Molar mass",
+      "skill": "skill-2",
+      "difficulty": "easy",
+      "format": "standard",
+      "stem": "What is the molar mass of calcium nitrate, Ca(NO3)2? (Ca = 40, N = 14, O = 16)",
+      "options": [
+        "102 g/mol",
+        "116 g/mol",
+        "150 g/mol",
+        "164 g/mol",
+        "204 g/mol"
+      ],
+      "answer": 3,
+      "explanation": "The 2 outside the brackets applies to everything inside: 40 + 2 × 62 = 164, where one nitrate weighs 62.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This counts only one nitrate."
+        },
+        {
+          "i": 1,
+          "why": "This leaves out three oxygen atoms."
+        },
+        {
+          "i": 2,
+          "why": "This counts only one nitrogen."
+        },
+        {
+          "i": 4,
+          "why": "This counts calcium twice.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Formula Mass and the Mole Concept",
+          "url": "https://openstax.org/books/chemistry-2e/pages/3-1-formula-mass-and-the-mole-concept"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-1-x8",
+      "section": "gchem",
+      "category": "GC-1",
+      "topic": "Calculations from balanced equations",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "28 g of N2 and 10 g of H2 react by N2 + 3 H2 → 2 NH3. What is the greatest mass of ammonia that can form? (N = 14, H = 1)",
+      "options": [
+        "17 g",
+        "34 g",
+        "38 g",
+        "57 g",
+        "68 g"
+      ],
+      "answer": 1,
+      "explanation": "There is 1 mol of N2, which needs 3 mol of H2, and there are 5 mol. Nitrogen runs out first and makes 2 mol of ammonia, or 2 × 17 = 34 g.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This is one mole of ammonia, but one mole of N2 makes two."
+        },
+        {
+          "i": 2,
+          "why": "This adds all the starting material, as if none were left over."
+        },
+        {
+          "i": 3,
+          "why": "This treats hydrogen as the limiting reactant."
+        },
+        {
+          "i": 4,
+          "why": "This would need two moles of N2.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Reaction Stoichiometry",
+          "url": "https://openstax.org/books/chemistry-2e/pages/4-3-reaction-stoichiometry"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-2-x1",
+      "section": "gchem",
+      "category": "GC-2",
+      "topic": "Boyle's",
+      "skill": "skill-2",
+      "difficulty": "easy",
+      "format": "standard",
+      "stem": "A gas fills 4.0 L at 3.0 atm. At the same temperature, what volume does it fill at 2.0 atm?",
+      "options": [
+        "1.5 L",
+        "2.7 L",
+        "6.0 L",
+        "8.0 L",
+        "12 L"
+      ],
+      "answer": 2,
+      "explanation": "Pressure times volume stays constant at 12 L·atm. Dividing by 2.0 atm gives 6.0 L, and a lower pressure should mean a larger volume.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This divides the pressures and drops the volume."
+        },
+        {
+          "i": 1,
+          "why": "This uses the pressure ratio upside down."
+        },
+        {
+          "i": 3,
+          "why": "This multiplies 4.0 by 2.0."
+        },
+        {
+          "i": 4,
+          "why": "This is the product of pressure and volume, before dividing.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Relating Pressure, Volume, Amount, and Temperature: The Ideal Gas Law",
+          "url": "https://openstax.org/books/chemistry-2e/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-2-x3",
+      "section": "gchem",
+      "category": "GC-2",
+      "topic": "Ideal gas law",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Which gas has the greatest density at 0 °C and 1 atm?",
+      "options": [
+        "O2",
+        "Ne",
+        "N2",
+        "CH4",
+        "CO2"
+      ],
+      "answer": 4,
+      "explanation": "At the same temperature and pressure, equal volumes hold equal moles, so density follows molar mass. Carbon dioxide has the largest here, 44 g/mol.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "Its molar mass is 32 g/mol."
+        },
+        {
+          "i": 1,
+          "why": "Its molar mass is 20 g/mol."
+        },
+        {
+          "i": 2,
+          "why": "Its molar mass is 28 g/mol."
+        },
+        {
+          "i": 3,
+          "why": "Its molar mass is 16 g/mol.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Relating Pressure, Volume, Amount, and Temperature: The Ideal Gas Law",
+          "url": "https://openstax.org/books/chemistry-2e/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-2-x4",
+      "section": "gchem",
+      "category": "GC-2",
+      "topic": "Dalton's",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Hydrogen is collected over water at a total pressure of 760 torr. The vapor pressure of water is 24 torr. What is the pressure of the hydrogen?",
+      "options": [
+        "24 torr",
+        "380 torr",
+        "736 torr",
+        "760 torr",
+        "784 torr"
+      ],
+      "answer": 2,
+      "explanation": "The total is the sum of the partial pressures, so hydrogen has 760 − 24 = 736 torr. A gas collected over water always contains some water vapor.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This is the pressure of the water vapor alone."
+        },
+        {
+          "i": 1,
+          "why": "This splits the total in half."
+        },
+        {
+          "i": 3,
+          "why": "This ignores the water vapor."
+        },
+        {
+          "i": 4,
+          "why": "This adds the vapor pressure instead of subtracting it.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Stoichiometry of Gaseous Substances, Mixtures, and Reactions",
+          "url": "https://openstax.org/books/chemistry-2e/pages/9-3-stoichiometry-of-gaseous-substances-mixtures-and-reactions"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-3-x1",
+      "section": "gchem",
+      "category": "GC-3",
+      "topic": "Intermolecular forces",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Which pure liquid is held together only by dispersion forces?",
+      "options": [
+        "Br2",
+        "HF",
+        "CH3Cl",
+        "NH3",
+        "H2O"
+      ],
+      "answer": 0,
+      "explanation": "Bromine is made of identical atoms, so it has no dipole. Its many electrons still give dispersion forces strong enough to keep it liquid at room temperature.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "It has hydrogen bonds."
+        },
+        {
+          "i": 2,
+          "why": "It is polar, so it also has dipole-dipole forces."
+        },
+        {
+          "i": 3,
+          "why": "It has hydrogen bonds.",
+          "weakest": true
+        },
+        {
+          "i": 4,
+          "why": "It has hydrogen bonds."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Intermolecular Forces",
+          "url": "https://openstax.org/books/chemistry-2e/pages/10-1-intermolecular-forces"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-3-x3",
+      "section": "gchem",
+      "category": "GC-3",
+      "topic": "Vapor pressure",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Liquid X has a higher vapor pressure than liquid Y at 25 °C. Which statement follows?",
+      "options": [
+        "X has the lower boiling point",
+        "X has the higher surface tension",
+        "X must have the larger molar mass",
+        "X has the stronger attractions between molecules",
+        "X evaporates more slowly"
+      ],
+      "answer": 0,
+      "explanation": "A high vapor pressure means molecules leave the liquid easily, so attractions are weak. The liquid reaches the outside pressure at a lower temperature.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "Strong attractions raise surface tension, and X has weak ones.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "Larger molecules usually have a lower vapor pressure."
+        },
+        {
+          "i": 3,
+          "why": "Strong attractions lower the vapor pressure."
+        },
+        {
+          "i": 4,
+          "why": "X escapes to the gas more easily."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Phase Transitions",
+          "url": "https://openstax.org/books/chemistry-2e/pages/10-3-phase-transitions"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-3-x4",
+      "section": "gchem",
+      "category": "GC-3",
+      "topic": "Structures",
+      "skill": "skill-1",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Diamond is extremely hard and melts far above 3,000 °C. What type of solid is it?",
+      "options": [
+        "Ionic",
+        "Molecular",
+        "Metallic",
+        "Amorphous",
+        "Covalent network"
+      ],
+      "answer": 4,
+      "explanation": "Every carbon is joined to four others by strong covalent bonds through the whole crystal. Melting it means breaking those bonds.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "Diamond has no ions."
+        },
+        {
+          "i": 1,
+          "why": "These are soft and melt at low temperatures."
+        },
+        {
+          "i": 2,
+          "why": "Diamond does not bend or conduct like a metal."
+        },
+        {
+          "i": 3,
+          "why": "Diamond has a regular crystal.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · The Solid State of Matter",
+          "url": "https://openstax.org/books/chemistry-2e/pages/10-5-the-solid-state-of-matter"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-3-x6",
+      "section": "gchem",
+      "category": "GC-3",
+      "topic": "Properties",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Why does ice float on liquid water?",
+      "options": [
+        "Ice contains more hydrogen",
+        "Hydrogen bonds hold molecules farther apart in ice",
+        "Ice has no attractions between its molecules",
+        "Ice has a greater density",
+        "Covalent bonds shorten when water freezes"
+      ],
+      "answer": 1,
+      "explanation": "In ice each molecule is held by four hydrogen bonds in an open pattern. The same mass takes up more space, so ice is less dense than the liquid.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "The formula is the same."
+        },
+        {
+          "i": 2,
+          "why": "It has more hydrogen bonds than the liquid.",
+          "weakest": true
+        },
+        {
+          "i": 3,
+          "why": "A denser solid would sink."
+        },
+        {
+          "i": 4,
+          "why": "The bonds within the molecule barely change."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Intermolecular Forces",
+          "url": "https://openstax.org/books/chemistry-2e/pages/10-1-intermolecular-forces"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-4-x1",
+      "section": "gchem",
+      "category": "GC-4",
+      "topic": "Concentration calculations",
+      "skill": "skill-2",
+      "difficulty": "easy",
+      "format": "standard",
+      "stem": "What is the molarity of a solution made by adding water to 25 mL of 8.0 M acid until the volume is 200 mL?",
+      "options": [
+        "0.89 M",
+        "1.0 M",
+        "2.0 M",
+        "7.0 M",
+        "64 M"
+      ],
+      "answer": 1,
+      "explanation": "The volume grows by 200 ÷ 25 = 8 times, so the strength falls 8 times, from 8.0 M to 1.0 M. Moles of acid stay the same.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This uses 225 mL as the final volume."
+        },
+        {
+          "i": 2,
+          "why": "This dilutes by 4 instead of 8."
+        },
+        {
+          "i": 3,
+          "why": "This subtracts instead of dividing."
+        },
+        {
+          "i": 4,
+          "why": "This multiplies by 8 and would make the acid stronger.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Molarity",
+          "url": "https://openstax.org/books/chemistry-2e/pages/3-3-molarity"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-4-x3",
+      "section": "gchem",
+      "category": "GC-4",
+      "topic": "Properties: colligative",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "1.0 mol of NaCl is dissolved in 1.0 kg of water. About what is the freezing point? (Kf = 1.86 °C/m)",
+      "options": [
+        "−5.6 °C",
+        "−3.7 °C",
+        "−1.9 °C",
+        "−0.9 °C",
+        "+3.7 °C"
+      ],
+      "answer": 1,
+      "explanation": "NaCl gives two ions, so the change is 2 × 1.86 = 3.72 °C. The freezing point falls below 0 °C by that amount.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This assumes three particles."
+        },
+        {
+          "i": 2,
+          "why": "This treats NaCl as one particle."
+        },
+        {
+          "i": 3,
+          "why": "This halves the effect instead of doubling it."
+        },
+        {
+          "i": 4,
+          "why": "Solutes lower the freezing point.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Colligative Properties",
+          "url": "https://openstax.org/books/chemistry-2e/pages/11-4-colligative-properties"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-4-x4",
+      "section": "gchem",
+      "category": "GC-4",
+      "topic": "Properties: colligative",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "A red blood cell is placed in pure water. Which property explains why it swells?",
+      "options": [
+        "Osmotic pressure",
+        "Density",
+        "Surface tension",
+        "Boiling point elevation",
+        "Vapor pressure lowering"
+      ],
+      "answer": 0,
+      "explanation": "Water moves through the membrane toward the side with more dissolved particles, inside the cell. The pressure needed to stop this flow is the osmotic pressure.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "The density of water does not drive flow through a membrane.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "This concerns the surface of a liquid."
+        },
+        {
+          "i": 3,
+          "why": "No boiling is involved."
+        },
+        {
+          "i": 4,
+          "why": "This concerns evaporation."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Colligative Properties",
+          "url": "https://openstax.org/books/chemistry-2e/pages/11-4-colligative-properties"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-4-x6",
+      "section": "gchem",
+      "category": "GC-4",
+      "topic": "Properties: non-colligative",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Which change makes oxygen less soluble in a lake?",
+      "options": [
+        "Less dissolved salt",
+        "Colder water",
+        "More oxygen in the air above",
+        "Higher air pressure",
+        "Warmer water"
+      ],
+      "answer": 4,
+      "explanation": "Warm water gives gas molecules more energy to escape. This is why fish can run short of oxygen in hot weather.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "Removing salt raises gas solubility slightly.",
+          "weakest": true
+        },
+        {
+          "i": 1,
+          "why": "Gases dissolve better in the cold."
+        },
+        {
+          "i": 2,
+          "why": "A higher partial pressure raises solubility."
+        },
+        {
+          "i": 3,
+          "why": "This pushes more gas into the water."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · The Dissolution Process",
+          "url": "https://openstax.org/books/chemistry-2e/pages/11-1-the-dissolution-process"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-5-x1",
+      "section": "gchem",
+      "category": "GC-5",
+      "topic": "pH",
+      "skill": "skill-2",
+      "difficulty": "easy",
+      "format": "standard",
+      "stem": "What is the pH of a 0.0001 M solution of HCl?",
+      "options": [
+        "0.0001",
+        "1",
+        "3",
+        "4",
+        "10"
+      ],
+      "answer": 3,
+      "explanation": "HCl separates completely, so [H⁺] is 10⁻⁴ M. The negative log of 10⁻⁴ is 4.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This is the concentration, not its negative log.",
+          "weakest": true
+        },
+        {
+          "i": 1,
+          "why": "This is the pH of 0.1 M HCl."
+        },
+        {
+          "i": 2,
+          "why": "This is the pH of 0.001 M HCl."
+        },
+        {
+          "i": 4,
+          "why": "This is the pOH."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · pH and pOH",
+          "url": "https://openstax.org/books/chemistry-2e/pages/14-2-ph-and-poh"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-5-x2",
+      "section": "gchem",
+      "category": "GC-5",
+      "topic": "pH",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "What is the pH of 0.01 M NaOH at 25 °C?",
+      "options": [
+        "2",
+        "7",
+        "10",
+        "12",
+        "14"
+      ],
+      "answer": 3,
+      "explanation": "NaOH is a strong base, so [OH⁻] is 10⁻² M and the pOH is 2. At 25 °C, pH is 14 − 2 = 12.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This is the pOH."
+        },
+        {
+          "i": 1,
+          "why": "This is the pH of pure water."
+        },
+        {
+          "i": 2,
+          "why": "This would need 0.0001 M NaOH."
+        },
+        {
+          "i": 4,
+          "why": "This would need 1 M NaOH.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · pH and pOH",
+          "url": "https://openstax.org/books/chemistry-2e/pages/14-2-ph-and-poh"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-5-x3",
+      "section": "gchem",
+      "category": "GC-5",
+      "topic": "pH",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "How many times more H⁺ does a solution of pH 2 have than one of pH 5?",
+      "options": [
+        "3",
+        "30",
+        "100",
+        "1,000",
+        "10,000"
+      ],
+      "answer": 3,
+      "explanation": "Each unit is a factor of ten, and the gap is three units: 10 × 10 × 10 = 1000. The lower pH has more H⁺.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This is the difference in pH."
+        },
+        {
+          "i": 1,
+          "why": "This multiplies the difference by 10."
+        },
+        {
+          "i": 2,
+          "why": "This is a gap of two pH units."
+        },
+        {
+          "i": 4,
+          "why": "This is a gap of four pH units.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · pH and pOH",
+          "url": "https://openstax.org/books/chemistry-2e/pages/14-2-ph-and-poh"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-5-x6",
+      "section": "gchem",
+      "category": "GC-5",
+      "topic": "Bronsted-Lowry reactions",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "In HCO3⁻ + H2O ⇌ H2CO3 + OH⁻, what role does HCO3⁻ play?",
+      "options": [
+        "Spectator ion",
+        "Catalyst",
+        "Oxidizing agent",
+        "Brønsted-Lowry acid",
+        "Brønsted-Lowry base"
+      ],
+      "answer": 4,
+      "explanation": "Hydrogen carbonate takes a proton from water and becomes H2CO3. In other reactions it can give a proton, so it can act as either an acid or a base.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "It changes into carbonic acid.",
+          "weakest": true
+        },
+        {
+          "i": 1,
+          "why": "It is used up in the forward direction."
+        },
+        {
+          "i": 2,
+          "why": "No electrons are transferred."
+        },
+        {
+          "i": 3,
+          "why": "It would have to give a proton, leaving carbonate."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Brønsted-Lowry Acids and Bases",
+          "url": "https://openstax.org/books/chemistry-2e/pages/14-1-bronsted-lowry-acids-and-bases"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-5-x8",
+      "section": "gchem",
+      "category": "GC-5",
+      "topic": "Calculations",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "A 0.10 M solution of a weak acid has a pH of 3.0. What is the approximate Ka?",
+      "options": [
+        "1 × 10⁻⁷",
+        "1 × 10⁻⁶",
+        "1 × 10⁻⁵",
+        "1 × 10⁻³",
+        "1 × 10⁻²"
+      ],
+      "answer": 2,
+      "explanation": "[H⁺] is 10⁻³ M, and an equal amount of A⁻ forms. Ka is about (10⁻³)² divided by 0.10, which is 10⁻⁵.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This multiplies by 0.10 instead of dividing.",
+          "weakest": true
+        },
+        {
+          "i": 1,
+          "why": "This squares 10⁻³ but does not divide by 0.10."
+        },
+        {
+          "i": 3,
+          "why": "This is [H⁺]."
+        },
+        {
+          "i": 4,
+          "why": "This divides 10⁻³ by 0.10 but does not square 10⁻³."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Buffers",
+          "url": "https://openstax.org/books/chemistry-2e/pages/14-6-buffers"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-6-x1",
+      "section": "gchem",
+      "category": "GC-6",
+      "topic": "Molecular",
+      "skill": "skill-2",
+      "difficulty": "easy",
+      "format": "standard",
+      "stem": "Which expression is K for CaCO3(s) ⇌ CaO(s) + CO2(g)?",
+      "options": [
+        "[CaO][CO2]",
+        "[CO2]",
+        "1/[CO2]",
+        "[CaO][CO2]/[CaCO3]",
+        "[CaCO3]/[CO2]"
+      ],
+      "answer": 1,
+      "explanation": "The concentration of a pure solid does not change, so it is left out of K. Only the gas remains.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "Solids are left out."
+        },
+        {
+          "i": 2,
+          "why": "This is K for the reverse reaction."
+        },
+        {
+          "i": 3,
+          "why": "Solids are left out of the top and bottom."
+        },
+        {
+          "i": 4,
+          "why": "This is upside down and includes a solid.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Shifting Equilibria: Le Châtelier's Principle",
+          "url": "https://openstax.org/books/chemistry-2e/pages/13-3-shifting-equilibria-le-chateliers-principle"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-6-x2",
+      "section": "gchem",
+      "category": "GC-6",
+      "topic": "Molecular",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "The value of K for A ⇌ B is 4. What is K for 2B ⇌ 2A?",
+      "options": [
+        "1/16",
+        "1/8",
+        "1/4",
+        "4",
+        "16"
+      ],
+      "answer": 0,
+      "explanation": "Reversing gives 1/4. Doubling the coefficients squares it, so K is 1/16.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "This doubles the 4 instead of squaring it."
+        },
+        {
+          "i": 2,
+          "why": "This reverses the reaction but does not double it."
+        },
+        {
+          "i": 3,
+          "why": "This makes no change."
+        },
+        {
+          "i": 4,
+          "why": "This doubles the reaction but does not reverse it.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Shifting Equilibria: Le Châtelier's Principle",
+          "url": "https://openstax.org/books/chemistry-2e/pages/13-3-shifting-equilibria-le-chateliers-principle"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-6-x3",
+      "section": "gchem",
+      "category": "GC-6",
+      "topic": "Le Chatelier's principle",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "For an exothermic reaction at equilibrium, which change raises the value of K?",
+      "options": [
+        "More reactant",
+        "A catalyst",
+        "Higher temperature",
+        "Lower temperature",
+        "Higher pressure"
+      ],
+      "answer": 3,
+      "explanation": "Only temperature changes K. Removing heat from an exothermic reaction shifts it toward products, so K becomes larger.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This shifts the position, but K stays the same."
+        },
+        {
+          "i": 1,
+          "why": "This changes the speed only."
+        },
+        {
+          "i": 2,
+          "why": "Heat acts as a product, so this lowers K."
+        },
+        {
+          "i": 4,
+          "why": "This may shift the position, but K stays the same.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Shifting Equilibria: Le Châtelier's Principle",
+          "url": "https://openstax.org/books/chemistry-2e/pages/13-3-shifting-equilibria-le-chateliers-principle"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-6-x6",
+      "section": "gchem",
+      "category": "GC-6",
+      "topic": "Precipitation",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "Equal volumes of 2 × 10⁻⁴ M Ag⁺ and 2 × 10⁻⁴ M Cl⁻ are mixed. The Ksp of AgCl is 1.8 × 10⁻¹⁰. What happens?",
+      "options": [
+        "A precipitate forms because Q > Ksp",
+        "A precipitate forms because Q < Ksp",
+        "No precipitate forms because AgCl is soluble",
+        "The solution is exactly saturated",
+        "No precipitate forms because Q < Ksp"
+      ],
+      "answer": 0,
+      "explanation": "Mixing equal volumes halves each concentration to 1 × 10⁻⁴ M. Q is 10⁻⁴ × 10⁻⁴, or 10⁻⁸, which is greater than Ksp, so AgCl comes out.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "A solid forms when Q is larger."
+        },
+        {
+          "i": 2,
+          "why": "AgCl is one of the insoluble chlorides."
+        },
+        {
+          "i": 3,
+          "why": "This needs Q equal to Ksp.",
+          "weakest": true
+        },
+        {
+          "i": 4,
+          "why": "Q is about 10⁻⁸, which is larger than Ksp."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Precipitation and Dissolution",
+          "url": "https://openstax.org/books/chemistry-2e/pages/15-1-precipitation-and-dissolution"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-6-x8",
+      "section": "gchem",
+      "category": "GC-6",
+      "topic": "Calculations",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "For A(g) ⇌ 2 B(g), a container holds 0.50 M A and 1.0 M B at equilibrium. What is K?",
+      "options": [
+        "0.50",
+        "1.0",
+        "2.0",
+        "4.0",
+        "8.0"
+      ],
+      "answer": 2,
+      "explanation": "K is [B]² divided by [A]: 1.0² ÷ 0.50 = 2.0. The coefficient becomes an exponent and is not used as a multiplier.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This is upside down."
+        },
+        {
+          "i": 1,
+          "why": "This leaves out the division by [A]."
+        },
+        {
+          "i": 3,
+          "why": "This doubles [B] before squaring and then divides by 1."
+        },
+        {
+          "i": 4,
+          "why": "This doubles [B] before squaring.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Equilibrium Constants",
+          "url": "https://openstax.org/books/chemistry-2e/pages/13-2-equilibrium-constants"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-7-x1",
+      "section": "gchem",
+      "category": "GC-7",
+      "topic": "Laws of thermodynamics",
+      "skill": "skill-1",
+      "difficulty": "easy",
+      "format": "standard",
+      "stem": "Which law says that energy cannot be created or destroyed?",
+      "options": [
+        "Second law of thermodynamics",
+        "First law of thermodynamics",
+        "Hess’s law",
+        "Third law of thermodynamics",
+        "Law of definite proportions"
+      ],
+      "answer": 1,
+      "explanation": "The first law is conservation of energy. Energy can move as heat or work or change form, but the total stays the same.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This says total entropy rises."
+        },
+        {
+          "i": 2,
+          "why": "This follows from the first law but concerns adding enthalpies."
+        },
+        {
+          "i": 3,
+          "why": "This sets the entropy of a perfect crystal at 0 K to zero."
+        },
+        {
+          "i": 4,
+          "why": "This concerns the makeup of compounds.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Free Energy",
+          "url": "https://openstax.org/books/chemistry-2e/pages/16-4-free-energy"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-7-x3",
+      "section": "gchem",
+      "category": "GC-7",
+      "topic": "Spontaneity",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "A reaction has ΔH = −50 kJ and ΔS = −100 J/K. At which temperature is it spontaneous?",
+      "options": [
+        "400 K",
+        "500 K",
+        "600 K",
+        "800 K",
+        "1,000 K"
+      ],
+      "answer": 0,
+      "explanation": "The change point is 50,000 ÷ 100 = 500 K. Both signs are negative, so the reaction is spontaneous only below that temperature.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "Here ΔG is zero, so the reaction is at equilibrium."
+        },
+        {
+          "i": 2,
+          "why": "Here TΔS is larger than ΔH, and ΔG is +10 kJ."
+        },
+        {
+          "i": 3,
+          "why": "Here ΔG is +30 kJ."
+        },
+        {
+          "i": 4,
+          "why": "Here ΔG is +50 kJ.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Free Energy",
+          "url": "https://openstax.org/books/chemistry-2e/pages/16-4-free-energy"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-7-x4",
+      "section": "gchem",
+      "category": "GC-7",
+      "topic": "Enthalpies and entropies",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Which substance has the greatest standard entropy at 25 °C?",
+      "options": [
+        "C(s, diamond)",
+        "H2O(l)",
+        "NaCl(s)",
+        "C3H8(g)",
+        "He(g)"
+      ],
+      "answer": 3,
+      "explanation": "Gases have far more entropy than liquids or solids. Among gases, larger molecules with more atoms have more, because they can turn and vibrate.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This is a stiff, orderly solid."
+        },
+        {
+          "i": 1,
+          "why": "Liquids have less entropy than gases."
+        },
+        {
+          "i": 2,
+          "why": "This is an orderly solid."
+        },
+        {
+          "i": 4,
+          "why": "This gas has single atoms, with fewer ways to store energy.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Entropy",
+          "url": "https://openstax.org/books/chemistry-2e/pages/16-2-entropy"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-7-x6",
+      "section": "gchem",
+      "category": "GC-7",
+      "topic": "Heat transfer",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "100 g of water at 80 °C is mixed with 100 g of water at 20 °C. No heat is lost. What is the final temperature?",
+      "options": [
+        "20 °C",
+        "40 °C",
+        "50 °C",
+        "60 °C",
+        "100 °C"
+      ],
+      "answer": 2,
+      "explanation": "The masses and specific heats are equal, so the heat lost by one equals the heat gained by the other at the midpoint, (80 + 20) ÷ 2 = 50 °C.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "The cool water must warm up."
+        },
+        {
+          "i": 1,
+          "why": "This would need more cool water than hot."
+        },
+        {
+          "i": 3,
+          "why": "This is the difference between the two temperatures."
+        },
+        {
+          "i": 4,
+          "why": "The mixture cannot be hotter than the hotter part.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Energy Basics",
+          "url": "https://openstax.org/books/chemistry-2e/pages/5-1-energy-basics"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-8-x1",
+      "section": "gchem",
+      "category": "GC-8",
+      "topic": "Rate laws",
+      "skill": "skill-3",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Doubling [A] has no effect on the rate, and doubling [B] doubles it. What is the rate law?",
+      "options": [
+        "rate = k[B]",
+        "rate = k[A]²[B]",
+        "rate = k[A]",
+        "rate = k[B]²",
+        "rate = k[A][B]"
+      ],
+      "answer": 0,
+      "explanation": "The order in A is zero, so A does not appear. The order in B is one because the rate follows [B] exactly.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "This would make A matter most.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "The rate does not depend on A."
+        },
+        {
+          "i": 3,
+          "why": "This would make the rate four times larger when B doubles."
+        },
+        {
+          "i": 4,
+          "why": "This would make the rate double when A doubles."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Rate Laws",
+          "url": "https://openstax.org/books/chemistry-2e/pages/12-3-rate-laws"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-8-x3",
+      "section": "gchem",
+      "category": "GC-8",
+      "topic": "Rate laws",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "The mechanism is: NO2 + NO2 → NO3 + NO (slow), then NO3 + CO → NO2 + CO2 (fast). What is the rate law?",
+      "options": [
+        "rate = k[NO2][CO]",
+        "rate = k[CO]",
+        "rate = k[NO3][CO]",
+        "rate = k[NO][NO3]",
+        "rate = k[NO2]²"
+      ],
+      "answer": 4,
+      "explanation": "The slow step sets the rate. It is a collision of two NO2 molecules, so the rate depends on the square of [NO2] and not on CO.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This reads the overall equation, not the slow step."
+        },
+        {
+          "i": 1,
+          "why": "CO is not part of the slow step."
+        },
+        {
+          "i": 2,
+          "why": "This is the fast step."
+        },
+        {
+          "i": 3,
+          "why": "These are the products of the slow step.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Rate Laws",
+          "url": "https://openstax.org/books/chemistry-2e/pages/12-3-rate-laws"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-8-x4",
+      "section": "gchem",
+      "category": "GC-8",
+      "topic": "Activation energy",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "In a two-step mechanism, a substance is made in step 1 and used up in step 2. What is it called?",
+      "options": [
+        "Product",
+        "Inhibitor",
+        "Intermediate",
+        "Catalyst",
+        "Transition state"
+      ],
+      "answer": 2,
+      "explanation": "An intermediate appears in the steps but cancels out of the overall equation. It sits in a valley between two peaks on the energy diagram.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "A product remains at the end."
+        },
+        {
+          "i": 1,
+          "why": "An inhibitor slows the reaction.",
+          "weakest": true
+        },
+        {
+          "i": 3,
+          "why": "A catalyst is used first and made again later."
+        },
+        {
+          "i": 4,
+          "why": "This is the highest-energy arrangement, not a substance you can collect."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Catalysis",
+          "url": "https://openstax.org/books/chemistry-2e/pages/12-7-catalysis"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-8-x6",
+      "section": "gchem",
+      "category": "GC-8",
+      "topic": "Half-life",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "A first-order reaction has k = 0.0231 per minute. What is its half-life?",
+      "options": [
+        "0.016 min",
+        "15 min",
+        "30 min",
+        "43 min",
+        "60 min"
+      ],
+      "answer": 2,
+      "explanation": "For a first-order reaction the half-life is 0.693 divided by k. So 0.693 ÷ 0.0231 = 30 minutes, whatever the starting amount.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This multiplies 0.693 by k."
+        },
+        {
+          "i": 1,
+          "why": "This is half of the half-life."
+        },
+        {
+          "i": 3,
+          "why": "This is 1 divided by k."
+        },
+        {
+          "i": 4,
+          "why": "This is two half-lives.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Integrated Rate Laws",
+          "url": "https://openstax.org/books/chemistry-2e/pages/12-4-integrated-rate-laws"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-9-x1",
+      "section": "gchem",
+      "category": "GC-9",
+      "topic": "Determination of oxidation numbers",
+      "skill": "skill-2",
+      "difficulty": "easy",
+      "format": "standard",
+      "stem": "What is the oxidation number of sulfur in H2SO4?",
+      "options": [
+        "−2",
+        "+2",
+        "+4",
+        "+6",
+        "+8"
+      ],
+      "answer": 3,
+      "explanation": "Four oxygens give −8 and two hydrogens give +2. Sulfur must be +6 for the molecule to add up to zero.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This is the value in H2S.",
+          "weakest": true
+        },
+        {
+          "i": 1,
+          "why": "This counts only one of the oxygens fully."
+        },
+        {
+          "i": 2,
+          "why": "This is the value in SO2 and H2SO3."
+        },
+        {
+          "i": 4,
+          "why": "This ignores the two hydrogens."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Classifying Chemical Reactions",
+          "url": "https://openstax.org/books/chemistry-2e/pages/4-2-classifying-chemical-reactions"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-9-x3",
+      "section": "gchem",
+      "category": "GC-9",
+      "topic": "Balancing equations",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "When Cu + NO3⁻ → Cu²⁺ + NO is balanced in acid, what is the ratio of Cu to NO?",
+      "options": [
+        "2 : 3",
+        "3 : 2",
+        "1 : 2",
+        "3 : 1",
+        "1 : 1"
+      ],
+      "answer": 1,
+      "explanation": "Each copper loses 2 electrons and each nitrogen gains 3, from +5 to +2. Six electrons are shared: 3 Cu and 2 NO.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This turns the electron counts around."
+        },
+        {
+          "i": 2,
+          "why": "This gives unequal electrons."
+        },
+        {
+          "i": 3,
+          "why": "This gives 6 electrons lost but only 3 gained.",
+          "weakest": true
+        },
+        {
+          "i": 4,
+          "why": "This balances atoms but not electrons."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Review of Redox Chemistry",
+          "url": "https://openstax.org/books/chemistry-2e/pages/17-1-review-of-redox-chemistry"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-9-x4",
+      "section": "gchem",
+      "category": "GC-9",
+      "topic": "Electrochemical concepts and terminology",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "In a galvanic cell, which way do electrons flow in the wire?",
+      "options": [
+        "From the solution to the anode",
+        "Through the salt bridge to the cathode",
+        "They do not flow, only ions do",
+        "From anode to cathode",
+        "From cathode to anode"
+      ],
+      "answer": 3,
+      "explanation": "Oxidation at the anode releases electrons, and reduction at the cathode uses them. The salt bridge lets ions move to keep the charge balanced.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "Electrons travel in metal, not in solution."
+        },
+        {
+          "i": 1,
+          "why": "Ions move there, not electrons."
+        },
+        {
+          "i": 2,
+          "why": "The current in the wire is made of electrons.",
+          "weakest": true
+        },
+        {
+          "i": 4,
+          "why": "This would need outside power."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Galvanic Cells",
+          "url": "https://openstax.org/books/chemistry-2e/pages/17-2-galvanic-cells"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-9-x6",
+      "section": "gchem",
+      "category": "GC-9",
+      "topic": "Electrochemical calculations",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "A current of 9.65 A runs for 1,000 s through a solution of Cu²⁺. How many moles of copper are deposited? (F = 96,500 C/mol)",
+      "options": [
+        "0.010 mol",
+        "0.025 mol",
+        "0.050 mol",
+        "0.10 mol",
+        "0.20 mol"
+      ],
+      "answer": 2,
+      "explanation": "The charge is 9.65 × 1000 = 9650 C, which is 0.10 mol of electrons. Each copper ion needs 2 electrons, so 0.050 mol forms.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This is off by a factor of five."
+        },
+        {
+          "i": 1,
+          "why": "This divides by 4 electrons."
+        },
+        {
+          "i": 3,
+          "why": "This is the moles of electrons."
+        },
+        {
+          "i": 4,
+          "why": "This multiplies by 2 instead of dividing.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Electrode and Cell Potentials",
+          "url": "https://openstax.org/books/chemistry-2e/pages/17-3-electrode-and-cell-potentials"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-10-x1",
+      "section": "gchem",
+      "category": "GC-10",
+      "topic": "Electron configuration",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "What is the electron configuration of Cu (Z = 29)?",
+      "options": [
+        "[Ar]4s²3d⁹",
+        "[Ar]3d¹¹",
+        "[Ar]4s²4p⁹",
+        "[Ar]4s²3d¹⁰",
+        "[Ar]4s¹3d¹⁰"
+      ],
+      "answer": 4,
+      "explanation": "Copper moves one 4s electron into 3d to fill that subshell. Chromium does something similar to reach a half-filled 3d.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This follows the simple filling order, but copper is an exception."
+        },
+        {
+          "i": 1,
+          "why": "A d subshell holds only 10 electrons."
+        },
+        {
+          "i": 2,
+          "why": "A p subshell holds only 6 electrons.",
+          "weakest": true
+        },
+        {
+          "i": 3,
+          "why": "This has 30 electrons and is zinc."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Electronic Structure of Atoms (Electron Configurations)",
+          "url": "https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-10-x2",
+      "section": "gchem",
+      "category": "GC-10",
+      "topic": "Quantum theory",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "An electron in a 4d orbital has which values of n and l?",
+      "options": [
+        "n = 4, l = 2",
+        "n = 4, l = 3",
+        "n = 3, l = 2",
+        "n = 4, l = 1",
+        "n = 2, l = 4"
+      ],
+      "answer": 0,
+      "explanation": "The number gives n, and the letter gives l: s is 0, p is 1, d is 2 and f is 3.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "This is 4f."
+        },
+        {
+          "i": 2,
+          "why": "This is 3d.",
+          "weakest": true
+        },
+        {
+          "i": 3,
+          "why": "This is 4p."
+        },
+        {
+          "i": 4,
+          "why": "The value of l must be smaller than n."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Development of Quantum Theory",
+          "url": "https://openstax.org/books/chemistry-2e/pages/6-3-development-of-quantum-theory"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-10-x3",
+      "section": "gchem",
+      "category": "GC-10",
+      "topic": "Quantum theory",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Which type of light has the most energy per photon?",
+      "options": [
+        "Microwave",
+        "Infrared",
+        "Radio",
+        "Ultraviolet",
+        "Red"
+      ],
+      "answer": 3,
+      "explanation": "Photon energy rises with frequency and falls as wavelength grows. Ultraviolet has the shortest wavelength of these.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This has less energy than infrared.",
+          "weakest": true
+        },
+        {
+          "i": 1,
+          "why": "This has less energy than visible light."
+        },
+        {
+          "i": 2,
+          "why": "This has the longest waves and the least energy."
+        },
+        {
+          "i": 4,
+          "why": "This has the longest waves of visible light."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Development of Quantum Theory",
+          "url": "https://openstax.org/books/chemistry-2e/pages/6-3-development-of-quantum-theory"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-10-x6",
+      "section": "gchem",
+      "category": "GC-10",
+      "topic": "Atomic theory",
+      "skill": "skill-1",
+      "difficulty": "easy",
+      "format": "standard",
+      "stem": "Which experiment showed that most of an atom is empty space?",
+      "options": [
+        "Photoelectric effect",
+        "Electron diffraction",
+        "Oil drop",
+        "Cathode ray tube",
+        "Gold foil"
+      ],
+      "answer": 4,
+      "explanation": "In Rutherford’s experiment, most alpha particles passed straight through thin gold, and a few bounced back from a tiny, dense nucleus.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This showed that light comes in packets of energy."
+        },
+        {
+          "i": 1,
+          "why": "This showed that electrons act like waves.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "This measured the charge of the electron."
+        },
+        {
+          "i": 3,
+          "why": "This led to the discovery of the electron."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Atomic Structure and Symbolism",
+          "url": "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-10-x8",
+      "section": "gchem",
+      "category": "GC-10",
+      "topic": "Sub-atomic particles",
+      "skill": "skill-2",
+      "difficulty": "easy",
+      "format": "standard",
+      "stem": "How many protons, neutrons and electrons are in ²³Na⁺ (Z = 11)?",
+      "options": [
+        "10, 12 and 11",
+        "11, 12 and 10",
+        "12, 11 and 11",
+        "11, 23 and 10",
+        "11, 12 and 11"
+      ],
+      "answer": 1,
+      "explanation": "There are 11 protons and 23 − 11 = 12 neutrons. The charge of +1 means one electron is missing, leaving 10.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "A lost electron does not change the number of protons.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "This switches protons and neutrons."
+        },
+        {
+          "i": 3,
+          "why": "This uses the mass number as the number of neutrons."
+        },
+        {
+          "i": 4,
+          "why": "This is the neutral atom."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Atomic Structure and Symbolism",
+          "url": "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-11-x1",
+      "section": "gchem",
+      "category": "GC-11",
+      "topic": "Representative elements",
+      "skill": "skill-2",
+      "difficulty": "easy",
+      "format": "standard",
+      "stem": "Which element forms an ion with a charge of −2 most readily?",
+      "options": [
+        "S",
+        "Ar",
+        "Na",
+        "Cl",
+        "Al"
+      ],
+      "answer": 0,
+      "explanation": "Sulfur is in group 16 with six valence electrons, so gaining two completes its octet.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "It rarely forms ions.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "It forms +1."
+        },
+        {
+          "i": 3,
+          "why": "It forms −1."
+        },
+        {
+          "i": 4,
+          "why": "It forms +3."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · The Periodic Table",
+          "url": "https://openstax.org/books/chemistry-2e/pages/2-5-the-periodic-table"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-11-x3",
+      "section": "gchem",
+      "category": "GC-11",
+      "topic": "Periodic trends",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Which list shows increasing first ionization energy?",
+      "options": [
+        "Mg < Na < K < Cl",
+        "K < Mg < Na < Cl",
+        "K < Na < Mg < Cl",
+        "Na < K < Mg < Cl",
+        "Cl < Mg < Na < K"
+      ],
+      "answer": 2,
+      "explanation": "Ionization energy rises from left to right and falls going down a group. Potassium is lowest, and chlorine, near the right side, is highest.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "Potassium has the lowest value here.",
+          "weakest": true
+        },
+        {
+          "i": 1,
+          "why": "Magnesium holds its electrons more tightly than sodium."
+        },
+        {
+          "i": 3,
+          "why": "Potassium is below sodium, so its electron is easier to remove."
+        },
+        {
+          "i": 4,
+          "why": "This is the reverse order."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Periodic Variations in Element Properties",
+          "url": "https://openstax.org/books/chemistry-2e/pages/6-5-periodic-variations-in-element-properties"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-11-x4",
+      "section": "gchem",
+      "category": "GC-11",
+      "topic": "Periodic trends",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Which change gives off energy for most nonmetals?",
+      "options": [
+        "Adding an electron to a −1 ion",
+        "Adding an electron to a neutral atom",
+        "Removing the first electron",
+        "Breaking a bond between two atoms",
+        "Removing the second electron"
+      ],
+      "answer": 1,
+      "explanation": "Most nonmetals pull in one extra electron and release energy, which is called electron affinity. Chlorine releases more than any other element.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "The ion repels it, so this costs energy."
+        },
+        {
+          "i": 2,
+          "why": "This always costs energy."
+        },
+        {
+          "i": 3,
+          "why": "This always costs energy.",
+          "weakest": true
+        },
+        {
+          "i": 4,
+          "why": "This costs even more than the first."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Periodic Variations in Element Properties",
+          "url": "https://openstax.org/books/chemistry-2e/pages/6-5-periodic-variations-in-element-properties"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-12-x1",
+      "section": "gchem",
+      "category": "GC-12",
+      "topic": "Balancing equations",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "What completes the equation ¹⁴N + ⁴He → ¹⁷O + ?",
+      "options": [
+        "⁴He",
+        "¹n (neutron)",
+        "¹H",
+        "²H",
+        "A beta particle"
+      ],
+      "answer": 2,
+      "explanation": "Mass numbers: 14 + 4 = 18, and 18 − 17 = 1. Atomic numbers: 7 + 2 = 9, and 9 − 8 = 1. A mass of 1 and a charge of 1 is a proton.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This gives a mass of 21 on the right."
+        },
+        {
+          "i": 1,
+          "why": "This balances the mass but not the charge: 7 + 2 is 9, not 8."
+        },
+        {
+          "i": 3,
+          "why": "This gives a mass of 19 on the right."
+        },
+        {
+          "i": 4,
+          "why": "This has no mass number, and one unit of mass is missing.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Nuclear Equations",
+          "url": "https://openstax.org/books/chemistry-2e/pages/21-2-nuclear-equations"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-12-x3",
+      "section": "gchem",
+      "category": "GC-12",
+      "topic": "Decay processes",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Fluorine-18, used in PET scans, emits a positron. What nuclide forms?",
+      "options": [
+        "¹⁸Ne",
+        "¹⁹F",
+        "¹⁴N",
+        "¹⁸O",
+        "¹⁷F"
+      ],
+      "answer": 3,
+      "explanation": "In positron emission a proton becomes a neutron. The mass number stays at 18, and the atomic number falls from 9 to 8, which is oxygen.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This would follow beta decay."
+        },
+        {
+          "i": 1,
+          "why": "This would need a gain of a neutron.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "This would follow alpha decay."
+        },
+        {
+          "i": 4,
+          "why": "This would need the loss of a neutron."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Nuclear Equations",
+          "url": "https://openstax.org/books/chemistry-2e/pages/21-2-nuclear-equations"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-12-x4",
+      "section": "gchem",
+      "category": "GC-12",
+      "topic": "Terminology",
+      "skill": "skill-1",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "What is the term for the smallest amount of fissionable material that keeps a chain reaction going?",
+      "options": [
+        "Molar mass",
+        "Atomic mass",
+        "Half-life",
+        "Mass defect",
+        "Critical mass"
+      ],
+      "answer": 4,
+      "explanation": "With less than the critical mass, too many neutrons escape from the surface before they split another nucleus, and the chain reaction stops.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This is the mass of one mole."
+        },
+        {
+          "i": 1,
+          "why": "This is an average of the isotopes.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "This is a time."
+        },
+        {
+          "i": 3,
+          "why": "This is the difference between a nucleus and its separate parts."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Radioactive Decay",
+          "url": "https://openstax.org/books/chemistry-2e/pages/21-3-radioactive-decay"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-13-x1",
+      "section": "gchem",
+      "category": "GC-13",
+      "topic": "Basic techniques",
+      "skill": "skill-1",
+      "difficulty": "easy",
+      "format": "standard",
+      "stem": "Which method separates sand from salt water?",
+      "options": [
+        "Filtration",
+        "Chromatography",
+        "Distillation",
+        "Crystallization",
+        "Titration"
+      ],
+      "answer": 0,
+      "explanation": "Sand does not dissolve, so filter paper holds it back while the salt water passes through. Boiling away the water would then recover the salt.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "This separates dissolved substances."
+        },
+        {
+          "i": 2,
+          "why": "This would separate water from salt and leave the sand with the salt."
+        },
+        {
+          "i": 3,
+          "why": "This recovers a dissolved solid.",
+          "weakest": true
+        },
+        {
+          "i": 4,
+          "why": "This measures concentration."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Molarity",
+          "url": "https://openstax.org/books/chemistry-2e/pages/3-3-molarity"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-13-x3",
+      "section": "gchem",
+      "category": "GC-13",
+      "topic": "Error analysis",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "A balance reads 0.20 g too high every time. Which action corrects the error?",
+      "options": [
+        "Averaging more trials",
+        "Having a different person read it",
+        "Reporting more digits",
+        "Using a larger sample only",
+        "Calibrating or zeroing the balance"
+      ],
+      "answer": 4,
+      "explanation": "The error is the same in size and direction each time, so it is systematic. It must be removed at its source or subtracted.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "Averaging keeps the same 0.20 g error."
+        },
+        {
+          "i": 1,
+          "why": "The balance would still be wrong.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "This does not change the error."
+        },
+        {
+          "i": 3,
+          "why": "The error is smaller in proportion but still there."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Measurement Uncertainty, Accuracy, and Precision",
+          "url": "https://openstax.org/books/chemistry-2e/pages/1-5-measurement-uncertainty-accuracy-and-precision"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-13-x4",
+      "section": "gchem",
+      "category": "GC-13",
+      "topic": "Error analysis",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "How should 12.11 g + 0.3 g be reported?",
+      "options": [
+        "12.41 g",
+        "12.410 g",
+        "12.4 g",
+        "12 g",
+        "10 g"
+      ],
+      "answer": 2,
+      "explanation": "When adding, keep the fewest decimal places. The 0.3 is known to one decimal place, so 12.41 is rounded to 12.4.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This keeps more decimal places than 0.3 supports."
+        },
+        {
+          "i": 1,
+          "why": "This adds a digit that was never measured."
+        },
+        {
+          "i": 3,
+          "why": "This rounds too far."
+        },
+        {
+          "i": 4,
+          "why": "This uses one significant figure, a rule for multiplying.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Measurement Uncertainty, Accuracy, and Precision",
+          "url": "https://openstax.org/books/chemistry-2e/pages/1-5-measurement-uncertainty-accuracy-and-precision"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-13-x6",
+      "section": "gchem",
+      "category": "GC-13",
+      "topic": "Data analysis",
+      "skill": "skill-3",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "A plot of ln[A] against time is a straight line with a slope of −0.050 per minute. What does this show?",
+      "options": [
+        "No reaction takes place",
+        "First order, k = 0.050 per minute",
+        "First order, half-life 0.050 minutes",
+        "Second order, k = 0.050",
+        "Zero order, k = 0.050 M per minute"
+      ],
+      "answer": 1,
+      "explanation": "A straight line for ln[A] means first order, and the slope is −k. The half-life would be 0.693 ÷ 0.050, about 14 minutes.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "[A] falls with time.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "The slope gives k and not the half-life."
+        },
+        {
+          "i": 3,
+          "why": "This would need a straight line for 1/[A]."
+        },
+        {
+          "i": 4,
+          "why": "This would need a straight line for [A] itself."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Integrated Rate Laws",
+          "url": "https://openstax.org/books/chemistry-2e/pages/12-4-integrated-rate-laws"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    }
+  ]
 }

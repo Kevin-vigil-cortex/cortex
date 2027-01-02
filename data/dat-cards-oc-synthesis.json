@@ -5,7 +5,7 @@
   "authoredOn": "2026-09-16",
   "author": "coding agent (Claude), original text",
   "reviewStatus": "Local authored-content check only; independent subject review pending.",
-  "sourceCheckedOn": "2026-09-16",
+  "sourceCheckedOn": "2027-01-02",
   "contentNote": "Original Cortex flashcard text. The ADA DAT outline is the alignment target only; no ADA, prep-company or forum material is reproduced.",
   "sources": [
     {
@@ -13,5 +13,310 @@
       "url": "https://openstax.org/books/organic-chemistry"
     }
   ],
-  "cards": []
+  "cards": [
+    {
+      "id": "ocy-alkene-alkyne-reactions-1",
+      "front": "Markovnikov’s rule",
+      "back": "H adds to the carbon with more hydrogens, so the other group lands on the more substituted carbon.",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "One-step: reactions of alkenes/alkynes"
+    },
+    {
+      "id": "ocy-alkene-alkyne-reactions-2",
+      "front": "Two anti-Markovnikov reactions",
+      "back": "BH3 then H2O2/NaOH (alcohol). HBr with peroxides (bromide).",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "One-step: reactions of alkenes/alkynes"
+    },
+    {
+      "id": "ocy-alkene-alkyne-reactions-3",
+      "front": "Same-face and opposite-face additions",
+      "back": "Same: H2/Pd, OsO4, BH3. Opposite: Br2, Cl2, Br2 with water.",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "One-step: reactions of alkenes/alkynes"
+    },
+    {
+      "id": "ocy-alkene-alkyne-reactions-4",
+      "front": "Ozone, then Zn or dimethyl sulfide",
+      "back": "Cuts C=C and puts C=O on each half.",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "One-step: reactions of alkenes/alkynes"
+    },
+    {
+      "id": "ocy-alkene-alkyne-reactions-5",
+      "front": "Alkyne to cis or trans alkene",
+      "back": "Cis: H2 with Lindlar. Trans: Na in liquid NH3.",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "One-step: reactions of alkenes/alkynes"
+    },
+    {
+      "id": "ocy-alkene-alkyne-reactions-6",
+      "front": "Adding water to a terminal alkyne",
+      "back": "Hg2+ and acid: methyl ketone. BH3 (bulky), then H2O2: aldehyde.",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "One-step: reactions of alkenes/alkynes"
+    },
+    {
+      "id": "ocy-alkene-alkyne-reactions-7",
+      "front": "Br2 or Cl2 with light: which is selective?",
+      "back": "Bromine. It prefers tertiary, then secondary, then primary carbons.",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "One-step: radical reactions"
+    },
+    {
+      "id": "ocy-alkene-alkyne-reactions-8",
+      "front": "NBS with light",
+      "back": "Puts Br on the carbon next to a C=C or a benzene ring.",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "One-step: radical reactions"
+    },
+    {
+      "id": "ocy-alkene-alkyne-reactions-9",
+      "front": "Diels-Alder partners and product",
+      "back": "Diene (s-cis) plus dienophile gives a six-membered ring. Cis groups stay cis.",
+      "section": "ochem",
+      "category": "OC-1",
+      "topic": "Curved arrows: other (e.g., Diels-Alder)"
+    },
+    {
+      "id": "ocy-alkene-alkyne-reactions-10",
+      "front": "Three stages of a free radical chain",
+      "back": "Initiation makes radicals, propagation passes them on, termination joins them.",
+      "section": "ochem",
+      "category": "OC-1",
+      "topic": "Curved arrows: free radical"
+    },
+    {
+      "id": "ocy-alcohols-ethers-aromatics-1",
+      "front": "PCC or chromic acid on a primary alcohol",
+      "back": "PCC: aldehyde. Chromic acid: carboxylic acid.",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "One-step: reactions of alcohols"
+    },
+    {
+      "id": "ocy-alcohols-ethers-aromatics-2",
+      "front": "Alcohol to chloride, bromide or tosylate",
+      "back": "SOCl2, PBr3, TsCl. The tosylate step keeps the stereocenter.",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "One-step: reactions of alcohols"
+    },
+    {
+      "id": "ocy-alcohols-ethers-aromatics-3",
+      "front": "Alcohol with concentrated H2SO4 and heat",
+      "back": "Loses water to give the more substituted alkene.",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "One-step: reactions of alcohols"
+    },
+    {
+      "id": "ocy-alcohols-ethers-aromatics-4",
+      "front": "Opening an epoxide: base or acid",
+      "back": "Strong nucleophile: less substituted carbon. Acid: more substituted carbon. Both from the back.",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "One-step: reactions of ethers (including epoxides)"
+    },
+    {
+      "id": "ocy-alcohols-ethers-aromatics-5",
+      "front": "Williamson ether synthesis",
+      "back": "Alkoxide plus a methyl or primary halide, by SN2.",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "One-step: reactions of ethers (including epoxides)"
+    },
+    {
+      "id": "ocy-alcohols-ethers-aromatics-6",
+      "front": "Ortho, para directors that speed the reaction",
+      "back": "OH, OR, NH2 and alkyl groups.",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "One-step: reactions of aromatics"
+    },
+    {
+      "id": "ocy-alcohols-ethers-aromatics-7",
+      "front": "Meta directors",
+      "back": "NO2, C=O groups, CN and SO3H. They slow the reaction.",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "One-step: reactions of aromatics"
+    },
+    {
+      "id": "ocy-alcohols-ethers-aromatics-8",
+      "front": "Halogens on a benzene ring",
+      "back": "Slow the reaction but direct ortho and para.",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "One-step: reactions of aromatics"
+    },
+    {
+      "id": "ocy-alcohols-ethers-aromatics-9",
+      "front": "KMnO4 on an alkylbenzene",
+      "back": "Turns the side chain into COOH if the carbon next to the ring has a hydrogen.",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "One-step: reactions of aromatics"
+    },
+    {
+      "id": "ocy-alcohols-ethers-aromatics-10",
+      "front": "When does Friedel-Crafts fail?",
+      "back": "On rings with strong electron-pulling groups such as NO2, and on rings with NH2, which binds the AlCl3.",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "One-step: reactions of aromatics"
+    },
+    {
+      "id": "ocy-carbonyl-reactions-1",
+      "front": "Grignard with formaldehyde, other aldehydes and ketones",
+      "back": "Primary, secondary and tertiary alcohols.",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "One-step: reactions of ketones and aldehydes"
+    },
+    {
+      "id": "ocy-carbonyl-reactions-2",
+      "front": "NaBH4 and LiAlH4",
+      "back": "NaBH4: aldehydes and ketones. LiAlH4: those plus acids, esters and amides.",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "One-step: reactions of ketones and aldehydes"
+    },
+    {
+      "id": "ocy-carbonyl-reactions-3",
+      "front": "Amines with aldehydes and ketones",
+      "back": "Primary amine: imine. Secondary amine: enamine.",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "One-step: reactions of ketones and aldehydes"
+    },
+    {
+      "id": "ocy-carbonyl-reactions-4",
+      "front": "Acetal: how made, and why",
+      "back": "Two alcohols plus acid. Protects C=O from bases and nucleophiles.",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "One-step: reactions of ketones and aldehydes"
+    },
+    {
+      "id": "ocy-carbonyl-reactions-5",
+      "front": "Wittig reaction",
+      "back": "Turns C=O into C=C.",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "One-step: reactions of ketones and aldehydes"
+    },
+    {
+      "id": "ocy-carbonyl-reactions-6",
+      "front": "Reactivity of acid derivatives",
+      "back": "Acid chloride > anhydride > ester > amide.",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "One-step: reactions of carboxylic acids/derivatives"
+    },
+    {
+      "id": "ocy-carbonyl-reactions-7",
+      "front": "Fischer esterification and saponification",
+      "back": "Acid plus alcohol with H+: reversible. Ester plus NaOH: gives the carboxylate, not reversible.",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "One-step: reactions of carboxylic acids/derivatives"
+    },
+    {
+      "id": "ocy-carbonyl-reactions-8",
+      "front": "Ester plus two Grignard equivalents",
+      "back": "Tertiary alcohol (after acid).",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "One-step: reactions of carboxylic acids/derivatives"
+    },
+    {
+      "id": "ocy-carbonyl-reactions-9",
+      "front": "Aldol and Claisen products",
+      "back": "Aldol: beta-hydroxy carbonyl, then enone with heat. Claisen: beta-keto ester.",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "One-step: reactions of alpha-carbonyl compounds"
+    },
+    {
+      "id": "ocy-carbonyl-reactions-10",
+      "front": "Why are alpha hydrogens acidic?",
+      "back": "The enolate shares its negative charge with oxygen. pKa is about 20.",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "One-step: reactions of alpha-carbonyl compounds"
+    },
+    {
+      "id": "ocy-planning-synthesis-1",
+      "front": "Reactions that make C–C bonds",
+      "back": "Grignard, cyanide, alkyne anion, enolate alkylation, aldol, Claisen, Wittig, Diels-Alder, Friedel-Crafts.",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "Multi-step"
+    },
+    {
+      "id": "ocy-planning-synthesis-2",
+      "front": "First step in any synthesis question",
+      "back": "Count carbons in the start and the product.",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "Multi-step"
+    },
+    {
+      "id": "ocy-planning-synthesis-3",
+      "front": "Halide to an acid with one more carbon: two ways",
+      "back": "NaCN, then hydrolysis. Or Mg, then CO2 and acid.",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "Two-step"
+    },
+    {
+      "id": "ocy-planning-synthesis-4",
+      "front": "Adding a straight alkyl chain to benzene",
+      "back": "Friedel-Crafts acylation, then reduction (Zn(Hg) and HCl).",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "Two-step"
+    },
+    {
+      "id": "ocy-planning-synthesis-5",
+      "front": "Ketone and ester together: reduce only the ketone",
+      "back": "NaBH4.",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "Reactivity across multiple functional groups"
+    },
+    {
+      "id": "ocy-planning-synthesis-6",
+      "front": "Keeping a ketone safe while changing an ester",
+      "back": "Make an acetal, do the reaction, then add aqueous acid.",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "Reactivity across multiple functional groups"
+    },
+    {
+      "id": "ocy-planning-synthesis-7",
+      "front": "Groups that destroy a Grignard reagent",
+      "back": "O–H, N–H, COOH and S–H.",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "Reactivity across multiple functional groups"
+    },
+    {
+      "id": "ocy-planning-synthesis-8",
+      "front": "Moving OH or Br over by one carbon",
+      "back": "Eliminate to the alkene, then add with the opposite rule.",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "Two-step"
+    }
+  ]
 }

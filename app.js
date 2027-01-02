@@ -105,7 +105,7 @@ const SECTION_INFO = {
   },
 };
 // Public version; independent subject acceptance remains separate.
-const APP_VERSION = '2.49.0';
+const APP_VERSION = '2.50.0';
 function cortexFreeNote(sectionPill, sectionName) {
   return `<p class="free-note"><span class="free-pill">MCAT always free</span><span class="free-pill free-pill--soft">${sectionPill} &middot; free</span><span class="free-note-txt">${sectionName} is free to use — no account, no paywall, no catch.</span></p>`;
 }
@@ -237,7 +237,7 @@ const SECTION_SCRIPTS = {
   // register their pausers at load time. Each milestone appends its own lines here.
   dat: [
     'study-storage.js?v=9',
-    'dat.js?v=17',
+    'dat.js?v=18',
     'dat-drill-engine.js?v=2',
     'dat-practice.js?v=7',
     'dat-pat-engine.js?v=6',

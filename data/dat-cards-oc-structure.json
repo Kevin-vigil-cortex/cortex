@@ -5,7 +5,7 @@
   "authoredOn": "2026-09-16",
   "author": "coding agent (Claude), original text",
   "reviewStatus": "Local authored-content check only; independent subject review pending.",
-  "sourceCheckedOn": "2026-09-16",
+  "sourceCheckedOn": "2027-01-02",
   "contentNote": "Original Cortex flashcard text. The ADA DAT outline is the alignment target only; no ADA, prep-company or forum material is reproduced.",
   "sources": [
     {
@@ -13,5 +13,262 @@
       "url": "https://openstax.org/books/organic-chemistry"
     }
   ],
-  "cards": []
+  "cards": [
+    {
+      "id": "ocs-bonding-and-resonance-1",
+      "front": "Hybridization from attached atoms plus lone pairs",
+      "back": "4 groups: sp³, 109.5°. 3: sp², 120°. 2: sp, 180°.",
+      "section": "ochem",
+      "category": "OC-5",
+      "topic": "Structure & bonding: hybridization"
+    },
+    {
+      "id": "ocs-bonding-and-resonance-2",
+      "front": "Why is the nitrogen of an amide flat?",
+      "back": "Its lone pair spreads into the C=O, so the nitrogen is sp², not sp³.",
+      "section": "ochem",
+      "category": "OC-5",
+      "topic": "Structure & bonding: hybridization"
+    },
+    {
+      "id": "ocs-bonding-and-resonance-3",
+      "front": "Ranking resonance structures",
+      "back": "Full octets, then fewest charges, then negative charge on the more electronegative atom.",
+      "section": "ochem",
+      "category": "OC-5",
+      "topic": "Structure & bonding: resonance"
+    },
+    {
+      "id": "ocs-bonding-and-resonance-4",
+      "front": "What may never move between resonance structures?",
+      "back": "Atoms. Only pi electrons and lone pairs move.",
+      "section": "ochem",
+      "category": "OC-5",
+      "topic": "Structure & bonding: resonance"
+    },
+    {
+      "id": "ocs-bonding-and-resonance-5",
+      "front": "Carbocation stability",
+      "back": "Tertiary > secondary > primary > methyl. Resonance (allylic, benzylic) also stabilizes.",
+      "section": "ochem",
+      "category": "OC-5",
+      "topic": "Structure & bonding: relative stability/reactivity"
+    },
+    {
+      "id": "ocs-bonding-and-resonance-6",
+      "front": "Carbon-carbon bonds from shortest to longest",
+      "back": "Triple, double, single.",
+      "section": "ochem",
+      "category": "OC-5",
+      "topic": "Structure & bonding: bond angles/lengths"
+    },
+    {
+      "id": "ocs-bonding-and-resonance-7",
+      "front": "Sigma and pi overlap",
+      "back": "Sigma: end to end, turns freely. Pi: side by side, locks the bond.",
+      "section": "ochem",
+      "category": "OC-5",
+      "topic": "Structure & bonding: atomic/molecular orbitals"
+    },
+    {
+      "id": "ocs-bonding-and-resonance-8",
+      "front": "Bonding and antibonding orbitals",
+      "back": "Bonding is lower in energy. Electrons in antibonding orbitals weaken the bond.",
+      "section": "ochem",
+      "category": "OC-5",
+      "topic": "Structure & bonding: atomic/molecular orbitals"
+    },
+    {
+      "id": "ocs-naming-and-groups-1",
+      "front": "Ester, amide, acid chloride and anhydride",
+      "back": "C=O plus OR, N, Cl, or a second C=O through oxygen.",
+      "section": "ochem",
+      "category": "OC-5",
+      "topic": "Nomenclature: functional groups"
+    },
+    {
+      "id": "ocs-naming-and-groups-2",
+      "front": "Aldehyde or ketone?",
+      "back": "Aldehyde: C=O at the end, with an H on it. Ketone: C=O between two carbons.",
+      "section": "ochem",
+      "category": "OC-5",
+      "topic": "Nomenclature: functional groups"
+    },
+    {
+      "id": "ocs-naming-and-groups-3",
+      "front": "Order of priority for endings",
+      "back": "Acid, ester, amide, nitrile, aldehyde, ketone, alcohol, amine, then alkene and alkyne.",
+      "section": "ochem",
+      "category": "OC-5",
+      "topic": "Nomenclature: IUPAC rules"
+    },
+    {
+      "id": "ocs-naming-and-groups-4",
+      "front": "Steps for naming",
+      "back": "Top group, longest chain with it, lowest number for it, substituents in alphabetical order, then stereo labels.",
+      "section": "ochem",
+      "category": "OC-5",
+      "topic": "Nomenclature: IUPAC rules"
+    },
+    {
+      "id": "ocs-naming-and-groups-5",
+      "front": "Groups that are only ever prefixes",
+      "back": "Halogens, ethers (alkoxy) and nitro.",
+      "section": "ochem",
+      "category": "OC-5",
+      "topic": "Nomenclature: IUPAC rules"
+    },
+    {
+      "id": "ocs-naming-and-groups-6",
+      "front": "Ortho, meta and para",
+      "back": "1,2, 1,3 and 1,4 on a benzene ring.",
+      "section": "ochem",
+      "category": "OC-5",
+      "topic": "Nomenclature: functional groups"
+    },
+    {
+      "id": "ocs-naming-and-groups-7",
+      "front": "Which prefixes are ignored when alphabetizing?",
+      "back": "Di-, tri-, sec- and tert-. Iso- and cyclo- count.",
+      "section": "ochem",
+      "category": "OC-5",
+      "topic": "Nomenclature: IUPAC rules"
+    },
+    {
+      "id": "ocs-naming-and-groups-8",
+      "front": "Isobutyl, sec-butyl and tert-butyl",
+      "back": "Isobutyl: CH2CH(CH3)2. sec-Butyl: attached at the second carbon of butane. tert-Butyl: C(CH3)3.",
+      "section": "ochem",
+      "category": "OC-5",
+      "topic": "Nomenclature: functional groups"
+    },
+    {
+      "id": "ocs-stereochemistry-1",
+      "front": "Assigning R and S",
+      "back": "Rank groups by atomic number, point the lowest away, trace 1-2-3. Clockwise R, counterclockwise S.",
+      "section": "ochem",
+      "category": "OC-5",
+      "topic": "Stereochemistry: chirality"
+    },
+    {
+      "id": "ocs-stereochemistry-2",
+      "front": "Lowest-priority group points toward you",
+      "back": "Trace anyway, then reverse the answer.",
+      "section": "ochem",
+      "category": "OC-5",
+      "topic": "Stereochemistry: chirality"
+    },
+    {
+      "id": "ocs-stereochemistry-3",
+      "front": "Enantiomers and diastereomers by centers",
+      "back": "Enantiomers: every center reversed. Diastereomers: some reversed, some the same.",
+      "section": "ochem",
+      "category": "OC-5",
+      "topic": "Stereochemistry: isomer relationships"
+    },
+    {
+      "id": "ocs-stereochemistry-4",
+      "front": "Largest number of stereoisomers",
+      "back": "2ⁿ for n stereocenters. Meso forms lower it.",
+      "section": "ochem",
+      "category": "OC-5",
+      "topic": "Stereochemistry: isomer relationships"
+    },
+    {
+      "id": "ocs-stereochemistry-5",
+      "front": "Meso compound",
+      "back": "Has stereocenters and an internal mirror plane. Not chiral, and no optical rotation.",
+      "section": "ochem",
+      "category": "OC-5",
+      "topic": "Stereochemistry: chirality"
+    },
+    {
+      "id": "ocs-stereochemistry-6",
+      "front": "Racemic mixture",
+      "back": "Equal amounts of two enantiomers. Net rotation is zero.",
+      "section": "ochem",
+      "category": "OC-5",
+      "topic": "Stereochemistry: chirality"
+    },
+    {
+      "id": "ocs-stereochemistry-7",
+      "front": "E and Z",
+      "back": "Z: higher-priority groups on the same side. E: on opposite sides.",
+      "section": "ochem",
+      "category": "OC-5",
+      "topic": "Stereochemistry: isomer relationships"
+    },
+    {
+      "id": "ocs-stereochemistry-8",
+      "front": "Which isomers can be separated by ordinary methods?",
+      "back": "Diastereomers, because their physical properties differ. Enantiomers need a chiral partner.",
+      "section": "ochem",
+      "category": "OC-5",
+      "topic": "Stereochemistry: isomer relationships"
+    },
+    {
+      "id": "ocs-shapes-and-aromaticity-1",
+      "front": "Butane shapes from most to least stable",
+      "back": "Anti, gauche, eclipsed, fully eclipsed.",
+      "section": "ochem",
+      "category": "OC-5",
+      "topic": "Stereochemistry: conformations"
+    },
+    {
+      "id": "ocs-shapes-and-aromaticity-2",
+      "front": "What changes in a ring flip, and what does not?",
+      "back": "Axial and equatorial swap. Up and down do not.",
+      "section": "ochem",
+      "category": "OC-5",
+      "topic": "Stereochemistry: conformations"
+    },
+    {
+      "id": "ocs-shapes-and-aromaticity-3",
+      "front": "Where do large groups sit on a chair?",
+      "back": "Equatorial, to avoid the axial hydrogens on the same side.",
+      "section": "ochem",
+      "category": "OC-5",
+      "topic": "Stereochemistry: conformations"
+    },
+    {
+      "id": "ocs-shapes-and-aromaticity-4",
+      "front": "Which disubstituted rings can be all equatorial?",
+      "back": "trans-1,2, cis-1,3 and trans-1,4.",
+      "section": "ochem",
+      "category": "OC-5",
+      "topic": "Stereochemistry: conformations"
+    },
+    {
+      "id": "ocs-shapes-and-aromaticity-5",
+      "front": "Four rules for aromaticity",
+      "back": "Ring, flat, p orbital on every ring atom, 4n + 2 pi electrons.",
+      "section": "ochem",
+      "category": "OC-5",
+      "topic": "Structure & bonding: aromaticity"
+    },
+    {
+      "id": "ocs-shapes-and-aromaticity-6",
+      "front": "Antiaromatic",
+      "back": "Ring, flat and conjugated, but with 4n pi electrons. Very unstable.",
+      "section": "ochem",
+      "category": "OC-5",
+      "topic": "Structure & bonding: aromaticity"
+    },
+    {
+      "id": "ocs-shapes-and-aromaticity-7",
+      "front": "Lone pair in pyridine and in pyrrole",
+      "back": "Pyridine: outside the pi system, basic. Pyrrole: part of the 6, barely basic.",
+      "section": "ochem",
+      "category": "OC-5",
+      "topic": "Structure & bonding: aromaticity"
+    },
+    {
+      "id": "ocs-shapes-and-aromaticity-8",
+      "front": "Ring strain",
+      "back": "Cyclopropane most, then cyclobutane. Chair cyclohexane almost none.",
+      "section": "ochem",
+      "category": "OC-5",
+      "topic": "Structure & bonding: relative stability/reactivity"
+    }
+  ]
 }

@@ -5,7 +5,7 @@
   "authoredOn": "2026-09-16",
   "author": "coding agent (Claude), original text",
   "reviewStatus": "Local authored-content check only; independent subject review pending.",
-  "sourceCheckedOn": "2026-09-16",
+  "sourceCheckedOn": "2027-01-02",
   "contentNote": "Original Cortex flashcard text. The ADA DAT outline is the alignment target only; no ADA, prep-company or forum material is reproduced.",
   "sources": [
     {
@@ -13,5 +13,86 @@
       "url": "https://openstax.org/books/college-algebra-2e"
     }
   ],
-  "cards": []
+  "cards": [
+    {
+      "id": "qra-word-problems-1",
+      "front": "Two workers together",
+      "back": "Add the rates: 1/a + 1/b = 1/t. The answer is less than the faster time.",
+      "section": "qr",
+      "category": "QR-5",
+      "topic": "Rates and work"
+    },
+    {
+      "id": "qra-word-problems-2",
+      "front": "Changing the number of equal workers",
+      "back": "Worker-hours stay the same: workers × time.",
+      "section": "qr",
+      "category": "QR-5",
+      "topic": "Rates and work"
+    },
+    {
+      "id": "qra-word-problems-3",
+      "front": "Key fact in a mixture problem",
+      "back": "Volume × concentration gives the pure substance, and that total does not change on mixing.",
+      "section": "qr",
+      "category": "QR-5",
+      "topic": "Mixtures and concentration"
+    },
+    {
+      "id": "qra-word-problems-4",
+      "front": "Price before a discount",
+      "back": "Divide: sale price ÷ (1 − discount).",
+      "section": "qr",
+      "category": "QR-5",
+      "topic": "Percent, interest and discount"
+    },
+    {
+      "id": "qra-word-problems-5",
+      "front": "Two percent changes in a row",
+      "back": "Multiply the multipliers. 20% off then 10% off is 0.72, a 28% discount.",
+      "section": "qr",
+      "category": "QR-5",
+      "topic": "Percent, interest and discount"
+    },
+    {
+      "id": "qra-travel-and-geometry-1",
+      "front": "Toward each other, or chasing",
+      "back": "Toward: add speeds. Chasing: subtract speeds.",
+      "section": "qr",
+      "category": "QR-5",
+      "topic": "Distance and travel"
+    },
+    {
+      "id": "qra-travel-and-geometry-2",
+      "front": "Average speed",
+      "back": "Total distance ÷ total time, never the plain average of two speeds.",
+      "section": "qr",
+      "category": "QR-5",
+      "topic": "Distance and travel"
+    },
+    {
+      "id": "qra-travel-and-geometry-3",
+      "front": "Right triangle sets to know",
+      "back": "3-4-5, 5-12-13, 8-15-17 and their multiples.",
+      "section": "qr",
+      "category": "QR-5",
+      "topic": "Formula-level geometry in context (area, volume, Pythagorean)"
+    },
+    {
+      "id": "qra-travel-and-geometry-4",
+      "front": "Volume of a cylinder, a cone and a sphere",
+      "back": "πr²h, (1/3)πr²h and (4/3)πr³.",
+      "section": "qr",
+      "category": "QR-5",
+      "topic": "Formula-level geometry in context (area, volume, Pythagorean)"
+    },
+    {
+      "id": "qra-travel-and-geometry-5",
+      "front": "Every length is multiplied by k",
+      "back": "Area is multiplied by k², volume by k³.",
+      "section": "qr",
+      "category": "QR-5",
+      "topic": "Proportional scaling"
+    }
+  ]
 }
