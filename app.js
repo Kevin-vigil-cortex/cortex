@@ -215,14 +215,14 @@ const SECTION_SCRIPTS = {
     'study-storage.js?v=9',
     'clinical-longitudinal-engine.js?v=3',
     'clinical-longitudinal.js?v=4',
-    'clinical-shift.js?v=59',
+    'clinical-shift.js?v=60',
   ],
   mcat: [
     'study-storage.js?v=9',
     'mcat-item-quality-core.js?v=2',
     'mcat-item-quality.js?v=2',
     'mcat-rehearsal-engine.js?v=3',
-    'mcat-rehearsal.js?v=11',
+    'mcat-rehearsal.js?v=12',
     'mcat-repair-engine.js?v=4',
     'mcat-repair.js?v=11',
     'mcat-workflows.js?v=19',
@@ -231,13 +231,13 @@ const SECTION_SCRIPTS = {
     'mcat-coverage.js?v=4',
     'mcat-v2-engine.js?v=11',
     'mcat-v2.js?v=21',
-    'mcat.js?v=94',
+    'mcat.js?v=95',
   ],
   // dat.js loads second on purpose: it declares window.DAT so later DAT modules can
   // register their pausers at load time. Each milestone appends its own lines here.
   dat: [
     'study-storage.js?v=9',
-    'dat.js?v=16',
+    'dat.js?v=17',
     'dat-drill-engine.js?v=2',
     'dat-practice.js?v=7',
     'dat-pat-engine.js?v=6',

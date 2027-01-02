@@ -14,7 +14,7 @@
     {
       "id": "rehearsal-chemphys-a",
       "title": "Chemistry and physics A",
-      "revision": 3,
+      "revision": 4,
       "section": "chemPhys",
       "minutes": 95,
       "status": "draft",
@@ -142,7 +142,7 @@
         "cp-physics-8",
         "cp-chem-9"
       ],
-      "contentSha256": "88b9905a44dd231d41d32eb188c8bedca7e63382b6650b318a05ba89a9ef6ec1"
+      "contentSha256": "e7a8daf5ca745d8d0be072fcca959eaba67b13f23cd658c1c429e89848258c02"
     },
     {
       "id": "rehearsal-cars-a",
@@ -588,7 +588,7 @@
     {
       "id": "rehearsal-biobiochem-a",
       "title": "Biology and biochemistry A",
-      "revision": 3,
+      "revision": 4,
       "section": "bioBiochem",
       "minutes": 95,
       "status": "draft",
@@ -716,7 +716,7 @@
         "bb-biochem-r2-17",
         "bb-bio-11"
       ],
-      "contentSha256": "bc6b0b4fbc2d770d1ba872ea5e966055087cbcbbd5d08aa0ffd76032138db1e5"
+      "contentSha256": "5fbbb0f05bec598d10dcb70fad5612d7b5c024e561ab82d363751b847397b314"
     },
     {
       "id": "rehearsal-psychsoc-a",

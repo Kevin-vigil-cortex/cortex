@@ -161,7 +161,7 @@
   }
   async function load() {
     if (catalog) return catalog;
-    const response = await fetch('data/mcat-rehearsals.json?v=6');
+    const response = await fetch('data/mcat-rehearsals.json?v=7');
     if (!response.ok) throw Error('The rehearsal inventory could not load.');
     const data = await response.json();
     if (

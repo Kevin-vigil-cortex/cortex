@@ -1866,7 +1866,7 @@
         "Sodium"
       ],
       "answer": 4,
-      "explanation": "Radius grows down a group as a new shell is added and shrinks across a period as the growing nuclear charge pulls the same shell inward, so the largest atom is the one furthest left in the lowest period. The trap is lithium, the largest of the period-2 atoms but still smaller than anything in period 3.",
+      "explanation": "Radius grows down a group as a new shell is added and shrinks across a period as the growing nuclear charge pulls the same shell inward, so the largest atom is the one furthest left in the lowest period. The trap is lithium, the largest of the period-2 atoms but still smaller than sodium, which has one more shell.",
       "distractors": [
         {
           "i": 0,

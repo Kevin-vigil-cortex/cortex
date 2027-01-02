@@ -416,7 +416,7 @@
     },
     "pm-023": {
       "assessment": "Asymptomatic 28-year-old nurse with a positive IGRA on pre-employment screening, a normal examination, a clear chest radiograph, negative HIV testing, normal transaminases, and a negative pregnancy test: latent tuberculosis infection.",
-      "plan": "Active disease is excluded by symptom review and chest radiograph. Offer a short rifamycin-based regimen such as 12 weeks of once-weekly isoniazid plus rifapentine, with pyridoxine. Counsel about hepatitis symptoms, alcohol, harmless orange discoloration of body fluids from rifapentine, and drug interactions."
+      "plan": "Active disease is excluded by symptom review and chest radiograph. Offer a short rifamycin-based regimen such as 12 weeks of once-weekly isoniazid plus rifapentine, with pyridoxine. Counsel about hepatitis symptoms, alcohol, harmless orange discoloration of body fluids from rifapentine, and drug interactions: rifapentine weakens her contraceptive pill, so she needs a barrier method during treatment."
     },
     "gi-004": {
       "assessment": "48-year-old woman with 8 hours of constant right upper quadrant pain after a fatty meal, fever, a positive Murphy sign, and leukocytosis. Ultrasound shows gallstones, a 5 mm gallbladder wall, pericholecystic fluid, and a normal-caliber common bile duct with normal bilirubin and liver enzymes: acute calculous cholecystitis.",
@@ -431,7 +431,7 @@
       "plan": "Incision and drainage now. Then ileocolonoscopy with biopsies to confirm Crohn disease and pelvic MRI to map the fistula. For a complex fistula in active disease: seton placement for drainage with anti-TNF therapy such as infliximab, with antibiotics as a bridge; avoid wide fistulotomy."
     },
     "inf-048": {
-      "assessment": "58-year-old man with poorly controlled diabetes, two days of leg pain out of proportion after a puncture wound, hemorrhagic bullae, crepitus, skin anesthesia, and septic shock. WBC 24.5, sodium 128, creatinine 2.1, lactate 4.8, and fascial gas on plain film (LRINEC 9): necrotizing fasciitis.",
+      "assessment": "58-year-old man with poorly controlled diabetes, two days of leg pain out of proportion after a puncture wound, hemorrhagic bullae, crepitus, skin anesthesia, and septic shock. WBC 24.5, sodium 128, creatinine 2.1, lactate 4.8, and fascial gas on plain film (LRINEC at least 10): necrotizing fasciitis.",
       "plan": "Fluid resuscitation and vasopressors as needed, broad empiric antibiotics (vancomycin plus piperacillin-tazobactam plus clindamycin), and immediate operative exploration and debridement without waiting for further imaging. Planned re-exploration every 24-48 hours until no necrosis remains; continue antibiotics and narrow to cultures."
     },
     "inf-093": {
@@ -13011,7 +13011,7 @@
       "results": {
         "1": {
           "label": "Blood tests and ultrasound",
-          "content": "Pregnancy hormone level (hCG): 3,200. At this level a pregnancy in the womb should be visible on a scan.\nInternal ultrasound: the womb is empty. Beside the right ovary, and separate from it, is a 3 cm mass with a bright ring around it, sitting in the fallopian tube. A small amount of free fluid lies behind the womb.\nHemoglobin: 11.8, slightly low.\nBlood group: O negative."
+          "content": "Pregnancy hormone level (hCG): 3,200. At this level a pregnancy in the womb would usually be visible on a scan.\nInternal ultrasound: the womb is empty. Beside the right ovary, and separate from it, is a 3 cm mass with a bright ring around it, sitting in the fallopian tube. A small amount of free fluid lies behind the womb.\nHemoglobin: 11.8, slightly low.\nBlood group: O negative."
         }
       },
       "decisions": {
@@ -13205,7 +13205,7 @@
           "A molar pregnancy",
           "A harmless ovarian cyst of normal pregnancy"
         ],
-        "reveal": "It is an ectopic pregnancy in her right fallopian tube. At a hormone level of 3,200, a pregnancy in the womb should be visible, and her womb is empty. The ringed mass beside the ovary is the pregnancy. Her earlier pelvic infection and surgery scarred the tube, which is how a fertilized egg came to be stuck there.",
+        "reveal": "It is an ectopic pregnancy in her right fallopian tube. At a hormone level of 3,200, a pregnancy in the womb would usually be visible, and her womb is empty. The ringed mass beside the ovary is the pregnancy. Her earlier pelvic infection and surgery scarred the tube, which is how a fertilized egg came to be stuck there.",
         "terms": [
           {
             "term": "Fallopian tube",
@@ -15089,7 +15089,7 @@
               "kind": "safe",
               "minutes": 5,
               "story": "You add vitamin B6 to her prescription and tell her why.",
-              "reply": "Right. Isoniazid uses up vitamin B6, and nerves suffer without it. One small tablet prevents the problem."
+              "reply": "Right. Isoniazid uses up vitamin B6, and nerves suffer without it. One small tablet prevents it. Rifapentine also weakens her birth control pill, so she should use condoms too."
             },
             {
               "kind": "near-miss",
@@ -16124,7 +16124,7 @@
       "results": {
         "1": {
           "label": "Blood tests and X-ray",
-          "content": "White blood cells: 24.5, very high.\nSodium: 128, low. Blood sugar: 412, very high.\nKidney test (creatinine): 2.1, double his usual.\nCRP, a marker of inflammation: 280, very high.\nLactate: 4.8, high.\nCreatine kinase, which leaks from dying muscle: raised.\nX-ray of the leg: gas bubbles tracking along the layers between the muscles.\nRisk score for this kind of infection: 9 out of 13, high."
+          "content": "White blood cells: 24.5, very high.\nSodium: 128, low. Blood sugar: 412, very high.\nKidney test (creatinine): 2.1, double his usual.\nCRP, a marker of inflammation: 280, very high.\nLactate: 4.8, high.\nCreatine kinase, which leaks from dying muscle: raised.\nX-ray of the leg: gas bubbles tracking along the layers between the muscles.\nRisk score for this kind of infection: at least 10 out of 13, high."
         }
       },
       "decisions": {
@@ -23479,7 +23479,7 @@
         "status": "unstable",
         "alarm": "Right side weak · cannot speak · 80 minutes"
       },
-      "handoff": "A 68-year-old man was found by his wife slumped at the breakfast table 80 minutes ago. His face droops on the right, his right side is weak and he cannot speak. He was normal 20 minutes before she found him.",
+      "handoff": "A 68-year-old man was found by his wife slumped at the breakfast table an hour ago. His face droops on the right, his right side is weak and he cannot speak. He was normal 20 minutes before she found him.",
       "investigation": {
         "interview": [
           {
@@ -24082,7 +24082,7 @@
       "results": {
         "1": {
           "label": "Scans, blood tests and heart tracing",
-          "content": "CT scan of the head: no bleeding and no large stroke.\nMRI of the brain: one tiny new stroke at the surface of the left side.\nScan of the neck arteries: the left carotid artery is 85% narrowed by a rough, ulcerated plaque.\nBlood sugar: 110, normal. LDL cholesterol: 158, high.\nHeart tracing: normal, regular rhythm.\nStroke risk score (ABCD2): 6 out of 7, high."
+          "content": "CT scan of the head: no bleeding and no large stroke.\nMRI of the brain: one tiny new stroke at the surface of the left side.\nScan of the neck arteries: the left carotid artery is 85% narrowed by a rough, ulcerated plaque.\nBlood sugar: 110, normal. LDL cholesterol: 158, high.\nHeart tracing: normal, regular rhythm.\nStroke risk score (ABCD2): 5 out of 7, high."
         }
       },
       "decisions": {

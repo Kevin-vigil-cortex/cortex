@@ -175,8 +175,8 @@
   "currentForms": [
     {
       "id": "rehearsal-chemphys-a",
-      "revision": 3,
-      "sha256": "88b9905a44dd231d41d32eb188c8bedca7e63382b6650b318a05ba89a9ef6ec1"
+      "revision": 4,
+      "sha256": "e7a8daf5ca745d8d0be072fcca959eaba67b13f23cd658c1c429e89848258c02"
     },
     {
       "id": "rehearsal-cars-a",
@@ -185,8 +185,8 @@
     },
     {
       "id": "rehearsal-biobiochem-a",
-      "revision": 3,
-      "sha256": "bc6b0b4fbc2d770d1ba872ea5e966055087cbcbbd5d08aa0ffd76032138db1e5"
+      "revision": 4,
+      "sha256": "5fbbb0f05bec598d10dcb70fad5612d7b5c024e561ab82d363751b847397b314"
     },
     {
       "id": "rehearsal-psychsoc-a",
