@@ -48,6 +48,12 @@ async function visitor(run) {
   await ctx.close();
   checks++;
 }
+// Chromium may drop a page from memory when a text field still has the focus as the page goes away; a
+// blank page with one textarea does it too. That is a race in the browser, so leave the field first.
+async function leave(page, path) {
+  await page.evaluate(() => document.activeElement?.blur());
+  await page.goto(base + path);
+}
 async function back(page, arrivals) {
   await page.evaluate(() => void setTimeout(() => history.back()));
   await page.waitForTimeout(1500);
@@ -71,7 +77,7 @@ try {
   await visitor(async tab => {
     const page = await tab(LESSON);
     await write(page, 'first');
-    await page.goto(base + LESSON + '&later=1');
+    await leave(page, LESSON + '&later=1');
     await write(page, 'second');
     await back(page, 'KN');
     await page.waitForSelector('#course-notes');
@@ -85,7 +91,7 @@ try {
   // The home page holds copies of the shared records, such as the streak, before any course has opened.
   await visitor(async tab => {
     const page = await tab('?gates=prod');
-    await page.goto(base + LESSON);
+    await leave(page, LESSON);
     await page.waitForSelector('#course-notes');
     await page.evaluate(() => bumpStreak());
     await back(page, 'KN');
@@ -98,7 +104,7 @@ try {
   await visitor(async tab => {
     const page = await tab(LESSON);
     await page.waitForSelector('#course-notes');
-    await page.goto(base + 'privacy?gates=prod');
+    await leave(page, 'privacy?gates=prod');
     await page.evaluate(() =>
       localStorage.setItem('test-account', JSON.stringify({ user: { id: 'back', email: 'back@example.test' } }))
     );
@@ -128,7 +134,7 @@ try {
         JSON.parse(localStorage.getItem('cs-dat-r-drill'))?.results.filter(Boolean).length,
       ]);
     assert.deepEqual(await record(), [1, 1]);
-    await page.goto(base + 'privacy?gates=prod');
+    await leave(page, 'privacy?gates=prod');
     await page.evaluate(() => {
       localStorage.setItem('test-clock', String(20 * 60000));
       localStorage.setItem('cs-streak', '{"current":1,"longest":1,"lastDate":"2026-01-01"}');
@@ -152,7 +158,7 @@ try {
     };
     const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem('cs-pomo')).tasks.map(task => task.text));
     await add('Biochemistry');
-    await page.goto(base + 'focus?gates=prod&later=1');
+    await leave(page, 'focus?gates=prod&later=1');
     await add('Physics');
     await back(page, 'NK');
     assert.deepEqual(await page.locator('.pt-text').allTextContents(), ['Biochemistry', 'Physics']);
@@ -165,7 +171,7 @@ try {
     const page = await tab(LESSON);
     await write(page, 'only this');
     await page.evaluate(() => (window.sameDocument = true));
-    await page.goto(base + 'privacy?gates=prod');
+    await leave(page, 'privacy?gates=prod');
     await back(page, 'NK');
     assert.equal(await page.evaluate(() => window.sameDocument), true);
     await write(page, 'and more');
@@ -186,7 +192,7 @@ try {
     }, RECORD);
     await write(page, 'not saved');
     assert.notEqual(await warning(page), '');
-    await page.goto(base + LESSON + '&later=1');
+    await leave(page, LESSON + '&later=1');
     await write(page, 'second');
     await back(page, 'NK');
     assert.equal(await shown(page), 'not saved');
