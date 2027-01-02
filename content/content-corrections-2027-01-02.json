@@ -1,0 +1,676 @@
+{
+ "format": "cortex-content-corrections",
+ "checkedOn": "2027-01-02",
+ "checkedBy": "AI check against the listed sources",
+ "independentReview": "pending",
+ "scope": "Second pass: MCAT and DAT banks with their wrong-answer notes, Socrates science topics, Clinical Shift text and Neuro units. Not a clinician review.",
+ "notes": [
+  "Entries without a web address were settled by recalculation, by the stem or table of the same item, or by a standard definition, as stated in sources.",
+  "An entry without an id gives its path from the top of the file.",
+  "LRINEC is given as at least 10 because the vignettes do not state hemoglobin."
+ ],
+ "changes": [
+  {
+   "file": "data/dat-questions-gchem-1.json",
+   "id": "gc-periodic-1",
+   "path": "/explanation",
+   "before": "Radius grows down a group as a new shell is added and shrinks across a period as the growing nuclear charge pulls the same shell inward, so the largest atom is the one furthest left in the lowest period. The trap is lithium, the largest of the period-2 atoms but still smaller than anything in period 3.",
+   "after": "Radius grows down a group as a new shell is added and shrinks across a period as the growing nuclear charge pulls the same shell inward, so the largest atom is the one furthest left in the lowest period. The trap is lithium, the largest of the period-2 atoms but still smaller than sodium, which has one more shell.",
+   "sources": [
+    "Standard textbook definition or calculation, not a contested claim"
+   ]
+  },
+  {
+   "file": "data/dat-questions-bio-1.json",
+   "id": "bio-genetics-4",
+   "path": "/distractors/2/why",
+   "before": "Three quarters would require the mother to carry the allele on both X chromosomes, which a carrier does not.",
+   "after": "Three quarters does not arise here: each son receives one of her two X chromosomes, so the chance is one half.",
+   "sources": [
+    "Recalculated from the values given in the item"
+   ]
+  },
+  {
+   "file": "data/dat-questions-bio-1.json",
+   "id": "bio-genetics-6",
+   "path": "/distractors/2/why",
+   "before": "One quarter is the fraction of any one specific two-gene genotype class, not a phenotype class here.",
+   "after": "One quarter is the fraction heterozygous for both genes, which is only part of the double-dominant class.",
+   "sources": [
+    "Recalculated from the values given in the item"
+   ]
+  },
+  {
+   "file": "data/mcat-questions.json",
+   "id": "bb-bio-4",
+   "path": "/explanation",
+   "before": "Because the couple already has one affected child, both parents must be obligate heterozygous carriers (each contributed a recessive allele). For two heterozygotes (Aa x Aa), each child has a 1/4 chance of being affected, independent of prior children. The allele frequency and Hardy-Weinberg data are distractor information meant to tempt a population-level calculation, but the known carrier status of the parents overrides any population probability. Mendelian segregation gives a fixed 25% recurrence risk per pregnancy for an autosomal recessive trait when both parents are carriers, so the second child's risk remains 1 in 4.",
+   "after": "Because the couple already has one affected child, both parents must be obligate heterozygous carriers (each contributed a recessive allele). For two heterozygotes (Aa x Aa), each child has a 1/4 chance of being affected, independent of prior children. How common the allele is in the population plays no part, because both parents are known carriers. Mendelian segregation gives a fixed 25% recurrence risk per pregnancy for an autosomal recessive trait when both parents are carriers, so the second child's risk remains 1 in 4.",
+   "sources": [
+    "Internal consistency with the stem, table or keyed answer of the same item"
+   ]
+  },
+  {
+   "file": "data/mcat-questions.json",
+   "id": "bb-bio-4",
+   "path": "/distractors/0/why",
+   "before": "Misapplies q = 0.01 as if it were the answer, ignoring that the existing affected child establishes both parents as carriers.",
+   "after": "A figure like this describes how common an allele might be in a population. Here both parents are known carriers, so the risk is 1 in 4.",
+   "sources": [
+    "Internal consistency with the stem, table or keyed answer of the same item"
+   ]
+  },
+  {
+   "file": "data/mcat-questions.json",
+   "id": "bb-bio-4",
+   "path": "/distractors/1/why",
+   "before": "Uses q^2 = 0.0001 then partially adjusts; this population frequency is irrelevant once carrier status is known.",
+   "after": "No step in an Aa x Aa cross gives 1 in 400. Population frequencies are irrelevant once carrier status is known.",
+   "sources": [
+    "Internal consistency with the stem, table or keyed answer of the same item"
+   ]
+  },
+  {
+   "file": "data/mcat-questions.json",
+   "id": "bb-bio-4",
+   "path": "/distractors/2/why",
+   "before": "Computes q^2 (population incidence of affected individuals), which does not apply to a couple already known to be carriers.",
+   "after": "Resembles the population incidence of a rare recessive disorder (q^2), which does not apply to a couple already known to be carriers.",
+   "sources": [
+    "Internal consistency with the stem, table or keyed answer of the same item"
+   ]
+  },
+  {
+   "file": "data/mcat-questions.json",
+   "id": "bb-bio-12",
+   "path": "/explanation",
+   "before": "The length-tension relationship shows maximal active tension at an optimal sarcomere length where the maximum number of myosin heads can engage actin. If the sarcomere is shortened so that thin filaments from opposite sides overlap each other in the center, this double overlap mechanically interferes with cross-bridge formation and the filaments can collide, reducing the number of productive cross-bridges and lowering tension. This is the descending (over-shortened) portion of the curve. Tension is not maximized here; it falls. Calcium permits contraction but does not override the geometric limit on cross-bridge formation. The thin filaments still reach the myosin heads, so the failure is interference, not loss of contact.",
+   "after": "The length-tension relationship shows maximal active tension at an optimal sarcomere length where the maximum number of myosin heads can engage actin. If the sarcomere is shortened so that thin filaments from opposite sides overlap each other in the center, this double overlap mechanically interferes with cross-bridge formation and the filaments can collide, reducing the number of productive cross-bridges and lowering tension. This is the ascending limb of the curve, where the sarcomere is shorter than optimal. Tension is not maximized here; it falls. Calcium permits contraction but does not override the geometric limit on cross-bridge formation. The thin filaments still reach the myosin heads, so the failure is interference, not loss of contact.",
+   "sources": [
+    "Standard textbook definition or calculation, not a contested claim"
+   ]
+  },
+  {
+   "file": "data/mcat-questions.json",
+   "id": "bb-bio-12",
+   "path": "/distractors/2/why",
+   "before": "Describes the over-stretched (ascending) condition where filaments pull apart; here they overlap excessively, the opposite problem.",
+   "after": "Describes the over-stretched (descending limb) condition where filaments pull apart; here they overlap excessively, the opposite problem.",
+   "sources": [
+    "Standard textbook definition or calculation, not a contested claim"
+   ]
+  },
+  {
+   "file": "data/mcat-questions.json",
+   "id": "bb-bio-18",
+   "path": "/distractors/1/why",
+   "before": "Mitochondrial matrix proteins use TOM/TIM post-translational import, not SRP-dependent ER targeting.",
+   "after": "These proteins are made on ribosomes inside the matrix, so they never meet the cytosolic SRP.",
+   "sources": [
+    "Internal consistency with the stem, table or keyed answer of the same item"
+   ]
+  },
+  {
+   "file": "data/mcat-questions.json",
+   "id": "bb-biochem-4",
+   "path": "/distractors/0/why",
+   "before": "The LDH reaction consumes no nucleotide and produces no ATP; it only transfers electrons.",
+   "after": "The LDH reaction makes no ATP; it only passes electrons from NADH to pyruvate.",
+   "sources": [
+    "Internal consistency with the stem, table or keyed answer of the same item"
+   ]
+  },
+  {
+   "file": "data/mcat-questions.json",
+   "id": "bb-biochem-11",
+   "path": "/distractors/1/why",
+   "before": "O2 binds reversibly to the heme iron; covalent binding is not the mechanism of cooperativity (and CO toxicity, though near-irreversible, is unrelated to it).",
+   "after": "O2 binds reversibly to the heme iron; irreversible covalent binding is not the mechanism of cooperativity.",
+   "sources": [
+    "Standard textbook definition or calculation, not a contested claim"
+   ]
+  },
+  {
+   "file": "data/mcat-questions.json",
+   "id": "bb-biochem-r2-1",
+   "path": "/distractors/1/why",
+   "before": "Reducing agents do not strip metal ions; that would require a chelator such as EDTA.",
+   "after": "The characteristic action of DTT is to reduce disulfide bonds; removing a metal ion is the usual job of a chelator such as EDTA.",
+   "sources": [
+    "Standard textbook definition or calculation, not a contested claim"
+   ]
+  },
+  {
+   "file": "data/mcat-questions.json",
+   "id": "bb-biochem-r2-13",
+   "path": "/distractors/0/why",
+   "before": "Denaturation is irreversible and occurs at extremes; the gentle bell reflects reversible ionization.",
+   "after": "Denaturation usually appears at pH extremes; the gentle bell around the optimum reflects reversible ionization.",
+   "sources": [
+    "Standard textbook definition or calculation, not a contested claim"
+   ]
+  },
+  {
+   "file": "data/mcat-questions.json",
+   "id": "bb-biochem-r2-7",
+   "path": "/distractors/0/why",
+   "before": "Multiplies kcat by Km instead of dividing, and gives wrong units (M s^-1).",
+   "after": "Divides Km by kcat (inverted ratio), giving 2 x 10^-7, and has the wrong units.",
+   "sources": [
+    "Recalculated from the values given in the item"
+   ]
+  },
+  {
+   "file": "data/mcat-questions.json",
+   "id": "bb-biochem-r2-7",
+   "path": "/distractors/1/why",
+   "before": "Divides Km by kcat (inverted ratio), giving a small number with wrong magnitude.",
+   "after": "Has the right leading digit but the wrong power of ten; 1000 / (2 x 10^-4) = 5 x 10^6.",
+   "sources": [
+    "Recalculated from the values given in the item"
+   ]
+  },
+  {
+   "file": "data/mcat-questions.json",
+   "id": "cp-chem-r2-12",
+   "path": "/explanation",
+   "before": "At the cathode (reduction site), the competing reductions are Cu2+ + 2e- to Cu (E° = +0.34 V) and 2H2O + 2e- to H2 + 2OH- (E° ≈ -0.83 V at neutral pH). Because Cu2+ is far more easily reduced than water (its reduction potential is more positive), copper ions are preferentially reduced and copper metal plates out on the cathode. This is the basis of electrorefining and electroplating of copper. Water reduction to hydrogen only dominates when the cation present is harder to reduce than water (e.g., Na+, K+).",
+   "after": "At the cathode (reduction site), the competing reductions are Cu2+ + 2e- to Cu (E° = +0.34 V) and 2H2O + 2e- to H2 + 2OH- (E° ≈ -0.83 V; about -0.41 V at pH 7). Because Cu2+ is far more easily reduced than water (its reduction potential is more positive), copper ions are preferentially reduced and copper metal plates out on the cathode. This is the basis of electrorefining and electroplating of copper. Water reduction to hydrogen only dominates when the cation present is harder to reduce than water (e.g., Na+, K+).",
+   "sources": [
+    "Recalculated from the values given in the item"
+   ]
+  },
+  {
+   "file": "data/mcat-questions.json",
+   "id": "cp-chem-r2-11",
+   "path": "/distractors/2/why",
+   "before": "0.67 M results from setting up the ratio incorrectly, e.g., x/(1+x) instead of x/(1-x).",
+   "after": "0.67 M would be right for K = 2, since 0.67/0.33 = 2; here K = 4.",
+   "sources": [
+    "Recalculated from the values given in the item"
+   ]
+  },
+  {
+   "file": "data/mcat-questions.json",
+   "id": "cp-chem-13",
+   "path": "/explanation",
+   "before": "The rate-determining step is the one with the highest activation energy barrier, corresponding to the highest transition state. Since the first transition state is higher in energy than the second, the first step has the larger barrier from its starting point and is rate-determining. The intermediate sits in an energy valley between the two transition states, so it is never the highest-energy species (transition states are the maxima). The relative heights of transition states say nothing definitive about whether products lie below reactants, so overall exothermicity cannot be concluded.",
+   "after": "In a two-step reaction like this one, the step whose transition state lies highest in energy limits the overall rate. Since the first transition state is higher in energy than the second, the first step is rate-determining. The intermediate sits in an energy valley between the two transition states, so it is never the highest-energy species (transition states are the maxima). The relative heights of transition states say nothing definitive about whether products lie below reactants, so overall exothermicity cannot be concluded.",
+   "sources": [
+    "Standard textbook definition or calculation, not a contested claim"
+   ]
+  },
+  {
+   "file": "data/mcat-questions.json",
+   "id": "cp-chem-13",
+   "path": "/distractors/0/why",
+   "before": "The second step has the lower transition state, meaning a smaller barrier; it is not rate-determining.",
+   "after": "The second step has the lower transition state, so it does not limit the overall rate.",
+   "sources": [
+    "Standard textbook definition or calculation, not a contested claim"
+   ]
+  },
+  {
+   "file": "data/mcat-questions.json",
+   "id": "cp-physics-r2-1",
+   "path": "/distractors/0/why",
+   "before": "Uses t = 1.5 s, perhaps from h = gt² without the factor of ½, halving the correct time.",
+   "after": "Uses t = 1.5 s, half the correct fall time of 3.0 s.",
+   "sources": [
+    "Recalculated from the values given in the item"
+   ]
+  },
+  {
+   "file": "data/mcat-questions.json",
+   "id": "cp-physics-r2-14",
+   "path": "/distractors/1/why",
+   "before": "Drops the 2π factor or uses T = √(L/g) alone, undershooting the period.",
+   "after": "Uses π√(L/g) instead of 2π√(L/g), halving the period.",
+   "sources": [
+    "Recalculated from the values given in the item"
+   ]
+  },
+  {
+   "file": "data/mcat-questions.json",
+   "id": "cp-physics-r2-14",
+   "path": "/distractors/2/why",
+   "before": "Uses 2π√(L·g) or 2π·L instead of the square-root ratio, overestimating the period.",
+   "after": "Uses 2π·L and leaves out √(1/g), overestimating the period.",
+   "sources": [
+    "Recalculated from the values given in the item"
+   ]
+  },
+  {
+   "file": "data/mcat-questions.json",
+   "id": "cp-physics-r2-15",
+   "path": "/distractors/0/why",
+   "before": "Inverts the ratio as √(m/k) before dividing, giving the reciprocal frequency.",
+   "after": "This is 1/(2π) alone; it leaves out the factor √(k/m) = 20.",
+   "sources": [
+    "Recalculated from the values given in the item"
+   ]
+  },
+  {
+   "file": "data/mcat-questions.json",
+   "id": "cp-physics-r2-15",
+   "path": "/distractors/2/why",
+   "before": "Uses k/m = 400 directly without the square root, drastically overestimating.",
+   "after": "Multiplies k by m (200 × 0.50 = 100) instead of using √(k/m)/(2π).",
+   "sources": [
+    "Recalculated from the values given in the item"
+   ]
+  },
+  {
+   "file": "data/mcat-questions.json",
+   "id": "cp-physics-r2-17",
+   "path": "/distractors/1/why",
+   "before": "Uses Celsius equivalents (127 and 27) instead of kelvin, distorting the ratio.",
+   "after": "Divides T_hot by the sum of the two temperatures, 400/700.",
+   "sources": [
+    "Recalculated from the values given in the item"
+   ]
+  },
+  {
+   "file": "data/mcat-questions.json",
+   "id": "cp-physics-r2-18",
+   "path": "/distractors/1/why",
+   "before": "Drops the 0.30 m length factor or treats sin θ incorrectly, overestimating the force.",
+   "after": "Five times too large; BIL = 0.50 × 2.0 × 0.30 = 0.30 N.",
+   "sources": [
+    "Recalculated from the values given in the item"
+   ]
+  },
+  {
+   "file": "data/mcat-questions.json",
+   "id": "cp-physics-r2-21",
+   "path": "/distractors/0/why",
+   "before": "Forgets the ½ in kinetic energy (or uses v instead of v²), halving the force.",
+   "after": "Applies the factor of ½ twice, halving the force.",
+   "sources": [
+    "Recalculated from the values given in the item"
+   ]
+  },
+  {
+   "file": "data/mcat-questions.json",
+   "id": "cp-physics-r2-21",
+   "path": "/distractors/2/why",
+   "before": "Uses momentum-over-distance or another mismatched relation, overestimating the force.",
+   "after": "This is the momentum, 1500 × 20 = 30,000 kg·m/s, not a force.",
+   "sources": [
+    "Recalculated from the values given in the item"
+   ]
+  },
+  {
+   "file": "data/mcat-science-passages.json",
+   "id": "bb6-5",
+   "path": "/explanation",
+   "before": "Prolonged fasting lowers blood glucose, which suppresses insulin and raises glucagon; exercise additionally raises catecholamines. A low insulin-to-glucagon ratio activates hormone-sensitive lipase in adipose tissue, driving lipolysis and the observed rise in plasma FFA. The delivered fatty acids feed hepatic beta-oxidation and ketogenesis, explaining the rise in beta-hydroxybutyrate, while reduced insulin and depleting glycogen contribute to the modest fall in glucose. A high insulin-to-glucagon ratio (option A) and insulin-driven adipose glucose uptake (option C) describe the fed state and would lower, not raise, FFA. Hormone levels clearly change across fasting durations, so the unchanged-hormone option is incorrect.",
+   "after": "Prolonged fasting lowers blood glucose, which suppresses insulin and raises glucagon; exercise additionally raises catecholamines. A low insulin-to-glucagon ratio activates hormone-sensitive lipase in adipose tissue, driving lipolysis and the observed rise in plasma FFA. The delivered fatty acids feed hepatic beta-oxidation and ketogenesis, explaining the rise in beta-hydroxybutyrate, while reduced insulin and depleting glycogen contribute to the modest fall in glucose. A high insulin-to-glucagon ratio (option D) and insulin-driven adipose glucose uptake (option C) describe the fed state and would lower, not raise, FFA. Hormone levels clearly change across fasting durations, so the unchanged-hormone option is incorrect.",
+   "sources": [
+    "Internal consistency with the stem, table or keyed answer of the same item"
+   ]
+  },
+  {
+   "file": "data/mcat-science-passages.json",
+   "id": "bb4-3",
+   "path": "/distractors/1/why",
+   "before": "GFR was constant and the macula densa primarily regulates renin/tubuloglomerular feedback, not osmoreceptor-driven ADH release.",
+   "after": "No clear GFR rise was found, and the macula densa primarily regulates renin/tubuloglomerular feedback, not osmoreceptor-driven ADH release.",
+   "sources": [
+    "Internal consistency with the stem, table or keyed answer of the same item"
+   ]
+  },
+  {
+   "file": "data/mcat-science-passages.json",
+   "id": "bb4-5",
+   "path": "/distractors/0/why",
+   "before": "GFR was held constant in the study, so increased filtration cannot explain the change.",
+   "after": "The question assumes similar GFR across conditions, so increased filtration cannot explain the change.",
+   "sources": [
+    "Internal consistency with the stem, table or keyed answer of the same item"
+   ]
+  },
+  {
+   "file": "data/mcat-science-passages.json",
+   "id": "cp9",
+   "path": "/text",
+   "before": "Calcium fluoride (CaF₂) is the principal mineral source of fluoride and a model system for studying sparingly soluble salts. In water it dissolves according to:\n\nCaF₂(s) ⇌ Ca²⁺(aq) + 2 F⁻(aq)\n\nFor this idealized teaching model, neglect activity-coefficient changes and use Ksp = [Ca²⁺][F⁻]². Real ionic solutions require activities for a thermodynamic equilibrium constant. Investigators studied how dissolved fluoride concentration depends on the composition of the solvent. Excess solid CaF₂ was added to a series of 250 mL solutions held at 25 °C and stirred for 48 h to reach equilibrium. The undissolved solid was removed by filtration, and the total dissolved calcium was measured by atomic absorption spectroscopy; the molar solubility (s, the moles of CaF₂ dissolved per liter) was taken equal to the equilibrium [Ca²⁺].\n\nIn the first set of trials, solid was equilibrated with deionized water and with solutions of sodium fluoride (NaF) at several concentrations. Because NaF is a strong electrolyte that dissociates completely, it supplies a large background of F⁻ before any CaF₂ dissolves. The results appear in Table 1. As the added NaF concentration rose, the measured molar solubility of CaF₂ fell sharply, illustrating the common-ion effect predicted by Le Châtelier's principle.\n\nIn a second set of trials, the team examined pH. Equilibrating CaF₂ with dilute strong acid (pH 2.0) raised the measured calcium concentration well above the deionized-water value, whereas buffering at pH 7.0 left solubility essentially unchanged from neutral water. Fluoride is the conjugate base of hydrofluoric acid (HF, pKa ≈ 3.2), and the investigators attributed the acid effect to protonation of dissolved F⁻.\n\nA calculation that plots log(s) against log([NaF]) for the data in Table 1 and yields a straight line of slope approximately −2 in the region where added fluoride greatly exceeds that contributed by the dissolving salt. The investigators used Table 1 to estimate Ksp and to predict whether precipitation would occur when calcium- and fluoride-containing streams are mixed.",
+   "after": "Calcium fluoride (CaF₂) is the principal mineral source of fluoride and a model system for studying sparingly soluble salts. In water it dissolves according to:\n\nCaF₂(s) ⇌ Ca²⁺(aq) + 2 F⁻(aq)\n\nFor this idealized teaching model, neglect activity-coefficient changes and use Ksp = [Ca²⁺][F⁻]². Real ionic solutions require activities for a thermodynamic equilibrium constant. Investigators studied how dissolved fluoride concentration depends on the composition of the solvent. Excess solid CaF₂ was added to a series of 250 mL solutions held at 25 °C and stirred for 48 h to reach equilibrium. The undissolved solid was removed by filtration, and the total dissolved calcium was measured by atomic absorption spectroscopy; the molar solubility (s, the moles of CaF₂ dissolved per liter) was taken equal to the equilibrium [Ca²⁺].\n\nIn the first set of trials, solid was equilibrated with deionized water and with solutions of sodium fluoride (NaF) at several concentrations. Because NaF is a strong electrolyte that dissociates completely, it supplies a large background of F⁻ before any CaF₂ dissolves. The results appear in Table 1. As the added NaF concentration rose, the measured molar solubility of CaF₂ fell sharply, illustrating the common-ion effect predicted by Le Châtelier's principle.\n\nIn a second set of trials, the team examined pH. Equilibrating CaF₂ with dilute strong acid (pH 2.0) raised the measured calcium concentration well above the deionized-water value, whereas buffering at pH 7.0 left solubility essentially unchanged from neutral water. Fluoride is the conjugate base of hydrofluoric acid (HF, pKa ≈ 3.2), and the investigators attributed the acid effect to protonation of dissolved F⁻.\n\nA plot of log(s) against log([NaF]) for the data in Table 1 yields a straight line of slope approximately −2 in the region where added fluoride greatly exceeds that contributed by the dissolving salt. The investigators used Table 1 to estimate Ksp and to predict whether precipitation would occur when calcium- and fluoride-containing streams are mixed.",
+   "sources": [
+    "Internal consistency with the stem, table or keyed answer of the same item"
+   ]
+  },
+  {
+   "file": "data/mcat-cards.json",
+   "id": "cell-r2-10",
+   "path": "/back",
+   "before": "Phosphodiesterase (PDE) degrades cAMP to AMP; PDE inhibitors (e.g., caffeine, sildenafil) prolong second-messenger signaling.",
+   "after": "Phosphodiesterase (PDE) degrades cAMP to AMP; PDE inhibitors (e.g., caffeine, theophylline) prolong second-messenger signaling.",
+   "sources": [
+    "Sildenafil inhibits PDE5, which breaks down cGMP, not cAMP; theophylline is nonselective"
+   ]
+  },
+  {
+   "file": "data/socrates.json",
+   "id": "genchem-1",
+   "path": "/steps/2/answer",
+   "before": "Pick pKa 4.1 (closest to 4.0). Needed: 4.0 = 4.1 + log([A-]/[HA]) → log ratio = -0.1 → [A-]/[HA] ≈ 0.79, essentially comparable amounts of both. pKa 2.9 and 6.2 would require ratios of about 13:1 (HA-heavy) and about 1:158 (A--heavy), leaving one component nearly depleted and the buffer weak.",
+   "after": "Pick pKa 4.1 (closest to 4.0). Needed: 4.0 = 4.1 + log([A-]/[HA]) → log ratio = -0.1 → [A-]/[HA] ≈ 0.79, essentially comparable amounts of both. pKa 2.9 and 6.2 would require ratios of about 13:1 (A--heavy) and about 1:158 (HA-heavy), leaving one component nearly depleted and the buffer weak.",
+   "sources": [
+    "Recalculated from the values given in the item"
+   ]
+  },
+  {
+   "file": "data/socrates.json",
+   "id": "biochem-4",
+   "path": "/steps/5/answer",
+   "before": "NADH carries energy as reducing power (a pair of high-potential electrons). Complexes I, III, IV release that energy stepwise as electrons fall down the reduction-potential gradient to O2, and use it to pump protons, converting redox energy into an electrochemical proton gradient (the proton-motive force, mostly membrane potential). ATP synthase then lets protons flow back, converting the gradient into mechanical rotation of the c-ring/gamma stalk, which the binding-change mechanism converts into the chemical energy of ATP (chiefly by driving ATP release). Storing energy first as a membrane gradient is necessary because it is a flexible common currency: it lets many small redox steps pool their energy, decouples the rate of oxidation from the rate of phosphorylation, and powers transport and other work besides ATP synthesis.",
+   "after": "NADH carries energy as reducing power (a pair of high-energy electrons). Complexes I, III, IV release that energy stepwise as electrons fall down the reduction-potential gradient to O2, and use it to pump protons, converting redox energy into an electrochemical proton gradient (the proton-motive force, mostly membrane potential). ATP synthase then lets protons flow back, converting the gradient into mechanical rotation of the c-ring/gamma stalk, which the binding-change mechanism converts into the chemical energy of ATP (chiefly by driving ATP release). Storing energy first as a membrane gradient is necessary because it is a flexible common currency: it lets many small redox steps pool their energy, decouples the rate of oxidation from the rate of phosphorylation, and powers transport and other work besides ATP synthesis.",
+   "sources": [
+    "Standard textbook definition or calculation, not a contested claim"
+   ]
+  },
+  {
+   "file": "data/infectious-disease.json",
+   "id": "inf-048",
+   "path": "/stages/1/content",
+   "before": "WBC 24.5 ×10³/µL with bandemia\nSodium 128 mEq/L\nGlucose 412 mg/dL\nCreatinine 2.1 mg/dL (baseline 1.0)\nC-reactive protein 280 mg/L\nLactate 4.8 mmol/L\nCreatine kinase 1,450 U/L\nPlain radiograph: soft-tissue gas tracking along the fascial planes\nLRINEC score: 9 (high risk)",
+   "after": "WBC 24.5 ×10³/µL with bandemia\nSodium 128 mEq/L\nGlucose 412 mg/dL\nCreatinine 2.1 mg/dL (baseline 1.0)\nC-reactive protein 280 mg/L\nLactate 4.8 mmol/L\nCreatine kinase 1,450 U/L\nPlain radiograph: soft-tissue gas tracking along the fascial planes\nLRINEC score: at least 10 (high risk)",
+   "sources": [
+    "https://wikem.org/wiki/LRINEC_score"
+   ]
+  },
+  {
+   "file": "data/dermatology.json",
+   "id": "dm-054",
+   "path": "/stages/1/content",
+   "before": "WBC 22.4 ×10³/µL with bandemia\nNa 128 mEq/L\nGlucose 318 mg/dL\nCreatinine 2.4 mg/dL (baseline 1.4)\nCRP 290 mg/L\nLactate 4.8 mmol/L\nCK 1,150 U/L\nPlain radiograph of the leg: soft-tissue gas tracking along fascial planes\nLRINEC score: 9 (high risk)\nBlood cultures: drawn, pending",
+   "after": "WBC 22.4 ×10³/µL with bandemia\nNa 128 mEq/L\nGlucose 318 mg/dL\nCreatinine 2.4 mg/dL (baseline 1.4)\nCRP 290 mg/L\nLactate 4.8 mmol/L\nCK 1,150 U/L\nPlain radiograph of the leg: soft-tissue gas tracking along fascial planes\nLRINEC score: at least 10 (high risk)\nBlood cultures: drawn, pending",
+   "sources": [
+    "https://wikem.org/wiki/LRINEC_score"
+   ]
+  },
+  {
+   "file": "data/dermatology.json",
+   "id": "dm-054",
+   "path": "/stages/2/explanation",
+   "before": "Emergent surgical exploration with wide debridement is the single most important, definitive intervention in necrotizing fasciitis and the strongest determinant of survival; it should not be delayed. Obtaining an MRI first can dangerously delay surgery—imaging may support the diagnosis but a high clinical suspicion (and findings like soft-tissue gas and LRINEC 9) warrants going straight to the operating room. Admitting for antibiotics and serial exams while deferring surgery for 24 hours allows ongoing tissue necrosis and sepsis progression, increasing mortality. Topical antibiotics and elevation are grossly inadequate for a deep, rapidly spreading necrotizing infection. Broad-spectrum IV antibiotics and aggressive resuscitation are essential adjuncts but do not replace surgery.",
+   "after": "Emergent surgical exploration with wide debridement is the single most important, definitive intervention in necrotizing fasciitis and the strongest determinant of survival; it should not be delayed. Obtaining an MRI first can dangerously delay surgery—imaging may support the diagnosis but a high clinical suspicion (and findings like soft-tissue gas and LRINEC at least 10) warrants going straight to the operating room. Admitting for antibiotics and serial exams while deferring surgery for 24 hours allows ongoing tissue necrosis and sepsis progression, increasing mortality. Topical antibiotics and elevation are grossly inadequate for a deep, rapidly spreading necrotizing infection. Broad-spectrum IV antibiotics and aggressive resuscitation are essential adjuncts but do not replace surgery.",
+   "sources": [
+    "https://wikem.org/wiki/LRINEC_score"
+   ]
+  },
+  {
+   "file": "data/vascular-neurology.json",
+   "id": "vn-018",
+   "path": "/stages/1/content",
+   "before": "Non-contrast CT head: no hemorrhage, no established infarct\nMRI brain (DWI): tiny punctate left frontal cortical infarct\nCTA neck: 85% stenosis of the left internal carotid artery with ulcerated plaque\nGlucose 110 mg/dL; LDL 158 mg/dL\nECG: normal sinus rhythm\nABCD2 score: 6 (high risk)",
+   "after": "Non-contrast CT head: no hemorrhage, no established infarct\nMRI brain (DWI): tiny punctate left frontal cortical infarct\nCTA neck: 85% stenosis of the left internal carotid artery with ulcerated plaque\nGlucose 110 mg/dL; LDL 158 mg/dL\nECG: normal sinus rhythm\nABCD2 score: 5 (high risk)",
+   "sources": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3134721"
+   ]
+  },
+  {
+   "file": "data/vascular-neurology.json",
+   "id": "vn-003",
+   "path": "/stages/1/content",
+   "before": "Non-contrast head CT: no hemorrhage, no acute infarct.\nCT angiography neck: 70% stenosis of the left internal carotid artery.\nECG: normal sinus rhythm, no AF.\nABCD2 components: Age ≥60 (1), BP ≥140/90 (1), unilateral weakness (2), duration ≥60 min (0; was ~15 min so 1 point), diabetes (0).\nFingerstick glucose: 104 mg/dL",
+   "after": "Non-contrast head CT: no hemorrhage, no acute infarct.\nCT angiography neck: 70% stenosis of the left internal carotid artery.\nECG: normal sinus rhythm, no AF.\nABCD2 components: Age ≥60 (1), BP ≥140/90 (1), unilateral weakness (2), duration 10–59 min (1), diabetes (0).\nFingerstick glucose: 104 mg/dL",
+   "sources": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3134721"
+   ]
+  },
+  {
+   "file": "data/clinical-shift-pilot.json",
+   "path": "/modelNotes/inf-048/assessment",
+   "before": "58-year-old man with poorly controlled diabetes, two days of leg pain out of proportion after a puncture wound, hemorrhagic bullae, crepitus, skin anesthesia, and septic shock. WBC 24.5, sodium 128, creatinine 2.1, lactate 4.8, and fascial gas on plain film (LRINEC 9): necrotizing fasciitis.",
+   "after": "58-year-old man with poorly controlled diabetes, two days of leg pain out of proportion after a puncture wound, hemorrhagic bullae, crepitus, skin anesthesia, and septic shock. WBC 24.5, sodium 128, creatinine 2.1, lactate 4.8, and fascial gas on plain film (LRINEC at least 10): necrotizing fasciitis.",
+   "sources": [
+    "https://wikem.org/wiki/LRINEC_score"
+   ]
+  },
+  {
+   "file": "data/clinical-shift-pilot.json",
+   "path": "/reactions/inf-048/results/1/content",
+   "before": "White blood cells: 24.5, very high.\nSodium: 128, low. Blood sugar: 412, very high.\nKidney test (creatinine): 2.1, double his usual.\nCRP, a marker of inflammation: 280, very high.\nLactate: 4.8, high.\nCreatine kinase, which leaks from dying muscle: raised.\nX-ray of the leg: gas bubbles tracking along the layers between the muscles.\nRisk score for this kind of infection: 9 out of 13, high.",
+   "after": "White blood cells: 24.5, very high.\nSodium: 128, low. Blood sugar: 412, very high.\nKidney test (creatinine): 2.1, double his usual.\nCRP, a marker of inflammation: 280, very high.\nLactate: 4.8, high.\nCreatine kinase, which leaks from dying muscle: raised.\nX-ray of the leg: gas bubbles tracking along the layers between the muscles.\nRisk score for this kind of infection: at least 10 out of 13, high.",
+   "sources": [
+    "https://wikem.org/wiki/LRINEC_score"
+   ]
+  },
+  {
+   "file": "data/clinical-shift-pilot.json",
+   "path": "/reactions/vn-018/results/1/content",
+   "before": "CT scan of the head: no bleeding and no large stroke.\nMRI of the brain: one tiny new stroke at the surface of the left side.\nScan of the neck arteries: the left carotid artery is 85% narrowed by a rough, ulcerated plaque.\nBlood sugar: 110, normal. LDL cholesterol: 158, high.\nHeart tracing: normal, regular rhythm.\nStroke risk score (ABCD2): 6 out of 7, high.",
+   "after": "CT scan of the head: no bleeding and no large stroke.\nMRI of the brain: one tiny new stroke at the surface of the left side.\nScan of the neck arteries: the left carotid artery is 85% narrowed by a rough, ulcerated plaque.\nBlood sugar: 110, normal. LDL cholesterol: 158, high.\nHeart tracing: normal, regular rhythm.\nStroke risk score (ABCD2): 5 out of 7, high.",
+   "sources": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3134721"
+   ]
+  },
+  {
+   "file": "data/clinical-shift-pilot.json",
+   "path": "/reactions/vn-001/handoff",
+   "before": "A 68-year-old man was found by his wife slumped at the breakfast table 80 minutes ago. His face droops on the right, his right side is weak and he cannot speak. He was normal 20 minutes before she found him.",
+   "after": "A 68-year-old man was found by his wife slumped at the breakfast table an hour ago. His face droops on the right, his right side is weak and he cannot speak. He was normal 20 minutes before she found him.",
+   "sources": [
+    "Times given in the same case: found at 08:00"
+   ]
+  },
+  {
+   "file": "data/clinical-shift-pilot.json",
+   "path": "/reactions/ob-010/results/1/content",
+   "before": "Pregnancy hormone level (hCG): 3,200. At this level a pregnancy in the womb should be visible on a scan.\nInternal ultrasound: the womb is empty. Beside the right ovary, and separate from it, is a 3 cm mass with a bright ring around it, sitting in the fallopian tube. A small amount of free fluid lies behind the womb.\nHemoglobin: 11.8, slightly low.\nBlood group: O negative.",
+   "after": "Pregnancy hormone level (hCG): 3,200. At this level a pregnancy in the womb would usually be visible on a scan.\nInternal ultrasound: the womb is empty. Beside the right ovary, and separate from it, is a 3 cm mass with a bright ring around it, sitting in the fallopian tube. A small amount of free fluid lies behind the womb.\nHemoglobin: 11.8, slightly low.\nBlood group: O negative.",
+   "sources": [
+    "https://www.aafp.org/pubs/afp/issues/2020/0515/p599.html"
+   ]
+  },
+  {
+   "file": "data/clinical-shift-pilot.json",
+   "path": "/reactions/ob-010/differential/reveal",
+   "before": "It is an ectopic pregnancy in her right fallopian tube. At a hormone level of 3,200, a pregnancy in the womb should be visible, and her womb is empty. The ringed mass beside the ovary is the pregnancy. Her earlier pelvic infection and surgery scarred the tube, which is how a fertilized egg came to be stuck there.",
+   "after": "It is an ectopic pregnancy in her right fallopian tube. At a hormone level of 3,200, a pregnancy in the womb would usually be visible, and her womb is empty. The ringed mass beside the ovary is the pregnancy. Her earlier pelvic infection and surgery scarred the tube, which is how a fertilized egg came to be stuck there.",
+   "sources": [
+    "https://www.aafp.org/pubs/afp/issues/2020/0515/p599.html"
+   ]
+  },
+  {
+   "file": "data/clinical-shift-pilot.json",
+   "path": "/modelNotes/pm-023/plan",
+   "before": "Active disease is excluded by symptom review and chest radiograph. Offer a short rifamycin-based regimen such as 12 weeks of once-weekly isoniazid plus rifapentine, with pyridoxine. Counsel about hepatitis symptoms, alcohol, harmless orange discoloration of body fluids from rifapentine, and drug interactions.",
+   "after": "Active disease is excluded by symptom review and chest radiograph. Offer a short rifamycin-based regimen such as 12 weeks of once-weekly isoniazid plus rifapentine, with pyridoxine. Counsel about hepatitis symptoms, alcohol, harmless orange discoloration of body fluids from rifapentine, and drug interactions: rifapentine weakens her contraceptive pill, so she needs a barrier method during treatment.",
+   "sources": [
+    "https://www.cdc.gov/tb/education/FAQforProviders.htm"
+   ]
+  },
+  {
+   "file": "data/clinical-shift-pilot.json",
+   "path": "/reactions/pm-023/decisions/4/outcomes/0/reply",
+   "before": "Right. Isoniazid uses up vitamin B6, and nerves suffer without it. One small tablet prevents the problem.",
+   "after": "Right. Isoniazid uses up vitamin B6, and nerves suffer without it. One small tablet prevents it. Rifapentine also weakens her birth control pill, so she should use condoms too.",
+   "sources": [
+    "https://www.cdc.gov/tb/education/FAQforProviders.htm"
+   ]
+  },
+  {
+   "file": "data/mcat-cars.json",
+   "id": "s6-1",
+   "path": "/explanation",
+   "before": "The author explicitly argues both descriptions are 'true simultaneously' and that their coexistence is 'the very mechanism through which modern inequality renews itself' (option index 1). Option 0 is too one-sided; 'more harm than good' is never claimed, and the author insists the ladder is 'real.' Option 2 reverses the author, who treats the tension as the core mechanism rather than unimportant or unresolvable. Option 3 overstates: the author says reproduction is 'not a law of their nature' and reform is possible ('not immune to alteration') but never promises that inequality would be eliminated. Option 1 captures the held-together duality the whole passage builds toward.",
+   "after": "The author explicitly argues both descriptions are 'true simultaneously' and that their coexistence is 'the very mechanism through which modern inequality renews itself' (option B). Option A is too one-sided; 'more harm than good' is never claimed, and the author insists the ladder is 'real.' Option C reverses the author, who treats the tension as the core mechanism rather than unimportant or unresolvable. Option D overstates: the author says reproduction is 'not a law of their nature' and reform is possible ('not immune to alteration') but never promises that inequality would be eliminated. Option B captures the held-together duality the whole passage builds toward.",
+   "sources": [
+    "Internal consistency with the stem, table or keyed answer of the same item"
+   ]
+  },
+  {
+   "file": "data/mcat-cars.json",
+   "id": "s6-2",
+   "path": "/explanation",
+   "before": "The author affirms the ladder is 'real' and the climbers 'are not deceived,' yet exposes how the system 'secured its own defense'—a balanced, qualified stance (option 1). Option 0 is wrong because the author explicitly rejects the 'cynicism, which holds that because the structure persists, no climbing is real.' Option 2 reverses the argument: when a credential becomes common it merely shifts advantage to 'the next rung' rather than dissolving hierarchy. Option 3 fails because the author repeatedly uses 'I want to argue' and 'I do not draw,' taking a clear position. The phrase the observer 'must hold, uncomfortably, both halves at once' signals deliberate balance, not detachment.",
+   "after": "The author affirms the ladder is 'real' and the climbers 'are not deceived,' yet exposes how the system 'secured its own defense'—a balanced, qualified stance (option B). Option A is wrong because the author explicitly rejects the 'cynicism, which holds that because the structure persists, no climbing is real.' Option C reverses the argument: when a credential becomes common it merely shifts advantage to 'the next rung' rather than dissolving hierarchy. Option D fails because the author repeatedly uses 'I want to argue' and 'I do not draw,' taking a clear position. The phrase the observer 'must hold, uncomfortably, both halves at once' signals deliberate balance, not detachment.",
+   "sources": [
+    "Internal consistency with the stem, table or keyed answer of the same item"
+   ]
+  },
+  {
+   "file": "data/mcat-cars.json",
+   "id": "s6-3",
+   "path": "/explanation",
+   "before": "The claim is the hinge connecting expansion to persistent inequality: as credentials spread, 'advantage migrates to the next rung,' which resource-rich families seize—showing how widened access coexists with enduring hierarchy (option 1). Option 0 contradicts the author, who insists opportunity is 'real' and expansion genuine. Option 2 overreads: the selective university is named as a place where advantage migrates, not condemned as corrupt. Option 3 misstates the structure; the claim complicates the ladder metaphor rather than discarding it—'the ladder is real.' The claim's job is explanatory, bridging the ladder and mirror sections of the argument.",
+   "after": "The claim is the hinge connecting expansion to persistent inequality: as credentials spread, 'advantage migrates to the next rung,' which resource-rich families seize—showing how widened access coexists with enduring hierarchy (option B). Option A contradicts the author, who insists opportunity is 'real' and expansion genuine. Option C overreads: the selective university is named as a place where advantage migrates, not condemned as corrupt. Option D misstates the structure; the claim complicates the ladder metaphor rather than discarding it—'the ladder is real.' The claim's job is explanatory, bridging the ladder and mirror sections of the argument.",
+   "sources": [
+    "Internal consistency with the stem, table or keyed answer of the same item"
+   ]
+  },
+  {
+   "file": "data/mcat-cars.json",
+   "id": "s6-4",
+   "path": "/explanation",
+   "before": "The author writes that 'each genuine success story is offered as proof that the door is open,' lending the system 'a legitimacy that a frankly hereditary order could never claim'—so such a story is both real and legitimizing (option 2). Option 0 is the 'romantic' error the author explicitly resists: that 'because some climb, the structure is just.' Option 1 is the cynicism the author also rejects, since he affirms such escapes are 'genuine.' Option 3 is out of scope; the passage never says admissions abandoned merit—rather that the system measures unevenly distributed traits and 'calls the result merit.' Only option 2 holds both halves the author insists on at once.",
+   "after": "The author writes that 'each genuine success story is offered as proof that the door is open,' lending the system 'a legitimacy that a frankly hereditary order could never claim'—so such a story is both real and legitimizing (option C). Option A is the 'romantic' error the author explicitly resists: that 'because some climb, the structure is just.' Option B is the cynicism the author also rejects, since he affirms such escapes are 'genuine.' Option D is out of scope; the passage never says admissions abandoned merit—rather that the system measures unevenly distributed traits and 'calls the result merit.' Only option C holds both halves the author insists on at once.",
+   "sources": [
+    "Internal consistency with the stem, table or keyed answer of the same item"
+   ]
+  },
+  {
+   "file": "data/mcat-cars.json",
+   "id": "s6-5",
+   "path": "/explanation",
+   "before": "The author's mechanism depends on advantage 'migrating to the next rung' and being captured by resource-rich families. If, after credentials spread, later outcomes converged regardless of family resources (option 2), that migration of advantage would fail, directly undercutting the reproduction claim. Options 0 and 1 are exactly what the author's account predicts—credential inflation and unequal investment—so they support, not weaken, him. Option 3 likewise matches his point that success stories legitimize the system. Only option 2 contradicts the core claim that schools 'measure traits that are unevenly distributed before any child arrives,' since convergence would show those traits do not durably translate into advantage.",
+   "after": "The author's mechanism depends on advantage 'migrating to the next rung' and being captured by resource-rich families. If, after credentials spread, later outcomes converged regardless of family resources (option C), that migration of advantage would fail, directly undercutting the reproduction claim. Options A and B are exactly what the author's account predicts—credential inflation and unequal investment—so they support, not weaken, him. Option D likewise matches his point that success stories legitimize the system. Only option C contradicts the core claim that schools 'measure traits that are unevenly distributed before any child arrives,' since convergence would show those traits do not durably translate into advantage.",
+   "sources": [
+    "Internal consistency with the stem, table or keyed answer of the same item"
+   ]
+  },
+  {
+   "file": "data/mcat-cars.json",
+   "id": "s6-6",
+   "path": "/explanation",
+   "before": "By naming the romantic error ('because some climb, the structure is just') and its cynical mirror ('because the structure persists, no climbing is real'), the author positions his thesis as holding 'both halves at once,' avoiding each one-sided story (option 0). Option 1 is wrong: he explicitly rejects the conclusion 'that schooling is therefore a fraud.' Option 2 reverses him—he says the mechanism 'is not thereby immune to alteration.' Option 3 misreads 'mirror-image': the two views are opposites, not identical; calling them identical ignores that one celebrates ascent while the other denies any real climbing. The rhetorical move stakes out a middle that incorporates both partial truths.",
+   "after": "By naming the romantic error ('because some climb, the structure is just') and its cynical mirror ('because the structure persists, no climbing is real'), the author positions his thesis as holding 'both halves at once,' avoiding each one-sided story (option A). Option B is wrong: he explicitly rejects the conclusion 'that schooling is therefore a fraud.' Option C reverses him—he says the mechanism 'is not thereby immune to alteration.' Option D misreads 'mirror-image': the two views are opposites, not identical; calling them identical ignores that one celebrates ascent while the other denies any real climbing. The rhetorical move stakes out a middle that incorporates both partial truths.",
+   "sources": [
+    "Internal consistency with the stem, table or keyed answer of the same item"
+   ]
+  },
+  {
+   "file": "data/mcat-cars.json",
+   "id": "h12-1",
+   "path": "/explanation",
+   "before": "The passage describes the degraded form as \"a kind of insurance policy: one ventures a provocative claim, and when challenged, retreats to the safety of 'I wasn't being serious,'\" making option 3 correct. Option 1 describes serious irony (\"a scalpel\"), the opposite of the degraded form. Option 2 attributes to the counterfeit a function the passage reserves for serious irony, which \"dignif[ies] his hearers.\" Option 4 reverses the author's terms: the degraded form is precisely \"a flight from\" moral attention, not a discipline of it. Each distractor borrows language the author applies to the serious mode and misassigns it to the cowardly mode.",
+   "after": "The passage describes the degraded form as \"a kind of insurance policy: one ventures a provocative claim, and when challenged, retreats to the safety of 'I wasn't being serious,'\" making option C correct. Option A describes serious irony (\"a scalpel\"), the opposite of the degraded form. Option B attributes to the counterfeit a function the passage reserves for serious irony, which \"dignif[ies] his hearers.\" Option D reverses the author's terms: the degraded form is precisely \"a flight from\" moral attention, not a discipline of it. Each distractor borrows language the author applies to the serious mode and misassigns it to the cowardly mode.",
+   "sources": [
+    "Internal consistency with the stem, table or keyed answer of the same item"
+   ]
+  },
+  {
+   "file": "data/mcat-cars.json",
+   "id": "h12-2",
+   "path": "/explanation",
+   "before": "The author states this directly: \"What distinguishes this serious irony from its cowardly cousin is the direction of its risk. The evasive ironist protects himself; the serious ironist exposes himself.\" Option 2 is credited. Option 1 fails because cleverness characterizes both modes and is never offered as the distinguishing feature. Option 3 concerns the elitism objection, which the author addresses separately and treats as a misreading of the aim, not as the defining difference. Option 4 is tempting but unsupported as the distinguishing criterion; the passage locates the difference in risk and exposure, not in measuring underlying sincerity.",
+   "after": "The author states this directly: \"What distinguishes this serious irony from its cowardly cousin is the direction of its risk. The evasive ironist protects himself; the serious ironist exposes himself.\" Option B is credited. Option A fails because cleverness characterizes both modes and is never offered as the distinguishing feature. Option C concerns the elitism objection, which the author addresses separately and treats as a misreading of the aim, not as the defining difference. Option D is tempting but unsupported as the distinguishing criterion; the passage locates the difference in risk and exposure, not in measuring underlying sincerity.",
+   "sources": [
+    "Internal consistency with the stem, table or keyed answer of the same item"
+   ]
+  },
+  {
+   "file": "data/mcat-cars.json",
+   "id": "h12-3",
+   "path": "/explanation",
+   "before": "The passage explains the intimacy thus: \"he trusts his audience to do the moral work, refusing to do it for them,\" and he \"gambles that his listeners will complete the meaning he has only gestured toward.\" Option 2 captures this. Option 1 contradicts the text: the ironist gestures rather than states openly, and even \"surrender[s] the comfort of being correctly understood.\" Option 3 describes the evasive ironist's self-protection, the opposite of intimacy. Option 4 describes the earnest lecturer's directness, which the author explicitly distinguishes from the ironist's method of \"refusing to do it for them in the patronizing manner of the lecturer.\"",
+   "after": "The passage explains the intimacy thus: \"he trusts his audience to do the moral work, refusing to do it for them,\" and he \"gambles that his listeners will complete the meaning he has only gestured toward.\" Option B captures this. Option A contradicts the text: the ironist gestures rather than states openly, and even \"surrender[s] the comfort of being correctly understood.\" Option C describes the evasive ironist's self-protection, the opposite of intimacy. Option D describes the earnest lecturer's directness, which the author explicitly distinguishes from the ironist's method of \"refusing to do it for them in the patronizing manner of the lecturer.\"",
+   "sources": [
+    "Internal consistency with the stem, table or keyed answer of the same item"
+   ]
+  },
+  {
+   "file": "data/mcat-cars.json",
+   "id": "h12-4",
+   "path": "/explanation",
+   "before": "The author writes that to denounce cruelty directly \"is to be dismissed as a scold, easily filed under the heading of predictable outrage and thereby neutralized,\" supporting option 2. Option 1 reverses the elitism concern, which the author raises about irony, not direct denunciation. Option 3 misapplies a feature the author assigns to serious irony, which \"commits the speaker more deeply than direct denunciation could.\" Option 4 describes the evasive ironist's escape hatch, not a hazard of plain denunciation; the direct speaker's problem is being dismissed, not the temptation to disown what he said.",
+   "after": "The author writes that to denounce cruelty directly \"is to be dismissed as a scold, easily filed under the heading of predictable outrage and thereby neutralized,\" supporting option B. Option A reverses the elitism concern, which the author raises about irony, not direct denunciation. Option C misapplies a feature the author assigns to serious irony, which \"commits the speaker more deeply than direct denunciation could.\" Option D describes the evasive ironist's escape hatch, not a hazard of plain denunciation; the direct speaker's problem is being dismissed, not the temptation to disown what he said.",
+   "sources": [
+    "Internal consistency with the stem, table or keyed answer of the same item"
+   ]
+  },
+  {
+   "file": "data/mcat-cars.json",
+   "id": "h12-5",
+   "path": "/explanation",
+   "before": "The author treats the audience's interpretive labor not as a defect but as respect: the ironist \"dignif[ies] his hearers by treating them as capable of judgment.\" Thus the author would say the critic overlooks this, making option 2 correct. Option 1 overstates; the author defends serious irony rather than abandoning it. Option 3 misstates the author's position—he holds plain speech is required only in specific moments (atrocity, grief), not always. Option 4 contradicts the text, which insists serious irony explicitly risks collapsing \"into apparent endorsement\" if misunderstood; the author concedes the risk rather than denying it.",
+   "after": "The author treats the audience's interpretive labor not as a defect but as respect: the ironist \"dignif[ies] his hearers by treating them as capable of judgment.\" Thus the author would say the critic overlooks this, making option B correct. Option A overstates; the author defends serious irony rather than abandoning it. Option C misstates the author's position—he holds plain speech is required only in specific moments (atrocity, grief), not always. Option D contradicts the text, which insists serious irony explicitly risks collapsing \"into apparent endorsement\" if misunderstood; the author concedes the risk rather than denying it.",
+   "sources": [
+    "Internal consistency with the stem, table or keyed answer of the same item"
+   ]
+  },
+  {
+   "file": "data/mcat-cars.json",
+   "id": "h12-6",
+   "path": "/explanation",
+   "before": "Serious irony, per the author, adopts \"the complacent voice of the comfortable\" with praise so excessive that the audience feels the wrongness themselves. Option 2 matches: solemn commendation set against the misery it ignores forces hearers to confront the gap. Options 1 and 4 are textbook degraded irony—the \"insurance policy\" of retreating to \"I wasn't being serious\" or readiness to deny. Option 3 is earnest, direct denunciation, which the author distinguishes from irony altogether and notes risks being dismissed as a scold. Only option 2 enacts the committed, self-exposing strategy the author calls serious.",
+   "after": "Serious irony, per the author, adopts \"the complacent voice of the comfortable\" with praise so excessive that the audience feels the wrongness themselves. Option B matches: solemn commendation set against the misery it ignores forces hearers to confront the gap. Options A and D are textbook degraded irony—the \"insurance policy\" of retreating to \"I wasn't being serious\" or readiness to deny. Option C is earnest, direct denunciation, which the author distinguishes from irony altogether and notes risks being dismissed as a scold. Only option B enacts the committed, self-exposing strategy the author calls serious.",
+   "sources": [
+    "Internal consistency with the stem, table or keyed answer of the same item"
+   ]
+  },
+  {
+   "file": "data/mcat-cars.json",
+   "id": "s14-1",
+   "path": "/explanation",
+   "before": "The fourth paragraph states the error 'lies on both sides—and it is the same error,' namely assuming 'rights and welfare occupy a single scale,' making option 2 correct. Option 1 reverses the argument: the author criticizes the individualist who treats welfare as encroachment and defends the seatbelt law. Option 3 endorses the collectivist position the author rejects as committing the central error. Option 4 misreads the opening: the author calls the conversion 'rarely examined' but ultimately defends the seatbelt law as 'defensible,' so he does not deem it unjustified.",
+   "after": "The fourth paragraph states the error 'lies on both sides—and it is the same error,' namely assuming 'rights and welfare occupy a single scale,' making option B correct. Option A reverses the argument: the author criticizes the individualist who treats welfare as encroachment and defends the seatbelt law. Option C endorses the collectivist position the author rejects as committing the central error. Option D misreads the opening: the author calls the conversion 'rarely examined' but ultimately defends the seatbelt law as 'defensible,' so he does not deem it unjustified.",
+   "sources": [
+    "Internal consistency with the stem, table or keyed answer of the same item"
+   ]
+  },
+  {
+   "file": "data/mcat-cars.json",
+   "id": "s14-2",
+   "path": "/explanation",
+   "before": "The second paragraph says the arithmetic 'is genuine' but 'can absorb the individual entirely'; a refusal 'registers merely as a cost,' and 'there is no column in the ledger for the value a person places on deciding for himself'—matching option 2. Option 1 contradicts 'the arithmetic is genuine.' Option 3 is too extreme; the author concedes seatbelt arithmetic supports a defensible law and never claims it always favors restriction. Option 4 inverts the concern: he faults individualists for ignoring externalized costs, so this is not his objection to the arithmetic.",
+   "after": "The second paragraph says the arithmetic 'is genuine' but 'can absorb the individual entirely'; a refusal 'registers merely as a cost,' and 'there is no column in the ledger for the value a person places on deciding for himself'—matching option B. Option A contradicts 'the arithmetic is genuine.' Option C is too extreme; the author concedes seatbelt arithmetic supports a defensible law and never claims it always favors restriction. Option D inverts the concern: he faults individualists for ignoring externalized costs, so this is not his objection to the arithmetic.",
+   "sources": [
+    "Internal consistency with the stem, table or keyed answer of the same item"
+   ]
+  },
+  {
+   "file": "data/mcat-cars.json",
+   "id": "s14-3",
+   "path": "/explanation",
+   "before": "The third paragraph uses the smoker to show liberty is often 'the freedom to externalize' and that the libertarian objection 'pressed consistently, would dissolve... mutual provision,' setting up the fourth paragraph's claim that both sides err—option 2. Option 1 overgeneralizes; the author says 'much of what passes for' the defense, not all, and refuses to 'romanticize' the refuser yet doesn't condemn every appeal. Option 3 imports a policy conclusion the passage never draws about smoking. Option 4 is wrong: the author rejects the collectivist framework as committing the same single-scale error.",
+   "after": "The third paragraph uses the smoker to show liberty is often 'the freedom to externalize' and that the libertarian objection 'pressed consistently, would dissolve... mutual provision,' setting up the fourth paragraph's claim that both sides err—option B. Option A overgeneralizes; the author says 'much of what passes for' the defense, not all, and refuses to 'romanticize' the refuser yet doesn't condemn every appeal. Option C imports a policy conclusion the passage never draws about smoking. Option D is wrong: the author rejects the collectivist framework as committing the same single-scale error.",
+   "sources": [
+    "Internal consistency with the stem, table or keyed answer of the same item"
+   ]
+  },
+  {
+   "file": "data/mcat-cars.json",
+   "id": "s14-4",
+   "path": "/explanation",
+   "before": "The author says the arithmetic 'might read identically while the verdict flips entirely,' concluding 'the numbers were never doing the moral work'—exactly option 2. Option 1 invents a ranking of rights the passage never asserts; religion is merely an illustrative case. Option 3 is too absolute; the author's point concerns what may 'legitimately override,' not a blanket ban on consequence-based evaluation. Option 4 contradicts the same paragraph, which calls the seatbelt law 'defensible' precisely because its imposition is 'trivial' and engages 'no serious claim of conscience.'",
+   "after": "The author says the arithmetic 'might read identically while the verdict flips entirely,' concluding 'the numbers were never doing the moral work'—exactly option B. Option A invents a ranking of rights the passage never asserts; religion is merely an illustrative case. Option C is too absolute; the author's point concerns what may 'legitimately override,' not a blanket ban on consequence-based evaluation. Option D contradicts the same paragraph, which calls the seatbelt law 'defensible' precisely because its imposition is 'trivial' and engages 'no serious claim of conscience.'",
+   "sources": [
+    "Internal consistency with the stem, table or keyed answer of the same item"
+   ]
+  },
+  {
+   "file": "data/mcat-cars.json",
+   "id": "s14-5",
+   "path": "/explanation",
+   "before": "The final paragraphs insist a policy must 'first establish' that its end may 'legitimately override the person at all' before the calculation matters, and the seatbelt law survives only because its imposition is 'trivial.' A forced kidney donation is a grave imposition, so option 2 follows. Option 1 applies the very 'let the magnitude of the benefit decide' approach the author condemns as abolishing rights. Option 3 introduces compensation, a consideration absent from the author's framework. Option 4 echoes the externalization point but ignores that the constraint here is severe, not trivial.",
+   "after": "The final paragraphs insist a policy must 'first establish' that its end may 'legitimately override the person at all' before the calculation matters, and the seatbelt law survives only because its imposition is 'trivial.' A forced kidney donation is a grave imposition, so option B follows. Option A applies the very 'let the magnitude of the benefit decide' approach the author condemns as abolishing rights. Option C introduces compensation, a consideration absent from the author's framework. Option D echoes the externalization point but ignores that the constraint here is severe, not trivial.",
+   "sources": [
+    "Internal consistency with the stem, table or keyed answer of the same item"
+   ]
+  },
+  {
+   "file": "data/mcat-cars.json",
+   "id": "s14-6",
+   "path": "/explanation",
+   "before": "The author defends the mandate not by the calculation but because buckling 'demands almost nothing,' engaging 'no serious claim of conscience.' If many drivers held a conscience-based conviction against it (option 2), the imposition would no longer be 'trivial,' undermining the stated defense. Option 1 (fewer lives saved) is irrelevant since the author says the numbers 'were never doing the moral work.' Option 3 describes a mere preference, which the author already treats as outweighable. Option 4 touches externalization but doesn't bear on the conscience-based reason the author actually offers for the law.",
+   "after": "The author defends the mandate not by the calculation but because buckling 'demands almost nothing,' engaging 'no serious claim of conscience.' If many drivers held a conscience-based conviction against it (option B), the imposition would no longer be 'trivial,' undermining the stated defense. Option A (fewer lives saved) is irrelevant since the author says the numbers 'were never doing the moral work.' Option C describes a mere preference, which the author already treats as outweighable. Option D touches externalization but doesn't bear on the conscience-based reason the author actually offers for the law.",
+   "sources": [
+    "Internal consistency with the stem, table or keyed answer of the same item"
+   ]
+  }
+ ]
+}

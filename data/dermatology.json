@@ -4377,7 +4377,7 @@
     {
      "type": "result",
      "label": "LABS & IMAGING",
-     "content": "WBC 22.4 ×10³/µL with bandemia\nNa 128 mEq/L\nGlucose 318 mg/dL\nCreatinine 2.4 mg/dL (baseline 1.4)\nCRP 290 mg/L\nLactate 4.8 mmol/L\nCK 1,150 U/L\nPlain radiograph of the leg: soft-tissue gas tracking along fascial planes\nLRINEC score: 9 (high risk)\nBlood cultures: drawn, pending"
+     "content": "WBC 22.4 ×10³/µL with bandemia\nNa 128 mEq/L\nGlucose 318 mg/dL\nCreatinine 2.4 mg/dL (baseline 1.4)\nCRP 290 mg/L\nLactate 4.8 mmol/L\nCK 1,150 U/L\nPlain radiograph of the leg: soft-tissue gas tracking along fascial planes\nLRINEC score: at least 10 (high risk)\nBlood cultures: drawn, pending"
     },
     {
      "type": "question",
@@ -4390,7 +4390,7 @@
       "Apply topical antibiotics and elevate the limb"
      ],
      "answer": 1,
-     "explanation": "Emergent surgical exploration with wide debridement is the single most important, definitive intervention in necrotizing fasciitis and the strongest determinant of survival; it should not be delayed. Obtaining an MRI first can dangerously delay surgery—imaging may support the diagnosis but a high clinical suspicion (and findings like soft-tissue gas and LRINEC 9) warrants going straight to the operating room. Admitting for antibiotics and serial exams while deferring surgery for 24 hours allows ongoing tissue necrosis and sepsis progression, increasing mortality. Topical antibiotics and elevation are grossly inadequate for a deep, rapidly spreading necrotizing infection. Broad-spectrum IV antibiotics and aggressive resuscitation are essential adjuncts but do not replace surgery."
+     "explanation": "Emergent surgical exploration with wide debridement is the single most important, definitive intervention in necrotizing fasciitis and the strongest determinant of survival; it should not be delayed. Obtaining an MRI first can dangerously delay surgery—imaging may support the diagnosis but a high clinical suspicion (and findings like soft-tissue gas and LRINEC at least 10) warrants going straight to the operating room. Admitting for antibiotics and serial exams while deferring surgery for 24 hours allows ongoing tissue necrosis and sepsis progression, increasing mortality. Topical antibiotics and elevation are grossly inadequate for a deep, rapidly spreading necrotizing infection. Broad-spectrum IV antibiotics and aggressive resuscitation are essential adjuncts but do not replace surgery."
     },
     {
      "type": "question",

@@ -4031,7 +4031,7 @@
     {
      "type": "result",
      "label": "LABS & IMAGING",
-     "content": "WBC 24.5 ×10³/µL with bandemia\nSodium 128 mEq/L\nGlucose 412 mg/dL\nCreatinine 2.1 mg/dL (baseline 1.0)\nC-reactive protein 280 mg/L\nLactate 4.8 mmol/L\nCreatine kinase 1,450 U/L\nPlain radiograph: soft-tissue gas tracking along the fascial planes\nLRINEC score: 9 (high risk)"
+     "content": "WBC 24.5 ×10³/µL with bandemia\nSodium 128 mEq/L\nGlucose 412 mg/dL\nCreatinine 2.1 mg/dL (baseline 1.0)\nC-reactive protein 280 mg/L\nLactate 4.8 mmol/L\nCreatine kinase 1,450 U/L\nPlain radiograph: soft-tissue gas tracking along the fascial planes\nLRINEC score: at least 10 (high risk)"
     },
     {
      "type": "question",

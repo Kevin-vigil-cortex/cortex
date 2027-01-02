@@ -2207,7 +2207,7 @@
         },
         {
           "i": 3,
-          "why": "Three quarters would require the mother to carry the allele on both X chromosomes, which a carrier does not.",
+          "why": "Three quarters does not arise here: each son receives one of her two X chromosomes, so the chance is one half.",
           "weakest": true
         },
         {
@@ -2301,7 +2301,7 @@
         },
         {
           "i": 2,
-          "why": "One quarter is the fraction of any one specific two-gene genotype class, not a phenotype class here.",
+          "why": "One quarter is the fraction heterozygous for both genes, which is only part of the double-dominant class.",
           "weakest": true
         },
         {

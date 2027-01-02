@@ -5,17 +5,27 @@ const assert = require('node:assert/strict'),
   test = require('node:test');
 const root = path.resolve(__dirname, '..'),
   read = p => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8'));
-const record = read('content/content-corrections-2027-01-01.json');
+const records = ['2027-01-01', '2027-01-02'].map(date => read(`content/content-corrections-${date}.json`));
+const findById = (node, id) => {
+  if (!node || typeof node !== 'object') return null;
+  if (node.id === id) return node;
+  for (const child of Object.values(node)) {
+    const found = findById(child, id);
+    if (found) return found;
+  }
+  return null;
+};
 
 test('every recorded correction matches the live bank and names a source', () => {
-  assert.equal(record.independentReview, 'pending');
+  for (const record of records) assert.equal(record.independentReview, 'pending');
   const banks = new Map(),
     last = new Map();
-  for (const change of record.changes) last.set(change.id + change.path, change);
+  for (const change of records.flatMap(record => record.changes))
+    last.set(change.file + change.id + change.path, change);
   for (const change of last.values()) {
     if (!banks.has(change.file)) banks.set(change.file, read(change.file));
     const bank = banks.get(change.file),
-      item = (bank.cases || bank).find(x => x.id === change.id);
+      item = change.id ? findById(bank, change.id) : bank;
     const value = change.path
       .slice(1)
       .split('/')
@@ -41,4 +51,9 @@ test('case explanations do not cite bare option letters, which the site cannot r
           /\([A-F] (?:wrong|is false)|(?<!option )\b[A-F] is wrong:|\(correct answer/i,
           c.id + ' ' + stage.label
         );
+});
+
+test('MCAT reading explanations cite the option letters shown on screen, not numbers', () => {
+  for (const passage of read('data/mcat-cars.json'))
+    for (const q of passage.questions) assert.doesNotMatch(q.explanation, /\boptions? (?:index )?\d/i, q.id);
 });

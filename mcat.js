@@ -94,10 +94,10 @@ async function loadMCAT() {
 }
 const MCAT_DATA = [
   ['outline', 'data/mcat-outline.json?v=2', 'content map'],
-  ['cards', 'data/mcat-cards.json?v=2', 'flashcards'],
-  ['questions', 'data/mcat-questions.json?v=5', 'question drills'],
-  ['cars', 'data/mcat-cars.json?v=4', 'CARS passages'],
-  ['sci', 'data/mcat-science-passages.json?v=8', 'science passages'],
+  ['cards', 'data/mcat-cards.json?v=3', 'flashcards'],
+  ['questions', 'data/mcat-questions.json?v=6', 'question drills'],
+  ['cars', 'data/mcat-cars.json?v=5', 'CARS passages'],
+  ['sci', 'data/mcat-science-passages.json?v=9', 'science passages'],
 ];
 function mcatDataPresent(key) {
   return key === 'outline'

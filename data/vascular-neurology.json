@@ -209,7 +209,7 @@
     {
      "type": "result",
      "label": "IMAGING & SCORING",
-     "content": "Non-contrast head CT: no hemorrhage, no acute infarct.\nCT angiography neck: 70% stenosis of the left internal carotid artery.\nECG: normal sinus rhythm, no AF.\nABCD2 components: Age ≥60 (1), BP ≥140/90 (1), unilateral weakness (2), duration ≥60 min (0; was ~15 min so 1 point), diabetes (0).\nFingerstick glucose: 104 mg/dL"
+     "content": "Non-contrast head CT: no hemorrhage, no acute infarct.\nCT angiography neck: 70% stenosis of the left internal carotid artery.\nECG: normal sinus rhythm, no AF.\nABCD2 components: Age ≥60 (1), BP ≥140/90 (1), unilateral weakness (2), duration 10–59 min (1), diabetes (0).\nFingerstick glucose: 104 mg/dL"
     },
     {
      "type": "question",
@@ -1527,7 +1527,7 @@
     {
      "type": "result",
      "label": "LABS & IMAGING",
-     "content": "Non-contrast CT head: no hemorrhage, no established infarct\nMRI brain (DWI): tiny punctate left frontal cortical infarct\nCTA neck: 85% stenosis of the left internal carotid artery with ulcerated plaque\nGlucose 110 mg/dL; LDL 158 mg/dL\nECG: normal sinus rhythm\nABCD2 score: 6 (high risk)"
+     "content": "Non-contrast CT head: no hemorrhage, no established infarct\nMRI brain (DWI): tiny punctate left frontal cortical infarct\nCTA neck: 85% stenosis of the left internal carotid artery with ulcerated plaque\nGlucose 110 mg/dL; LDL 158 mg/dL\nECG: normal sinus rhythm\nABCD2 score: 5 (high risk)"
     },
     {
      "type": "question",
