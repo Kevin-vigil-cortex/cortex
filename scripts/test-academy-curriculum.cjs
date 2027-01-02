@@ -24,7 +24,7 @@ const NEURO_ENTRIES =
   neuro.neuroCodeLessons.length +
   neuro.simulations.length +
   JSON.parse(fs.readFileSync('data/neuro-projects.json')).projects.length;
-const ENTRIES = 128 + NEURO_ENTRIES + SHIFT_ENCOUNTERS + DAT_UNITS;
+const ENTRIES = 159 + NEURO_ENTRIES + SHIFT_ENCOUNTERS + DAT_UNITS;
 // Nothing in the index is a draft any more, so the draft rules are tested on a copy that has one.
 const withDraft = () => {
   const copy = clone(data);
@@ -41,7 +41,7 @@ test('index resolves all current lesson IDs and keeps drafts distinct from revis
   assert.equal(data.connections.length, 23);
   assert.equal(new Set(data.entries.map(e => e.track)).size, DAT_UNITS ? 7 : 6);
   assert.equal(data.entries.filter(e => e.status === 'draft').length, 0);
-  assert.equal(data.entries.filter(e => e.track === 'reference' && e.kind === 'Lesson').length, 22);
+  assert.equal(data.entries.filter(e => e.track === 'reference' && e.kind === 'Lesson').length, 40);
   assert.ok(data.entries.every(e => /pending/.test(e.reviewStatus)));
   for (const e of data.entries) assert.equal(Core.contextKey(e.url), e.id);
   for (const card of data.cards) assert.ok(new Set(card.links.map(e => e.track)).size > 1);

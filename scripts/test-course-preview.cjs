@@ -7,6 +7,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const Progress = require('../auth-progress.js');
+const { closeCourses } = require('./fixtures/close-courses.cjs');
 
 const KEY = 'cortex-preview-access-v1';
 const app = fs.readFileSync('app.js', 'utf8');
@@ -37,7 +38,7 @@ class Storage {
 }
 function tracks() {
   const context = vm.createContext({ window: {} });
-  vm.runInContext(fs.readFileSync('academy.js', 'utf8'), context);
+  vm.runInContext(closeCourses(fs.readFileSync('academy.js', 'utf8')), context);
   return JSON.parse(JSON.stringify(context.window.CortexAcademy.tracks));
 }
 const TRACKS = tracks();
@@ -60,7 +61,7 @@ function gates(seed, { host = 'cortexmedical.academy', search = '' } = {}) {
   return Object.assign(JSON.parse(JSON.stringify(lists)), { tag });
 }
 
-test('the catalog closes the three courses still under review (the lab opened in 2.36.0, neuroengineering in 2.36.5)', () => {
+test('the fixture closes three courses (every course is open on the live site since 2.49.0)', () => {
   assert.deepEqual(
     TRACKS.filter(t => !t.available)
       .map(t => t.id)

@@ -1,0 +1,144 @@
+{
+ "format": "cortex-content-corrections",
+ "checkedOn": "2027-01-02",
+ "checkedBy": "AI check against the listed sources",
+ "independentReview": "pending",
+ "scope": "Third pass, before the closed courses opened: all drug, microbe and laboratory cards, the performance-drug module and every Learn to Learn lesson. Not a clinician review.",
+ "notes": [
+  "The performance-drug module and the Learn to Learn lessons needed no factual change.",
+  "Vigabatrin keeps its REMS note: the FDA still listed the program as active in March 2026."
+ ],
+ "changes": [
+  {
+   "file": "data/pharm.json",
+   "id": "anticoagulants-14",
+   "path": "/indications",
+   "before": "STEMI; increasingly used in acute ischemic stroke.",
+   "after": "STEMI; acute ischemic stroke within 4.5 hours of onset (an alternative to alteplase).",
+   "sources": [
+    "https://professional.heart.org/en/science-news/2026-guideline-for-the-early-management-of-/top-things-to-know"
+   ]
+  },
+  {
+   "file": "data/pharm.json",
+   "id": "penicillins-2",
+   "path": "/pearl",
+   "before": "The 'V' = oral form (acid-stable). First-line for strep pharyngitis and rheumatic fever secondary prophylaxis.",
+   "after": "The 'V' = oral form (acid-stable). First-line for strep pharyngitis. For rheumatic fever secondary prophylaxis, IM benzathine penicillin G every 3-4 weeks is the usual choice and twice-daily oral penicillin V is the alternative.",
+   "sources": [
+    "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/acute-rheumatic-fever.html"
+   ]
+  },
+  {
+   "file": "data/pharm.json",
+   "id": "cephalosporins-7",
+   "path": "/pearl",
+   "before": "Only cephalosporin with MRSA coverage (binds PBP2a). Does NOT cover Pseudomonas - distinguishes it from cefepime/ceftazidime.",
+   "after": "Binds PBP2a, so it covers MRSA; ceftobiprole is the only other cephalosporin that does. Does NOT cover Pseudomonas - distinguishes it from cefepime/ceftazidime.",
+   "sources": [
+    "https://www.fda.gov/news-events/press-announcements/fda-approves-new-antibiotic-three-different-uses"
+   ]
+  },
+  {
+   "file": "data/pharm.json",
+   "id": "protein-synth-3",
+   "path": "/indications",
+   "before": "H. pylori triple therapy, CAP/atypicals, MAC, strep pharyngitis in PCN-allergic.",
+   "after": "CAP/atypicals, MAC, strep pharyngitis in PCN-allergic; H. pylori triple therapy only when the strain is shown to be susceptible.",
+   "sources": [
+    "https://pubmed.ncbi.nlm.nih.gov/39626064/"
+   ]
+  },
+  {
+   "file": "data/pharm.json",
+   "id": "protein-synth-3",
+   "path": "/pearl",
+   "before": "Strong CYP3A4 inhibitor. Classic component of H. pylori regimen (PPI + clarithromycin + amoxicillin).",
+   "after": "Strong CYP3A4 inhibitor. The classic H. pylori triple regimen (PPI + clarithromycin + amoxicillin) has lost ground to resistance; bismuth quadruple therapy is now preferred.",
+   "sources": [
+    "https://pubmed.ncbi.nlm.nih.gov/39626064/"
+   ]
+  },
+  {
+   "file": "data/pharm.json",
+   "id": "gi-1",
+   "path": "/indications",
+   "before": "GERD, peptic ulcer disease, H. pylori (triple therapy), Zollinger-Ellison syndrome, erosive esophagitis.",
+   "after": "GERD, peptic ulcer disease, H. pylori (with antibiotics, usually bismuth quadruple therapy), Zollinger-Ellison syndrome, erosive esophagitis.",
+   "sources": [
+    "https://pubmed.ncbi.nlm.nih.gov/39626064/"
+   ]
+  },
+  {
+   "file": "data/pharm.json",
+   "id": "respiratory-1",
+   "path": "/pearl",
+   "before": "First-line acute reliever; rising SABA use signals poor control. Also shifts K+ intracellularly to treat hyperkalemia.",
+   "after": "Fast relief, but not safe as the only asthma treatment: GINA prefers as-needed low-dose ICS-formoterol as the reliever in adults and adolescents. Rising SABA use signals poor control. Also shifts K+ intracellularly to treat hyperkalemia.",
+   "sources": [
+    "https://www.aafp.org/pubs/afp/issues/2020/0615/p762.html",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC8719459"
+   ]
+  },
+  {
+   "file": "data/micro.json",
+   "id": "enterics-13",
+   "path": "/treatment",
+   "before": "Bismuth quadruple therapy preferred (PPI + bismuth + tetracycline + metronidazole); clarithromycin triple therapy (PPI + clarithromycin + amoxicillin) only where local clarithromycin resistance is low and no prior macrolide exposure",
+   "after": "Bismuth quadruple therapy preferred (PPI + bismuth + tetracycline + metronidazole); clarithromycin triple therapy (PPI + clarithromycin + amoxicillin) only when testing shows the strain is clarithromycin-susceptible",
+   "sources": [
+    "https://pubmed.ncbi.nlm.nih.gov/39626064/"
+   ]
+  },
+  {
+   "file": "data/micro.json",
+   "id": "curved-gn-5",
+   "path": "/treatment",
+   "before": "Bismuth quadruple therapy preferred (PPI + bismuth + tetracycline + metronidazole); clarithromycin triple therapy (PPI + clarithromycin + amoxicillin) only where local clarithromycin resistance is low and no prior macrolide exposure",
+   "after": "Bismuth quadruple therapy preferred (PPI + bismuth + tetracycline + metronidazole); clarithromycin triple therapy (PPI + clarithromycin + amoxicillin) only when testing shows the strain is clarithromycin-susceptible",
+   "sources": [
+    "https://pubmed.ncbi.nlm.nih.gov/39626064/"
+   ]
+  },
+  {
+   "file": "data/micro.json",
+   "id": "mycobacteria-spiro-3",
+   "path": "/treatment",
+   "before": "Macrolide (azithromycin or clarithromycin) + ethambutol +/- rifabutin; azithromycin or clarithromycin prophylaxis if CD4<50",
+   "after": "Macrolide (azithromycin or clarithromycin) + ethambutol +/- rifabutin; azithromycin or clarithromycin prophylaxis if CD4<50 only when effective antiretroviral therapy is not started right away or is not suppressing the virus",
+   "sources": [
+    "https://clinicalinfo.hiv.gov/en/node/9348"
+   ]
+  },
+  {
+   "file": "data/micro.json",
+   "id": "mycobacteria-spiro-3",
+   "path": "/pearl",
+   "before": "Most common NTM causing disseminated disease in AIDS; prophylaxis with azithromycin when CD4<50; rifabutin preferred over rifampin (less CYP induction with antiretrovirals)",
+   "after": "Most common NTM causing disseminated disease in AIDS; starting antiretroviral therapy right away replaces routine azithromycin prophylaxis at CD4<50; rifabutin preferred over rifampin (less CYP induction with antiretrovirals)",
+   "sources": [
+    "https://clinicalinfo.hiv.gov/en/node/9348"
+   ]
+  },
+  {
+   "file": "data/micro.json",
+   "id": "rna-viruses-10",
+   "path": "/treatment",
+   "before": "Supportive (avoid NSAIDs/aspirin in dengue); Yellow fever live-attenuated vaccine; dengue vaccine (Dengvaxia) only for seropositive",
+   "after": "Supportive (avoid NSAIDs/aspirin in dengue); Yellow fever live-attenuated vaccine; no dengue vaccine is currently available in the US (Dengvaxia, which was only for people with past infection, was discontinued)",
+   "sources": [
+    "https://www.cdc.gov/dengue/hcp/vaccine/index.html"
+   ]
+  },
+  {
+   "file": "data/labs.json",
+   "id": "bmp-2",
+   "path": "/pearl",
+   "before": "Hemolysis, collection and transport problems can raise measured potassium. Reconcile an unexpected value promptly with sample quality, an appropriate repeat and the clinical situation. Lack of typical ECG changes does not exclude risk from severe hyperkalaemia.",
+   "after": "Hemolysis, collection and transport problems can raise measured potassium. Reconcile an unexpected value promptly with sample quality, an appropriate repeat and the clinical situation. Lack of typical ECG changes does not exclude risk from severe hyperkalemia.",
+   "sources": [
+    "US spelling used across the site"
+   ]
+  }
+ ]
+}

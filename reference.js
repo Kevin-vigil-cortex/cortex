@@ -513,7 +513,7 @@ async function renderReference() {
   if (typeof stopTimer === 'function') stopTimer();
   if (typeof session !== 'undefined') session = null;
   const requestedUrl = location.pathname + location.search;
-  await AcademyLessons.load('reference', 'data/medicine-foundations.json?v=7');
+  await AcademyLessons.load('reference', 'data/medicine-foundations.json?v=8');
   if (
     StudyStorage.paused ||
     MED_VIEW !== requestedView ||
@@ -563,14 +563,14 @@ async function renderReference() {
       : `${MED_PHASE_LABEL[hub.next?.node?.phase] || 'Medicine'} · Step ${(hub.next?.index || 0) + 1} of ${hub.pathTotal}`;
     const main = el(`<main class="panel med-hub medx-hub">
     <section class="medx-hero">
-      <div class="medx-hero-top"><span class="label">Preclinical foundations</span><span class="medx-count">Mechanisms · ECG · Laboratory reasoning</span></div>
+      <div class="medx-hero-top"><span class="label">For medical students</span><span class="medx-count">40 lessons · 20 ECG patterns · 600+ cards</span></div>
       <h1>Medicine.</h1>
-      <p class="sub">Connect physiology, anatomy and mechanisms with ECG and laboratory interpretation, then explain what the evidence does and does not establish.</p>
+      <p class="sub">Learn how the body fails, organ by organ, then practice reading the labs, the ECG and the patient. Start with any lesson.</p>
       ${freeNote}
     </section>
     ${AcademyLessons.catalog('reference')}
-    <h2>Existing reference path</h2>
-    <p class="course-caption">This 81-step library is draft material with a separate review scope. Reference reading, recall practice and clinical decisions are different activities; completion is not a clinical credential.</p>
+    <h2>Drug, microbe and lab cards</h2>
+    <p class="course-caption">An 81-step path through 600+ cards to read and recall. The cards have not been reviewed by an outside expert yet, so check a trusted source before any clinical decision.</p>
     <section class="medx-resume" aria-label="Recommended next step">
       <div class="medx-resume-copy">
         <span class="label">${hub.pathComplete ? 'Reference path complete' : hub.pathDone ? 'Continue reference study' : 'Reference entry'}</span>

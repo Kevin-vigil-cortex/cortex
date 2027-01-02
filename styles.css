@@ -7148,3 +7148,39 @@ main.nx-bench > :is(.connect-context, .connect-return) { max-width: 1180px; marg
   .nx-cp-result { padding: 20px 18px 22px; }
   .nx-cp-actions .btn { flex: 1 1 100%; }
 }
+
+/* ----- Anatomy: "Click the body" game and page order ----- */
+.ag-home { margin: 28px 0 0; padding: clamp(22px, 4vw, 38px); border-radius: var(--radius-lg); background: #0a1630; color: #fff; }
+.ag-home .label { color: #b9c6e2; }
+.ag-home h2 { margin: 6px 0 8px; color: #fff; font-family: var(--serif); font-size: clamp(34px, 5vw, 48px); font-weight: 500; line-height: 1.05; }
+.ag-home-copy p { max-width: 60ch; color: #d5def0; }
+.ag-scopes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 24px; }
+.ag-scope { display: flex; flex-direction: column; gap: 6px; min-height: 132px; padding: 16px; border: 1px solid rgba(255, 255, 255, .28); border-radius: var(--radius); text-align: left; transition: background .15s, border-color .15s; }
+.ag-scope:hover:not(:disabled) { border-color: #fff; background: rgba(255, 255, 255, .08); }
+.ag-scope:focus-visible { outline-color: #fff; }
+.ag-scope:disabled { opacity: .6; cursor: default; }
+.ag-scope strong { font-size: 18px; }
+.ag-scope span { color: #d5def0; font-size: 14px; line-height: 1.45; }
+.ag-scope small { margin-top: auto; color: #fff; font-size: 13px; font-weight: 650; }
+.anat-atlas { margin-top: 48px; }
+.anat-atlas + .academy-foundation { margin-top: 48px; }
+#app main.ag-stage { animation: none; }
+@media (max-width: 640px) { .ag-stage { padding-top: 16px; } .ag-stage .anat-img { width: min(100%, calc(56vh * var(--r))); } .ag-progress { margin-bottom: 12px; } }
+.ag-progress { display: flex; gap: 4px; max-width: 620px; margin: 0 auto 20px; }
+.ag-progress i { flex: 1; height: 5px; border-radius: 3px; background: var(--line); }
+.ag-progress .now { background: var(--text); }
+.ag-progress .good { background: var(--green); }
+.ag-progress .half { background: #d09a1c; }
+.ag-progress .bad { background: var(--red); }
+.ag-stage .anat-prompt:focus { outline: none; }
+.ag-stage .anat-q { max-width: 620px; margin: 6px auto 0; font-size: clamp(19px, 2.6vw, 23px); line-height: 1.35; }
+.ag-status { max-width: 620px; min-height: 26px; margin: 6px auto 0; color: var(--red); font-weight: 650; text-align: center; }
+.ag-stars { margin: 10px 0 0; color: #b57a00; font-size: 44px; letter-spacing: .1em; }
+.ag-review { max-width: 620px; margin: 36px auto 0; }
+.ag-review h2 { font-size: 20px; }
+.ag-review ul { margin: 14px 0 0; list-style: none; }
+.ag-review li { padding: 14px 0; border-top: 1px solid var(--line); }
+.ag-review li span { margin-left: 10px; color: var(--dim); font-size: 14px; }
+.ag-review li p { margin-top: 4px; color: var(--body); }
+@media (max-width: 860px) { .ag-scopes { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 420px) { .ag-scopes { gap: 8px; } .ag-scope { padding: 13px; } }

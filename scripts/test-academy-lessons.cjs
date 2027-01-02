@@ -145,11 +145,11 @@ function harness(saved = new Map(), data = original) {
   const h = harness();
   await h.api.load(section, file);
   const course = h.internal.courses.get(section);
-  assert.equal(original.lessons.length, section === 'anatomy' ? 12 : 22);
+  assert.equal(original.lessons.length, section === 'anatomy' ? 25 : 40);
   assert.ok(original.lessons.every(h.internal.validLesson));
   assert.equal(
     original.lessons.flatMap(lesson => lesson.steps.filter(step => step.kind === 'check')).length,
-    section === 'anatomy' ? 30 : 60
+    section === 'anatomy' ? 69 : 114
   );
   if (original.groups) {
     const catalog = h.api.catalog(section);

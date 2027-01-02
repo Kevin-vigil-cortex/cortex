@@ -5,7 +5,9 @@ const assert = require('node:assert/strict'),
   test = require('node:test');
 const root = path.resolve(__dirname, '..'),
   read = p => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8'));
-const records = ['2027-01-01', '2027-01-02'].map(date => read(`content/content-corrections-${date}.json`));
+const records = ['2027-01-01', '2027-01-02', '2027-01-02b'].map(date =>
+  read(`content/content-corrections-${date}.json`)
+);
 const findById = (node, id) => {
   if (!node || typeof node !== 'object') return null;
   if (node.id === id) return node;

@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "title": "Click the body: function clues",
+  "authoredOn": "2027-01-02",
+  "author": "coding agent (Claude), original text",
+  "reviewStatus": "Checked against the atlas descriptions and OpenStax Anatomy and Physiology 2e. Independent anatomy and physiology review is pending.",
+  "sources": [
+    { "title": "OpenStax Anatomy and Physiology 2e", "url": "https://openstax.org/books/anatomy-and-physiology-2e" }
+  ],
+  "clues": {
+    "heart": {
+      "right-atrium": "Click the chamber that fills with oxygen-poor blood coming back from the body.",
+      "right-ventricle": "Click the chamber that pumps blood to the lungs.",
+      "left-atrium": "Click the chamber that fills with oxygen-rich blood coming back from the lungs.",
+      "left-ventricle": "Click the chamber that has to create enough pressure to push blood around the whole body.",
+      "aorta": "Click the vessel that carries blood out of the left ventricle.",
+      "pulmonary-trunk": "Click the single large vessel that leaves the right ventricle before it splits in two.",
+      "superior-vena-cava": "Click the vein that returns blood from the head and arms.",
+      "inferior-vena-cava": "Click the vein that returns blood from the legs and abdomen.",
+      "pulmonary-veins": "Click the veins that carry oxygen-rich blood."
+    },
+    "brain-lateral": {
+      "frontal-lobe": "Click the lobe that handles planning and personality.",
+      "parietal-lobe": "Click the lobe that receives touch and builds your sense of where things are in space.",
+      "temporal-lobe": "Click the lobe that processes sound.",
+      "occipital-lobe": "Click the lobe that processes what you see.",
+      "cerebellum": "Click the part that keeps movement smooth and balanced.",
+      "medulla": "Click the lowest part of the brainstem, which helps control breathing, heart rate and blood pressure.",
+      "precentral-gyrus": "Click the strip of cortex that sends out commands for voluntary movement.",
+      "postcentral-gyrus": "Click the strip of cortex that receives touch from the opposite side of the body."
+    },
+    "brain-sagittal": {
+      "corpus-callosum": "Click the band of fibers that lets the left and right hemispheres share information.",
+      "thalamus": "Click the relay station that passes most sensory signals to the cortex.",
+      "hypothalamus": "Click the region that regulates body temperature, hunger and thirst, and controls the pituitary.",
+      "pituitary-gland": "Click the gland that releases growth hormone and ADH into the blood.",
+      "pineal-gland": "Click the gland that releases melatonin at night.",
+      "medulla": "Click the part of the brainstem that joins the spinal cord."
+    },
+    "neuron": {
+      "dendrites": "Click the branches that receive signals from other neurons.",
+      "nucleus": "Click the part that holds the cell's DNA.",
+      "axon-hillock": "Click the cone where the cell body narrows into the axon, next to where an action potential begins.",
+      "axon": "Click the long fiber that carries the action potential away from the cell body.",
+      "myelin-sheath": "Click the insulation that makes conduction faster.",
+      "node-of-ranvier": "Click the gap where the action potential is renewed.",
+      "axon-terminal": "Click the place where neurotransmitter is released."
+    },
+    "respiratory": {
+      "larynx": "Click the part that makes your voice.",
+      "trachea": "Click the single tube, held open by C-shaped cartilage, that carries air toward both lungs.",
+      "right-main-bronchus": "Click the airway where an inhaled object most often lodges, because it is wider and steeper.",
+      "right-middle-lobe": "Click the lobe that only the right lung has.",
+      "diaphragm": "Click the muscle that flattens to draw air in."
+    },
+    "kidney": {
+      "renal-cortex": "Click the outer layer, where the glomeruli filter blood.",
+      "renal-pyramid": "Click a cone of medulla, where loops of Henle help concentrate urine.",
+      "minor-calyx": "Click a small cup that catches urine as it drips from a papilla.",
+      "renal-pelvis": "Click the funnel that collects urine from the calyces.",
+      "ureter": "Click the tube that squeezes urine down to the bladder.",
+      "renal-artery": "Click the vessel that brings blood in to be filtered.",
+      "renal-vein": "Click the vessel that carries filtered blood away from the kidney.",
+      "renal-capsule": "Click the tough outer covering that protects the kidney."
+    },
+    "eye": {
+      "cornea": "Click the clear front surface that does most of the bending of light.",
+      "iris": "Click the colored ring of muscle that controls how much light gets in.",
+      "pupil": "Click the opening that light passes through.",
+      "lens": "Click the part that changes shape to focus on near objects.",
+      "optic-nerve": "Click the cable that carries visual signals to the brain.",
+      "sclera": "Click the tough white coat that holds the eye's shape.",
+      "vitreous-body": "Click the clear gel that fills the large space behind the lens.",
+      "ciliary-body": "Click the part that makes aqueous humor and pulls on the lens fibers.",
+      "fovea": "Click the tiny pit that gives you your sharpest vision."
+    },
+    "ear": {
+      "auricle": "Click the part that collects sound from the air.",
+      "tympanic-membrane": "Click the membrane that sound waves set vibrating.",
+      "stapes": "Click the smallest bone in the body, which pushes on the inner ear.",
+      "cochlea": "Click the spiral that turns vibration into nerve signals for hearing.",
+      "semicircular-canals": "Click the loops that sense when your head turns.",
+      "eustachian-tube": "Click the tube that opens when your ears pop.",
+      "vestibulocochlear-nerve": "Click the nerve that carries hearing and balance signals to the brain."
+    },
+    "skeleton": {
+      "skull": "Click the bones that protect the brain.",
+      "ribs": "Click the curved bones that lift when you take a deep breath.",
+      "clavicle": "Click the strut that props the shoulder away from the chest.",
+      "femur": "Click the longest and strongest bone in the body.",
+      "patella": "Click the bone that sits inside a tendon and gives the thigh muscles better leverage.",
+      "tibia": "Click the leg bone that carries most of your weight below the knee.",
+      "vertebral-column": "Click the stack of bones that surrounds and protects the spinal cord."
+    },
+    "skull": {
+      "mandible": "Click the bone that moves when you chew.",
+      "maxilla": "Click the bone that holds the upper teeth.",
+      "frontal": "Click the bone that forms the forehead.",
+      "zygomatic": "Click the cheekbone.",
+      "nasal": "Click the bone that forms the bridge of the nose."
+    },
+    "spine": {
+      "atlas": "Click the ring-shaped vertebra that holds up the skull and lets you nod yes.",
+      "axis": "Click the vertebra whose peg lets you shake your head no.",
+      "thoracic-vertebrae": "Click the vertebrae that the ribs attach to.",
+      "lumbar-vertebrae": "Click the large vertebrae that carry the most weight in the lower back.",
+      "sacrum": "Click the fused bones that join the spine to the pelvis."
+    },
+    "thorax": {
+      "true-ribs": "Click a rib that reaches the sternum through its own cartilage.",
+      "false-ribs": "Click a rib whose cartilage joins the cartilage of the rib above it.",
+      "sternum-body": "Click the bone you press on during chest compressions."
+    },
+    "hand": {
+      "scaphoid": "Click the carpal bone that is broken most often, usually in a fall on an outstretched hand.",
+      "trapezium": "Click the carpal bone whose saddle joint lets the thumb move so freely.",
+      "metacarpals": "Click the bones inside the palm."
+    },
+    "foot": {
+      "calcaneus": "Click the heel bone, where the Achilles tendon attaches.",
+      "talus": "Click the bone that carries body weight from the leg into the foot."
+    },
+    "muscles-anterior": {
+      "deltoid": "Click the muscle that lifts the arm out to the side.",
+      "pectoralis-major": "Click the chest muscle that pulls the arm across the body.",
+      "biceps-brachii": "Click the muscle that bends the elbow and turns the palm up.",
+      "rectus-abdominis": "Click the muscle that curls the trunk forward in a sit-up.",
+      "tibialis-anterior": "Click the muscle that lifts the front of the foot when you step.",
+      "sternocleidomastoid": "Click the neck muscle that turns the head to the opposite side.",
+      "masseter": "Click the muscle at the angle of the jaw that clenches the teeth."
+    },
+    "muscles-posterior": {
+      "triceps-brachii": "Click the muscle that straightens the elbow.",
+      "gluteus-maximus": "Click the muscle that drives you up a flight of stairs.",
+      "latissimus-dorsi": "Click the broad back muscle that pulls you up to a bar.",
+      "gastrocnemius": "Click the two-headed calf muscle that helps you stand on your toes and also bends the knee.",
+      "calcaneal-tendon": "Click the tendon that connects the calf to the heel."
+    }
+  }
+}

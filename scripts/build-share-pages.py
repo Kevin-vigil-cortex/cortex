@@ -35,10 +35,10 @@ PAGES = {
         'card': 'academy',
         'title': 'Course catalog — Cortex Medical Academy',
         'description': (
-            'Choose what you want to learn: MCAT preparation, DAT preparation, Clinical Scenarios, '
-            'Neuroengineering and the Alzheimer’s Histology Lab. Free, no account.'
+            'Free, no account: MCAT preparation, DAT preparation, Learn to Learn, Clinical Scenarios, '
+            'Anatomy & Physiology, Medicine, Neuroengineering and the Alzheimer’s Histology Lab.'
         ),
-        'keywords': 'free medical courses, MCAT prep, DAT prep, clinical case practice, neuroengineering course, histology lab simulation',
+        'keywords': 'free medical courses, MCAT prep, DAT prep, anatomy and physiology, medicine for medical students, clinical case practice, neuroengineering course, histology lab simulation',
     },
     'mcat': {
         'note': 'the MCAT share card',

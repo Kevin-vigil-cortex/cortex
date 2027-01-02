@@ -402,7 +402,7 @@
     "units": "mEq/L",
     "high_means": "Hyperkalemia: renal failure, acidosis, cell lysis/rhabdo, K-sparing diuretics, ACEi/ARB, hypoaldosteronism",
     "low_means": "Hypokalemia: GI/renal losses, diuretics, alkalosis, insulin, beta-agonists, hyperaldosteronism",
-    "pearl": "Hemolysis, collection and transport problems can raise measured potassium. Reconcile an unexpected value promptly with sample quality, an appropriate repeat and the clinical situation. Lack of typical ECG changes does not exclude risk from severe hyperkalaemia.",
+    "pearl": "Hemolysis, collection and transport problems can raise measured potassium. Reconcile an unexpected value promptly with sample quality, an appropriate repeat and the clinical situation. Lack of typical ECG changes does not exclude risk from severe hyperkalemia.",
     "id": "bmp-2",
     "panel": "bmp",
     "panelName": "Basic Metabolic Panel (electrolytes, glucose, BUN, creatinine, Ca)",

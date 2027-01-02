@@ -17,20 +17,19 @@ for official AAMC materials or clinical judgment.
 | DAT | `/dat` | Timed science drills (216 items), six perceptual-ability generators, three reading-comprehension passages (50 questions), quantitative reasoning with the exam calculator, the first 21 lessons (all of Biology, one for each other section) and a coverage map of the 37 outline areas |
 | Learn to Learn | `/learn` | General, Business and Medical learning-method courses |
 | Clinical Scenarios | `/practice` | 87 Clinical Shift patients across 26 rotations, three longitudinal patient timelines, and a separately labeled classic bank of 2,600 cases in 26 specialties |
-| Anatomy | `/anatomy` | 12 foundation and regional lessons plus draft atlas explorers |
-| Medicine | `/medicine` | 22 mechanism and interpretation lessons, 20 synthetic ECG patterns, a draft reference pathway |
+| Anatomy & Physiology | `/anatomy` | A click-the-body game, a 16-picture atlas and 25 lessons (12 on location and regions, 13 on physiology) |
+| Medicine | `/medicine` | For medical students: 40 lessons, 20 synthetic ECG patterns, an 81-step path through drug, microbe and lab cards |
 | Neuroengineering | `/neuro` | 35 units in 7 modules, 65 checked coding exercises (12 for people new to Python, 14 in NumPy), 45 decision labs, 6 projects |
 | Alzheimer's Histology Lab | `/lab` | Two guided CPS I and CPS II silver stain tutorials, a virtual microscope and six illustrated comparisons based on Velasco (1992) |
 
-MCAT, DAT, Clinical Scenarios, Neuroengineering and the Alzheimer's Histology Lab are open on the
-public site right now. Learn to Learn, Anatomy and Medicine are closed for review
-(`available: false` in `academy.js`): their routes show an Under construction page in production
-and open only on localhost for development.
+Every track is open on the public site. Setting `available: false` in `academy.js` closes one: its
+route then shows an Under construction page in production and opens only on localhost for development.
 Course copies downloaded for offline study before a course closed keep working; the public download
 list simply stops offering closed courses. An invited reviewer can open a closed course on the live
 site by signing in with an email Kevin has granted in Supabase (`preview_access`, see
 `supabase/README.md`); the course's files are public either way, so this controls what the site
-shows, not what is published.
+shows, not what is published. Tests close courses on purpose to keep this working
+(`scripts/fixtures/close-courses.cjs`).
 
 The Academy catalog at `/academy` describes audiences, prerequisites and review status,
 and connects the tracks through Academy Today, lesson discovery and a private portfolio.
@@ -52,7 +51,7 @@ auth.js, auth-progress.js, study-storage.js, study-backup.js
 academy*.js           catalog, Today planner, curriculum links, portfolio, storage view
 mcat*.js              MCAT course, coaching, rehearsal, repair and item-quality tools
 clinical-*.js         Clinical Shift and longitudinal patient timelines
-anatomy.js, reference.js, ekg.js, ecg-engine.js, performance-drugs.js
+anatomy.js, anatomy-game.js, reference.js, ekg.js, ecg-engine.js, performance-drugs.js
                       Anatomy and Medicine tracks
 neuro*.js, code-evaluator.js, python-runtime*.js
                       Neuroengineering track (Python runs in a Pyodide worker)

@@ -57,7 +57,7 @@ for filename, track, path in [('anatomy-foundations.json', 'anatomy', '/anatomy'
                               ('medicine-foundations.json', 'reference', '/medicine')]:
     for lesson in read(filename)['lessons']:
         add(track + ':' + lesson['id'], track, lesson['title'], lesson['objective'], path,
-            dict(lesson=lesson['id'], step=1), level='applied' if lesson.get('reflectRequired') or lesson['id'].startswith(('med-ecg', 'med-lab-interval', 'med-potassium', 'med-acid-base-comp', 'med-st-', 'med-ddimer', 'med-hemoglobin')) else 'foundation',
+            dict(lesson=lesson['id'], step=1), level='applied' if lesson.get('reflectRequired') or lesson['id'].startswith(('med-ecg', 'med-lab-interval', 'med-potassium', 'med-acid-base-comp', 'med-st-', 'med-ddimer', 'med-hemoglobin')) or lesson.get('group') in ('organs', 'systems', 'reasoning') else 'foundation',
             revision=lesson.get('revision', 1), sources=lesson['sources'])
 
 neuro = read('neuro.json')

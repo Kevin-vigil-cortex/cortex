@@ -1,18 +1,20 @@
 // Public availability contract: which Academy tracks are open on the live site, and how the
-// catalog and the offline download list present the closed ones. Guards against a track being
-// reopened (or a closed one advertised) by accident. Edit `available` in academy.js to change it.
+// catalog and the offline download list present closed ones. Guards against a track being closed or
+// opened by accident. Edit `available` in academy.js to change it.
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const { JSDOM } = require('jsdom');
+const { CLOSED, closeCourses } = require('./fixtures/close-courses.cjs');
 
+const ALL = ['mcat', 'dat', 'socrates', 'practice', 'anatomy', 'reference', 'neuro', 'lab'];
+// What stays open once the closed-course tests below have closed CLOSED. The lab has no offline pack
+// (conventions §1 rule 11), so the open packs are these four.
 const OPEN = ['mcat', 'dat', 'practice', 'neuro', 'lab'];
-const CLOSED = ['socrates', 'anatomy', 'reference'];
-// The lab is open but has no offline pack (conventions §1 rule 11), so the open packs are these four.
 const OPEN_PACKS = ['mcat', 'dat', 'practice', 'neuro'];
 
-function harness(local, preview = null) {
+function harness(local, preview = null, closed = CLOSED) {
   const dom = new JSDOM('<!doctype html><div id="app"></div>', {
     url: 'https://cortex.example/academy',
     runScripts: 'outside-only',
@@ -33,11 +35,24 @@ function harness(local, preview = null) {
     setView: node => w.document.querySelector('#app').replaceChildren(node),
   });
   w.topbar = () => w.el('<header>Academy</header>');
-  vm.runInContext(fs.readFileSync('academy.js', 'utf8'), context);
+  vm.runInContext(closeCourses(fs.readFileSync('academy.js', 'utf8'), closed), context);
   return { w, dom };
 }
 
-test('only MCAT, DAT, Clinical Scenarios, Neuroengineering and the lab are open to the public', () => {
+test('every course is open to the public, with no status label', () => {
+  const { w, dom } = harness(false, null, []);
+  const tracks = Array.from(w.CortexAcademy.tracks);
+  assert.deepEqual(
+    tracks.filter(t => t.available).map(t => t.id),
+    ALL
+  );
+  w.CortexAcademy.renderCatalog();
+  assert.equal(w.document.querySelectorAll('.academy-status, .academy-course--closed').length, 0);
+  assert.doesNotMatch(w.document.body.textContent, /View course status|In review/);
+  dom.window.close();
+});
+
+test('closing a course in the catalog closes that course only', () => {
   const { w, dom } = harness(false);
   // Array.from re-creates the list in this realm; jsdom's arrays fail deepEqual on prototype.
   const tracks = Array.from(w.CortexAcademy.tracks);
@@ -124,6 +139,12 @@ test('the public offline download list skips closed courses but keeps open ones'
   assert.deepEqual(
     manifest.packs.filter(pack => !localCheck(pack.id)).map(pack => pack.id),
     manifest.packs.map(pack => pack.id)
+  );
+  const live = evaluate(false, harness(false, null, []).w.CortexAcademy.tracks);
+  assert.equal(
+    manifest.packs.some(pack => live(pack.id)),
+    false,
+    'every pack is offered while every course is open'
   );
   const granted = vm.createContext({
     IS_LOCAL_PREVIEW: false,

@@ -1,8 +1,8 @@
 {
   "version": 3,
-  "title": "From mechanisms to interpretation",
-  "description": "Build physiology, pharmacology and microbiology foundations, then measure ECG patterns and explain laboratory findings in context.",
-  "reviewStatus": "Sources checked September 7, 2026. Independent clinical, pharmacist and microbiology review is pending. The existing 81-step reference library retains separate draft status.",
+  "title": "Medicine for medical students",
+  "description": "Build physiology, pharmacology and microbiology foundations, read ECGs and laboratory results, then work through the organ systems and the reasoning you need on the wards.",
+  "reviewStatus": "Foundation lessons checked against their sources September 7, 2026; organ-system and reasoning lessons January 2, 2027. Independent clinical, pharmacist and microbiology review is pending.",
   "authorship": "Original Cortex teaching examples and checks. Linked primary educational references support factual review; no patient-specific treatment instructions or new third-party figures.",
   "lessons": [
     {
@@ -8627,6 +8627,2269 @@
           "hash": "case-em-033"
         }
       ]
+    },
+    {
+      "id": "med-heart-failure",
+      "revision": 1,
+      "title": "Heart failure: too much behind, too little ahead",
+      "objective": "Explain the symptoms of left- and right-sided heart failure from pressure and flow, and say what the ejection fraction adds.",
+      "group": "organs",
+      "minutes": 10,
+      "sourceCheckedOn": "2027-01-02",
+      "reviewStatus": "Original fictional examples. Independent clinical review is pending.",
+      "review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null
+      },
+      "sources": [
+        {
+          "title": "NCBI Bookshelf: StatPearls: Heart Failure and Ejection Fraction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK553115/"
+        },
+        {
+          "title": "NCBI Bookshelf: StatPearls: Heart Failure With Preserved Ejection Fraction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK599960/"
+        },
+        {
+          "title": "American Heart Association: 2022 heart failure guideline, top things to know",
+          "url": "https://professional.heart.org/en/science-news/2022-guideline-for-the-management-of-heart-failure/top-things-to-know"
+        }
+      ],
+      "steps": [
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Heart failure means the heart cannot pump enough blood for the body's needs, or can do so only at high filling pressures. Two questions organize the findings. What is backing up behind the failing side? What is not reaching the organs ahead of it?"
+          ],
+          "table": {
+            "caption": "Which side is backing up?",
+            "columns": [
+              "Side",
+              "Blood backs up into",
+              "Typical findings"
+            ],
+            "rows": [
+              [
+                "Left",
+                "The lungs",
+                "Breathlessness, worse lying flat; crackles; waking at night short of breath"
+              ],
+              [
+                "Right",
+                "The veins of the body",
+                "Raised neck veins, leg swelling, enlarged liver"
+              ]
+            ]
+          },
+          "id": "med-heart-failure-1"
+        },
+        {
+          "kind": "check",
+          "prompt": "A patient sleeps on three pillows and has crackles at both lung bases. Neck veins are flat and there is no leg swelling. What best explains this?",
+          "options": [
+            "High pressure in the systemic veins",
+            "High pressure on the left side of the heart",
+            "Poor drainage of the lymphatic vessels in the legs",
+            "Low resistance in the arterioles"
+          ],
+          "id": "med-heart-failure-2",
+          "answer": 1,
+          "explanation": "Crackles and breathlessness when lying flat suggest fluid backing up into the lungs from a high left atrial pressure. Lying down brings more blood back to the heart and makes it worse. Right-sided signs are absent here."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "The ejection fraction sorts heart failure by how the left ventricle fails. It is reduced at 40% or below (HFrEF), mildly reduced at 41 to 49% (HFmrEF) and preserved at 50% or above (HFpEF). In HFpEF the ventricle is usually stiff. It empties a normal share of its blood but needs a high pressure to fill."
+          ],
+          "id": "med-heart-failure-3"
+        },
+        {
+          "kind": "check",
+          "prompt": "A patient has clear signs of heart failure and an ejection fraction of 60%. Which statement is correct?",
+          "options": [
+            "The problem can only be in the right ventricle",
+            "The ejection fraction must have been measured wrongly",
+            "Heart failure is possible, because filling may be poor",
+            "Heart failure is ruled out, because pumping is normal"
+          ],
+          "id": "med-heart-failure-4",
+          "answer": 2,
+          "explanation": "Ejection fraction describes the share of blood ejected, not the pressure needed to fill. A stiff ventricle can raise lung pressures while the fraction stays normal."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Low forward flow switches on the sympathetic and renin–angiotensin–aldosterone systems. These hold blood pressure for a while. Over months they raise afterload, retain salt and water, and remodel the heart. This explains treatment of HFrEF: a renin–angiotensin drug (often with a neprilysin inhibitor), a beta blocker, a mineralocorticoid receptor antagonist and an SGLT2 inhibitor. Loop diuretics relieve congestion."
+          ],
+          "id": "med-heart-failure-5"
+        },
+        {
+          "kind": "check",
+          "prompt": "Why does a beta blocker help in stable HFrEF, even though it can weaken contraction at first?",
+          "options": [
+            "It makes the ventricle stiffer and stronger",
+            "It removes extra fluid faster than a loop diuretic",
+            "It shields the heart from long-term sympathetic drive",
+            "It raises the heart rate to increase output"
+          ],
+          "id": "med-heart-failure-6",
+          "answer": 2,
+          "explanation": "Long-term sympathetic activation damages and remodels the heart. Beta blockers improve survival in HFrEF. They are started at a low dose when the patient is stable, not during severe decompensation."
+        },
+        {
+          "kind": "reflect",
+          "prompt": "A patient with HFrEF eats several very salty meals and arrives breathless. Link salt to breathlessness, step by step.",
+          "model": "The kidney is already holding on to sodium because of renin, angiotensin II and aldosterone. Extra salt brings extra water, so blood volume and venous return rise. The weak ventricle cannot pump the extra volume forward, so left-sided filling pressure rises. Fluid moves from lung capillaries into the lung tissue, and breathing becomes hard.",
+          "id": "med-heart-failure-7"
+        }
+      ]
+    },
+    {
+      "id": "med-coronary-ischemia",
+      "revision": 1,
+      "title": "Chest pain: supply, demand and a closed artery",
+      "objective": "Separate stable angina, unstable angina, NSTEMI and STEMI by what is happening in the artery, the ECG and the troponin.",
+      "group": "organs",
+      "minutes": 10,
+      "sourceCheckedOn": "2027-01-02",
+      "reviewStatus": "Original fictional examples. Independent clinical review is pending.",
+      "review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null
+      },
+      "sources": [
+        {
+          "title": "NCBI Bookshelf: StatPearls: Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/"
+        },
+        {
+          "title": "NCBI Bookshelf: StatPearls: Non–ST-Segment Elevation Myocardial Infarction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK513228/"
+        },
+        {
+          "title": "NCBI Bookshelf: StatPearls: Stable Angina",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559016/"
+        },
+        {
+          "title": "American Heart Association: Fourth Universal Definition of Myocardial Infarction",
+          "url": "https://professional.heart.org/en/science-news/fourth-universal-definition-of-myocardial-infarction/top-things-to-know"
+        }
+      ],
+      "steps": [
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Heart muscle suffers when its need for oxygen is greater than its supply. In stable angina a fixed narrowing is enough at rest but not on exertion. Pain comes at a predictable effort and eases with rest. In an acute coronary syndrome a plaque breaks or erodes, and a clot forms on it. Supply drops suddenly, even at rest."
+          ],
+          "table": {
+            "caption": "Same arteries, different events",
+            "columns": [
+              "Condition",
+              "Artery",
+              "Troponin",
+              "ECG"
+            ],
+            "rows": [
+              [
+                "Stable angina",
+                "Fixed narrowing",
+                "Normal",
+                "Often normal at rest"
+              ],
+              [
+                "Unstable angina",
+                "Partial clot",
+                "Normal",
+                "Normal, or ST depression or T-wave changes"
+              ],
+              [
+                "NSTEMI",
+                "Partial clot, with muscle death",
+                "Rises",
+                "Normal, or ST depression or T-wave changes"
+              ],
+              [
+                "STEMI",
+                "Usually a complete block",
+                "Rises",
+                "ST elevation in neighboring leads"
+              ]
+            ]
+          },
+          "id": "med-coronary-ischemia-1"
+        },
+        {
+          "kind": "check",
+          "prompt": "Chest pain that came only on steep hills now comes at rest. Troponin stays normal on repeat tests. What fits best?",
+          "options": [
+            "Stable angina",
+            "Unstable angina",
+            "STEMI",
+            "NSTEMI"
+          ],
+          "id": "med-coronary-ischemia-2",
+          "answer": 1,
+          "explanation": "New pain at rest means that the pattern has changed, so this is no longer stable. Without a troponin rise there is no evidence of muscle death, which separates it from NSTEMI."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Speed matters most in STEMI, because the artery is usually fully blocked and muscle dies by the hour. Do not wait for troponin. It can be normal early on, and the ECG already gives the reason to open the artery."
+          ],
+          "id": "med-coronary-ischemia-3"
+        },
+        {
+          "kind": "check",
+          "prompt": "A patient has crushing chest pain for 40 minutes and ST elevation in leads II, III and aVF. The first troponin is normal. What should happen next?",
+          "options": [
+            "Repeat the troponin before deciding",
+            "Book an exercise stress test",
+            "Arrange urgent reperfusion now",
+            "Send the patient home with a follow-up"
+          ],
+          "id": "med-coronary-ischemia-4",
+          "answer": 2,
+          "explanation": "Troponin takes hours to rise, so an early normal value does not rule out infarction. This ECG pattern with typical symptoms is enough to act on."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "ECG leads look at regions. II, III and aVF look at the inferior wall, V1 to V4 at the septum and front wall, and I, aVL, V5 and V6 at the lateral wall. ST elevation should follow such a region. ST elevation spread across almost all leads suggests another cause, such as pericarditis.",
+            "Not every infarction is a clot. Type 1 comes from plaque rupture or erosion with clot. Type 2 comes from a mismatch of supply and demand, such as severe bleeding or a very fast rhythm. Troponin shows injury. It does not say why."
+          ],
+          "id": "med-coronary-ischemia-5"
+        },
+        {
+          "kind": "check",
+          "prompt": "A patient with a severe bleed has a heart rate of 130, new ischemic ECG changes and a rising troponin. No clot is found in the coronary arteries. What is the best label?",
+          "options": [
+            "Type 2 myocardial infarction",
+            "Type 1 myocardial infarction",
+            "Laboratory error",
+            "Stable angina"
+          ],
+          "id": "med-coronary-ischemia-6",
+          "answer": 0,
+          "explanation": "Low hemoglobin reduces supply while a fast heart rate raises demand and shortens the time for coronary filling. Treating the bleed is the main treatment for the mismatch."
+        },
+        {
+          "kind": "reflect",
+          "prompt": "Why might aspirin help in a type 1 infarction but be risky in the bleeding patient above?",
+          "model": "In type 1, platelets build the clot on a broken plaque, so blocking them treats the cause. In the bleeding patient the cause is lost blood and a fast heart. Blocking platelets does not correct that and can make the bleeding worse.",
+          "id": "med-coronary-ischemia-7"
+        }
+      ]
+    },
+    {
+      "id": "med-shock",
+      "revision": 1,
+      "title": "Shock: four ways to fail the tissues",
+      "objective": "Identify the type of shock from filling pressure, cardiac output and vascular resistance.",
+      "group": "organs",
+      "minutes": 10,
+      "sourceCheckedOn": "2027-01-02",
+      "reviewStatus": "Original fictional examples. Independent clinical review is pending.",
+      "review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null
+      },
+      "sources": [
+        {
+          "title": "NCBI Bookshelf: StatPearls: Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK531492/"
+        },
+        {
+          "title": "MSD Manual: Shock",
+          "url": "https://www.msdmanuals.com/en-pt/professional/critical-care-medicine/shock-and-fluid-resuscitation/shock"
+        }
+      ],
+      "steps": [
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Shock is inadequate oxygen use by cells because blood flow is failing. Blood pressure is often low, but not always early on. Look for poor organ perfusion: confusion, little urine, cold mottled skin and a raised lactate."
+          ],
+          "table": {
+            "caption": "The usual early pattern",
+            "columns": [
+              "Type",
+              "Filling pressure",
+              "Cardiac output",
+              "Vascular resistance",
+              "Example"
+            ],
+            "rows": [
+              [
+                "Hypovolemic",
+                "Low",
+                "Low",
+                "High",
+                "Bleeding"
+              ],
+              [
+                "Cardiogenic",
+                "High",
+                "Low",
+                "High",
+                "Large infarction"
+              ],
+              [
+                "Obstructive",
+                "Often high on the right",
+                "Low",
+                "High",
+                "Tamponade, massive pulmonary embolism"
+              ],
+              [
+                "Distributive",
+                "Low or normal",
+                "Often high",
+                "Low",
+                "Sepsis, anaphylaxis"
+              ]
+            ]
+          },
+          "id": "med-shock-1"
+        },
+        {
+          "kind": "check",
+          "prompt": "A patient with fever and pneumonia has a blood pressure of 80/40 and warm, flushed skin. Which pattern is most likely early on?",
+          "options": [
+            "High filling pressure with low output",
+            "High vascular resistance with low output",
+            "Normal vascular resistance with low output and high preload",
+            "Low vascular resistance with normal or high output"
+          ],
+          "id": "med-shock-2",
+          "answer": 3,
+          "explanation": "Warm skin suggests wide-open vessels. This is distributive shock, and here sepsis is the likely cause. Output can fall later if the heart muscle is affected or volume is not replaced."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Neck veins help at the bedside. If they are flat, think of an empty circulation. If they are full, the blood cannot get through the heart: the pump has failed or something is in the way."
+          ],
+          "id": "med-shock-3"
+        },
+        {
+          "kind": "check",
+          "prompt": "After a chest injury a patient has low blood pressure, full neck veins and no breath sounds on one side. What is the most likely problem?",
+          "options": [
+            "Simple blood loss",
+            "Septic shock",
+            "Tension pneumothorax",
+            "Anaphylaxis"
+          ],
+          "id": "med-shock-4",
+          "answer": 2,
+          "explanation": "Air under pressure pushes on the heart and great veins, so blood cannot return. This is obstructive shock. It is recognized clinically and the air must be released at once."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Treatment follows the cause. Fluid helps when the circulation is empty. It can harm when the left ventricle is failing and the lungs are already wet. Vasopressors such as norepinephrine tighten vessels in distributive shock. Obstruction needs the obstruction removed. Anaphylaxis needs intramuscular epinephrine."
+          ],
+          "id": "med-shock-5"
+        },
+        {
+          "kind": "check",
+          "prompt": "A patient with a large anterior infarction has a blood pressure of 78/50, crackles throughout both lungs and cold skin. Why could a large, fast bag of fluid be harmful?",
+          "options": [
+            "Fluid stops norepinephrine from working",
+            "Fluid lowers vascular resistance until the vessels collapse",
+            "The patient's vessels are already wide open",
+            "The left ventricle cannot move the volume it already has"
+          ],
+          "id": "med-shock-6",
+          "answer": 3,
+          "explanation": "Filling pressures are high and the lungs are congested. More volume raises those pressures without much gain in output. Support for the pump and urgent opening of the artery matter more."
+        },
+        {
+          "kind": "reflect",
+          "prompt": "Two patients have the same low blood pressure. One has warm hands and the other has cold hands. Explain what the hands tell you.",
+          "model": "Cold hands mean that vessels have tightened to protect pressure while output is low, as in bleeding or pump failure. Warm hands mean that vessels are open, as in early sepsis, so resistance is the problem. Blood pressure alone cannot separate the two, and the pattern can change over time.",
+          "id": "med-shock-7"
+        }
+      ]
+    },
+    {
+      "id": "med-spirometry",
+      "revision": 1,
+      "title": "Obstructive or restrictive?",
+      "objective": "Use FEV1, FVC, total lung capacity and DLCO to sort lung disease.",
+      "group": "organs",
+      "minutes": 9,
+      "sourceCheckedOn": "2027-01-02",
+      "reviewStatus": "Original fictional examples. Independent clinical review is pending.",
+      "review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null
+      },
+      "sources": [
+        {
+          "title": "NCBI Bookshelf: StatPearls: Pulmonary Function Tests",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482339/"
+        },
+        {
+          "title": "NCBI Bookshelf: StatPearls: Restrictive Lung Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560880/"
+        },
+        {
+          "title": "ERS/ATS technical standard on interpretive strategies for routine lung function tests",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34949706/"
+        }
+      ],
+      "steps": [
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Spirometry asks two things. How much air can you blow out after a full breath (FVC)? How much of it comes out in the first second (FEV1)? When airways are narrow, air leaves slowly, so FEV1 falls more than FVC and the ratio FEV1/FVC is low. This is obstruction."
+          ],
+          "id": "med-spirometry-1"
+        },
+        {
+          "kind": "check",
+          "prompt": "FEV1 is 50% of predicted, FVC is 85% of predicted and FEV1/FVC is 0.48. Which pattern is this?",
+          "options": [
+            "Restrictive",
+            "Obstructive",
+            "Normal",
+            "Cannot be judged without an X-ray"
+          ],
+          "id": "med-spirometry-2",
+          "answer": 1,
+          "explanation": "The ratio is clearly low, so air leaves too slowly. A cutoff of 0.70 is simple and common. The lower limit of normal for the person's age is more exact, because the ratio falls with healthy aging."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "In restriction the lungs cannot fill. FEV1 and FVC fall together, so the ratio is normal or high. Spirometry can only suggest this. Restriction is confirmed by a low total lung capacity (TLC), which needs a different test."
+          ],
+          "table": {
+            "caption": "Reading the pattern",
+            "columns": [
+              "Measure",
+              "Obstruction",
+              "Restriction"
+            ],
+            "rows": [
+              [
+                "FEV1/FVC",
+                "Low",
+                "Normal or high"
+              ],
+              [
+                "FVC",
+                "Normal or low",
+                "Low"
+              ],
+              [
+                "TLC",
+                "Normal or high",
+                "Low"
+              ],
+              [
+                "Examples",
+                "Asthma, COPD",
+                "Lung fibrosis, chest wall disease, weak muscles"
+              ]
+            ]
+          },
+          "id": "med-spirometry-3"
+        },
+        {
+          "kind": "check",
+          "prompt": "FEV1 and FVC are both 60% of predicted and the ratio is 0.82. What is the best next test?",
+          "options": [
+            "Measure total lung capacity",
+            "Repeat the FEV1 after a cigarette",
+            "Diagnose asthma and stop testing",
+            "Measure the D-dimer"
+          ],
+          "id": "med-spirometry-4",
+          "answer": 0,
+          "explanation": "A normal ratio with a low FVC suggests restriction. TLC confirms or refutes it. Poor effort and trapped air can also lower the FVC."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "DLCO measures how well gas crosses from air to blood. It is low when the exchange surface is lost, as in emphysema, or the wall is thickened, as in fibrosis. It can also be low in anemia and in disease of the lung vessels. It is usually normal when only the chest wall or muscles are at fault."
+          ],
+          "id": "med-spirometry-5"
+        },
+        {
+          "kind": "check",
+          "prompt": "A patient has a low TLC but a normal DLCO once lung volume is taken into account. Which cause fits best?",
+          "options": [
+            "Emphysema",
+            "Lung fibrosis",
+            "Pulmonary hypertension",
+            "Weak breathing muscles"
+          ],
+          "id": "med-spirometry-6",
+          "answer": 3,
+          "explanation": "The lung tissue works, but the chest cannot expand it. Fibrosis would usually lower both TLC and DLCO."
+        },
+        {
+          "kind": "reflect",
+          "prompt": "Asthma and emphysema can have the same FEV1/FVC. Which two findings would help you tell them apart, and why?",
+          "model": "A clear improvement after a bronchodilator points to asthma, although it can be seen in COPD as well. A low DLCO points to emphysema, because the exchange surface is destroyed. In asthma the surface is intact and DLCO is normal or high. Age, smoking and how symptoms vary also help.",
+          "id": "med-spirometry-7"
+        }
+      ]
+    },
+    {
+      "id": "med-hypoxemia",
+      "revision": 1,
+      "title": "Low oxygen: use the A–a gradient",
+      "objective": "Calculate an A–a gradient and use it, with the response to oxygen, to narrow the cause of hypoxemia.",
+      "group": "organs",
+      "minutes": 9,
+      "sourceCheckedOn": "2027-01-02",
+      "reviewStatus": "Original fictional examples. Independent clinical review is pending.",
+      "review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null
+      },
+      "sources": [
+        {
+          "title": "NCBI Bookshelf: StatPearls: Alveolar to Arterial Oxygen Gradient",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545153/"
+        },
+        {
+          "title": "NCBI Bookshelf: StatPearls: Hypoxia and Hypoxemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482316/"
+        }
+      ],
+      "steps": [
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Oxygen in the alveoli (PAO₂) can be estimated. At sea level on room air, PAO₂ ≈ 150 − PaCO₂ ÷ 0.8. The A–a gradient is PAO₂ minus the oxygen measured in arterial blood (PaO₂). It asks whether the oxygen that reached the alveoli got into the blood.",
+            "A normal gradient rises with age. A common estimate of the upper limit is (age ÷ 4) + 4 mmHg."
+          ],
+          "id": "med-hypoxemia-1"
+        },
+        {
+          "kind": "check",
+          "prompt": "A 24-year-old breathing room air at sea level has a PaCO₂ of 80 and a PaO₂ of 42. What is the A–a gradient, and what does it suggest?",
+          "options": [
+            "About 108: gas cannot cross a thickened alveolar wall",
+            "About 8: there is a large shunt",
+            "About 38: there is a mismatch in the lungs",
+            "About 8: the lungs are fine but breathing is too weak"
+          ],
+          "id": "med-hypoxemia-2",
+          "answer": 3,
+          "explanation": "PAO₂ is 150 − 80 ÷ 0.8 = 50, and 50 − 42 = 8. The limit for this age is about 10, so the gradient is normal. Hypoventilation, for example from an opioid, lets carbon dioxide build up and crowd out oxygen."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "There are five mechanisms. The gradient splits them into two groups, and the response to extra oxygen picks out shunt."
+          ],
+          "table": {
+            "caption": "Five causes of hypoxemia",
+            "columns": [
+              "Cause",
+              "A–a gradient",
+              "Does oxygen help?",
+              "Example"
+            ],
+            "rows": [
+              [
+                "Low inspired oxygen",
+                "Normal",
+                "Yes",
+                "High altitude"
+              ],
+              [
+                "Hypoventilation",
+                "Normal",
+                "Yes",
+                "Opioid overdose"
+              ],
+              [
+                "V/Q mismatch",
+                "High",
+                "Yes",
+                "COPD, pulmonary embolism"
+              ],
+              [
+                "Diffusion problem",
+                "High",
+                "Yes",
+                "Lung fibrosis"
+              ],
+              [
+                "Shunt",
+                "High",
+                "Poorly",
+                "ARDS, lobar pneumonia"
+              ]
+            ]
+          },
+          "id": "med-hypoxemia-3"
+        },
+        {
+          "kind": "check",
+          "prompt": "A patient's oxygen level hardly changes on a high concentration of oxygen. Which mechanism does this suggest?",
+          "options": [
+            "High altitude",
+            "Shunt",
+            "Hypoventilation",
+            "Mild V/Q mismatch"
+          ],
+          "id": "med-hypoxemia-4",
+          "answer": 1,
+          "explanation": "In a shunt, blood passes alveoli that get no air at all, so extra oxygen never meets that blood. The other causes improve when more oxygen is given."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Oxygen treats the number, not always the cause. A patient who is breathing too little may reach a normal saturation on oxygen while carbon dioxide keeps rising. A pulse oximeter does not show carbon dioxide."
+          ],
+          "id": "med-hypoxemia-5"
+        },
+        {
+          "kind": "check",
+          "prompt": "A drowsy patient after surgery is on oxygen with a saturation of 97% and breathes 6 times a minute. What is the main danger of relying on the saturation?",
+          "options": [
+            "The hemoglobin must be low",
+            "Rising carbon dioxide can go unnoticed",
+            "The saturation must be a shunt",
+            "Oxygen will stop the heart at once"
+          ],
+          "id": "med-hypoxemia-6",
+          "answer": 1,
+          "explanation": "Oxygen hides the effect of weak breathing on saturation. Breathing rate, alertness and a blood gas or capnography show the real problem."
+        },
+        {
+          "kind": "reflect",
+          "prompt": "Explain why the A–a gradient is normal on a high mountain even though the blood oxygen is low.",
+          "model": "The air pressure is lower, so less oxygen reaches the alveoli. Healthy lungs still pass on what is there, so alveolar and arterial oxygen fall together. The gap between them stays normal. The usual formula must use the lower air pressure.",
+          "id": "med-hypoxemia-7"
+        }
+      ]
+    },
+    {
+      "id": "med-aki",
+      "revision": 1,
+      "title": "Acute kidney injury: before, in or after the kidney",
+      "objective": "Recognize acute kidney injury and use history, urine and imaging to place the cause.",
+      "group": "organs",
+      "minutes": 10,
+      "sourceCheckedOn": "2027-01-02",
+      "reviewStatus": "Original fictional examples. Independent clinical review is pending.",
+      "review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null
+      },
+      "sources": [
+        {
+          "title": "KDIGO: AKI definition and management summary",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4057151/"
+        },
+        {
+          "title": "Acute Kidney Injury: Definition, Pathophysiology and Clinical Phenotypes",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5198510/"
+        }
+      ],
+      "steps": [
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Acute kidney injury (AKI) is defined by any one of three things: creatinine up by at least 0.3 mg/dL within 48 hours, creatinine at least 1.5 times baseline within the prior 7 days, or urine below 0.5 mL/kg/hour for 6 hours. Creatinine lags behind, so early injury can look mild."
+          ],
+          "id": "med-aki-1"
+        },
+        {
+          "kind": "check",
+          "prompt": "Yesterday's creatinine was 0.8 mg/dL and today's is 1.2 mg/dL. Both are close to the laboratory's normal range. Is this AKI?",
+          "options": [
+            "No, because AKI needs a value above 2.0",
+            "No, because today's value is almost normal",
+            "Yes, because the rise is at least 0.3 within 48 hours",
+            "No, because AKI always causes blood in the urine as well"
+          ],
+          "id": "med-aki-2",
+          "answer": 2,
+          "explanation": "The change matters more than the single value. A rise of 0.4 mg/dL in a day meets the definition."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Once you know it is AKI, ask where the problem starts.",
+            "When blood flow is low, healthy tubules hold on to sodium and water. The urine is concentrated, and the fractional excretion of sodium is usually below 1%. Injured tubules cannot do this, and it is usually above 2%. Diuretics raise the urine sodium and make this test unreliable."
+          ],
+          "table": {
+            "caption": "Three places to look",
+            "columns": [
+              "Place",
+              "What goes wrong",
+              "Useful clues"
+            ],
+            "rows": [
+              [
+                "Before the kidney",
+                "Too little blood flow",
+                "Fluid loss or heart failure; concentrated urine; low urine sodium"
+              ],
+              [
+                "In the kidney",
+                "Damage to tubules, glomeruli or interstitium",
+                "Muddy brown casts, red cell casts, or white cell casts"
+              ],
+              [
+                "After the kidney",
+                "Blocked outflow",
+                "Full bladder, swollen kidneys on ultrasound"
+              ]
+            ]
+          },
+          "id": "med-aki-3"
+        },
+        {
+          "kind": "check",
+          "prompt": "After two days of severe low blood pressure, a patient has muddy brown casts and a fractional excretion of sodium of 4%. What is most likely?",
+          "options": [
+            "Dehydration with healthy tubules",
+            "Normal kidney function",
+            "Blocked ureters on both sides",
+            "Acute tubular necrosis"
+          ],
+          "id": "med-aki-4",
+          "answer": 3,
+          "explanation": "Muddy brown casts are formed from dead tubular cells. The high sodium loss shows that the tubules can no longer reabsorb well. Long low flow can turn a pre-renal problem into this."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Always consider a blockage, because it can be reversed. An ultrasound looks for swollen kidneys, and a bladder scan looks for retained urine. Then protect the kidney: restore perfusion, review medicines such as NSAIDs, ACE inhibitors and contrast, and adjust drug doses."
+          ],
+          "id": "med-aki-5"
+        },
+        {
+          "kind": "check",
+          "prompt": "An older man with an enlarged prostate passes almost no urine and has lower abdominal pain. What is the most useful first step?",
+          "options": [
+            "Start a loop diuretic",
+            "Check for a full bladder",
+            "Restrict all fluids for a week",
+            "Take a kidney biopsy"
+          ],
+          "id": "med-aki-6",
+          "answer": 1,
+          "explanation": "Retained urine is common here and is quick to find and relieve. A diuretic would not fix a blocked outlet."
+        },
+        {
+          "kind": "reflect",
+          "prompt": "Why is an NSAID plus an ACE inhibitor risky for someone who is dehydrated?",
+          "model": "Filtration depends on pressure in the glomerulus. With low volume, prostaglandins keep the incoming arteriole open and angiotensin II keeps the outgoing one tight. An NSAID blocks the first and an ACE inhibitor blocks the second. Pressure in the glomerulus can then fall sharply, and so does filtration.",
+          "id": "med-aki-7"
+        }
+      ]
+    },
+    {
+      "id": "med-hyponatremia",
+      "revision": 1,
+      "title": "Low sodium is usually about water",
+      "objective": "Work through hyponatremia in order: osmolality, urine and volume. Explain why the correction must be controlled.",
+      "group": "organs",
+      "minutes": 10,
+      "sourceCheckedOn": "2027-01-02",
+      "reviewStatus": "Original fictional examples. Independent clinical review is pending.",
+      "review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null
+      },
+      "sources": [
+        {
+          "title": "NCBI Bookshelf: StatPearls: Hyponatremia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470386/"
+        },
+        {
+          "title": "Treatment of hyponatremia: comprehension and best clinical practice (2025)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11893709/"
+        }
+      ],
+      "steps": [
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Serum sodium is a concentration. A low value usually means too much water for the amount of sodium, not simply too little salt. So the main question is why the body is not getting rid of water.",
+            "Go in order. First check serum osmolality. It should be low. Very high glucose pulls water out of cells and lowers sodium while osmolality is normal or high. Next check urine osmolality. If it is above about 100 mOsm/kg, ADH is acting. Then judge the volume status and measure the urine sodium."
+          ],
+          "id": "med-hyponatremia-1"
+        },
+        {
+          "kind": "check",
+          "prompt": "Sodium is 128 and glucose is 700 mg/dL. Serum osmolality is high. What is the best explanation?",
+          "options": [
+            "The patient drank too much water over a short period of time",
+            "Glucose has drawn water out of cells and diluted the sodium",
+            "The kidney is losing sodium",
+            "The patient has too much ADH"
+          ],
+          "id": "med-hyponatremia-2",
+          "answer": 1,
+          "explanation": "Glucose that stays outside cells pulls water with it. Sodium rises again as glucose is treated. This is not the same as low-osmolality hyponatremia."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "If osmolality really is low and the urine is concentrated, the volume status and urine sodium point to the cause."
+          ],
+          "table": {
+            "caption": "When osmolality is low and ADH is acting",
+            "columns": [
+              "Volume",
+              "Urine sodium",
+              "Think of"
+            ],
+            "rows": [
+              [
+                "Low",
+                "Low, unless diuretics or kidney loss",
+                "Vomiting, diarrhea, bleeding, diuretics"
+              ],
+              [
+                "Normal",
+                "Above about 30 mmol/L",
+                "SIADH, low cortisol, low thyroid"
+              ],
+              [
+                "High",
+                "Low, unless diuretics or kidney failure",
+                "Heart failure, cirrhosis"
+              ]
+            ]
+          },
+          "id": "med-hyponatremia-3"
+        },
+        {
+          "kind": "check",
+          "prompt": "A patient with lung cancer has a sodium of 122, no swelling, normal blood pressure, a urine osmolality of 500 and a urine sodium of 60. What is most likely?",
+          "options": [
+            "SIADH",
+            "Heart failure",
+            "Drinking too much water with normal ADH",
+            "Dehydration from vomiting"
+          ],
+          "id": "med-hyponatremia-4",
+          "answer": 0,
+          "explanation": "The urine is concentrated when it should be dilute, and volume looks normal. Small cell lung cancer can make ADH. Thyroid and cortisol problems should be checked before settling on SIADH."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Brain cells adapt to low sodium by losing solutes. This takes about two days. After that, raising sodium too fast pulls water out of them and can cause osmotic demyelination. Common limits for chronic cases are about 10 mmol/L in 24 hours, or 8 mmol/L when the risk is high, such as with alcohol use disorder, malnutrition, liver disease or low potassium.",
+            "Severe symptoms such as seizures or coma change the priority. Brain swelling is the immediate danger. Small boluses of 3% saline are given to raise sodium by about 5 mmol/L, which is usually enough to relieve symptoms. After that the daily limit still applies."
+          ],
+          "id": "med-hyponatremia-5"
+        },
+        {
+          "kind": "check",
+          "prompt": "A malnourished patient with alcohol use disorder has had a sodium of 112 for several days. After treatment it is 125 the next day. What is the concern?",
+          "options": [
+            "The sodium must reach 140 by tonight",
+            "The rise was too fast and risks osmotic demyelination",
+            "The rise proves that the original problem was SIADH",
+            "The rise was too slow to help the patient"
+          ],
+          "id": "med-hyponatremia-6",
+          "answer": 1,
+          "explanation": "A rise of 13 mmol/L in a day is above the limit, and this patient is at high risk. Specialists may give water or desmopressin to lower it again."
+        },
+        {
+          "kind": "reflect",
+          "prompt": "Why can giving normal saline to a dehydrated patient with low sodium lead to a sudden, fast rise?",
+          "model": "Low volume was the reason for ADH release. Saline restores volume, so the signal for ADH stops. The kidney then passes a lot of dilute urine, and sodium climbs quickly. That is why urine output and sodium are checked often during treatment.",
+          "id": "med-hyponatremia-7"
+        }
+      ]
+    },
+    {
+      "id": "med-glomerular",
+      "revision": 1,
+      "title": "Nephritic or nephrotic?",
+      "objective": "Separate the two glomerular patterns from the urine, and link each finding to what has happened to the filter.",
+      "group": "organs",
+      "minutes": 9,
+      "sourceCheckedOn": "2027-01-02",
+      "reviewStatus": "Original fictional examples. Independent clinical review is pending.",
+      "review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null
+      },
+      "sources": [
+        {
+          "title": "NCBI Bookshelf: StatPearls: Proteinuria",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK564390/"
+        },
+        {
+          "title": "NCBI Bookshelf: StatPearls: Urinalysis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557685/"
+        },
+        {
+          "title": "NCBI Bookshelf: StatPearls: Minimal Change Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560639/"
+        }
+      ],
+      "steps": [
+        {
+          "kind": "read",
+          "paragraphs": [
+            "The glomerular filter should keep cells and most protein in the blood. It can fail in two broad ways. In the nephrotic pattern the barrier becomes leaky to protein. In the nephritic pattern inflammation breaks it, so red cells get through and filtration falls. Some diseases do both."
+          ],
+          "table": {
+            "caption": "Two patterns",
+            "columns": [
+              "Feature",
+              "Nephrotic",
+              "Nephritic"
+            ],
+            "rows": [
+              [
+                "Protein in urine",
+                "Heavy: more than 3.5 g a day",
+                "Usually less"
+              ],
+              [
+                "Red cells",
+                "Few or none",
+                "Many, with misshapen cells and red cell casts"
+              ],
+              [
+                "Blood pressure",
+                "Normal or raised",
+                "Often raised"
+              ],
+              [
+                "Main complaint",
+                "Swelling, frothy urine",
+                "Dark urine, less urine, some swelling"
+              ]
+            ]
+          },
+          "id": "med-glomerular-1"
+        },
+        {
+          "kind": "check",
+          "prompt": "A child has a swollen face, urine protein far above normal and low serum albumin. The urine has no blood. Which pattern is this?",
+          "options": [
+            "Blockage of the ureters",
+            "Nephritic",
+            "Urinary infection",
+            "Nephrotic"
+          ],
+          "id": "med-glomerular-2",
+          "answer": 3,
+          "explanation": "Heavy protein loss, low albumin and swelling make up the nephrotic pattern. In young children the most common cause is minimal change disease, which usually responds to steroids."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Losing protein has wider effects. The liver makes more lipoproteins, so cholesterol rises. Loss of antithrombin in the urine, with other changes, raises the risk of clots. Loss of antibodies raises the risk of infection."
+          ],
+          "id": "med-glomerular-3"
+        },
+        {
+          "kind": "check",
+          "prompt": "A patient with nephrotic syndrome develops sudden flank pain and blood in the urine. Which complication should be considered?",
+          "options": [
+            "Renal vein thrombosis",
+            "Too much albumin",
+            "Loss of the gallbladder",
+            "Low cholesterol"
+          ],
+          "id": "med-glomerular-4",
+          "answer": 0,
+          "explanation": "The nephrotic state favors clotting. Renal vein thrombosis can cause flank pain and hematuria, and clots can also travel to the lungs."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Red cell casts mean that bleeding comes from the glomerulus, because the casts take the shape of the tubule. Timing and complement help next. IgA nephropathy often shows within a few days of a sore throat, with normal C3. Post-streptococcal disease usually comes one to three weeks after a throat infection, or later after a skin infection, with low C3."
+          ],
+          "id": "med-glomerular-5"
+        },
+        {
+          "kind": "check",
+          "prompt": "Two weeks after a sore throat, a 7-year-old has cola-colored urine, high blood pressure, red cell casts and a low C3. What is most likely?",
+          "options": [
+            "Minimal change disease",
+            "Kidney stones in both of the ureters",
+            "IgA nephropathy",
+            "Post-streptococcal glomerulonephritis"
+          ],
+          "id": "med-glomerular-6",
+          "answer": 3,
+          "explanation": "The delay, the low C3 and the nephritic urine fit. IgA nephropathy usually appears within days and with normal C3."
+        },
+        {
+          "kind": "reflect",
+          "prompt": "Creatinine doubles within weeks and there are red cell casts. Why is this an emergency?",
+          "model": "It suggests rapidly progressive glomerulonephritis, where severe inflammation forms crescents and destroys glomeruli. Causes include ANCA vasculitis, anti-GBM disease and immune complex disease. Kidney function can be lost for good within days to weeks, so specialists usually test, biopsy and start treatment urgently.",
+          "id": "med-glomerular-7"
+        }
+      ]
+    },
+    {
+      "id": "med-anemia",
+      "revision": 1,
+      "title": "Anemia: start with size and marrow response",
+      "objective": "Use MCV, reticulocytes and iron studies to narrow the cause of anemia.",
+      "group": "systems",
+      "minutes": 10,
+      "sourceCheckedOn": "2027-01-02",
+      "reviewStatus": "Original fictional examples. Independent clinical review is pending.",
+      "review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null
+      },
+      "sources": [
+        {
+          "title": "NCBI Bookshelf: StatPearls: Anemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499994/"
+        },
+        {
+          "title": "NCBI Bookshelf: StatPearls: Mean Corpuscular Volume",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545275/"
+        }
+      ],
+      "steps": [
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Anemia is low hemoglobin. Two questions sort most cases. How big are the red cells (MCV)? Is the marrow answering by making more (reticulocytes)?"
+          ],
+          "table": {
+            "caption": "Start with the MCV",
+            "columns": [
+              "Size",
+              "MCV",
+              "Think of"
+            ],
+            "rows": [
+              [
+                "Small",
+                "Below 80 fL",
+                "Iron deficiency, thalassemia, sometimes chronic inflammation"
+              ],
+              [
+                "Normal",
+                "80 to 100 fL",
+                "Recent bleeding, hemolysis, kidney disease, inflammation"
+              ],
+              [
+                "Large",
+                "Above 100 fL",
+                "Vitamin B12 or folate deficiency, alcohol, liver disease, some medicines"
+              ]
+            ]
+          },
+          "id": "med-anemia-1"
+        },
+        {
+          "kind": "check",
+          "prompt": "Hemoglobin is 9, MCV is 72 and ferritin is very low. What is the diagnosis, and what is still missing?",
+          "options": [
+            "Vitamin B12 deficiency, and the diet",
+            "Thalassemia, and the family history",
+            "Iron deficiency, and the reason for it",
+            "Hemolysis, and the bilirubin level"
+          ],
+          "id": "med-anemia-2",
+          "answer": 2,
+          "explanation": "A low ferritin confirms iron deficiency. The next question is where the iron went. In men and after menopause, bleeding from the gut must be looked for, because it can be the first sign of cancer."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Ferritin also rises with inflammation, so a normal value does not rule out iron deficiency in an unwell patient. In chronic inflammation the liver makes hepcidin, which locks iron away. Iron is low in the blood but not missing from the body."
+          ],
+          "table": {
+            "caption": "Small cells: compare the iron studies",
+            "columns": [
+              "Test",
+              "Iron deficiency",
+              "Chronic inflammation",
+              "Thalassemia trait"
+            ],
+            "rows": [
+              [
+                "Ferritin",
+                "Low",
+                "Normal or high",
+                "Normal"
+              ],
+              [
+                "Serum iron",
+                "Low",
+                "Low",
+                "Normal"
+              ],
+              [
+                "Iron-binding capacity",
+                "High",
+                "Low or normal",
+                "Normal"
+              ]
+            ]
+          },
+          "id": "med-anemia-3"
+        },
+        {
+          "kind": "check",
+          "prompt": "A patient with long-standing rheumatoid arthritis has low serum iron, low iron-binding capacity and high ferritin. What fits best?",
+          "options": [
+            "Anemia of chronic inflammation",
+            "Recent heavy bleeding",
+            "Folate deficiency from a poor diet",
+            "Iron deficiency alone"
+          ],
+          "id": "med-anemia-4",
+          "answer": 0,
+          "explanation": "Hepcidin keeps iron inside stores. In iron deficiency, ferritin would be low and binding capacity high."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "A high reticulocyte count means that the marrow is working and red cells are being lost or destroyed. With hemolysis, lactate dehydrogenase and indirect bilirubin rise and haptoglobin falls. A low count means that the marrow lacks materials, a signal or healthy cells."
+          ],
+          "id": "med-anemia-5"
+        },
+        {
+          "kind": "check",
+          "prompt": "An anemic patient has a high reticulocyte count, high indirect bilirubin and low haptoglobin. What is happening?",
+          "options": [
+            "The patient lacks iron",
+            "The patient lacks erythropoietin",
+            "Red cells are being destroyed too early",
+            "The marrow has stopped making red cells"
+          ],
+          "id": "med-anemia-6",
+          "answer": 2,
+          "explanation": "Free hemoglobin binds haptoglobin and uses it up. Breakdown of heme raises indirect bilirubin. The marrow answers with more young cells."
+        },
+        {
+          "kind": "reflect",
+          "prompt": "A patient has a high MCV, numb feet and unsteady walking. Why is giving folate alone a mistake?",
+          "model": "The nerve symptoms suggest vitamin B12 deficiency. Folate can improve the blood count because it bypasses the step in DNA synthesis that needs B12. It does not treat the nerves. The anemia looks better while nerve damage continues and may become permanent. B12 should be checked and replaced.",
+          "id": "med-anemia-7"
+        }
+      ]
+    },
+    {
+      "id": "med-hemostasis",
+      "revision": 1,
+      "title": "Bleeding: platelets or clotting factors?",
+      "objective": "Use the bleeding pattern with platelet count, PT and aPTT to locate the problem.",
+      "group": "systems",
+      "minutes": 9,
+      "sourceCheckedOn": "2027-01-02",
+      "reviewStatus": "Original fictional examples. Independent clinical review is pending.",
+      "review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null
+      },
+      "sources": [
+        {
+          "title": "NCBI Bookshelf: StatPearls: Physiology, Hemostasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545263/"
+        },
+        {
+          "title": "NCBI Bookshelf: StatPearls: Interpretation of Blood Clotting Studies and Values",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604215/"
+        }
+      ],
+      "steps": [
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Stopping a bleed takes two steps. Platelets stick to the damaged wall and form a plug. Then clotting factors make fibrin, which holds the plug together. The bleeding pattern hints at which step has failed."
+          ],
+          "table": {
+            "caption": "Listen to the bleeding",
+            "columns": [
+              "Problem",
+              "Typical bleeding"
+            ],
+            "rows": [
+              [
+                "Platelets or von Willebrand factor",
+                "Nosebleeds, gums, heavy periods, tiny skin spots, straight away after a cut"
+              ],
+              [
+                "Clotting factors",
+                "Deep bleeding into joints and muscles, sometimes delayed"
+              ]
+            ]
+          },
+          "id": "med-hemostasis-1"
+        },
+        {
+          "kind": "check",
+          "prompt": "A boy has painful swollen knees after small bumps. His platelet count is normal. Which step is most likely at fault?",
+          "options": [
+            "Platelets sticking to the wall",
+            "Making new platelets in the marrow",
+            "Breaking down red cells",
+            "Making fibrin with clotting factors"
+          ],
+          "id": "med-hemostasis-2",
+          "answer": 3,
+          "explanation": "Bleeding into joints is typical of a missing clotting factor such as factor VIII or IX. This is hemophilia, which usually affects boys."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "PT tests the extrinsic pathway, mainly factor VII, and the common pathway. aPTT tests the intrinsic pathway, factors XII, XI, IX and VIII, and the common pathway. If only one is long, the fault is in its own branch. If both are long, think of the common pathway or several factors at once."
+          ],
+          "table": {
+            "caption": "Read the pair",
+            "columns": [
+              "PT",
+              "aPTT",
+              "Think of"
+            ],
+            "rows": [
+              [
+                "Long",
+                "Normal",
+                "Early warfarin effect or vitamin K deficiency, factor VII deficiency"
+              ],
+              [
+                "Normal",
+                "Long",
+                "Hemophilia A or B, heparin, lupus anticoagulant"
+              ],
+              [
+                "Long",
+                "Long",
+                "Severe liver disease, DIC, strong warfarin effect"
+              ]
+            ]
+          },
+          "id": "med-hemostasis-3"
+        },
+        {
+          "kind": "check",
+          "prompt": "PT is normal and aPTT is long. Mixing the patient's plasma with normal plasma corrects the aPTT. What does this suggest?",
+          "options": [
+            "A clotting factor is missing",
+            "The platelet count is too low",
+            "The patient took warfarin yesterday",
+            "An inhibitor is blocking a factor"
+          ],
+          "id": "med-hemostasis-4",
+          "answer": 0,
+          "explanation": "Normal plasma supplies the missing factor, so the time corrects. If an inhibitor were present, it would block the added plasma too and the time would stay long."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Disseminated intravascular coagulation (DIC) is clotting and bleeding at once. A severe illness such as sepsis switches on clotting everywhere. Platelets and factors are used up, so platelets and fibrinogen fall, PT and aPTT lengthen, and D-dimer rises. The main treatment is for the cause."
+          ],
+          "id": "med-hemostasis-5"
+        },
+        {
+          "kind": "check",
+          "prompt": "A patient with sepsis oozes from every puncture site. Which set of results fits DIC?",
+          "options": [
+            "Low platelets, normal PT, normal fibrinogen, normal D-dimer",
+            "Normal platelets, normal PT, long aPTT, normal D-dimer",
+            "Low platelets, long PT, low fibrinogen, high D-dimer",
+            "High platelets, normal PT, high fibrinogen, low D-dimer"
+          ],
+          "id": "med-hemostasis-6",
+          "answer": 2,
+          "explanation": "Platelets and factors are consumed, and fibrin is made and broken down. Low platelets with normal clotting tests suggest a platelet problem such as immune thrombocytopenia instead."
+        },
+        {
+          "kind": "reflect",
+          "prompt": "Why does warfarin change the PT before the aPTT, and why does it not protect against clots right away?",
+          "model": "Warfarin stops the liver from finishing factors II, VII, IX and X and proteins C and S. Factor VII has the shortest life, so it falls first and PT lengthens. Protection depends mainly on lower factor II, which takes several days. Protein C also falls early, so heparin is often given alongside at the start in acute clots.",
+          "id": "med-hemostasis-7"
+        }
+      ]
+    },
+    {
+      "id": "med-dka",
+      "revision": 1,
+      "title": "Diabetic ketoacidosis, step by step",
+      "objective": "Recognize DKA with the current criteria, and explain the order of fluid, potassium and insulin.",
+      "group": "systems",
+      "minutes": 10,
+      "sourceCheckedOn": "2027-01-02",
+      "reviewStatus": "Original fictional examples. Independent clinical review is pending.",
+      "review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null
+      },
+      "sources": [
+        {
+          "title": "Hyperglycemic crises in adults with diabetes: 2024 consensus report",
+          "url": "https://link.springer.com/article/10.1007/s00125-024-06183-8"
+        },
+        {
+          "title": "Cleveland Clinic Journal of Medicine: Hyperglycemic crises (2025)",
+          "url": "https://www.ccjm.org/content/92/3/152"
+        }
+      ],
+      "steps": [
+        {
+          "kind": "read",
+          "paragraphs": [
+            "DKA happens when there is far too little insulin for the body's needs. The liver pours out glucose, and fat breaks down into ketones. Glucose in the urine pulls out water, sodium and potassium. The patient is dehydrated, acidotic and often nauseated, and may breathe deeply to blow off carbon dioxide."
+          ],
+          "table": {
+            "caption": "All three are needed (2024 consensus)",
+            "columns": [
+              "Letter",
+              "Criterion"
+            ],
+            "rows": [
+              [
+                "D: diabetes",
+                "Glucose at least 200 mg/dL, or known diabetes"
+              ],
+              [
+                "K: ketones",
+                "Beta-hydroxybutyrate at least 3.0 mmol/L, or urine ketones 2+ or more"
+              ],
+              [
+                "A: acidosis",
+                "pH below 7.3, bicarbonate below 18 mmol/L, or both"
+              ]
+            ]
+          },
+          "id": "med-dka-1"
+        },
+        {
+          "kind": "check",
+          "prompt": "A patient with type 1 diabetes takes an SGLT2 inhibitor. Glucose is 170, beta-hydroxybutyrate is 5.2 and pH is 7.18. Is this DKA?",
+          "options": [
+            "No, because glucose is below 200",
+            "Only if the patient is also in a coma",
+            "No, because ketones must be measured in urine and not blood",
+            "Yes, because known diabetes counts even with this glucose"
+          ],
+          "id": "med-dka-2",
+          "answer": 3,
+          "explanation": "The glucose can be near normal, especially with an SGLT2 inhibitor, which sends glucose out in the urine. Known diabetes meets the first criterion. This is called euglycemic DKA and is easy to miss."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Potassium is the trap. Acidosis and lack of insulin move potassium out of cells, so the blood level may look normal or high. Much potassium has been lost in the urine, so the body's total is low. Insulin drives potassium back into cells, and the blood level can drop fast."
+          ],
+          "id": "med-dka-3"
+        },
+        {
+          "kind": "check",
+          "prompt": "A patient with DKA has a potassium of 3.1 mmol/L. What should happen before insulin is started?",
+          "options": [
+            "Replace potassium until it is above 3.5",
+            "Give a potassium binder",
+            "Stop all fluids until the potassium rises",
+            "Give insulin faster to correct the acidosis"
+          ],
+          "id": "med-dka-4",
+          "answer": 0,
+          "explanation": "Insulin would push the potassium even lower and could cause a dangerous heart rhythm. The consensus report advises delaying insulin until potassium is above 3.5 mmol/L."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Fluid comes first and restores the circulation. Insulin then stops ketone production. When glucose falls below about 250 mg/dL, glucose is added to the fluid so that insulin can continue. The goal is to clear the ketones and the acid, not just to lower the glucose."
+          ],
+          "id": "med-dka-5"
+        },
+        {
+          "kind": "check",
+          "prompt": "Glucose has fallen from 480 to 220, but the patient is still acidotic with high ketones. What is the right idea?",
+          "options": [
+            "Keep insulin going and add glucose to the fluid",
+            "Stop insulin, because glucose is controlled",
+            "Double the insulin until glucose is 70",
+            "Stop fluid, because glucose is controlled"
+          ],
+          "id": "med-dka-6",
+          "answer": 0,
+          "explanation": "Ketones clear more slowly than glucose. Stopping insulin lets ketone production restart. Added glucose prevents hypoglycemia while insulin finishes the job."
+        },
+        {
+          "kind": "reflect",
+          "prompt": "The patient improves. Why is long-acting insulin given before the insulin drip is stopped?",
+          "model": "Insulin from a drip lasts only minutes. Long-acting insulin under the skin takes hours to work. If the drip stops first, the patient has a gap with almost no insulin, and ketones can return. Giving the long-acting dose one to two hours earlier closes the gap.",
+          "id": "med-dka-7"
+        }
+      ]
+    },
+    {
+      "id": "med-thyroid",
+      "revision": 1,
+      "title": "Thyroid tests: read the pair",
+      "objective": "Interpret TSH and free T4 together and connect the result to symptoms and causes.",
+      "group": "systems",
+      "minutes": 8,
+      "sourceCheckedOn": "2027-01-02",
+      "reviewStatus": "Original fictional examples. Independent clinical review is pending.",
+      "review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null
+      },
+      "sources": [
+        {
+          "title": "NCBI Bookshelf: StatPearls: Physiology, Thyroid Hormone",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500006/"
+        },
+        {
+          "title": "NCBI Bookshelf: StatPearls: Hyperthyroidism",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537053/"
+        }
+      ],
+      "steps": [
+        {
+          "kind": "read",
+          "paragraphs": [
+            "The pituitary makes TSH and the thyroid answers with T4 and T3. Thyroid hormone then quiets the pituitary. So when the thyroid itself is at fault, TSH and free T4 move in opposite directions. TSH is usually the best first test, because it reacts strongly to small changes."
+          ],
+          "table": {
+            "caption": "Four patterns",
+            "columns": [
+              "TSH",
+              "Free T4",
+              "Think of"
+            ],
+            "rows": [
+              [
+                "High",
+                "Low",
+                "Hypothyroidism from the thyroid gland"
+              ],
+              [
+                "Low",
+                "High",
+                "Hyperthyroidism from the thyroid gland"
+              ],
+              [
+                "High",
+                "Normal",
+                "Mild (subclinical) hypothyroidism"
+              ],
+              [
+                "Low or normal",
+                "Low",
+                "A pituitary or hypothalamus problem, or severe illness"
+              ]
+            ]
+          },
+          "id": "med-thyroid-1"
+        },
+        {
+          "kind": "check",
+          "prompt": "A tired patient feels cold and has gained weight. TSH is 18 (high) and free T4 is low. Where is the problem?",
+          "options": [
+            "In the thyroid gland",
+            "In the pituitary gland",
+            "In the adrenal glands",
+            "In the hypothalamus"
+          ],
+          "id": "med-thyroid-2",
+          "answer": 0,
+          "explanation": "The pituitary is calling loudly and the thyroid does not answer. Where iodine intake is adequate, the most common cause is Hashimoto thyroiditis."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Thyroid hormone sets the pace of the body. Too much causes weight loss, heat intolerance, tremor, loose stools and a fast heart. Too little causes fatigue, weight gain, cold intolerance, constipation and a slow heart. In older people, a new irregular heartbeat may be the only sign of too much."
+          ],
+          "id": "med-thyroid-3"
+        },
+        {
+          "kind": "check",
+          "prompt": "TSH is very low, free T4 is high, and the patient has bulging eyes. What is the most likely cause?",
+          "options": [
+            "Hashimoto thyroiditis",
+            "Graves disease",
+            "Iodine deficiency",
+            "A pituitary tumor making TSH"
+          ],
+          "id": "med-thyroid-4",
+          "answer": 1,
+          "explanation": "In Graves disease, antibodies switch on the TSH receptor. They can also act on tissue behind the eyes. A TSH-producing tumor would give a TSH that is normal or high, not low."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "A radioactive iodine uptake scan shows whether the gland is making hormone or leaking it. Uptake is high all over in Graves disease and patchy in toxic nodules. It is low in thyroiditis, where stored hormone spills out of a damaged gland. That changes treatment: drugs that block hormone production do not help a leak."
+          ],
+          "id": "med-thyroid-5"
+        },
+        {
+          "kind": "check",
+          "prompt": "After a viral illness a patient has a tender thyroid, a low TSH, a high free T4 and very low iodine uptake. What is happening?",
+          "options": [
+            "A nodule is making hormone on its own",
+            "The pituitary is overproducing TSH",
+            "Antibodies are driving new hormone production",
+            "Stored hormone is leaking from an inflamed gland"
+          ],
+          "id": "med-thyroid-6",
+          "answer": 3,
+          "explanation": "Low uptake means that the gland is not making much new hormone. This is subacute thyroiditis. It usually passes, and treatment is for pain and a fast heart."
+        },
+        {
+          "kind": "reflect",
+          "prompt": "A patient with a known pituitary tumor has a low free T4 and a TSH in the normal range. Why is that TSH not reassuring?",
+          "model": "With a low free T4, a healthy pituitary would raise TSH well above normal. A “normal” TSH is therefore too low for the situation. It suggests that the pituitary is failing. Here free T4 guides treatment, and cortisol must be checked first, because thyroid hormone can trigger an adrenal crisis.",
+          "id": "med-thyroid-7"
+        }
+      ]
+    },
+    {
+      "id": "med-jaundice",
+      "revision": 1,
+      "title": "Jaundice: before, in or after the liver",
+      "objective": "Use the type of bilirubin and the liver enzyme pattern to place the cause of jaundice.",
+      "group": "systems",
+      "minutes": 9,
+      "sourceCheckedOn": "2027-01-02",
+      "reviewStatus": "Original fictional examples. Independent clinical review is pending.",
+      "review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null
+      },
+      "sources": [
+        {
+          "title": "NCBI Bookshelf: StatPearls: Physiology, Bilirubin",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470290/"
+        },
+        {
+          "title": "NCBI Bookshelf: StatPearls: Hyperbilirubinemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK544252/"
+        }
+      ],
+      "steps": [
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Old red cells are broken down and heme becomes unconjugated (indirect) bilirubin. It does not dissolve in water, so it travels on albumin. The liver conjugates it, which makes it water-soluble (direct). It then leaves in bile. Jaundice means that one of these steps is overloaded, damaged or blocked."
+          ],
+          "table": {
+            "caption": "Where is the problem?",
+            "columns": [
+              "Place",
+              "Main bilirubin",
+              "Enzymes",
+              "Examples"
+            ],
+            "rows": [
+              [
+                "Before the liver",
+                "Unconjugated",
+                "Usually normal",
+                "Hemolysis, large bruise"
+              ],
+              [
+                "In the liver",
+                "Mixed",
+                "ALT and AST highest",
+                "Viral hepatitis, drug injury"
+              ],
+              [
+                "After the liver",
+                "Conjugated",
+                "ALP and GGT highest",
+                "Gallstone in the duct, pancreatic cancer"
+              ]
+            ]
+          },
+          "id": "med-jaundice-1"
+        },
+        {
+          "kind": "check",
+          "prompt": "A patient has jaundice, dark urine and pale stools. Which statement explains the dark urine?",
+          "options": [
+            "The kidney is making extra bilirubin",
+            "Conjugated bilirubin dissolves in water and is filtered",
+            "Red cells are leaking into the urine",
+            "Unconjugated bilirubin is filtered freely by the kidney"
+          ],
+          "id": "med-jaundice-2",
+          "answer": 1,
+          "explanation": "Only conjugated bilirubin reaches the urine. Pale stools mean that bile is not reaching the gut. Together they point to blocked bile flow."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Gilbert syndrome is common and harmless. The enzyme that conjugates bilirubin works slowly. Unconjugated bilirubin rises a little with fasting, illness or stress, while other liver tests stay normal and there is no hemolysis."
+          ],
+          "id": "med-jaundice-3"
+        },
+        {
+          "kind": "check",
+          "prompt": "A healthy student turns slightly yellow during exams after skipping meals. Only the indirect bilirubin is raised. Blood count, ALT and ALP are normal. What is most likely?",
+          "options": [
+            "Gilbert syndrome",
+            "Acute viral hepatitis",
+            "Severe hemolysis",
+            "A blocked bile duct"
+          ],
+          "id": "med-jaundice-4",
+          "answer": 0,
+          "explanation": "A mild isolated rise in indirect bilirubin during fasting is typical. Blockage would raise ALP and direct bilirubin. Hepatitis would raise ALT."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Enzymes show injury, not function. To judge how well the liver works, look at the INR, albumin and bilirubin, and check for confusion. In acute liver injury, a rising INR or confusion is a warning sign even if ALT is falling."
+          ],
+          "id": "med-jaundice-5"
+        },
+        {
+          "kind": "check",
+          "prompt": "A patient with acute hepatitis has an ALT that falls from 4,000 to 900 in two days. The INR rises from 1.3 to 3.1 and the patient becomes confused. What does this mean?",
+          "options": [
+            "The patient has a bile duct stone",
+            "The liver has recovered",
+            "The liver is failing",
+            "The blood was drawn from the wrong arm"
+          ],
+          "id": "med-jaundice-6",
+          "answer": 2,
+          "explanation": "ALT can fall because few liver cells are left to release it. A rising INR with confusion defines acute liver failure in someone without earlier liver disease, and needs urgent transfer to a liver center."
+        },
+        {
+          "kind": "reflect",
+          "prompt": "Fever, jaundice and right upper abdominal pain appear together. Why does this need urgent action?",
+          "model": "This is Charcot's triad and suggests infection behind a blocked bile duct, called acute cholangitis. Bacteria under pressure can enter the blood and cause sepsis. Treatment needs antibiotics and drainage of the duct. Low blood pressure and confusion are signs of severe disease.",
+          "id": "med-jaundice-7"
+        }
+      ]
+    },
+    {
+      "id": "med-stroke",
+      "revision": 1,
+      "title": "Where is the stroke?",
+      "objective": "Match common deficits to a vascular territory, and explain why imaging and time come first.",
+      "group": "systems",
+      "minutes": 10,
+      "sourceCheckedOn": "2027-01-02",
+      "reviewStatus": "Original fictional examples. Independent clinical review is pending.",
+      "review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null
+      },
+      "sources": [
+        {
+          "title": "NCBI Bookshelf: StatPearls: Middle Cerebral Artery Stroke",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556132/"
+        },
+        {
+          "title": "NCBI Bookshelf: StatPearls: Lacunar Stroke",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563216/"
+        },
+        {
+          "title": "NCBI Bookshelf: StatPearls: Neuroanatomy, Brain Arteries",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK549894/"
+        },
+        {
+          "title": "American Heart Association: 2026 acute ischemic stroke guideline, top things to know",
+          "url": "https://professional.heart.org/en/science-news/2026-guideline-for-the-early-management-of-patients-with-acute-ischemic-stroke/top-things-to-know"
+        }
+      ],
+      "steps": [
+        {
+          "kind": "read",
+          "paragraphs": [
+            "A stroke causes a sudden loss of function. The pattern tells you where. Each side of the brain controls the opposite side of the body. In most people language sits on the left. Attention to the left side of space depends mainly on the right."
+          ],
+          "table": {
+            "caption": "Common territories",
+            "columns": [
+              "Artery",
+              "Typical findings"
+            ],
+            "rows": [
+              [
+                "Middle cerebral",
+                "Weak face and arm more than leg on the opposite side; aphasia if on the left, neglect if on the right"
+              ],
+              [
+                "Anterior cerebral",
+                "Weak leg more than arm on the opposite side"
+              ],
+              [
+                "Posterior cerebral",
+                "Loss of the opposite half of the visual field"
+              ],
+              [
+                "Vertebral or basilar",
+                "Dizziness, double vision, slurred speech, unsteadiness, crossed signs"
+              ]
+            ]
+          },
+          "id": "med-stroke-1"
+        },
+        {
+          "kind": "check",
+          "prompt": "A patient suddenly cannot speak fluently and has a weak right face and arm. The right leg is only slightly weak. Which artery fits best?",
+          "options": [
+            "Left anterior cerebral",
+            "Right middle cerebral",
+            "Left middle cerebral",
+            "Right posterior cerebral"
+          ],
+          "id": "med-stroke-2",
+          "answer": 2,
+          "explanation": "Language and the right side both point to the left hemisphere. Face and arm are worse than the leg, which fits the middle cerebral territory."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Crossed signs point to the brainstem: one side of the face and the opposite side of the body. Cranial nerves leave on their own side, while the long tracts cross lower down. Small deep strokes can cause pure weakness or pure numbness of face, arm and leg without loss of language or vision."
+          ],
+          "id": "med-stroke-3"
+        },
+        {
+          "kind": "check",
+          "prompt": "Face, arm and leg on the left are equally weak. Language, vision, attention and sensation are normal. What is most likely?",
+          "options": [
+            "A stroke of the left cerebellum",
+            "A small deep stroke in the right hemisphere",
+            "A stroke of the right posterior cerebral artery",
+            "A large stroke of the right middle cerebral artery"
+          ],
+          "id": "med-stroke-4",
+          "answer": 1,
+          "explanation": "Motor fibers run close together in the internal capsule, so a tiny lesion there affects the whole side. A large cortical stroke would usually add neglect or visual loss."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Bleeding and blockage can look the same at the bedside, so brain imaging comes before clot-dissolving treatment. Check glucose too, because hypoglycemia can imitate a stroke. Thrombolysis is standard for disabling deficits within 4.5 hours of onset, and later in selected patients with advanced imaging. Clot removal is used for large-vessel blockages, for some patients up to 24 hours."
+          ],
+          "id": "med-stroke-5"
+        },
+        {
+          "kind": "check",
+          "prompt": "A patient woke at 7:00 with a weak arm. They were last seen well at 23:00. Which time counts as the onset for the standard window?",
+          "options": [
+            "The time the ambulance arrived",
+            "Midway between 23:00 and 7:00",
+            "23:00, when last known well",
+            "7:00, when they woke up"
+          ],
+          "id": "med-stroke-6",
+          "answer": 2,
+          "explanation": "The stroke could have started at any time during the night, so the clock starts when the person was last known to be well. Special imaging can still show that some patients may benefit from treatment."
+        },
+        {
+          "kind": "reflect",
+          "prompt": "Symptoms clear completely after 20 minutes. Why is this still urgent?",
+          "model": "This may be a transient ischemic attack. The risk of a full stroke is highest in the next hours and days. Early evaluation looks for causes that can be treated, such as atrial fibrillation or a narrowed carotid artery. Imaging may also show a small stroke even when symptoms have gone.",
+          "id": "med-stroke-7"
+        }
+      ]
+    },
+    {
+      "id": "med-hypersensitivity",
+      "revision": 1,
+      "title": "Four types of hypersensitivity",
+      "objective": "Match a reaction to its mechanism by asking what attacks and how soon.",
+      "group": "systems",
+      "minutes": 8,
+      "sourceCheckedOn": "2027-01-02",
+      "reviewStatus": "Original fictional examples. Independent clinical review is pending.",
+      "review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null
+      },
+      "sources": [
+        {
+          "title": "NCBI Bookshelf: StatPearls: Type I Hypersensitivity Reaction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560561/"
+        },
+        {
+          "title": "NCBI Bookshelf: StatPearls: Type II Hypersensitivity Reaction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563264/"
+        },
+        {
+          "title": "NCBI Bookshelf: StatPearls: Type III Hypersensitivity Reaction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559122/"
+        },
+        {
+          "title": "NCBI Bookshelf: StatPearls: Type IV Hypersensitivity Reaction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562228/"
+        }
+      ],
+      "steps": [
+        {
+          "kind": "read",
+          "paragraphs": [
+            "In hypersensitivity the immune system causes damage while responding to something harmless or to the body's own tissue. Ask two questions. Is it antibody or T cells? How soon after contact does it start?"
+          ],
+          "table": {
+            "caption": "Four types",
+            "columns": [
+              "Type",
+              "Mechanism",
+              "Timing",
+              "Examples"
+            ],
+            "rows": [
+              [
+                "I",
+                "IgE on mast cells",
+                "Minutes",
+                "Anaphylaxis, hay fever"
+              ],
+              [
+                "II",
+                "IgG or IgM against a cell or tissue",
+                "Hours to days",
+                "Transfusion reaction, Graves disease"
+              ],
+              [
+                "III",
+                "Immune complexes that settle in tissue",
+                "Days to weeks",
+                "Serum sickness, lupus nephritis"
+              ],
+              [
+                "IV",
+                "T cells",
+                "One to three days or later",
+                "Poison ivy, tuberculin skin test"
+              ]
+            ]
+          },
+          "id": "med-hypersensitivity-1"
+        },
+        {
+          "kind": "check",
+          "prompt": "Ten minutes after peanuts, a child has hives, wheezing and low blood pressure. What is the mechanism, and what is the first treatment?",
+          "options": [
+            "IgE on mast cells; intramuscular epinephrine",
+            "Immune complexes; oral steroids",
+            "IgG against red cells; a blood transfusion",
+            "T cells; a steroid cream"
+          ],
+          "id": "med-hypersensitivity-2",
+          "answer": 0,
+          "explanation": "Mast cells release histamine and other mediators within minutes. Epinephrine tightens vessels, opens airways and slows mediator release. Antihistamines and steroids do not replace it."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Type I needs a first contact that makes IgE, usually without symptoms. The next contact cross-links IgE that is already on mast cells. This is why a first known exposure can seem harmless and a later one dangerous."
+          ],
+          "id": "med-hypersensitivity-3"
+        },
+        {
+          "kind": "check",
+          "prompt": "Two days after hiking, a person has an itchy, blistering rash in streaks where a plant brushed the leg. Which cells drive this?",
+          "options": [
+            "Red cells coated with IgG",
+            "T cells",
+            "Platelets",
+            "Mast cells carrying IgE"
+          ],
+          "id": "med-hypersensitivity-4",
+          "answer": 1,
+          "explanation": "Contact dermatitis is type IV. T cells must travel to the skin and release cytokines, so it takes a day or more."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Types II and III both use antibody, and it is easy to mix them up. In type II the antibody binds a target fixed on a cell or tissue, so one tissue is hit. In type III antibody binds antigen floating in the blood. The complexes then settle in many places, often kidney, joints and skin."
+          ],
+          "id": "med-hypersensitivity-5"
+        },
+        {
+          "kind": "check",
+          "prompt": "One week after an antibody medicine made from animal protein, a patient has fever, joint pain and a rash, with low complement. Which type is it?",
+          "options": [
+            "Type I",
+            "Type II",
+            "Type III",
+            "Type IV"
+          ],
+          "id": "med-hypersensitivity-6",
+          "answer": 2,
+          "explanation": "Antibody against the foreign protein takes about a week to form. Complexes settle in joints, skin and vessels and use up complement. This is serum sickness."
+        },
+        {
+          "kind": "reflect",
+          "prompt": "A patient with a tuberculin skin test returns after 10 minutes and sees no swelling. Why is it too early to read?",
+          "model": "The test depends on memory T cells, which need time to reach the skin and cause firm swelling. It is read after 48 to 72 hours. A reaction within minutes would suggest a different mechanism. Even a negative result can be false if T cells are weak, for example in advanced HIV.",
+          "id": "med-hypersensitivity-7"
+        }
+      ]
+    },
+    {
+      "id": "med-neoplasia",
+      "revision": 1,
+      "title": "Benign, malignant, grade and stage",
+      "objective": "Tell benign from malignant growth, and explain what grade and stage each add.",
+      "group": "reasoning",
+      "minutes": 8,
+      "sourceCheckedOn": "2027-01-02",
+      "reviewStatus": "Original fictional examples. Independent clinical review is pending.",
+      "review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null
+      },
+      "sources": [
+        {
+          "title": "National Cancer Institute: Tumor Grade",
+          "url": "https://www.cancer.gov/about-cancer/diagnosis-staging/diagnosis/tumor-grade"
+        },
+        {
+          "title": "National Cancer Institute: Cancer Staging",
+          "url": "https://www.cancer.gov/about-cancer/diagnosis-staging/staging"
+        }
+      ],
+      "steps": [
+        {
+          "kind": "read",
+          "paragraphs": [
+            "A tumor is an abnormal growth. Benign tumors stay where they are and usually push on tissue without invading it. Malignant tumors invade and can spread. Benign does not always mean harmless: a small benign growth in the brain can be dangerous because of where it is."
+          ],
+          "id": "med-neoplasia-1"
+        },
+        {
+          "kind": "check",
+          "prompt": "Which finding proves that a tumor is malignant?",
+          "options": [
+            "It has spread to a distant organ",
+            "It causes pain",
+            "It is larger than 5 cm",
+            "Its cells divide quickly under the microscope"
+          ],
+          "id": "med-neoplasia-2",
+          "answer": 0,
+          "explanation": "Spread to a distant site only happens in malignancy. Size, pain and cell division can be found in benign disease and even in healthy or healing tissue."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Names help, with exceptions. Carcinoma comes from epithelial cells and sarcoma from supporting tissue such as bone, muscle or fat. Benign tumors often end in “-oma”, such as adenoma and lipoma. But melanoma, lymphoma and mesothelioma are malignant."
+          ],
+          "table": {
+            "caption": "Two different questions",
+            "columns": [
+              "Term",
+              "Question",
+              "How it is judged"
+            ],
+            "rows": [
+              [
+                "Grade",
+                "How abnormal do the cells look?",
+                "Under the microscope"
+              ],
+              [
+                "Stage",
+                "How far has it gone?",
+                "Tumor size and depth, lymph nodes, distant spread (TNM)"
+              ]
+            ]
+          },
+          "id": "med-neoplasia-3"
+        },
+        {
+          "kind": "check",
+          "prompt": "A small tumor has very abnormal cells but has not reached lymph nodes or other organs. How would you describe it?",
+          "options": [
+            "Low grade, early stage",
+            "High grade, late stage",
+            "High grade, early stage",
+            "Low grade, late stage"
+          ],
+          "id": "med-neoplasia-4",
+          "answer": 2,
+          "explanation": "Grade is about the look of the cells. Stage is about the extent. For most solid tumors, stage says more about outlook, and both guide treatment."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Dysplasia means disordered growth that has not broken through the basement membrane. Carcinoma in situ fills the whole thickness of the epithelium but has still not invaded. Without access to vessels and lymphatics, it cannot spread. Screening for cervical and colon cancer works because it finds changes at this step or earlier."
+          ],
+          "id": "med-neoplasia-5"
+        },
+        {
+          "kind": "check",
+          "prompt": "A biopsy shows severely abnormal cells through the whole epithelium with an intact basement membrane. What does this mean?",
+          "options": [
+            "It is a benign tumor and needs no treatment or follow-up",
+            "It has not invaded and can often be cured by removal",
+            "It has already spread through the blood",
+            "It is a sarcoma of the deeper tissue"
+          ],
+          "id": "med-neoplasia-6",
+          "answer": 1,
+          "explanation": "This is carcinoma in situ. The intact basement membrane separates it from invasive cancer. It is treated or closely followed because it may become invasive."
+        },
+        {
+          "kind": "reflect",
+          "prompt": "A relative says, “The report says grade 3, so the cancer has spread everywhere.” How would you explain the mistake?",
+          "model": "Grade 3 describes how abnormal the cells look and suggests that the tumor may grow faster. It does not say where the cancer is. Stage answers that question, using the size, the lymph nodes and scans for distant spread. A grade 3 tumor can still be found at an early stage.",
+          "id": "med-neoplasia-7"
+        }
+      ]
+    },
+    {
+      "id": "med-test-accuracy",
+      "revision": 1,
+      "title": "What a positive test really means",
+      "objective": "Use sensitivity, specificity and how common a disease is to work out what a result means.",
+      "group": "reasoning",
+      "minutes": 10,
+      "sourceCheckedOn": "2027-01-02",
+      "reviewStatus": "Original fictional examples. Independent clinical review is pending.",
+      "review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null
+      },
+      "sources": [
+        {
+          "title": "Diagnostic Testing Accuracy: Sensitivity, Specificity, Predictive Values and Likelihood Ratios",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32491423/"
+        }
+      ],
+      "steps": [
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Sensitivity is the share of people with the disease who test positive. Specificity is the share of people without it who test negative. Both describe the test. The patient's question is different: “I tested positive. Do I have it?” That answer also depends on how likely the disease was before the test."
+          ],
+          "id": "med-test-accuracy-1"
+        },
+        {
+          "kind": "check",
+          "prompt": "A test picks up 95 of every 100 people who have a disease. What is this called?",
+          "options": [
+            "Specificity of 95%",
+            "Positive predictive value of 95%",
+            "Prevalence of 95%",
+            "Sensitivity of 95%"
+          ],
+          "id": "med-test-accuracy-2",
+          "answer": 3,
+          "explanation": "The starting group is people who have the disease. Predictive value starts from the people who tested positive, which is a different group."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Work it out with 1,000 people. Say 1% have the disease, sensitivity is 90% and specificity is 90%. Then 10 people have it and 9 test positive. Of the 990 without it, 10%, or 99, also test positive."
+          ],
+          "table": {
+            "caption": "1,000 people, 1% with the disease",
+            "columns": [
+              "Result",
+              "Have the disease",
+              "Do not have it",
+              "Total"
+            ],
+            "rows": [
+              [
+                "Positive",
+                "9",
+                "99",
+                "108"
+              ],
+              [
+                "Negative",
+                "1",
+                "891",
+                "892"
+              ],
+              [
+                "Total",
+                "10",
+                "990",
+                "1,000"
+              ]
+            ]
+          },
+          "id": "med-test-accuracy-3"
+        },
+        {
+          "kind": "check",
+          "prompt": "Using this table, what is the chance that someone who tests positive has the disease?",
+          "options": [
+            "About 1%",
+            "About 90%",
+            "About 8%",
+            "About 50%"
+          ],
+          "id": "med-test-accuracy-4",
+          "answer": 2,
+          "explanation": "9 of 108 positive results are true, which is about 8%. The disease is rare, so false positives from the large healthy group outnumber the true ones."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "A very sensitive test is good for ruling out when it is negative, because it misses few. A very specific test is good for ruling in when it is positive, because it raises few false alarms. The likelihood ratio combines both: LR+ = sensitivity ÷ (1 − specificity). About 1 tells you nothing, and above 10 shifts the odds strongly."
+          ],
+          "id": "med-test-accuracy-5"
+        },
+        {
+          "kind": "check",
+          "prompt": "The same test is used in a clinic where half the patients have the disease. What happens to the chance that a positive result is true?",
+          "options": [
+            "It rises to about 90%",
+            "It falls below 1%",
+            "It stays at about 8%",
+            "It cannot change, because the test is the same"
+          ],
+          "id": "med-test-accuracy-6",
+          "answer": 0,
+          "explanation": "Of 1,000 people, 500 have it and 450 test positive. Of 500 without it, 50 test positive. 450 of 500 is 90%. The test did not change. The starting chance did."
+        },
+        {
+          "kind": "reflect",
+          "prompt": "A friend with no symptoms and no risk factors has a positive screening test for a rare disease. What would you tell them about what happens next?",
+          "model": "A positive screening result means that more testing is needed, not that the disease is certain. When a disease is rare, many positive results are false. A more specific second test sorts them out. They should follow up, because the chance is higher than before, but it may still be low.",
+          "id": "med-test-accuracy-7"
+        }
+      ]
+    },
+    {
+      "id": "med-clinical-reasoning",
+      "revision": 1,
+      "title": "Build a differential you can test",
+      "objective": "Turn a story into a one-sentence problem representation, rank a differential, and choose the question that would change it.",
+      "group": "reasoning",
+      "minutes": 10,
+      "sourceCheckedOn": "2027-01-02",
+      "reviewStatus": "Original fictional examples. Independent clinical review is pending.",
+      "review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null
+      },
+      "sources": [
+        {
+          "title": "NCBI Bookshelf: The Diagnostic Process (Improving Diagnosis in Health Care)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK338593/"
+        }
+      ],
+      "steps": [
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Good reasoning starts with a clear sentence. A problem representation says who the patient is, how the problem behaves over time and which key features stand out, in precise medical words. “Belly pain since yesterday” becomes “acute, progressive right lower quadrant pain with fever in a healthy young adult”."
+          ],
+          "id": "med-clinical-reasoning-1"
+        },
+        {
+          "kind": "check",
+          "prompt": "A 68-year-old smoker has had three weeks of worsening breathlessness on exertion, leg swelling and waking at night short of breath. Which summary helps the most?",
+          "options": [
+            "Patient with several different complaints over three weeks who says that they do not feel well and is worried",
+            "68-year-old who smoked for many years",
+            "Patient with heart failure who needs a diuretic",
+            "Older smoker with subacute, progressive exertional breathlessness, night-time attacks and leg swelling"
+          ],
+          "id": "med-clinical-reasoning-2",
+          "answer": 3,
+          "explanation": "It keeps the risk, the time course and the features that separate one diagnosis from another. Naming heart failure at once closes the question before it has been tested."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Next, list the causes that fit and sort them twice: by how likely they are, and by how dangerous they are if missed. A dangerous cause stays on the list until something rules it out, even if it is not the most likely."
+          ],
+          "table": {
+            "caption": "Sudden chest pain: sort twice",
+            "columns": [
+              "Cause",
+              "Why it matters"
+            ],
+            "rows": [
+              [
+                "Muscle strain",
+                "Common and harmless"
+              ],
+              [
+                "Acute coronary syndrome",
+                "Common and dangerous"
+              ],
+              [
+                "Pulmonary embolism",
+                "Less common and dangerous"
+              ],
+              [
+                "Aortic dissection",
+                "Rare and very dangerous"
+              ]
+            ]
+          },
+          "id": "med-clinical-reasoning-3"
+        },
+        {
+          "kind": "check",
+          "prompt": "Chest pain is probably from a pulled muscle, but it began suddenly and tears through to the back. What should you do with aortic dissection?",
+          "options": [
+            "Drop it, because it is rare",
+            "Diagnose it without any test",
+            "Check for it, because missing it could be fatal",
+            "Mention it only if the pain is still there after a month"
+          ],
+          "id": "med-clinical-reasoning-4",
+          "answer": 2,
+          "explanation": "Likelihood and danger are separate. The features raise concern, so the check is worth it. Pulses, blood pressure in both arms and imaging can change the picture."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Then look for what separates the leading causes. A feature that every cause shares does not help. Ask, “If this were something else, what would I expect to see?” This protects you from anchoring, which is holding on to the first idea while the evidence moves away from it."
+          ],
+          "id": "med-clinical-reasoning-5"
+        },
+        {
+          "kind": "check",
+          "prompt": "A patient was labeled with pneumonia. After three days of antibiotics there is still no fever or cough, one leg is swollen, and breathlessness is worse. What is the best next thought?",
+          "options": [
+            "The antibiotic needs another week before any rethink",
+            "The leg swelling is unrelated, because pneumonia was diagnosed",
+            "The label may be wrong, and pulmonary embolism now needs testing",
+            "The patient must be exaggerating the symptoms"
+          ],
+          "id": "med-clinical-reasoning-6",
+          "answer": 2,
+          "explanation": "New evidence does not fit the first idea. Reopening the differential is the skill. The swollen leg and worsening breathlessness raise the chance of a clot."
+        },
+        {
+          "kind": "reflect",
+          "prompt": "Take a case you have seen in class. Write its problem representation in one sentence. Then name one finding that would make you change your leading diagnosis.",
+          "model": "A strong sentence has the patient's relevant background, the time course and two or three distinguishing features in medical terms. A strong second part names a specific finding and a direction. For example: “Clear lungs with a swollen leg would move me from pneumonia toward pulmonary embolism.”",
+          "id": "med-clinical-reasoning-7"
+        }
+      ]
     }
   ],
   "groups": [
@@ -8649,6 +10912,21 @@
       "id": "interpretation",
       "title": "4. ECG and laboratory interpretation",
       "description": "Eight original case-based lessons: measurements, sample quality, competing explanations and the limits of a conclusion."
+    },
+    {
+      "id": "organs",
+      "title": "5. Organ systems: heart, lungs and kidneys",
+      "description": "Link mechanism to findings in heart failure, chest pain, shock, lung disease and kidney injury."
+    },
+    {
+      "id": "systems",
+      "title": "6. Blood, hormones, liver, brain and immunity",
+      "description": "Sort anemia, bleeding, diabetic ketoacidosis, thyroid disease, jaundice, stroke and hypersensitivity by mechanism."
+    },
+    {
+      "id": "reasoning",
+      "title": "7. Think like a clinician",
+      "description": "Describe tumors, weigh test results and build a differential diagnosis you can test."
     }
   ]
 }
