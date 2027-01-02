@@ -1,6 +1,7 @@
 import { chromium } from 'playwright';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
+import closedCourses from './fixtures/close-courses.cjs';
 
 const APP_VERSION =
   (readFileSync(new URL('../app.js', import.meta.url), 'utf8').match(/APP_VERSION\s*=\s*'([^']+)'/) || [])[1] || '';
@@ -9,12 +10,17 @@ const catalog = runInNewContext(
   { window: {}, IS_LOCAL_PREVIEW: false }
 );
 const publicIds = catalog.filter(track => track.available).map(track => track.id);
-// Kevin opened the Alzheimer's Histology Lab in 2.36.0-beta.1 and Neuroengineering in 2.36.5; the other three stay closed.
-if (JSON.stringify(publicIds) !== JSON.stringify(['mcat', 'dat', 'practice', 'neuro', 'lab']))
+// Kevin asked for every course to be finished and opened; the last three opened in 2.49.0.
+if (
+  JSON.stringify(publicIds) !==
+  JSON.stringify(['mcat', 'dat', 'socrates', 'practice', 'anatomy', 'reference', 'neuro', 'lab'])
+)
   throw new Error(`Review public course availability before changing this gate smoke: ${JSON.stringify(publicIds)}`);
+// The gate checks below run against a catalog with three courses closed on purpose.
 const gateLabel = id => {
   const track = catalog.find(track => track.id === id);
-  if (!track || track.available) throw new Error(`Expected a closed course in this gate smoke: ${id}`);
+  if (!track || !closedCourses.CLOSED.includes(id))
+    throw new Error(`Expected a closed course in this gate smoke: ${id}`);
   return `${track.name} · Under construction`;
 };
 const publicNotes = runInNewContext(
@@ -36,6 +42,7 @@ const results = [];
 
 for (const viewport of viewports) {
   const context = await browser.newContext({ viewport });
+  await closedCourses.routeClosedCourses(context, readFileSync(new URL('../academy.js', import.meta.url), 'utf8'));
   const page = await context.newPage();
   const errors = [];
   const medicineAssets = [];
@@ -319,7 +326,8 @@ for (const viewport of viewports) {
     mcatExpandedAfterExplore !== 'false' ||
     exploreExpanded !== 'true' ||
     medicineMenuTag !== 'Under construction' ||
-    JSON.stringify(exploreLearningPaths) !== JSON.stringify(['All courses', 'Anatomy', 'Medicine', 'Histology lab']) ||
+    JSON.stringify(exploreLearningPaths) !==
+      JSON.stringify(['All courses', 'Anatomy & Physiology', 'Medicine', 'Histology lab']) ||
     JSON.stringify(quickLabels) !==
       JSON.stringify(['Academy Today', 'My private portfolio', 'Focus timer', 'UTSA & UT Health'])
   ) {

@@ -185,7 +185,9 @@ function academy(facts) {
     h1 { font-size: 82px; }
     .sub { max-width: 500px; }
     .figure { width: 452px; }
-    .ledger li { height: 60px; }`;
+    .ledger li { height: 46px; }
+    .ledger .name { font-size: 25px; }
+    .ledger .kind { font-size: 10px; letter-spacing: .12em; }`;
   return page(
     css,
     `${top('Course catalog')}
@@ -476,7 +478,7 @@ export const CARDS = [
   },
   {
     id: 'academy',
-    rev: 1,
+    rev: 2,
     build: academy,
     alt: f =>
       `Cortex Medical Academy course catalog. Choose what you want to learn: ${f.courses.map(course => course.name).join(', ')}.`,
@@ -504,7 +506,7 @@ export const CARDS = [
   },
   {
     id: 'neuro',
-    rev: 2,
+    rev: 3,
     build: neuro,
     alt: f =>
       `Cortex Medical Academy, Neuroengineering. Where the mind meets the machine: ${f.neuro.units} units, ${f.neuro.exercises} Python exercises, ${f.neuro.labs} labs and ${f.neuro.projects} projects.`,

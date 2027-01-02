@@ -4088,7 +4088,7 @@ async function renderAnatomy() {
   if (typeof stopTimer === 'function') stopTimer();
   if (typeof session !== 'undefined') session = null;
   const requestedUrl = location.pathname + location.search;
-  await AcademyLessons.load('anatomy', 'data/anatomy-foundations.json?v=4');
+  await AcademyLessons.load('anatomy', 'data/anatomy-foundations.json?v=5');
   if (StudyStorage.paused || location.pathname !== '/anatomy' || location.pathname + location.search !== requestedUrl)
     return;
   if (AcademyLessons.fromUrl('anatomy', renderAnatomy)) {
@@ -4096,6 +4096,14 @@ async function renderAnatomy() {
     return;
   }
   const params = new URLSearchParams(location.search);
+  if (typeof AnatomyGame !== 'undefined' && params.has('game')) {
+    try {
+      if (await AnatomyGame.fromUrl()) return;
+    } catch {
+      // The page below still opens, and offers the download again.
+    }
+    if (location.pathname !== '/anatomy' || location.pathname + location.search !== requestedUrl) return;
+  }
   if (Object.hasOwn(SYSTEMS, params.get('system'))) anatSystem = params.get('system');
   if (['explore', 'find', 'name'].includes(params.get('mode'))) anatMode = params.get('mode');
   let atlasError = false;
@@ -4111,10 +4119,11 @@ async function renderAnatomy() {
   const root = el(`<div></div>`);
   root.appendChild(topbar('anatomy'));
   const main = el(`<main class="panel anat-home">
-    <div class="hero"><h1>Anatomy.</h1><p class="sub">Start with location and function, then explore a region.</p></div>
-    ${AcademyLessons.catalog('anatomy')}
-    <h2>Explore the existing atlas</h2>
-    <p class="anat-modehint">Draft atlas: picture rights and tap areas have been checked. The descriptions have not been reviewed by an outside expert yet. The foundation path above works without these figures.</p>
+    <div class="hero"><h1>Anatomy &amp; Physiology.</h1><p class="sub">See where each part is, then learn how it works. Play the game, explore the atlas or follow the lessons.</p></div>
+    <div id="ag-slot"></div>
+    <section class="anat-atlas" aria-labelledby="anat-atlas-title">
+    <h2 id="anat-atlas-title">Explore the atlas</h2>
+    <p class="anat-modehint">Sixteen pictures you can click, from the whole skeleton to a single neuron. The descriptions have not been reviewed by an outside expert yet.</p>
     ${atlasError ? '<p role="status">Atlas descriptions did not download. Your saved work is kept.</p><button class="btn" id="anat-retry">Retry atlas download</button>' : ''}
     <div class="ctl"><span class="label">System</span>
       <div class="modes" id="asys">
@@ -4136,7 +4145,10 @@ async function renderAnatomy() {
     <p class="anat-modehint" id="amh"></p>
     <div class="region-grid"></div>
     <p class="anat-credit">Pictures come from Wikimedia Commons (public domain, CC0, CC BY and CC BY-SA) or were drawn for Cortex. Open a region to see its maker, source and license.</p>
+    </section>
+    ${AcademyLessons.catalog('anatomy')}
   </main>`);
+  if (typeof AnatomyGame !== 'undefined') main.querySelector('#ag-slot').replaceWith(AnatomyGame.home(atlasError));
 
   const hints = {
     explore: 'Choose a structure on the diagram or in the text list to read about it.',

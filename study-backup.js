@@ -21,6 +21,7 @@
     'cs-academy-portfolio-v1',
     'cs-anat',
     'cs-anat-runs-v1',
+    'cs-anat-game-v1',
     'cs-cases',
     'cs-ccma',
     'cs-clinical-shift-v1',

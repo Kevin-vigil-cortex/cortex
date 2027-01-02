@@ -1,8 +1,8 @@
 {
   "version": 2,
   "title": "Location, regions and function",
-  "description": "Six starting lessons and six regional applications. Compare relationship views, connect structures with function and use bounded localization models. Every core task works with text and ordinary keyboard controls.",
-  "reviewStatus": "Local source and consistency check: December 23, 2026. Independent anatomy review is pending. The picture atlas has its own status note.",
+  "description": "Six starting lessons, six regional applications and thirteen physiology lessons. Compare relationship views, connect structures with function and use bounded localization models. Every core task works with text and ordinary keyboard controls.",
+  "reviewStatus": "Local source and consistency check: January 2, 2027. Independent anatomy and physiology review is pending. The picture atlas has its own status note.",
   "authorship": "Original Cortex explanations, relationship diagrams and questions, with primary sources linked for factual review. No new third-party figures are reproduced.",
   "groups": [
     {
@@ -14,6 +14,11 @@
       "id": "regions",
       "title": "2. Six regional applications",
       "description": "Apply the same relationships to the shoulder, knee, thorax, abdomen and pelvis, spinal roots and motor pathways, with relationship views and bounded localization models."
+    },
+    {
+      "id": "physiology",
+      "title": "3. How it works: physiology",
+      "description": "Thirteen lessons on how the body runs: nerves, muscle, heart, breathing, kidneys, hormones, digestion, bone and the senses."
     }
   ],
   "lessons": [
@@ -1276,6 +1281,1466 @@
           "prompt": "Create a two-step rule that avoids confusing same-side (ipsilateral) and opposite-side (contralateral) effects.",
           "model": "First, find the interruption: name its side and whether it lies above or below the crossing. Then follow the fibers. Above the crossing, the opposite side of the body is affected; below it, the same side. This rule covers one tract, not a complete diagnosis.",
           "id": "anat-motor-crossing-7"
+        }
+      ]
+    },
+    {
+      "id": "phys-action-potential",
+      "revision": 1,
+      "title": "How a neuron fires",
+      "objective": "Trace an action potential from the resting membrane to the axon terminal and name the ion movement behind each phase.",
+      "group": "physiology",
+      "minutes": 9,
+      "sources": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e: The Action Potential",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential"
+        },
+        {
+          "title": "OpenStax Anatomy and Physiology 2e: The Function of Nervous Tissue",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-3-the-function-of-nervous-tissue"
+        }
+      ],
+      "steps": [
+        {
+          "kind": "read",
+          "paragraphs": [
+            "At rest, the inside of a neuron is about 70 mV more negative than the outside. Two things keep it that way. The sodium–potassium pump moves three sodium ions out for every two potassium ions in, which builds the concentration gradients. The resting membrane is also much leakier to potassium than to sodium, so a little potassium drifts out and leaves the inside negative.",
+            "Think of the gradients as stored energy. Sodium is concentrated outside and is pulled inward. Potassium is concentrated inside and tends to move outward. Firing is what happens when gates let those ions go."
+          ],
+          "id": "phys-action-potential-1"
+        },
+        {
+          "kind": "check",
+          "prompt": "Which change would move the resting membrane closest to zero, if everything else stayed the same?",
+          "options": [
+            "More open potassium channels",
+            "More open sodium channels",
+            "A lower sodium concentration outside the cell",
+            "A faster sodium–potassium pump"
+          ],
+          "id": "phys-action-potential-2",
+          "answer": 1,
+          "explanation": "Sodium entering carries positive charge inward and makes the inside less negative. Opening more potassium channels, speeding the pump or lowering outside sodium would not push the membrane toward zero in this way."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "When incoming signals bring the membrane near the axon hillock to threshold, about −55 mV, voltage-gated sodium channels open and the action potential runs its full course. A stimulus either reaches threshold or it does not. A stronger stimulus makes the neuron fire more often, not with a taller spike."
+          ],
+          "table": {
+            "caption": "Phases of an action potential",
+            "columns": [
+              "Phase",
+              "What moves",
+              "Effect on the membrane"
+            ],
+            "rows": [
+              [
+                "Depolarization",
+                "Sodium rushes in",
+                "Inside swings from negative to positive"
+              ],
+              [
+                "Repolarization",
+                "Sodium channels inactivate and potassium flows out",
+                "Inside returns to negative"
+              ],
+              [
+                "Hyperpolarization",
+                "Potassium channels close slowly",
+                "Inside dips briefly below rest"
+              ]
+            ]
+          },
+          "id": "phys-action-potential-3"
+        },
+        {
+          "kind": "check",
+          "prompt": "A drug blocks voltage-gated sodium channels in a sensory nerve. Why does the area go numb?",
+          "options": [
+            "The pump stops and every gradient disappears at once",
+            "The neuron fires continuously and becomes tired",
+            "Potassium can no longer leave the cell at rest",
+            "The axon cannot depolarize to carry the signal"
+          ],
+          "id": "phys-action-potential-4",
+          "answer": 3,
+          "explanation": "Without sodium entry there is no depolarization, so no action potential travels to the brain. Local anesthetics such as lidocaine work this way."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "While sodium channels are inactivated, that stretch of membrane cannot fire again. This is the absolute refractory period. It limits how fast a neuron can fire and keeps the signal moving one way, away from the cell body.",
+            "Myelin insulates the axon so that current spreads quickly inside it from one node of Ranvier to the next, where the action potential is renewed. This is saltatory conduction. Wider axons also conduct faster, because they offer less resistance to current."
+          ],
+          "id": "phys-action-potential-5"
+        },
+        {
+          "kind": "check",
+          "prompt": "A disease strips myelin from axons but leaves the axons in place. What is the most direct effect?",
+          "options": [
+            "The resting membrane becomes positive",
+            "Neurotransmitter is released without a signal",
+            "Signals slow down or fail to get through",
+            "Every action potential becomes taller"
+          ],
+          "id": "phys-action-potential-6",
+          "answer": 2,
+          "explanation": "Current leaks out of the bare stretches, so the next node reaches threshold late or not at all. Multiple sclerosis does this in the central nervous system and Guillain–Barré syndrome in peripheral nerves."
+        },
+        {
+          "kind": "reflect",
+          "prompt": "Explain in your own words why a stronger touch does not produce a bigger action potential, and how the brain can still tell it is stronger.",
+          "model": "Each action potential is all-or-none because reaching threshold opens the same channels in the same way. A stronger touch brings neurons to threshold more often and recruits more neurons. The brain reads the rate of firing and the number of active neurons, not the height of a spike.",
+          "id": "phys-action-potential-7"
+        }
+      ]
+    },
+    {
+      "id": "phys-synapse-muscle",
+      "revision": 1,
+      "title": "From nerve signal to muscle contraction",
+      "objective": "Follow the signal from a motor neuron to the sliding of actin and myosin, and explain the separate jobs of calcium and ATP.",
+      "group": "physiology",
+      "minutes": 9,
+      "sources": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e: Muscle Fiber Contraction and Relaxation",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-3-muscle-fiber-contraction-and-relaxation"
+        },
+        {
+          "title": "OpenStax Anatomy and Physiology 2e: Skeletal Muscle",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-2-skeletal-muscle"
+        }
+      ],
+      "steps": [
+        {
+          "kind": "read",
+          "paragraphs": [
+            "A motor neuron meets a muscle fiber at the neuromuscular junction. When the action potential arrives, calcium enters the axon terminal and vesicles release acetylcholine. Acetylcholine crosses the gap and opens channels on the muscle fiber. Sodium flows in and starts an action potential in the muscle. The enzyme acetylcholinesterase then breaks the transmitter down, so the signal ends."
+          ],
+          "id": "phys-synapse-muscle-1"
+        },
+        {
+          "kind": "check",
+          "prompt": "In myasthenia gravis, antibodies reduce the number of working acetylcholine receptors on muscle. What would you expect?",
+          "options": [
+            "Stronger contraction because transmitter builds up",
+            "Loss of feeling over the affected muscle",
+            "Muscles that cannot relax after one contraction",
+            "Weakness that gets worse with repeated use"
+          ],
+          "id": "phys-synapse-muscle-2",
+          "answer": 3,
+          "explanation": "With fewer receptors, each signal is less likely to trigger the muscle. Less acetylcholine is released with repeated firing, so more fibers fail and the weakness grows with use. Sensation is carried by other neurons and is spared."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "The muscle action potential travels down the T-tubules and makes the sarcoplasmic reticulum release calcium. Calcium binds to troponin, which moves tropomyosin off the binding sites on actin. Now myosin heads can attach and pull."
+          ],
+          "table": {
+            "caption": "Two molecules, two jobs",
+            "columns": [
+              "Molecule",
+              "What it does in contraction",
+              "What happens without it"
+            ],
+            "rows": [
+              [
+                "Calcium",
+                "Binds troponin and uncovers actin",
+                "Myosin cannot attach, so the muscle stays relaxed"
+              ],
+              [
+                "ATP",
+                "Releases myosin from actin and re-cocks the head",
+                "Myosin stays attached, so the muscle stays stiff"
+              ]
+            ]
+          },
+          "id": "phys-synapse-muscle-3"
+        },
+        {
+          "kind": "check",
+          "prompt": "Several hours after death, muscles become stiff. Which explanation fits?",
+          "options": [
+            "Motor neurons keep firing and releasing transmitter after death",
+            "No calcium is left to uncover actin",
+            "No ATP is left to release myosin from actin",
+            "The actin filaments have dissolved"
+          ],
+          "id": "phys-synapse-muscle-4",
+          "answer": 2,
+          "explanation": "Myosin needs a new ATP molecule to let go of actin. Once ATP runs out, the cross-bridges stay locked. This is rigor mortis."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "During contraction the filaments slide past one another and do not shorten themselves. Force depends on how many motor units are active, how often they fire and how well the filaments overlap. A muscle that is stretched too far or already very short produces less force."
+          ],
+          "id": "phys-synapse-muscle-5"
+        },
+        {
+          "kind": "check",
+          "prompt": "You pick up a light cup, then a heavy bag. What is the main way the nervous system raises the force?",
+          "options": [
+            "It makes each actin filament shorter",
+            "It recruits more motor units and fires them faster",
+            "It makes each action potential larger and longer lasting",
+            "It switches off acetylcholinesterase"
+          ],
+          "id": "phys-synapse-muscle-6",
+          "answer": 1,
+          "explanation": "Force is graded by recruitment and firing rate. Action potentials stay the same size and the filaments keep their length."
+        },
+        {
+          "kind": "reflect",
+          "prompt": "A muscle fiber has plenty of calcium around its filaments but no ATP. Describe what it does and why.",
+          "model": "Calcium uncovers actin, so myosin can attach. Without ATP, myosin cannot let go or reset, so the fiber stiffens in place. It neither contracts in repeated cycles nor relaxes. Relaxation also needs ATP to pump calcium back into the sarcoplasmic reticulum.",
+          "id": "phys-synapse-muscle-7"
+        }
+      ]
+    },
+    {
+      "id": "phys-heart-conduction",
+      "revision": 1,
+      "title": "The heart's own electrical system",
+      "objective": "Follow one heartbeat through the conduction system and match it to the waves of an ECG.",
+      "group": "physiology",
+      "minutes": 9,
+      "sources": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e: Cardiac Muscle and Electrical Activity",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity"
+        }
+      ],
+      "steps": [
+        {
+          "kind": "read",
+          "paragraphs": [
+            "The heart sets its own rhythm. Cells in the sinoatrial (SA) node, high in the right atrium, drift toward threshold and fire without any nerve signal. They do this faster than any other part of the heart, so they lead. Nerves and hormones only speed them up or slow them down."
+          ],
+          "table": {
+            "caption": "The route of one beat",
+            "columns": [
+              "Structure",
+              "What it does"
+            ],
+            "rows": [
+              [
+                "SA node",
+                "Starts the beat"
+              ],
+              [
+                "Atrial muscle",
+                "Spreads the signal so the atria contract"
+              ],
+              [
+                "AV node",
+                "Delays the signal for about a tenth of a second"
+              ],
+              [
+                "Bundle of His and bundle branches",
+                "Carry the signal down the septum"
+              ],
+              [
+                "Purkinje fibers",
+                "Spread it quickly so the ventricles contract from the apex up"
+              ]
+            ]
+          },
+          "id": "phys-heart-conduction-1"
+        },
+        {
+          "kind": "check",
+          "prompt": "Why is the delay at the AV node useful?",
+          "options": [
+            "It keeps blood from entering the coronary arteries",
+            "It lets the atria finish filling the ventricles",
+            "It makes the ventricles contract before the atria",
+            "It gives the SA node time to restart"
+          ],
+          "id": "phys-heart-conduction-2",
+          "answer": 1,
+          "explanation": "The pause separates atrial from ventricular contraction, so the atria can top up the ventricles first."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "An ECG records this electrical activity from the skin. The P wave is atrial depolarization. The QRS complex is ventricular depolarization. The T wave is ventricular repolarization. Atrial repolarization is small and is hidden in the QRS. The ECG shows electrical events, and contraction follows each one slightly later."
+          ],
+          "id": "phys-heart-conduction-3"
+        },
+        {
+          "kind": "check",
+          "prompt": "On an ECG, P waves appear regularly but some are not followed by a QRS complex. Where is the problem most likely?",
+          "options": [
+            "Conduction between the atria and the ventricles",
+            "Repolarization of the ventricles",
+            "Firing of the SA node in the wall of the right atrium",
+            "Filling of the coronary arteries"
+          ],
+          "id": "phys-heart-conduction-4",
+          "answer": 0,
+          "explanation": "Regular P waves show that the SA node and atria are working. A missing QRS means that the signal did not reach the ventricles. This is a form of AV block."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "If the SA node fails, slower pacemakers can take over. The AV node region fires at about 40 to 60 beats a minute and the ventricles at about 20 to 40. These escape rhythms can keep someone alive, but they may be too slow to meet the body's needs.",
+            "Sympathetic signals speed the SA node and shorten the AV delay. Parasympathetic signals through the vagus nerve do the opposite. At rest the vagus is in charge, and that is why a resting heart beats more slowly than the SA node would on its own."
+          ],
+          "id": "phys-heart-conduction-5"
+        },
+        {
+          "kind": "check",
+          "prompt": "A drug blocks the effect of the vagus nerve on the heart. What happens to the resting heart rate?",
+          "options": [
+            "It rises",
+            "It stops changing with exercise",
+            "It drops to the rate of the ventricles",
+            "It falls"
+          ],
+          "id": "phys-heart-conduction-6",
+          "answer": 0,
+          "explanation": "Removing the vagal brake lets the SA node run faster. Atropine works this way and is used for some slow heart rhythms."
+        },
+        {
+          "kind": "reflect",
+          "prompt": "Explain why a transplanted heart, whose nerves have been cut, can still beat.",
+          "model": "The SA node makes its own rhythm and does not need nerves to fire. Without the vagus the resting rate is usually higher than normal. It rises more slowly with exercise because it depends on hormones in the blood instead of direct nerve signals.",
+          "id": "phys-heart-conduction-7"
+        }
+      ]
+    },
+    {
+      "id": "phys-cardiac-cycle",
+      "revision": 1,
+      "title": "One heartbeat: pressure, valves and volume",
+      "objective": "Explain which pressure difference opens and closes each valve, and calculate stroke volume, ejection fraction and cardiac output.",
+      "group": "physiology",
+      "minutes": 9,
+      "sources": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e: Cardiac Cycle",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-3-cardiac-cycle"
+        },
+        {
+          "title": "OpenStax Anatomy and Physiology 2e: Cardiac Physiology",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-4-cardiac-physiology"
+        }
+      ],
+      "steps": [
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Valves have no muscle that opens them. They move because of pressure. Blood flows from higher to lower pressure, and a valve closes when blood starts to flow back. If you know which chamber has the higher pressure, you know which valves are open."
+          ],
+          "table": {
+            "caption": "The left side of the heart in one beat",
+            "columns": [
+              "Phase",
+              "Mitral valve",
+              "Aortic valve",
+              "Volume in the ventricle"
+            ],
+            "rows": [
+              [
+                "Filling",
+                "Open",
+                "Closed",
+                "Rising"
+              ],
+              [
+                "Isovolumetric contraction",
+                "Closed",
+                "Closed",
+                "Steady"
+              ],
+              [
+                "Ejection",
+                "Closed",
+                "Open",
+                "Falling"
+              ],
+              [
+                "Isovolumetric relaxation",
+                "Closed",
+                "Closed",
+                "Steady"
+              ]
+            ]
+          },
+          "id": "phys-cardiac-cycle-1"
+        },
+        {
+          "kind": "check",
+          "prompt": "The aortic valve opens at the moment when:",
+          "options": [
+            "The mitral valve opens",
+            "The left ventricle starts to relax",
+            "Pressure in the left ventricle rises above pressure in the aorta",
+            "Pressure in the left atrium rises above pressure in the left ventricle"
+          ],
+          "id": "phys-cardiac-cycle-2",
+          "answer": 2,
+          "explanation": "Blood can only leave once the ventricle's pressure is higher than the aorta's. Until then both valves are closed and the volume does not change."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "The first heart sound, “lub”, comes as the mitral and tricuspid valves close at the start of systole. The second, “dub”, comes as the aortic and pulmonary valves close at the end of it. A murmur between the first and second sounds is systolic. A murmur between the second sound and the next first sound is diastolic."
+          ],
+          "id": "phys-cardiac-cycle-3"
+        },
+        {
+          "kind": "check",
+          "prompt": "A valve should be closed during systole but leaks. Which valve could it be?",
+          "options": [
+            "The pulmonary valve",
+            "Any of the four valves",
+            "The mitral valve",
+            "The aortic valve"
+          ],
+          "id": "phys-cardiac-cycle-4",
+          "answer": 2,
+          "explanation": "The mitral and tricuspid valves are closed while the ventricles eject, so a leak there makes a systolic murmur. The aortic and pulmonary valves are open in systole and leak in diastole."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Stroke volume is the volume ejected in one beat: end-diastolic volume minus end-systolic volume. Ejection fraction is stroke volume divided by end-diastolic volume. Cardiac output is stroke volume times heart rate.",
+            "Three things set stroke volume. Preload is the stretch of the ventricle before it contracts; within limits, more filling gives a stronger beat (the Frank–Starling mechanism). Contractility is the strength of the muscle at a given stretch. Afterload is the load that the ventricle has to push against."
+          ],
+          "id": "phys-cardiac-cycle-5"
+        },
+        {
+          "kind": "check",
+          "prompt": "A ventricle holds 120 mL at the end of filling and 50 mL after it contracts. The heart rate is 70 beats a minute. What is the cardiac output?",
+          "options": [
+            "3.5 L per minute",
+            "8.4 L per minute",
+            "11.9 L per minute",
+            "4.9 L per minute"
+          ],
+          "id": "phys-cardiac-cycle-6",
+          "answer": 3,
+          "explanation": "Stroke volume is 120 − 50 = 70 mL. Then 70 mL × 70 beats a minute = 4,900 mL, or 4.9 L per minute. The ejection fraction is 70 ÷ 120, about 58%."
+        },
+        {
+          "kind": "reflect",
+          "prompt": "Someone loses a lot of blood. Explain what happens to preload, stroke volume and heart rate.",
+          "model": "Less blood returns to the heart, so preload falls and the ventricle is stretched less. Stroke volume falls with it. The sympathetic nervous system raises heart rate and contractility to protect cardiac output, so a fast pulse can appear before the blood pressure drops.",
+          "id": "phys-cardiac-cycle-7"
+        }
+      ]
+    },
+    {
+      "id": "phys-blood-pressure",
+      "revision": 1,
+      "title": "Holding blood pressure steady",
+      "objective": "Use cardiac output and resistance to predict changes in blood pressure, and compare the fast and slow systems that correct them.",
+      "group": "physiology",
+      "minutes": 9,
+      "sources": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e: Blood Flow, Blood Pressure, and Resistance",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-2-blood-flow-blood-pressure-and-resistance"
+        },
+        {
+          "title": "OpenStax Anatomy and Physiology 2e: Homeostatic Regulation of the Vascular System",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-4-homeostatic-regulation-of-the-vascular-system"
+        },
+        {
+          "title": "OpenStax Anatomy and Physiology 2e: Endocrine Regulation of Kidney Function",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-8-endocrine-regulation-of-kidney-function"
+        }
+      ],
+      "steps": [
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Mean arterial pressure depends on how much blood the heart pumps and how hard it is for blood to get through the small arteries. As a working rule, mean arterial pressure ≈ cardiac output × total peripheral resistance. Anything that changes blood pressure changes at least one of these.",
+            "Resistance is set mainly by the arterioles, because flow is extremely sensitive to radius. Halve the radius of a vessel and its resistance rises about sixteen times."
+          ],
+          "id": "phys-blood-pressure-1"
+        },
+        {
+          "kind": "check",
+          "prompt": "Arterioles throughout the body relax, and cardiac output does not change. What happens to mean arterial pressure?",
+          "options": [
+            "It falls, because resistance falls",
+            "It rises, because flow becomes easier",
+            "It falls, because blood volume falls",
+            "It stays the same, because the heart has not changed"
+          ],
+          "id": "phys-blood-pressure-2",
+          "answer": 0,
+          "explanation": "Lower resistance with the same cardiac output means a lower pressure. Blood volume has not changed."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "The fast system works within seconds. Baroreceptors in the carotid sinus and aortic arch sense stretch. When pressure falls they fire less. The brainstem responds with more sympathetic and less vagal activity, so the heart beats faster and harder and vessels tighten."
+          ],
+          "id": "phys-blood-pressure-3"
+        },
+        {
+          "kind": "check",
+          "prompt": "You stand up quickly and blood pools in your legs. What should the baroreceptors do?",
+          "options": [
+            "Fire more, so that the kidneys make more urine",
+            "Fire more, so that heart rate and vessel tone rise",
+            "Stop working until you lie down again",
+            "Fire less, so that heart rate and vessel tone rise"
+          ],
+          "id": "phys-blood-pressure-4",
+          "answer": 3,
+          "explanation": "Less stretch means fewer signals from the baroreceptors. The brainstem reads that as low pressure and raises sympathetic output. If this is slow or weak, a person feels dizzy on standing."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "The slow system works over hours to days by adjusting salt and water. When the kidney senses low flow it releases renin. Renin starts a chain that makes angiotensin II, which tightens vessels and triggers aldosterone. Aldosterone makes the kidney keep sodium, and water follows. Antidiuretic hormone (ADH) makes the kidney keep water."
+          ],
+          "table": {
+            "caption": "Fast and slow control",
+            "columns": [
+              "System",
+              "Starts within",
+              "Main tools"
+            ],
+            "rows": [
+              [
+                "Baroreceptor reflex",
+                "Seconds",
+                "Heart rate, contractility, vessel tone"
+              ],
+              [
+                "Renin–angiotensin–aldosterone",
+                "Minutes to hours",
+                "Vessel tone, sodium and water"
+              ],
+              [
+                "ADH",
+                "Minutes to hours",
+                "Water"
+              ]
+            ]
+          },
+          "id": "phys-blood-pressure-5"
+        },
+        {
+          "kind": "check",
+          "prompt": "A person has been vomiting for two days and is dehydrated. Which pattern fits?",
+          "options": [
+            "High renin and aldosterone, with little sodium in the urine",
+            "Low ADH, with very dilute urine",
+            "High renin, with low angiotensin II",
+            "Low renin and aldosterone, with a lot of sodium in the urine"
+          ],
+          "id": "phys-blood-pressure-6",
+          "answer": 0,
+          "explanation": "Low volume switches on renin, angiotensin II, aldosterone and ADH. The kidney holds on to sodium and water, so the urine is concentrated and low in sodium."
+        },
+        {
+          "kind": "reflect",
+          "prompt": "A medicine blocks the formation of angiotensin II. Explain two ways in which it lowers blood pressure.",
+          "model": "With less angiotensin II, arterioles are less constricted, so resistance falls. There is also less aldosterone, so the kidney keeps less sodium and water, and blood volume falls slightly. Each effect lowers one side of the pressure relationship.",
+          "id": "phys-blood-pressure-7"
+        }
+      ]
+    },
+    {
+      "id": "phys-breathing",
+      "revision": 1,
+      "title": "Why air moves in and out",
+      "objective": "Use pressure and volume to explain one breath, and say what compliance and airway resistance do to the work of breathing.",
+      "group": "physiology",
+      "minutes": 8,
+      "sources": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e: The Process of Breathing",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-3-the-process-of-breathing"
+        },
+        {
+          "title": "OpenStax Anatomy and Physiology 2e: Gas Exchange",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-4-gas-exchange"
+        }
+      ],
+      "steps": [
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Air moves only when there is a pressure difference. When the diaphragm contracts it flattens, and the chest gets bigger. A larger volume lowers the pressure inside the lungs to slightly below the air outside, so air flows in. This is Boyle's law: at a constant temperature, volume up means pressure down."
+          ],
+          "id": "phys-breathing-1"
+        },
+        {
+          "kind": "check",
+          "prompt": "In quiet breathing, what usually drives the breath out?",
+          "options": [
+            "Oxygen leaving the blood",
+            "Strong contraction of the diaphragm",
+            "Strong contraction of the abdominal muscles",
+            "Elastic recoil as the diaphragm relaxes"
+          ],
+          "id": "phys-breathing-2",
+          "answer": 3,
+          "explanation": "Quiet expiration is passive. Muscles such as the abdominals join in when you exercise, cough or blow out hard."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Two things decide how hard it is to breathe. Compliance is how easily the lung stretches. Airway resistance is how hard it is for air to pass through the tubes. Stiff, scarred lungs have low compliance. Narrowed airways, as in asthma, have high resistance.",
+            "Surfactant lowers the surface tension of the fluid lining the alveoli. This makes the lungs easier to inflate and keeps small alveoli from collapsing. Babies born very early may not make enough of it."
+          ],
+          "id": "phys-breathing-3"
+        },
+        {
+          "kind": "check",
+          "prompt": "A premature baby has too little surfactant. Which change explains the hard work of breathing?",
+          "options": [
+            "The blood carries no hemoglobin",
+            "The diaphragm cannot receive signals from the phrenic nerve",
+            "The airways are wider than normal",
+            "High surface tension makes the lungs harder to inflate"
+          ],
+          "id": "phys-breathing-4",
+          "answer": 3,
+          "explanation": "Without surfactant, surface tension pulls the alveoli closed. Compliance falls, and every breath takes more effort."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Not all the air you breathe takes part in gas exchange. About 150 mL of each breath stays in the conducting airways, which are called dead space. Alveolar ventilation is (tidal volume − dead space) × breaths per minute."
+          ],
+          "table": {
+            "caption": "Same total, different result",
+            "columns": [
+              "Pattern",
+              "Tidal volume × rate",
+              "Alveolar ventilation"
+            ],
+            "rows": [
+              [
+                "Slow and deep",
+                "500 mL × 12 = 6.0 L/min",
+                "350 mL × 12 = 4.2 L/min"
+              ],
+              [
+                "Fast and shallow",
+                "250 mL × 24 = 6.0 L/min",
+                "100 mL × 24 = 2.4 L/min"
+              ]
+            ]
+          },
+          "id": "phys-breathing-5"
+        },
+        {
+          "kind": "check",
+          "prompt": "Two people each move 6 liters of air a minute. One takes slow, deep breaths and the other fast, shallow ones. Who clears more carbon dioxide?",
+          "options": [
+            "Neither, because carbon dioxide leaves through the kidneys",
+            "The slow, deep breather",
+            "The fast, shallow breather",
+            "Both the same, because the total is the same"
+          ],
+          "id": "phys-breathing-6",
+          "answer": 1,
+          "explanation": "Each breath loses the same dead space. Fewer, larger breaths waste less air, so more fresh air reaches the alveoli."
+        },
+        {
+          "kind": "reflect",
+          "prompt": "Explain why someone with a collapsed lung cannot fix it just by breathing harder, using what you know about pressure.",
+          "model": "The lung follows the chest wall because pressure between them is lower than pressure inside the lung. If air gets into the pleural space, that difference is lost. The chest can still expand, but the lung is no longer pulled open with it.",
+          "id": "phys-breathing-7"
+        }
+      ]
+    },
+    {
+      "id": "phys-gas-exchange",
+      "revision": 1,
+      "title": "Oxygen in, carbon dioxide out",
+      "objective": "Explain what drives gases across the alveolar wall, how hemoglobin loads and releases oxygen, and why ventilation and blood flow must match.",
+      "group": "physiology",
+      "minutes": 9,
+      "sources": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e: Gas Exchange",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-4-gas-exchange"
+        },
+        {
+          "title": "OpenStax Anatomy and Physiology 2e: Transport of Gases",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-5-transport-of-gases"
+        }
+      ],
+      "steps": [
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Each gas moves down its own partial-pressure gradient. Oxygen is at about 100 mmHg in the alveoli and 40 mmHg in the blood arriving from the body, so it moves into the blood. Carbon dioxide is at about 45 mmHg in that blood and 40 mmHg in the alveoli, so it moves out. Carbon dioxide needs only a small gradient because it dissolves much more easily."
+          ],
+          "id": "phys-gas-exchange-1"
+        },
+        {
+          "kind": "check",
+          "prompt": "Which change would slow oxygen diffusion the most directly?",
+          "options": [
+            "Thickening of the wall between air and blood",
+            "A higher oxygen pressure in the alveoli",
+            "More blood flowing past well-ventilated alveoli",
+            "A larger alveolar surface area"
+          ],
+          "id": "phys-gas-exchange-2",
+          "answer": 0,
+          "explanation": "Diffusion slows when the barrier is thicker or the surface area is smaller. The other changes help oxygen uptake."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Almost all the oxygen in blood rides on hemoglobin. The oxygen–hemoglobin curve is S-shaped. In the lungs, on the flat top of the curve, hemoglobin stays nearly full even if oxygen pressure drops a little. In the tissues, on the steep part, a small drop in pressure releases a lot of oxygen.",
+            "Working muscle is warm and acidic, with plenty of carbon dioxide. All three shift the curve to the right, so hemoglobin lets go of oxygen more easily exactly where it is needed."
+          ],
+          "id": "phys-gas-exchange-3"
+        },
+        {
+          "kind": "check",
+          "prompt": "During hard exercise, the curve shifts to the right in the leg muscles. What does this do?",
+          "options": [
+            "It stops carbon dioxide from entering the blood",
+            "It raises the amount of hemoglobin in the blood",
+            "It releases more oxygen to the muscle",
+            "It makes hemoglobin hold oxygen more tightly"
+          ],
+          "id": "phys-gas-exchange-4",
+          "answer": 2,
+          "explanation": "A right shift means lower affinity: at the same oxygen pressure, hemoglobin gives up more oxygen."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Gas exchange also needs air and blood in the same place. A blocked airway gives blood flow without air. A blocked pulmonary artery gives air without blood flow. Small pulmonary arteries narrow where oxygen is low, which sends blood toward better-ventilated areas. Arteries in the rest of the body do the opposite and widen."
+          ],
+          "table": {
+            "caption": "Two kinds of mismatch",
+            "columns": [
+              "Problem",
+              "Ventilation",
+              "Blood flow",
+              "Example"
+            ],
+            "rows": [
+              [
+                "Blood without air",
+                "Low",
+                "Present",
+                "Mucus plug, pneumonia"
+              ],
+              [
+                "Air without blood",
+                "Present",
+                "Low",
+                "Pulmonary embolism"
+              ]
+            ]
+          },
+          "id": "phys-gas-exchange-5"
+        },
+        {
+          "kind": "check",
+          "prompt": "A mucus plug blocks the airway to one part of a lung. What is the helpful response of the pulmonary arteries there?",
+          "options": [
+            "They narrow, which sends blood to ventilated areas",
+            "They carry oxygen into the blocked alveoli",
+            "They widen, which brings more blood to the blocked area",
+            "They do not respond to oxygen"
+          ],
+          "id": "phys-gas-exchange-6",
+          "answer": 0,
+          "explanation": "This is hypoxic pulmonary vasoconstriction. It limits how much blood passes through the lung without picking up oxygen."
+        },
+        {
+          "kind": "reflect",
+          "prompt": "Carbon monoxide binds hemoglobin far more tightly than oxygen does. Explain why a person can be short of oxygen even though their lungs work normally.",
+          "model": "The lungs fill with enough oxygen, and dissolved oxygen can be normal. But carbon monoxide takes up hemoglobin's binding sites, so the blood carries much less oxygen. It also makes the remaining sites hold on more tightly, so less is released to the tissues. A standard pulse oximeter can read falsely normal.",
+          "id": "phys-gas-exchange-7"
+        }
+      ]
+    },
+    {
+      "id": "phys-nephron",
+      "revision": 1,
+      "title": "How the kidney makes urine",
+      "objective": "Follow a drop of filtrate through the nephron and say what each segment adds, removes or keeps.",
+      "group": "physiology",
+      "minutes": 10,
+      "sources": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e: Physiology of Urine Formation",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-5-physiology-of-urine-formation"
+        },
+        {
+          "title": "OpenStax Anatomy and Physiology 2e: Regulation of Fluid Volume and Composition",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-9-regulation-of-fluid-volume-and-composition"
+        },
+        {
+          "title": "OpenStax Anatomy and Physiology 2e: Endocrine Regulation of Kidney Function",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-8-endocrine-regulation-of-kidney-function"
+        }
+      ],
+      "steps": [
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Urine is made in three steps: filter, reabsorb and secrete. The glomerulus filters about 180 liters a day, but you pass only one to two liters of urine. So the real work is taking back almost everything that was filtered.",
+            "Filtration is driven by blood pressure inside the glomerular capillaries. Water and small solutes pass through. Blood cells and most proteins do not. The arteriole leading in and the arteriole leading out control the pressure between them."
+          ],
+          "id": "phys-nephron-1"
+        },
+        {
+          "kind": "check",
+          "prompt": "The arteriole leading into the glomerulus narrows sharply. What happens to filtration?",
+          "options": [
+            "It rises, because pressure in the glomerulus rises",
+            "It does not change, because filtration does not depend on pressure",
+            "It falls, because pressure in the glomerulus falls",
+            "It rises, because proteins start to pass through"
+          ],
+          "id": "phys-nephron-2",
+          "answer": 2,
+          "explanation": "Less blood gets in, so the pressure that pushes fluid across falls. NSAIDs can have this effect, because they reduce the prostaglandins that help keep this arteriole open."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Each segment of the tubule has its own channels and pumps, so each one does a different job."
+          ],
+          "table": {
+            "caption": "What each segment does",
+            "columns": [
+              "Segment",
+              "Main job"
+            ],
+            "rows": [
+              [
+                "Proximal tubule",
+                "Takes back about two-thirds of the sodium and water, and normally all the glucose"
+              ],
+              [
+                "Descending loop of Henle",
+                "Lets water leave"
+              ],
+              [
+                "Ascending loop of Henle",
+                "Pumps salt out, but lets no water through"
+              ],
+              [
+                "Distal tubule",
+                "Fine-tunes sodium and calcium"
+              ],
+              [
+                "Collecting duct",
+                "Keeps water under ADH; keeps sodium and loses potassium under aldosterone"
+              ]
+            ]
+          },
+          "id": "phys-nephron-3"
+        },
+        {
+          "kind": "check",
+          "prompt": "Blood glucose is so high that the transporters in the proximal tubule are full. What happens?",
+          "options": [
+            "Filtration stops until glucose falls",
+            "The kidney turns the extra glucose into protein",
+            "Glucose stays in the urine and pulls water with it",
+            "Glucose is taken back by the collecting duct"
+          ],
+          "id": "phys-nephron-4",
+          "answer": 2,
+          "explanation": "Only the proximal tubule can take glucose back, and its transporters have a maximum rate. The leftover glucose holds water in the tubule. That is why untreated diabetes causes frequent urination and thirst."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "The loop of Henle makes the tissue deep in the kidney very salty. Whether you use that salt is up to ADH. With ADH, water channels appear in the collecting duct, water leaves and the urine is concentrated. Without ADH, the water stays in and the urine is dilute."
+          ],
+          "id": "phys-nephron-5"
+        },
+        {
+          "kind": "check",
+          "prompt": "A person's pituitary gland makes no ADH. Which pattern fits?",
+          "options": [
+            "Large volumes of dilute urine, and thirst",
+            "Small volumes of concentrated urine, and no thirst",
+            "Protein in the urine and swelling",
+            "Glucose in the urine with normal volume"
+          ],
+          "id": "phys-nephron-6",
+          "answer": 0,
+          "explanation": "Without ADH the collecting duct lets little water back. The person loses water, and thirst tries to keep up. This is called arginine vasopressin deficiency, formerly central diabetes insipidus."
+        },
+        {
+          "kind": "reflect",
+          "prompt": "You drink a liter of water quickly. Explain what happens to ADH and urine over the next hour or two.",
+          "model": "The water slightly dilutes the blood. The hypothalamus senses this and less ADH is released. Fewer water channels sit in the collecting duct, so less water is taken back. You pass a larger volume of pale, dilute urine until the blood returns to its set point.",
+          "id": "phys-nephron-7"
+        }
+      ]
+    },
+    {
+      "id": "phys-hormone-feedback",
+      "revision": 1,
+      "title": "Hormones and feedback loops",
+      "objective": "Use a feedback loop to tell a problem in the gland from a problem in the pituitary.",
+      "group": "physiology",
+      "minutes": 9,
+      "sources": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e: Hormones",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-2-hormones"
+        },
+        {
+          "title": "OpenStax Anatomy and Physiology 2e: The Pituitary Gland and Hypothalamus",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-3-the-pituitary-gland-and-hypothalamus"
+        },
+        {
+          "title": "OpenStax Anatomy and Physiology 2e: An Overview of the Endocrine System",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-1-an-overview-of-the-endocrine-system"
+        }
+      ],
+      "steps": [
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Hormones travel in the blood and act only on cells that have the right receptor. Peptide hormones, such as insulin, usually bind to the cell surface and act quickly. Steroid hormones, such as cortisol, cross the membrane, change which genes are used, and act more slowly but for longer."
+          ],
+          "id": "phys-hormone-feedback-1"
+        },
+        {
+          "kind": "check",
+          "prompt": "Why does a hormone in the blood affect some tissues and not others?",
+          "options": [
+            "Only some cells have a receptor for it",
+            "Each organ has its own separate blood supply of hormones",
+            "It is destroyed by every other tissue",
+            "It reaches only the nearest organ"
+          ],
+          "id": "phys-hormone-feedback-2",
+          "answer": 0,
+          "explanation": "The hormone goes everywhere the blood goes. The receptor decides which cells respond."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Several glands are run in a chain. The hypothalamus signals the pituitary, the pituitary signals the gland, and the gland's hormone feeds back to quiet both. This is negative feedback. It works like a thermostat."
+          ],
+          "table": {
+            "caption": "Three chains",
+            "columns": [
+              "Hypothalamus",
+              "Pituitary",
+              "Gland and hormone"
+            ],
+            "rows": [
+              [
+                "TRH",
+                "TSH",
+                "Thyroid: T4 and T3"
+              ],
+              [
+                "CRH",
+                "ACTH",
+                "Adrenal cortex: cortisol"
+              ],
+              [
+                "GnRH",
+                "LH and FSH",
+                "Ovary or testis: sex hormones"
+              ]
+            ]
+          },
+          "id": "phys-hormone-feedback-3"
+        },
+        {
+          "kind": "check",
+          "prompt": "The thyroid gland is damaged and makes very little hormone. What happens to TSH?",
+          "options": [
+            "It does not change, because the pituitary is healthy",
+            "It falls, because the thyroid sends less signal",
+            "It disappears, because there is no thyroid hormone",
+            "It rises, because there is less negative feedback"
+          ],
+          "id": "phys-hormone-feedback-4",
+          "answer": 3,
+          "explanation": "With less thyroid hormone to quiet it, the pituitary releases more TSH. A high TSH with a low T4 points to the thyroid gland itself."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "So always read the two hormones as a pair. If both move in opposite directions, the gland is usually the problem and the pituitary is reacting. If both are low, the pituitary or hypothalamus is failing to send the signal. If both are high, something above the gland may be overproducing."
+          ],
+          "id": "phys-hormone-feedback-5"
+        },
+        {
+          "kind": "check",
+          "prompt": "Cortisol is low and ACTH is also low. Where is the problem most likely?",
+          "options": [
+            "In the pituitary or hypothalamus",
+            "In the cortisol receptors of every tissue",
+            "In the adrenal glands",
+            "In the liver"
+          ],
+          "id": "phys-hormone-feedback-6",
+          "answer": 0,
+          "explanation": "A healthy pituitary would answer low cortisol with high ACTH. A low ACTH means that the signal from above is missing. Stopping long-term steroid medicine suddenly can also leave this pattern."
+        },
+        {
+          "kind": "reflect",
+          "prompt": "A person takes a high dose of cortisol-like medicine for months. Predict CRH, ACTH and the adrenal glands, and say why the medicine is usually reduced slowly.",
+          "model": "The medicine acts like cortisol and quiets the hypothalamus and pituitary, so CRH and ACTH fall. With little ACTH the adrenal cortex shrinks. If the medicine stops suddenly, the glands cannot make enough cortisol right away. Tapering gives the chain time to recover.",
+          "id": "phys-hormone-feedback-7"
+        }
+      ]
+    },
+    {
+      "id": "phys-glucose",
+      "revision": 1,
+      "title": "Insulin, glucagon and blood glucose",
+      "objective": "Predict what the liver, muscle and fat do with fuel after a meal and during a fast.",
+      "group": "physiology",
+      "minutes": 8,
+      "sources": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e: The Endocrine Pancreas",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-9-the-endocrine-pancreas"
+        },
+        {
+          "title": "OpenStax Anatomy and Physiology 2e: Metabolic States of the Body",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/24-5-metabolic-states-of-the-body"
+        }
+      ],
+      "steps": [
+        {
+          "kind": "read",
+          "paragraphs": [
+            "The pancreas watches blood glucose. After a meal, beta cells release insulin. Insulin moves glucose into muscle and fat, tells the liver to store it as glycogen and slows the breakdown of fat. Between meals, alpha cells release glucagon. Glucagon tells the liver to release glucose."
+          ],
+          "table": {
+            "caption": "Fed and fasting",
+            "columns": [
+              "Tissue",
+              "After a meal: insulin high",
+              "Overnight fast: glucagon high"
+            ],
+            "rows": [
+              [
+                "Liver",
+                "Stores glucose as glycogen",
+                "Releases glucose from glycogen and makes new glucose"
+              ],
+              [
+                "Muscle",
+                "Takes in glucose",
+                "Uses more fatty acids"
+              ],
+              [
+                "Fat",
+                "Stores triglyceride",
+                "Releases fatty acids"
+              ]
+            ]
+          },
+          "id": "phys-glucose-1"
+        },
+        {
+          "kind": "check",
+          "prompt": "You have not eaten for ten hours. Where is most of the glucose in your blood coming from?",
+          "options": [
+            "The liver",
+            "Fat cells",
+            "Skeletal muscle glycogen",
+            "The small intestine"
+          ],
+          "id": "phys-glucose-2",
+          "answer": 0,
+          "explanation": "The liver breaks down glycogen and makes new glucose. Muscle keeps its glycogen for its own use, because it lacks the enzyme that would release free glucose into the blood."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Muscle and fat take in glucose through a transporter called GLUT4. Insulin moves GLUT4 to the cell surface. Exercise does this too, without insulin. The brain and red blood cells use other transporters and do not wait for insulin."
+          ],
+          "id": "phys-glucose-3"
+        },
+        {
+          "kind": "check",
+          "prompt": "Why can a walk after a meal lower blood glucose even in someone whose cells respond poorly to insulin?",
+          "options": [
+            "Working muscle moves GLUT4 to its surface without insulin",
+            "Walking stops the gut from absorbing any glucose from the meal",
+            "Walking makes the pancreas destroy glucagon",
+            "The brain stops using glucose during exercise"
+          ],
+          "id": "phys-glucose-4",
+          "answer": 0,
+          "explanation": "Contraction is a second signal that brings GLUT4 to the surface, so muscle can take up glucose even when the insulin signal is weak."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "With no insulin at all, the body behaves as if it were starving although glucose is high. Fat is broken down without a brake, and the liver turns fatty acids into ketones, which are acids. In type 2 diabetes there is usually enough insulin to hold back fat breakdown, so this happens less often."
+          ],
+          "id": "phys-glucose-5"
+        },
+        {
+          "kind": "check",
+          "prompt": "Blood glucose is very high, yet the liver keeps releasing more. Which explanation fits someone with no insulin?",
+          "options": [
+            "Muscle is sending its stored glycogen to the liver",
+            "Without insulin, nothing tells the liver to stop",
+            "The kidney is making all of the glucose",
+            "The liver cannot sense glucagon"
+          ],
+          "id": "phys-glucose-6",
+          "answer": 1,
+          "explanation": "Insulin normally restrains the liver. Without it, glucagon acts unopposed and the liver keeps adding glucose to blood that already has too much."
+        },
+        {
+          "kind": "reflect",
+          "prompt": "Compare what happens to fat cells after a meal and in someone who has no insulin.",
+          "model": "After a meal, insulin slows fat breakdown and fat cells store triglyceride. Without insulin that brake is gone. Fat cells release fatty acids, and the liver turns many of them into ketones. Ketones can build up and make the blood acidic.",
+          "id": "phys-glucose-7"
+        }
+      ]
+    },
+    {
+      "id": "phys-digestion",
+      "revision": 1,
+      "title": "From a meal to the bloodstream",
+      "objective": "Match each nutrient to where it is digested and absorbed, and predict what happens when one step is missing.",
+      "group": "physiology",
+      "minutes": 9,
+      "sources": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e: Chemical Digestion and Absorption: A Closer Look",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-7-chemical-digestion-and-absorption-a-closer-look"
+        },
+        {
+          "title": "OpenStax Anatomy and Physiology 2e: The Small and Large Intestines",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-5-the-small-and-large-intestines"
+        }
+      ],
+      "steps": [
+        {
+          "kind": "read",
+          "paragraphs": [
+            "The gut has to turn food into molecules small enough to cross its wall. Starch becomes simple sugars. Protein becomes amino acids and very short peptides. Fat becomes fatty acids and monoglycerides. Most digestion and absorption happens in the small intestine, where folds, villi and microvilli create a very large surface."
+          ],
+          "table": {
+            "caption": "Who does what",
+            "columns": [
+              "Organ",
+              "Main contribution"
+            ],
+            "rows": [
+              [
+                "Stomach",
+                "Acid and pepsin start protein digestion; intrinsic factor protects vitamin B12"
+              ],
+              [
+                "Pancreas",
+                "Enzymes for starch, protein and fat; bicarbonate to neutralize acid"
+              ],
+              [
+                "Liver and gallbladder",
+                "Bile, which breaks fat into small droplets"
+              ],
+              [
+                "Small intestine",
+                "Final digestion and most absorption"
+              ],
+              [
+                "Large intestine",
+                "Takes back water and salts"
+              ]
+            ]
+          },
+          "id": "phys-digestion-1"
+        },
+        {
+          "kind": "check",
+          "prompt": "The pancreas stops making enzymes. Which symptom is most expected?",
+          "options": [
+            "Pale, greasy stool and weight loss",
+            "High levels of vitamin D in the blood",
+            "Blood in the urine",
+            "Constipation with no change in weight"
+          ],
+          "id": "phys-digestion-2",
+          "answer": 0,
+          "explanation": "Without lipase, fat is not digested and passes into the stool. Calories and the fat-soluble vitamins A, D, E and K are lost with it."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Hormones from the gut keep the steps in order. Acid entering the small intestine triggers secretin, which brings bicarbonate from the pancreas. Fat and protein trigger cholecystokinin (CCK), which squeezes the gallbladder, releases pancreatic enzymes and slows the stomach."
+          ],
+          "id": "phys-digestion-3"
+        },
+        {
+          "kind": "check",
+          "prompt": "A person with gallstones feels pain after a fatty meal. Which hormone links the meal to the pain?",
+          "options": [
+            "Insulin",
+            "Cholecystokinin",
+            "Aldosterone",
+            "Secretin"
+          ],
+          "id": "phys-digestion-4",
+          "answer": 1,
+          "explanation": "Fat in the small intestine releases CCK, and CCK makes the gallbladder contract. If a stone blocks the way out, the squeeze hurts."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Sugars and amino acids enter the blood and go straight to the liver through the portal vein. Most fat takes another route. Intestinal cells pack it into chylomicrons, which enter the lymph and reach the blood near the left shoulder. Location matters too: iron is absorbed mainly in the duodenum, and vitamin B12 in the last part of the ileum."
+          ],
+          "id": "phys-digestion-5"
+        },
+        {
+          "kind": "check",
+          "prompt": "Surgeons remove the last part of a person's ileum. Which problem should be watched for over the next years?",
+          "options": [
+            "Iron overload",
+            "Loss of stomach acid",
+            "Vitamin B12 deficiency",
+            "Inability to digest starch"
+          ],
+          "id": "phys-digestion-6",
+          "answer": 2,
+          "explanation": "The terminal ileum is where B12 attached to intrinsic factor is absorbed. Body stores are large, so a shortage can take years to appear."
+        },
+        {
+          "kind": "reflect",
+          "prompt": "Explain why someone without a gallbladder can usually still digest a normal meal.",
+          "model": "The liver makes the bile, and the gallbladder only stores and concentrates it. Without a gallbladder, bile drips steadily into the intestine. That is usually enough for normal meals, although a large fatty meal may cause loose stools at first.",
+          "id": "phys-digestion-7"
+        }
+      ]
+    },
+    {
+      "id": "phys-bone-calcium",
+      "revision": 1,
+      "title": "Bone, calcium and parathyroid hormone",
+      "objective": "Predict how bone, kidney and gut respond when blood calcium falls or rises.",
+      "group": "physiology",
+      "minutes": 8,
+      "sources": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e: Calcium Homeostasis",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/6-7-calcium-homeostasis-interactions-of-the-skeletal-system-and-other-organ-systems"
+        },
+        {
+          "title": "OpenStax Anatomy and Physiology 2e: Exercise, Nutrition, Hormones, and Bone Tissue",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/6-6-exercise-nutrition-hormones-and-bone-tissue"
+        }
+      ],
+      "steps": [
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Bone is living tissue. Osteoblasts build it and osteoclasts break it down, all the time. This lets bone repair small damage and adapt to load. It also makes the skeleton a store of calcium that the body can draw on."
+          ],
+          "id": "phys-bone-calcium-1"
+        },
+        {
+          "kind": "check",
+          "prompt": "An astronaut spends months with almost no load on the legs. What happens to the leg bones?",
+          "options": [
+            "Building gets ahead of breakdown, and bone mass rises",
+            "Breakdown gets ahead of building, and bone mass falls",
+            "The bones grow longer",
+            "Nothing, because adult bone does not change"
+          ],
+          "id": "phys-bone-calcium-2",
+          "answer": 1,
+          "explanation": "Load is a signal to keep bone. Without it, osteoclasts remove bone faster than osteoblasts replace it. Long bed rest does the same."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Calcium in the blood is held in a narrow range because nerves, muscle and heart depend on it. When it falls, the four parathyroid glands release parathyroid hormone (PTH)."
+          ],
+          "table": {
+            "caption": "What PTH does",
+            "columns": [
+              "Target",
+              "Effect",
+              "Result"
+            ],
+            "rows": [
+              [
+                "Bone",
+                "Increases breakdown",
+                "Calcium enters the blood"
+              ],
+              [
+                "Kidney",
+                "Takes back more calcium and loses phosphate",
+                "Calcium stays in the blood"
+              ],
+              [
+                "Kidney, then gut",
+                "Activates vitamin D",
+                "The gut absorbs more calcium"
+              ]
+            ]
+          },
+          "id": "phys-bone-calcium-3"
+        },
+        {
+          "kind": "check",
+          "prompt": "The parathyroid glands are damaged during neck surgery. What should the team watch for?",
+          "options": [
+            "Low glucose, with sweating",
+            "High calcium, with kidney stones and constipation",
+            "High sodium, with thirst",
+            "Low calcium, with tingling and muscle cramps"
+          ],
+          "id": "phys-bone-calcium-4",
+          "answer": 3,
+          "explanation": "Without PTH, blood calcium falls. Low calcium makes nerves fire too easily, which causes tingling around the mouth and in the fingers, and cramps."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Vitamin D has to be activated twice: first in the liver, then in the kidney. That is why kidney disease can weaken bone. Less active vitamin D means less calcium absorbed, and PTH then stays high and keeps pulling calcium out of bone."
+          ],
+          "id": "phys-bone-calcium-5"
+        },
+        {
+          "kind": "check",
+          "prompt": "A person with long-standing kidney failure has low active vitamin D. What is the usual response of PTH?",
+          "options": [
+            "It stays the same, because the glands are healthy",
+            "It rises, to try to bring calcium back up",
+            "It turns into calcitonin",
+            "It falls, because the kidney no longer needs it"
+          ],
+          "id": "phys-bone-calcium-6",
+          "answer": 1,
+          "explanation": "The glands respond normally to low calcium and high phosphate by making more PTH. This is secondary hyperparathyroidism. The cost is bone loss."
+        },
+        {
+          "kind": "reflect",
+          "prompt": "One parathyroid gland makes too much PTH on its own. Predict blood calcium, phosphate and the effect on bone.",
+          "model": "Calcium rises, because bone releases it, the kidney keeps it and more is absorbed from the gut. Phosphate tends to fall, because PTH makes the kidney lose it. Over time bone mass can drop, and the extra calcium in the urine can form kidney stones.",
+          "id": "phys-bone-calcium-7"
+        }
+      ]
+    },
+    {
+      "id": "phys-senses",
+      "revision": 1,
+      "title": "How the eye and ear turn signals into sense",
+      "objective": "Follow light to the optic nerve and sound to the cochlear nerve, and locate where a problem interrupts the path.",
+      "group": "physiology",
+      "minutes": 9,
+      "sources": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e: Sensory Perception",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-1-sensory-perception"
+        }
+      ],
+      "steps": [
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Light bends first and most at the cornea, then passes through the pupil and the lens. The lens does the fine focusing. To see something near, the ciliary muscle contracts, the fibers holding the lens go slack and the lens becomes rounder."
+          ],
+          "id": "phys-senses-1"
+        },
+        {
+          "kind": "check",
+          "prompt": "With age the lens stiffens. Which task becomes hard first?",
+          "options": [
+            "Seeing a distant road sign",
+            "Reading small print up close",
+            "Seeing to the side",
+            "Telling red from green"
+          ],
+          "id": "phys-senses-2",
+          "answer": 1,
+          "explanation": "Near vision needs the lens to become rounder. A stiff lens cannot, so near objects blur. This is presbyopia, and it is why many people need reading glasses in their forties."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "On the retina, rods work in dim light and cones give color and detail. Cones are packed into the fovea. Oddly, photoreceptors release less neurotransmitter when light hits them. Other cells in the retina process that change, and ganglion cells send it along the optic nerve. Where the nerve leaves the eye there are no receptors, so each eye has a blind spot."
+          ],
+          "id": "phys-senses-3"
+        },
+        {
+          "kind": "check",
+          "prompt": "A disease destroys rods first. What would the person notice early on?",
+          "options": [
+            "Blurred print in the center of view",
+            "Pain when reading",
+            "Loss of color in bright light",
+            "Trouble seeing at night"
+          ],
+          "id": "phys-senses-4",
+          "answer": 3,
+          "explanation": "Rods handle dim light and the edges of vision. Losing them first causes night blindness, then tunnel vision."
+        },
+        {
+          "kind": "read",
+          "paragraphs": [
+            "Sound makes the eardrum vibrate. Three small bones pass the movement to the fluid of the cochlea. Hair cells along the cochlea bend and release transmitter onto the cochlear nerve. High notes peak near the base of the cochlea and low notes near its tip."
+          ],
+          "table": {
+            "caption": "Two kinds of hearing loss",
+            "columns": [
+              "Type",
+              "Where the problem is",
+              "Example"
+            ],
+            "rows": [
+              [
+                "Conductive",
+                "Outer or middle ear",
+                "Earwax, fluid behind the eardrum"
+              ],
+              [
+                "Sensorineural",
+                "Cochlea or nerve",
+                "Loud noise, aging"
+              ]
+            ]
+          },
+          "id": "phys-senses-5"
+        },
+        {
+          "kind": "check",
+          "prompt": "Years of loud noise damage the hair cells near the base of the cochlea. Which sounds are lost first?",
+          "options": [
+            "All sounds equally",
+            "High-pitched sounds",
+            "Only sounds from one direction",
+            "Low-pitched sounds"
+          ],
+          "id": "phys-senses-6",
+          "answer": 1,
+          "explanation": "The base responds to high frequencies. Speech then sounds mumbled, because consonants such as s, f and t are high-pitched."
+        },
+        {
+          "kind": "reflect",
+          "prompt": "Someone hears poorly through the air, but hears a tuning fork well when it is held against the bone behind the ear. Where is the problem, and how do you know?",
+          "model": "The sound through bone reaches the cochlea directly and is heard, so the cochlea and nerve are working. The sound through air must pass the ear canal, eardrum and small bones, so the problem is there. This is conductive hearing loss.",
+          "id": "phys-senses-7"
         }
       ]
     }

@@ -1,5 +1,6 @@
-// Public gate smoke: with production gating forced (`?gates=prod`), the closed courses
-// (Learn to Learn, Anatomy, Medicine) show their Under construction page from the
+// Public gate smoke. Every course is open on the live site, so this run first checks that, then closes three
+// courses on purpose (fixtures/close-courses.cjs): with production gating forced (`?gates=prod`), they
+// (Learn to Learn, Anatomy & Physiology, Medicine) show their Under construction page from the
 // navigation, the Academy catalog and direct deep links; MCAT, DAT, Clinical Scenarios, the Alzheimer's
 // Histology Lab (open since 2.36.0) and Neuroengineering (open since 2.36.5) stay open; none of the closed courses' modules are downloaded; Academy Today and the offline
 // download list reflect the same catalog. Runs at desktop and phone widths.
@@ -7,6 +8,7 @@
 //   CORTEX_URL=http://127.0.0.1:8807/ node scripts/smoke-public-gates.mjs
 import { chromium } from 'playwright';
 import { readFileSync } from 'node:fs';
+import closedCourses from './fixtures/close-courses.cjs';
 
 const APP_VERSION =
   (readFileSync(new URL('../app.js', import.meta.url), 'utf8').match(/APP_VERSION\s*=\s*'([^']+)'/) || [])[1] || '';
@@ -18,7 +20,7 @@ const viewports = [
 // `label` is the gate-chip half and must be byte-identical to SECTION_INFO[key].label in app.js.
 const CLOSED = {
   socrates: { path: 'learn', label: 'Learn to Learn', deep: 'track=general&lesson=remember' },
-  anatomy: { path: 'anatomy', label: 'Anatomy', deep: 'lesson=arm' },
+  anatomy: { path: 'anatomy', label: 'Anatomy & Physiology', deep: 'lesson=arm' },
   reference: { path: 'medicine', label: 'Medicine', deep: 'lesson=med-flow-resistance&step=4' },
 };
 // The tracks that are open to the public; everything else renders the Under construction page.
@@ -41,6 +43,7 @@ const isClosedAsset = url => {
   return CLOSED_ASSETS.test(url) || closedOnlyFiles.has(path);
 };
 
+const catalogSource = readFileSync(new URL('../academy.js', import.meta.url), 'utf8');
 const prod = path => new URL(path + (path.includes('?') ? '&' : '?') + 'gates=prod', base).href;
 const browser = await chromium.launch({ headless: true });
 const results = [];
@@ -50,6 +53,26 @@ const fail = (label, detail) => {
 
 for (const viewport of viewports) {
   const context = await browser.newContext({ viewport });
+  // As shipped: each course in CLOSED opens under production gating, with no status label.
+  const live = await context.newPage();
+  const liveErrors = [];
+  live.on('pageerror', error => liveErrors.push(error.message));
+  await live.addInitScript(version => localStorage.setItem('cs-seen-ver', version), APP_VERSION);
+  for (const [key, selector] of Object.entries({
+    socrates: 'main.ltl-shell',
+    anatomy: '.ag-home',
+    reference: 'main.med-hub',
+  })) {
+    await live.goto(prod('/' + CLOSED[key].path), { waitUntil: 'networkidle' });
+    await live.waitForSelector(selector, { timeout: 15000 });
+    if (await live.locator('.comingsoon, .nav-availability').count()) fail(`${key} shows a gate`, viewport.name);
+    const over = await live.evaluate(() => Math.max(0, document.documentElement.scrollWidth - innerWidth));
+    if (over > 1) fail(`${viewport.name} ${key} horizontal overflow`, over);
+  }
+  if (liveErrors.length) fail(`${viewport.name} open course errors`, liveErrors);
+  await live.close();
+
+  await closedCourses.routeClosedCourses(context, catalogSource);
   const page = await context.newPage();
   const errors = [],
     closedAssets = [];
@@ -157,7 +180,7 @@ for (const viewport of viewports) {
     fail('Academy catalog', { statuses: record.catalogStatuses, actions: record.catalogActions });
   await noOverflow('Academy catalog');
   await page.click('.academy-catalog h2 a[data-course="anatomy"]');
-  record.anatomyFromCatalog = await gateLabel('Anatomy');
+  record.anatomyFromCatalog = await gateLabel('Anatomy & Physiology');
 
   await page.goto(prod('/academy?view=today'), { waitUntil: 'networkidle' });
   await page.waitForSelector('.academy-priorities');

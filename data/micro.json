@@ -494,7 +494,7 @@
   "type": "Gram-negative curved/helical rod (microaerophilic, oxidase +)",
   "morphology": "Strongly urease POSITIVE (basis of urea breath test); curved/spiral; highly motile (multiple polar flagella); oxidase + and catalase +",
   "diseases": "Chronic gastritis, peptic & duodenal ulcers; risk factor for gastric adenocarcinoma & gastric MALT lymphoma",
-  "treatment": "Bismuth quadruple therapy preferred (PPI + bismuth + tetracycline + metronidazole); clarithromycin triple therapy (PPI + clarithromycin + amoxicillin) only where local clarithromycin resistance is low and no prior macrolide exposure",
+  "treatment": "Bismuth quadruple therapy preferred (PPI + bismuth + tetracycline + metronidazole); clarithromycin triple therapy (PPI + clarithromycin + amoxicillin) only when testing shows the strain is clarithromycin-susceptible",
   "pearl": "Urease generates ammonia cloud buffering gastric acid; risk factor for gastric cancer & MALToma; diagnose via urea breath test or stool antigen",
   "id": "enterics-13",
   "cat": "enterics"
@@ -544,7 +544,7 @@
   "type": "Gram-negative curved/spiral rod",
   "morphology": "Oxidase +, catalase +, strongly urease +; microaerophilic; multiple sheathed polar (lophotrichous) flagella",
   "diseases": "Chronic (antral) gastritis, peptic ulcers (esp. duodenal); risk for gastric adenocarcinoma & MALT lymphoma",
-  "treatment": "Bismuth quadruple therapy preferred (PPI + bismuth + tetracycline + metronidazole); clarithromycin triple therapy (PPI + clarithromycin + amoxicillin) only where local clarithromycin resistance is low and no prior macrolide exposure",
+  "treatment": "Bismuth quadruple therapy preferred (PPI + bismuth + tetracycline + metronidazole); clarithromycin triple therapy (PPI + clarithromycin + amoxicillin) only when testing shows the strain is clarithromycin-susceptible",
   "pearl": "Urease + (urea breath/stool antigen tests; ammonia buffers acid for colonization); class I carcinogen for gastric cancer & MALT lymphoma; curved rod in gastric antrum",
   "id": "curved-gn-5",
   "cat": "curved-gn"
@@ -874,8 +874,8 @@
   "type": "Acid-fast bacillus (nontuberculous mycobacteria; slow-growing environmental)",
   "morphology": "Acid-fast; slow-growing ubiquitous environmental mycobacteria (soil/water); causes disseminated disease in advanced AIDS",
   "diseases": "Disseminated infection (fever, night sweats, weight loss, diarrhea, hepatosplenomegaly) in AIDS CD4<50; chronic pulmonary disease in COPD/elderly & bronchiectasis (Lady Windermere syndrome)",
-  "treatment": "Macrolide (azithromycin or clarithromycin) + ethambutol +/- rifabutin; azithromycin or clarithromycin prophylaxis if CD4<50",
-  "pearl": "Most common NTM causing disseminated disease in AIDS; prophylaxis with azithromycin when CD4<50; rifabutin preferred over rifampin (less CYP induction with antiretrovirals)",
+  "treatment": "Macrolide (azithromycin or clarithromycin) + ethambutol +/- rifabutin; azithromycin or clarithromycin prophylaxis if CD4<50 only when effective antiretroviral therapy is not started right away or is not suppressing the virus",
+  "pearl": "Most common NTM causing disseminated disease in AIDS; starting antiretroviral therapy right away replaces routine azithromycin prophylaxis at CD4<50; rifabutin preferred over rifampin (less CYP induction with antiretrovirals)",
   "id": "mycobacteria-spiro-3",
   "cat": "mycobacteria-spiro"
  },
@@ -1184,7 +1184,7 @@
   "type": "Virus — enveloped, (+) ssRNA, icosahedral, Flavivirus (mostly arboviruses)",
   "morphology": "Arthropod-borne (Aedes aegypti for dengue/Zika/YF; Culex for WNV/SLE); Zika also sexual/vertical transmission; detect via serology/RT-PCR",
   "diseases": "Dengue: breakbone fever, retro-orbital pain; severe dengue/DHF-DSS on 2nd heterotypic infection (ADE). Zika: congenital microcephaly, Guillain-Barré. Yellow fever: jaundice, black vomit, Councilman bodies. WNV: encephalitis (esp. elderly), flaccid paralysis",
-  "treatment": "Supportive (avoid NSAIDs/aspirin in dengue); Yellow fever live-attenuated vaccine; dengue vaccine (Dengvaxia) only for seropositive",
+  "treatment": "Supportive (avoid NSAIDs/aspirin in dengue); Yellow fever live-attenuated vaccine; no dengue vaccine is currently available in the US (Dengvaxia, which was only for people with past infection, was discontinued)",
   "pearl": "Dengue antibody-dependent enhancement (ADE)→worse 2nd infection. Zika→microcephaly. Yellow fever→Councilman (apoptotic) bodies.",
   "id": "rna-viruses-10",
   "cat": "rna-viruses"

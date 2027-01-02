@@ -62,12 +62,12 @@ function sectionMenuTag(key) {
   }
   return '';
 }
-const SECTION_LABELS = { anatomy: 'Anatomy', reference: 'Medicine', socrates: 'Learn to Learn' };
+const SECTION_LABELS = { anatomy: 'Anatomy & Physiology', reference: 'Medicine', socrates: 'Learn to Learn' };
 const SECTION_INFO = {
   anatomy: {
-    label: 'Anatomy',
+    label: 'Anatomy & Physiology',
     badge: 'Under construction',
-    headline: 'Anatomy is under construction.',
+    headline: 'Anatomy & Physiology is under construction.',
     desc: 'This section is temporarily closed while its lessons and atlas explorers are reviewed.',
   },
   reference: {
@@ -105,7 +105,7 @@ const SECTION_INFO = {
   },
 };
 // Public version; independent subject acceptance remains separate.
-const APP_VERSION = '2.48.0';
+const APP_VERSION = '2.49.0';
 function cortexFreeNote(sectionPill, sectionName) {
   return `<p class="free-note"><span class="free-pill">MCAT always free</span><span class="free-pill free-pill--soft">${sectionPill} &middot; free</span><span class="free-note-txt">${sectionName} is free to use — no account, no paywall, no catch.</span></p>`;
 }
@@ -206,7 +206,7 @@ const SECTION_SCRIPTS = {
   academy: [
     'study-storage.js?v=9',
     'academy-today.js?v=13',
-    'study-backup.js?v=19',
+    'study-backup.js?v=20',
     'academy-storage.js?v=6',
     'academy-portfolio-core.js?v=5',
     'academy-portfolio.js?v=4',
@@ -254,12 +254,12 @@ const SECTION_SCRIPTS = {
     'dat-coverage.js?v=1',
     'dat-progress.js?v=2',
   ],
-  anatomy: ['study-storage.js?v=9', 'academy-lessons.js?v=7', 'anatomy.js?v=47'],
+  anatomy: ['study-storage.js?v=9', 'academy-lessons.js?v=7', 'anatomy.js?v=48', 'anatomy-game.js?v=1'],
   reference: [
     'study-storage.js?v=9',
     'ecg-engine.js?v=3',
     'academy-lessons.js?v=7',
-    'reference.js?v=63',
+    'reference.js?v=64',
     'performance-drugs.js?v=29',
     'ekg.js?v=42',
   ],
@@ -968,11 +968,11 @@ function topbar(active) {
                 <span class="mi-copy"><span class="mi-name">All courses</span><span class="mi-desc">Find your path through the Academy</span></span>
               </button>
               <button class="menuitem${menuActive('anatomy')}" data-go="anatomy"${menuCurrent('anatomy')}>
-                <span class="mi-copy"><span class="mi-name">Anatomy</span><span class="mi-desc">Visual recall lab</span></span>
+                <span class="mi-copy"><span class="mi-name">Anatomy &amp; Physiology</span><span class="mi-desc">Click-the-body game, atlas &amp; lessons</span></span>
                 ${sectionMenuTag('anatomy')}
               </button>
               <button class="menuitem${menuActive('reference')}" data-go="reference"${menuCurrent('reference')}>
-                <span class="mi-copy"><span class="mi-name">Medicine</span><span class="mi-desc">Pharm, micro, labs &amp; ECG</span></span>
+                <span class="mi-copy"><span class="mi-name">Medicine</span><span class="mi-desc">For medical students</span></span>
                 ${sectionMenuTag('reference')}
               </button>
               <button class="menuitem${menuActive('lab')}" data-go="lab"${menuCurrent('lab')}>

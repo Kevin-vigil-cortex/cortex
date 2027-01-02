@@ -5,6 +5,20 @@
 
 const CHANGELOG = [
   {
+    version: '2.49.0',
+    tag: 'NEW',
+    date: 'January 2, 2027',
+    title: 'Three more courses are open',
+    items: [
+      'Anatomy is now Anatomy & Physiology, and it has a game. Click the part you are asked for, name the part that lights up, or find the part that does a job. Each round has 12 questions, with a second try when you miss.',
+      'Thirteen new physiology lessons cover nerves, muscle, the heartbeat, blood pressure, breathing, kidneys, hormones, digestion, bone and the senses.',
+      'Medicine is open and written for medical students. Eighteen new lessons cover heart failure, shock, kidney injury, sodium, anemia, clotting, diabetic ketoacidosis, stroke and more, and end with test accuracy and clinical reasoning. There are 40 lessons in all.',
+      'Learn to Learn is open: 26 short lessons on how to study, in General, Business and Medical versions, plus guided reasoning dialogues.',
+      'Drug, microbe and lab cards were checked again, and outdated ones were corrected.',
+      'Independent review of the material is still pending. Use your own discretion and check a trusted source before any clinical decision.',
+    ],
+  },
+  {
     version: '2.48.0',
     tag: 'NEW',
     date: 'December 24, 2026',

@@ -1,5 +1,7 @@
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import closedCourses from './fixtures/close-courses.cjs';
 const base = process.env.CORTEX_URL || 'http://127.0.0.1:8805/';
 if (!/^http:\/\/(127\.0\.0\.1|localhost):/.test(base))
   throw Error('Use an isolated local preview for synthetic accounts');
@@ -33,6 +35,8 @@ async function setup({ user = null, storage = {}, rows = {}, grants = {}, google
       : r.fulfill({ contentType: 'application/json', body: JSON.stringify({ external: { email: true, google } }) })
   );
   await ctx.route('**/api/**', r => r.fulfill({ contentType: 'application/json', body: '{"value":0}' }));
+  // The reviewer and gate journeys need closed courses; every course is open on the live site.
+  await closedCourses.routeClosedCourses(ctx, readFileSync(new URL('../academy.js', import.meta.url), 'utf8'));
   let offline = false;
   const closedAssets = [];
   ctx.on('request', request => {
