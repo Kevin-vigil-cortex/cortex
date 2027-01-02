@@ -10,9 +10,9 @@
   },
   "authoredOn": "2026-09-16",
   "author": "coding agent (Claude), original text",
-  "status": "Seed fragment: chapter metadata plus one complete seed unit (quantitative-comparison-method); the remaining units arrive with content session C6.",
+  "status": "Complete: 4 lessons.",
   "reviewStatus": "Local authored-content check only; independent subject review pending.",
-  "sourceCheckedOn": "2026-09-16",
+  "sourceCheckedOn": "2027-01-02",
   "contentNote": "Original Cortex lesson text and questions. The ADA DAT outline is the alignment target only; no ADA, prep-company or forum material is reproduced.",
   "sources": [
     {
@@ -26,6 +26,14 @@
     {
       "title": "OpenStax College Algebra 2e · Linear Inequalities and Absolute Value Inequalities",
       "url": "https://openstax.org/books/college-algebra-2e/pages/2-7-linear-inequalities-and-absolute-value-inequalities"
+    },
+    {
+      "title": "OpenStax College Algebra 2e · Linear Functions",
+      "url": "https://openstax.org/books/college-algebra-2e/pages/4-1-linear-functions"
+    },
+    {
+      "title": "OpenStax Introductory Statistics 2e · Independent and Mutually Exclusive Events",
+      "url": "https://openstax.org/books/introductory-statistics-2e/pages/3-2-independent-and-mutually-exclusive-events"
     }
   ],
   "units": [
@@ -166,6 +174,444 @@
         "mcatUnit": null,
         "reviewStatus": "author-checked",
         "sourceCheckedOn": "2026-09-16"
+      }
+    },
+    {
+      "id": "algebra-essentials",
+      "section": "qr",
+      "chapter": "qr-math",
+      "categories": [
+        "QR-1"
+      ],
+      "title": "Algebra that shows up most",
+      "subtitle": "Solve it, or test the choices. Take whichever is shorter.",
+      "minutes": 15,
+      "prerequisites": [],
+      "blocks": [
+        {
+          "title": "Equations, exponents and ratios",
+          "text": "Do the same thing to both sides until the letter stands alone. For two equations, add or subtract them to remove one letter, or substitute. If the question asks for x + y, look for a way to get the sum directly. For exponents with the same base, multiply by adding powers and divide by subtracting. A power of a power multiplies. A negative power means one over, and a power of 1/2 is a square root. To compare 8⁵ and 4⁷, write both as powers of 2: 2¹⁵ and 2¹⁴. A ratio of 3 to 5 means 3 parts out of 8, not 3 out of 5."
+        },
+        {
+          "title": "Inequalities and absolute value",
+          "text": "Solve an inequality like an equation, with one extra rule: multiplying or dividing by a negative number flips the sign. Absolute value is distance from zero, so |x − 4| = 3 means x is 3 away from 4, at 1 or 7. |x − 4| < 3 means x is between 1 and 7. |x − 4| > 3 means x is below 1 or above 7. Picture the number line and count the distance. An absolute value can never equal a negative number."
+        },
+        {
+          "title": "Lines and quadratics",
+          "text": "Slope is rise over run. In y = mx + b, m is the slope and b is where the line crosses the y-axis. Parallel lines have equal slopes. Perpendicular slopes multiply to −1, so 2 pairs with −1/2. To solve a quadratic, set it equal to zero and factor: x² − 5x + 6 = (x − 2)(x − 3), so x is 2 or 3. The patterns (a + b)² = a² + 2ab + b² and a² − b² = (a + b)(a − b) save time. When the algebra looks long, plug in the choices, starting with a middle one."
+        }
+      ],
+      "example": {
+        "prompt": "If 2x + 3y = 19 and 3x + 2y = 21, what is x + y?",
+        "reasoning": "Add the equations: 5x + 5y = 40. Divide by 5 to get x + y = 8. There is no need to find x and y. When the question asks for a combination, look for it before solving for each letter."
+      },
+      "prediction": "Predict how many values of x satisfy |2x − 6| = −4.",
+      "lab": null,
+      "questions": [
+        {
+          "id": "algebra-essentials-0",
+          "kind": "diagnostic",
+          "stem": "What is the solution of −3x + 5 > 14?",
+          "options": [
+            "x > −3",
+            "x < −3",
+            "x < 3",
+            "x > 3"
+          ],
+          "answer": 1,
+          "explanation": "Subtract 5 to get −3x > 9. Dividing by −3 flips the sign, so x < −3. Forgetting the flip gives x > −3."
+        },
+        {
+          "id": "algebra-essentials-1",
+          "kind": "check",
+          "stem": "Which values satisfy |x + 2| = 5?",
+          "options": [
+            "3 only",
+            "7 and −3",
+            "3 and −7",
+            "−3 and 7"
+          ],
+          "answer": 2,
+          "explanation": "x + 2 is either 5 or −5, so x is 3 or −7. In distance terms, x is 5 away from −2."
+        },
+        {
+          "id": "algebra-essentials-2",
+          "kind": "check",
+          "stem": "What is (2³)² × 2⁻⁴?",
+          "options": [
+            "2",
+            "1/4",
+            "16",
+            "4"
+          ],
+          "answer": 3,
+          "explanation": "The power of a power gives 2⁶. Multiplying by 2⁻⁴ adds the exponents: 2² = 4."
+        },
+        {
+          "id": "algebra-essentials-later-1",
+          "kind": "delayed",
+          "stem": "A mix has red and blue beads in the ratio 2 to 7. There are 63 beads. How many are red?",
+          "options": [
+            "14",
+            "18",
+            "9",
+            "49"
+          ],
+          "answer": 0,
+          "explanation": "There are 9 parts in all and 63 ÷ 9 = 7 per part, so red is 2 × 7 = 14. Taking 2/7 of 63 gives 18, which treats blue as the whole."
+        },
+        {
+          "id": "algebra-essentials-later-2",
+          "kind": "delayed",
+          "stem": "What is the slope of a line perpendicular to y = 4x − 1?",
+          "options": [
+            "4",
+            "1/4",
+            "−1/4",
+            "−4"
+          ],
+          "answer": 2,
+          "explanation": "Perpendicular slopes multiply to −1, and 4 × (−1/4) = −1. A slope of 4 would be parallel instead."
+        },
+        {
+          "id": "algebra-essentials-later-3",
+          "kind": "delayed",
+          "stem": "What are the solutions of x² − x − 12 = 0?",
+          "options": [
+            "3 and 4",
+            "−3 and −4",
+            "3 and −4",
+            "−3 and 4"
+          ],
+          "answer": 3,
+          "explanation": "Two numbers that multiply to −12 and add to −1 are −4 and 3, so (x − 4)(x + 3) = 0. The signs flip when you solve."
+        }
+      ],
+      "cards": [
+        "qrm-algebra-essentials-1",
+        "qrm-algebra-essentials-2",
+        "qrm-algebra-essentials-3",
+        "qrm-algebra-essentials-4",
+        "qrm-algebra-essentials-5"
+      ],
+      "questionIds": [],
+      "passages": [],
+      "repairs": [],
+      "source": {
+        "title": "OpenStax College Algebra 2e · Linear Inequalities and Absolute Value Inequalities",
+        "url": "https://openstax.org/books/college-algebra-2e/pages/2-7-linear-inequalities-and-absolute-value-inequalities"
+      },
+      "placementEligible": false,
+      "skills": [
+        "skill-1",
+        "skill-2",
+        "skill-3"
+      ],
+      "topics": [
+        "Equations and expressions",
+        "Inequalities",
+        "Exponential notation",
+        "Absolute value",
+        "Ratios and proportions",
+        "Graphical analysis"
+      ],
+      "provenance": {
+        "origin": "new",
+        "mcatUnit": null,
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "data-and-sufficiency",
+      "section": "qr",
+      "chapter": "qr-math",
+      "categories": [
+        "QR-2"
+      ],
+      "title": "Reading data and deciding if it is enough",
+      "subtitle": "Read the labels first. For sufficiency, stop as soon as you know you could solve it.",
+      "minutes": 15,
+      "prerequisites": [],
+      "blocks": [
+        {
+          "title": "Charts, tables and percent change",
+          "text": "Before any arithmetic, read the title, both axes, the units and any note. Check whether the scale starts at zero, because a cut-off axis makes small changes look large. Percent change is new minus old, divided by old, times 100. Going from 40 to 50 is a rise of 25%, and going back from 50 to 40 is a fall of 20%, because the starting value changed. Percent and percentage points differ: a rate going from 10% to 12% rose by 2 points, or by 20%. Round early when the choices are far apart."
+        },
+        {
+          "title": "Rates from data",
+          "text": "A rate is a change in one thing divided by a change in another, and on a graph it is the slope. A steeper line means a faster rate, and a flat line means no change. Average rate uses only the two end points. To compare rates between groups of different size, divide by the size of each group. Twelve cases among 300 people is 4%, while 15 cases among 500 is 3%, so the smaller count has the higher rate. Watch units such as thousands or per hour."
+        },
+        {
+          "title": "Data sufficiency",
+          "text": "These questions ask whether the information is enough, not what the answer is. Take statement 1 alone and decide. Then cover it, and take statement 2 alone. Only if neither works do you put them together. For a yes-or-no question, a statement is enough if it always gives yes or always gives no. A certain no is still an answer. Two different equations are normally enough for two unknowns, but check that one is not just a multiple of the other. Test numbers, including zero, negatives and fractions, to show that a statement is not enough."
+        }
+      ],
+      "example": {
+        "prompt": "Is the whole number n even? Statement 1: 3n is even. Statement 2: n² is greater than 10.",
+        "reasoning": "Statement 1: 3 is odd, so 3n can be even only if n is even. It is enough alone. Statement 2: n could be 4 or 5, which give different answers, so it is not enough. Statement 1 alone is sufficient. Mixing the two together before testing each one is the usual mistake."
+      },
+      "prediction": "Predict the percent change when a value rises by 50% and then falls by 50%.",
+      "lab": null,
+      "questions": [
+        {
+          "id": "data-and-sufficiency-0",
+          "kind": "diagnostic",
+          "stem": "Sales went from 80 to 100 units. What is the percent change?",
+          "options": [
+            "20%",
+            "25%",
+            "80%",
+            "125%"
+          ],
+          "answer": 1,
+          "explanation": "The change is 20, and 20 ÷ 80 = 25%. Dividing by the new value gives 20%."
+        },
+        {
+          "id": "data-and-sufficiency-1",
+          "kind": "check",
+          "stem": "Clinic A had 18 no-shows in 300 visits. Clinic B had 20 in 400. Which had the higher rate?",
+          "options": [
+            "Clinic B, because 20 is more than 18",
+            "They were equal",
+            "Clinic A, 6% against 5%",
+            "Clinic B, 5% against 6%"
+          ],
+          "answer": 2,
+          "explanation": "Divide each by its own total: 18 ÷ 300 = 6% and 20 ÷ 400 = 5%. Counts alone mislead when the groups differ in size."
+        },
+        {
+          "id": "data-and-sufficiency-2",
+          "kind": "check",
+          "stem": "What is x? Statement 1: 2x + 4y = 10. Statement 2: x + 2y = 5. Which is true?",
+          "options": [
+            "Statement 1 alone is enough",
+            "Statement 2 alone is enough",
+            "Both together are enough",
+            "Even together they are not enough"
+          ],
+          "answer": 3,
+          "explanation": "The first equation is twice the second, so together they give only one fact about two unknowns."
+        },
+        {
+          "id": "data-and-sufficiency-later-1",
+          "kind": "delayed",
+          "stem": "Is y positive? Statement: y² = 9. Is the statement enough?",
+          "options": [
+            "Yes, y is 3",
+            "Yes, a square is always positive",
+            "No, y could be 3 or −3",
+            "No, y could be zero"
+          ],
+          "answer": 2,
+          "explanation": "Both 3 and −3 have a square of 9, and they give different answers to the question."
+        },
+        {
+          "id": "data-and-sufficiency-later-2",
+          "kind": "delayed",
+          "stem": "A graph of distance against time is flat from minute 10 to minute 15. What does that mean?",
+          "options": [
+            "Constant speed above zero",
+            "No movement during that time",
+            "Movement back to the start",
+            "Speeding up"
+          ],
+          "answer": 1,
+          "explanation": "The slope is the speed, and a flat line has a slope of zero, so distance did not change."
+        },
+        {
+          "id": "data-and-sufficiency-later-3",
+          "kind": "delayed",
+          "stem": "A rate goes from 20% to 25%. Which statement is right?",
+          "options": [
+            "It rose by 5%",
+            "It rose by 20%",
+            "It rose by 125%",
+            "It rose by 5 points, or 25%"
+          ],
+          "answer": 3,
+          "explanation": "The difference is 5 percentage points. Compared with the starting 20, that is 5 ÷ 20 = 25%."
+        }
+      ],
+      "cards": [
+        "qrm-data-and-sufficiency-1",
+        "qrm-data-and-sufficiency-2",
+        "qrm-data-and-sufficiency-3",
+        "qrm-data-and-sufficiency-4",
+        "qrm-data-and-sufficiency-5"
+      ],
+      "questionIds": [],
+      "passages": [],
+      "repairs": [],
+      "source": {
+        "title": "OpenStax College Algebra 2e · Linear Functions",
+        "url": "https://openstax.org/books/college-algebra-2e/pages/4-1-linear-functions"
+      },
+      "placementEligible": false,
+      "skills": [
+        "skill-1",
+        "skill-2",
+        "skill-3"
+      ],
+      "topics": [
+        "Tables and charts",
+        "Reading a graph",
+        "Percent change from data",
+        "Rates from data",
+        "Data sufficiency",
+        "Sufficiency of a single statement"
+      ],
+      "provenance": {
+        "origin": "new",
+        "mcatUnit": null,
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "probability-and-statistics",
+      "section": "qr",
+      "chapter": "qr-math",
+      "categories": [
+        "QR-4"
+      ],
+      "title": "Probability and statistics",
+      "subtitle": "Does order matter? Does the first event change the second?",
+      "minutes": 16,
+      "prerequisites": [],
+      "blocks": [
+        {
+          "title": "Describing a set of numbers",
+          "text": "The mean is the sum divided by the count, so sum = mean × count. That form solves most average questions. The median is the middle value after sorting, or the mean of the two middle values when the count is even. The mode is the most common value. One very large value pulls the mean up but barely moves the median. Range is largest minus smallest. Standard deviation measures how far values sit from the mean. Adding the same number to every value does not change it, and multiplying every value by 3 multiplies it by 3."
+        },
+        {
+          "title": "Counting",
+          "text": "When choices happen one after another, multiply: 4 shirts and 3 trousers make 12 outfits. When order matters, as in first, second and third place, 8 runners give 8 × 7 × 6 = 336 results. When order does not matter, as in a committee, divide by the ways to arrange the chosen people: three from 8 is 336 ÷ 6 = 56. Ask yourself whether swapping two chosen items makes a new result. To arrange letters with repeats, divide by the arrangements of the repeated letters."
+        },
+        {
+          "title": "Probability and the normal curve",
+          "text": "Probability is favorable results over all equally likely results. For “and”, multiply, and adjust the second event if the first is not replaced. For “or”, add and subtract the overlap. For “at least one”, it is usually easier to find the chance of none and subtract it from 1. Conditional probability limits the total to the group you are told about. In a normal distribution, about 68% of values lie within 1 standard deviation of the mean, about 95% within 2, and about 99.7% within 3."
+        }
+      ],
+      "example": {
+        "prompt": "A bag has 5 red and 3 blue marbles. Two are drawn without replacement. What is the chance that at least one is blue?",
+        "reasoning": "Find the chance of no blue: both red is 5/8 × 4/7 = 20/56 = 5/14. Subtract from 1: 9/14. Adding the separate cases also works but takes longer. Using 5/8 twice would be right only if the first marble were put back."
+      },
+      "prediction": "Predict whether mean or median changes more when the largest value in a list doubles.",
+      "lab": null,
+      "questions": [
+        {
+          "id": "probability-and-statistics-0",
+          "kind": "diagnostic",
+          "stem": "The mean of five numbers is 12. Four of them add up to 45. What is the fifth?",
+          "options": [
+            "9",
+            "12",
+            "15",
+            "33"
+          ],
+          "answer": 2,
+          "explanation": "The total is 5 × 12 = 60, and 60 − 45 = 15. Turn a mean into a sum first."
+        },
+        {
+          "id": "probability-and-statistics-1",
+          "kind": "check",
+          "stem": "How many different committees of 2 can be chosen from 6 people?",
+          "options": [
+            "12",
+            "15",
+            "30",
+            "36"
+          ],
+          "answer": 1,
+          "explanation": "Order does not matter: 6 × 5 ÷ 2 = 15. Leaving out the division gives 30, which counts each pair twice."
+        },
+        {
+          "id": "probability-and-statistics-2",
+          "kind": "check",
+          "stem": "Two fair coins are tossed. What is the probability of at least one head?",
+          "options": [
+            "1/4",
+            "1/2",
+            "2/3",
+            "3/4"
+          ],
+          "answer": 3,
+          "explanation": "The chance of no heads is 1/2 × 1/2 = 1/4, so at least one head is 1 − 1/4 = 3/4."
+        },
+        {
+          "id": "probability-and-statistics-later-1",
+          "kind": "delayed",
+          "stem": "Every score in a class goes up by 5 points. What happens to the standard deviation?",
+          "options": [
+            "It does not change",
+            "It rises by 5",
+            "It rises by the square root of 5",
+            "It is multiplied by 5"
+          ],
+          "answer": 0,
+          "explanation": "Moving every score the same distance keeps the spread the same. Only the mean and median go up by 5."
+        },
+        {
+          "id": "probability-and-statistics-later-2",
+          "kind": "delayed",
+          "stem": "Test scores are normal with mean 70 and standard deviation 10. About what percent lie between 50 and 90?",
+          "options": [
+            "68%",
+            "50%",
+            "95%",
+            "99.7%"
+          ],
+          "answer": 2,
+          "explanation": "50 and 90 are each 2 standard deviations from the mean, and about 95% of values fall within that range."
+        },
+        {
+          "id": "probability-and-statistics-later-3",
+          "kind": "delayed",
+          "stem": "Two cards are drawn from a 52-card deck without replacement. What is the chance that both are aces?",
+          "options": [
+            "1/169",
+            "1/26",
+            "1/13",
+            "1/221"
+          ],
+          "answer": 3,
+          "explanation": "4/52 × 3/51 = 12/2652 = 1/221. The answer 1/169 uses 4/52 twice, as if the first card were put back."
+        }
+      ],
+      "cards": [
+        "qrm-probability-and-statistics-1",
+        "qrm-probability-and-statistics-2",
+        "qrm-probability-and-statistics-3",
+        "qrm-probability-and-statistics-4",
+        "qrm-probability-and-statistics-5"
+      ],
+      "questionIds": [],
+      "passages": [],
+      "repairs": [],
+      "source": {
+        "title": "OpenStax Introductory Statistics 2e · Independent and Mutually Exclusive Events",
+        "url": "https://openstax.org/books/introductory-statistics-2e/pages/3-2-independent-and-mutually-exclusive-events"
+      },
+      "placementEligible": false,
+      "skills": [
+        "skill-1",
+        "skill-2",
+        "skill-3"
+      ],
+      "topics": [
+        "Mean, median and mode",
+        "Range and standard deviation",
+        "Counting and combinations",
+        "Simple probability",
+        "Compound and conditional probability",
+        "Normal distribution"
+      ],
+      "provenance": {
+        "origin": "new",
+        "mcatUnit": null,
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
       }
     }
   ]

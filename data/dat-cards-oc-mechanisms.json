@@ -5,7 +5,7 @@
   "authoredOn": "2026-09-16",
   "author": "coding agent (Claude), original text",
   "reviewStatus": "Local authored-content check only; independent subject review pending.",
-  "sourceCheckedOn": "2026-09-16",
+  "sourceCheckedOn": "2027-01-02",
   "contentNote": "Original Cortex flashcard text. The ADA DAT outline is the alignment target only; no ADA, prep-company or forum material is reproduced.",
   "sources": [
     {
@@ -30,6 +30,86 @@
       "section": "ochem",
       "category": "OC-1",
       "topic": "General"
+    },
+    {
+      "id": "ocm-substitution-elimination-1",
+      "front": "SN2: steps, substrate and stereochemistry",
+      "back": "One step. Methyl > primary > secondary, never tertiary. Inverts the center.",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "One-step: substitution (SN1, SN2)"
+    },
+    {
+      "id": "ocm-substitution-elimination-2",
+      "front": "SN1: steps, substrate and stereochemistry",
+      "back": "Two steps through a carbocation. Tertiary best. Mostly racemic.",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "One-step: substitution (SN1, SN2)"
+    },
+    {
+      "id": "ocm-substitution-elimination-3",
+      "front": "E2 requirements",
+      "back": "Strong base, with H and leaving group anti. One step.",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "One-step: elimination (E1, E2)"
+    },
+    {
+      "id": "ocm-substitution-elimination-4",
+      "front": "Zaitsev product, and the exception",
+      "back": "More substituted alkene. A bulky base gives the less substituted one.",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "One-step: elimination (E1, E2)"
+    },
+    {
+      "id": "ocm-substitution-elimination-5",
+      "front": "What makes a good leaving group?",
+      "back": "A weak base: I−, Br−, Cl−, tosylate or water.",
+      "section": "ochem",
+      "category": "OC-1",
+      "topic": "General"
+    },
+    {
+      "id": "ocm-substitution-elimination-6",
+      "front": "Carbocation rearrangements: when do they happen?",
+      "back": "When moving an H or a methyl from the next carbon gives a more stable cation.",
+      "section": "ochem",
+      "category": "OC-1",
+      "topic": "Curved arrows: rearrangements"
+    },
+    {
+      "id": "ocm-substitution-elimination-7",
+      "front": "Solvents for SN2 and for SN1",
+      "back": "SN2: polar with no O–H or N–H (DMSO, acetone). SN1: water, alcohols.",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "One-step: substitution (SN1, SN2)"
+    },
+    {
+      "id": "ocm-substitution-elimination-8",
+      "front": "SN1 and SN2 energy diagrams",
+      "back": "SN2: one peak. SN1: two peaks with a carbocation in the valley between.",
+      "section": "ochem",
+      "category": "OC-1",
+      "topic": "Reaction coordinate diagrams"
+    },
+    {
+      "id": "ocm-substitution-elimination-9",
+      "front": "Tertiary substrate: strong base or weak nucleophile?",
+      "back": "Strong base: E2. Weak nucleophile: SN1 plus E1.",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "One-step: elimination (E1, E2)"
+    },
+    {
+      "id": "ocm-substitution-elimination-10",
+      "front": "Secondary substrate with CN−, N3− or I−",
+      "back": "SN2, because these are good nucleophiles but weak bases.",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "One-step: substitution (SN1, SN2)"
     }
   ]
 }

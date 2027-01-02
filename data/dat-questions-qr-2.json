@@ -3,10 +3,10 @@
   "version": 1,
   "section": "qr",
   "layer": 2,
-  "authoredOn": "2026-09-16",
+  "authoredOn": "2027-01-02",
   "author": "coding agent (Claude), original text",
   "reviewStatus": "Local authored-content check only; independent subject review pending.",
-  "sourceCheckedOn": "2026-09-16",
+  "sourceCheckedOn": "2027-01-02",
   "contentNote": "Original Cortex discrete items written to first-year depth. The ADA DAT outline is the alignment target only; no ADA, prep-company or forum material is reproduced.",
   "sources": [
     {
@@ -19,5 +19,2592 @@
     }
   ],
   "lexicalExceptions": [],
-  "items": []
+  "items": [
+    {
+      "id": "qr-1-x1",
+      "section": "qr",
+      "category": "QR-1",
+      "topic": "Equations and expressions",
+      "skill": "skill-2",
+      "difficulty": "easy",
+      "format": "standard",
+      "stem": "Solve for x: 5x − 7 = 2x + 11.",
+      "options": [
+        "4/3",
+        "2",
+        "6",
+        "18",
+        "54"
+      ],
+      "answer": 2,
+      "explanation": "Subtract 2x from both sides and add 7 to both sides to get 3x = 18. Divide by 3 to get x = 6.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This adds the x terms to get 3x and then subtracts 7 from 11."
+        },
+        {
+          "i": 1,
+          "why": "This is not a solution: the left side is 3 and the right side is 15."
+        },
+        {
+          "i": 3,
+          "why": "This stops at 3x = 18 and does not divide by 3."
+        },
+        {
+          "i": 4,
+          "why": "This multiplies by 3 instead of dividing.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax College Algebra 2e · Linear Equations in One Variable",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/2-2-linear-equations-in-one-variable"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-1-x2",
+      "section": "qr",
+      "category": "QR-1",
+      "topic": "Equations and expressions",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "If x + y = 12 and x − y = 4, what is xy?",
+      "options": [
+        "8",
+        "16",
+        "32",
+        "36",
+        "48"
+      ],
+      "answer": 2,
+      "explanation": "Adding the equations gives 2x = 16, so x = 8 and y = 4. The product is 8 × 4 = 32.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This is the value of x alone."
+        },
+        {
+          "i": 1,
+          "why": "This is the sum of 12 and 4."
+        },
+        {
+          "i": 3,
+          "why": "This would need x and y to be equal."
+        },
+        {
+          "i": 4,
+          "why": "This multiplies 12 by 4.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax College Algebra 2e · Linear Equations in One Variable",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/2-2-linear-equations-in-one-variable"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-1-x3",
+      "section": "qr",
+      "category": "QR-1",
+      "topic": "Equations and expressions",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "What is the value of x² − y² when x + y = 9 and x − y = 5?",
+      "options": [
+        "4",
+        "14",
+        "45",
+        "56",
+        "106"
+      ],
+      "answer": 2,
+      "explanation": "The difference of two squares is the sum times the difference, so the value is 9 × 5 = 45. There is no need to find x and y.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This subtracts 5 from 9."
+        },
+        {
+          "i": 1,
+          "why": "This adds 9 and 5."
+        },
+        {
+          "i": 3,
+          "why": "This subtracts the squares: 81 − 25 = 56."
+        },
+        {
+          "i": 4,
+          "why": "This adds the squares: 81 + 25 = 106.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax College Algebra 2e · Linear Equations in One Variable",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/2-2-linear-equations-in-one-variable"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-1-x4",
+      "section": "qr",
+      "category": "QR-1",
+      "topic": "Equations and expressions",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "Which value is a solution of x² + 2x = 15?",
+      "options": [
+        "−3",
+        "3",
+        "5",
+        "7.5",
+        "13"
+      ],
+      "answer": 1,
+      "explanation": "Move everything to one side: x² + 2x − 15 = (x + 5)(x − 3). The solutions are −5 and 3, and only 3 is listed.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "The left side is then 3, not 15."
+        },
+        {
+          "i": 2,
+          "why": "The left side is then 35, not 15."
+        },
+        {
+          "i": 3,
+          "why": "This divides 15 by 2 and ignores the square."
+        },
+        {
+          "i": 4,
+          "why": "This subtracts 2 from 15.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax College Algebra 2e · Linear Equations in One Variable",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/2-2-linear-equations-in-one-variable"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-1-x6",
+      "section": "qr",
+      "category": "QR-1",
+      "topic": "Inequalities",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "If −1 < x < 3, what are the possible values of 2x + 1?",
+      "options": [
+        "Between −1 and 7",
+        "Between −1 and 5",
+        "Between −2 and 6",
+        "Between 1 and 7",
+        "Between 0 and 4"
+      ],
+      "answer": 0,
+      "explanation": "Apply the same steps to both ends: 2(−1) + 1 is −1, and 2(3) + 1 is 7.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "This uses 2 as the upper limit for x."
+        },
+        {
+          "i": 2,
+          "why": "This leaves out the added 1."
+        },
+        {
+          "i": 3,
+          "why": "This gets the lower end wrong by sign.",
+          "weakest": true
+        },
+        {
+          "i": 4,
+          "why": "This adds 1 but does not multiply by 2."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax College Algebra 2e · Linear Inequalities and Absolute Value Inequalities",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/2-7-linear-inequalities-and-absolute-value-inequalities"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-1-x7",
+      "section": "qr",
+      "category": "QR-1",
+      "topic": "Exponential notation",
+      "skill": "skill-2",
+      "difficulty": "easy",
+      "format": "standard",
+      "stem": "What is 3⁴ ÷ 3²?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "9",
+        "729"
+      ],
+      "answer": 3,
+      "explanation": "When dividing powers with the same base, subtract the exponents: 3² is 9. You can check with 81 ÷ 9 = 9.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This treats equal bases as canceling completely."
+        },
+        {
+          "i": 1,
+          "why": "This is the difference of the exponents, not the value."
+        },
+        {
+          "i": 2,
+          "why": "This would be 3¹."
+        },
+        {
+          "i": 4,
+          "why": "This adds the exponents and gives 3⁶.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax College Algebra 2e · Exponents and Scientific Notation",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/1-2-exponents-and-scientific-notation"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-1-x9",
+      "section": "qr",
+      "category": "QR-1",
+      "topic": "Exponential notation",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "If 4^x = 8, what is x?",
+      "options": [
+        "1/2",
+        "2/3",
+        "3/2",
+        "2",
+        "3"
+      ],
+      "answer": 2,
+      "explanation": "Write both as powers of 2: 2^(2x) = 2³. So 2x is 3, and x is 3/2.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "4 to this power is 2."
+        },
+        {
+          "i": 1,
+          "why": "This turns the fraction upside down."
+        },
+        {
+          "i": 3,
+          "why": "4 to this power is 16."
+        },
+        {
+          "i": 4,
+          "why": "4 to this power is 64.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax College Algebra 2e · Exponents and Scientific Notation",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/1-2-exponents-and-scientific-notation"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-1-x13",
+      "section": "qr",
+      "category": "QR-1",
+      "topic": "Ratios and proportions",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "In a class, the ratio of left-handed to right-handed students is 1 to 8. There are 36 students. How many are right-handed?",
+      "options": [
+        "4",
+        "8",
+        "28",
+        "31.5",
+        "32"
+      ],
+      "answer": 4,
+      "explanation": "There are 9 parts, and 36 ÷ 9 = 4 students in each part. Right-handed students are 8 × 4 = 32.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This is the number of left-handed students."
+        },
+        {
+          "i": 1,
+          "why": "This is the ratio number, not a count of students."
+        },
+        {
+          "i": 2,
+          "why": "This takes the left-handed students away twice."
+        },
+        {
+          "i": 3,
+          "why": "This treats the ratio as 7/8 of the class.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Prealgebra 2e · Solve Proportions and their Applications",
+          "url": "https://openstax.org/books/prealgebra-2e/pages/6-5-solve-proportions-and-their-applications"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-1-x14",
+      "section": "qr",
+      "category": "QR-1",
+      "topic": "Ratios and proportions",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "If a : b = 2 : 3 and b : c = 4 : 5, what is a : c?",
+      "options": [
+        "6 : 20",
+        "5 : 6",
+        "2 : 5",
+        "10 : 12",
+        "8 : 15"
+      ],
+      "answer": 4,
+      "explanation": "Make b the same in both: a : b is 8 : 12 and b : c is 12 : 15. Then a : c is 8 : 15.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This multiplies the wrong pairs."
+        },
+        {
+          "i": 1,
+          "why": "This multiplies upside down."
+        },
+        {
+          "i": 2,
+          "why": "This takes the first and last numbers without matching b."
+        },
+        {
+          "i": 3,
+          "why": "This crosses the two ratios.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Prealgebra 2e · Solve Proportions and their Applications",
+          "url": "https://openstax.org/books/prealgebra-2e/pages/6-5-solve-proportions-and-their-applications"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-1-x16",
+      "section": "qr",
+      "category": "QR-1",
+      "topic": "Graphical analysis",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Which line is parallel to 2x − y = 6?",
+      "options": [
+        "y = ½x − 3",
+        "y = −½x + 6",
+        "y = 6x − 2",
+        "y = −2x + 6",
+        "y = 2x + 1"
+      ],
+      "answer": 4,
+      "explanation": "Solve for y to get y = 2x − 6, which has slope 2. Parallel lines have the same slope and a different intercept.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "Its slope is upside down."
+        },
+        {
+          "i": 1,
+          "why": "This line is perpendicular."
+        },
+        {
+          "i": 2,
+          "why": "This uses 6 as the slope.",
+          "weakest": true
+        },
+        {
+          "i": 3,
+          "why": "Its slope has the opposite sign."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax College Algebra 2e · Linear Functions",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/4-1-linear-functions"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-1-x17",
+      "section": "qr",
+      "category": "QR-1",
+      "topic": "Graphical analysis",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "What is the distance between the points (1, 2) and (7, 10)?",
+      "options": [
+        "6",
+        "8",
+        "10",
+        "14",
+        "100"
+      ],
+      "answer": 2,
+      "explanation": "The differences are 6 and 8. The distance is the square root of 36 + 64 = 100, which is 10. This is a 3-4-5 triangle doubled.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This is only the difference in x."
+        },
+        {
+          "i": 1,
+          "why": "This is only the difference in y."
+        },
+        {
+          "i": 3,
+          "why": "This adds the two differences."
+        },
+        {
+          "i": 4,
+          "why": "This forgets the square root.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax College Algebra 2e · Linear Functions",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/4-1-linear-functions"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-2-x1",
+      "section": "qr",
+      "category": "QR-2",
+      "topic": "Tables and charts",
+      "skill": "skill-3",
+      "difficulty": "easy",
+      "format": "data",
+      "setId": "qr-data-set-1",
+      "table": {
+        "caption": "Patients seen at two clinics in three months",
+        "headers": [
+          "Month",
+          "North clinic",
+          "South clinic"
+        ],
+        "rows": [
+          [
+            "January",
+            "120",
+            "80"
+          ],
+          [
+            "February",
+            "150",
+            "90"
+          ],
+          [
+            "March",
+            "165",
+            "126"
+          ]
+        ]
+      },
+      "stem": "How many patients did the two clinics see together in February?",
+      "options": [
+        "90",
+        "150",
+        "200",
+        "240",
+        "291"
+      ],
+      "answer": 3,
+      "explanation": "Read across the February row and add: 150 + 90 = 240. Check the row label before adding.",
+      "worked": {
+        "values": {
+          "north": 150,
+          "south": 90,
+          "total": 240
+        },
+        "workedCheckedOn": "2027-01-02"
+      },
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This is the South clinic alone."
+        },
+        {
+          "i": 1,
+          "why": "This is the North clinic alone."
+        },
+        {
+          "i": 2,
+          "why": "This is the total for January."
+        },
+        {
+          "i": 4,
+          "why": "This is the total for March.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Prealgebra 2e · Solve General Applications of Percent",
+          "url": "https://openstax.org/books/prealgebra-2e/pages/6-2-solve-general-applications-of-percent"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-2-x2",
+      "section": "qr",
+      "category": "QR-2",
+      "topic": "Percent change from data",
+      "skill": "skill-3",
+      "difficulty": "medium",
+      "format": "data",
+      "setId": "qr-data-set-1",
+      "table": {
+        "caption": "Patients seen at two clinics in three months",
+        "headers": [
+          "Month",
+          "North clinic",
+          "South clinic"
+        ],
+        "rows": [
+          [
+            "January",
+            "120",
+            "80"
+          ],
+          [
+            "February",
+            "150",
+            "90"
+          ],
+          [
+            "March",
+            "165",
+            "126"
+          ]
+        ]
+      },
+      "stem": "By what percent did the number of patients at the South clinic rise from February to March?",
+      "options": [
+        "28.6%",
+        "36%",
+        "40%",
+        "57.5%",
+        "71.4%"
+      ],
+      "answer": 2,
+      "explanation": "The change is 126 − 90 = 36, and the starting value is 90. So the rise is 36 ÷ 90 = 0.40, or 40%.",
+      "worked": {
+        "values": {
+          "february": 90,
+          "march": 126,
+          "change": 36,
+          "percent": 40
+        },
+        "workedCheckedOn": "2027-01-02"
+      },
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This divides by the March value: 36 ÷ 126 ≈ 0.286."
+        },
+        {
+          "i": 1,
+          "why": "This is the change in patients, not the percent."
+        },
+        {
+          "i": 3,
+          "why": "This compares March with January."
+        },
+        {
+          "i": 4,
+          "why": "This is February as a percent of March: 90 ÷ 126 ≈ 0.714.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Prealgebra 2e · Solve General Applications of Percent",
+          "url": "https://openstax.org/books/prealgebra-2e/pages/6-2-solve-general-applications-of-percent"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-2-x3",
+      "section": "qr",
+      "category": "QR-2",
+      "topic": "Tables and charts",
+      "skill": "skill-3",
+      "difficulty": "medium",
+      "format": "data",
+      "setId": "qr-data-set-1",
+      "table": {
+        "caption": "Patients seen at two clinics in three months",
+        "headers": [
+          "Month",
+          "North clinic",
+          "South clinic"
+        ],
+        "rows": [
+          [
+            "January",
+            "120",
+            "80"
+          ],
+          [
+            "February",
+            "150",
+            "90"
+          ],
+          [
+            "March",
+            "165",
+            "126"
+          ]
+        ]
+      },
+      "stem": "In March, what fraction of the patients at both clinics were seen at the North clinic?",
+      "options": [
+        "42/97",
+        "1/2",
+        "55/97",
+        "42/55",
+        "55/42"
+      ],
+      "answer": 2,
+      "explanation": "The total is 165 + 126 = 291. The fraction is 165 over 291, and dividing both by 3 gives 55/97.",
+      "worked": {
+        "values": {
+          "north": 165,
+          "south": 126,
+          "total": 291
+        },
+        "workedCheckedOn": "2027-01-02"
+      },
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This is the share of the South clinic."
+        },
+        {
+          "i": 1,
+          "why": "This would need equal numbers.",
+          "weakest": true
+        },
+        {
+          "i": 3,
+          "why": "This compares South with North, not with the total."
+        },
+        {
+          "i": 4,
+          "why": "This compares North with South and is more than 1."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Prealgebra 2e · Solve General Applications of Percent",
+          "url": "https://openstax.org/books/prealgebra-2e/pages/6-2-solve-general-applications-of-percent"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-2-x4",
+      "section": "qr",
+      "category": "QR-2",
+      "topic": "Rates from data",
+      "skill": "skill-3",
+      "difficulty": "medium",
+      "format": "data",
+      "setId": "qr-data-set-2",
+      "table": {
+        "caption": "Distance and time for four delivery trips",
+        "headers": [
+          "Trip",
+          "Distance (miles)",
+          "Time (minutes)"
+        ],
+        "rows": [
+          [
+            "A",
+            "12",
+            "20"
+          ],
+          [
+            "B",
+            "18",
+            "40"
+          ],
+          [
+            "C",
+            "9",
+            "10"
+          ],
+          [
+            "D",
+            "24",
+            "60"
+          ]
+        ]
+      },
+      "stem": "Which trip had the highest average speed?",
+      "options": [
+        "Trip C",
+        "Trips A and C are equal",
+        "Trip D",
+        "Trip A",
+        "Trip B"
+      ],
+      "answer": 0,
+      "explanation": "Divide distance by time. Trip C covers 9/10 = 0.9 mile per minute, more than any other. The longest trip was the slowest.",
+      "worked": {
+        "values": {
+          "A": 0.6,
+          "B": 0.45,
+          "C": 0.9,
+          "D": 0.4
+        },
+        "workedCheckedOn": "2027-01-02"
+      },
+      "distractors": [
+        {
+          "i": 1,
+          "why": "Trip A is slower than trip C.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "It covers 24/60 = 0.4 mile per minute, the slowest."
+        },
+        {
+          "i": 3,
+          "why": "It covers 12/20 = 0.6 mile per minute."
+        },
+        {
+          "i": 4,
+          "why": "It covers 18/40 = 0.45 mile per minute."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Elementary Algebra 2e · Solve Uniform Motion Applications",
+          "url": "https://openstax.org/books/elementary-algebra-2e/pages/3-5-solve-uniform-motion-applications"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-2-x5",
+      "section": "qr",
+      "category": "QR-2",
+      "topic": "Rates from data",
+      "skill": "skill-3",
+      "difficulty": "medium",
+      "format": "data",
+      "setId": "qr-data-set-2",
+      "table": {
+        "caption": "Distance and time for four delivery trips",
+        "headers": [
+          "Trip",
+          "Distance (miles)",
+          "Time (minutes)"
+        ],
+        "rows": [
+          [
+            "A",
+            "12",
+            "20"
+          ],
+          [
+            "B",
+            "18",
+            "40"
+          ],
+          [
+            "C",
+            "9",
+            "10"
+          ],
+          [
+            "D",
+            "24",
+            "60"
+          ]
+        ]
+      },
+      "stem": "What was the average speed on trip B, in miles per hour?",
+      "options": [
+        "12",
+        "22",
+        "27",
+        "45",
+        "72"
+      ],
+      "answer": 2,
+      "explanation": "40 minutes is 2/3 of an hour. So the speed is 18 × 3 ÷ 2 = 27 miles per hour.",
+      "worked": {
+        "values": {
+          "miles": 18,
+          "minutes": 40,
+          "mph": 27
+        },
+        "workedCheckedOn": "2027-01-02"
+      },
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This would fit 18 miles in 90 minutes."
+        },
+        {
+          "i": 1,
+          "why": "This subtracts 18 from 40."
+        },
+        {
+          "i": 3,
+          "why": "This comes from 0.45 mile per minute without changing the units correctly."
+        },
+        {
+          "i": 4,
+          "why": "This multiplies 18 by 4.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Elementary Algebra 2e · Solve Uniform Motion Applications",
+          "url": "https://openstax.org/books/elementary-algebra-2e/pages/3-5-solve-uniform-motion-applications"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-2-x6",
+      "section": "qr",
+      "category": "QR-2",
+      "topic": "Tables and charts",
+      "skill": "skill-3",
+      "difficulty": "easy",
+      "format": "data",
+      "setId": "qr-data-set-3",
+      "table": {
+        "caption": "Number of students who chose each study method",
+        "headers": [
+          "Method",
+          "Students"
+        ],
+        "rows": [
+          [
+            "Flashcards",
+            "45"
+          ],
+          [
+            "Practice questions",
+            "60"
+          ],
+          [
+            "Group study",
+            "15"
+          ],
+          [
+            "Videos",
+            "30"
+          ]
+        ]
+      },
+      "stem": "What percent of the students chose practice questions?",
+      "options": [
+        "30%",
+        "40%",
+        "50%",
+        "60%",
+        "67%"
+      ],
+      "answer": 1,
+      "explanation": "The total is 45 + 60 + 15 + 30 = 150 students. The share is 60 ÷ 150 = 0.40, or 40%.",
+      "worked": {
+        "values": {
+          "total": 150,
+          "practice": 60,
+          "percent": 40
+        },
+        "workedCheckedOn": "2027-01-02"
+      },
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This is the share who chose flashcards: 45 ÷ 150 = 0.30."
+        },
+        {
+          "i": 2,
+          "why": "This leaves out the 30 students who chose videos: 60 ÷ 120 = 0.50."
+        },
+        {
+          "i": 3,
+          "why": "This reads the count as a percent."
+        },
+        {
+          "i": 4,
+          "why": "This compares 60 with the other 90 students: 60 ÷ 90 ≈ 0.67.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Prealgebra 2e · Solve General Applications of Percent",
+          "url": "https://openstax.org/books/prealgebra-2e/pages/6-2-solve-general-applications-of-percent"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-2-x7",
+      "section": "qr",
+      "category": "QR-2",
+      "topic": "Percent change from data",
+      "skill": "skill-3",
+      "difficulty": "medium",
+      "format": "data",
+      "setId": "qr-data-set-3",
+      "table": {
+        "caption": "Number of students who chose each study method",
+        "headers": [
+          "Method",
+          "Students"
+        ],
+        "rows": [
+          [
+            "Flashcards",
+            "45"
+          ],
+          [
+            "Practice questions",
+            "60"
+          ],
+          [
+            "Group study",
+            "15"
+          ],
+          [
+            "Videos",
+            "30"
+          ]
+        ]
+      },
+      "stem": "If 15 students switch from flashcards to group study, by what percent does the number in group study rise?",
+      "options": [
+        "15%",
+        "33%",
+        "50%",
+        "100%",
+        "200%"
+      ],
+      "answer": 3,
+      "explanation": "Group study goes from 15 to 30. The change is 15, which equals the starting value, so the rise is 15 ÷ 15 = 1, or 100%.",
+      "worked": {
+        "values": {
+          "old": 15,
+          "new": 30,
+          "percent": 100
+        },
+        "workedCheckedOn": "2027-01-02"
+      },
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This is the number of students, not the percent."
+        },
+        {
+          "i": 1,
+          "why": "This is the percent fall in flashcards: 15 ÷ 45 ≈ 0.33."
+        },
+        {
+          "i": 2,
+          "why": "This divides by the new value: 15 ÷ 30 = 0.50."
+        },
+        {
+          "i": 4,
+          "why": "This is the new value as a percent of the old one.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Prealgebra 2e · Solve General Applications of Percent",
+          "url": "https://openstax.org/books/prealgebra-2e/pages/6-2-solve-general-applications-of-percent"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-2-x8",
+      "section": "qr",
+      "category": "QR-2",
+      "topic": "Reading a graph",
+      "skill": "skill-3",
+      "difficulty": "medium",
+      "format": "standard",
+      "figure": "<svg viewBox=\"0 0 300 174\" role=\"img\" aria-label=\"Line graph of water in a tank against time. 20 liters at minute 0, 80 liters at minute 4, 40 liters at minute 6, 40 liters at minute 8, 20 liters at minute 12.\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M40 20 V140 H290\"/><path stroke-width=\".5\" d=\"M40 112 H290 M40 84 H290 M40 56 H290 M40 28 H290\"/><path stroke-width=\"2.5\" d=\"M40 112 L120 28 L160 84 L200 84 L280 112\"/><text x=\"40\" y=\"155\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">0</text><text x=\"80\" y=\"155\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">2</text><text x=\"120\" y=\"155\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">4</text><text x=\"160\" y=\"155\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">6</text><text x=\"200\" y=\"155\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">8</text><text x=\"240\" y=\"155\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">10</text><text x=\"280\" y=\"155\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">12</text><text x=\"34\" y=\"144\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"end\">0</text><text x=\"34\" y=\"116\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"end\">20</text><text x=\"34\" y=\"88\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"end\">40</text><text x=\"34\" y=\"60\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"end\">60</text><text x=\"34\" y=\"32\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"end\">80</text><text x=\"165\" y=\"168\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">Time (minutes)</text><text x=\"44\" y=\"14\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"start\">Water (L)</text></svg>",
+      "stem": "The graph shows water in a tank over time. During which period does the tank empty fastest?",
+      "options": [
+        "Minutes 0 to 4",
+        "Minutes 4 to 6",
+        "Minutes 6 to 8",
+        "Minutes 8 to 12",
+        "Minute 12 only"
+      ],
+      "answer": 1,
+      "explanation": "The steepest downward line is the fastest loss. From minute 4 to 6, the level falls by 40 L in 2 minutes, or 20 L per minute.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "The water level rises during this time."
+        },
+        {
+          "i": 2,
+          "why": "The line is flat, so the amount does not change."
+        },
+        {
+          "i": 3,
+          "why": "The level falls by 20 L over 4 minutes, which is slower."
+        },
+        {
+          "i": 4,
+          "why": "This is a single moment and not a period.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax College Algebra 2e · Linear Functions",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/4-1-linear-functions"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-2-x9",
+      "section": "qr",
+      "category": "QR-2",
+      "topic": "Reading a graph",
+      "skill": "skill-3",
+      "difficulty": "medium",
+      "format": "standard",
+      "figure": "<svg viewBox=\"0 0 300 174\" role=\"img\" aria-label=\"Line graph of water in a tank against time. 20 liters at minute 0, 80 liters at minute 4, 40 liters at minute 6, 40 liters at minute 8, 20 liters at minute 12.\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M40 20 V140 H290\"/><path stroke-width=\".5\" d=\"M40 112 H290 M40 84 H290 M40 56 H290 M40 28 H290\"/><path stroke-width=\"2.5\" d=\"M40 112 L120 28 L160 84 L200 84 L280 112\"/><text x=\"40\" y=\"155\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">0</text><text x=\"80\" y=\"155\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">2</text><text x=\"120\" y=\"155\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">4</text><text x=\"160\" y=\"155\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">6</text><text x=\"200\" y=\"155\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">8</text><text x=\"240\" y=\"155\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">10</text><text x=\"280\" y=\"155\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">12</text><text x=\"34\" y=\"144\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"end\">0</text><text x=\"34\" y=\"116\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"end\">20</text><text x=\"34\" y=\"88\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"end\">40</text><text x=\"34\" y=\"60\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"end\">60</text><text x=\"34\" y=\"32\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"end\">80</text><text x=\"165\" y=\"168\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">Time (minutes)</text><text x=\"44\" y=\"14\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"start\">Water (L)</text></svg>",
+      "stem": "The graph shows water in a tank over time. What is the average rate of change from minute 0 to minute 12?",
+      "options": [
+        "−20 L per minute",
+        "−5 L per minute",
+        "0 L per minute",
+        "5 L per minute",
+        "15 L per minute"
+      ],
+      "answer": 2,
+      "explanation": "Average rate uses only the two end points. The tank has 20 L at the start and 20 L at the end, so the overall change is zero.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This is the rate from minute 4 to 6 only."
+        },
+        {
+          "i": 1,
+          "why": "This is the rate from minute 8 to 12 only."
+        },
+        {
+          "i": 3,
+          "why": "This is a rate with no basis in the two end points."
+        },
+        {
+          "i": 4,
+          "why": "This is the rate from minute 0 to 4 only.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax College Algebra 2e · Linear Functions",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/4-1-linear-functions"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-3-x1",
+      "section": "qr",
+      "category": "QR-3",
+      "topic": "Two-quantity comparison",
+      "skill": "skill-2",
+      "difficulty": "easy",
+      "format": "qc",
+      "quantityA": "3/8",
+      "quantityB": "5/12",
+      "stem": "Compare the two fractions.",
+      "options": [
+        "Quantity A is greater",
+        "Quantity B is greater",
+        "The two quantities are equal",
+        "The relationship cannot be determined from the information given"
+      ],
+      "answer": 1,
+      "explanation": "With a common denominator of 24, the fractions are 9/24 and 10/24. Quantity B is greater.",
+      "worked": {
+        "values": {
+          "n": 1
+        },
+        "workedCheckedOn": "2027-01-02"
+      },
+      "distractors": [
+        {
+          "i": 0,
+          "why": "9/24 is smaller than 10/24."
+        },
+        {
+          "i": 2,
+          "why": "The fractions have different values."
+        },
+        {
+          "i": 3,
+          "why": "Both are fixed numbers, so they can always be compared."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax College Algebra 2e · Linear Inequalities and Absolute Value Inequalities",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/2-7-linear-inequalities-and-absolute-value-inequalities"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-3-x2",
+      "section": "qr",
+      "category": "QR-3",
+      "topic": "Two-quantity comparison",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "qc",
+      "quantityA": "25% of 80",
+      "quantityB": "80% of 25",
+      "stem": "Compare the two percents.",
+      "options": [
+        "Quantity A is greater",
+        "Quantity B is greater",
+        "The two quantities are equal",
+        "The relationship cannot be determined from the information given"
+      ],
+      "answer": 2,
+      "explanation": "A percent of a number can be turned around: each is 25 × 80 ÷ 100 = 20. The two are always equal.",
+      "worked": {
+        "values": {},
+        "workedCheckedOn": "2027-01-02"
+      },
+      "distractors": [
+        {
+          "i": 0,
+          "why": "Both equal 20."
+        },
+        {
+          "i": 1,
+          "why": "Both equal 20."
+        },
+        {
+          "i": 3,
+          "why": "Both are fixed numbers."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax College Algebra 2e · Linear Inequalities and Absolute Value Inequalities",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/2-7-linear-inequalities-and-absolute-value-inequalities"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-3-x3",
+      "section": "qr",
+      "category": "QR-3",
+      "topic": "Two-quantity comparison",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "qc",
+      "quantityA": "√50",
+      "quantityB": "7",
+      "stem": "Compare the square root with the whole number.",
+      "options": [
+        "Quantity A is greater",
+        "Quantity B is greater",
+        "The two quantities are equal",
+        "The relationship cannot be determined from the information given"
+      ],
+      "answer": 0,
+      "explanation": "Square both: 50 and 49. Since both quantities are positive, the one with the larger square is larger.",
+      "worked": {
+        "values": {
+          "n": 1
+        },
+        "workedCheckedOn": "2027-01-02"
+      },
+      "distractors": [
+        {
+          "i": 1,
+          "why": "7² is 49, which is less than 50."
+        },
+        {
+          "i": 2,
+          "why": "The square root of 50 is not a whole number."
+        },
+        {
+          "i": 3,
+          "why": "Both are fixed numbers."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax College Algebra 2e · Linear Inequalities and Absolute Value Inequalities",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/2-7-linear-inequalities-and-absolute-value-inequalities"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-3-x4",
+      "section": "qr",
+      "category": "QR-3",
+      "topic": "Two-quantity comparison",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "qc",
+      "quantityA": "2^10",
+      "quantityB": "10^3",
+      "stem": "Compare the two powers.",
+      "options": [
+        "Quantity A is greater",
+        "Quantity B is greater",
+        "The two quantities are equal",
+        "The relationship cannot be determined from the information given"
+      ],
+      "answer": 0,
+      "explanation": "2^10 is 1,024 and 10^3 is 1,000. This is a useful pair to remember for quick estimates.",
+      "worked": {
+        "values": {
+          "n": 1
+        },
+        "workedCheckedOn": "2027-01-02"
+      },
+      "distractors": [
+        {
+          "i": 1,
+          "why": "1,000 is less than 1,024."
+        },
+        {
+          "i": 2,
+          "why": "The values are 1,024 and 1,000."
+        },
+        {
+          "i": 3,
+          "why": "Both are fixed numbers."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax College Algebra 2e · Linear Inequalities and Absolute Value Inequalities",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/2-7-linear-inequalities-and-absolute-value-inequalities"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-3-x6",
+      "section": "qr",
+      "category": "QR-3",
+      "topic": "Comparison under a shared condition",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "qc",
+      "common": "a > b > 0",
+      "quantityA": "1/a",
+      "quantityB": "1/b",
+      "stem": "Compare the two reciprocals.",
+      "options": [
+        "Quantity A is greater",
+        "Quantity B is greater",
+        "The two quantities are equal",
+        "The relationship cannot be determined from the information given"
+      ],
+      "answer": 1,
+      "explanation": "For positive numbers, the order reverses when you take one over each. With a = 4 and b = 2, the values are 1/4 and 1/2.",
+      "worked": {
+        "values": {},
+        "workedCheckedOn": "2027-01-02"
+      },
+      "distractors": [
+        {
+          "i": 0,
+          "why": "A larger number has a smaller reciprocal."
+        },
+        {
+          "i": 2,
+          "why": "They would be equal only if a and b were equal."
+        },
+        {
+          "i": 3,
+          "why": "The condition is enough to decide."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax College Algebra 2e · Exponents and Scientific Notation",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/1-2-exponents-and-scientific-notation"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-3-x7",
+      "section": "qr",
+      "category": "QR-3",
+      "topic": "Comparison under a shared condition",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "qc",
+      "common": "0 < x < 1",
+      "quantityA": "x²",
+      "quantityB": "√x",
+      "stem": "Compare the square and the square root for the allowed values of x.",
+      "options": [
+        "Quantity A is greater",
+        "Quantity B is greater",
+        "The two quantities are equal",
+        "The relationship cannot be determined from the information given"
+      ],
+      "answer": 1,
+      "explanation": "Squaring a fraction between 0 and 1 makes it smaller, and taking its square root makes it larger. With x = 1/4 the values are 1/16 and 1/2.",
+      "worked": {
+        "values": {
+          "x": [
+            0.25,
+            0.5,
+            0.81
+          ]
+        },
+        "workedCheckedOn": "2027-01-02"
+      },
+      "distractors": [
+        {
+          "i": 0,
+          "why": "x² is smaller than x in this range."
+        },
+        {
+          "i": 2,
+          "why": "They are equal only at 0 and 1, which are not allowed."
+        },
+        {
+          "i": 3,
+          "why": "The result is the same for every allowed x."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax College Algebra 2e · Exponents and Scientific Notation",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/1-2-exponents-and-scientific-notation"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-3-x9",
+      "section": "qr",
+      "category": "QR-3",
+      "topic": "Comparison under a shared condition",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "qc",
+      "common": "A rectangle has an area of 36.",
+      "quantityA": "The perimeter of the rectangle",
+      "quantityB": "24",
+      "stem": "Compare the perimeter with 24.",
+      "options": [
+        "Quantity A is greater",
+        "Quantity B is greater",
+        "The two quantities are equal",
+        "The relationship cannot be determined from the information given"
+      ],
+      "answer": 3,
+      "explanation": "A 6 by 6 square has a perimeter of 24, and a 4 by 9 rectangle has 26. The result changes, so the relationship cannot be determined.",
+      "worked": {
+        "values": {
+          "square": 24,
+          "other": 26
+        },
+        "workedCheckedOn": "2027-01-02"
+      },
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This fails for a 6 by 6 square, whose perimeter is 24."
+        },
+        {
+          "i": 1,
+          "why": "The perimeter is never less than 24."
+        },
+        {
+          "i": 2,
+          "why": "This fails for a 4 by 9 rectangle, whose perimeter is 26."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax College Algebra 2e · Exponents and Scientific Notation",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/1-2-exponents-and-scientific-notation"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-3-x13",
+      "section": "qr",
+      "category": "QR-3",
+      "topic": "Comparison with unknown sign or range",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "qc",
+      "common": "xy > 0",
+      "quantityA": "x + y",
+      "quantityB": "0",
+      "stem": "Compare the sum of the two numbers with zero.",
+      "options": [
+        "Quantity A is greater",
+        "Quantity B is greater",
+        "The two quantities are equal",
+        "The relationship cannot be determined from the information given"
+      ],
+      "answer": 3,
+      "explanation": "A positive product means both have the same sign. Both may be positive or both negative, so the sum can be on either side of zero.",
+      "worked": {
+        "values": {},
+        "workedCheckedOn": "2027-01-02"
+      },
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This fails when both numbers are negative."
+        },
+        {
+          "i": 1,
+          "why": "This fails when both numbers are positive."
+        },
+        {
+          "i": 2,
+          "why": "The sum cannot be zero when the signs are the same."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax College Algebra 2e · Linear Inequalities and Absolute Value Inequalities",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/2-7-linear-inequalities-and-absolute-value-inequalities"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-3-x14",
+      "section": "qr",
+      "category": "QR-3",
+      "topic": "Comparison with unknown sign or range",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "qc",
+      "common": "x² = 16",
+      "quantityA": "x",
+      "quantityB": "3",
+      "stem": "Compare x with the number shown.",
+      "options": [
+        "Quantity A is greater",
+        "Quantity B is greater",
+        "The two quantities are equal",
+        "The relationship cannot be determined from the information given"
+      ],
+      "answer": 3,
+      "explanation": "x can be 4, which is greater than 3, or −4, which is less. The negative root is easy to miss.",
+      "worked": {
+        "values": {
+          "x": [
+            4,
+            -4
+          ]
+        },
+        "workedCheckedOn": "2027-01-02"
+      },
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This fails for x = −4."
+        },
+        {
+          "i": 1,
+          "why": "This fails for x = 4."
+        },
+        {
+          "i": 2,
+          "why": "x is never 3."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax College Algebra 2e · Linear Inequalities and Absolute Value Inequalities",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/2-7-linear-inequalities-and-absolute-value-inequalities"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-3-x16",
+      "section": "qr",
+      "category": "QR-3",
+      "topic": "Two-quantity comparison",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "qc",
+      "quantityA": "The number of minutes in one week",
+      "quantityB": "10,000",
+      "stem": "Compare the number of minutes with 10,000.",
+      "options": [
+        "Quantity A is greater",
+        "Quantity B is greater",
+        "The two quantities are equal",
+        "The relationship cannot be determined from the information given"
+      ],
+      "answer": 0,
+      "explanation": "There are 60 × 24 × 7 = 10080 minutes in a week, slightly more than 10,000.",
+      "worked": {
+        "values": {
+          "minutes": 10080
+        },
+        "workedCheckedOn": "2027-01-02"
+      },
+      "distractors": [
+        {
+          "i": 1,
+          "why": "There are 10,080 minutes, which is more."
+        },
+        {
+          "i": 2,
+          "why": "The count is 80 more."
+        },
+        {
+          "i": 3,
+          "why": "The number of minutes in a week is fixed."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax College Algebra 2e · Linear Inequalities and Absolute Value Inequalities",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/2-7-linear-inequalities-and-absolute-value-inequalities"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-3-x17",
+      "section": "qr",
+      "category": "QR-3",
+      "topic": "Comparison under a shared condition",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "qc",
+      "common": "A right triangle has legs of 6 and 8.",
+      "quantityA": "The area of the triangle",
+      "quantityB": "The perimeter of the triangle",
+      "stem": "Compare the area and perimeter as numbers.",
+      "options": [
+        "Quantity A is greater",
+        "Quantity B is greater",
+        "The two quantities are equal",
+        "The relationship cannot be determined from the information given"
+      ],
+      "answer": 2,
+      "explanation": "The area is 6 × 8 ÷ 2 = 24. The longest side is 10, so the perimeter is 6 + 8 + 10 = 24.",
+      "worked": {
+        "values": {
+          "area": 24,
+          "perimeter": 24
+        },
+        "workedCheckedOn": "2027-01-02"
+      },
+      "distractors": [
+        {
+          "i": 0,
+          "why": "Both are 24."
+        },
+        {
+          "i": 1,
+          "why": "Both are 24."
+        },
+        {
+          "i": 3,
+          "why": "The legs fix the triangle completely."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax College Algebra 2e · Exponents and Scientific Notation",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/1-2-exponents-and-scientific-notation"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-4-x1",
+      "section": "qr",
+      "category": "QR-4",
+      "topic": "Mean, median and mode",
+      "skill": "skill-2",
+      "difficulty": "easy",
+      "format": "standard",
+      "stem": "The mean of 6, 10, 11 and x is 10. What is x?",
+      "options": [
+        "9",
+        "10",
+        "13",
+        "27",
+        "40"
+      ],
+      "answer": 2,
+      "explanation": "The four numbers must add up to 4 × 10 = 40. The known ones add up to 27, and 40 − 27 = 13.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This is the mean of the three known numbers."
+        },
+        {
+          "i": 1,
+          "why": "This repeats the mean."
+        },
+        {
+          "i": 3,
+          "why": "This is the sum of the known numbers."
+        },
+        {
+          "i": 4,
+          "why": "This is the total of all four numbers.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Introductory Statistics 2e · Measures of the Center of the Data",
+          "url": "https://openstax.org/books/introductory-statistics-2e/pages/2-5-measures-of-the-center-of-the-data"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-4-x2",
+      "section": "qr",
+      "category": "QR-4",
+      "topic": "Mean, median and mode",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "A class of 20 has a mean score of 70, and a class of 30 has a mean of 80. What is the mean of all 50 students?",
+      "options": [
+        "74",
+        "75",
+        "76",
+        "78",
+        "80"
+      ],
+      "answer": 2,
+      "explanation": "Add the totals: 20 × 70 = 1400 and 30 × 80 = 2400, which gives 3,800. Dividing by 50 gives 76.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This gives the larger weight to the wrong class."
+        },
+        {
+          "i": 1,
+          "why": "This averages 70 and 80 without using the class sizes."
+        },
+        {
+          "i": 3,
+          "why": "This moves too far toward 80."
+        },
+        {
+          "i": 4,
+          "why": "This is the mean of the larger class only.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Introductory Statistics 2e · Measures of the Center of the Data",
+          "url": "https://openstax.org/books/introductory-statistics-2e/pages/2-5-measures-of-the-center-of-the-data"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-4-x5",
+      "section": "qr",
+      "category": "QR-4",
+      "topic": "Range and standard deviation",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Every value in a list is doubled. The standard deviation was 6. What is it now?",
+      "options": [
+        "3",
+        "24",
+        "6",
+        "36",
+        "12"
+      ],
+      "answer": 4,
+      "explanation": "Doubling every value doubles each distance from the mean, so the standard deviation doubles to 2 × 6 = 12.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This halves instead of doubling."
+        },
+        {
+          "i": 1,
+          "why": "This is 4 times as large, which fits the variance rather than the standard deviation."
+        },
+        {
+          "i": 2,
+          "why": "This would be right if a constant were added to every value."
+        },
+        {
+          "i": 3,
+          "why": "This squares 6.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Introductory Statistics 2e · Measures of the Spread of the Data",
+          "url": "https://openstax.org/books/introductory-statistics-2e/pages/2-7-measures-of-the-spread-of-the-data"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-4-x7",
+      "section": "qr",
+      "category": "QR-4",
+      "topic": "Counting and combinations",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "A team of 2 dentists and 1 assistant is chosen from 5 dentists and 4 assistants. How many teams are possible?",
+      "options": [
+        "40",
+        "80",
+        "84",
+        "14",
+        "20"
+      ],
+      "answer": 0,
+      "explanation": "There are 5 × 4 ÷ 2 = 10 pairs of dentists, and 4 choices of assistant. Both choices are made, so multiply: 10 × 4 = 40.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "This counts each pair of dentists twice."
+        },
+        {
+          "i": 2,
+          "why": "This chooses any 3 of the 9 people.",
+          "weakest": true
+        },
+        {
+          "i": 3,
+          "why": "This adds 10 and 4 instead of multiplying."
+        },
+        {
+          "i": 4,
+          "why": "This multiplies 5 by 4 and chooses only one dentist."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax College Algebra 2e · Counting Principles",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/9-5-counting-principles"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-4-x8",
+      "section": "qr",
+      "category": "QR-4",
+      "topic": "Simple probability",
+      "skill": "skill-2",
+      "difficulty": "easy",
+      "format": "standard",
+      "stem": "One fair six-sided die is rolled. What is the probability of a number greater than 4?",
+      "options": [
+        "1/6",
+        "1/3",
+        "1/2",
+        "2/3",
+        "5/6"
+      ],
+      "answer": 1,
+      "explanation": "Two outcomes, 5 and 6, are greater than 4. The probability is 2/6, or 1/3.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This counts only one outcome."
+        },
+        {
+          "i": 2,
+          "why": "This includes 4."
+        },
+        {
+          "i": 3,
+          "why": "This is the probability of 4 or less."
+        },
+        {
+          "i": 4,
+          "why": "This is the probability of any one number not appearing.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Introductory Statistics 2e · Terminology",
+          "url": "https://openstax.org/books/introductory-statistics-2e/pages/3-1-terminology"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-4-x11",
+      "section": "qr",
+      "category": "QR-4",
+      "topic": "Normal distribution",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Heights are normal with a mean of 170 cm and a standard deviation of 8 cm. About what percent of people are taller than 178 cm?",
+      "options": [
+        "2.5%",
+        "16%",
+        "32%",
+        "34%",
+        "68%"
+      ],
+      "answer": 1,
+      "explanation": "178 is one standard deviation above the mean. About 68% lie within one, so 32% lie outside, split equally into two tails of 16%.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This is the share above 2 standard deviations."
+        },
+        {
+          "i": 2,
+          "why": "This counts both tails."
+        },
+        {
+          "i": 3,
+          "why": "This is the share between the mean and 178 cm."
+        },
+        {
+          "i": 4,
+          "why": "This is the share within 1 standard deviation.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Introductory Statistics 2e · The Standard Normal Distribution",
+          "url": "https://openstax.org/books/introductory-statistics-2e/pages/6-1-the-standard-normal-distribution"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-4-x12",
+      "section": "qr",
+      "category": "QR-4",
+      "topic": "Normal distribution",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "A test has a mean of 500 and a standard deviation of 100. What is the z-score of 350?",
+      "options": [
+        "−3.5",
+        "−1.5",
+        "−0.7",
+        "1.5",
+        "3.5"
+      ],
+      "answer": 1,
+      "explanation": "The z-score is the distance from the mean in standard deviations. The score is 150 below the mean, which is 1.5 standard deviations.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This divides 350 by 100 and adds a minus sign."
+        },
+        {
+          "i": 2,
+          "why": "This divides 350 by 500 and adds a minus sign."
+        },
+        {
+          "i": 3,
+          "why": "The score is below the mean, so the sign must be negative."
+        },
+        {
+          "i": 4,
+          "why": "This divides the score by the standard deviation and skips the mean.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Introductory Statistics 2e · The Standard Normal Distribution",
+          "url": "https://openstax.org/books/introductory-statistics-2e/pages/6-1-the-standard-normal-distribution"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-5-x1",
+      "section": "qr",
+      "category": "QR-5",
+      "topic": "Rates and work",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Machine A makes 40 caps per minute and machine B makes 60. Together, how long do they take to make 1,500 caps?",
+      "options": [
+        "12.5 minutes",
+        "15 minutes",
+        "25 minutes",
+        "30 minutes",
+        "37.5 minutes"
+      ],
+      "answer": 1,
+      "explanation": "Rates add: 40 + 60 = 100 caps per minute. The time is 1500 ÷ 100 = 15 minutes.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This would need 120 caps per minute."
+        },
+        {
+          "i": 2,
+          "why": "This is machine B alone: 1500 ÷ 60 = 25."
+        },
+        {
+          "i": 3,
+          "why": "This uses the average rate of the two: 1500 ÷ 50 = 30."
+        },
+        {
+          "i": 4,
+          "why": "This is machine A alone: 1500 ÷ 40 = 37.5.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax College Algebra 2e · Models and Applications",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/2-3-models-and-applications"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-5-x2",
+      "section": "qr",
+      "category": "QR-5",
+      "topic": "Rates and work",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Eight painters finish a building in 6 days. How many days would 12 painters need at the same rate?",
+      "options": [
+        "4",
+        "9",
+        "3",
+        "8",
+        "2"
+      ],
+      "answer": 0,
+      "explanation": "The work is 8 × 6 = 48 painter-days. With 12 painters it takes 48 ÷ 12 = 4 days.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "This scales in the wrong direction: 6 × 12 ÷ 8 = 9.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "This would need 16 painters."
+        },
+        {
+          "i": 3,
+          "why": "This is the number of painters in the first group."
+        },
+        {
+          "i": 4,
+          "why": "This subtracts the 4 extra painters from 6."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax College Algebra 2e · Models and Applications",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/2-3-models-and-applications"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-5-x3",
+      "section": "qr",
+      "category": "QR-5",
+      "topic": "Rates and work",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "Ana finishes a job in 10 hours. With Ben’s help, it takes 6 hours. How long would Ben need alone?",
+      "options": [
+        "3.75 hours",
+        "4 hours",
+        "8 hours",
+        "15 hours",
+        "16 hours"
+      ],
+      "answer": 3,
+      "explanation": "Ben’s rate is 1/6 − 1/10 = 1/15 of the job per hour, so Ben needs 15 hours alone.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This adds the rates instead of subtracting: 60 ÷ 16 = 3.75."
+        },
+        {
+          "i": 1,
+          "why": "This subtracts the times."
+        },
+        {
+          "i": 2,
+          "why": "This averages 10 and 6."
+        },
+        {
+          "i": 4,
+          "why": "This adds the times.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax College Algebra 2e · Models and Applications",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/2-3-models-and-applications"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-5-x4",
+      "section": "qr",
+      "category": "QR-5",
+      "topic": "Mixtures and concentration",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "How many milliliters of a 50% solution must be mixed with 30 mL of a 20% solution to make a 30% solution?",
+      "options": [
+        "10",
+        "15",
+        "20",
+        "30",
+        "60"
+      ],
+      "answer": 1,
+      "explanation": "The 20% solution is 10 points away and the 50% is 20 points away, so the volumes are in the ratio 2 to 1. Half of 30 mL is 15 mL.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This gives 11 mL of substance in 40 mL, or 27.5%."
+        },
+        {
+          "i": 2,
+          "why": "This gives 16 mL in 50 mL, or 32%."
+        },
+        {
+          "i": 3,
+          "why": "Equal volumes would give 35%."
+        },
+        {
+          "i": 4,
+          "why": "This turns the ratio upside down.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax College Algebra 2e · Models and Applications",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/2-3-models-and-applications"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-5-x6",
+      "section": "qr",
+      "category": "QR-5",
+      "topic": "Mixtures and concentration",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "Nuts at $6 per pound are mixed with nuts at $9 per pound to make 30 pounds worth $7 per pound. How many pounds of the $6 nuts are used?",
+      "options": [
+        "10",
+        "12",
+        "15",
+        "20",
+        "24"
+      ],
+      "answer": 3,
+      "explanation": "The $6 nuts are $1 from the target and the $9 nuts are $2 away, so the ratio is 2 to 1. Two thirds of 30 is 20 pounds.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This is the amount of the $9 nuts."
+        },
+        {
+          "i": 1,
+          "why": "This gives a price above $7."
+        },
+        {
+          "i": 2,
+          "why": "Equal amounts would cost $7.50 per pound."
+        },
+        {
+          "i": 4,
+          "why": "This gives a price below $7.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax College Algebra 2e · Models and Applications",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/2-3-models-and-applications"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-5-x7",
+      "section": "qr",
+      "category": "QR-5",
+      "topic": "Percent, interest and discount",
+      "skill": "skill-2",
+      "difficulty": "easy",
+      "format": "standard",
+      "stem": "What is 15% of 240?",
+      "options": [
+        "360",
+        "24",
+        "48",
+        "16",
+        "36"
+      ],
+      "answer": 4,
+      "explanation": "10% is 24 and 5% is 12, so 15% is 24 + 12 = 36. Breaking up a percent is often faster than multiplying.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This is 150% of 240.",
+          "weakest": true
+        },
+        {
+          "i": 1,
+          "why": "This is 10% of 240."
+        },
+        {
+          "i": 2,
+          "why": "This is 20% of 240."
+        },
+        {
+          "i": 3,
+          "why": "This divides 240 by 15: 240 ÷ 15 = 16."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Prealgebra 2e · Solve Sales Tax, Commission, and Discount Applications",
+          "url": "https://openstax.org/books/prealgebra-2e/pages/6-3-solve-sales-tax-commission-and-discount-applications"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-5-x9",
+      "section": "qr",
+      "category": "QR-5",
+      "topic": "Percent, interest and discount",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "$1,000 earns 10% interest per year, compounded yearly. How much is in the account after 2 years?",
+      "options": [
+        "$1,020",
+        "$1,100",
+        "$1,200",
+        "$1,210",
+        "$1,331"
+      ],
+      "answer": 3,
+      "explanation": "Multiply by 1.10 twice: 1000 × 1.10 × 1.10 = 1210. The extra $10 over simple interest is interest on the first year’s interest.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This adds 2% in all."
+        },
+        {
+          "i": 1,
+          "why": "This is the amount after one year."
+        },
+        {
+          "i": 2,
+          "why": "This is simple interest, with no interest on interest."
+        },
+        {
+          "i": 4,
+          "why": "This is the amount after three years.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Prealgebra 2e · Solve Sales Tax, Commission, and Discount Applications",
+          "url": "https://openstax.org/books/prealgebra-2e/pages/6-3-solve-sales-tax-commission-and-discount-applications"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-5-x13",
+      "section": "qr",
+      "category": "QR-5",
+      "topic": "Distance and travel",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "A boat goes 24 miles downstream in 2 hours and takes 3 hours to return. What is the speed of the current?",
+      "options": [
+        "2 mph",
+        "4 mph",
+        "8 mph",
+        "10 mph",
+        "12 mph"
+      ],
+      "answer": 0,
+      "explanation": "The speeds are 12 mph with the current and 8 mph against it. The current is half of the difference: (12 − 8) ÷ 2 = 2.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "This is the difference between the two speeds, not half of it."
+        },
+        {
+          "i": 2,
+          "why": "This is the speed upstream."
+        },
+        {
+          "i": 3,
+          "why": "This is the speed of the boat in still water."
+        },
+        {
+          "i": 4,
+          "why": "This is the speed downstream.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax College Algebra 2e · Models and Applications",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/2-3-models-and-applications"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-5-x14",
+      "section": "qr",
+      "category": "QR-5",
+      "topic": "Proportional scaling",
+      "skill": "skill-2",
+      "difficulty": "easy",
+      "format": "standard",
+      "stem": "On a map, 2 inches stands for 25 miles. How many miles do 7 inches stand for?",
+      "options": [
+        "175",
+        "100",
+        "75",
+        "50",
+        "87.5"
+      ],
+      "answer": 4,
+      "explanation": "One inch stands for 25 ÷ 2 = 12.5 miles. Seven inches stand for 7 × 12.5 = 87.5 miles.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This multiplies 7 by 25 and forgets to divide by 2.",
+          "weakest": true
+        },
+        {
+          "i": 1,
+          "why": "This is the distance for 8 inches."
+        },
+        {
+          "i": 2,
+          "why": "This is the distance for 6 inches."
+        },
+        {
+          "i": 3,
+          "why": "This is the distance for 4 inches."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Prealgebra 2e · Solve Proportions and their Applications",
+          "url": "https://openstax.org/books/prealgebra-2e/pages/6-5-solve-proportions-and-their-applications"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-5-x16",
+      "section": "qr",
+      "category": "QR-5",
+      "topic": "Formula-level geometry in context (area, volume, Pythagorean)",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "A square has a diagonal of 10 cm. What is its area?",
+      "options": [
+        "50 cm²",
+        "25 cm²",
+        "70.7 cm²",
+        "40 cm²",
+        "100 cm²"
+      ],
+      "answer": 0,
+      "explanation": "The two sides and the diagonal form a right triangle, so twice the side squared is 100. The side squared, which is the area, is 50.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "This squares half of the diagonal."
+        },
+        {
+          "i": 2,
+          "why": "This multiplies the side by the diagonal."
+        },
+        {
+          "i": 3,
+          "why": "This multiplies the diagonal by 4."
+        },
+        {
+          "i": 4,
+          "why": "This squares the diagonal.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Prealgebra 2e · Solve Geometry Applications: Volume and Surface Area",
+          "url": "https://openstax.org/books/prealgebra-2e/pages/9-6-solve-geometry-applications-volume-and-surface-area"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "qr-5-x17",
+      "section": "qr",
+      "category": "QR-5",
+      "topic": "Formula-level geometry in context (area, volume, Pythagorean)",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "A box measures 20 cm by 15 cm by 10 cm. How many liters does it hold?",
+      "options": [
+        "0.3",
+        "3",
+        "30",
+        "45",
+        "3,000"
+      ],
+      "answer": 1,
+      "explanation": "The volume is 20 × 15 × 10 = 3000 cm³. Each liter is 1,000 cm³, so the box holds 3 liters.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This is off by a factor of ten."
+        },
+        {
+          "i": 2,
+          "why": "This is off by a factor of ten."
+        },
+        {
+          "i": 3,
+          "why": "This adds the three sides."
+        },
+        {
+          "i": 4,
+          "why": "This is the volume in cubic centimeters.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Prealgebra 2e · Solve Geometry Applications: Volume and Surface Area",
+          "url": "https://openstax.org/books/prealgebra-2e/pages/9-6-solve-geometry-applications-volume-and-surface-area"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    }
+  ]
 }

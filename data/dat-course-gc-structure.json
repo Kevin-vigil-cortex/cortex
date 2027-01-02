@@ -12,15 +12,773 @@
   },
   "authoredOn": "2026-09-16",
   "author": "coding agent (Claude), original text",
-  "status": "Empty fragment: chapter metadata only; units arrive with content session C4.",
+  "status": "Complete: 5 lessons.",
   "reviewStatus": "Local authored-content check only; independent subject review pending.",
-  "sourceCheckedOn": "2026-09-16",
+  "sourceCheckedOn": "2027-01-02",
   "contentNote": "Original Cortex lesson text and questions. The ADA DAT outline is the alignment target only; no ADA, prep-company or forum material is reproduced.",
   "sources": [
     {
       "title": "OpenStax Chemistry 2e",
       "url": "https://openstax.org/books/chemistry-2e"
+    },
+    {
+      "title": "OpenStax Chemistry 2e · Electronic Structure of Atoms (Electron Configurations)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations"
+    },
+    {
+      "title": "OpenStax Chemistry 2e · Molecular Structure and Polarity",
+      "url": "https://openstax.org/books/chemistry-2e/pages/7-6-molecular-structure-and-polarity"
+    },
+    {
+      "title": "OpenStax Chemistry 2e · Periodic Variations in Element Properties",
+      "url": "https://openstax.org/books/chemistry-2e/pages/6-5-periodic-variations-in-element-properties"
+    },
+    {
+      "title": "OpenStax Chemistry 2e · Radioactive Decay",
+      "url": "https://openstax.org/books/chemistry-2e/pages/21-3-radioactive-decay"
+    },
+    {
+      "title": "OpenStax Chemistry 2e · Measurement Uncertainty, Accuracy, and Precision",
+      "url": "https://openstax.org/books/chemistry-2e/pages/1-5-measurement-uncertainty-accuracy-and-precision"
     }
   ],
-  "units": []
+  "units": [
+    {
+      "id": "electrons-and-orbitals",
+      "section": "gchem",
+      "chapter": "gc-structure",
+      "categories": [
+        "GC-10"
+      ],
+      "title": "Inside the atom: particles, orbitals and electrons",
+      "subtitle": "Use the periodic table as a map for filling orbitals.",
+      "minutes": 15,
+      "prerequisites": [],
+      "blocks": [
+        {
+          "title": "Particles and isotopes",
+          "text": "Protons (+1) and neutrons (0) sit in the nucleus and make up nearly all the mass. Electrons (−1) fill the space around it. The atomic number is the number of protons and names the element. The mass number is protons plus neutrons. Isotopes have the same protons but different neutrons. Atomic mass on the periodic table is a weighted average of the isotopes. Key experiments: Thomson found the electron, Millikan measured its charge, and Rutherford’s gold foil showed a small, dense, positive nucleus."
+        },
+        {
+          "title": "Energy levels and quantum numbers",
+          "text": "Electrons have fixed energy levels. An electron that drops to a lower level gives off a photon, and one that absorbs a photon jumps up. Photon energy is E = hf, so a higher frequency and shorter wavelength mean more energy. Four quantum numbers describe an electron: n is the shell, l is the shape (0 is s, 1 is p, 2 is d, 3 is f), m is the orientation, and spin is +1/2 or −1/2. An s subshell holds 2 electrons, p holds 6, d holds 10 and f holds 14."
+        },
+        {
+          "title": "Writing configurations",
+          "text": "Fill the lowest energy first: 1s, 2s, 2p, 3s, 3p, 4s, 3d, 4p. The Pauli rule allows two electrons per orbital, with opposite spins. Hund’s rule puts one electron in each orbital of a subshell before pairing. Iron is [Ar]4s²3d⁶. Transition metals lose their s electrons first, so Fe2+ is [Ar]3d⁶. Chromium and copper are exceptions: [Ar]4s¹3d⁵ and [Ar]4s¹3d¹⁰. Unpaired electrons make an atom paramagnetic, which means a magnet attracts it."
+        }
+      ],
+      "example": {
+        "prompt": "How many unpaired electrons does a nitrogen atom have?",
+        "reasoning": "Nitrogen has 7 electrons: 1s²2s²2p³. Hund’s rule puts the three 2p electrons in three separate orbitals. That leaves 3 unpaired electrons, so nitrogen atoms are paramagnetic."
+      },
+      "prediction": "Predict the electron configuration of Zn2+ before you look at the periodic table.",
+      "lab": null,
+      "questions": [
+        {
+          "id": "electrons-and-orbitals-0",
+          "kind": "diagnostic",
+          "stem": "How many neutrons are in an atom of carbon-14?",
+          "options": [
+            "6",
+            "7",
+            "8",
+            "14"
+          ],
+          "answer": 2,
+          "explanation": "Mass number minus atomic number is 14 − 6 = 8. Carbon always has 6 protons."
+        },
+        {
+          "id": "electrons-and-orbitals-1",
+          "kind": "check",
+          "stem": "What is the electron configuration of Fe2+?",
+          "options": [
+            "[Ar]4s²3d⁴",
+            "[Ar]3d⁶",
+            "[Ar]4s²3d⁶",
+            "[Ar]4s¹3d⁵"
+          ],
+          "answer": 1,
+          "explanation": "Iron is [Ar]4s²3d⁶, and the 4s electrons leave first. Taking them from 3d gives the first answer, which is the usual trap."
+        },
+        {
+          "id": "electrons-and-orbitals-2",
+          "kind": "check",
+          "stem": "Which set of quantum numbers (n, l) is not allowed?",
+          "options": [
+            "(3, 2)",
+            "(2, 1)",
+            "(4, 0)",
+            "(2, 2)"
+          ],
+          "answer": 3,
+          "explanation": "The value of l runs from 0 to n − 1, so for n = 2 it can be only 0 or 1. There is no 2d subshell."
+        },
+        {
+          "id": "electrons-and-orbitals-later-1",
+          "kind": "delayed",
+          "stem": "What did Rutherford’s gold foil experiment show?",
+          "options": [
+            "Electrons have a negative charge",
+            "Atoms have a small, dense nucleus",
+            "Energy levels are fixed",
+            "Isotopes of gold exist"
+          ],
+          "answer": 1,
+          "explanation": "Most alpha particles passed through, but a few bounced back, so the positive charge and mass must sit in a tiny center."
+        },
+        {
+          "id": "electrons-and-orbitals-later-2",
+          "kind": "delayed",
+          "stem": "Which electron transition in hydrogen gives off the most energy?",
+          "options": [
+            "n = 3 to n = 2",
+            "n = 4 to n = 3",
+            "n = 2 to n = 1",
+            "n = 1 to n = 2"
+          ],
+          "answer": 2,
+          "explanation": "Levels get closer together as n rises, so the drop to n = 1 is the largest of these. Going from 1 to 2 absorbs energy."
+        },
+        {
+          "id": "electrons-and-orbitals-later-3",
+          "kind": "delayed",
+          "stem": "What is the largest number of electrons the n = 3 shell can hold?",
+          "options": [
+            "8",
+            "10",
+            "32",
+            "18"
+          ],
+          "answer": 3,
+          "explanation": "The shell has 3s, 3p and 3d: 2 + 6 + 10 = 18, which matches 2n². Eight counts only s and p."
+        }
+      ],
+      "cards": [
+        "gcs-electrons-and-orbitals-1",
+        "gcs-electrons-and-orbitals-2",
+        "gcs-electrons-and-orbitals-3",
+        "gcs-electrons-and-orbitals-4",
+        "gcs-electrons-and-orbitals-5",
+        "gcs-electrons-and-orbitals-6",
+        "gcs-electrons-and-orbitals-7",
+        "gcs-electrons-and-orbitals-8"
+      ],
+      "questionIds": [],
+      "passages": [],
+      "repairs": [],
+      "source": {
+        "title": "OpenStax Chemistry 2e · Electronic Structure of Atoms (Electron Configurations)",
+        "url": "https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations"
+      },
+      "placementEligible": true,
+      "skills": [
+        "skill-1",
+        "skill-2",
+        "skill-3"
+      ],
+      "topics": [
+        "Electron configuration",
+        "Orbital types",
+        "Atomic theory",
+        "Quantum theory",
+        "Sub-atomic particles"
+      ],
+      "provenance": {
+        "origin": "new",
+        "mcatUnit": null,
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "bonds-and-shapes",
+      "section": "gchem",
+      "chapter": "gc-structure",
+      "categories": [
+        "GC-10"
+      ],
+      "title": "Bonds, Lewis structures and shapes",
+      "subtitle": "Draw the dots, count the regions, name the shape.",
+      "minutes": 15,
+      "prerequisites": [],
+      "blocks": [
+        {
+          "title": "Types of bond",
+          "text": "A metal and a nonmetal usually form an ionic bond by transferring electrons. Two nonmetals share electrons in a covalent bond. Unequal sharing makes the bond polar, and the more electronegative atom gets the partial negative charge. A single bond is one sigma bond. A double bond adds one pi bond and a triple bond adds two. More bonds between the same two atoms make the bond shorter and stronger. Lattice energy, the pull holding an ionic solid together, grows with higher charges and smaller ions."
+        },
+        {
+          "title": "Drawing Lewis structures",
+          "text": "Add up valence electrons and adjust for charge. Put the least electronegative atom in the center (never hydrogen), connect with single bonds, and complete the outer octets. If the center lacks an octet, make double or triple bonds. Formal charge is valence electrons minus nonbonding electrons minus half the bonding electrons. The best structure has formal charges near zero, with any negative charge on the more electronegative atom. Boron often has only 6 electrons, and atoms in period 3 and below can have more than 8."
+        },
+        {
+          "title": "From regions to shapes",
+          "text": "Count electron regions on the central atom. A lone pair is one region, and a single, double or triple bond is also one. Two regions are linear (180°, sp), three are trigonal planar (120°, sp²), and four are tetrahedral (109.5°, sp³). Five are trigonal bipyramidal and six are octahedral. Lone pairs change the name and squeeze the angles: NH3 is trigonal pyramidal at about 107°, and H2O is bent at about 104.5°. A molecule is polar when its bond dipoles do not cancel."
+        }
+      ],
+      "example": {
+        "prompt": "Is SO2 linear or bent, and is it polar?",
+        "reasoning": "Count valence electrons: 6 + 6 + 6 = 18. Sulfur has two bonded oxygens and one lone pair, so there are three regions. The shape is bent, with an angle near 120°. The bond dipoles do not cancel, so SO2 is polar. CO2 has no lone pair on carbon, so it is linear and nonpolar."
+      },
+      "prediction": "Predict the shape of PCl3 and whether it is polar.",
+      "lab": null,
+      "questions": [
+        {
+          "id": "bonds-and-shapes-0",
+          "kind": "diagnostic",
+          "stem": "How many sigma and pi bonds are in N2?",
+          "options": [
+            "3 sigma and 0 pi",
+            "2 sigma and 1 pi",
+            "1 sigma and 2 pi",
+            "0 sigma and 3 pi"
+          ],
+          "answer": 2,
+          "explanation": "Any bond between two atoms has exactly one sigma bond. A triple bond adds two pi bonds."
+        },
+        {
+          "id": "bonds-and-shapes-1",
+          "kind": "check",
+          "stem": "What is the molecular shape of NH3?",
+          "options": [
+            "Trigonal planar",
+            "Trigonal pyramidal",
+            "Tetrahedral",
+            "Bent"
+          ],
+          "answer": 1,
+          "explanation": "Nitrogen has three bonds and one lone pair, four regions in all. The regions point to the corners of a tetrahedron, but the shape names only the atoms."
+        },
+        {
+          "id": "bonds-and-shapes-2",
+          "kind": "check",
+          "stem": "Which molecule is nonpolar?",
+          "options": [
+            "H2O",
+            "NH3",
+            "CHCl3",
+            "CO2"
+          ],
+          "answer": 3,
+          "explanation": "The two C=O dipoles are equal and point in opposite directions, so they cancel. In the other three the dipoles leave a net pull in one direction."
+        },
+        {
+          "id": "bonds-and-shapes-later-1",
+          "kind": "delayed",
+          "stem": "What is the hybridization of carbon in CO2?",
+          "options": [
+            "sp",
+            "sp²",
+            "sp³",
+            "sp³d"
+          ],
+          "answer": 0,
+          "explanation": "Carbon has two electron regions, one for each double bond, so it is sp hybridized and linear."
+        },
+        {
+          "id": "bonds-and-shapes-later-2",
+          "kind": "delayed",
+          "stem": "Which carbon-carbon bond is shortest?",
+          "options": [
+            "The C–C in ethane",
+            "The C=C in ethene",
+            "The C–C in benzene",
+            "The C≡C in ethyne"
+          ],
+          "answer": 3,
+          "explanation": "More shared pairs pull the atoms closer. Benzene’s bonds lie between single and double."
+        },
+        {
+          "id": "bonds-and-shapes-later-3",
+          "kind": "delayed",
+          "stem": "Which compound has the largest lattice energy?",
+          "options": [
+            "NaCl",
+            "KBr",
+            "MgO",
+            "NaF"
+          ],
+          "answer": 2,
+          "explanation": "Lattice energy depends most on charge. MgO has +2 and −2 ions, while the others have +1 and −1."
+        }
+      ],
+      "cards": [
+        "gcs-bonds-and-shapes-1",
+        "gcs-bonds-and-shapes-2",
+        "gcs-bonds-and-shapes-3",
+        "gcs-bonds-and-shapes-4",
+        "gcs-bonds-and-shapes-5",
+        "gcs-bonds-and-shapes-6",
+        "gcs-bonds-and-shapes-7",
+        "gcs-bonds-and-shapes-8"
+      ],
+      "questionIds": [],
+      "passages": [],
+      "repairs": [],
+      "source": {
+        "title": "OpenStax Chemistry 2e · Molecular Structure and Polarity",
+        "url": "https://openstax.org/books/chemistry-2e/pages/7-6-molecular-structure-and-polarity"
+      },
+      "placementEligible": false,
+      "skills": [
+        "skill-1",
+        "skill-2",
+        "skill-3"
+      ],
+      "topics": [
+        "Lewis-Dot diagrams",
+        "Molecular geometry",
+        "Bond types"
+      ],
+      "provenance": {
+        "origin": "new",
+        "mcatUnit": null,
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "periodic-trends",
+      "section": "gchem",
+      "chapter": "gc-structure",
+      "categories": [
+        "GC-11"
+      ],
+      "title": "Periodic trends and families",
+      "subtitle": "Two ideas explain every trend: nuclear pull and number of shells.",
+      "minutes": 13,
+      "prerequisites": [],
+      "blocks": [
+        {
+          "title": "Why trends happen",
+          "text": "Across a period, protons are added while electrons go into the same shell. The pull on the outer electrons, called effective nuclear charge, gets stronger. Down a group, each element adds a shell, so outer electrons sit farther away and are shielded by inner ones. Atomic radius therefore shrinks from left to right and grows going down. Positive ions are smaller than their atoms, and negative ions are larger. For ions with the same number of electrons, more protons means smaller: O2− is largest, then F−, Na+ and Mg2+."
+        },
+        {
+          "title": "Ionization energy, electron affinity and electronegativity",
+          "text": "Ionization energy is the cost of removing an electron from a gas atom. It rises across a period and falls down a group. Two small dips matter: boron is below beryllium (a 2p electron is easier to remove than a 2s), and oxygen is below nitrogen (oxygen has a paired 2p electron). A huge jump shows when a core electron is being removed. If the third ionization energy is far larger than the second, the element has two valence electrons. Electronegativity, the pull on shared electrons, rises toward fluorine."
+        },
+        {
+          "title": "Families and what they do",
+          "text": "Group 1 alkali metals are soft, react strongly with water to make hydrogen and a hydroxide, and form +1 ions. Group 2 forms +2 ions. Group 17 halogens are reactive nonmetals that form −1 ions, and fluorine is the strongest oxidizing agent. Group 18 noble gases barely react. Transition metals often have several charges, colored compounds and use as catalysts. Metal oxides tend to be basic in water and nonmetal oxides tend to be acidic. Metalloids such as silicon sit along the staircase line."
+        }
+      ],
+      "example": {
+        "prompt": "An element has ionization energies of 738, 1,451 and 7,733 kJ/mol. Which group is it in?",
+        "reasoning": "Look for the big jump. The second is about twice the first, which is normal. The third is more than five times the second, so the third electron comes from a core shell. The element has two valence electrons and sits in group 2. It is magnesium."
+      },
+      "prediction": "Predict which is larger: a chlorine atom or a chloride ion.",
+      "lab": null,
+      "questions": [
+        {
+          "id": "periodic-trends-0",
+          "kind": "diagnostic",
+          "stem": "Which atom has the largest radius?",
+          "options": [
+            "Li",
+            "K",
+            "F",
+            "Br"
+          ],
+          "answer": 1,
+          "explanation": "Radius grows down a group and to the left. Potassium and bromine are in the same period, and potassium is at the far left."
+        },
+        {
+          "id": "periodic-trends-1",
+          "kind": "check",
+          "stem": "Which element has the highest first ionization energy?",
+          "options": [
+            "O",
+            "N",
+            "C",
+            "B"
+          ],
+          "answer": 1,
+          "explanation": "The general rise across the period would pick oxygen, but oxygen has a paired 2p electron that is easier to remove. Nitrogen’s half-filled 2p set holds its electrons more tightly."
+        },
+        {
+          "id": "periodic-trends-2",
+          "kind": "check",
+          "stem": "Which ion is smallest?",
+          "options": [
+            "O2−",
+            "F−",
+            "Na+",
+            "Mg2+"
+          ],
+          "answer": 3,
+          "explanation": "All four have 10 electrons. Magnesium has the most protons, 12, so it pulls the same electrons in most tightly."
+        },
+        {
+          "id": "periodic-trends-later-1",
+          "kind": "delayed",
+          "stem": "What forms when potassium metal is added to water?",
+          "options": [
+            "K2O and O2",
+            "KH and O2",
+            "KOH and H2",
+            "K2O and H2O2"
+          ],
+          "answer": 2,
+          "explanation": "Alkali metals reduce water, leaving the metal hydroxide in solution and giving off hydrogen gas."
+        },
+        {
+          "id": "periodic-trends-later-2",
+          "kind": "delayed",
+          "stem": "Which property is typical of transition metals?",
+          "options": [
+            "Only one possible charge",
+            "Very low melting points",
+            "No reaction with acids",
+            "Colored compounds with several possible charges"
+          ],
+          "answer": 3,
+          "explanation": "Electrons in d orbitals allow several charges and absorb visible light, which gives the color."
+        },
+        {
+          "id": "periodic-trends-later-3",
+          "kind": "delayed",
+          "stem": "An oxide dissolves in water to make an acidic solution. Which one is it most likely to be?",
+          "options": [
+            "Na2O",
+            "CaO",
+            "SO3",
+            "MgO"
+          ],
+          "answer": 2,
+          "explanation": "Nonmetal oxides react with water to make acids: SO3 gives sulfuric acid. The other three are metal oxides and are basic."
+        }
+      ],
+      "cards": [
+        "gcs-periodic-trends-1",
+        "gcs-periodic-trends-2",
+        "gcs-periodic-trends-3",
+        "gcs-periodic-trends-4",
+        "gcs-periodic-trends-5",
+        "gcs-periodic-trends-6",
+        "gcs-periodic-trends-7",
+        "gcs-periodic-trends-8"
+      ],
+      "questionIds": [],
+      "passages": [],
+      "repairs": [],
+      "source": {
+        "title": "OpenStax Chemistry 2e · Periodic Variations in Element Properties",
+        "url": "https://openstax.org/books/chemistry-2e/pages/6-5-periodic-variations-in-element-properties"
+      },
+      "placementEligible": false,
+      "skills": [
+        "skill-1",
+        "skill-2",
+        "skill-3"
+      ],
+      "topics": [
+        "Representative elements",
+        "Transition elements",
+        "Periodic trends",
+        "Descriptive chemistry"
+      ],
+      "provenance": {
+        "origin": "new",
+        "mcatUnit": null,
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "nuclear-reactions",
+      "section": "gchem",
+      "chapter": "gc-structure",
+      "categories": [
+        "GC-12"
+      ],
+      "title": "Nuclear reactions and half-life",
+      "subtitle": "Balance the top numbers and the bottom numbers. That is most of it.",
+      "minutes": 12,
+      "prerequisites": [],
+      "blocks": [
+        {
+          "title": "Particles and what they change",
+          "text": "An alpha particle is a helium nucleus, 4 over 2, so losing one lowers the mass number by 4 and the atomic number by 2. In beta decay a neutron becomes a proton and throws out an electron, so the atomic number goes up by 1. In positron emission a proton becomes a neutron, so it goes down by 1. Electron capture also lowers it by 1. Gamma rays are energy only and change neither number. Alpha particles are stopped by paper, beta by thin metal, and gamma needs thick lead."
+        },
+        {
+          "title": "Balancing nuclear equations",
+          "text": "The mass numbers on each side must add up to the same total, and so must the atomic numbers. For uranium-238 losing an alpha particle: 238 − 4 = 234 and 92 − 2 = 90, and element 90 is thorium. For carbon-14 losing a beta particle, the mass stays 14 and the atomic number becomes 7, so nitrogen-14 forms. To find an unknown particle, subtract. The leftover pair of numbers names it: 1 over 0 is a neutron, 1 over 1 is a proton, and 0 over −1 is a beta particle."
+        },
+        {
+          "title": "Stability, half-life and energy",
+          "text": "Light nuclei are stable with about equal protons and neutrons, and heavy ones need more neutrons. A nucleus with too many neutrons tends toward beta decay. One with too few tends toward positron emission or electron capture. Very heavy nuclei often lose alpha particles. Decay is first order, so each half-life leaves half of what was there. A nucleus weighs less than its separate particles. The missing mass is the binding energy, by E = mc². Iron is near the peak of binding energy per particle, so heavy nuclei release energy by splitting (fission) and light ones by joining (fusion)."
+        }
+      ],
+      "example": {
+        "prompt": "Iodine-131 has a half-life of 8 days. How much of an 80 mg sample remains after 24 days?",
+        "reasoning": "Divide the time by the half-life: 24 ÷ 8 = 3 half-lives. Halve three times: 80, 40, 20, 10. So 10 mg remains. Counting halvings is faster and safer than using the decay equation."
+      },
+      "prediction": "Predict the product when radium-226 (atomic number 88) gives off an alpha particle.",
+      "lab": null,
+      "questions": [
+        {
+          "id": "nuclear-reactions-0",
+          "kind": "diagnostic",
+          "stem": "What happens to the atomic number in beta decay?",
+          "options": [
+            "It goes up by 1",
+            "It goes down by 1",
+            "It goes down by 2",
+            "It stays the same"
+          ],
+          "answer": 0,
+          "explanation": "A neutron turns into a proton, which adds one to the atomic number. The mass number does not change."
+        },
+        {
+          "id": "nuclear-reactions-1",
+          "kind": "check",
+          "stem": "Polonium-210 (atomic number 84) gives off an alpha particle. What forms?",
+          "options": [
+            "Polonium-206",
+            "Bismuth-206",
+            "Lead-206",
+            "Lead-210"
+          ],
+          "answer": 2,
+          "explanation": "210 − 4 = 206 and 84 − 2 = 82, which is lead. Lead-210 would leave the mass number unchanged."
+        },
+        {
+          "id": "nuclear-reactions-2",
+          "kind": "check",
+          "stem": "After four half-lives, what percent of a radioactive sample remains?",
+          "options": [
+            "25%",
+            "12.5%",
+            "0%",
+            "6.25%"
+          ],
+          "answer": 3,
+          "explanation": "Halve 100 four times: 50, 25, 12.5, 6.25. The amount gets very small but does not reach zero."
+        },
+        {
+          "id": "nuclear-reactions-later-1",
+          "kind": "delayed",
+          "stem": "Which radiation passes through matter most easily?",
+          "options": [
+            "Alpha",
+            "Beta",
+            "Gamma",
+            "Positron"
+          ],
+          "answer": 2,
+          "explanation": "Gamma rays have no mass or charge, so they interact least with matter and need thick lead to stop them."
+        },
+        {
+          "id": "nuclear-reactions-later-2",
+          "kind": "delayed",
+          "stem": "Why do light nuclei release energy when they fuse?",
+          "options": [
+            "Electrons are released",
+            "The product has more binding energy per particle",
+            "Protons turn into neutrons",
+            "The product has more mass"
+          ],
+          "answer": 1,
+          "explanation": "Binding energy per particle rises from light elements up to iron, so joining light nuclei moves up the curve. The product has slightly less mass, and that mass becomes energy."
+        },
+        {
+          "id": "nuclear-reactions-later-3",
+          "kind": "delayed",
+          "stem": "A nucleus has too many neutrons to be stable. Which decay is most likely?",
+          "options": [
+            "Positron emission",
+            "Electron capture",
+            "Gamma emission",
+            "Beta decay"
+          ],
+          "answer": 3,
+          "explanation": "Beta decay turns a neutron into a proton, which fixes the ratio. Positron emission and electron capture go the other way."
+        }
+      ],
+      "cards": [
+        "gcs-nuclear-reactions-1",
+        "gcs-nuclear-reactions-2",
+        "gcs-nuclear-reactions-3",
+        "gcs-nuclear-reactions-4",
+        "gcs-nuclear-reactions-5",
+        "gcs-nuclear-reactions-6",
+        "gcs-nuclear-reactions-7",
+        "gcs-nuclear-reactions-8"
+      ],
+      "questionIds": [],
+      "passages": [],
+      "repairs": [],
+      "source": {
+        "title": "OpenStax Chemistry 2e · Radioactive Decay",
+        "url": "https://openstax.org/books/chemistry-2e/pages/21-3-radioactive-decay"
+      },
+      "placementEligible": false,
+      "skills": [
+        "skill-1",
+        "skill-2",
+        "skill-3"
+      ],
+      "topics": [
+        "Balancing equations",
+        "Binding energy",
+        "Decay processes",
+        "Particles",
+        "Terminology"
+      ],
+      "provenance": {
+        "origin": "new",
+        "mcatUnit": null,
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "lab-skills",
+      "section": "gchem",
+      "chapter": "gc-structure",
+      "categories": [
+        "GC-13"
+      ],
+      "title": "In the lab: tools, error and safety",
+      "subtitle": "Pick the right glassware, then say what the numbers can claim.",
+      "minutes": 13,
+      "prerequisites": [],
+      "blocks": [
+        {
+          "title": "Equipment and technique",
+          "text": "For volume, accuracy depends on the tool. A beaker or Erlenmeyer flask gives a rough volume, a graduated cylinder is better, and a buret, volumetric pipet or volumetric flask is best. A volumetric flask makes a solution of exact concentration. A buret delivers a measured volume in a titration. Read the bottom of the curve at eye level. Filtration separates a solid from a liquid, distillation separates liquids by boiling point, and evaporation recovers a dissolved solid. Let a hot object cool before weighing, because warm air currents change the reading."
+        },
+        {
+          "title": "Accuracy, precision and error",
+          "text": "Accuracy is how close a result is to the true value. Precision is how close repeated results are to one another. Random error scatters results both ways and shrinks when you average more trials. Systematic error pushes every result the same way, as with a balance that reads 0.5 g high, and averaging does not fix it. Percent error is the difference from the accepted value, divided by the accepted value, times 100. In multiplication, keep the fewest significant figures. In addition, keep the fewest decimal places."
+        },
+        {
+          "title": "Safety and graphs",
+          "text": "Always add acid to water, slowly, because the mixing gives off heat. Work in a fume hood with harmful vapors. Rinse a chemical splash in the eye for at least 15 minutes. Never return extra reagent to its bottle. On a graph, the variable you control goes on the x-axis and the one you measure goes on the y-axis. The slope is rise over run and carries units, so the slope of mass against volume is density. An outlier should be checked, not simply removed."
+        }
+      ],
+      "example": {
+        "prompt": "A student titrates with a buret that was rinsed with water but not with the NaOH solution. How does this affect the acid concentration found?",
+        "reasoning": "Leftover water dilutes the NaOH in the buret. More volume is then needed to reach the endpoint. The student multiplies that larger volume by the original NaOH concentration, which overstates the moles of base. The acid concentration comes out too high. The error pushes every trial the same way, so it is systematic."
+      },
+      "prediction": "Predict whether repeating a measurement ten times helps when the balance was never set to zero.",
+      "lab": null,
+      "questions": [
+        {
+          "id": "lab-skills-0",
+          "kind": "diagnostic",
+          "stem": "Which piece of glassware is best for making 250.0 mL of a 0.1000 M solution?",
+          "options": [
+            "Beaker",
+            "Graduated cylinder",
+            "Erlenmeyer flask",
+            "Volumetric flask"
+          ],
+          "answer": 3,
+          "explanation": "A volumetric flask is marked for one exact volume. A beaker can be off by about 5% or more."
+        },
+        {
+          "id": "lab-skills-1",
+          "kind": "check",
+          "stem": "Four weighings of a 10.00 g standard read 10.51, 10.50, 10.52 and 10.51 g. How would you describe them?",
+          "options": [
+            "Accurate and precise",
+            "Accurate but not precise",
+            "Precise but not accurate",
+            "Neither accurate nor precise"
+          ],
+          "answer": 2,
+          "explanation": "The readings agree with one another but all sit about 0.5 g too high. That points to a systematic error."
+        },
+        {
+          "id": "lab-skills-2",
+          "kind": "check",
+          "stem": "How should concentrated sulfuric acid be diluted?",
+          "options": [
+            "Add the acid slowly to water",
+            "Add the water slowly to acid",
+            "Pour both together at once",
+            "Heat the acid, then add water"
+          ],
+          "answer": 0,
+          "explanation": "Mixing gives off a lot of heat. A large amount of water absorbs it, while a little water on top of acid can boil and spatter."
+        },
+        {
+          "id": "lab-skills-later-1",
+          "kind": "delayed",
+          "stem": "The accepted density is 2.70 g/mL and a student finds 2.43 g/mL. What is the percent error?",
+          "options": [
+            "0.27%",
+            "2.7%",
+            "10%",
+            "11%"
+          ],
+          "answer": 2,
+          "explanation": "The difference is 0.27, and 0.27 ÷ 2.70 = 0.10, or 10%. Dividing by the student’s own value gives about 11%."
+        },
+        {
+          "id": "lab-skills-later-2",
+          "kind": "delayed",
+          "stem": "A graph has volume on the x-axis and mass on the y-axis. What does the slope give?",
+          "options": [
+            "Volume",
+            "Density",
+            "Molar mass",
+            "Specific heat"
+          ],
+          "answer": 1,
+          "explanation": "The slope is change in mass over change in volume, which is density in units such as g/mL."
+        },
+        {
+          "id": "lab-skills-later-3",
+          "kind": "delayed",
+          "stem": "How many significant figures belong in the answer to 4.56 × 1.4?",
+          "options": [
+            "1",
+            "3",
+            "4",
+            "2"
+          ],
+          "answer": 3,
+          "explanation": "In multiplication the answer keeps the fewest significant figures. The 1.4 has two, so the product is reported as 6.4."
+        }
+      ],
+      "cards": [
+        "gcs-lab-skills-1",
+        "gcs-lab-skills-2",
+        "gcs-lab-skills-3",
+        "gcs-lab-skills-4",
+        "gcs-lab-skills-5",
+        "gcs-lab-skills-6",
+        "gcs-lab-skills-7",
+        "gcs-lab-skills-8"
+      ],
+      "questionIds": [],
+      "passages": [],
+      "repairs": [],
+      "source": {
+        "title": "OpenStax Chemistry 2e · Measurement Uncertainty, Accuracy, and Precision",
+        "url": "https://openstax.org/books/chemistry-2e/pages/1-5-measurement-uncertainty-accuracy-and-precision"
+      },
+      "placementEligible": false,
+      "skills": [
+        "skill-1",
+        "skill-2",
+        "skill-3"
+      ],
+      "topics": [
+        "Basic techniques",
+        "Equipment",
+        "Error analysis",
+        "Safety",
+        "Data analysis"
+      ],
+      "provenance": {
+        "origin": "new",
+        "mcatUnit": null,
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    }
+  ]
 }

@@ -1,114 +1,114 @@
 {
- "facts": {
-  "courses": [
-   {
-    "id": "mcat",
-    "name": "MCAT preparation",
-    "kind": "Exam preparation"
-   },
-   {
-    "id": "dat",
-    "name": "DAT preparation",
-    "kind": "Exam preparation"
-   },
-   {
-    "id": "socrates",
-    "name": "Learn to Learn",
-    "kind": "Learning methods"
-   },
-   {
-    "id": "practice",
-    "name": "Clinical Scenarios",
-    "kind": "Clinical reasoning"
-   },
-   {
-    "id": "anatomy",
-    "name": "Anatomy & Physiology",
-    "kind": "Foundational science"
-   },
-   {
-    "id": "reference",
-    "name": "Medicine",
-    "kind": "Medical school"
-   },
-   {
-    "id": "neuro",
-    "name": "Neuroengineering",
-    "kind": "Engineering"
-   },
-   {
-    "id": "lab",
-    "name": "Alzheimer's Histology Lab",
-    "kind": "Laboratory methods"
-   }
-  ],
-  "mcat": {
-   "description": "Learn the foundations, reason through passages, and build a study week you can return to.",
-   "lessons": 45,
-   "questions": 263,
-   "flashcards": 504,
-   "carsPassages": 32,
-   "sciencePassages": 37
+  "facts": {
+    "courses": [
+      {
+        "id": "mcat",
+        "name": "MCAT preparation",
+        "kind": "Exam preparation"
+      },
+      {
+        "id": "dat",
+        "name": "DAT preparation",
+        "kind": "Exam preparation"
+      },
+      {
+        "id": "socrates",
+        "name": "Learn to Learn",
+        "kind": "Learning methods"
+      },
+      {
+        "id": "practice",
+        "name": "Clinical Scenarios",
+        "kind": "Clinical reasoning"
+      },
+      {
+        "id": "anatomy",
+        "name": "Anatomy & Physiology",
+        "kind": "Foundational science"
+      },
+      {
+        "id": "reference",
+        "name": "Medicine",
+        "kind": "Medical school"
+      },
+      {
+        "id": "neuro",
+        "name": "Neuroengineering",
+        "kind": "Engineering"
+      },
+      {
+        "id": "lab",
+        "name": "Alzheimer's Histology Lab",
+        "kind": "Laboratory methods"
+      }
+    ],
+    "mcat": {
+      "description": "Learn the foundations, reason through passages, and build a study week you can return to.",
+      "lessons": 45,
+      "questions": 263,
+      "flashcards": 504,
+      "carsPassages": 32,
+      "sciencePassages": 37
+    },
+    "dat": {
+      "description": "Drill the sciences on the clock, train perceptual ability against generated figures, and work timed reading and quantitative sets.",
+      "items": 550,
+      "sections": 6,
+      "readingQuestions": 50,
+      "patGenerators": 6
+    },
+    "clinical": {
+      "specialties": 26,
+      "bankFloor": 2600
+    },
+    "neuro": {
+      "units": 35,
+      "exercises": 65,
+      "labs": 45,
+      "projects": 6,
+      "course": "VII"
+    }
   },
-  "dat": {
-   "description": "Drill the sciences on the clock, train perceptual ability against generated figures, and work timed reading and quantitative sets.",
-   "items": 216,
-   "sections": 6,
-   "readingQuestions": 50,
-   "patGenerators": 6
-  },
-  "clinical": {
-   "specialties": 26,
-   "bankFloor": 2600
-  },
-  "neuro": {
-   "units": 35,
-   "exercises": 65,
-   "labs": 45,
-   "projects": 6,
-   "course": "VII"
+  "cards": {
+    "home": {
+      "file": "og/home-1.jpg",
+      "alt": "Cortex Medical Academy. Master the human machine: free MCAT and DAT preparation and clinical case learning.",
+      "sha256": "92adb512445d027728cfab41f847f44f1b5108ea36e0ba671498c4e55d9f3a8a"
+    },
+    "academy": {
+      "file": "og/academy-2.jpg",
+      "alt": "Cortex Medical Academy course catalog. Choose what you want to learn: MCAT preparation, DAT preparation, Learn to Learn, Clinical Scenarios, Anatomy & Physiology, Medicine, Neuroengineering, Alzheimer's Histology Lab.",
+      "sha256": "c102d1614928998b762254502f5b7089f35eb50bb637f6aba0a16ee46c1329ab"
+    },
+    "mcat": {
+      "file": "og/mcat-2.jpg",
+      "alt": "Cortex Medical Academy, MCAT preparation: 45 lessons, 263 practice questions, 504 flashcards and 69 CARS and science passages.",
+      "sha256": "95141dca250f461076e634c7301b59fbe3f335985fcd6844fc715b0e2ee33f65"
+    },
+    "dat": {
+      "file": "og/dat-3.jpg",
+      "alt": "Cortex Medical Academy, DAT preparation: 550 practice items across 6 test sections.",
+      "sha256": "c24608fc506341fbec96125ed375d97bc5b836ce3e471b66a8d0772903b083e8"
+    },
+    "clinical": {
+      "file": "og/clinical-3.jpg",
+      "alt": "Cortex Medical Academy, Clinical Scenarios. Start your shift: meet a patient, make the calls and see what happens to them. Shift rotations and a case bank of 2,600+ across 26 specialties.",
+      "sha256": "cc6c16092c9605a6fb8b39b8a048933877ba338403985e667af1e0674a7c2437"
+    },
+    "neuro": {
+      "file": "og/neuro-3.jpg",
+      "alt": "Cortex Medical Academy, Neuroengineering. Where the mind meets the machine: 35 units, 65 Python exercises, 45 labs and 6 projects.",
+      "sha256": "e6d2107e108a0b06cc6ba2f7bd932e7d347d23f08835adc7871e58e3d7d3fffb"
+    },
+    "lab": {
+      "file": "og/lab-2.jpg",
+      "alt": "Cortex Medical Academy, Alzheimer’s Histology Lab. Simulated CPS I and CPS II microscope fields side by side.",
+      "sha256": "3c283799e13b024f45ffee58c7bb06abca90929cc4ca520ab98c20745139d3f6"
+    },
+    "updates": {
+      "file": "og/updates-1.jpg",
+      "alt": "Cortex Medical Academy updates: the public release history.",
+      "sha256": "39cbeaceb72d575a24b96a61fb764ede4403a71cb17d1bd1eb1a1754589416c2"
+    }
   }
- },
- "cards": {
-  "home": {
-   "file": "og/home-1.jpg",
-   "alt": "Cortex Medical Academy. Master the human machine: free MCAT and DAT preparation and clinical case learning.",
-   "sha256": "92adb512445d027728cfab41f847f44f1b5108ea36e0ba671498c4e55d9f3a8a"
-  },
-  "academy": {
-   "file": "og/academy-2.jpg",
-   "alt": "Cortex Medical Academy course catalog. Choose what you want to learn: MCAT preparation, DAT preparation, Learn to Learn, Clinical Scenarios, Anatomy & Physiology, Medicine, Neuroengineering, Alzheimer's Histology Lab.",
-   "sha256": "c102d1614928998b762254502f5b7089f35eb50bb637f6aba0a16ee46c1329ab"
-  },
-  "mcat": {
-   "file": "og/mcat-2.jpg",
-   "alt": "Cortex Medical Academy, MCAT preparation: 45 lessons, 263 practice questions, 504 flashcards and 69 CARS and science passages.",
-   "sha256": "95141dca250f461076e634c7301b59fbe3f335985fcd6844fc715b0e2ee33f65"
-  },
-  "dat": {
-   "file": "og/dat-2.jpg",
-   "alt": "Cortex Medical Academy, DAT preparation: 216 practice items across 6 test sections.",
-   "sha256": "7a29db0d4ce5be674fd628ae7c6f2a76be1dd21e178fb037b539fcb3eb8667d1"
-  },
-  "clinical": {
-   "file": "og/clinical-3.jpg",
-   "alt": "Cortex Medical Academy, Clinical Scenarios. Start your shift: meet a patient, make the calls and see what happens to them. Shift rotations and a case bank of 2,600+ across 26 specialties.",
-   "sha256": "cc6c16092c9605a6fb8b39b8a048933877ba338403985e667af1e0674a7c2437"
-  },
-  "neuro": {
-   "file": "og/neuro-3.jpg",
-   "alt": "Cortex Medical Academy, Neuroengineering. Where the mind meets the machine: 35 units, 65 Python exercises, 45 labs and 6 projects.",
-   "sha256": "e6d2107e108a0b06cc6ba2f7bd932e7d347d23f08835adc7871e58e3d7d3fffb"
-  },
-  "lab": {
-   "file": "og/lab-2.jpg",
-   "alt": "Cortex Medical Academy, Alzheimer’s Histology Lab. Simulated CPS I and CPS II microscope fields side by side.",
-   "sha256": "3c283799e13b024f45ffee58c7bb06abca90929cc4ca520ab98c20745139d3f6"
-  },
-  "updates": {
-   "file": "og/updates-1.jpg",
-   "alt": "Cortex Medical Academy updates: the public release history.",
-   "sha256": "39cbeaceb72d575a24b96a61fb764ede4403a71cb17d1bd1eb1a1754589416c2"
-  }
- }
 }

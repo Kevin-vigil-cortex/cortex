@@ -5,7 +5,7 @@
   "authoredOn": "2026-09-16",
   "author": "coding agent (Claude), original text",
   "reviewStatus": "Local authored-content check only; independent subject review pending.",
-  "sourceCheckedOn": "2026-09-16",
+  "sourceCheckedOn": "2027-01-02",
   "contentNote": "Original Cortex flashcard text. The ADA DAT outline is the alignment target only; no ADA, prep-company or forum material is reproduced.",
   "sources": [
     {
@@ -13,5 +13,246 @@
       "url": "https://openstax.org/books/organic-chemistry"
     }
   ],
-  "cards": []
+  "cards": [
+    {
+      "id": "oca-ranking-acidity-1",
+      "front": "First step in any acidity ranking",
+      "back": "Remove the proton and compare the conjugate bases. The more stable ion comes from the stronger acid.",
+      "section": "ochem",
+      "category": "OC-3",
+      "topic": "Ranking acidity/basicity across functional groups"
+    },
+    {
+      "id": "oca-ranking-acidity-2",
+      "front": "Across a row: what decides acidity?",
+      "back": "Electronegativity. CH4 < NH3 < H2O < HF.",
+      "section": "ochem",
+      "category": "OC-3",
+      "topic": "Structure analysis within functional groups: electronegativity"
+    },
+    {
+      "id": "oca-ranking-acidity-3",
+      "front": "Down a column: what decides acidity?",
+      "back": "Size. HF < HCl < HBr < HI.",
+      "section": "ochem",
+      "category": "OC-3",
+      "topic": "Structure analysis within functional groups: size"
+    },
+    {
+      "id": "oca-ranking-acidity-4",
+      "front": "Why is acetic acid stronger than ethanol?",
+      "back": "Resonance spreads acetate’s charge over two oxygens. Ethoxide’s charge stays on one.",
+      "section": "ochem",
+      "category": "OC-3",
+      "topic": "Structure analysis within functional groups: resonance"
+    },
+    {
+      "id": "oca-ranking-acidity-5",
+      "front": "What makes an inductive effect stronger?",
+      "back": "Groups that are closer, more electronegative and more numerous.",
+      "section": "ochem",
+      "category": "OC-3",
+      "topic": "Structure analysis within functional groups: inductive effect"
+    },
+    {
+      "id": "oca-ranking-acidity-6",
+      "front": "Acidity of C–H on sp, sp² and sp³ carbon",
+      "back": "sp (about 25) > sp² (about 44) > sp³ (about 50), by pKa.",
+      "section": "ochem",
+      "category": "OC-3",
+      "topic": "Structure analysis within functional groups: hybridization"
+    },
+    {
+      "id": "oca-ranking-acidity-7",
+      "front": "pKa anchors: acid, phenol, alcohol, alpha-H of a ketone",
+      "back": "About 5, 10, 16 and 20.",
+      "section": "ochem",
+      "category": "OC-3",
+      "topic": "Ranking acidity/basicity across functional groups"
+    },
+    {
+      "id": "oca-ranking-acidity-8",
+      "front": "Which side does an acid-base reaction favor?",
+      "back": "The side with the weaker acid (higher pKa). K is about 10 to the power of the pKa gap.",
+      "section": "ochem",
+      "category": "OC-3",
+      "topic": "Prediction of products & equilibria"
+    },
+    {
+      "id": "oca-ranking-acidity-9",
+      "front": "H3O+ or H2O: which is the stronger acid?",
+      "back": "H3O+. For the same atom, more positive charge means more acidic.",
+      "section": "ochem",
+      "category": "OC-3",
+      "topic": "Structure analysis within functional groups: charge"
+    },
+    {
+      "id": "oca-ranking-acidity-10",
+      "front": "Why is tert-butanol less acidic than ethanol?",
+      "back": "Its bulky ion is harder for solvent to surround and steady.",
+      "section": "ochem",
+      "category": "OC-3",
+      "topic": "Structure analysis within functional groups: sterics"
+    },
+    {
+      "id": "oca-properties-and-lab-1",
+      "front": "What raises boiling point, in order",
+      "back": "Hydrogen bonding, polarity, then size. Branching lowers it.",
+      "section": "ochem",
+      "category": "OC-4",
+      "topic": "Structure: melting/boiling point"
+    },
+    {
+      "id": "oca-properties-and-lab-2",
+      "front": "When does a small alcohol stop mixing well with water?",
+      "back": "At about five or six carbons.",
+      "section": "ochem",
+      "category": "OC-4",
+      "topic": "Structure: solubility"
+    },
+    {
+      "id": "oca-properties-and-lab-3",
+      "front": "NaHCO3, NaOH and HCl washes",
+      "back": "NaHCO3: carboxylic acids. NaOH: carboxylic acids and phenols. HCl: amines.",
+      "section": "ochem",
+      "category": "OC-4",
+      "topic": "Laboratory theory & techniques: extractions"
+    },
+    {
+      "id": "oca-properties-and-lab-4",
+      "front": "Ether and dichloromethane with water: which layer is on top?",
+      "back": "Ether floats on water. Dichloromethane sinks below it.",
+      "section": "ochem",
+      "category": "OC-4",
+      "topic": "Laboratory theory & techniques: extractions"
+    },
+    {
+      "id": "oca-properties-and-lab-5",
+      "front": "Silica TLC: which spots move farther?",
+      "back": "Less polar compounds. A more polar solvent moves every spot farther.",
+      "section": "ochem",
+      "category": "OC-4",
+      "topic": "Laboratory theory & techniques: chromatography"
+    },
+    {
+      "id": "oca-properties-and-lab-6",
+      "front": "Rf",
+      "back": "Distance of the spot ÷ distance of the solvent. Between 0 and 1.",
+      "section": "ochem",
+      "category": "OC-4",
+      "topic": "Laboratory theory & techniques: chromatography"
+    },
+    {
+      "id": "oca-properties-and-lab-7",
+      "front": "Simple, fractional or vacuum distillation?",
+      "back": "Simple: gap over about 25 °C. Fractional: closer. Vacuum: compound breaks down when hot.",
+      "section": "ochem",
+      "category": "OC-4",
+      "topic": "Laboratory theory & techniques: distillation"
+    },
+    {
+      "id": "oca-properties-and-lab-8",
+      "front": "Steps of recrystallization",
+      "back": "Dissolve in the least hot solvent, cool slowly, filter.",
+      "section": "ochem",
+      "category": "OC-4",
+      "topic": "Laboratory theory & techniques: recrystallization"
+    },
+    {
+      "id": "oca-properties-and-lab-9",
+      "front": "Why do carboxylic acids boil so high?",
+      "back": "Two molecules pair up through two hydrogen bonds.",
+      "section": "ochem",
+      "category": "OC-4",
+      "topic": "Structure: intermolecular forces"
+    },
+    {
+      "id": "oca-properties-and-lab-10",
+      "front": "Effect of impurities on melting point",
+      "back": "Lower, and spread over a wider range.",
+      "section": "ochem",
+      "category": "OC-4",
+      "topic": "Laboratory theory & techniques: general"
+    },
+    {
+      "id": "oca-spectroscopy-1",
+      "front": "Degrees of unsaturation",
+      "back": "(2C + 2 + N − H − X) ÷ 2. Ignore O and S. Four or more suggests a benzene ring.",
+      "section": "ochem",
+      "category": "OC-4",
+      "topic": "Spectroscopy: general"
+    },
+    {
+      "id": "oca-spectroscopy-2",
+      "front": "IR bands: O–H, C=O and triple bonds",
+      "back": "O–H: broad, near 3300. C=O: strong, near 1700. Triple bonds: near 2200.",
+      "section": "ochem",
+      "category": "OC-4",
+      "topic": "Spectroscopy: infrared"
+    },
+    {
+      "id": "oca-spectroscopy-3",
+      "front": "IR of a carboxylic acid",
+      "back": "Very broad O–H from 2500 to 3300, plus C=O near 1710.",
+      "section": "ochem",
+      "category": "OC-4",
+      "topic": "Spectroscopy: infrared"
+    },
+    {
+      "id": "oca-spectroscopy-4",
+      "front": "The n + 1 rule",
+      "back": "n equal neighboring hydrogens split a signal into n + 1 lines.",
+      "section": "ochem",
+      "category": "OC-4",
+      "topic": "Spectroscopy: 1H NMR"
+    },
+    {
+      "id": "oca-spectroscopy-5",
+      "front": "Shifts: next to C=O, on C–O, benzene, aldehyde",
+      "back": "About 2 to 2.5, 3 to 4, 7 to 8, and 9 to 10 ppm.",
+      "section": "ochem",
+      "category": "OC-4",
+      "topic": "Spectroscopy: 1H NMR"
+    },
+    {
+      "id": "oca-spectroscopy-6",
+      "front": "Pattern of an ethyl group",
+      "back": "Quartet (2H) and triplet (3H).",
+      "section": "ochem",
+      "category": "OC-4",
+      "topic": "Spectroscopy: 1H NMR"
+    },
+    {
+      "id": "oca-spectroscopy-7",
+      "front": "What does the area under a signal tell you?",
+      "back": "The ratio of hydrogens in each signal.",
+      "section": "ochem",
+      "category": "OC-4",
+      "topic": "Spectroscopy: 1H NMR"
+    },
+    {
+      "id": "oca-spectroscopy-8",
+      "front": "¹³C shifts of carbonyl carbons",
+      "back": "Acids and esters: 160 to 185. Aldehydes and ketones: 190 to 220.",
+      "section": "ochem",
+      "category": "OC-4",
+      "topic": "Spectroscopy: 13C NMR"
+    },
+    {
+      "id": "oca-spectroscopy-9",
+      "front": "Fewer carbon signals than carbons",
+      "back": "The molecule has symmetry.",
+      "section": "ochem",
+      "category": "OC-4",
+      "topic": "Spectroscopy: 13C NMR"
+    },
+    {
+      "id": "oca-spectroscopy-10",
+      "front": "Order for solving a structure",
+      "back": "Unsaturation, IR group, number of signals, splitting, then check every piece.",
+      "section": "ochem",
+      "category": "OC-4",
+      "topic": "Spectroscopy: multi-spectra"
+    }
+  ]
 }

@@ -14,7 +14,7 @@ for official AAMC materials or clinical judgment.
 | Path | Route | Scope |
 | --- | --- | --- |
 | MCAT | `/mcat` | 45 lessons across 15 chapters, coverage mapping, passage coaching, quantitative practice, weekly planning, concept repair, a 230-question rehearsal |
-| DAT | `/dat` | Timed science drills (216 items), six perceptual-ability generators, three reading-comprehension passages (50 questions), quantitative reasoning with the exam calculator, the first 21 lessons (all of Biology, one for each other section) and a coverage map of the 37 outline areas |
+| DAT | `/dat` | Timed science drills (550 items), six perceptual-ability generators, three reading-comprehension passages (50 questions), quantitative reasoning with the exam calculator, 57 lessons covering every outline area, and a coverage map of the 37 outline areas |
 | Learn to Learn | `/learn` | General, Business and Medical learning-method courses |
 | Clinical Scenarios | `/practice` | 87 Clinical Shift patients across 26 rotations, three longitudinal patient timelines, and a separately labeled classic bank of 2,600 cases in 26 specialties |
 | Anatomy & Physiology | `/anatomy` | A click-the-body game, a 16-picture atlas and 25 lessons (12 on location and regions, 13 on physiology) |

@@ -3,10 +3,10 @@
   "version": 1,
   "section": "ochem",
   "layer": 3,
-  "authoredOn": "2026-09-16",
+  "authoredOn": "2027-01-02",
   "author": "coding agent (Claude), original text",
   "reviewStatus": "Local authored-content check only; independent subject review pending.",
-  "sourceCheckedOn": "2026-09-16",
+  "sourceCheckedOn": "2027-01-02",
   "contentNote": "Original Cortex discrete items written to first-year depth. The ADA DAT outline is the alignment target only; no ADA, prep-company or forum material is reproduced.",
   "sources": [
     {
@@ -15,5 +15,1463 @@
     }
   ],
   "lexicalExceptions": [],
-  "items": []
+  "items": [
+    {
+      "id": "oc-1-x5",
+      "section": "ochem",
+      "category": "OC-1",
+      "topic": "Curved arrows: proton transfer",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Ethanol is treated with sodium hydride, NaH. What does the first arrow show?",
+      "options": [
+        "The hydride electrons attack carbon",
+        "A lone pair on oxygen attacks sodium",
+        "The O–H electrons attack hydride",
+        "The hydride electrons attack the O–H hydrogen",
+        "The C–O bond breaks first"
+      ],
+      "answer": 3,
+      "explanation": "Hydride is a strong base. Its electron pair takes the proton and forms H2 gas, and the O–H electrons stay on oxygen to make ethoxide.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "Taking the acidic proton is far faster."
+        },
+        {
+          "i": 1,
+          "why": "Sodium ion is only a spectator."
+        },
+        {
+          "i": 2,
+          "why": "Hydride is electron-rich and does not accept them.",
+          "weakest": true
+        },
+        {
+          "i": 4,
+          "why": "No C–O bond breaks here."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Predicting Acid–Base Reactions from pKa Values",
+          "url": "https://openstax.org/books/organic-chemistry/pages/2-9-predicting-acid-base-reactions-from-pka-values"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-1-x8",
+      "section": "ochem",
+      "category": "OC-1",
+      "topic": "Curved arrows: elimination",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "In an E2 reaction, where does the arrow that starts at the C–H bond point?",
+      "options": [
+        "Between the two carbons, to form the pi bond",
+        "To the hydrogen",
+        "To the solvent",
+        "To the base",
+        "To the leaving group"
+      ],
+      "answer": 0,
+      "explanation": "The base takes the hydrogen, and the C–H electrons swing in to make C=C while the leaving group departs. All three arrows belong to one step.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "The hydrogen leaves without these electrons."
+        },
+        {
+          "i": 2,
+          "why": "The solvent takes no electrons.",
+          "weakest": true
+        },
+        {
+          "i": 3,
+          "why": "The base’s own arrow goes to the hydrogen."
+        },
+        {
+          "i": 4,
+          "why": "The leaving group takes the electrons of its own bond."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · The E2 Reaction and the Deuterium Isotope Effect",
+          "url": "https://openstax.org/books/organic-chemistry/pages/11-8-the-e2-reaction-and-the-deuterium-isotope-effect"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-1-x10",
+      "section": "ochem",
+      "category": "OC-1",
+      "topic": "Curved arrows: substitution",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "For the SN1 reaction of tert-butyl bromide with water, which arrow belongs to the slow step?",
+      "options": [
+        "From bromide to carbon",
+        "From a water lone pair to carbon",
+        "From a water lone pair to bromine",
+        "From a C–H bond to the central carbon",
+        "From the C–Br bond to bromine"
+      ],
+      "answer": 4,
+      "explanation": "The slow step is the loss of bromide, and it has only one arrow. The cation that forms is then attacked quickly by water.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This is the reverse reaction.",
+          "weakest": true
+        },
+        {
+          "i": 1,
+          "why": "This is the faster second step."
+        },
+        {
+          "i": 2,
+          "why": "Water does not attack bromine."
+        },
+        {
+          "i": 3,
+          "why": "No shift is needed in a tertiary cation."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · The SN2 Reaction",
+          "url": "https://openstax.org/books/organic-chemistry/pages/11-2-the-sn2-reaction"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-1-x11",
+      "section": "ochem",
+      "category": "OC-1",
+      "topic": "Curved arrows: substitution",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "A chiral secondary tosylate reacts with cyanide in DMSO. Which drawing of the attack is correct?",
+      "options": [
+        "Cyanide attacks after the tosylate has left",
+        "Cyanide attacks the sulfur",
+        "Cyanide approaches opposite the tosylate",
+        "Cyanide approaches from the same side as the tosylate",
+        "Cyanide approaches from either side equally"
+      ],
+      "answer": 2,
+      "explanation": "SN2 is one step with attack from the back. The new bond forms as the old one breaks, so the configuration is inverted.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This describes SN1."
+        },
+        {
+          "i": 1,
+          "why": "The carbon is attacked in SN2."
+        },
+        {
+          "i": 3,
+          "why": "The leaving group blocks that side."
+        },
+        {
+          "i": 4,
+          "why": "This also describes SN1.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · The SN2 Reaction",
+          "url": "https://openstax.org/books/organic-chemistry/pages/11-2-the-sn2-reaction"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-1-x12",
+      "section": "ochem",
+      "category": "OC-1",
+      "topic": "Curved arrows: rearrangements",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "A secondary carbocation sits next to a carbon that has three methyl groups and no hydrogen. What happens?",
+      "options": [
+        "A methyl group shifts",
+        "A hydride shifts from that carbon",
+        "Nothing, because it is already stable",
+        "The chain breaks apart",
+        "Two methyl groups shift at once"
+      ],
+      "answer": 0,
+      "explanation": "A methyl moves over with its bonding electrons, leaving a tertiary carbocation behind. This change is fast and comes before any nucleophile attacks.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "That carbon has no hydrogen."
+        },
+        {
+          "i": 2,
+          "why": "A tertiary cation would be more stable."
+        },
+        {
+          "i": 3,
+          "why": "This is not the usual path."
+        },
+        {
+          "i": 4,
+          "why": "One shift is enough.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Evidence for the Mechanism of Electrophilic Additions: Carbocation Rearrangements",
+          "url": "https://openstax.org/books/organic-chemistry/pages/7-11-evidence-for-the-mechanism-of-electrophilic-additions-carbocation-rearrangements"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-1-x16",
+      "section": "ochem",
+      "category": "OC-1",
+      "topic": "Curved arrows: combined mechanisms",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "A Grignard reagent adds to a ketone, and then acid is added. What does the second step do?",
+      "options": [
+        "Gives a proton to the Grignard reagent",
+        "Forms the C–C bond",
+        "Oxidizes the alcohol",
+        "Removes a hydroxyl group",
+        "Gives a proton to the alkoxide"
+      ],
+      "answer": 4,
+      "explanation": "The first arrow pushes the C–Mg electrons onto the carbonyl carbon, and the C=O electrons go to oxygen. The alkoxide then takes a proton to become an alcohol.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "It has already been used."
+        },
+        {
+          "i": 1,
+          "why": "This happens in the first step."
+        },
+        {
+          "i": 2,
+          "why": "Dilute acid is not an oxidant.",
+          "weakest": true
+        },
+        {
+          "i": 3,
+          "why": "Mild acid leaves it in place."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Nucleophilic Addition of Hydride and Grignard Reagents: Alcohol Formation",
+          "url": "https://openstax.org/books/organic-chemistry/pages/19-7-nucleophilic-addition-of-hydride-and-grignard-reagents-alcohol-formation"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-1-x18",
+      "section": "ochem",
+      "category": "OC-1",
+      "topic": "Reaction coordinate diagrams",
+      "skill": "skill-1",
+      "difficulty": "easy",
+      "format": "standard",
+      "stem": "On an energy diagram, what does a valley between two peaks stand for?",
+      "options": [
+        "The activation energy",
+        "The product",
+        "A transition state",
+        "An intermediate",
+        "A catalyst"
+      ],
+      "answer": 3,
+      "explanation": "An intermediate has a real, if short, lifetime because it must climb a barrier to react further. In SN1, this valley is the carbocation.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This is the height of a climb."
+        },
+        {
+          "i": 1,
+          "why": "This is the end of the curve."
+        },
+        {
+          "i": 2,
+          "why": "This is the top of a peak."
+        },
+        {
+          "i": 4,
+          "why": "A catalyst lowers the peaks but is not a point on the curve.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · The SN1 Reaction",
+          "url": "https://openstax.org/books/organic-chemistry/pages/11-4-the-sn1-reaction"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-1-x19",
+      "section": "ochem",
+      "category": "OC-1",
+      "topic": "Reaction coordinate diagrams",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "A reaction has two steps, and the second peak is higher than the first. Which step sets the rate?",
+      "options": [
+        "The first step, because it starts the reaction",
+        "The one with the highest peak",
+        "Neither, because the rate depends on ΔG",
+        "The step that releases the most heat",
+        "Both steps equally"
+      ],
+      "answer": 1,
+      "explanation": "Starting from reactants, the molecules must get over the highest point of the whole path. That transition state limits the overall rate.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "Order does not decide this."
+        },
+        {
+          "i": 2,
+          "why": "The overall ΔG does not set the rate.",
+          "weakest": true
+        },
+        {
+          "i": 3,
+          "why": "Heat released does not set the rate."
+        },
+        {
+          "i": 4,
+          "why": "The higher barrier controls the rate."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · The SN1 Reaction",
+          "url": "https://openstax.org/books/organic-chemistry/pages/11-4-the-sn1-reaction"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-2-x5",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "One-step: reactions of alkenes/alkynes",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "1-Butyne is treated with H2O, H2SO4 and HgSO4. What is the product?",
+      "options": [
+        "Butanal",
+        "1-Butanol",
+        "Butanoic acid",
+        "2-Butanone",
+        "2-Butanol"
+      ],
+      "answer": 3,
+      "explanation": "Water adds with OH on the more substituted carbon, giving an enol. The enol quickly changes into the ketone.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This follows from a bulky borane and then H2O2."
+        },
+        {
+          "i": 1,
+          "why": "This has too many hydrogens for adding one water."
+        },
+        {
+          "i": 2,
+          "why": "This needs an oxidation.",
+          "weakest": true
+        },
+        {
+          "i": 4,
+          "why": "This comes from an alkene."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Hydration of Alkenes: Addition of H2O by Hydroboration",
+          "url": "https://openstax.org/books/organic-chemistry/pages/8-5-hydration-of-alkenes-addition-of-h2o-by-hydroboration"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-2-x8",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "One-step: reactions of ethers (including epoxides)",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Anisole, C6H5OCH3, is heated with excess HI. Which products form?",
+      "options": [
+        "Benzene and methanol",
+        "Iodobenzene and iodomethane",
+        "Iodobenzene and methanol",
+        "Phenol and methanol",
+        "Phenol and iodomethane"
+      ],
+      "answer": 4,
+      "explanation": "Acid protonates the oxygen, and iodide attacks the methyl carbon by SN2. The ring carbon is sp² and cannot be attacked from the back, so phenol remains.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "No step adds hydrogen to the ring carbon."
+        },
+        {
+          "i": 1,
+          "why": "The bond from the ring to oxygen is not broken."
+        },
+        {
+          "i": 2,
+          "why": "The ring carbon does not undergo SN2."
+        },
+        {
+          "i": 3,
+          "why": "Methanol would be turned into iodomethane.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Reactions of Epoxides: Ring-Opening",
+          "url": "https://openstax.org/books/organic-chemistry/pages/18-5-reactions-of-epoxides-ring-opening"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-2-x10",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "One-step: reactions of aromatics",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Toluene is treated with HNO3 and H2SO4. Which products are the major ones?",
+      "options": [
+        "Nitrobenzene",
+        "Benzoic acid",
+        "ortho- and para-nitrotoluene",
+        "Phenylnitromethane",
+        "meta-Nitrotoluene"
+      ],
+      "answer": 2,
+      "explanation": "The methyl group gives electron density to the ring and steadies the intermediates for ortho and para attack. It also makes toluene react faster than benzene.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "The methyl group is not lost."
+        },
+        {
+          "i": 1,
+          "why": "This needs a strong oxidant such as KMnO4."
+        },
+        {
+          "i": 3,
+          "why": "The ring reacts here, not the side chain.",
+          "weakest": true
+        },
+        {
+          "i": 4,
+          "why": "This would need a group that pulls electrons."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Substituent Effects in Electrophilic Substitutions",
+          "url": "https://openstax.org/books/organic-chemistry/pages/16-4-substituent-effects-in-electrophilic-substitutions"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-2-x11",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "One-step: reactions of aromatics",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "Which sequence makes meta-chloroacetophenone from benzene?",
+      "options": [
+        "Chlorinate first, then acylate",
+        "Acylate first, then chlorinate",
+        "Nitrate, then acylate",
+        "Alkylate, then chlorinate",
+        "Chlorinate twice"
+      ],
+      "answer": 1,
+      "explanation": "The two groups are meta, so the group added first must be a meta director. An acyl group is, and chlorine is not.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "Chlorine directs ortho and para."
+        },
+        {
+          "i": 2,
+          "why": "Friedel-Crafts fails on nitrobenzene.",
+          "weakest": true
+        },
+        {
+          "i": 3,
+          "why": "An alkyl group directs ortho and para."
+        },
+        {
+          "i": 4,
+          "why": "This adds no acyl group."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Substituent Effects in Electrophilic Substitutions",
+          "url": "https://openstax.org/books/organic-chemistry/pages/16-4-substituent-effects-in-electrophilic-substitutions"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-2-x12",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "One-step: reactions of carboxylic acids/derivatives",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Ethyl benzoate is treated with LiAlH4 and then water. What are the products?",
+      "options": [
+        "Benzyl alcohol and ethanol",
+        "Benzene and ethanol",
+        "Benzamide and ethanol",
+        "Benzoic acid and ethanol",
+        "Benzaldehyde and ethanol"
+      ],
+      "answer": 0,
+      "explanation": "Hydride adds twice to the carbonyl carbon and the ethoxide group leaves. The acid part becomes a primary alcohol, and ethanol comes from the ester oxygen side.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "The bond to the ring is not broken."
+        },
+        {
+          "i": 2,
+          "why": "This needs ammonia.",
+          "weakest": true
+        },
+        {
+          "i": 3,
+          "why": "This comes from adding water across the ester, not hydride."
+        },
+        {
+          "i": 4,
+          "why": "LiAlH4 goes on to reduce the aldehyde."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Chemistry of Acid Halides",
+          "url": "https://openstax.org/books/organic-chemistry/pages/21-4-chemistry-of-acid-halides"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-2-x16",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "One-step: reactions of alpha-carbonyl compounds",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "3-Oxobutanoic acid, CH3COCH2COOH, is heated. What happens?",
+      "options": [
+        "It forms an ester",
+        "It does not change",
+        "It loses CO2 and gives acetone",
+        "It is reduced to an alcohol",
+        "It loses water and gives an anhydride"
+      ],
+      "answer": 2,
+      "explanation": "A carboxylic acid with a C=O two carbons away loses CO2 through a six-membered ring of moving electrons. The enol that forms turns into the ketone.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "No alcohol is present."
+        },
+        {
+          "i": 1,
+          "why": "Beta-keto acids break down with mild heat.",
+          "weakest": true
+        },
+        {
+          "i": 3,
+          "why": "No reducing agent is present."
+        },
+        {
+          "i": 4,
+          "why": "Losing CO2 is much easier here."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Alkylation of Enolate Ions",
+          "url": "https://openstax.org/books/organic-chemistry/pages/22-7-alkylation-of-enolate-ions"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-2-x18",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "Two-step",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "Which two steps turn benzene into butylbenzene without rearrangement?",
+      "options": [
+        "Br2 with FeBr3, then butane",
+        "Butanoyl chloride with AlCl3, then Zn(Hg) and HCl",
+        "1-Chlorobutane with AlCl3, then H2",
+        "1-Butene with acid, then Zn",
+        "HNO3 with H2SO4, then 1-butanol"
+      ],
+      "answer": 1,
+      "explanation": "An acylium ion does not rearrange, so the straight chain is attached as a ketone. The Clemmensen reduction then turns C=O into CH2.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "Alkanes do not react with bromobenzene."
+        },
+        {
+          "i": 2,
+          "why": "The primary cation rearranges to a secondary one."
+        },
+        {
+          "i": 3,
+          "why": "This gives sec-butylbenzene."
+        },
+        {
+          "i": 4,
+          "why": "The nitro group is not replaced by an alcohol.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Reduction of Alkenes: Hydrogenation",
+          "url": "https://openstax.org/books/organic-chemistry/pages/8-6-reduction-of-alkenes-hydrogenation"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-2-x19",
+      "section": "ochem",
+      "category": "OC-2",
+      "topic": "Multi-step",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "Which sequence turns propene into butanoic acid?",
+      "options": [
+        "BH3 then H2O2, then chromic acid",
+        "H2 and Pd, then CO2",
+        "Ozone then zinc, then chromic acid",
+        "HBr, then NaCN, then H3O⁺ and heat",
+        "HBr with peroxides, then NaCN, then H3O⁺ and heat"
+      ],
+      "answer": 4,
+      "explanation": "The product needs one more carbon at the end of the chain. Peroxides place bromine on carbon 1, and cyanide then adds the carbon that becomes COOH.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This gives propanoic acid, with no added carbon."
+        },
+        {
+          "i": 1,
+          "why": "Propane does not react with CO2.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "This removes a carbon."
+        },
+        {
+          "i": 3,
+          "why": "This gives 2-methylpropanoic acid."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Alcohols from Carbonyl Compounds: Grignard Reaction",
+          "url": "https://openstax.org/books/organic-chemistry/pages/17-5-alcohols-from-carbonyl-compounds-grignard-reaction"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-3-x3",
+      "section": "ochem",
+      "category": "OC-3",
+      "topic": "Structure analysis within functional groups: charge",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Which form of the amino acid glycine is the strongest acid?",
+      "options": [
+        "H2NCH2COO⁻",
+        "H2NCH2CH3",
+        "H3N⁺CH2COO⁻",
+        "H3N⁺CH2COOH",
+        "H2NCH2COOCH3"
+      ],
+      "answer": 3,
+      "explanation": "The positive charge on nitrogen pulls electrons and helps the COOH group lose its proton. Its pKa is about 2.3, lower than that of acetic acid.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "It has lost both acidic protons."
+        },
+        {
+          "i": 1,
+          "why": "This is an amine and not glycine.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "It has lost its most acidic proton."
+        },
+        {
+          "i": 4,
+          "why": "The acid group has become an ester."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Acid and Base Strength",
+          "url": "https://openstax.org/books/organic-chemistry/pages/2-8-acid-and-base-strength"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-3-x4",
+      "section": "ochem",
+      "category": "OC-3",
+      "topic": "Structure analysis within functional groups: size",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "In which order does base strength fall?",
+      "options": [
+        "F⁻ > Cl⁻ > Br⁻ > I⁻",
+        "Cl⁻ > F⁻ > Br⁻ > I⁻",
+        "All are equal",
+        "I⁻ > Br⁻ > Cl⁻ > F⁻",
+        "F⁻ > I⁻ > Br⁻ > Cl⁻"
+      ],
+      "answer": 0,
+      "explanation": "A larger ion spreads its charge and holds a proton less tightly. The strongest acid, HI, therefore has the weakest conjugate base.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "Fluoride is the strongest base of the four."
+        },
+        {
+          "i": 2,
+          "why": "Their acids differ in strength.",
+          "weakest": true
+        },
+        {
+          "i": 3,
+          "why": "This is the order of their acids, HI being strongest."
+        },
+        {
+          "i": 4,
+          "why": "The order follows size without skipping."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Thiols and Sulfides",
+          "url": "https://openstax.org/books/organic-chemistry/pages/18-7-thiols-and-sulfides"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-3-x6",
+      "section": "ochem",
+      "category": "OC-3",
+      "topic": "Structure analysis within functional groups: resonance",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Why is cyclopentadiene (pKa 16) far more acidic than cyclopentane (pKa above 45)?",
+      "options": [
+        "Its anion is aromatic",
+        "It has more electronegative atoms",
+        "It has less ring strain",
+        "Its anion is smaller",
+        "Its C–H carbon is sp hybridized"
+      ],
+      "answer": 0,
+      "explanation": "Losing a proton gives a flat ring with 6 pi electrons, which meets the rule for aromaticity. The charge is shared equally by all five carbons.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "Both have only carbon and hydrogen."
+        },
+        {
+          "i": 2,
+          "why": "Strain is not the main factor.",
+          "weakest": true
+        },
+        {
+          "i": 3,
+          "why": "Both anions have five carbons."
+        },
+        {
+          "i": 4,
+          "why": "The carbon that loses the proton is sp³."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Acidity of Alpha Hydrogen Atoms: Enolate Ion Formation",
+          "url": "https://openstax.org/books/organic-chemistry/pages/22-5-acidity-of-alpha-hydrogen-atoms-enolate-ion-formation"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-3-x9",
+      "section": "ochem",
+      "category": "OC-3",
+      "topic": "Structure analysis within functional groups: hybridization",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Which nitrogen compound is the least basic?",
+      "options": [
+        "CH3CH2NH2",
+        "CH3C≡N",
+        "Pyridine",
+        "NH3",
+        "(CH3)2NH"
+      ],
+      "answer": 1,
+      "explanation": "A lone pair in an sp orbital has 50% s character and is held close to the nucleus. It is therefore much less willing to take a proton.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "Its sp³ nitrogen holds its lone pair loosely."
+        },
+        {
+          "i": 2,
+          "why": "Its nitrogen is sp², more basic than an sp nitrogen."
+        },
+        {
+          "i": 3,
+          "why": "Its nitrogen is sp³.",
+          "weakest": true
+        },
+        {
+          "i": 4,
+          "why": "It is a typical amine, and a fairly strong base."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Alkyne Acidity: Formation of Acetylide Anions",
+          "url": "https://openstax.org/books/organic-chemistry/pages/9-7-alkyne-acidity-formation-of-acetylide-anions"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-3-x10",
+      "section": "ochem",
+      "category": "OC-3",
+      "topic": "Structure analysis within functional groups: sterics",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Why is tert-butoxide a poor nucleophile but a strong base?",
+      "options": [
+        "It carries a positive charge",
+        "It is a weak base in every solvent",
+        "Its bulk blocks carbon but not a small proton",
+        "It is stabilized by resonance",
+        "It has no lone pairs"
+      ],
+      "answer": 2,
+      "explanation": "Reaching a carbon needs room, and the three methyl groups get in the way. Protons on the outside of a molecule are easy to reach.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "The ion is negative."
+        },
+        {
+          "i": 1,
+          "why": "Its conjugate acid has a pKa near 18.",
+          "weakest": true
+        },
+        {
+          "i": 3,
+          "why": "The charge stays on one oxygen."
+        },
+        {
+          "i": 4,
+          "why": "Oxygen has three lone pairs here."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Properties of Alcohols and Phenols",
+          "url": "https://openstax.org/books/organic-chemistry/pages/17-2-properties-of-alcohols-and-phenols"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-4-x3",
+      "section": "ochem",
+      "category": "OC-4",
+      "topic": "Structure: solubility",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Which of these alcohols is least soluble in water?",
+      "options": [
+        "Ethanol",
+        "1-Propanol",
+        "Methanol",
+        "2-Methyl-2-propanol",
+        "1-Octanol"
+      ],
+      "answer": 4,
+      "explanation": "One OH group cannot make up for eight nonpolar carbons. The longer the carbon chain, the less an alcohol dissolves in water.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "It mixes with water in any amount."
+        },
+        {
+          "i": 1,
+          "why": "It mixes with water in any amount."
+        },
+        {
+          "i": 2,
+          "why": "It mixes with water in any amount."
+        },
+        {
+          "i": 3,
+          "why": "It is compact and mixes well with water.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Properties of Alcohols and Phenols",
+          "url": "https://openstax.org/books/organic-chemistry/pages/17-2-properties-of-alcohols-and-phenols"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-4-x4",
+      "section": "ochem",
+      "category": "OC-4",
+      "topic": "Structure: melting/boiling point",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Which isomer of C5H12 has the lowest boiling point?",
+      "options": [
+        "The order cannot be predicted",
+        "2-Methylbutane",
+        "Pentane",
+        "2,2-Dimethylpropane",
+        "All boil at the same temperature"
+      ],
+      "answer": 3,
+      "explanation": "Its shape is nearly a ball, so molecules touch over a small area and dispersion forces are weak. It boils at about 10 °C, compared with 36 °C for pentane.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "More branching means lower boiling points.",
+          "weakest": true
+        },
+        {
+          "i": 1,
+          "why": "It has one branch and boils in between."
+        },
+        {
+          "i": 2,
+          "why": "The straight chain has the most surface contact."
+        },
+        {
+          "i": 4,
+          "why": "Shape changes the contact between molecules."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Properties of Alcohols and Phenols",
+          "url": "https://openstax.org/books/organic-chemistry/pages/17-2-properties-of-alcohols-and-phenols"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-4-x6",
+      "section": "ochem",
+      "category": "OC-4",
+      "topic": "Laboratory theory & techniques: extractions",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "An ether solution holds aniline (a base) and toluene. Which wash moves only aniline into water?",
+      "options": [
+        "Dilute NaOH",
+        "Dilute NaHCO3",
+        "Salt water",
+        "Hexane",
+        "Dilute HCl"
+      ],
+      "answer": 4,
+      "explanation": "HCl adds a proton to the amine and makes an ammonium salt, which dissolves in water. Adding NaOH to the water layer later brings back aniline.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "Aniline is not an acid that NaOH can remove."
+        },
+        {
+          "i": 1,
+          "why": "This removes carboxylic acids."
+        },
+        {
+          "i": 2,
+          "why": "This removes water from the ether but not aniline."
+        },
+        {
+          "i": 3,
+          "why": "This mixes with ether and forms no second layer.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Structure and Properties of Carboxylic Acids",
+          "url": "https://openstax.org/books/organic-chemistry/pages/20-2-structure-and-properties-of-carboxylic-acids"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-4-x9",
+      "section": "ochem",
+      "category": "OC-4",
+      "topic": "Spectroscopy: 1H NMR",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "How does the proton NMR of 2-bromopropane look?",
+      "options": [
+        "A doublet (1H) and a septet (6H)",
+        "Two singlets",
+        "A triplet (3H) and a quartet (2H)",
+        "A doublet (6H) and a septet (1H)",
+        "One singlet (7H)"
+      ],
+      "answer": 3,
+      "explanation": "The six methyl hydrogens have one neighbor, so they give a doublet. The single hydrogen has six equal neighbors, so it gives seven lines and sits farther left, near bromine.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "The areas are reversed.",
+          "weakest": true
+        },
+        {
+          "i": 1,
+          "why": "The hydrogens are neighbors, so they split each other."
+        },
+        {
+          "i": 2,
+          "why": "This is an ethyl group."
+        },
+        {
+          "i": 4,
+          "why": "There are two kinds of hydrogen."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Spin–Spin Splitting in 1H NMR Spectra",
+          "url": "https://openstax.org/books/organic-chemistry/pages/13-6-spin-spin-splitting-in-1h-nmr-spectra"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-4-x10",
+      "section": "ochem",
+      "category": "OC-4",
+      "topic": "Spectroscopy: 13C NMR",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "How many signals does the carbon-13 NMR of toluene show?",
+      "options": [
+        "1",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "answer": 2,
+      "explanation": "A mirror plane runs through the methyl group and the para carbon. The kinds are methyl, the ring carbon attached to it, ortho, meta and para.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "The carbons are in different places."
+        },
+        {
+          "i": 1,
+          "why": "This leaves out one kind, often the methyl carbon."
+        },
+        {
+          "i": 3,
+          "why": "This counts the ring carbons as if none were equal."
+        },
+        {
+          "i": 4,
+          "why": "This ignores symmetry.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Characteristics of 13C NMR Spectroscopy",
+          "url": "https://openstax.org/books/organic-chemistry/pages/13-11-characteristics-of-13c-nmr-spectroscopy"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-5-x3",
+      "section": "ochem",
+      "category": "OC-5",
+      "topic": "Stereochemistry: conformations",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "In a Newman projection of butane, what is the angle between the methyl groups in the gauche form?",
+      "options": [
+        "0°",
+        "60°",
+        "90°",
+        "120°",
+        "180°"
+      ],
+      "answer": 1,
+      "explanation": "In the gauche form all bonds are staggered, but the two methyl groups are next to each other. This makes it slightly less stable than the anti form.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This is the fully eclipsed form, with the highest energy."
+        },
+        {
+          "i": 2,
+          "why": "This is not one of the named forms."
+        },
+        {
+          "i": 3,
+          "why": "This is an eclipsed form."
+        },
+        {
+          "i": 4,
+          "why": "This is the anti form, with the lowest energy.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Conformations of Disubstituted Cyclohexanes",
+          "url": "https://openstax.org/books/organic-chemistry/pages/4-8-conformations-of-disubstituted-cyclohexanes"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-5-x4",
+      "section": "ochem",
+      "category": "OC-5",
+      "topic": "Stereochemistry: conformations",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "Which is the most stable chair of cis-1-tert-butyl-4-methylcyclohexane?",
+      "options": [
+        "tert-Butyl axial, methyl equatorial",
+        "A boat with both groups equatorial",
+        "tert-Butyl equatorial, methyl axial",
+        "Both equatorial",
+        "Both axial"
+      ],
+      "answer": 2,
+      "explanation": "For cis-1,4 groups, one is axial and one equatorial. The very large tert-butyl group takes the equatorial place, and the methyl must be axial.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "The larger group would be crowded."
+        },
+        {
+          "i": 1,
+          "why": "Boats are higher in energy than chairs.",
+          "weakest": true
+        },
+        {
+          "i": 3,
+          "why": "This is possible only for the trans isomer."
+        },
+        {
+          "i": 4,
+          "why": "This is possible only for the trans isomer."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Conformations of Disubstituted Cyclohexanes",
+          "url": "https://openstax.org/books/organic-chemistry/pages/4-8-conformations-of-disubstituted-cyclohexanes"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-5-x6",
+      "section": "ochem",
+      "category": "OC-5",
+      "topic": "Stereochemistry: isomer relationships",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "What is the relationship between cis- and trans-2-butene?",
+      "options": [
+        "Diastereomers",
+        "Conformers",
+        "Constitutional isomers",
+        "Enantiomers",
+        "The same compound"
+      ],
+      "answer": 0,
+      "explanation": "They have the same connections but a different arrangement in space, and they are not mirror images. Stereoisomers that are not mirror images are diastereomers.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "The double bond does not turn.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "Their atoms are connected in the same order."
+        },
+        {
+          "i": 3,
+          "why": "They are not mirror images."
+        },
+        {
+          "i": 4,
+          "why": "They have different boiling points."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Meso Compounds",
+          "url": "https://openstax.org/books/organic-chemistry/pages/5-7-meso-compounds"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-5-x9",
+      "section": "ochem",
+      "category": "OC-5",
+      "topic": "Structure & bonding: resonance",
+      "skill": "skill-2",
+      "difficulty": "easy",
+      "format": "standard",
+      "stem": "How do the carbon-carbon bond lengths in benzene compare?",
+      "options": [
+        "Three are short and three are long",
+        "All six are equal",
+        "All are as long as in ethane",
+        "They switch back and forth over time",
+        "All are as short as in ethene"
+      ],
+      "answer": 1,
+      "explanation": "The two drawings count equally, so each bond is between a single and a double bond, about 1.39 Å. This sharing makes benzene very stable.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This describes a single drawing, not the real molecule."
+        },
+        {
+          "i": 2,
+          "why": "They are shorter than a single bond.",
+          "weakest": true
+        },
+        {
+          "i": 3,
+          "why": "The molecule is one structure, not a mix that flips."
+        },
+        {
+          "i": 4,
+          "why": "They are a little longer than a double bond."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · Rules for Resonance Forms",
+          "url": "https://openstax.org/books/organic-chemistry/pages/2-5-rules-for-resonance-forms"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "oc-5-x10",
+      "section": "ochem",
+      "category": "OC-5",
+      "topic": "Structure & bonding: atomic/molecular orbitals",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "What kind of overlap forms the second bond of a C=C double bond?",
+      "options": [
+        "Side-by-side overlap of p orbitals",
+        "Overlap of two s orbitals",
+        "End-to-end overlap of sp² orbitals",
+        "End-to-end overlap of sp³ orbitals",
+        "Overlap of d orbitals"
+      ],
+      "answer": 0,
+      "explanation": "The first bond is a sigma bond made from sp² orbitals. The second is a pi bond, with electrons above and below the plane of the atoms.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "This occurs in H2."
+        },
+        {
+          "i": 2,
+          "why": "This forms the sigma bond."
+        },
+        {
+          "i": 3,
+          "why": "This occurs in alkanes."
+        },
+        {
+          "i": 4,
+          "why": "Carbon does not use d orbitals.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Organic Chemistry · sp Hybrid Orbitals and the Structure of Acetylene",
+          "url": "https://openstax.org/books/organic-chemistry/pages/1-9-sp-hybrid-orbitals-and-the-structure-of-acetylene"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    }
+  ]
 }

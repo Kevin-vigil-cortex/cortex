@@ -12,15 +12,484 @@
   },
   "authoredOn": "2026-09-16",
   "author": "coding agent (Claude), original text",
-  "status": "Empty fragment: chapter metadata only; units arrive with content session C4.",
+  "status": "Complete: 3 lessons.",
   "reviewStatus": "Local authored-content check only; independent subject review pending.",
-  "sourceCheckedOn": "2026-09-16",
+  "sourceCheckedOn": "2027-01-02",
   "contentNote": "Original Cortex lesson text and questions. The ADA DAT outline is the alignment target only; no ADA, prep-company or forum material is reproduced.",
   "sources": [
     {
       "title": "OpenStax Organic Chemistry",
       "url": "https://openstax.org/books/organic-chemistry"
+    },
+    {
+      "title": "OpenStax Organic Chemistry · Acid and Base Strength",
+      "url": "https://openstax.org/books/organic-chemistry/pages/2-8-acid-and-base-strength"
+    },
+    {
+      "title": "OpenStax Organic Chemistry · Noncovalent Interactions between Molecules",
+      "url": "https://openstax.org/books/organic-chemistry/pages/2-12-noncovalent-interactions-between-molecules"
+    },
+    {
+      "title": "OpenStax Organic Chemistry · Spin–Spin Splitting in 1H NMR Spectra",
+      "url": "https://openstax.org/books/organic-chemistry/pages/13-6-spin-spin-splitting-in-1h-nmr-spectra"
     }
   ],
-  "units": []
+  "units": [
+    {
+      "id": "ranking-acidity",
+      "section": "ochem",
+      "chapter": "oc-acidbase",
+      "categories": [
+        "OC-3"
+      ],
+      "title": "Ranking acids and bases",
+      "subtitle": "Remove the proton in your head, then ask how stable the leftover ion is.",
+      "minutes": 16,
+      "prerequisites": [],
+      "blocks": [
+        {
+          "title": "Look at the conjugate base",
+          "text": "A strong acid leaves a stable conjugate base. So to rank acids, take off a proton from each and compare the ions. Start with charge: a positive species such as H3O+ is more acidic than its neutral form, H2O. Then check the atom that holds the negative charge. Across a row, a more electronegative atom holds it better, so acidity runs CH4, NH3, H2O, HF. Down a column, size matters more: a larger ion spreads out its charge, so acidity runs HF, HCl, HBr, HI."
+        },
+        {
+          "title": "Resonance, induction, orbital and size",
+          "text": "If the same atom holds the charge, go further. Resonance that spreads the charge helps a lot, which is why acetic acid (pKa about 5) is far stronger than ethanol (about 16). Nearby electron-pulling groups help through sigma bonds, and more so when they are closer, more electronegative or more numerous: trichloroacetic acid is much stronger than acetic acid. More s character helps too, so a terminal alkyne (about 25) is more acidic than an alkene (about 44). Crowding hurts, because it blocks solvent: tert-butanol is less acidic than ethanol."
+        },
+        {
+          "title": "pKa anchors and predicting direction",
+          "text": "Learn a few values: strong mineral acids below 0, carboxylic acids about 5, phenol 10, a protonated amine about 10, water 15.7, alcohols 16 to 18, hydrogens next to a ketone about 20, terminal alkynes 25, ammonia about 36 and alkanes about 50. An acid-base reaction favors the side with the weaker acid, which has the higher pKa. The gap between pKa values gives the size of K: a gap of 5 means about 10⁵. A base can remove a proton well only if its conjugate acid has the higher pKa."
+        }
+      ],
+      "example": {
+        "prompt": "Will hydroxide (conjugate acid water, pKa 15.7) fully remove a proton from phenol (pKa 10)? From ethyne (pKa 25)?",
+        "reasoning": "Compare with water. Phenol is a stronger acid than water, so the reaction runs to products with K near 10^5.7. Ethyne is a weaker acid than water, so K is about 10^−9.3 and almost nothing happens. Ethyne needs a stronger base, such as NaNH2, whose conjugate acid has a pKa of about 36."
+      },
+      "prediction": "Predict which is the stronger acid: 2-chlorobutanoic acid or 4-chlorobutanoic acid.",
+      "lab": null,
+      "questions": [
+        {
+          "id": "ranking-acidity-0",
+          "kind": "diagnostic",
+          "stem": "Which compound is the strongest acid?",
+          "options": [
+            "Ethanol",
+            "Acetic acid",
+            "Phenol",
+            "Ethyne"
+          ],
+          "answer": 1,
+          "explanation": "Acetic acid’s pKa is about 5, because its ion shares the charge between two oxygens. Phenol is about 10, ethanol 16 and ethyne 25."
+        },
+        {
+          "id": "ranking-acidity-1",
+          "kind": "check",
+          "stem": "Why is HI a stronger acid than HF?",
+          "options": [
+            "Iodine is more electronegative",
+            "Iodide has resonance",
+            "The iodide ion is larger and spreads its charge",
+            "The H–I bond is shorter"
+          ],
+          "answer": 2,
+          "explanation": "Down a column size matters most. Iodide is large, and the H–I bond is long and weak, so the proton leaves easily. Electronegativity alone would predict the opposite."
+        },
+        {
+          "id": "ranking-acidity-2",
+          "kind": "check",
+          "stem": "Which acid is strongest?",
+          "options": [
+            "CH3COOH",
+            "ClCH2COOH",
+            "Cl2CHCOOH",
+            "F3CCOOH"
+          ],
+          "answer": 3,
+          "explanation": "Three fluorines pull electron density most strongly and steady the carboxylate ion. Fewer or weaker electron-pulling groups help less."
+        },
+        {
+          "id": "ranking-acidity-later-1",
+          "kind": "delayed",
+          "stem": "Which base can remove the proton of a terminal alkyne (pKa 25) almost completely?",
+          "options": [
+            "NaNH2",
+            "NaOH",
+            "NaHCO3",
+            "CH3COONa"
+          ],
+          "answer": 0,
+          "explanation": "The conjugate acid of NaNH2 is ammonia, pKa about 36, which is well above 25. Water, at 15.7, is a stronger acid than the alkyne, so hydroxide is too weak."
+        },
+        {
+          "id": "ranking-acidity-later-2",
+          "kind": "delayed",
+          "stem": "Acid HA has pKa 5 and HB has pKa 10. For HA + B− ⇌ A− + HB, which side is favored?",
+          "options": [
+            "Reactants, by about 10⁵",
+            "Neither side",
+            "Reactants, by a factor of 5",
+            "Products, by about 10⁵"
+          ],
+          "answer": 3,
+          "explanation": "The reaction favors the weaker acid, HB, which is a product. The gap of 5 pKa units gives K of about 10⁵."
+        },
+        {
+          "id": "ranking-acidity-later-3",
+          "kind": "delayed",
+          "stem": "Which amine is the weakest base?",
+          "options": [
+            "Ethylamine",
+            "Ammonia",
+            "Aniline",
+            "Diethylamine"
+          ],
+          "answer": 2,
+          "explanation": "In aniline the nitrogen lone pair spreads into the benzene ring, so it is less available to take a proton."
+        }
+      ],
+      "cards": [
+        "oca-ranking-acidity-1",
+        "oca-ranking-acidity-2",
+        "oca-ranking-acidity-3",
+        "oca-ranking-acidity-4",
+        "oca-ranking-acidity-5",
+        "oca-ranking-acidity-6",
+        "oca-ranking-acidity-7",
+        "oca-ranking-acidity-8",
+        "oca-ranking-acidity-9",
+        "oca-ranking-acidity-10"
+      ],
+      "questionIds": [],
+      "passages": [],
+      "repairs": [],
+      "source": {
+        "title": "OpenStax Organic Chemistry · Acid and Base Strength",
+        "url": "https://openstax.org/books/organic-chemistry/pages/2-8-acid-and-base-strength"
+      },
+      "placementEligible": true,
+      "skills": [
+        "skill-1",
+        "skill-2",
+        "skill-3"
+      ],
+      "topics": [
+        "Ranking acidity/basicity across functional groups",
+        "Structure analysis within functional groups: charge",
+        "Structure analysis within functional groups: size",
+        "Structure analysis within functional groups: electronegativity",
+        "Structure analysis within functional groups: resonance",
+        "Structure analysis within functional groups: inductive effect",
+        "Structure analysis within functional groups: hybridization",
+        "Structure analysis within functional groups: sterics",
+        "Prediction of products & equilibria"
+      ],
+      "provenance": {
+        "origin": "new",
+        "mcatUnit": null,
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "properties-and-lab",
+      "section": "ochem",
+      "chapter": "oc-acidbase",
+      "categories": [
+        "OC-4"
+      ],
+      "title": "Boiling points, solubility and separating mixtures",
+      "subtitle": "Each lab method separates by one property. Name the property first.",
+      "minutes": 15,
+      "prerequisites": [],
+      "blocks": [
+        {
+          "title": "Structure sets the properties",
+          "text": "Boiling point rises with hydrogen bonding, then polarity, then size. Among similar molecules, a longer chain boils higher, and branching lowers the boiling point because there is less surface to touch. So pentane boils above 2-methylbutane, which boils above 2,2-dimethylpropane. Carboxylic acids boil higher than alcohols of similar mass because they pair up through two hydrogen bonds. Small molecules with OH, NH or COOH dissolve in water. Each added carbon makes that harder, and by about five or six carbons most are poorly soluble. Melting point depends on packing, so symmetrical molecules often melt high."
+        },
+        {
+          "title": "Extraction and distillation",
+          "text": "Extraction uses two liquids that do not mix, often water and ether. Neutral organic compounds stay in ether and ions go to water. NaHCO3 pulls carboxylic acids into water but not phenols. NaOH pulls both. HCl pulls amines into water as ammonium salts. To recover a compound, reverse the charge. The denser liquid is the bottom layer, so dichloromethane sinks below water and ether floats. Simple distillation works when boiling points differ by more than about 25 °C. Use a fractionating column for closer ones, and a vacuum for compounds that break down when hot."
+        },
+        {
+          "title": "Chromatography and recrystallization",
+          "text": "In thin-layer chromatography the plate is silica, which is polar, and the solvent is less polar. Polar compounds stick to the plate and move less. Rf is the distance the spot moved divided by the distance the solvent moved, so it is always between 0 and 1. A more polar solvent makes every spot move farther. In gas chromatography, compounds with a low boiling point usually come out first. Recrystallization purifies a solid: dissolve it in the least hot solvent, cool slowly and filter. A good solvent dissolves the solid when hot and not when cold. A pure solid melts over a narrow range, while impurities lower and widen it."
+        }
+      ],
+      "example": {
+        "prompt": "An ether solution holds benzoic acid, phenol and naphthalene. How do you separate them?",
+        "reasoning": "Shake with NaHCO3 first. Benzoic acid becomes a salt and moves to the water, and phenol is too weak an acid to react. Next shake the ether with NaOH, which takes the phenol. Naphthalene is neutral and stays in the ether. Adding HCl to each water layer brings back the original acid. Using NaOH first would take both acids together."
+      },
+      "prediction": "Predict which spot has the higher Rf on silica: cyclohexanol or cyclohexane.",
+      "lab": null,
+      "questions": [
+        {
+          "id": "properties-and-lab-0",
+          "kind": "diagnostic",
+          "stem": "Which compound has the highest boiling point?",
+          "options": [
+            "Butane",
+            "Diethyl ether",
+            "Butan-1-ol",
+            "Butanal"
+          ],
+          "answer": 2,
+          "explanation": "Only butan-1-ol can hydrogen bond with itself. Diethyl ether and butanal are polar but have no O–H or N–H."
+        },
+        {
+          "id": "properties-and-lab-1",
+          "kind": "check",
+          "stem": "Which wash moves benzoic acid, but not phenol, from ether into water?",
+          "options": [
+            "Dilute HCl",
+            "Pure water",
+            "Dilute NaOH",
+            "Dilute NaHCO3"
+          ],
+          "answer": 3,
+          "explanation": "Bicarbonate is strong enough to remove a proton from a carboxylic acid (pKa about 4) but not from phenol (about 10). NaOH would take both."
+        },
+        {
+          "id": "properties-and-lab-2",
+          "kind": "check",
+          "stem": "On a silica plate, spot A moves 2 cm and the solvent moves 8 cm. What is the Rf of A?",
+          "options": [
+            "0.25",
+            "4.0",
+            "0.40",
+            "0.75"
+          ],
+          "answer": 0,
+          "explanation": "Rf is 2 ÷ 8 = 0.25. A value above 1 is impossible, because no spot can move farther than the solvent."
+        },
+        {
+          "id": "properties-and-lab-later-1",
+          "kind": "delayed",
+          "stem": "What makes a good solvent for recrystallization?",
+          "options": [
+            "It dissolves the solid well when cold",
+            "It dissolves the solid when hot but not when cold",
+            "It reacts with the solid",
+            "It boils above the melting point of the solid"
+          ],
+          "answer": 1,
+          "explanation": "The solid must go into solution when hot and come back out on cooling, leaving impurities behind in the liquid."
+        },
+        {
+          "id": "properties-and-lab-later-2",
+          "kind": "delayed",
+          "stem": "A solid melts over 110–121 °C, while the pure compound melts at 122 °C. What does this suggest?",
+          "options": [
+            "The sample is pure",
+            "The sample is a different isomer with a higher melting point",
+            "The thermometer was read too fast",
+            "The sample contains impurities"
+          ],
+          "answer": 3,
+          "explanation": "Impurities disturb the crystal, which lowers the melting point and spreads it over a wider range."
+        },
+        {
+          "id": "properties-and-lab-later-3",
+          "kind": "delayed",
+          "stem": "Two liquids boil at 78 °C and 88 °C. Which method separates them best?",
+          "options": [
+            "Simple distillation",
+            "Filtration",
+            "Fractional distillation",
+            "Recrystallization"
+          ],
+          "answer": 2,
+          "explanation": "The gap is less than about 25 °C, so a fractionating column is needed. It gives many small evaporations in a row."
+        }
+      ],
+      "cards": [
+        "oca-properties-and-lab-1",
+        "oca-properties-and-lab-2",
+        "oca-properties-and-lab-3",
+        "oca-properties-and-lab-4",
+        "oca-properties-and-lab-5",
+        "oca-properties-and-lab-6",
+        "oca-properties-and-lab-7",
+        "oca-properties-and-lab-8",
+        "oca-properties-and-lab-9",
+        "oca-properties-and-lab-10"
+      ],
+      "questionIds": [],
+      "passages": [],
+      "repairs": [],
+      "source": {
+        "title": "OpenStax Organic Chemistry · Noncovalent Interactions between Molecules",
+        "url": "https://openstax.org/books/organic-chemistry/pages/2-12-noncovalent-interactions-between-molecules"
+      },
+      "placementEligible": false,
+      "skills": [
+        "skill-1",
+        "skill-2",
+        "skill-3"
+      ],
+      "topics": [
+        "Structure: polarity",
+        "Structure: intermolecular forces",
+        "Structure: solubility",
+        "Structure: melting/boiling point",
+        "Laboratory theory & techniques: chromatography",
+        "Laboratory theory & techniques: extractions",
+        "Laboratory theory & techniques: recrystallization",
+        "Laboratory theory & techniques: distillation"
+      ],
+      "provenance": {
+        "origin": "new",
+        "mcatUnit": null,
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "spectroscopy",
+      "section": "ochem",
+      "chapter": "oc-acidbase",
+      "categories": [
+        "OC-4"
+      ],
+      "title": "Reading spectra: IR and NMR",
+      "subtitle": "Formula first, IR for the group, NMR for the skeleton.",
+      "minutes": 17,
+      "prerequisites": [],
+      "blocks": [
+        {
+          "title": "Start with the formula and IR",
+          "text": "Degrees of unsaturation count rings plus pi bonds: (2C + 2 + N − H − X) ÷ 2. Four or more suggests a benzene ring. Infrared shows which bonds are present. Look in three places. A broad band near 3300 is an O–H of an alcohol, and a very broad one from 2500 to 3300 is the O–H of a carboxylic acid. A strong, sharp band near 1700 is C=O. A band near 2200 is a C≡N or C≡C. Just above 3000 is C–H on sp² carbon, and just below is C–H on sp³ carbon. All are in cm⁻¹."
+        },
+        {
+          "title": "Proton NMR in four questions",
+          "text": "How many signals? One for each kind of hydrogen. Where? Alkyl is 0.9 to 1.5 ppm, next to C=O is about 2 to 2.5, on a carbon attached to O or a halogen is 3 to 4, alkene is 5 to 6.5, benzene is 7 to 8, aldehyde is 9 to 10, and carboxylic acid is 10 to 12. How big? The area gives the ratio of hydrogens. What splitting? A signal with n equal neighboring hydrogens splits into n + 1 lines. An ethyl group shows a quartet for 2H and a triplet for 3H. Hydrogens on O and N usually do not split."
+        },
+        {
+          "title": "Carbon NMR and putting it together",
+          "text": "Carbon-13 NMR gives one signal for each kind of carbon, usually without splitting. The ranges are about 0 to 50 for alkyl, 50 to 90 for C–O, 100 to 150 for alkene and benzene, 160 to 185 for acids and esters, and 190 to 220 for aldehydes and ketones. Fewer signals than carbons means symmetry. To solve a structure, work in order: unsaturation, IR group, number of signals, then pieces from splitting. Finally, check that your answer fits every piece of data."
+        }
+      ],
+      "example": {
+        "prompt": "C4H8O2 has a strong IR band at 1740 and no broad O–H. Its ¹H NMR shows a triplet (3H, 1.2), a singlet (3H, 2.0) and a quartet (2H, 4.1). What is it?",
+        "reasoning": "One degree of unsaturation is the C=O. No O–H rules out an acid, so an ester fits. The triplet and quartet are an ethyl group, and 4.1 ppm puts its CH2 on oxygen. The singlet at 2.0 is a CH3 next to C=O. The answer is ethyl acetate. Methyl propanoate has the same pieces, but its singlet would sit near 3.7."
+      },
+      "prediction": "Predict how many ¹³C signals para-xylene (1,4-dimethylbenzene) shows.",
+      "lab": null,
+      "questions": [
+        {
+          "id": "spectroscopy-0",
+          "kind": "diagnostic",
+          "stem": "Which IR band points to a ketone?",
+          "options": [
+            "Strong, near 1715 cm⁻¹",
+            "Broad, near 3300 cm⁻¹",
+            "Sharp, near 2200 cm⁻¹",
+            "Medium, near 1000 cm⁻¹"
+          ],
+          "answer": 0,
+          "explanation": "C=O stretches are strong and fall near 1700. The broad band near 3300 is an O–H, and 2200 is a triple bond."
+        },
+        {
+          "id": "spectroscopy-1",
+          "kind": "check",
+          "stem": "How many degrees of unsaturation does C8H8O have?",
+          "options": [
+            "3",
+            "4",
+            "5",
+            "8"
+          ],
+          "answer": 2,
+          "explanation": "(2 × 8 + 2 − 8) ÷ 2 = 5. Oxygen is ignored. Five fits a benzene ring (4) plus one C=O."
+        },
+        {
+          "id": "spectroscopy-2",
+          "kind": "check",
+          "stem": "In ¹H NMR, what does a CH2 next to a CH3, with no other neighbors, look like?",
+          "options": [
+            "Singlet",
+            "Doublet",
+            "Triplet",
+            "Quartet"
+          ],
+          "answer": 3,
+          "explanation": "Three neighboring hydrogens give 3 + 1 = 4 lines. The CH3 shows as a triplet because it sees two neighbors."
+        },
+        {
+          "id": "spectroscopy-later-1",
+          "kind": "delayed",
+          "stem": "A ¹H NMR signal appears at 9.8 ppm. Which group is most likely?",
+          "options": [
+            "Alkene",
+            "Benzene ring",
+            "Alcohol",
+            "Aldehyde"
+          ],
+          "answer": 3,
+          "explanation": "The H of an aldehyde sits at 9 to 10 ppm. Benzene hydrogens appear at 7 to 8, and alkene at 5 to 6.5."
+        },
+        {
+          "id": "spectroscopy-later-2",
+          "kind": "delayed",
+          "stem": "How many ¹H NMR signals does propan-2-one (acetone) show?",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "6"
+          ],
+          "answer": 0,
+          "explanation": "The two methyl groups are equal by symmetry and there are no other hydrogens, so there is one singlet."
+        },
+        {
+          "id": "spectroscopy-later-3",
+          "kind": "delayed",
+          "stem": "A compound C7H8O shows a 5H signal near 7.3, a 2H singlet at 4.6, and a broad O–H in the IR. What is it?",
+          "options": [
+            "Methoxybenzene",
+            "4-methylphenol",
+            "Benzyl alcohol",
+            "2-methylphenol"
+          ],
+          "answer": 2,
+          "explanation": "Five hydrogens on the ring mean one substituent. The 2H singlet at 4.6 is a CH2 between the ring and oxygen, and the O–H makes it an alcohol. Methoxybenzene would show a 3H singlet near 3.8 and no O–H."
+        }
+      ],
+      "cards": [
+        "oca-spectroscopy-1",
+        "oca-spectroscopy-2",
+        "oca-spectroscopy-3",
+        "oca-spectroscopy-4",
+        "oca-spectroscopy-5",
+        "oca-spectroscopy-6",
+        "oca-spectroscopy-7",
+        "oca-spectroscopy-8",
+        "oca-spectroscopy-9",
+        "oca-spectroscopy-10"
+      ],
+      "questionIds": [],
+      "passages": [],
+      "repairs": [],
+      "source": {
+        "title": "OpenStax Organic Chemistry · Spin–Spin Splitting in 1H NMR Spectra",
+        "url": "https://openstax.org/books/organic-chemistry/pages/13-6-spin-spin-splitting-in-1h-nmr-spectra"
+      },
+      "placementEligible": false,
+      "skills": [
+        "skill-1",
+        "skill-2",
+        "skill-3"
+      ],
+      "topics": [
+        "Spectroscopy: 1H NMR",
+        "Spectroscopy: 13C NMR",
+        "Spectroscopy: infrared",
+        "Spectroscopy: multi-spectra"
+      ],
+      "provenance": {
+        "origin": "new",
+        "mcatUnit": null,
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    }
+  ]
 }

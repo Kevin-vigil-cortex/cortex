@@ -5,6 +5,19 @@
 
 const CHANGELOG = [
   {
+    version: '2.50.0',
+    tag: 'NEW',
+    date: 'January 2, 2027',
+    title: 'The DAT lessons are complete',
+    items: [
+      'DAT preparation now has 57 lessons, up from 21. General Chemistry, Organic Chemistry, math, reading and perceptual ability each have a full set, and all 37 areas of the exam outline have a lesson.',
+      'There are 334 new practice questions in Biology, both chemistries and math, for 550 in all. Every wrong answer comes with the reason it is wrong.',
+      'Each new lesson ends with quick cards, 263 more in all. The perceptual ability lessons have drawings that show the method.',
+      'If you already have a DAT schedule, rebuild it to add the new lessons.',
+      'Full-length DAT tests are still being built. Independent review of the material is still pending.',
+    ],
+  },
+  {
     version: '2.49.0',
     tag: 'NEW',
     date: 'January 2, 2027',

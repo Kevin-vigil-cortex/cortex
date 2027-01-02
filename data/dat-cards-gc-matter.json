@@ -5,7 +5,7 @@
   "authoredOn": "2026-09-16",
   "author": "coding agent (Claude), original text",
   "reviewStatus": "Local authored-content check only; independent subject review pending.",
-  "sourceCheckedOn": "2026-09-16",
+  "sourceCheckedOn": "2027-01-02",
   "contentNote": "Original Cortex flashcard text. The ADA DAT outline is the alignment target only; no ADA, prep-company or forum material is reproduced.",
   "sources": [
     {
@@ -30,6 +30,198 @@
       "section": "gchem",
       "category": "GC-1",
       "topic": "Calculations from balanced equations"
+    },
+    {
+      "id": "mat-gas-laws-1",
+      "front": "The ideal gas law and its units",
+      "back": "PV = nRT. P in atm, V in liters, T in kelvin (°C + 273), R = 0.0821 L·atm/(mol·K).",
+      "section": "gchem",
+      "category": "GC-2",
+      "topic": "Ideal gas law"
+    },
+    {
+      "id": "mat-gas-laws-2",
+      "front": "Boyle’s law",
+      "back": "At constant temperature, P1V1 = P2V2. Half the volume means twice the pressure.",
+      "section": "gchem",
+      "category": "GC-2",
+      "topic": "Boyle's"
+    },
+    {
+      "id": "mat-gas-laws-3",
+      "front": "Charles’s law",
+      "back": "At constant pressure, V1/T1 = V2/T2, with temperature in kelvin.",
+      "section": "gchem",
+      "category": "GC-2",
+      "topic": "Charles's"
+    },
+    {
+      "id": "mat-gas-laws-4",
+      "front": "Partial pressure of one gas in a mixture",
+      "back": "Mole fraction of that gas × total pressure. All partial pressures add up to the total.",
+      "section": "gchem",
+      "category": "GC-2",
+      "topic": "Dalton's"
+    },
+    {
+      "id": "mat-gas-laws-5",
+      "front": "Volume of one mole of an ideal gas at 0 °C and 1 atm",
+      "back": "About 22.4 L.",
+      "section": "gchem",
+      "category": "GC-2",
+      "topic": "Ideal gas law"
+    },
+    {
+      "id": "mat-gas-laws-6",
+      "front": "What sets the average kinetic energy of a gas?",
+      "back": "Only the kelvin temperature. At one temperature, lighter molecules move faster.",
+      "section": "gchem",
+      "category": "GC-2",
+      "topic": "Kinetic molecular theory of gases"
+    },
+    {
+      "id": "mat-gas-laws-7",
+      "front": "Gas collected over water: what must you subtract?",
+      "back": "The vapor pressure of water at that temperature, to get the pressure of the dry gas.",
+      "section": "gchem",
+      "category": "GC-2",
+      "topic": "Dalton's"
+    },
+    {
+      "id": "mat-gas-laws-8",
+      "front": "When do real gases stray from ideal behavior?",
+      "back": "At high pressure and low temperature, when particles are close together and slow.",
+      "section": "gchem",
+      "category": "GC-2",
+      "topic": "Kinetic molecular theory of gases"
+    },
+    {
+      "id": "mat-liquids-and-solids-1",
+      "front": "What a molecule needs to hydrogen bond with itself",
+      "back": "An H bonded to N, O or F, plus a lone pair on N, O or F.",
+      "section": "gchem",
+      "category": "GC-3",
+      "topic": "Intermolecular forces"
+    },
+    {
+      "id": "mat-liquids-and-solids-2",
+      "front": "Forces between molecules of similar size, weakest to strongest",
+      "back": "Dispersion, dipole-dipole, hydrogen bonding. Ion-dipole is stronger still.",
+      "section": "gchem",
+      "category": "GC-3",
+      "topic": "Intermolecular forces"
+    },
+    {
+      "id": "mat-liquids-and-solids-3",
+      "front": "Stronger forces: effect on boiling point and vapor pressure",
+      "back": "Boiling point goes up. Vapor pressure goes down.",
+      "section": "gchem",
+      "category": "GC-3",
+      "topic": "Vapor pressure"
+    },
+    {
+      "id": "mat-liquids-and-solids-4",
+      "front": "Definition of boiling",
+      "back": "Vapor pressure equals the outside pressure. Lower outside pressure means a lower boiling point.",
+      "section": "gchem",
+      "category": "GC-3",
+      "topic": "Vapor pressure"
+    },
+    {
+      "id": "mat-liquids-and-solids-5",
+      "front": "Flat parts of a heating curve",
+      "back": "Melting and boiling. Energy separates particles, so temperature does not change.",
+      "section": "gchem",
+      "category": "GC-3",
+      "topic": "Phase changes"
+    },
+    {
+      "id": "mat-liquids-and-solids-6",
+      "front": "Triple point and critical point",
+      "back": "Triple point: solid, liquid and gas coexist. Critical point: beyond it, liquid and gas are one fluid.",
+      "section": "gchem",
+      "category": "GC-3",
+      "topic": "Phase changes"
+    },
+    {
+      "id": "mat-liquids-and-solids-7",
+      "front": "Four types of solid and one clue for each",
+      "back": "Molecular: low melting. Ionic: brittle, conducts when molten. Metallic: bends, conducts. Network: extremely hard.",
+      "section": "gchem",
+      "category": "GC-3",
+      "topic": "Structures"
+    },
+    {
+      "id": "mat-liquids-and-solids-8",
+      "front": "Polar bonds but a nonpolar molecule: how?",
+      "back": "The bond dipoles cancel by symmetry, as in CO2 and CCl4.",
+      "section": "gchem",
+      "category": "GC-3",
+      "topic": "Polarity"
+    },
+    {
+      "id": "mat-solutions-1",
+      "front": "Molarity versus molality",
+      "back": "Molarity: moles per liter of solution. Molality: moles per kilogram of solvent.",
+      "section": "gchem",
+      "category": "GC-4",
+      "topic": "Concentration calculations"
+    },
+    {
+      "id": "mat-solutions-2",
+      "front": "Dilution equation",
+      "back": "M1V1 = M2V2. V2 is the final volume, not the volume of water added.",
+      "section": "gchem",
+      "category": "GC-4",
+      "topic": "Concentration calculations"
+    },
+    {
+      "id": "mat-solutions-3",
+      "front": "Four colligative properties",
+      "back": "Lower vapor pressure, higher boiling point, lower freezing point, higher osmotic pressure.",
+      "section": "gchem",
+      "category": "GC-4",
+      "topic": "Properties: colligative"
+    },
+    {
+      "id": "mat-solutions-4",
+      "front": "Particles per formula unit (i) for glucose, NaCl, CaCl2",
+      "back": "1, 2 and 3.",
+      "section": "gchem",
+      "category": "GC-4",
+      "topic": "Properties: colligative"
+    },
+    {
+      "id": "mat-solutions-5",
+      "front": "Size of the freezing point drop",
+      "back": "i × K × molality. For water, K = 1.86 °C per molal.",
+      "section": "gchem",
+      "category": "GC-4",
+      "topic": "Properties: colligative"
+    },
+    {
+      "id": "mat-solutions-6",
+      "front": "Conditions that help a gas dissolve",
+      "back": "Low temperature and a high pressure of that gas.",
+      "section": "gchem",
+      "category": "GC-4",
+      "topic": "Properties: non-colligative"
+    },
+    {
+      "id": "mat-solutions-7",
+      "front": "Force between a dissolved ion and water",
+      "back": "Ion-dipole.",
+      "section": "gchem",
+      "category": "GC-4",
+      "topic": "Forces"
+    },
+    {
+      "id": "mat-solutions-8",
+      "front": "Like dissolves like",
+      "back": "Polar and ionic solutes dissolve in polar solvents. Nonpolar solutes dissolve in nonpolar solvents.",
+      "section": "gchem",
+      "category": "GC-4",
+      "topic": "Polarity"
     }
   ]
 }

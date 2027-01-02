@@ -12,15 +12,627 @@
   },
   "authoredOn": "2026-09-16",
   "author": "coding agent (Claude), original text",
-  "status": "Empty fragment: chapter metadata only; units arrive with content session C5.",
+  "status": "Complete: 4 lessons.",
   "reviewStatus": "Local authored-content check only; independent subject review pending.",
-  "sourceCheckedOn": "2026-09-16",
+  "sourceCheckedOn": "2027-01-02",
   "contentNote": "Original Cortex lesson text and questions. The ADA DAT outline is the alignment target only; no ADA, prep-company or forum material is reproduced.",
   "sources": [
     {
       "title": "OpenStax Organic Chemistry",
       "url": "https://openstax.org/books/organic-chemistry"
+    },
+    {
+      "title": "OpenStax Organic Chemistry · Orientation of Electrophilic Additions: Markovnikov’s Rule",
+      "url": "https://openstax.org/books/organic-chemistry/pages/7-8-orientation-of-electrophilic-additions-markovnikovs-rule"
+    },
+    {
+      "title": "OpenStax Organic Chemistry · Substituent Effects in Electrophilic Substitutions",
+      "url": "https://openstax.org/books/organic-chemistry/pages/16-4-substituent-effects-in-electrophilic-substitutions"
+    },
+    {
+      "title": "OpenStax Organic Chemistry · Nucleophilic Addition of Hydride and Grignard Reagents: Alcohol Formation",
+      "url": "https://openstax.org/books/organic-chemistry/pages/19-7-nucleophilic-addition-of-hydride-and-grignard-reagents-alcohol-formation"
+    },
+    {
+      "title": "OpenStax Organic Chemistry · Alcohols from Carbonyl Compounds: Grignard Reaction",
+      "url": "https://openstax.org/books/organic-chemistry/pages/17-5-alcohols-from-carbonyl-compounds-grignard-reaction"
     }
   ],
-  "units": []
+  "units": [
+    {
+      "id": "alkene-alkyne-reactions",
+      "section": "ochem",
+      "chapter": "oc-synthesis",
+      "categories": [
+        "OC-2",
+        "OC-1"
+      ],
+      "title": "Alkenes, alkynes and radicals",
+      "subtitle": "For each reagent, learn two facts: where groups go, and which face.",
+      "minutes": 16,
+      "prerequisites": [],
+      "blocks": [
+        {
+          "title": "Adding across a double bond",
+          "text": "The pi bond attacks an electron-poor reagent. With HBr, H goes to the carbon that already has more hydrogens, so the more stable carbocation forms and Br ends up on the more substituted carbon (Markovnikov). Water with acid follows the same rule and can rearrange. Hg(OAc)2 then NaBH4 also gives the Markovnikov alcohol but without rearrangement. BH3 then H2O2 and NaOH gives the opposite: OH on the less substituted carbon, with H and OH added to the same face. HBr with peroxides is also anti-Markovnikov, by a radical path. This works for HBr only."
+        },
+        {
+          "title": "Same face or opposite faces",
+          "text": "Br2 and Cl2 add to opposite faces through a bridged ion. In water, OH takes the more substituted carbon and Br the other. H2 with Pd, and OsO4, add to the same face. A peroxyacid such as mCPBA makes an epoxide. Ozone followed by zinc or dimethyl sulfide cuts the double bond and puts C=O on each half. For alkynes, H2 with Lindlar catalyst gives the cis alkene, and sodium in liquid ammonia gives the trans alkene. Water with acid and mercury turns a terminal alkyne into a methyl ketone. BH3 followed by H2O2 gives an aldehyde."
+        },
+        {
+          "title": "Radicals and Diels-Alder",
+          "text": "Alkanes react with Br2 or Cl2 in light by a radical chain: initiation makes radicals, propagation passes them on, and termination joins two. Bromine is picky and replaces a hydrogen on the most substituted carbon. Chlorine is less selective. NBS with light puts Br next to a double bond or a benzene ring. Diels-Alder joins a diene (4 pi electrons) and a dienophile (2) into a six-membered ring in one step. The diene must be able to curl into the s-cis shape, and electron-pulling groups on the dienophile speed it up. Cis groups on the dienophile stay cis."
+        }
+      ],
+      "example": {
+        "prompt": "How do you turn 1-methylcyclohexene into the alcohol with OH on carbon 2, next to the CH3-bearing carbon?",
+        "reasoning": "The OH must go on the less substituted carbon, so this is anti-Markovnikov. Use BH3, then H2O2 and NaOH. H and OH add to the same face, which leaves CH3 and OH trans. Acid and water would put the OH on the same carbon as the methyl."
+      },
+      "prediction": "Predict the product of but-2-yne with sodium in liquid ammonia.",
+      "lab": null,
+      "questions": [
+        {
+          "id": "alkene-alkyne-reactions-0",
+          "kind": "diagnostic",
+          "stem": "What is the main product of propene and HBr, with no peroxides?",
+          "options": [
+            "1-bromopropane",
+            "2-bromopropane",
+            "1,2-dibromopropane",
+            "3-bromopropene"
+          ],
+          "answer": 1,
+          "explanation": "H adds to the end carbon, giving the secondary carbocation, and bromide attacks it. Peroxides would give 1-bromopropane."
+        },
+        {
+          "id": "alkene-alkyne-reactions-1",
+          "kind": "check",
+          "stem": "Which reagents turn but-1-ene into butan-1-ol?",
+          "options": [
+            "H2O and H2SO4",
+            "Hg(OAc)2, then NaBH4",
+            "OsO4, then NaHSO3",
+            "BH3, then H2O2 and NaOH"
+          ],
+          "answer": 3,
+          "explanation": "The OH must end up on the end carbon, which is anti-Markovnikov. The first two give butan-2-ol, and OsO4 gives a diol."
+        },
+        {
+          "id": "alkene-alkyne-reactions-2",
+          "kind": "check",
+          "stem": "How do the two bromines add to cyclohexene?",
+          "options": [
+            "Same face",
+            "Opposite faces",
+            "Both to one carbon",
+            "At random"
+          ],
+          "answer": 1,
+          "explanation": "A bridged bromonium ion blocks one face, so bromide attacks from the other side and the product is trans."
+        },
+        {
+          "id": "alkene-alkyne-reactions-later-1",
+          "kind": "delayed",
+          "stem": "Which reagent turns an alkyne into a cis alkene?",
+          "options": [
+            "Na in liquid NH3",
+            "H2 with Pd on carbon",
+            "H2 with Lindlar catalyst",
+            "NaNH2"
+          ],
+          "answer": 2,
+          "explanation": "The weakened Lindlar catalyst adds two hydrogens to the same face and stops at the alkene. Ordinary Pd goes on to the alkane, and sodium in ammonia gives trans."
+        },
+        {
+          "id": "alkene-alkyne-reactions-later-2",
+          "kind": "delayed",
+          "stem": "Bromine and light react with 2-methylpropane. What is the main product?",
+          "options": [
+            "1-bromo-2-methylpropane",
+            "1,2-dibromopropane",
+            "2-methylpropene",
+            "2-bromo-2-methylpropane"
+          ],
+          "answer": 3,
+          "explanation": "Bromine radicals strongly prefer the hydrogen that leaves the most stable radical, here the tertiary one."
+        },
+        {
+          "id": "alkene-alkyne-reactions-later-3",
+          "kind": "delayed",
+          "stem": "What ring size does a Diels-Alder reaction form?",
+          "options": [
+            "4",
+            "5",
+            "6",
+            "8"
+          ],
+          "answer": 2,
+          "explanation": "Four carbons come from the diene and two from the dienophile."
+        }
+      ],
+      "cards": [
+        "ocy-alkene-alkyne-reactions-1",
+        "ocy-alkene-alkyne-reactions-2",
+        "ocy-alkene-alkyne-reactions-3",
+        "ocy-alkene-alkyne-reactions-4",
+        "ocy-alkene-alkyne-reactions-5",
+        "ocy-alkene-alkyne-reactions-6",
+        "ocy-alkene-alkyne-reactions-7",
+        "ocy-alkene-alkyne-reactions-8",
+        "ocy-alkene-alkyne-reactions-9",
+        "ocy-alkene-alkyne-reactions-10"
+      ],
+      "questionIds": [],
+      "passages": [],
+      "repairs": [],
+      "source": {
+        "title": "OpenStax Organic Chemistry · Orientation of Electrophilic Additions: Markovnikov’s Rule",
+        "url": "https://openstax.org/books/organic-chemistry/pages/7-8-orientation-of-electrophilic-additions-markovnikovs-rule"
+      },
+      "placementEligible": true,
+      "skills": [
+        "skill-1",
+        "skill-2",
+        "skill-3"
+      ],
+      "topics": [
+        "One-step: reactions of alkenes/alkynes",
+        "One-step: radical reactions",
+        "One-step: other reactions",
+        "Curved arrows: addition",
+        "Curved arrows: free radical",
+        "Curved arrows: other (e.g., Diels-Alder)"
+      ],
+      "provenance": {
+        "origin": "new",
+        "mcatUnit": null,
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "alcohols-ethers-aromatics",
+      "section": "ochem",
+      "chapter": "oc-synthesis",
+      "categories": [
+        "OC-2"
+      ],
+      "title": "Alcohols, epoxides and benzene rings",
+      "subtitle": "Turn OH into a leaving group, open rings by conditions, and let substituents steer.",
+      "minutes": 16,
+      "prerequisites": [],
+      "blocks": [
+        {
+          "title": "Alcohols",
+          "text": "An OH group leaves only after it is changed. Acid turns it into water. SOCl2 and PBr3 turn a primary or secondary alcohol into a chloride or bromide, with inversion. Tosyl chloride turns it into a tosylate, a good leaving group, without changing the stereocenter. Concentrated H2SO4 with heat removes water and gives the alkene. For oxidation, PCC stops a primary alcohol at the aldehyde, while chromic acid (Na2Cr2O7 in acid) goes on to the carboxylic acid. Both turn a secondary alcohol into a ketone. Tertiary alcohols do not oxidize this way."
+        },
+        {
+          "title": "Ethers and epoxides",
+          "text": "The Williamson reaction makes an ether from an alkoxide and a primary halide by SN2. Put the crowded part in the alkoxide, not the halide, or elimination wins. Ethers are mostly unreactive, but excess HBr or HI with heat splits them. Epoxides are reactive because their three-membered ring is strained. With a strong nucleophile, attack is at the less crowded carbon. In acid, attack is at the more substituted carbon. In both cases the nucleophile comes from the back, so the two groups end up trans on a ring."
+        },
+        {
+          "title": "Benzene rings",
+          "text": "Benzene keeps its ring and swaps a hydrogen for an electrophile. Bromine needs FeBr3, nitration uses HNO3 and H2SO4, and Friedel-Crafts reactions use AlCl3 to add alkyl or acyl groups. Groups already on the ring steer the next one. OH, OR, NH2 and alkyl groups speed the reaction and send it ortho and para. NO2, C=O, CN and SO3H slow it and send it meta. Halogens are the odd ones: they slow it but direct ortho and para. Friedel-Crafts fails on a strongly deactivated ring. KMnO4 turns an alkyl side chain with a hydrogen next to the ring into COOH."
+        }
+      ],
+      "example": {
+        "prompt": "Make meta-bromonitrobenzene from benzene. In which order?",
+        "reasoning": "The product is meta, so the group already on the ring must be a meta director. Nitro is, and bromine is not. Nitrate first with HNO3 and H2SO4, then add Br2 and FeBr3. The other order puts bromine on first and gives ortho and para products instead."
+      },
+      "prediction": "Predict where methoxide attacks 2,2-dimethyloxirane, and then where methanol with acid attacks.",
+      "lab": null,
+      "questions": [
+        {
+          "id": "alcohols-ethers-aromatics-0",
+          "kind": "diagnostic",
+          "stem": "Which reagent turns butan-1-ol into butanal?",
+          "options": [
+            "Na2Cr2O7 in acid",
+            "PCC",
+            "LiAlH4",
+            "SOCl2"
+          ],
+          "answer": 1,
+          "explanation": "PCC works without water and stops at the aldehyde. Chromic acid carries on to butanoic acid."
+        },
+        {
+          "id": "alcohols-ethers-aromatics-1",
+          "kind": "check",
+          "stem": "What does a tertiary alcohol give with chromic acid?",
+          "options": [
+            "A ketone",
+            "An aldehyde",
+            "A carboxylic acid",
+            "No oxidation"
+          ],
+          "answer": 3,
+          "explanation": "The carbon with the OH has no hydrogen to lose, so it cannot form C=O without breaking a C–C bond."
+        },
+        {
+          "id": "alcohols-ethers-aromatics-2",
+          "kind": "check",
+          "stem": "Sodium methoxide opens an epoxide made from propene. Where does methoxide attack?",
+          "options": [
+            "The more substituted carbon",
+            "The oxygen",
+            "The less substituted carbon",
+            "The methyl carbon"
+          ],
+          "answer": 2,
+          "explanation": "A strong nucleophile follows SN2 rules and goes to the less crowded carbon. In acid, attack moves to the more substituted one."
+        },
+        {
+          "id": "alcohols-ethers-aromatics-later-1",
+          "kind": "delayed",
+          "stem": "Where does a second group enter nitrobenzene?",
+          "options": [
+            "Ortho",
+            "Meta",
+            "Para",
+            "Ortho and para equally"
+          ],
+          "answer": 1,
+          "explanation": "The nitro group pulls electrons from the ring, mostly from ortho and para, so meta is the least poor position."
+        },
+        {
+          "id": "alcohols-ethers-aromatics-later-2",
+          "kind": "delayed",
+          "stem": "Which substituent slows substitution but still directs ortho and para?",
+          "options": [
+            "–OH",
+            "–CH3",
+            "–CN",
+            "–Cl"
+          ],
+          "answer": 3,
+          "explanation": "Chlorine pulls electrons through the sigma bond, which slows the reaction, but its lone pairs steady the ortho and para intermediates."
+        },
+        {
+          "id": "alcohols-ethers-aromatics-later-3",
+          "kind": "delayed",
+          "stem": "Which pair makes tert-butyl methyl ether best by the Williamson method?",
+          "options": [
+            "Potassium tert-butoxide and iodomethane",
+            "Sodium methoxide and 2-bromo-2-methylpropane",
+            "Methanol and tert-butanol with base",
+            "Sodium methoxide and 2-methylpropene"
+          ],
+          "answer": 0,
+          "explanation": "SN2 needs an open carbon in the halide, so the methyl must be the halide. The second pair would mostly give an alkene by E2."
+        }
+      ],
+      "cards": [
+        "ocy-alcohols-ethers-aromatics-1",
+        "ocy-alcohols-ethers-aromatics-2",
+        "ocy-alcohols-ethers-aromatics-3",
+        "ocy-alcohols-ethers-aromatics-4",
+        "ocy-alcohols-ethers-aromatics-5",
+        "ocy-alcohols-ethers-aromatics-6",
+        "ocy-alcohols-ethers-aromatics-7",
+        "ocy-alcohols-ethers-aromatics-8",
+        "ocy-alcohols-ethers-aromatics-9",
+        "ocy-alcohols-ethers-aromatics-10"
+      ],
+      "questionIds": [],
+      "passages": [],
+      "repairs": [],
+      "source": {
+        "title": "OpenStax Organic Chemistry · Substituent Effects in Electrophilic Substitutions",
+        "url": "https://openstax.org/books/organic-chemistry/pages/16-4-substituent-effects-in-electrophilic-substitutions"
+      },
+      "placementEligible": false,
+      "skills": [
+        "skill-1",
+        "skill-2",
+        "skill-3"
+      ],
+      "topics": [
+        "One-step: reactions of alcohols",
+        "One-step: reactions of ethers (including epoxides)",
+        "One-step: reactions of aromatics"
+      ],
+      "provenance": {
+        "origin": "new",
+        "mcatUnit": null,
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "carbonyl-reactions",
+      "section": "ochem",
+      "chapter": "oc-synthesis",
+      "categories": [
+        "OC-2"
+      ],
+      "title": "Carbonyl chemistry in three patterns",
+      "subtitle": "Add to it, swap a group on it, or react next to it.",
+      "minutes": 17,
+      "prerequisites": [],
+      "blocks": [
+        {
+          "title": "Aldehydes and ketones: addition",
+          "text": "The carbonyl carbon is electron-poor, so nucleophiles attack it. Aldehydes react faster than ketones because they are less crowded. NaBH4 and LiAlH4 add hydride and give alcohols. A Grignard reagent, RMgX, adds R and gives, after acid, a primary alcohol from formaldehyde, a secondary one from other aldehydes, and a tertiary one from ketones. Water or any O–H destroys a Grignard reagent. Two equivalents of alcohol with acid give an acetal, which protects the carbonyl from bases and nucleophiles. Primary amines give imines, and secondary amines give enamines. A Wittig reagent turns C=O into C=C."
+        },
+        {
+          "title": "Acid derivatives: swapping a group",
+          "text": "When the carbonyl carries a leaving group, the nucleophile adds, and then the group leaves. Reactivity runs acid chloride, anhydride, ester, amide. A more reactive one can be turned into any less reactive one, not the reverse, without extra help. SOCl2 makes an acid chloride from an acid. Acid plus alcohol with acid catalyst gives an ester and water (Fischer), which is reversible. Ester plus NaOH gives a carboxylate and is not reversible. LiAlH4 reduces acids and esters to primary alcohols and amides to amines, but NaBH4 does not. Two equivalents of Grignard turn an ester into a tertiary alcohol."
+        },
+        {
+          "title": "Reactions at the alpha carbon",
+          "text": "Hydrogens on the carbon next to C=O are acidic (pKa about 20) because the enolate spreads its charge to oxygen. An enolate is a carbon nucleophile. With a primary halide it makes a new C–C bond. In the aldol reaction, one enolate attacks another carbonyl and gives a beta-hydroxy carbonyl. Heat then removes water and leaves a conjugated enone. Two esters do the same in the Claisen reaction and give a beta-keto ester. Bases such as LDA form the less substituted enolate. A beta-keto acid loses CO2 when heated."
+        }
+      ],
+      "example": {
+        "prompt": "Turn bromobenzene into benzoic acid.",
+        "reasoning": "The product has one more carbon, so a C–C bond is needed. Mg in dry ether gives phenylmagnesium bromide. Adding CO2 and then acid gives benzoic acid. Cyanide cannot be used here, because SN2 does not happen on a benzene ring."
+      },
+      "prediction": "Predict the product when acetone reacts with ethylmagnesium bromide and then dilute acid.",
+      "lab": null,
+      "questions": [
+        {
+          "id": "carbonyl-reactions-0",
+          "kind": "diagnostic",
+          "stem": "What forms when NaBH4 reacts with cyclohexanone, followed by water?",
+          "options": [
+            "Cyclohexane",
+            "Cyclohexanoic acid",
+            "Cyclohexene",
+            "Cyclohexanol"
+          ],
+          "answer": 3,
+          "explanation": "Hydride adds to the carbonyl carbon, and the oxygen picks up a proton. A ketone gives a secondary alcohol."
+        },
+        {
+          "id": "carbonyl-reactions-1",
+          "kind": "check",
+          "stem": "Which acid derivative reacts fastest with water?",
+          "options": [
+            "Amide",
+            "Ester",
+            "Anhydride",
+            "Acid chloride"
+          ],
+          "answer": 3,
+          "explanation": "Chloride is the best leaving group and does little to steady the carbonyl. Amides are slowest because nitrogen shares its lone pair."
+        },
+        {
+          "id": "carbonyl-reactions-2",
+          "kind": "check",
+          "stem": "Which starting material gives a tertiary alcohol with one equivalent of CH3MgBr, then acid?",
+          "options": [
+            "Formaldehyde",
+            "Propanal",
+            "Butan-2-one",
+            "Methanol"
+          ],
+          "answer": 2,
+          "explanation": "A ketone already has two carbon groups on the carbonyl carbon, and the Grignard adds the third. Methanol would simply destroy the reagent."
+        },
+        {
+          "id": "carbonyl-reactions-later-1",
+          "kind": "delayed",
+          "stem": "What is the purpose of turning a ketone into an acetal?",
+          "options": [
+            "To protect it from bases and nucleophiles",
+            "To make it more reactive",
+            "To reduce it",
+            "To add a carbon"
+          ],
+          "answer": 0,
+          "explanation": "Acetals ignore bases, hydrides and Grignard reagents. Aqueous acid brings the ketone back later."
+        },
+        {
+          "id": "carbonyl-reactions-later-2",
+          "kind": "delayed",
+          "stem": "What does an aldol reaction give after heating?",
+          "options": [
+            "A beta-keto ester",
+            "An alpha,beta-unsaturated carbonyl",
+            "An acetal",
+            "A carboxylic acid"
+          ],
+          "answer": 1,
+          "explanation": "The beta-hydroxy carbonyl loses water and forms a C=C that is conjugated with the C=O. The beta-keto ester is the Claisen product."
+        },
+        {
+          "id": "carbonyl-reactions-later-3",
+          "kind": "delayed",
+          "stem": "Which reagent reduces an ester to a primary alcohol?",
+          "options": [
+            "NaBH4",
+            "PCC",
+            "LiAlH4",
+            "H2 with Lindlar catalyst"
+          ],
+          "answer": 2,
+          "explanation": "LiAlH4 is strong enough for acids, esters and amides. NaBH4 usually stops at aldehydes and ketones."
+        }
+      ],
+      "cards": [
+        "ocy-carbonyl-reactions-1",
+        "ocy-carbonyl-reactions-2",
+        "ocy-carbonyl-reactions-3",
+        "ocy-carbonyl-reactions-4",
+        "ocy-carbonyl-reactions-5",
+        "ocy-carbonyl-reactions-6",
+        "ocy-carbonyl-reactions-7",
+        "ocy-carbonyl-reactions-8",
+        "ocy-carbonyl-reactions-9",
+        "ocy-carbonyl-reactions-10"
+      ],
+      "questionIds": [],
+      "passages": [],
+      "repairs": [],
+      "source": {
+        "title": "OpenStax Organic Chemistry · Nucleophilic Addition of Hydride and Grignard Reagents: Alcohol Formation",
+        "url": "https://openstax.org/books/organic-chemistry/pages/19-7-nucleophilic-addition-of-hydride-and-grignard-reagents-alcohol-formation"
+      },
+      "placementEligible": false,
+      "skills": [
+        "skill-1",
+        "skill-2",
+        "skill-3"
+      ],
+      "topics": [
+        "One-step: reactions of ketones and aldehydes",
+        "One-step: reactions of carboxylic acids/derivatives",
+        "One-step: reactions of alpha-carbonyl compounds"
+      ],
+      "provenance": {
+        "origin": "new",
+        "mcatUnit": null,
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "planning-synthesis",
+      "section": "ochem",
+      "chapter": "oc-synthesis",
+      "categories": [
+        "OC-2"
+      ],
+      "title": "Planning a synthesis backward",
+      "subtitle": "Count carbons, compare groups, then work back from the product.",
+      "minutes": 15,
+      "prerequisites": [],
+      "blocks": [
+        {
+          "title": "Three questions to ask",
+          "text": "First, count carbons in the starting material and the product. If the product has more, a C–C bond must form, and only a few reactions do that: Grignard with a carbonyl, cyanide, an alkyne anion with a primary halide, enolate alkylation, aldol, Claisen, Wittig, Diels-Alder and Friedel-Crafts. Second, compare the functional groups and where they sit. Third, check the stereochemistry. Then work backward, asking at each step what could have made this molecule in one reaction."
+        },
+        {
+          "title": "Useful two-step routes",
+          "text": "Some pairs come up again and again. An alcohol with PCC, then a Grignard reagent, makes a larger alcohol. An alkene to a less substituted alcohol is BH3, then H2O2. Moving a leaving group over by one carbon means eliminating to the alkene, then adding with the other rule. A halide with cyanide, then acid and water, gives a carboxylic acid with one more carbon. A halide with magnesium, then CO2, does the same and also works when SN2 is impossible. A straight-chain alkylbenzene is best made by acylation, then reduction of the ketone, because direct alkylation can rearrange."
+        },
+        {
+          "title": "When there are several groups",
+          "text": "Ask which group reacts first. NaBH4 reduces a ketone and leaves an ester alone, and LiAlH4 reduces both. A Grignard reagent reacts with any O–H, N–H or COOH in the same molecule, so protect those groups or choose another path. To change an ester while keeping a ketone, protect the ketone as an acetal, do the reaction, and then remove the acetal with aqueous acid. On a benzene ring, the order of steps sets the pattern. On the test, cross out any choice with the wrong number of carbons first."
+        }
+      ],
+      "example": {
+        "prompt": "Make 2-methylhexan-2-ol from acetone and a four-carbon alcohol.",
+        "reasoning": "The product has seven carbons: three from acetone and four from butan-1-ol. The OH carbon has two methyls, which came from acetone, so the butyl group was a Grignard reagent. Forward: butan-1-ol with PBr3 gives 1-bromobutane. Mg in ether gives the Grignard. Add acetone, then dilute acid."
+      },
+      "prediction": "Predict a two-step route from 1-bromopropane to butanoic acid.",
+      "lab": null,
+      "questions": [
+        {
+          "id": "planning-synthesis-0",
+          "kind": "diagnostic",
+          "stem": "Which reaction forms a new carbon-carbon bond?",
+          "options": [
+            "Oxidation with PCC",
+            "Acetal formation",
+            "Hydroboration",
+            "Grignard addition to a ketone"
+          ],
+          "answer": 3,
+          "explanation": "The carbon group of the Grignard reagent attacks the carbonyl carbon. The other three change groups but keep the carbon skeleton."
+        },
+        {
+          "id": "planning-synthesis-1",
+          "kind": "check",
+          "stem": "Which steps turn 1-bromobutane into pentanoic acid?",
+          "options": [
+            "NaOH, then PCC",
+            "NaCN, then acid and water with heat",
+            "Mg, then water",
+            "H2O, then Na2Cr2O7 in acid"
+          ],
+          "answer": 1,
+          "explanation": "Cyanide adds one carbon by SN2, and hydrolysis turns C≡N into COOH. The other routes keep four carbons."
+        },
+        {
+          "id": "planning-synthesis-2",
+          "kind": "check",
+          "stem": "A molecule has a ketone and an ester. Which reagent changes only the ketone?",
+          "options": [
+            "LiAlH4",
+            "Excess CH3MgBr",
+            "NaOH and water",
+            "NaBH4"
+          ],
+          "answer": 3,
+          "explanation": "NaBH4 reduces ketones and is too mild for most esters. The first two react with both groups, and NaOH splits the ester."
+        },
+        {
+          "id": "planning-synthesis-later-1",
+          "kind": "delayed",
+          "stem": "Why not make propylbenzene directly from benzene, 1-chloropropane and AlCl3?",
+          "options": [
+            "The carbocation rearranges and gives mostly isopropylbenzene",
+            "Benzene does not react with AlCl3 present",
+            "The product would be meta",
+            "The chloride is too crowded"
+          ],
+          "answer": 0,
+          "explanation": "The primary cation shifts a hydrogen to become secondary. Acylation followed by reduction avoids this, because acylium ions do not rearrange."
+        },
+        {
+          "id": "planning-synthesis-later-2",
+          "kind": "delayed",
+          "stem": "How do you turn 2-bromo-2-methylbutane into an alcohol with OH on carbon 3?",
+          "options": [
+            "NaOH in water",
+            "Base to the alkene, then water and acid",
+            "Base to the alkene, then BH3 and H2O2",
+            "Mg, then CO2"
+          ],
+          "answer": 2,
+          "explanation": "Elimination gives 2-methylbut-2-ene. Hydroboration then puts OH on the less substituted carbon, number 3. Water with acid would put it back on carbon 2."
+        },
+        {
+          "id": "planning-synthesis-later-3",
+          "kind": "delayed",
+          "stem": "A Grignard reagent is added to a molecule with a ketone and a free OH. What happens first?",
+          "options": [
+            "It attacks the ketone",
+            "It takes the proton from the OH",
+            "It replaces the OH",
+            "Nothing"
+          ],
+          "answer": 1,
+          "explanation": "Taking a proton is very fast, and the reagent is destroyed. Protect the OH first or use an extra equivalent."
+        }
+      ],
+      "cards": [
+        "ocy-planning-synthesis-1",
+        "ocy-planning-synthesis-2",
+        "ocy-planning-synthesis-3",
+        "ocy-planning-synthesis-4",
+        "ocy-planning-synthesis-5",
+        "ocy-planning-synthesis-6",
+        "ocy-planning-synthesis-7",
+        "ocy-planning-synthesis-8"
+      ],
+      "questionIds": [],
+      "passages": [],
+      "repairs": [],
+      "source": {
+        "title": "OpenStax Organic Chemistry · Alcohols from Carbonyl Compounds: Grignard Reaction",
+        "url": "https://openstax.org/books/organic-chemistry/pages/17-5-alcohols-from-carbonyl-compounds-grignard-reaction"
+      },
+      "placementEligible": false,
+      "skills": [
+        "skill-1",
+        "skill-2",
+        "skill-3"
+      ],
+      "topics": [
+        "Two-step",
+        "Multi-step",
+        "Reactivity across multiple functional groups",
+        "General"
+      ],
+      "provenance": {
+        "origin": "new",
+        "mcatUnit": null,
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    }
+  ]
 }

@@ -5,7 +5,7 @@
   "authoredOn": "2026-09-16",
   "author": "coding agent (Claude), original text",
   "reviewStatus": "Local authored-content check only; independent subject review pending.",
-  "sourceCheckedOn": "2026-09-16",
+  "sourceCheckedOn": "2027-01-02",
   "contentNote": "Original Cortex flashcard text. The ADA DAT outline is the alignment target only; no ADA, prep-company or forum material is reproduced.",
   "sources": [
     {
@@ -13,5 +13,326 @@
       "url": "https://openstax.org/books/chemistry-2e"
     }
   ],
-  "cards": []
+  "cards": [
+    {
+      "id": "gcr-equilibrium-1",
+      "front": "What K leaves out",
+      "back": "Pure solids and pure liquids.",
+      "section": "gchem",
+      "category": "GC-6",
+      "topic": "Molecular"
+    },
+    {
+      "id": "gcr-equilibrium-2",
+      "front": "What happens to K when you reverse or double a reaction?",
+      "back": "Reverse: 1/K. Double the coefficients: K².",
+      "section": "gchem",
+      "category": "GC-6",
+      "topic": "Molecular"
+    },
+    {
+      "id": "gcr-equilibrium-3",
+      "front": "Q less than K, or greater than K",
+      "back": "Less: runs forward. Greater: runs in reverse. Equal: at equilibrium.",
+      "section": "gchem",
+      "category": "GC-6",
+      "topic": "Calculations"
+    },
+    {
+      "id": "gcr-equilibrium-4",
+      "front": "The only change that alters the value of K",
+      "back": "Temperature.",
+      "section": "gchem",
+      "category": "GC-6",
+      "topic": "Le Chatelier's principle"
+    },
+    {
+      "id": "gcr-equilibrium-5",
+      "front": "Smaller container: which way does a gas equilibrium shift?",
+      "back": "Toward the side with fewer moles of gas. Equal moles means no shift.",
+      "section": "gchem",
+      "category": "GC-6",
+      "topic": "Le Chatelier's principle"
+    },
+    {
+      "id": "gcr-equilibrium-6",
+      "front": "Heating an exothermic reaction",
+      "back": "Shifts toward reactants and lowers K.",
+      "section": "gchem",
+      "category": "GC-6",
+      "topic": "Le Chatelier's principle"
+    },
+    {
+      "id": "gcr-equilibrium-7",
+      "front": "Ksp in terms of solubility s for AgCl and PbCl2",
+      "back": "AgCl: s². PbCl2: 4s³.",
+      "section": "gchem",
+      "category": "GC-6",
+      "topic": "Precipitation"
+    },
+    {
+      "id": "gcr-equilibrium-8",
+      "front": "When does a precipitate form?",
+      "back": "When Q is greater than Ksp. A common ion makes that happen sooner.",
+      "section": "gchem",
+      "category": "GC-6",
+      "topic": "Precipitation"
+    },
+    {
+      "id": "gcr-acids-bases-1",
+      "front": "Six strong acids to know",
+      "back": "HCl, HBr, HI, HNO3, H2SO4 (first proton), HClO4.",
+      "section": "gchem",
+      "category": "GC-5",
+      "topic": "Strength"
+    },
+    {
+      "id": "gcr-acids-bases-2",
+      "front": "pH and pOH at 25 °C",
+      "back": "pH = −log[H+]. pH + pOH = 14.",
+      "section": "gchem",
+      "category": "GC-5",
+      "topic": "pH"
+    },
+    {
+      "id": "gcr-acids-bases-3",
+      "front": "What one pH unit means",
+      "back": "A tenfold change in [H+]. Lower pH means more H+.",
+      "section": "gchem",
+      "category": "GC-5",
+      "topic": "pH"
+    },
+    {
+      "id": "gcr-acids-bases-4",
+      "front": "[H+] of a weak acid, quick estimate",
+      "back": "About the square root of Ka × C.",
+      "section": "gchem",
+      "category": "GC-5",
+      "topic": "Calculations"
+    },
+    {
+      "id": "gcr-acids-bases-5",
+      "front": "Buffer pH",
+      "back": "pKa + log([base]/[acid]). Equal amounts give pH = pKa.",
+      "section": "gchem",
+      "category": "GC-5",
+      "topic": "Calculations"
+    },
+    {
+      "id": "gcr-acids-bases-6",
+      "front": "Acid, base and conjugate base",
+      "back": "An acid gives a proton and a base takes one. The acid minus its proton is its conjugate base.",
+      "section": "gchem",
+      "category": "GC-5",
+      "topic": "Bronsted-Lowry reactions"
+    },
+    {
+      "id": "gcr-acids-bases-7",
+      "front": "Strong acid: how strong is its conjugate base?",
+      "back": "Very weak. Chloride does not act as a base in water.",
+      "section": "gchem",
+      "category": "GC-5",
+      "topic": "Strength"
+    },
+    {
+      "id": "gcr-acids-bases-8",
+      "front": "pH at equivalence: weak acid with strong base",
+      "back": "Above 7, because the conjugate base remains.",
+      "section": "gchem",
+      "category": "GC-5",
+      "topic": "Calculations"
+    },
+    {
+      "id": "gcr-thermochemistry-1",
+      "front": "Heat to change temperature, and heat to change phase",
+      "back": "Temperature: q = mcΔT. Phase: amount × heat of fusion or vaporization, at constant temperature.",
+      "section": "gchem",
+      "category": "GC-7",
+      "topic": "Heat transfer"
+    },
+    {
+      "id": "gcr-thermochemistry-2",
+      "front": "Sign of ΔH for exothermic and endothermic",
+      "back": "Exothermic: negative, heat released. Endothermic: positive, heat absorbed.",
+      "section": "gchem",
+      "category": "GC-7",
+      "topic": "Enthalpies and entropies"
+    },
+    {
+      "id": "gcr-thermochemistry-3",
+      "front": "ΔH from bond energies",
+      "back": "Bonds broken minus bonds formed.",
+      "section": "gchem",
+      "category": "GC-7",
+      "topic": "Enthalpies and entropies"
+    },
+    {
+      "id": "gcr-thermochemistry-4",
+      "front": "ΔH from formation enthalpies",
+      "back": "Sum for products minus sum for reactants, with coefficients. Elements in standard form are zero.",
+      "section": "gchem",
+      "category": "GC-7",
+      "topic": "Hess's law"
+    },
+    {
+      "id": "gcr-thermochemistry-5",
+      "front": "Flip or double a reaction: effect on ΔH",
+      "back": "Flip: change the sign. Double: double it.",
+      "section": "gchem",
+      "category": "GC-7",
+      "topic": "Hess's law"
+    },
+    {
+      "id": "gcr-thermochemistry-6",
+      "front": "The free energy equation",
+      "back": "ΔG = ΔH − TΔS, T in kelvin. Negative ΔG is spontaneous.",
+      "section": "gchem",
+      "category": "GC-7",
+      "topic": "Spontaneity"
+    },
+    {
+      "id": "gcr-thermochemistry-7",
+      "front": "ΔH and ΔS both positive, or both negative",
+      "back": "Both positive: spontaneous at high temperature. Both negative: at low temperature.",
+      "section": "gchem",
+      "category": "GC-7",
+      "topic": "Spontaneity"
+    },
+    {
+      "id": "gcr-thermochemistry-8",
+      "front": "First and second laws",
+      "back": "First: energy is conserved. Second: the entropy of the universe rises in a spontaneous change.",
+      "section": "gchem",
+      "category": "GC-7",
+      "topic": "Laws of thermodynamics"
+    },
+    {
+      "id": "gcr-kinetics-1",
+      "front": "Finding the order from data",
+      "back": "Change one concentration. Doubling it gives ×1 (order 0), ×2 (order 1) or ×4 (order 2).",
+      "section": "gchem",
+      "category": "GC-8",
+      "topic": "Rate laws"
+    },
+    {
+      "id": "gcr-kinetics-2",
+      "front": "When may coefficients be used as orders?",
+      "back": "Only for a single elementary step.",
+      "section": "gchem",
+      "category": "GC-8",
+      "topic": "Rate laws"
+    },
+    {
+      "id": "gcr-kinetics-3",
+      "front": "Which step sets the rate?",
+      "back": "The slowest step of the mechanism.",
+      "section": "gchem",
+      "category": "GC-8",
+      "topic": "Rate laws"
+    },
+    {
+      "id": "gcr-kinetics-4",
+      "front": "Half-life of a first-order reaction",
+      "back": "0.693/k. It does not depend on the starting amount.",
+      "section": "gchem",
+      "category": "GC-8",
+      "topic": "Half-life"
+    },
+    {
+      "id": "gcr-kinetics-5",
+      "front": "Fraction left after n half-lives",
+      "back": "(1/2)^n: 1/2, 1/4, 1/8, 1/16.",
+      "section": "gchem",
+      "category": "GC-8",
+      "topic": "Half-life"
+    },
+    {
+      "id": "gcr-kinetics-6",
+      "front": "Straight-line graphs by order",
+      "back": "Zero: [A]. First: ln[A]. Second: 1/[A]. All against time.",
+      "section": "gchem",
+      "category": "GC-8",
+      "topic": "Rate laws"
+    },
+    {
+      "id": "gcr-kinetics-7",
+      "front": "What a catalyst does and does not change",
+      "back": "Lowers the activation energy. Does not change ΔH, ΔG or K.",
+      "section": "gchem",
+      "category": "GC-8",
+      "topic": "Activation energy"
+    },
+    {
+      "id": "gcr-kinetics-8",
+      "front": "Catalyst versus intermediate",
+      "back": "A catalyst is used and then made again. An intermediate is made and then used.",
+      "section": "gchem",
+      "category": "GC-8",
+      "topic": "Activation energy"
+    },
+    {
+      "id": "gcr-redox-1",
+      "front": "Oxidation and reduction",
+      "back": "Oxidation is loss of electrons. Reduction is gain.",
+      "section": "gchem",
+      "category": "GC-9",
+      "topic": "Electrochemical concepts and terminology"
+    },
+    {
+      "id": "gcr-redox-2",
+      "front": "Usual oxidation numbers of O, H and F",
+      "back": "O is −2 (−1 in peroxides). H is +1 with nonmetals. F is always −1.",
+      "section": "gchem",
+      "category": "GC-9",
+      "topic": "Determination of oxidation numbers"
+    },
+    {
+      "id": "gcr-redox-3",
+      "front": "Reducing agent",
+      "back": "The species that is oxidized. It gives its electrons away.",
+      "section": "gchem",
+      "category": "GC-9",
+      "topic": "Electrochemical concepts and terminology"
+    },
+    {
+      "id": "gcr-redox-4",
+      "front": "Steps for a half-reaction in acid",
+      "back": "Other atoms, then H2O for O, H+ for H, and electrons for charge.",
+      "section": "gchem",
+      "category": "GC-9",
+      "topic": "Balancing equations"
+    },
+    {
+      "id": "gcr-redox-5",
+      "front": "Cell potential",
+      "back": "E°(cathode) − E°(anode), using reduction potentials. Do not multiply by coefficients.",
+      "section": "gchem",
+      "category": "GC-9",
+      "topic": "Electrochemical calculations"
+    },
+    {
+      "id": "gcr-redox-6",
+      "front": "Anode and cathode",
+      "back": "Anode: oxidation. Cathode: reduction. Electrons flow from anode to cathode through the wire.",
+      "section": "gchem",
+      "category": "GC-9",
+      "topic": "Electrochemical concepts and terminology"
+    },
+    {
+      "id": "gcr-redox-7",
+      "front": "ΔG° and E°",
+      "back": "ΔG° = −nFE°. Positive E° means spontaneous.",
+      "section": "gchem",
+      "category": "GC-9",
+      "topic": "Electrochemical calculations"
+    },
+    {
+      "id": "gcr-redox-8",
+      "front": "Charge, current and moles of electrons",
+      "back": "Coulombs = amps × seconds. One mole of electrons is about 96,500 C.",
+      "section": "gchem",
+      "category": "GC-9",
+      "topic": "Electrochemical calculations"
+    }
+  ]
 }

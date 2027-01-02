@@ -5,7 +5,7 @@
   "authoredOn": "2026-09-16",
   "author": "coding agent (Claude), original text",
   "reviewStatus": "Local authored-content check only; independent subject review pending.",
-  "sourceCheckedOn": "2026-09-16",
+  "sourceCheckedOn": "2027-01-02",
   "contentNote": "Original Cortex flashcard text. The ADA DAT outline is the alignment target only; no ADA, prep-company or forum material is reproduced.",
   "sources": [
     {
@@ -30,6 +30,126 @@
       "section": "qr",
       "category": "QR-3",
       "topic": "Two-quantity comparison"
+    },
+    {
+      "id": "qrm-algebra-essentials-1",
+      "front": "When does an inequality sign flip?",
+      "back": "When you multiply or divide both sides by a negative number.",
+      "section": "qr",
+      "category": "QR-1",
+      "topic": "Inequalities"
+    },
+    {
+      "id": "qrm-algebra-essentials-2",
+      "front": "|x − a| < k and |x − a| > k",
+      "back": "Less than: between a − k and a + k. Greater than: outside that range.",
+      "section": "qr",
+      "category": "QR-1",
+      "topic": "Absolute value"
+    },
+    {
+      "id": "qrm-algebra-essentials-3",
+      "front": "Exponent rules, same base",
+      "back": "Multiply: add. Divide: subtract. Power of a power: multiply. Negative: one over.",
+      "section": "qr",
+      "category": "QR-1",
+      "topic": "Exponential notation"
+    },
+    {
+      "id": "qrm-algebra-essentials-4",
+      "front": "Ratio 3 to 5: what fraction is the first part?",
+      "back": "3/8. Add the parts to get the whole.",
+      "section": "qr",
+      "category": "QR-1",
+      "topic": "Ratios and proportions"
+    },
+    {
+      "id": "qrm-algebra-essentials-5",
+      "front": "Parallel and perpendicular slopes",
+      "back": "Parallel: equal. Perpendicular: multiply to −1.",
+      "section": "qr",
+      "category": "QR-1",
+      "topic": "Graphical analysis"
+    },
+    {
+      "id": "qrm-data-and-sufficiency-1",
+      "front": "Percent change",
+      "back": "(new − old) ÷ old × 100. Always divide by the starting value.",
+      "section": "qr",
+      "category": "QR-2",
+      "topic": "Percent change from data"
+    },
+    {
+      "id": "qrm-data-and-sufficiency-2",
+      "front": "Comparing counts from groups of different size",
+      "back": "Divide each count by its own group total first.",
+      "section": "qr",
+      "category": "QR-2",
+      "topic": "Rates from data"
+    },
+    {
+      "id": "qrm-data-and-sufficiency-3",
+      "front": "Order of work for two statements",
+      "back": "Statement 1 alone, then statement 2 alone, and only then both together.",
+      "section": "qr",
+      "category": "QR-2",
+      "topic": "Data sufficiency"
+    },
+    {
+      "id": "qrm-data-and-sufficiency-4",
+      "front": "Is a certain “no” enough?",
+      "back": "Yes. A statement is sufficient if it always gives the same answer, yes or no.",
+      "section": "qr",
+      "category": "QR-2",
+      "topic": "Sufficiency of a single statement"
+    },
+    {
+      "id": "qrm-data-and-sufficiency-5",
+      "front": "Percent or percentage points?",
+      "back": "10% to 12% is a rise of 2 points, and a rise of 20%.",
+      "section": "qr",
+      "category": "QR-2",
+      "topic": "Reading a graph"
+    },
+    {
+      "id": "qrm-probability-and-statistics-1",
+      "front": "Fast form of the mean",
+      "back": "Sum = mean × count.",
+      "section": "qr",
+      "category": "QR-4",
+      "topic": "Mean, median and mode"
+    },
+    {
+      "id": "qrm-probability-and-statistics-2",
+      "front": "Add a constant, or multiply by one: effect on standard deviation",
+      "back": "Adding: no change. Multiplying: it is multiplied by the same size.",
+      "section": "qr",
+      "category": "QR-4",
+      "topic": "Range and standard deviation"
+    },
+    {
+      "id": "qrm-probability-and-statistics-3",
+      "front": "Order matters, or does not",
+      "back": "Matters: 8 × 7 × 6. Does not: divide that by 3 × 2 × 1.",
+      "section": "qr",
+      "category": "QR-4",
+      "topic": "Counting and combinations"
+    },
+    {
+      "id": "qrm-probability-and-statistics-4",
+      "front": "“At least one”",
+      "back": "1 minus the chance of none.",
+      "section": "qr",
+      "category": "QR-4",
+      "topic": "Compound and conditional probability"
+    },
+    {
+      "id": "qrm-probability-and-statistics-5",
+      "front": "The 68, 95, 99.7 rule",
+      "back": "Percent of values within 1, 2 and 3 standard deviations of the mean.",
+      "section": "qr",
+      "category": "QR-4",
+      "topic": "Normal distribution"
     }
   ]
 }

@@ -12,9 +12,9 @@
   },
   "authoredOn": "2026-09-16",
   "author": "coding agent (Claude), original text",
-  "status": "Seed fragment: chapter metadata plus one complete seed unit (curved-arrow-conventions); the remaining units arrive with content session C5.",
+  "status": "Complete: 2 lessons.",
   "reviewStatus": "Local authored-content check only; independent subject review pending.",
-  "sourceCheckedOn": "2026-09-16",
+  "sourceCheckedOn": "2027-01-02",
   "contentNote": "Original Cortex lesson text and questions. The ADA DAT outline is the alignment target only; no ADA, prep-company or forum material is reproduced.",
   "sources": [
     {
@@ -24,6 +24,10 @@
     {
       "title": "OpenStax Organic Chemistry · Using Curved Arrows in Polar Reaction Mechanisms",
       "url": "https://openstax.org/books/organic-chemistry/pages/6-5-using-curved-arrows-in-polar-reaction-mechanisms"
+    },
+    {
+      "title": "OpenStax Organic Chemistry · The E2 Reaction and the Deuterium Isotope Effect",
+      "url": "https://openstax.org/books/organic-chemistry/pages/11-8-the-e2-reaction-and-the-deuterium-isotope-effect"
     }
   ],
   "units": [
@@ -164,6 +168,158 @@
         "mcatUnit": null,
         "reviewStatus": "author-checked",
         "sourceCheckedOn": "2026-09-16"
+      }
+    },
+    {
+      "id": "substitution-elimination",
+      "section": "ochem",
+      "chapter": "oc-mechanisms",
+      "categories": [
+        "OC-1",
+        "OC-2"
+      ],
+      "title": "SN1, SN2, E1 and E2: choosing the path",
+      "subtitle": "Look at the carbon, then the base, then the solvent.",
+      "minutes": 17,
+      "prerequisites": [],
+      "blocks": [
+        {
+          "title": "Two substitutions",
+          "text": "In SN2 the nucleophile attacks from the back as the leaving group leaves, all in one step. The stereocenter turns inside out. Rate depends on both partners. Crowding blocks it: methyl is fastest, then primary, then secondary, and tertiary does not react this way. In SN1 the leaving group leaves first, which makes a carbocation, and the nucleophile then adds from either face, so a stereocenter becomes mostly racemic. Rate depends only on the substrate. Tertiary is best, and allylic and benzylic also work. Good leaving groups are weak bases: I−, Br−, Cl− and tosylate. OH− is a poor one unless acid turns it into water."
+        },
+        {
+          "title": "Two eliminations",
+          "text": "In E2 a strong base removes a hydrogen while the leaving group leaves and the double bond forms, in one step. The hydrogen and leaving group must point in opposite directions (anti). On a cyclohexane that means both are axial. In E1 the leaving group leaves first, and then a weak base removes a hydrogen. Both usually give the more substituted alkene, which is Zaitsev’s rule. A bulky base such as tert-butoxide takes the easier hydrogen and gives the less substituted alkene. Carbocations can rearrange by moving a hydrogen or a methyl group if that makes a more stable one."
+        },
+        {
+          "title": "How to decide",
+          "text": "For a primary carbon, expect SN2, unless the base is strong and bulky, which gives E2. For a tertiary carbon, a strong base gives E2, and a weak nucleophile such as water or alcohol gives SN1 and E1 together. Secondary carbons depend on the reagent: a strong base such as ethoxide mostly gives E2, and a good nucleophile that is a weak base, such as I−, N3− or CN−, gives SN2. Polar solvents without O–H or N–H, such as DMSO and acetone, speed up SN2. Water and alcohols favor SN1 and E1. Heat favors elimination."
+        }
+      ],
+      "example": {
+        "prompt": "Predict the main product of (R)-2-bromobutane with sodium azide in DMSO, and then with potassium tert-butoxide.",
+        "reasoning": "Azide is a good nucleophile and a weak base, and DMSO helps SN2, so the product is (S)-2-azidobutane, with the center inverted. Tert-butoxide is a strong, bulky base. It removes a hydrogen from the less crowded CH3 and gives mostly but-1-ene by E2. The substrate is the same, and the reagent decides."
+      },
+      "prediction": "Predict the reaction when 2-bromo-2-methylpropane is warmed in methanol with no added base.",
+      "lab": null,
+      "questions": [
+        {
+          "id": "substitution-elimination-0",
+          "kind": "diagnostic",
+          "stem": "Which substrate reacts fastest by SN2?",
+          "options": [
+            "2-bromo-2-methylpropane",
+            "2-bromopropane",
+            "Bromobenzene",
+            "Bromomethane"
+          ],
+          "answer": 3,
+          "explanation": "SN2 needs open space behind the carbon, and methyl has the most. Tertiary carbons and benzene rings block attack from the back."
+        },
+        {
+          "id": "substitution-elimination-1",
+          "kind": "check",
+          "stem": "What happens to a stereocenter in an SN2 reaction?",
+          "options": [
+            "It is inverted",
+            "It is kept",
+            "It becomes racemic",
+            "It is destroyed"
+          ],
+          "answer": 0,
+          "explanation": "The nucleophile enters from the side opposite the leaving group, so the other three groups flip over like an umbrella."
+        },
+        {
+          "id": "substitution-elimination-2",
+          "kind": "check",
+          "stem": "For an SN1 reaction, what happens to the rate when the nucleophile concentration is doubled?",
+          "options": [
+            "It doubles",
+            "It rises four times",
+            "It does not change",
+            "It is cut in half"
+          ],
+          "answer": 2,
+          "explanation": "The slow step is the loss of the leaving group, and the nucleophile is not part of it."
+        },
+        {
+          "id": "substitution-elimination-later-1",
+          "kind": "delayed",
+          "stem": "Which conditions give mostly E2 with 2-bromo-2-methylbutane?",
+          "options": [
+            "Water, 25 °C",
+            "Sodium ethoxide in ethanol, warm",
+            "Methanol, no base",
+            "Sodium iodide in acetone"
+          ],
+          "answer": 1,
+          "explanation": "A tertiary carbon with a strong base gives E2. Water and methanol give SN1 and E1, and iodide cannot do SN2 at a tertiary carbon."
+        },
+        {
+          "id": "substitution-elimination-later-2",
+          "kind": "delayed",
+          "stem": "In an E2 reaction on a cyclohexane ring, how must the H and the leaving group be placed?",
+          "options": [
+            "Both equatorial",
+            "One axial, one equatorial",
+            "Both axial, on opposite faces",
+            "Both on the same face"
+          ],
+          "answer": 2,
+          "explanation": "The bonds must line up at 180°, and on a chair only two neighboring axial bonds do that."
+        },
+        {
+          "id": "substitution-elimination-later-3",
+          "kind": "delayed",
+          "stem": "Which ion is the best leaving group?",
+          "options": [
+            "F−",
+            "OH−",
+            "NH2−",
+            "I−"
+          ],
+          "answer": 3,
+          "explanation": "A good leaving group is a weak base that is stable alone. Iodide is the conjugate base of a very strong acid."
+        }
+      ],
+      "cards": [
+        "ocm-substitution-elimination-1",
+        "ocm-substitution-elimination-2",
+        "ocm-substitution-elimination-3",
+        "ocm-substitution-elimination-4",
+        "ocm-substitution-elimination-5",
+        "ocm-substitution-elimination-6",
+        "ocm-substitution-elimination-7",
+        "ocm-substitution-elimination-8",
+        "ocm-substitution-elimination-9",
+        "ocm-substitution-elimination-10"
+      ],
+      "questionIds": [],
+      "passages": [],
+      "repairs": [],
+      "source": {
+        "title": "OpenStax Organic Chemistry · The E2 Reaction and the Deuterium Isotope Effect",
+        "url": "https://openstax.org/books/organic-chemistry/pages/11-8-the-e2-reaction-and-the-deuterium-isotope-effect"
+      },
+      "placementEligible": false,
+      "skills": [
+        "skill-1",
+        "skill-2",
+        "skill-3"
+      ],
+      "topics": [
+        "Curved arrows: substitution",
+        "Curved arrows: elimination",
+        "Curved arrows: rearrangements",
+        "Reaction coordinate diagrams",
+        "One-step: substitution (SN1, SN2)",
+        "One-step: elimination (E1, E2)"
+      ],
+      "provenance": {
+        "origin": "new",
+        "mcatUnit": null,
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
       }
     }
   ]

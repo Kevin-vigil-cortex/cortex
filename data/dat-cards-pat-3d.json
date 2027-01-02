@@ -5,7 +5,7 @@
   "authoredOn": "2026-09-16",
   "author": "coding agent (Claude), original text",
   "reviewStatus": "Local authored-content check only; independent subject review pending.",
-  "sourceCheckedOn": "2026-09-16",
+  "sourceCheckedOn": "2027-01-02",
   "contentNote": "Original Cortex flashcard text. The ADA DAT outline is the alignment target only; no ADA, prep-company or forum material is reproduced.",
   "sources": [
     {
@@ -13,5 +13,134 @@
       "url": "https://openstax.org/books/prealgebra-2e"
     }
   ],
-  "cards": []
+  "cards": [
+    {
+      "id": "p3d-aperture-method-1",
+      "front": "What is an outline in this section?",
+      "back": "The shadow from one direction. Lines and dents inside it do not count.",
+      "section": "pat",
+      "category": "PAT-KEY",
+      "topic": "Silhouette derivation"
+    },
+    {
+      "id": "p3d-aperture-method-2",
+      "front": "Which three views should you sketch?",
+      "back": "Front, top and side.",
+      "section": "pat",
+      "category": "PAT-KEY",
+      "topic": "Silhouette derivation"
+    },
+    {
+      "id": "p3d-aperture-method-3",
+      "front": "Four checks on each opening",
+      "back": "Proportion, placement, number of features, mirror image.",
+      "section": "pat",
+      "category": "PAT-KEY",
+      "topic": "Scale and proportion"
+    },
+    {
+      "id": "p3d-aperture-method-4",
+      "front": "Is a mirror-image outline allowed?",
+      "back": "Yes. The object can go in from the front or the back.",
+      "section": "pat",
+      "category": "PAT-KEY",
+      "topic": "Mirror-image discrimination"
+    },
+    {
+      "id": "p3d-view-recognition-method-1",
+      "front": "Which views share width, height and depth?",
+      "back": "Width: top and front. Height: front and end. Depth: top and end.",
+      "section": "pat",
+      "category": "PAT-TFE",
+      "topic": "Orthographic alignment"
+    },
+    {
+      "id": "p3d-view-recognition-method-2",
+      "front": "Solid and dashed lines",
+      "back": "Solid: an edge you can see. Dashed: an edge hidden behind something.",
+      "section": "pat",
+      "category": "PAT-TFE",
+      "topic": "Hidden versus visible edges"
+    },
+    {
+      "id": "p3d-view-recognition-method-3",
+      "front": "Solid and dashed in the same place",
+      "back": "Only the solid line is drawn.",
+      "section": "pat",
+      "category": "PAT-TFE",
+      "topic": "Solid-over-dashed rule"
+    },
+    {
+      "id": "p3d-view-recognition-method-4",
+      "front": "Where is the front of the object in the top view and the end view?",
+      "back": "Bottom of the top view. Left side of the end view.",
+      "section": "pat",
+      "category": "PAT-TFE",
+      "topic": "Depth direction"
+    },
+    {
+      "id": "p3d-cube-counting-method-1",
+      "front": "Quick rule for painted sides",
+      "back": "5 minus the number of cubes touching its four sides and its top.",
+      "section": "pat",
+      "category": "PAT-CUBE",
+      "topic": "Unpainted bottom"
+    },
+    {
+      "id": "p3d-cube-counting-method-2",
+      "front": "When does a hidden cube exist?",
+      "back": "Only when it holds up a cube you can see.",
+      "section": "pat",
+      "category": "PAT-CUBE",
+      "topic": "Hidden support cubes"
+    },
+    {
+      "id": "p3d-cube-counting-method-3",
+      "front": "How do you check a tally?",
+      "back": "The marks for 0 to 5 must add up to the total number of cubes.",
+      "section": "pat",
+      "category": "PAT-CUBE",
+      "topic": "Painted-face tally"
+    },
+    {
+      "id": "p3d-cube-counting-method-4",
+      "front": "Cubes in a straight row on the table",
+      "back": "Ends: 4 painted sides. Middle ones: 3.",
+      "section": "pat",
+      "category": "PAT-CUBE",
+      "topic": "Symmetric rows"
+    },
+    {
+      "id": "p3d-form-development-method-1",
+      "front": "First check in form development",
+      "back": "The number, shape and size of the faces.",
+      "section": "pat",
+      "category": "PAT-FOLD",
+      "topic": "Face-shape elimination"
+    },
+    {
+      "id": "p3d-form-development-method-2",
+      "front": "Opposite faces in a strip of four",
+      "back": "First and third, second and fourth. They never show together at a corner.",
+      "section": "pat",
+      "category": "PAT-FOLD",
+      "topic": "Shading adjacency"
+    },
+    {
+      "id": "p3d-form-development-method-3",
+      "front": "Which side of the pattern is outside?",
+      "back": "The side you see. Folds go away from you.",
+      "section": "pat",
+      "category": "PAT-FOLD",
+      "topic": "Fold direction"
+    },
+    {
+      "id": "p3d-form-development-method-4",
+      "front": "Clockwise order of three faces at a corner",
+      "back": "It stays the same as in the pattern. If it is reversed, the choice is a mirror image.",
+      "section": "pat",
+      "category": "PAT-FOLD",
+      "topic": "Orientation after folding"
+    }
+  ]
 }

@@ -27,7 +27,7 @@
       audience: 'Students preparing for the U.S. Dental Admission Test.',
       prerequisites: 'One year of biology, general chemistry and organic chemistry.',
       scope:
-        '216 original questions across biology, both chemistries and quantitative reasoning; six perceptual-ability generators that draw unlimited new figures; three reading-comprehension passages with 50 questions; the exam\u2019s on-screen calculator. The first lessons, a study schedule and score estimates are open; more lessons and full-length tests are still being built.',
+        '57 lessons covering all 37 areas of the exam outline; 550 original questions across biology, both chemistries and quantitative reasoning; six perceptual-ability generators that draw unlimited new figures; three reading-comprehension passages with 50 questions; the exam\u2019s on-screen calculator. A study schedule and score estimates are open; full-length tests are still being built.',
       time: 'Start with a 15-minute drill',
       action: 'Open DAT',
       kind: 'Exam preparation',

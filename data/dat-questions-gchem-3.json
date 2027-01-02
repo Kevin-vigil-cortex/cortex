@@ -3,10 +3,10 @@
   "version": 1,
   "section": "gchem",
   "layer": 3,
-  "authoredOn": "2026-09-16",
+  "authoredOn": "2027-01-02",
   "author": "coding agent (Claude), original text",
   "reviewStatus": "Local authored-content check only; independent subject review pending.",
-  "sourceCheckedOn": "2026-09-16",
+  "sourceCheckedOn": "2027-01-02",
   "contentNote": "Original Cortex discrete items written to first-year depth. The ADA DAT outline is the alignment target only; no ADA, prep-company or forum material is reproduced.",
   "sources": [
     {
@@ -15,5 +15,1369 @@
     }
   ],
   "lexicalExceptions": [],
-  "items": []
+  "items": [
+    {
+      "id": "gc-1-x4",
+      "section": "gchem",
+      "category": "GC-1",
+      "topic": "Moles and molecular formulas",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "A compound has the empirical formula CH2O and a molar mass of 180 g/mol. What is its molecular formula?",
+      "options": [
+        "C12H24O12",
+        "C2H4O2",
+        "C3H6O3",
+        "CH2O",
+        "C6H12O6"
+      ],
+      "answer": 4,
+      "explanation": "The empirical unit weighs 12 + 2 + 16 = 30 g/mol, and 180 ÷ 30 = 6. Multiply every subscript by 6.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This has a molar mass of 360 g/mol.",
+          "weakest": true
+        },
+        {
+          "i": 1,
+          "why": "This has a molar mass of 60 g/mol."
+        },
+        {
+          "i": 2,
+          "why": "This has a molar mass of 90 g/mol."
+        },
+        {
+          "i": 3,
+          "why": "This has a molar mass of only 30 g/mol."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Determining Empirical and Molecular Formulas",
+          "url": "https://openstax.org/books/chemistry-2e/pages/3-2-determining-empirical-and-molecular-formulas"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-1-x5",
+      "section": "gchem",
+      "category": "GC-1",
+      "topic": "Moles and molecular formulas",
+      "skill": "skill-2",
+      "difficulty": "easy",
+      "format": "standard",
+      "stem": "How many molecules are in 0.50 mol of carbon dioxide?",
+      "options": [
+        "3.0 × 10²³",
+        "6.0 × 10²³",
+        "9.0 × 10²³",
+        "1.2 × 10²⁴",
+        "22 × 10²³"
+      ],
+      "answer": 0,
+      "explanation": "One mole has about 6.0 × 10²³ molecules, and half of that is 3.0 × 10²³. Read the question closely to see whether it asks for molecules or atoms.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "This is the number in one whole mole."
+        },
+        {
+          "i": 2,
+          "why": "This is the number of atoms in 0.50 mol, not molecules."
+        },
+        {
+          "i": 3,
+          "why": "This doubles the number in one mole instead of halving it."
+        },
+        {
+          "i": 4,
+          "why": "This mixes up the mass of half a mole with a count.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Determining Empirical and Molecular Formulas",
+          "url": "https://openstax.org/books/chemistry-2e/pages/3-2-determining-empirical-and-molecular-formulas"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-1-x7",
+      "section": "gchem",
+      "category": "GC-1",
+      "topic": "Density",
+      "skill": "skill-2",
+      "difficulty": "easy",
+      "format": "standard",
+      "stem": "A metal block has a mass of 54 g and raises the water level in a cylinder from 30 mL to 50 mL. What is its density?",
+      "options": [
+        "0.37 g/mL",
+        "1.1 g/mL",
+        "1.8 g/mL",
+        "2.7 g/mL",
+        "34 g/mL"
+      ],
+      "answer": 3,
+      "explanation": "The block pushes aside 50 − 30 = 20 mL of water, which is its volume. Density is 54 ÷ 20 = 2.7 g/mL.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This divides volume by mass."
+        },
+        {
+          "i": 1,
+          "why": "This uses the final level of 50 mL."
+        },
+        {
+          "i": 2,
+          "why": "This uses the starting level of 30 mL."
+        },
+        {
+          "i": 4,
+          "why": "This subtracts 20 from 54.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Measurements",
+          "url": "https://openstax.org/books/chemistry-2e/pages/1-4-measurements"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-2-x2",
+      "section": "gchem",
+      "category": "GC-2",
+      "topic": "Charles's",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "At constant pressure, a balloon holds 2.0 L at 300 K. At what temperature is its volume 3.0 L?",
+      "options": [
+        "200 K",
+        "301 K",
+        "400 K",
+        "450 K",
+        "600 K"
+      ],
+      "answer": 3,
+      "explanation": "Volume and kelvin temperature rise in proportion. The volume grows by a factor of 1.5, so the temperature is 300 × 1.5 = 450 K.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This uses the ratio upside down and would shrink the gas."
+        },
+        {
+          "i": 1,
+          "why": "This adds 1 because the volume rose by 1."
+        },
+        {
+          "i": 2,
+          "why": "This adds 100 K for each liter."
+        },
+        {
+          "i": 4,
+          "why": "This would double the volume to 4.0 L.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Relating Pressure, Volume, Amount, and Temperature: The Ideal Gas Law",
+          "url": "https://openstax.org/books/chemistry-2e/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-2-x5",
+      "section": "gchem",
+      "category": "GC-2",
+      "topic": "Kinetic molecular theory of gases",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "At the same temperature, how does the average speed of hydrogen molecules (2 g/mol) compare with that of oxygen molecules (32 g/mol)?",
+      "options": [
+        "4 times as fast",
+        "2 times as fast",
+        "The same speed",
+        "16 times as fast",
+        "8 times as fast"
+      ],
+      "answer": 0,
+      "explanation": "At one temperature the average kinetic energy is equal, so speed depends on one over the square root of mass. The mass ratio is 16, and its square root is 4.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "This takes the square root of 4, not 16."
+        },
+        {
+          "i": 2,
+          "why": "The average energy is the same, but not the speed.",
+          "weakest": true
+        },
+        {
+          "i": 3,
+          "why": "This forgets the square root."
+        },
+        {
+          "i": 4,
+          "why": "This halves the mass ratio."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · The Kinetic-Molecular Theory",
+          "url": "https://openstax.org/books/chemistry-2e/pages/9-5-the-kinetic-molecular-theory"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-3-x2",
+      "section": "gchem",
+      "category": "GC-3",
+      "topic": "Phase changes",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "On a phase diagram, where do solid, liquid and gas exist together?",
+      "options": [
+        "Normal boiling point",
+        "Triple point",
+        "Critical point",
+        "Anywhere on the solid-gas line",
+        "Normal melting point"
+      ],
+      "answer": 1,
+      "explanation": "The three lines of the diagram meet at one pressure and temperature. At that point, all three phases are in balance.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "Only liquid and gas exist here at 1 atm."
+        },
+        {
+          "i": 2,
+          "why": "Beyond this point, liquid and gas cannot be told apart."
+        },
+        {
+          "i": 3,
+          "why": "Only two phases exist along a line.",
+          "weakest": true
+        },
+        {
+          "i": 4,
+          "why": "Only solid and liquid exist here at 1 atm."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Phase Transitions",
+          "url": "https://openstax.org/books/chemistry-2e/pages/10-3-phase-transitions"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-3-x5",
+      "section": "gchem",
+      "category": "GC-3",
+      "topic": "Polarity",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Which molecule has polar bonds but no overall dipole?",
+      "options": [
+        "H2S",
+        "CHCl3",
+        "HCl",
+        "NH3",
+        "CCl4"
+      ],
+      "answer": 4,
+      "explanation": "The four equal C–Cl dipoles point to the corners of a tetrahedron and cancel. Shape decides whether polar bonds make a polar molecule.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "It is bent, so the dipoles do not cancel."
+        },
+        {
+          "i": 1,
+          "why": "Its three chlorines and one hydrogen do not balance."
+        },
+        {
+          "i": 2,
+          "why": "It has just one bond, and it is polar.",
+          "weakest": true
+        },
+        {
+          "i": 3,
+          "why": "Its dipoles add up toward nitrogen."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Molecular Structure and Polarity",
+          "url": "https://openstax.org/books/chemistry-2e/pages/7-6-molecular-structure-and-polarity"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-4-x2",
+      "section": "gchem",
+      "category": "GC-4",
+      "topic": "Concentration calculations",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "What is the molality of 18 g of glucose (molar mass 180 g/mol) in 500 g of water?",
+      "options": [
+        "0.036 m",
+        "0.050 m",
+        "0.10 m",
+        "0.20 m",
+        "2.0 m"
+      ],
+      "answer": 3,
+      "explanation": "18 g is 0.10 mol, and 500 g of water is 0.500 kg. Molality is 0.10 ÷ 0.500 = 0.20 mol per kilogram.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This divides 18 by 500 and never changes grams to moles."
+        },
+        {
+          "i": 1,
+          "why": "This multiplies 0.10 by 0.500."
+        },
+        {
+          "i": 2,
+          "why": "This is the number of moles, not moles per kilogram."
+        },
+        {
+          "i": 4,
+          "why": "This is off by a factor of ten.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Molarity",
+          "url": "https://openstax.org/books/chemistry-2e/pages/3-3-molarity"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-4-x5",
+      "section": "gchem",
+      "category": "GC-4",
+      "topic": "Forces",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Which force must be overcome when solid NaCl dissolves in water?",
+      "options": [
+        "Ion-ion attraction in the crystal",
+        "O–H bonds inside water",
+        "Dispersion forces between sodium atoms",
+        "Covalent bonds in the crystal",
+        "Hydrogen bonds between sodium and chloride"
+      ],
+      "answer": 0,
+      "explanation": "The pull between Na⁺ and Cl⁻ must be broken. Ion-dipole attractions between the ions and water give back most of the energy this takes.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "These do not break.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "The solid has ions, not atoms."
+        },
+        {
+          "i": 3,
+          "why": "NaCl has ionic bonds."
+        },
+        {
+          "i": 4,
+          "why": "Hydrogen bonds need H bonded to N, O or F."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · The Dissolution Process",
+          "url": "https://openstax.org/books/chemistry-2e/pages/11-1-the-dissolution-process"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-5-x4",
+      "section": "gchem",
+      "category": "GC-5",
+      "topic": "Strength",
+      "skill": "skill-1",
+      "difficulty": "easy",
+      "format": "standard",
+      "stem": "Which of these is a weak acid?",
+      "options": [
+        "HBr",
+        "HClO4",
+        "HNO3",
+        "HI",
+        "HNO2"
+      ],
+      "answer": 4,
+      "explanation": "Nitrous acid separates only slightly in water. The name differs from nitric acid by one oxygen, which makes it a common trap.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This is a strong acid."
+        },
+        {
+          "i": 1,
+          "why": "This is a strong acid."
+        },
+        {
+          "i": 2,
+          "why": "Nitric acid is one of the strong acids."
+        },
+        {
+          "i": 3,
+          "why": "This is a strong acid.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Relative Strengths of Acids and Bases",
+          "url": "https://openstax.org/books/chemistry-2e/pages/14-3-relative-strengths-of-acids-and-bases"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-5-x5",
+      "section": "gchem",
+      "category": "GC-5",
+      "topic": "Strength",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Acid HA has Ka = 1 × 10⁻³ and acid HB has Ka = 1 × 10⁻⁸. Which statement is correct?",
+      "options": [
+        "A⁻ and B⁻ are equally strong bases",
+        "B⁻ is a stronger base than A⁻",
+        "HA has the larger pKa",
+        "HB is the stronger acid",
+        "Both are strong acids"
+      ],
+      "answer": 1,
+      "explanation": "The weaker acid has the stronger conjugate base. HB has the smaller Ka, so B⁻ holds a proton more tightly.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "Their acids differ, so they differ too.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "The pKa of HA is 3 and that of HB is 8."
+        },
+        {
+          "i": 3,
+          "why": "The larger Ka belongs to HA."
+        },
+        {
+          "i": 4,
+          "why": "A Ka far below 1 means a weak acid."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Relative Strengths of Acids and Bases",
+          "url": "https://openstax.org/books/chemistry-2e/pages/14-3-relative-strengths-of-acids-and-bases"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-5-x7",
+      "section": "gchem",
+      "category": "GC-5",
+      "topic": "Calculations",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "What volume of 0.20 M NaOH neutralizes 50 mL of 0.10 M H2SO4?",
+      "options": [
+        "12.5 mL",
+        "25 mL",
+        "50 mL",
+        "75 mL",
+        "100 mL"
+      ],
+      "answer": 2,
+      "explanation": "The acid has 50 × 0.10 = 5.0 mmol, which gives 10 mmol of H⁺. The base needed is 10 ÷ 0.20 = 50 mL.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This halves where it should double."
+        },
+        {
+          "i": 1,
+          "why": "This forgets that H2SO4 gives two protons."
+        },
+        {
+          "i": 3,
+          "why": "No step gives this ratio."
+        },
+        {
+          "i": 4,
+          "why": "This doubles the acid and ignores that the base is twice as strong.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Buffers",
+          "url": "https://openstax.org/books/chemistry-2e/pages/14-6-buffers"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-6-x4",
+      "section": "gchem",
+      "category": "GC-6",
+      "topic": "Le Chatelier's principle",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Argon is added to a rigid container that holds N2O4(g) ⇌ 2 NO2(g) at equilibrium. What happens?",
+      "options": [
+        "No shift",
+        "Shift toward N2O4",
+        "Shift toward NO2",
+        "NO2 reacts with argon",
+        "K increases"
+      ],
+      "answer": 0,
+      "explanation": "The volume is fixed, so the concentrations of N2O4 and NO2 stay the same and Q still equals K. The total pressure rises, but that alone causes no shift.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "This would happen if the volume became smaller."
+        },
+        {
+          "i": 2,
+          "why": "The partial pressures of the reacting gases have not changed."
+        },
+        {
+          "i": 3,
+          "why": "Argon does not react.",
+          "weakest": true
+        },
+        {
+          "i": 4,
+          "why": "Only temperature changes K."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Shifting Equilibria: Le Châtelier's Principle",
+          "url": "https://openstax.org/books/chemistry-2e/pages/13-3-shifting-equilibria-le-chateliers-principle"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-6-x5",
+      "section": "gchem",
+      "category": "GC-6",
+      "topic": "Precipitation",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "The Ksp of CaF2 is written in terms of its molar solubility s. Which is correct?",
+      "options": [
+        "2s²",
+        "27s⁴",
+        "s²",
+        "s³",
+        "4s³"
+      ],
+      "answer": 4,
+      "explanation": "Each CaF2 gives one Ca²⁺ and two F⁻. Ksp is s times (2s)², which is 4s³.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "Exponents must match the coefficients."
+        },
+        {
+          "i": 1,
+          "why": "This is for a salt with a ratio of 1 to 3.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "This is for a salt with one ion of each kind."
+        },
+        {
+          "i": 3,
+          "why": "The fluoride concentration is 2s and must be squared."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Precipitation and Dissolution",
+          "url": "https://openstax.org/books/chemistry-2e/pages/15-1-precipitation-and-dissolution"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-6-x7",
+      "section": "gchem",
+      "category": "GC-6",
+      "topic": "Acid/base",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Sodium acetate is added to a solution of acetic acid. What happens to the pH?",
+      "options": [
+        "It falls to 0",
+        "It rises",
+        "It falls",
+        "It stays the same",
+        "It becomes exactly 7"
+      ],
+      "answer": 1,
+      "explanation": "Acetate is a product of the acid’s ionization. Adding it shifts the balance back toward acetic acid, so [H⁺] falls. This is the common ion effect.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This would need a strong acid.",
+          "weakest": true
+        },
+        {
+          "i": 2,
+          "why": "More acetate uses up H⁺."
+        },
+        {
+          "i": 3,
+          "why": "The equilibrium shifts when a product is added."
+        },
+        {
+          "i": 4,
+          "why": "The acid is still present."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Relative Strengths of Acids and Bases",
+          "url": "https://openstax.org/books/chemistry-2e/pages/14-3-relative-strengths-of-acids-and-bases"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-7-x2",
+      "section": "gchem",
+      "category": "GC-7",
+      "topic": "Hess's law",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Given N2 + O2 → 2 NO with ΔH = +180 kJ, what is ΔH for NO → ½ N2 + ½ O2?",
+      "options": [
+        "−360 kJ",
+        "−180 kJ",
+        "−90 kJ",
+        "+90 kJ",
+        "+180 kJ"
+      ],
+      "answer": 2,
+      "explanation": "Reversing the reaction changes the sign, and halving it halves the value. So ΔH is −180 ÷ 2, which is −90 kJ.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This reverses and doubles."
+        },
+        {
+          "i": 1,
+          "why": "This reverses the reaction but does not halve it."
+        },
+        {
+          "i": 3,
+          "why": "This halves but does not reverse the sign."
+        },
+        {
+          "i": 4,
+          "why": "This is the original value.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Enthalpy",
+          "url": "https://openstax.org/books/chemistry-2e/pages/5-3-enthalpy"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-7-x5",
+      "section": "gchem",
+      "category": "GC-7",
+      "topic": "Enthalpies and entropies",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "Bond energies are H–H 436, Cl–Cl 242 and H–Cl 431 kJ/mol. What is ΔH for H2 + Cl2 → 2 HCl?",
+      "options": [
+        "−862 kJ",
+        "−247 kJ",
+        "−184 kJ",
+        "+184 kJ",
+        "+247 kJ"
+      ],
+      "answer": 2,
+      "explanation": "Bonds broken cost 436 + 242 = 678 kJ, and bonds formed release 2 × 431 = 862 kJ. ΔH is 678 minus 862, or −184 kJ.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This counts only the bonds formed.",
+          "weakest": true
+        },
+        {
+          "i": 1,
+          "why": "This combines 431 with the wrong bonds."
+        },
+        {
+          "i": 3,
+          "why": "This subtracts in the wrong order."
+        },
+        {
+          "i": 4,
+          "why": "This counts only one H–Cl bond formed."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Entropy",
+          "url": "https://openstax.org/books/chemistry-2e/pages/16-2-entropy"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-8-x2",
+      "section": "gchem",
+      "category": "GC-8",
+      "topic": "Rate laws",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "What are the units of k for a second-order reaction when the rate is in M/s?",
+      "options": [
+        "M⁻² s⁻¹",
+        "s⁻¹",
+        "M⁻¹ s⁻¹",
+        "M² s⁻¹",
+        "M s⁻¹"
+      ],
+      "answer": 2,
+      "explanation": "The rate is k times M², so k must be (M/s) ÷ M². That gives one over M per second.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "These are the units for third order."
+        },
+        {
+          "i": 1,
+          "why": "These are the units for first order."
+        },
+        {
+          "i": 3,
+          "why": "No common order gives these units.",
+          "weakest": true
+        },
+        {
+          "i": 4,
+          "why": "These are the units for zero order."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Rate Laws",
+          "url": "https://openstax.org/books/chemistry-2e/pages/12-3-rate-laws"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-8-x5",
+      "section": "gchem",
+      "category": "GC-8",
+      "topic": "Activation energy",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "The forward activation energy is 80 kJ and ΔH is −30 kJ. What is the activation energy of the reverse reaction?",
+      "options": [
+        "30 kJ",
+        "50 kJ",
+        "80 kJ",
+        "110 kJ",
+        "140 kJ"
+      ],
+      "answer": 3,
+      "explanation": "The products lie 30 kJ below the reactants. Going back, the climb is 80 + 30 = 110 kJ.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This is the size of ΔH alone."
+        },
+        {
+          "i": 1,
+          "why": "This subtracts 30 and would fit an endothermic reaction."
+        },
+        {
+          "i": 2,
+          "why": "This holds only when ΔH is zero."
+        },
+        {
+          "i": 4,
+          "why": "This adds ΔH twice.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Catalysis",
+          "url": "https://openstax.org/books/chemistry-2e/pages/12-7-catalysis"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-9-x2",
+      "section": "gchem",
+      "category": "GC-9",
+      "topic": "Determination of oxidation numbers",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "In 2 Na + Cl2 → 2 NaCl, which species is oxidized?",
+      "options": [
+        "Na⁺",
+        "Na",
+        "NaCl",
+        "Cl2",
+        "Cl⁻"
+      ],
+      "answer": 1,
+      "explanation": "Sodium goes from 0 to +1, so it loses an electron. Losing electrons is oxidation, and sodium is therefore the reducing agent.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This is the product, after oxidation has happened."
+        },
+        {
+          "i": 2,
+          "why": "This is the product.",
+          "weakest": true
+        },
+        {
+          "i": 3,
+          "why": "Chlorine gains electrons and is reduced."
+        },
+        {
+          "i": 4,
+          "why": "This is the product of the reduction."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Classifying Chemical Reactions",
+          "url": "https://openstax.org/books/chemistry-2e/pages/4-2-classifying-chemical-reactions"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-9-x5",
+      "section": "gchem",
+      "category": "GC-9",
+      "topic": "Electrochemical calculations",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Ag⁺ + e⁻ → Ag has E° = +0.80 V and Ni²⁺ + 2 e⁻ → Ni has E° = −0.25 V. What is E° for a cell of 2 Ag⁺ + Ni → 2 Ag + Ni²⁺?",
+      "options": [
+        "0.55 V",
+        "1.05 V",
+        "1.35 V",
+        "1.85 V",
+        "2.10 V"
+      ],
+      "answer": 1,
+      "explanation": "Subtract the anode from the cathode: 0.80 − (−0.25) = 1.05 V. Coefficients do not change a potential.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This adds the values with their signs."
+        },
+        {
+          "i": 2,
+          "why": "This doubles the silver value and combines it with the wrong sign for nickel."
+        },
+        {
+          "i": 3,
+          "why": "This doubles the silver value, but potentials are not multiplied."
+        },
+        {
+          "i": 4,
+          "why": "This doubles the whole cell potential.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Electrode and Cell Potentials",
+          "url": "https://openstax.org/books/chemistry-2e/pages/17-3-electrode-and-cell-potentials"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-10-x4",
+      "section": "gchem",
+      "category": "GC-10",
+      "topic": "Lewis-Dot diagrams",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "What is the formal charge on nitrogen in the ammonium ion, NH4⁺?",
+      "options": [
+        "−3",
+        "−1",
+        "0",
+        "+1",
+        "+4"
+      ],
+      "answer": 3,
+      "explanation": "Nitrogen has 5 valence electrons. It has no lone pairs and half of 8 bonding electrons, which is 4, so the formal charge is 5 − 4 = 1.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "This is the oxidation number, not the formal charge.",
+          "weakest": true
+        },
+        {
+          "i": 1,
+          "why": "This would need an extra electron."
+        },
+        {
+          "i": 2,
+          "why": "This is the value in NH3, which has a lone pair."
+        },
+        {
+          "i": 4,
+          "why": "This counts bonds as charge."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Molecular Structure and Polarity",
+          "url": "https://openstax.org/books/chemistry-2e/pages/7-6-molecular-structure-and-polarity"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-10-x5",
+      "section": "gchem",
+      "category": "GC-10",
+      "topic": "Lewis-Dot diagrams",
+      "skill": "skill-2",
+      "difficulty": "hard",
+      "format": "standard",
+      "stem": "Which molecule has a central atom with fewer than eight valence electrons?",
+      "options": [
+        "CF4",
+        "NF3",
+        "BF3",
+        "SF6",
+        "PF5"
+      ],
+      "answer": 2,
+      "explanation": "Boron has three bonds and no lone pair, six electrons in all. This makes BF3 a strong Lewis acid that accepts an electron pair.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "Carbon has four bonds, which makes eight."
+        },
+        {
+          "i": 1,
+          "why": "Nitrogen has three bonds and a lone pair, which makes eight."
+        },
+        {
+          "i": 3,
+          "why": "Sulfur has twelve.",
+          "weakest": true
+        },
+        {
+          "i": 4,
+          "why": "Phosphorus has ten."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Molecular Structure and Polarity",
+          "url": "https://openstax.org/books/chemistry-2e/pages/7-6-molecular-structure-and-polarity"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-10-x7",
+      "section": "gchem",
+      "category": "GC-10",
+      "topic": "Molecular geometry",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "What is the shape of SF4, which has four bonds and one lone pair on sulfur?",
+      "options": [
+        "See-saw",
+        "Trigonal bipyramidal",
+        "T-shaped",
+        "Tetrahedral",
+        "Square planar"
+      ],
+      "answer": 0,
+      "explanation": "Five regions take up a trigonal bipyramidal arrangement. The lone pair sits in the middle plane, where it has more room, and leaves a see-saw shape.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "This is the arrangement of all five regions, not the shape of the atoms."
+        },
+        {
+          "i": 2,
+          "why": "This has three bonds and two lone pairs.",
+          "weakest": true
+        },
+        {
+          "i": 3,
+          "why": "This has four bonds and no lone pair."
+        },
+        {
+          "i": 4,
+          "why": "This has four bonds and two lone pairs."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Molecular Structure and Polarity",
+          "url": "https://openstax.org/books/chemistry-2e/pages/7-6-molecular-structure-and-polarity"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-11-x2",
+      "section": "gchem",
+      "category": "GC-11",
+      "topic": "Transition elements",
+      "skill": "skill-1",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Which property is typical of transition metals and rare among group 2 metals?",
+      "options": [
+        "Being solid at room temperature",
+        "Conducting electricity",
+        "Forming positive ions",
+        "Shining when freshly cut",
+        "Several possible positive charges"
+      ],
+      "answer": 4,
+      "explanation": "Transition metals can lose different numbers of s and d electrons. Iron, for example, forms both Fe²⁺ and Fe³⁺, while group 2 metals form only +2.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "Group 2 metals are solid too.",
+          "weakest": true
+        },
+        {
+          "i": 1,
+          "why": "Group 2 metals conduct too."
+        },
+        {
+          "i": 2,
+          "why": "All metals do this."
+        },
+        {
+          "i": 3,
+          "why": "Most metals do this."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · The Periodic Table",
+          "url": "https://openstax.org/books/chemistry-2e/pages/2-5-the-periodic-table"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-11-x5",
+      "section": "gchem",
+      "category": "GC-11",
+      "topic": "Descriptive chemistry",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Which oxide forms a basic solution in water?",
+      "options": [
+        "P4O10",
+        "SO2",
+        "K2O",
+        "CO2",
+        "N2O5"
+      ],
+      "answer": 2,
+      "explanation": "Oxides of reactive metals react with water to make hydroxides, here KOH. Oxides of nonmetals make acids.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "It forms phosphoric acid."
+        },
+        {
+          "i": 1,
+          "why": "It forms sulfurous acid."
+        },
+        {
+          "i": 3,
+          "why": "It forms carbonic acid."
+        },
+        {
+          "i": 4,
+          "why": "It forms nitric acid.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · The Periodic Table",
+          "url": "https://openstax.org/books/chemistry-2e/pages/2-5-the-periodic-table"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-12-x2",
+      "section": "gchem",
+      "category": "GC-12",
+      "topic": "Binding energy",
+      "skill": "skill-1",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Which nuclide lies near the peak of binding energy per nucleon?",
+      "options": [
+        "⁵⁶Fe",
+        "²H",
+        "²³⁵U",
+        "⁴He",
+        "²³⁸Pu"
+      ],
+      "answer": 0,
+      "explanation": "Binding energy per nucleon rises to a maximum around iron and nickel and then falls slowly. This is why fusion of light nuclei and fission of heavy ones both release energy.",
+      "distractors": [
+        {
+          "i": 1,
+          "why": "This has very little binding energy per nucleon."
+        },
+        {
+          "i": 2,
+          "why": "This lies on the falling side and can release energy by splitting."
+        },
+        {
+          "i": 3,
+          "why": "This is high for its size but below iron."
+        },
+        {
+          "i": 4,
+          "why": "This is heavy and lies below iron.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Nuclear Structure and Stability",
+          "url": "https://openstax.org/books/chemistry-2e/pages/21-1-nuclear-structure-and-stability"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-13-x2",
+      "section": "gchem",
+      "category": "GC-13",
+      "topic": "Equipment",
+      "skill": "skill-2",
+      "difficulty": "medium",
+      "format": "standard",
+      "stem": "Which tool is best for delivering exactly 25.00 mL of a solution in one step?",
+      "options": [
+        "Beaker",
+        "Volumetric flask",
+        "Erlenmeyer flask",
+        "Graduated cylinder",
+        "Volumetric pipet"
+      ],
+      "answer": 4,
+      "explanation": "A volumetric pipet has one mark and is made to deliver one exact volume. A volumetric flask has a similar accuracy but is used for making solutions up to volume.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "It gives only a rough volume."
+        },
+        {
+          "i": 1,
+          "why": "It is made to hold a volume, not to deliver one."
+        },
+        {
+          "i": 2,
+          "why": "Its marks are only rough.",
+          "weakest": true
+        },
+        {
+          "i": 3,
+          "why": "It is less exact than a pipet."
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · Quantitative Chemical Analysis",
+          "url": "https://openstax.org/books/chemistry-2e/pages/4-5-quantitative-chemical-analysis"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "gc-13-x5",
+      "section": "gchem",
+      "category": "GC-13",
+      "topic": "Safety",
+      "skill": "skill-1",
+      "difficulty": "easy",
+      "format": "standard",
+      "stem": "A student splashes dilute acid into an eye. What should be done first?",
+      "options": [
+        "Cover the eye and wait",
+        "Rub the eye",
+        "Add a dilute base to the eye",
+        "Rinse the eye with water for at least 15 minutes",
+        "Finish the experiment first"
+      ],
+      "answer": 3,
+      "explanation": "Plenty of water at an eyewash station dilutes and removes the chemical. Medical help comes next, and nobody should try to neutralize acid in an eye.",
+      "distractors": [
+        {
+          "i": 0,
+          "why": "The acid would stay in contact."
+        },
+        {
+          "i": 1,
+          "why": "This spreads the acid and scratches the surface."
+        },
+        {
+          "i": 2,
+          "why": "This can cause a second injury and releases heat."
+        },
+        {
+          "i": 4,
+          "why": "Delay makes the injury worse.",
+          "weakest": true
+        }
+      ],
+      "provenance": {
+        "origin": "new",
+        "source": {
+          "title": "OpenStax Chemistry 2e · The Dissolution Process",
+          "url": "https://openstax.org/books/chemistry-2e/pages/11-1-the-dissolution-process"
+        },
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    }
+  ]
 }

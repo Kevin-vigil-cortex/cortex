@@ -5,7 +5,7 @@
   "authoredOn": "2026-09-16",
   "author": "coding agent (Claude), original text",
   "reviewStatus": "Local authored-content check only; independent subject review pending.",
-  "sourceCheckedOn": "2026-09-16",
+  "sourceCheckedOn": "2027-01-02",
   "contentNote": "Original Cortex flashcard text. The ADA DAT outline is the alignment target only; no ADA, prep-company or forum material is reproduced.",
   "sources": [
     {
@@ -13,5 +13,326 @@
       "url": "https://openstax.org/books/chemistry-2e"
     }
   ],
-  "cards": []
+  "cards": [
+    {
+      "id": "gcs-electrons-and-orbitals-1",
+      "front": "Atomic number and mass number",
+      "back": "Atomic number: protons. Mass number: protons plus neutrons.",
+      "section": "gchem",
+      "category": "GC-10",
+      "topic": "Sub-atomic particles"
+    },
+    {
+      "id": "gcs-electrons-and-orbitals-2",
+      "front": "Filling order through 4p",
+      "back": "1s, 2s, 2p, 3s, 3p, 4s, 3d, 4p.",
+      "section": "gchem",
+      "category": "GC-10",
+      "topic": "Electron configuration"
+    },
+    {
+      "id": "gcs-electrons-and-orbitals-3",
+      "front": "Which electrons does a transition metal lose first?",
+      "back": "The outer s electrons. Fe2+ is [Ar]3d⁶.",
+      "section": "gchem",
+      "category": "GC-10",
+      "topic": "Electron configuration"
+    },
+    {
+      "id": "gcs-electrons-and-orbitals-4",
+      "front": "Two exceptions in period 4",
+      "back": "Cr: [Ar]4s¹3d⁵. Cu: [Ar]4s¹3d¹⁰.",
+      "section": "gchem",
+      "category": "GC-10",
+      "topic": "Electron configuration"
+    },
+    {
+      "id": "gcs-electrons-and-orbitals-5",
+      "front": "Electrons held by s, p, d and f",
+      "back": "2, 6, 10 and 14.",
+      "section": "gchem",
+      "category": "GC-10",
+      "topic": "Orbital types"
+    },
+    {
+      "id": "gcs-electrons-and-orbitals-6",
+      "front": "Quantum numbers n, l, m and spin",
+      "back": "Shell, shape, orientation and spin direction. l runs from 0 to n − 1.",
+      "section": "gchem",
+      "category": "GC-10",
+      "topic": "Quantum theory"
+    },
+    {
+      "id": "gcs-electrons-and-orbitals-7",
+      "front": "Photon energy",
+      "back": "E = hf. Higher frequency and shorter wavelength mean more energy.",
+      "section": "gchem",
+      "category": "GC-10",
+      "topic": "Quantum theory"
+    },
+    {
+      "id": "gcs-electrons-and-orbitals-8",
+      "front": "Hund’s rule and the Pauli rule",
+      "back": "Hund: one electron per orbital before pairing. Pauli: two per orbital at most, with opposite spins.",
+      "section": "gchem",
+      "category": "GC-10",
+      "topic": "Atomic theory"
+    },
+    {
+      "id": "gcs-bonds-and-shapes-1",
+      "front": "Sigma and pi bonds in single, double and triple bonds",
+      "back": "Single: 1 sigma. Double: 1 sigma, 1 pi. Triple: 1 sigma, 2 pi.",
+      "section": "gchem",
+      "category": "GC-10",
+      "topic": "Bond types"
+    },
+    {
+      "id": "gcs-bonds-and-shapes-2",
+      "front": "More bonds between two atoms: length and strength",
+      "back": "Shorter and stronger.",
+      "section": "gchem",
+      "category": "GC-10",
+      "topic": "Bond types"
+    },
+    {
+      "id": "gcs-bonds-and-shapes-3",
+      "front": "Formal charge",
+      "back": "Valence electrons − nonbonding electrons − half the bonding electrons.",
+      "section": "gchem",
+      "category": "GC-10",
+      "topic": "Lewis-Dot diagrams"
+    },
+    {
+      "id": "gcs-bonds-and-shapes-4",
+      "front": "Regions, shape and angle for 2, 3 and 4",
+      "back": "2: linear, 180°. 3: trigonal planar, 120°. 4: tetrahedral, 109.5°.",
+      "section": "gchem",
+      "category": "GC-10",
+      "topic": "Molecular geometry"
+    },
+    {
+      "id": "gcs-bonds-and-shapes-5",
+      "front": "Shapes of NH3 and H2O",
+      "back": "NH3: trigonal pyramidal, about 107°. H2O: bent, about 104.5°.",
+      "section": "gchem",
+      "category": "GC-10",
+      "topic": "Molecular geometry"
+    },
+    {
+      "id": "gcs-bonds-and-shapes-6",
+      "front": "Hybridization from electron regions",
+      "back": "2: sp. 3: sp². 4: sp³.",
+      "section": "gchem",
+      "category": "GC-10",
+      "topic": "Molecular geometry"
+    },
+    {
+      "id": "gcs-bonds-and-shapes-7",
+      "front": "Two common exceptions to the octet rule",
+      "back": "Boron often has 6. Period 3 and below can have more than 8.",
+      "section": "gchem",
+      "category": "GC-10",
+      "topic": "Lewis-Dot diagrams"
+    },
+    {
+      "id": "gcs-bonds-and-shapes-8",
+      "front": "What makes lattice energy larger?",
+      "back": "Higher ion charges first, then smaller ions.",
+      "section": "gchem",
+      "category": "GC-10",
+      "topic": "Bond types"
+    },
+    {
+      "id": "gcs-periodic-trends-1",
+      "front": "Atomic radius trend",
+      "back": "Shrinks left to right. Grows going down.",
+      "section": "gchem",
+      "category": "GC-11",
+      "topic": "Periodic trends"
+    },
+    {
+      "id": "gcs-periodic-trends-2",
+      "front": "Ionization energy trend and its two dips",
+      "back": "Rises across, falls going down. Dips: B below Be, and O below N.",
+      "section": "gchem",
+      "category": "GC-11",
+      "topic": "Periodic trends"
+    },
+    {
+      "id": "gcs-periodic-trends-3",
+      "front": "Same number of electrons: which ion is smallest?",
+      "back": "The one with the most protons. Mg2+ is smaller than Na+, F− and O2−.",
+      "section": "gchem",
+      "category": "GC-11",
+      "topic": "Periodic trends"
+    },
+    {
+      "id": "gcs-periodic-trends-4",
+      "front": "What a big jump in ionization energy shows",
+      "back": "The next electron comes from a core shell. Count the electrons removed before it.",
+      "section": "gchem",
+      "category": "GC-11",
+      "topic": "Periodic trends"
+    },
+    {
+      "id": "gcs-periodic-trends-5",
+      "front": "Most electronegative element",
+      "back": "Fluorine. Electronegativity rises up and to the right.",
+      "section": "gchem",
+      "category": "GC-11",
+      "topic": "Periodic trends"
+    },
+    {
+      "id": "gcs-periodic-trends-6",
+      "front": "Alkali metal plus water",
+      "back": "Metal hydroxide and hydrogen gas.",
+      "section": "gchem",
+      "category": "GC-11",
+      "topic": "Representative elements"
+    },
+    {
+      "id": "gcs-periodic-trends-7",
+      "front": "Three clues for a transition metal",
+      "back": "Several possible charges, colored compounds, use as catalysts.",
+      "section": "gchem",
+      "category": "GC-11",
+      "topic": "Transition elements"
+    },
+    {
+      "id": "gcs-periodic-trends-8",
+      "front": "Metal oxides and nonmetal oxides in water",
+      "back": "Metal oxides are basic. Nonmetal oxides are acidic.",
+      "section": "gchem",
+      "category": "GC-11",
+      "topic": "Descriptive chemistry"
+    },
+    {
+      "id": "gcs-nuclear-reactions-1",
+      "front": "Effect of alpha decay",
+      "back": "Mass number − 4, atomic number − 2.",
+      "section": "gchem",
+      "category": "GC-12",
+      "topic": "Decay processes"
+    },
+    {
+      "id": "gcs-nuclear-reactions-2",
+      "front": "Effect of beta decay",
+      "back": "Mass number the same, atomic number + 1.",
+      "section": "gchem",
+      "category": "GC-12",
+      "topic": "Decay processes"
+    },
+    {
+      "id": "gcs-nuclear-reactions-3",
+      "front": "Effect of positron emission or electron capture",
+      "back": "Mass number the same, atomic number − 1.",
+      "section": "gchem",
+      "category": "GC-12",
+      "topic": "Decay processes"
+    },
+    {
+      "id": "gcs-nuclear-reactions-4",
+      "front": "Rule for a nuclear equation",
+      "back": "Mass numbers balance and atomic numbers balance.",
+      "section": "gchem",
+      "category": "GC-12",
+      "topic": "Balancing equations"
+    },
+    {
+      "id": "gcs-nuclear-reactions-5",
+      "front": "Alpha, beta and gamma: what stops them",
+      "back": "Alpha: paper. Beta: thin metal. Gamma: thick lead.",
+      "section": "gchem",
+      "category": "GC-12",
+      "topic": "Particles"
+    },
+    {
+      "id": "gcs-nuclear-reactions-6",
+      "front": "Where binding energy comes from",
+      "back": "The nucleus weighs less than its parts. The missing mass is energy, E = mc².",
+      "section": "gchem",
+      "category": "GC-12",
+      "topic": "Binding energy"
+    },
+    {
+      "id": "gcs-nuclear-reactions-7",
+      "front": "Fission and fusion",
+      "back": "Fission splits heavy nuclei. Fusion joins light nuclei. Both move toward iron.",
+      "section": "gchem",
+      "category": "GC-12",
+      "topic": "Terminology"
+    },
+    {
+      "id": "gcs-nuclear-reactions-8",
+      "front": "Percent left after 1, 2, 3 and 4 half-lives",
+      "back": "50, 25, 12.5 and 6.25.",
+      "section": "gchem",
+      "category": "GC-12",
+      "topic": "Terminology"
+    },
+    {
+      "id": "gcs-lab-skills-1",
+      "front": "Most accurate tools for volume",
+      "back": "Buret, volumetric pipet and volumetric flask. Beakers are only rough.",
+      "section": "gchem",
+      "category": "GC-13",
+      "topic": "Equipment"
+    },
+    {
+      "id": "gcs-lab-skills-2",
+      "front": "Accuracy versus precision",
+      "back": "Accuracy: close to the true value. Precision: close to one another.",
+      "section": "gchem",
+      "category": "GC-13",
+      "topic": "Error analysis"
+    },
+    {
+      "id": "gcs-lab-skills-3",
+      "front": "Random versus systematic error",
+      "back": "Random scatters both ways and averages out. Systematic pushes one way and does not.",
+      "section": "gchem",
+      "category": "GC-13",
+      "topic": "Error analysis"
+    },
+    {
+      "id": "gcs-lab-skills-4",
+      "front": "Percent error",
+      "back": "Difference from the accepted value ÷ accepted value × 100.",
+      "section": "gchem",
+      "category": "GC-13",
+      "topic": "Data analysis"
+    },
+    {
+      "id": "gcs-lab-skills-5",
+      "front": "Significant figures: multiply or add",
+      "back": "Multiply: fewest significant figures. Add: fewest decimal places.",
+      "section": "gchem",
+      "category": "GC-13",
+      "topic": "Data analysis"
+    },
+    {
+      "id": "gcs-lab-skills-6",
+      "front": "Diluting a strong acid",
+      "back": "Add acid to water, slowly.",
+      "section": "gchem",
+      "category": "GC-13",
+      "topic": "Safety"
+    },
+    {
+      "id": "gcs-lab-skills-7",
+      "front": "Filtration, distillation and evaporation",
+      "back": "Solid from liquid; liquids by boiling point; dissolved solid from solvent.",
+      "section": "gchem",
+      "category": "GC-13",
+      "topic": "Basic techniques"
+    },
+    {
+      "id": "gcs-lab-skills-8",
+      "front": "Before filling a buret",
+      "back": "Rinse it with the solution it will hold, or leftover water will dilute that solution.",
+      "section": "gchem",
+      "category": "GC-13",
+      "topic": "Basic techniques"
+    }
+  ]
 }

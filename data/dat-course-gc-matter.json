@@ -10,9 +10,9 @@
   },
   "authoredOn": "2026-09-16",
   "author": "coding agent (Claude), original text",
-  "status": "Seed fragment: chapter metadata plus one complete seed unit (stoichiometry-and-moles); the remaining units arrive with content session C3.",
+  "status": "Complete: 4 lessons.",
   "reviewStatus": "Local authored-content check only; independent subject review pending.",
-  "sourceCheckedOn": "2026-09-16",
+  "sourceCheckedOn": "2027-01-02",
   "contentNote": "Original Cortex lesson text and questions. The ADA DAT outline is the alignment target only; no ADA, prep-company or forum material is reproduced.",
   "sources": [
     {
@@ -22,6 +22,18 @@
     {
       "title": "OpenStax Chemistry 2e · Reaction Stoichiometry",
       "url": "https://openstax.org/books/chemistry-2e/pages/4-3-reaction-stoichiometry"
+    },
+    {
+      "title": "OpenStax Chemistry 2e · Relating Pressure, Volume, Amount, and Temperature: The Ideal Gas Law",
+      "url": "https://openstax.org/books/chemistry-2e/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law"
+    },
+    {
+      "title": "OpenStax Chemistry 2e · Intermolecular Forces",
+      "url": "https://openstax.org/books/chemistry-2e/pages/10-1-intermolecular-forces"
+    },
+    {
+      "title": "OpenStax Chemistry 2e · Colligative Properties",
+      "url": "https://openstax.org/books/chemistry-2e/pages/11-4-colligative-properties"
     }
   ],
   "units": [
@@ -166,6 +178,451 @@
         "mcatUnit": null,
         "reviewStatus": "author-checked",
         "sourceCheckedOn": "2026-09-16"
+      }
+    },
+    {
+      "id": "gas-laws",
+      "section": "gchem",
+      "chapter": "gc-matter",
+      "categories": [
+        "GC-2"
+      ],
+      "title": "Gases: one law that covers the rest",
+      "subtitle": "Decide what stays constant, then compare before and after.",
+      "minutes": 15,
+      "prerequisites": [],
+      "blocks": [
+        {
+          "title": "The ideal gas law",
+          "text": "PV = nRT links pressure, volume, moles and temperature. R is 0.0821 L·atm/(mol·K), so pressure goes in atm, volume in liters and temperature in kelvin. Kelvin is Celsius plus 273. At 0 °C and 1 atm, one mole of any ideal gas fills about 22.4 L. That shortcut often replaces the whole calculation: 11.2 L at those conditions is half a mole. Gas density also follows from the law: at the same pressure and temperature, a gas with twice the molar mass is twice as dense."
+        },
+        {
+          "title": "Boyle, Charles and the combined law",
+          "text": "Hold something constant and the ideal law shrinks. At constant temperature, pressure times volume stays the same (Boyle), so halving the volume doubles the pressure. At constant pressure, volume rises in proportion to kelvin temperature (Charles). At constant volume, pressure rises in proportion to kelvin temperature. When two things change at once, use P1V1/T1 = P2V2/T2. The common error is using Celsius: going from 20 °C to 40 °C does not double the volume, because 293 K to 313 K is only a 7% rise."
+        },
+        {
+          "title": "Partial pressures and the kinetic picture",
+          "text": "In a mixture, each gas pushes as if it were alone. Its partial pressure is its mole fraction times the total pressure, and the partial pressures add up to the total (Dalton). A gas collected over water includes water vapor, so subtract the vapor pressure of water first. Kinetic molecular theory explains why: particles are tiny, far apart, always moving, and do not attract one another. Average kinetic energy depends only on kelvin temperature, so at the same temperature light molecules move faster than heavy ones. Real gases stray most at high pressure and low temperature, when particles are close and slow."
+        }
+      ],
+      "example": {
+        "prompt": "A 4.0 L balloon at 27 °C and 1.0 atm rises to where the pressure is 0.50 atm and the temperature is −3 °C. What is its new volume?",
+        "reasoning": "Convert to kelvin: 300 K and 270 K. Use P1V1/T1 = P2V2/T2. Lower pressure doubles the volume, to 8.0 L. Cooling multiplies it by 270/300, or 0.90. The new volume is 7.2 L. Treating each change as its own factor is faster than solving the full equation."
+      },
+      "prediction": "Predict what happens to the pressure in a sealed, rigid can when its temperature rises from 27 °C to 327 °C.",
+      "lab": null,
+      "questions": [
+        {
+          "id": "gas-laws-0",
+          "kind": "diagnostic",
+          "stem": "At constant temperature, a gas at 2.0 atm expands from 3.0 L to 6.0 L. What is the new pressure?",
+          "options": [
+            "1.0 atm",
+            "2.0 atm",
+            "4.0 atm",
+            "9.0 atm"
+          ],
+          "answer": 0,
+          "explanation": "Pressure times volume stays at 6.0 L·atm, so doubling the volume halves the pressure to 1.0 atm. A pressure of 4.0 atm would need the volume to halve."
+        },
+        {
+          "id": "gas-laws-1",
+          "kind": "check",
+          "stem": "A gas fills 10 L at 27 °C. At constant pressure, what volume does it fill at 127 °C?",
+          "options": [
+            "47 L",
+            "20 L",
+            "13.3 L",
+            "7.5 L"
+          ],
+          "answer": 2,
+          "explanation": "In kelvin the temperature goes from 300 to 400, a factor of 4/3, so 10 L becomes 13.3 L. The 47 L answer comes from using the Celsius ratio, which has no physical meaning."
+        },
+        {
+          "id": "gas-laws-2",
+          "kind": "check",
+          "stem": "A tank holds 3.0 mol of nitrogen and 1.0 mol of oxygen at a total pressure of 8.0 atm. What is the partial pressure of oxygen?",
+          "options": [
+            "1.0 atm",
+            "2.0 atm",
+            "2.7 atm",
+            "6.0 atm"
+          ],
+          "answer": 1,
+          "explanation": "Oxygen is 1.0 of 4.0 mol, a mole fraction of 0.25, and 0.25 × 8.0 = 2.0 atm. Dividing by 3 instead of 4 uses the ratio of the gases instead of the mole fraction."
+        },
+        {
+          "id": "gas-laws-later-1",
+          "kind": "delayed",
+          "stem": "Helium and argon are at the same temperature. Which statement is true?",
+          "options": [
+            "Argon atoms have more average kinetic energy",
+            "Helium atoms have more average kinetic energy",
+            "Both have the same average speed",
+            "Helium atoms move faster on average"
+          ],
+          "answer": 3,
+          "explanation": "Equal temperature means equal average kinetic energy. Helium is lighter, so it must move faster to have the same energy."
+        },
+        {
+          "id": "gas-laws-later-2",
+          "kind": "delayed",
+          "stem": "About how many moles of gas are in 5.6 L at 0 °C and 1 atm?",
+          "options": [
+            "0.10 mol",
+            "0.25 mol",
+            "0.50 mol",
+            "4.0 mol"
+          ],
+          "answer": 1,
+          "explanation": "One mole fills about 22.4 L at these conditions, and 5.6 ÷ 22.4 = 0.25 mol. The answer 4.0 turns the division upside down."
+        },
+        {
+          "id": "gas-laws-later-3",
+          "kind": "delayed",
+          "stem": "When does a real gas behave least like an ideal gas?",
+          "options": [
+            "Low pressure and high temperature",
+            "Low pressure and low temperature",
+            "High pressure and low temperature",
+            "High pressure and high temperature"
+          ],
+          "answer": 2,
+          "explanation": "Ideal behavior assumes particles are far apart and ignore each other. Squeezing and cooling bring them close and slow them down, so their size and attractions start to matter."
+        }
+      ],
+      "cards": [
+        "mat-gas-laws-1",
+        "mat-gas-laws-2",
+        "mat-gas-laws-3",
+        "mat-gas-laws-4",
+        "mat-gas-laws-5",
+        "mat-gas-laws-6",
+        "mat-gas-laws-7",
+        "mat-gas-laws-8"
+      ],
+      "questionIds": [],
+      "passages": [],
+      "repairs": [],
+      "source": {
+        "title": "OpenStax Chemistry 2e · Relating Pressure, Volume, Amount, and Temperature: The Ideal Gas Law",
+        "url": "https://openstax.org/books/chemistry-2e/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law"
+      },
+      "placementEligible": false,
+      "skills": [
+        "skill-1",
+        "skill-2",
+        "skill-3"
+      ],
+      "topics": [
+        "Kinetic molecular theory of gases",
+        "Dalton's",
+        "Boyle's",
+        "Charles's",
+        "Ideal gas law"
+      ],
+      "provenance": {
+        "origin": "new",
+        "mcatUnit": null,
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "liquids-and-solids",
+      "section": "gchem",
+      "chapter": "gc-matter",
+      "categories": [
+        "GC-3"
+      ],
+      "title": "Liquids and solids: forces decide",
+      "subtitle": "Find the strongest force between particles, then rank everything else.",
+      "minutes": 15,
+      "prerequisites": [],
+      "blocks": [
+        {
+          "title": "Three forces between molecules",
+          "text": "London dispersion forces act between all particles and grow with the number of electrons. Dipole-dipole forces act between polar molecules. Hydrogen bonds are the strongest of the three for molecules of similar size. They need a hydrogen bonded to nitrogen, oxygen or fluorine, and a lone pair on a nearby N, O or F. These forces act between molecules and are far weaker than the covalent bonds inside them. Boiling water separates molecules from one another. It does not break O–H bonds."
+        },
+        {
+          "title": "What stronger forces change",
+          "text": "Stronger attractions mean a higher boiling point, a higher melting point, more surface tension, more viscosity and a lower vapor pressure. Vapor pressure is the pressure of vapor above a liquid in a closed container once evaporation and condensation balance. It rises with temperature and does not depend on how much liquid there is. A liquid boils when its vapor pressure equals the outside pressure, which is why water boils below 100 °C on a mountain."
+        },
+        {
+          "title": "Phase changes and types of solid",
+          "text": "On a heating curve, temperature climbs while one phase warms and stays flat during melting and boiling, because the energy goes into separating particles. Boiling usually takes much more energy than melting. A phase diagram shows which phase is stable at each pressure and temperature. All three phases coexist at the triple point, and liquid and gas become one fluid beyond the critical point. Solids fall into four types: molecular (soft, low melting), ionic (hard, brittle, conducts when molten), metallic (bendable, conducts), and covalent network such as diamond (very hard, very high melting)."
+        }
+      ],
+      "example": {
+        "prompt": "Rank CH4, CH3OH and CH3F by boiling point, lowest to highest.",
+        "reasoning": "Find the strongest force in each. CH4 is nonpolar and has only dispersion forces. CH3F is polar, so it adds dipole-dipole forces, but its hydrogens are on carbon and it cannot hydrogen bond with itself. CH3OH has an O–H and hydrogen bonds. The order is CH4, CH3F, CH3OH."
+      },
+      "prediction": "Predict which has the higher vapor pressure at 25 °C: water or diethyl ether, which cannot hydrogen bond with itself.",
+      "lab": null,
+      "questions": [
+        {
+          "id": "liquids-and-solids-0",
+          "kind": "diagnostic",
+          "stem": "Which substance can form hydrogen bonds between its own molecules?",
+          "options": [
+            "CH3F",
+            "NH3",
+            "CH4",
+            "CH3OCH3"
+          ],
+          "answer": 1,
+          "explanation": "Ammonia has hydrogen bonded to nitrogen and a lone pair on nitrogen. In CH3F and CH3OCH3 every hydrogen is on carbon, so they can only accept hydrogen bonds from something else."
+        },
+        {
+          "id": "liquids-and-solids-1",
+          "kind": "check",
+          "stem": "Why does temperature stay constant while ice melts?",
+          "options": [
+            "No energy is being absorbed",
+            "Covalent bonds are breaking",
+            "Energy goes into separating molecules",
+            "The vapor pressure is zero"
+          ],
+          "answer": 2,
+          "explanation": "The added energy loosens the attractions that hold the crystal together, so the average kinetic energy, and the temperature, does not change until all the ice has melted."
+        },
+        {
+          "id": "liquids-and-solids-2",
+          "kind": "check",
+          "stem": "A solid is brittle, melts at 801 °C and conducts electricity only when melted or dissolved. What type of solid is it?",
+          "options": [
+            "Ionic",
+            "Metallic",
+            "Molecular",
+            "Covalent network"
+          ],
+          "answer": 0,
+          "explanation": "Ions are locked in place in the solid and free to move when it melts or dissolves. A metal would also conduct as a solid."
+        },
+        {
+          "id": "liquids-and-solids-later-1",
+          "kind": "delayed",
+          "stem": "A liquid boils when its vapor pressure does what?",
+          "options": [
+            "Falls to zero",
+            "Equals its surface tension",
+            "Reaches 760 torr in every case",
+            "Equals the outside pressure"
+          ],
+          "answer": 3,
+          "explanation": "Bubbles can form inside the liquid once its vapor pressure matches the pressure pushing on it. That equals 760 torr only when the outside pressure is 1 atm."
+        },
+        {
+          "id": "liquids-and-solids-later-2",
+          "kind": "delayed",
+          "stem": "Which halogen has the highest boiling point?",
+          "options": [
+            "F2",
+            "Cl2",
+            "Br2",
+            "I2"
+          ],
+          "answer": 3,
+          "explanation": "All four are nonpolar, so only dispersion forces matter. Iodine has the most electrons, which makes its electron cloud the easiest to distort."
+        },
+        {
+          "id": "liquids-and-solids-later-3",
+          "kind": "delayed",
+          "stem": "What happens to the vapor pressure of water in a closed container if more water at the same temperature is added?",
+          "options": [
+            "It stays the same",
+            "It doubles",
+            "It falls by half",
+            "It rises slightly"
+          ],
+          "answer": 0,
+          "explanation": "Vapor pressure depends on the liquid and its temperature, not on the amount. Evaporation and condensation balance at the same pressure."
+        }
+      ],
+      "cards": [
+        "mat-liquids-and-solids-1",
+        "mat-liquids-and-solids-2",
+        "mat-liquids-and-solids-3",
+        "mat-liquids-and-solids-4",
+        "mat-liquids-and-solids-5",
+        "mat-liquids-and-solids-6",
+        "mat-liquids-and-solids-7",
+        "mat-liquids-and-solids-8"
+      ],
+      "questionIds": [],
+      "passages": [],
+      "repairs": [],
+      "source": {
+        "title": "OpenStax Chemistry 2e · Intermolecular Forces",
+        "url": "https://openstax.org/books/chemistry-2e/pages/10-1-intermolecular-forces"
+      },
+      "placementEligible": false,
+      "skills": [
+        "skill-1",
+        "skill-2",
+        "skill-3"
+      ],
+      "topics": [
+        "Intermolecular forces",
+        "Phase changes",
+        "Vapor pressure",
+        "Structures",
+        "Polarity",
+        "Properties"
+      ],
+      "provenance": {
+        "origin": "new",
+        "mcatUnit": null,
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "solutions",
+      "section": "gchem",
+      "chapter": "gc-matter",
+      "categories": [
+        "GC-4"
+      ],
+      "title": "Solutions: how much, and what it changes",
+      "subtitle": "Keep the concentration units straight, then count dissolved particles.",
+      "minutes": 15,
+      "prerequisites": [],
+      "blocks": [
+        {
+          "title": "Concentration units",
+          "text": "Molarity is moles of solute per liter of solution. Molality is moles of solute per kilogram of solvent, so it does not change with temperature. Mole fraction is moles of one part divided by total moles. Mass percent is mass of solute over mass of solution, times 100. To dilute, the moles of solute stay the same, so M1V1 = M2V2. Diluting 50 mL of 6.0 M acid to 300 mL gives 1.0 M. Remember that 300 mL is the final volume, not the water added."
+        },
+        {
+          "title": "What dissolves in what",
+          "text": "Like dissolves like. Polar and ionic solutes dissolve in polar solvents such as water, and nonpolar solutes dissolve in nonpolar solvents such as hexane. An ion in water is held by ion-dipole forces. Gases dissolve better at low temperature and at high pressure, which is why a warm soda goes flat. Most solid salts dissolve better when heated, though there are exceptions. Properties such as color, density and conductivity depend on what the solute is, so they are not colligative."
+        },
+        {
+          "title": "Colligative properties count particles",
+          "text": "Colligative properties depend on how many particles are dissolved, not on what they are. More particles lower the vapor pressure, raise the boiling point, lower the freezing point and raise the osmotic pressure. The freezing point drops by iKm, where m is molality and i is the number of particles per formula unit: 1 for glucose, 2 for NaCl and 3 for CaCl2. For water, K for freezing is 1.86 °C per molal and K for boiling is 0.51 °C per molal. Water moves through a semipermeable membrane toward the side with more dissolved particles."
+        }
+      ],
+      "example": {
+        "prompt": "Which has the lowest freezing point: 0.10 m glucose, 0.10 m NaCl or 0.10 m CaCl2?",
+        "reasoning": "Multiply molality by particles per formula unit. Glucose gives 0.10, NaCl gives 0.20 and CaCl2 gives 0.30 mol of particles per kg. More particles lower the freezing point more, so CaCl2 freezes lowest. No freezing constant is needed to rank them."
+      },
+      "prediction": "Predict which boils at the higher temperature: 1 m sucrose or 1 m potassium chloride, both in water.",
+      "lab": null,
+      "questions": [
+        {
+          "id": "solutions-0",
+          "kind": "diagnostic",
+          "stem": "What is the molarity of 0.50 mol of solute in 250 mL of solution?",
+          "options": [
+            "0.13 M",
+            "0.50 M",
+            "1.0 M",
+            "2.0 M"
+          ],
+          "answer": 3,
+          "explanation": "Molarity is moles per liter: 0.50 mol ÷ 0.250 L = 2.0 M. Multiplying instead of dividing gives 0.13."
+        },
+        {
+          "id": "solutions-1",
+          "kind": "check",
+          "stem": "What volume of 12 M HCl is needed to make 600 mL of 0.50 M HCl?",
+          "options": [
+            "2.5 mL",
+            "25 mL",
+            "50 mL",
+            "144 mL"
+          ],
+          "answer": 1,
+          "explanation": "M1V1 = M2V2, so the volume is 0.50 × 600 ÷ 12 = 25 mL. Moles of acid do not change when water is added."
+        },
+        {
+          "id": "solutions-2",
+          "kind": "check",
+          "stem": "Which 0.10 m water solution has the highest boiling point?",
+          "options": [
+            "Glucose",
+            "NaCl",
+            "Na3PO4",
+            "MgSO4"
+          ],
+          "answer": 2,
+          "explanation": "Count particles: glucose 1, NaCl 2, MgSO4 2 and Na3PO4 4 (three sodium ions and one phosphate ion). The most particles raise the boiling point the most."
+        },
+        {
+          "id": "solutions-later-1",
+          "kind": "delayed",
+          "stem": "Which change makes more carbon dioxide dissolve in water?",
+          "options": [
+            "Cooling the water and raising CO2 pressure",
+            "Heating the water and raising CO2 pressure",
+            "Cooling the water and lowering CO2 pressure",
+            "Heating the water and lowering CO2 pressure"
+          ],
+          "answer": 0,
+          "explanation": "Gas solubility rises as temperature falls and as the pressure of that gas above the liquid rises."
+        },
+        {
+          "id": "solutions-later-2",
+          "kind": "delayed",
+          "stem": "Which property is not colligative?",
+          "options": [
+            "Osmotic pressure",
+            "Freezing point depression",
+            "Density of the solution",
+            "Vapor pressure lowering"
+          ],
+          "answer": 2,
+          "explanation": "Density depends on what the solute is. The other three depend only on how many particles are dissolved."
+        },
+        {
+          "id": "solutions-later-3",
+          "kind": "delayed",
+          "stem": "Why does molality stay the same when a solution is warmed?",
+          "options": [
+            "Moles increase with volume",
+            "It uses mass, which does not change",
+            "The solvent becomes more polar",
+            "It uses the volume of solvent only"
+          ],
+          "answer": 1,
+          "explanation": "Molality is moles per kilogram of solvent. Warming expands the volume, which lowers molarity, but mass and moles stay the same."
+        }
+      ],
+      "cards": [
+        "mat-solutions-1",
+        "mat-solutions-2",
+        "mat-solutions-3",
+        "mat-solutions-4",
+        "mat-solutions-5",
+        "mat-solutions-6",
+        "mat-solutions-7",
+        "mat-solutions-8"
+      ],
+      "questionIds": [],
+      "passages": [],
+      "repairs": [],
+      "source": {
+        "title": "OpenStax Chemistry 2e · Colligative Properties",
+        "url": "https://openstax.org/books/chemistry-2e/pages/11-4-colligative-properties"
+      },
+      "placementEligible": false,
+      "skills": [
+        "skill-1",
+        "skill-2",
+        "skill-3"
+      ],
+      "topics": [
+        "Polarity",
+        "Properties: colligative",
+        "Properties: non-colligative",
+        "Forces",
+        "Concentration calculations"
+      ],
+      "provenance": {
+        "origin": "new",
+        "mcatUnit": null,
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
       }
     }
   ]

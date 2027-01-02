@@ -12,15 +12,311 @@
   },
   "authoredOn": "2026-09-16",
   "author": "coding agent (Claude), original text",
-  "status": "Empty fragment: chapter metadata only; units arrive with content session C6.",
+  "status": "Complete: 2 lessons.",
   "reviewStatus": "Local authored-content check only; independent subject review pending.",
-  "sourceCheckedOn": "2026-09-16",
+  "sourceCheckedOn": "2027-01-02",
   "contentNote": "Original Cortex lesson text and questions. The ADA DAT outline is the alignment target only; no ADA, prep-company or forum material is reproduced.",
   "sources": [
     {
       "title": "OpenStax College Algebra 2e",
       "url": "https://openstax.org/books/college-algebra-2e"
+    },
+    {
+      "title": "OpenStax Prealgebra 2e · Solve General Applications of Percent",
+      "url": "https://openstax.org/books/prealgebra-2e/pages/6-2-solve-general-applications-of-percent"
+    },
+    {
+      "title": "OpenStax Prealgebra 2e · Use Properties of Angles, Triangles, and the Pythagorean Theorem",
+      "url": "https://openstax.org/books/prealgebra-2e/pages/9-3-use-properties-of-angles-triangles-and-the-pythagorean-theorem"
     }
   ],
-  "units": []
+  "units": [
+    {
+      "id": "word-problems",
+      "section": "qr",
+      "chapter": "qr-applied",
+      "categories": [
+        "QR-5"
+      ],
+      "title": "Word problems: rates, mixtures and percents",
+      "subtitle": "Turn the words into one small equation with units.",
+      "minutes": 16,
+      "prerequisites": [],
+      "blocks": [
+        {
+          "title": "Work and rates",
+          "text": "Turn each worker’s time into a rate: someone who finishes in 6 hours does 1/6 of the job per hour. Rates add, times do not. If one person takes 6 hours and another takes 3, together they do 1/6 + 1/3 = 1/2 per hour, so the job takes 2 hours. The answer must be less than the faster person’s time. When a drain works against a tap, subtract its rate. For groups of equal workers, think in worker-hours: 4 people for 6 hours is 24 worker-hours, so 3 people need 8 hours."
+        },
+        {
+          "title": "Mixtures",
+          "text": "Track the pure substance. Amount of substance is volume times concentration, and it does not appear or vanish when you mix. For 20 mL of a 30% solution with x mL of a 10% solution to make 15%: 6 + 0.10x = 0.15(20 + x), which gives x = 60. Adding water adds zero substance, and adding pure substance counts as 100%. The final strength always lies between the two starting strengths, and closer to the one you used more of. That check removes many wrong choices."
+        },
+        {
+          "title": "Percents, discounts and scaling",
+          "text": "Turn each percent change into a multiplier: 20% off is × 0.80, and 8% tax is × 1.08. Multiply them in a row. Two discounts of 20% and 10% give 0.80 × 0.90 = 0.72, a 28% discount, not 30%. To find the original price, divide: if $60 is the price after 25% off, the original was 60 ÷ 0.75 = $80. Simple interest is principal × rate × time. Compound interest multiplies by 1 + rate each period. For scaling, set up equal fractions with the same units in the same places."
+        }
+      ],
+      "example": {
+        "prompt": "A pharmacist needs 400 mL of a 5% solution made from a 20% stock and water. How much stock is needed?",
+        "reasoning": "Pure substance needed: 400 × 0.05 = 20 mL. Each mL of stock has 0.20 mL, so 20 ÷ 0.20 = 100 mL of stock and 300 mL of water. Check: the strength drops by a factor of 4, so the volume must rise by a factor of 4."
+      },
+      "prediction": "Predict whether two people who take 4 and 12 hours alone need more or less than 4 hours together.",
+      "lab": null,
+      "questions": [
+        {
+          "id": "word-problems-0",
+          "kind": "diagnostic",
+          "stem": "One pump fills a tank in 4 hours and another in 12 hours. How long do both take together?",
+          "options": [
+            "8 hours",
+            "6 hours",
+            "3 hours",
+            "2 hours"
+          ],
+          "answer": 2,
+          "explanation": "The rates add: 1/4 + 1/12 = 4/12 = 1/3 of the tank per hour, so 3 hours. Averaging the times gives 8, which is longer than the fast pump alone."
+        },
+        {
+          "id": "word-problems-1",
+          "kind": "check",
+          "stem": "A coat costs $72 after a 20% discount. What was the original price?",
+          "options": [
+            "$86.40",
+            "$90.00",
+            "$92.00",
+            "$57.60"
+          ],
+          "answer": 1,
+          "explanation": "72 is 80% of the original, so 72 ÷ 0.80 = 90. Adding 20% of 72 gives $86.40, which uses the wrong base."
+        },
+        {
+          "id": "word-problems-2",
+          "kind": "check",
+          "stem": "How much water must be added to 30 mL of a 40% solution to make it 15%?",
+          "options": [
+            "80 mL",
+            "75 mL",
+            "45 mL",
+            "50 mL"
+          ],
+          "answer": 3,
+          "explanation": "The pure substance is 12 mL. A 15% solution with 12 mL has a volume of 80 mL, so 50 mL of water is added. The answer 80 is the final volume."
+        },
+        {
+          "id": "word-problems-later-1",
+          "kind": "delayed",
+          "stem": "A price rises 10% and then falls 10%. What is the overall change?",
+          "options": [
+            "No change",
+            "Down 1%",
+            "Up 1%",
+            "Down 10%"
+          ],
+          "answer": 1,
+          "explanation": "1.10 × 0.90 = 0.99, so the price ends 1% lower. The fall is taken from a larger number than the rise."
+        },
+        {
+          "id": "word-problems-later-2",
+          "kind": "delayed",
+          "stem": "Six workers finish a job in 10 days. How many days do 4 workers need at the same rate?",
+          "options": [
+            "6.7 days",
+            "12 days",
+            "15 days",
+            "20 days"
+          ],
+          "answer": 2,
+          "explanation": "The job takes 60 worker-days, and 60 ÷ 4 = 15. Fewer workers must take longer, which rules out 6.7."
+        },
+        {
+          "id": "word-problems-later-3",
+          "kind": "delayed",
+          "stem": "What is the simple interest on $2,000 at 6% per year for 3 years?",
+          "options": [
+            "$120",
+            "$180",
+            "$2,360",
+            "$360"
+          ],
+          "answer": 3,
+          "explanation": "2,000 × 0.06 × 3 = 360. The value $2,360 includes the principal."
+        }
+      ],
+      "cards": [
+        "qra-word-problems-1",
+        "qra-word-problems-2",
+        "qra-word-problems-3",
+        "qra-word-problems-4",
+        "qra-word-problems-5"
+      ],
+      "questionIds": [],
+      "passages": [],
+      "repairs": [],
+      "source": {
+        "title": "OpenStax Prealgebra 2e · Solve General Applications of Percent",
+        "url": "https://openstax.org/books/prealgebra-2e/pages/6-2-solve-general-applications-of-percent"
+      },
+      "placementEligible": true,
+      "skills": [
+        "skill-1",
+        "skill-2",
+        "skill-3"
+      ],
+      "topics": [
+        "Rates and work",
+        "Mixtures and concentration",
+        "Percent, interest and discount",
+        "Proportional scaling"
+      ],
+      "provenance": {
+        "origin": "new",
+        "mcatUnit": null,
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "travel-and-geometry",
+      "section": "qr",
+      "chapter": "qr-applied",
+      "categories": [
+        "QR-5"
+      ],
+      "title": "Travel and geometry problems",
+      "subtitle": "Draw it, label it, then choose one formula.",
+      "minutes": 15,
+      "prerequisites": [],
+      "blocks": [
+        {
+          "title": "Distance, rate and time",
+          "text": "Distance = rate × time. Make a small table with one row for each part of the trip. Objects moving toward each other, or apart, close or open the gap at the sum of their speeds. When one chases another, use the difference. Average speed is total distance over total time. It is not the average of the two speeds. Going 60 miles at 30 mph and back at 60 mph takes 2 + 1 = 3 hours for 120 miles, which is 40 mph. Keep units the same: 20 minutes is 1/3 of an hour."
+        },
+        {
+          "title": "Triangles and flat shapes",
+          "text": "In a right triangle, a² + b² = c², where c is the longest side. Learn the sets 3-4-5, 5-12-13 and 8-15-17, and their multiples such as 6-8-10. A 45-45-90 triangle has sides 1, 1, √2. A 30-60-90 triangle has sides 1, √3, 2. Area of a triangle is half of base times height. A circle has area πr² and circumference 2πr. Angles in a triangle add to 180°. For odd shapes, add or subtract simple ones, as with a path around a garden."
+        },
+        {
+          "title": "Volume and scale",
+          "text": "A box holds length × width × height. A cylinder holds πr²h. A cone holds one third of the cylinder around it. A sphere holds (4/3)πr³. When every length is multiplied by k, area is multiplied by k² and volume by k³. So doubling the radius of a sphere makes its volume 8 times larger. If only the radius of a cylinder doubles, and not the height, the volume goes up 4 times. Useful changes of units are 1 mL = 1 cm³ and 1 L = 1,000 cm³."
+        }
+      ],
+      "example": {
+        "prompt": "Two cyclists start 45 miles apart and ride toward each other at 12 and 18 mph. When do they meet, and how far has the slower one gone?",
+        "reasoning": "The gap closes at 12 + 18 = 30 mph, so they meet after 45 ÷ 30 = 1.5 hours. The slower rider covers 12 × 1.5 = 18 miles. Check: the faster one covers 27, and 18 + 27 = 45."
+      },
+      "prediction": "Predict the average speed for a trip out at 40 mph and back over the same road at 60 mph.",
+      "lab": null,
+      "questions": [
+        {
+          "id": "travel-and-geometry-0",
+          "kind": "diagnostic",
+          "stem": "A car goes 120 miles at 40 mph and returns at 60 mph. What is the average speed for the whole trip?",
+          "options": [
+            "50 mph",
+            "48 mph",
+            "52 mph",
+            "45 mph"
+          ],
+          "answer": 1,
+          "explanation": "The times are 3 and 2 hours, so 240 miles in 5 hours is 48 mph. The plain average, 50, ignores that more time was spent at the slower speed."
+        },
+        {
+          "id": "travel-and-geometry-1",
+          "kind": "check",
+          "stem": "A 13-foot ladder leans on a wall with its base 5 feet from the wall. How high does it reach?",
+          "options": [
+            "8 feet",
+            "10 feet",
+            "12 feet",
+            "14 feet"
+          ],
+          "answer": 2,
+          "explanation": "This is a 5-12-13 right triangle: 169 − 25 = 144, and the square root is 12."
+        },
+        {
+          "id": "travel-and-geometry-2",
+          "kind": "check",
+          "stem": "The radius of a circle is tripled. What happens to its area?",
+          "options": [
+            "It is multiplied by 3",
+            "It is multiplied by 6",
+            "It is multiplied by 27",
+            "It is multiplied by 9"
+          ],
+          "answer": 3,
+          "explanation": "Area depends on the square of the radius, and 3² = 9. Twenty-seven would be the factor for volume."
+        },
+        {
+          "id": "travel-and-geometry-later-1",
+          "kind": "delayed",
+          "stem": "A train leaves at 50 mph. Two hours later another leaves on the same route at 75 mph. How long does the second train take to catch up?",
+          "options": [
+            "4 hours",
+            "2 hours",
+            "6 hours",
+            "1.3 hours"
+          ],
+          "answer": 0,
+          "explanation": "The first train is 100 miles ahead, and the gap closes at 75 − 50 = 25 mph, so 100 ÷ 25 = 4 hours."
+        },
+        {
+          "id": "travel-and-geometry-later-2",
+          "kind": "delayed",
+          "stem": "What is the volume of a cylinder with radius 3 cm and height 10 cm?",
+          "options": [
+            "30π cm³",
+            "60π cm³",
+            "300π cm³",
+            "90π cm³"
+          ],
+          "answer": 3,
+          "explanation": "πr²h = π × 9 × 10 = 90π. Using 2πr in place of πr² gives 60π, which is the area of the curved side."
+        },
+        {
+          "id": "travel-and-geometry-later-3",
+          "kind": "delayed",
+          "stem": "A rectangular garden of 10 m by 6 m has a path 1 m wide around the outside. What is the area of the path?",
+          "options": [
+            "32 m²",
+            "36 m²",
+            "17 m²",
+            "96 m²"
+          ],
+          "answer": 1,
+          "explanation": "The outer rectangle is 12 by 8, or 96 m². Subtract the garden’s 60 to get 36. The answer 32 forgets the four corners."
+        }
+      ],
+      "cards": [
+        "qra-travel-and-geometry-1",
+        "qra-travel-and-geometry-2",
+        "qra-travel-and-geometry-3",
+        "qra-travel-and-geometry-4",
+        "qra-travel-and-geometry-5"
+      ],
+      "questionIds": [],
+      "passages": [],
+      "repairs": [],
+      "source": {
+        "title": "OpenStax Prealgebra 2e · Use Properties of Angles, Triangles, and the Pythagorean Theorem",
+        "url": "https://openstax.org/books/prealgebra-2e/pages/9-3-use-properties-of-angles-triangles-and-the-pythagorean-theorem"
+      },
+      "placementEligible": false,
+      "skills": [
+        "skill-1",
+        "skill-2",
+        "skill-3"
+      ],
+      "topics": [
+        "Distance and travel",
+        "Formula-level geometry in context (area, volume, Pythagorean)",
+        "Proportional scaling"
+      ],
+      "provenance": {
+        "origin": "new",
+        "mcatUnit": null,
+        "reviewStatus": "author-checked",
+        "sourceCheckedOn": "2027-01-02"
+      }
+    }
+  ]
 }
